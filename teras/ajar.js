@@ -155,7 +155,7 @@ function itemSlideHTML(it, pv) {
   if (it.t === 'cikgu') return cikguHTML(it, pv);
   return '';
 }
-const subColVar = it => it.t === 'slaid' ? subCol(it.sub) : 'var(--pu)';
+const subColVar = it => it.t === 'slaid' ? themed(subOf(it.sub).col, slPal()) : 'var(--pu)';
 
 /* =================== MOD SUSUN =================== */
 const AJS = { cat: 'slaid', sub: SUBS[0].no, sel: 0, modal: null, drag: -1 };

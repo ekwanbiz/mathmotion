@@ -89,7 +89,7 @@ const IC = {
 /* ---------- data subtopik ---------- */
 
 const subOf = no => SUBS.find(s => s.no === no);
-const subCol = no => themed(subOf(no).col, typeof slPal === 'function' ? slPal() : isLight());
+const subCol = no => themed(subOf(no).col, isLight()); // UI halaman ikut mod gelap/cerah sahaja; tema slaid hanya dalam .stage
 
 /* =================== Plot (rajah latihan & games) =================== */
 function plot(o) {
