@@ -14,10 +14,7 @@ html,body{margin:0;height:100%}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:32px 32px}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));max-width:1200px;width:100%;margin:0 auto}
-.top{display:flex;gap:8px;align-items:stretch}
-.modes{flex:1;display:flex;gap:6px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:5px}
-.modes button{flex:1;border:0;background:none;color:var(--mu);font-weight:800;font-size:15px;padding:11px 6px;border-radius:12px}
-.modes button.on{background:var(--c1);color:#2a1d03}
+.top{display:flex;gap:8px;align-items:stretch;justify-content:flex-end}
 .top .snd-btn{height:auto;min-height:44px;border-radius:16px}
 .stage{min-height:0;background:var(--sf3);border:1px solid var(--bd);border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .stage svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -45,8 +42,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
  .top{grid-area:m}.stage{grid-area:s}.info{grid-area:i;align-self:start;font-size:16px;padding:18px}.ctrl{grid-area:c;align-self:end;grid-template-columns:1fr 1fr}
  .info b.t{font-size:24px}.info .eq{font-size:17px}
 }
-@media(max-height:620px){.wrap{gap:7px;padding-top:8px}.modes button{padding:8px 4px;font-size:14px}.chip{padding:9px 3px;font-size:14px}.info{padding:8px 11px;min-height:62px;font-size:14px}.info b.t{font-size:17px}.big{padding:10px 4px}}
-@media(max-width:420px){.chip,.big{font-size:13.5px}.modes button{font-size:13px;padding:10px 3px}.chip{padding:10px 2px}}
+@media(max-height:620px){.wrap{gap:7px;padding-top:8px}.chip{padding:9px 3px;font-size:14px}.info{padding:8px 11px;min-height:62px;font-size:14px}.info b.t{font-size:17px}.big{padding:10px 4px}}
+@media(max-width:420px){.chip,.big{font-size:13.5px}.chip{padding:10px 2px}}
 </style>
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head>
@@ -54,10 +51,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 <div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#FBBF24;color:#2a1d03;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #fbbf2444">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
  <div class="top">
-  <div class="modes" role="tablist" aria-label="Mod">
-   <button data-m="bina" class="on" role="tab">🔨 Bina Pola</button>
-   <button data-m="cabaran" role="tab">❓ Cabaran</button>
-  </div>
   <span id="sndslot" style="display:flex"></span>
  </div>
  <div class="stage" id="stage"><svg id="svg" viewBox="0 0 480 400" aria-label="Pola objek dan jadual sebutan"></svg></div>
@@ -75,7 +68,7 @@ const POLA={
  L:{nama:'Huruf L',unit:'titik',a:2,b:-1,ket:'Setiap rajah menambah 1 titik di atas dan 1 titik di kanan.'},
  dua:{nama:'Dua baris',unit:'titik',a:2,b:2,ket:'Setiap rajah menambah satu lajur 2 titik.'}
 };
-let S={m:'bina',p:'sq',n:1,tn:false,q:null,score:0,tot:0,streak:0};
+let S={p:'sq',n:1,tn:false};
 const snd=n=>{if(window.FX)FX.play(n)};
 const cnt=(p,n)=>POLA[p].a*n+POLA[p].b;
 const fm=v=>v<0?'−'+(-v):''+v;
@@ -127,34 +120,12 @@ function binaInfo(){
  else h+=`<div class="tip">${P.ket} Bahagian <b style="color:var(--c2)">biru</b> ialah yang baru ditambah. Tekan <b>+</b> atau seret gelangsar.</div>`;
  info.innerHTML=h}
 const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
-/* ================= Mod cabaran ================= */
-const rnd=n=>Math.floor(Math.random()*n);
-function newQ(){
- const ks=Object.keys(POLA),p=ks[rnd(ks.length)],m=6+rnd(10),P=POLA[p],ans=cnt(p,m);
- const opts=[ans];[ans+P.a,ans-P.a,P.a*m,cnt(p,3)*m/3|0,ans+1,ans-1].forEach(w=>{if(w>0&&!opts.includes(w)&&opts.length<4)opts.push(w)});
- S.q={p,m,ans,opts:opts.sort(()=>Math.random()-.5),done:false};
- S.p=p;setCtrl();render();
- info.innerHTML=`<b class="t">Berapakah bilangan ${P.unit} dalam Rajah ${m}?</b><div class="tip">Perhatikan Rajah 1, 2 dan 3. Cari pola, kemudian teruskan atau guna Tₙ. Skor: ${S.score}/${S.tot}${S.streak>=3?' · 🔥 '+S.streak+' berturut-turut':''}</div>`}
-function cabSVG(){
- const Q=S.q;if(!Q)return'';let g='';
- for(let k=1;k<=3;k++){const x0=12+(k-1)*156;g+=`<rect x="${x0}" y="20" width="144" height="190" rx="14" fill="${SF}" stroke="${BD}"/>`;
-  g+=drawParts(parts(Q.p,k,[x0+12,50,120,130]),k,false);g+=lbl(x0+72,192,`Rajah ${k}`,MU,15)}
- g+=table(Q.done?Q.m>NMAX?3:Q.m:3,Q.done?0:4);
- if(Q.done&&Q.m>NMAX)g+=lbl(240,232,`… Rajah ${Q.m}: ${Q.ans}`,C1,18);
- return g}
-function answer(o,btn){
- const Q=S.q;if(Q.done)return;Q.done=true;S.tot++;const ok=o===Q.ans,P=POLA[Q.p];
- if(ok){S.score++;S.streak++;snd('betul');if(window.FX)FX.stars(btn,10)}else{S.streak=0;snd('salah');if(window.FX&&FX.shake)FX.shake(btn)}
- ctrl.querySelectorAll('.chip').forEach(b=>{if(+b.dataset.o===Q.ans)b.classList.add('ok');else if(b===btn)b.classList.add('no');b.disabled=true});
- S.n=Math.min(Q.m,NMAX);render();
- info.innerHTML=`<b class="t">${ok?'<span class="ok">✓ Betul!</span>':'<span class="no">✗ Jawapan: '+Q.ans+'</span>'}</b><div class="eq">Jujukan: ${cnt(Q.p,1)}, ${cnt(Q.p,2)}, ${cnt(Q.p,3)}, … (tambah ${P.a})<br>Tₙ = ${tnE(P.a,P.b)} → T${sub(Q.m)} = ${P.a}(${Q.m}) ${P.b>=0?'+':'−'} ${Math.abs(P.b)} = <b>${Q.ans}</b></div><div class="tip">Skor: ${S.score}/${S.tot}${S.streak>=3?' · 🔥 '+S.streak+' berturut-turut':''}</div><button class="nextb" id="nx">Seterusnya ▶</button>`;
- document.getElementById('nx').onclick=newQ}
 /* ================= Lukis & kawalan ================= */
-function render(){svg.innerHTML=S.m==='bina'?binaSVG():cabSVG();if(S.m==='bina')binaInfo()}
+function render(){svg.innerHTML=binaSVG();binaInfo()}
 function setN(n){n=Math.max(1,Math.min(NMAX,n));if(n===S.n)return;const up=n>S.n;S.n=n;snd(up?'langkah':'ketik');render();const r=document.getElementById('rg');if(r)r.value=n;const nb=document.getElementById('nb');if(nb)nb.textContent='Rajah '+n;
  if(n===NMAX&&up&&window.FX)FX.stars(document.getElementById('stage'),10)}
 function setCtrl(){
- if(S.m==='bina'){
+ {
   ctrl.innerHTML=Object.keys(POLA).map(k=>`<button class="chip ${S.p===k?'on':''}" data-p="${k}">${POLA[k].nama}</button>`).join('')+
    `<div class="step"><button id="mn" aria-label="Rajah sebelumnya">−</button><input id="rg" type="range" min="1" max="${NMAX}" step="1" value="${S.n}" aria-label="Nombor rajah"><b id="nb">Rajah ${S.n}</b><button id="pl" aria-label="Rajah seterusnya">+</button></div>`+
    `<button class="big ${S.tn?'':'alt'}" id="tn" style="grid-column:1/-1">${S.tn?'Sembunyikan Tₙ':'Tunjuk ungkapan Tₙ'}</button>`;
@@ -162,18 +133,11 @@ function setCtrl(){
   document.getElementById('mn').onclick=()=>setN(S.n-1);document.getElementById('pl').onclick=()=>setN(S.n+1);
   document.getElementById('rg').oninput=e=>setN(+e.target.value);
   document.getElementById('tn').onclick=()=>{S.tn=!S.tn;setCtrl();render()};
- } else if(S.q){
-  ctrl.innerHTML=S.q.opts.map(o=>`<button class="chip" data-o="${o}">${o}</button>`).join('');
-  ctrl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>answer(+b.dataset.o,b));
  }
 }
-document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x===b));S.m=b.dataset.m;
- if(S.m==='cabaran'){newQ();return}
- S.n=1;setCtrl();render()});
 /* seret mendatar pada pentas untuk tukar rajah */
 let drag=null;
-svg.addEventListener('pointerdown',e=>{if(S.m!=='bina')return;drag={x:e.clientX,n:S.n};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,n:S.n};svg.setPointerCapture(e.pointerId)});
 svg.addEventListener('pointermove',e=>{if(!drag)return;const w=svg.getBoundingClientRect().width||400;setN(drag.n+Math.round((e.clientX-drag.x)/(w/10)))});
 const end=()=>{drag=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 setCtrl();render();
