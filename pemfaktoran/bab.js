@@ -23,7 +23,7 @@ const SUBDESC = {
   '2.3': 'Tambah, tolak, darab dan bahagi pecahan algebra dalam bentuk termudah'
 };
 const SHORT = { '2.1': 'Kembangan', '2.2': 'Pemfaktoran', '2.3': 'Pecahan Algebra' };
-const SUBSIM = { '2.1': 'jubin-kembangan', '2.2': 'jubin-faktor', '2.3': 'faktor-pecahan' };
+const SUBSIM = { '2.1': 'kotak-luas', '2.2': 'kotak-luas' };
 
 /* ---------- simulasi TEROKA: [fail dalam simulasi/, nama, warna] ---------- */
-const SIMLIST = [['jubin-kembangan', 'Jubin Kembangan', 'tr'], ['jubin-faktor', 'Bina Segi Empat', 'gr'], ['faktor-pecahan', 'Silang & Pecahan', 'pu']];
+const SIMLIST = [['kotak-luas', 'Kotak Luas', 'tr']];
