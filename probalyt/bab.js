@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'permainan', // Tema Bab (teras/tema/permainan.js)
   id: 'probalyt',
   nama: ['PROBA', 'LYT'],           // nama app: bahagian kedua berwarna
   ting: 2, no: 13, tajuk: 'Kebarangkalian Mudah',

@@ -48,7 +48,7 @@
       { svg: GULI, gaya: 'left:92px;bottom:8px;width:150px', hp: false },
       { svg: RODA, gaya: 'right:24%;bottom:-34px;width:120px;opacity:.85', anim: 'putar', hp: false },
       { svg: SYILING, gaya: 'right:22px;top:46%;width:58px', anim: 'apung', hp: false },
-      { svg: CONGKAK, gaya: 'left:38%;top:-26px;width:230px;opacity:.55', hp: false }
+      { svg: CONGKAK, gaya: 'left:30%;bottom:-22px;width:230px;opacity:.6', hp: false }
     ]
   });
 })();

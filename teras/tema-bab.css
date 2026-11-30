@@ -12,6 +12,6 @@ html.tb-on .ajp-main>.ajpen{z-index:3}
 @keyframes tbApung{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
 @keyframes tbGoyang{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes tbPutar{to{transform:rotate(360deg)}}
-@media (max-width:600px){.tbart.tbnohp{display:none}}
+@media (max-width:600px){.tbart.tbnohp{display:none}.tbart{max-width:30vw}}
 @media (prefers-reduced-motion:reduce){.tbdeco *,html.tb-on .stage *{animation:none !important}}
 @media print{.tbdeco{display:none !important}}
