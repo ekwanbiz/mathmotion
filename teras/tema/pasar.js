@@ -4,7 +4,7 @@
  "ms": "Pasar & Kedai",
  "en": "Market",
  "b": "l",
- "bg": "repeating-linear-gradient(90deg,#F87171 0 40px,#FFF7ED 40px 80px) 0 0/100% 14px no-repeat,#FFF9F0",
+ "bg": "repeating-linear-gradient(90deg,#F87171 0 40px,#FFF7ED 40px 80px) 0 0/80px 22px no-repeat,linear-gradient(180deg,transparent 22px,#FFF9F0 22px),#FFF9F0",
  "p": {
   "bg": "#FFF9F0",
   "surf": "#FFFFFF",
@@ -15,7 +15,7 @@
   "grid": "#FAEEDD",
   "dim": "#E6CFAE"
  },
- "latar": "radial-gradient(700px 420px at 90% 0%,rgba(248,113,113,.14) 0%,transparent 62%),#FFF9F0",
+ "latar": "repeating-linear-gradient(90deg,#F87171 0 40px,#FFF7ED 40px 80px) 0 0/80px 22px no-repeat,linear-gradient(180deg,transparent 22px,#FFF9F0 22px),#FFF9F0",
  "lapis": "<div class=\"psKanopi\"></div>",
  "css": ".psKanopi{position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,#F87171 0 40px,#FFF7ED 40px 80px);border-bottom:3px solid #DC2626;border-radius:0 0 10px 10px}\n& .stage .sl-kick{color:#B91C1C}",
  "art": [
@@ -26,8 +26,8 @@
   },
   {
    "svg": "<svg viewBox=\"0 0 180 140\"><path d=\"M6 14h28l18 78h96l18-58H44\" stroke=\"#475569\" stroke-width=\"8\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"62\" y=\"40\" width=\"34\" height=\"34\" rx=\"4\" fill=\"#22C55E\"/><rect x=\"100\" y=\"30\" width=\"30\" height=\"44\" rx=\"4\" fill=\"#38BDF8\"/><circle cx=\"74\" cy=\"116\" r=\"12\" fill=\"#334155\"/><circle cx=\"138\" cy=\"116\" r=\"12\" fill=\"#334155\"/></svg>",
-   "gaya": "right:4px;bottom:8px;width:170px",
-   "anim": ""
+   "gaya": "right:4px;bottom:8px;width:170px;--dx:-60px",
+   "anim": "bolak2"
   },
   {
    "svg": "<svg viewBox=\"0 0 100 130\"><ellipse cx=\"50\" cy=\"114\" rx=\"36\" ry=\"12\" fill=\"#B91C1C\"/><rect x=\"14\" y=\"20\" width=\"72\" height=\"94\" fill=\"#EF4444\"/><ellipse cx=\"50\" cy=\"20\" rx=\"36\" ry=\"12\" fill=\"#FCA5A5\"/><rect x=\"14\" y=\"52\" width=\"72\" height=\"30\" fill=\"#FEF3C7\"/><text x=\"50\" y=\"74\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#B91C1C\">SUSU</text></svg>",

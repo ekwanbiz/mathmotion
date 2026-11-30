@@ -21,13 +21,13 @@
  "art": [
   {
    "svg": "<svg viewBox=\"0 0 160 70\"><path d=\"M24 60 Q4 60 8 42 Q12 26 32 30 Q38 8 64 12 Q84 0 100 18 Q126 12 132 34 Q156 34 152 52 Q150 62 132 62Z\" fill=\"#FFFFFF\"/></svg>",
-   "gaya": "right:40px;top:16px;width:120px",
-   "anim": "apung"
+   "gaya": "right:40px;top:16px;width:120px;--dx:-70px",
+   "anim": "awan"
   },
   {
    "svg": "<svg viewBox=\"0 0 80 120\"><path d=\"M16 118V8\" stroke=\"#475569\" stroke-width=\"5\"/><path d=\"M18 10 Q46 0 70 14 Q46 26 18 32Z\" fill=\"#EF4444\"/><ellipse cx=\"18\" cy=\"116\" rx=\"16\" ry=\"5\" fill=\"#A3A3A3\"/></svg>",
    "gaya": "right:30px;bottom:96px;width:50px",
-   "anim": "goyang"
+   "anim": "kibar"
   },
   {
    "svg": "<svg viewBox=\"0 0 300 140\"><path d=\"M0 140 L80 40 L130 90 L190 20 L300 140Z\" fill=\"#4D7C0F\"/><path d=\"M190 20 L210 44 L198 42 L190 52 L180 42 L172 44Z\" fill=\"#F8FAFC\"/><path d=\"M0 140 L60 96 L120 120 L200 80 L300 140Z\" fill=\"#65A30D\"/></svg>",
@@ -42,8 +42,8 @@
   },
   {
    "svg": "<svg viewBox=\"0 0 160 70\"><path d=\"M24 60 Q4 60 8 42 Q12 26 32 30 Q38 8 64 12 Q84 0 100 18 Q126 12 132 34 Q156 34 152 52 Q150 62 132 62Z\" fill=\"#FFFFFF\"/></svg>",
-   "gaya": "left:36%;top:6px;width:90px;opacity:.8",
-   "anim": "apung",
+   "gaya": "left:36%;top:6px;width:90px;opacity:.8;--dx:60px",
+   "anim": "awan",
    "hp": false
   }
  ]

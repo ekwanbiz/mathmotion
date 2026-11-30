@@ -26,8 +26,8 @@
   },
   {
    "svg": "<svg viewBox=\"0 0 120 130\"><circle cx=\"70\" cy=\"16\" r=\"12\" fill=\"#F97316\"/><path d=\"M64 32 L52 70\" stroke=\"#2563EB\" stroke-width=\"16\" stroke-linecap=\"round\"/><path d=\"M60 40 L84 56 L100 46M58 42 L36 52 L24 40\" stroke=\"#F97316\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M52 70 L76 92 L72 122M52 72 L34 98 L12 100\" stroke=\"#1E3A8A\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\"/></svg>",
-   "gaya": "right:20px;bottom:50px;width:96px",
-   "anim": "apung"
+   "gaya": "right:20px;bottom:50px;width:96px;--dy:-14px",
+   "anim": "lantun"
   },
   {
    "svg": "<svg viewBox=\"0 0 170 90\"><rect x=\"4\" y=\"4\" width=\"162\" height=\"82\" rx=\"10\" fill=\"#1F2937\"/><rect x=\"14\" y=\"16\" width=\"64\" height=\"52\" rx=\"6\" fill=\"#111827\"/><rect x=\"92\" y=\"16\" width=\"64\" height=\"52\" rx=\"6\" fill=\"#111827\"/><text x=\"46\" y=\"56\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#F87171\">3</text><text x=\"124\" y=\"56\" text-anchor=\"middle\" font-family=\"Inter,Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#4ADE80\">2</text></svg>",
@@ -37,8 +37,8 @@
   },
   {
    "svg": "<svg viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"36\" fill=\"#FFFFFF\" stroke=\"#1F2937\" stroke-width=\"3\"/><polygon points=\"40,24 52,33 47,47 33,47 28,33\" fill=\"#1F2937\"/><path d=\"M40 24V6M52 33L70 28M47 47L58 62M33 47L22 62M28 33L10 28\" stroke=\"#1F2937\" stroke-width=\"3\"/></svg>",
-   "gaya": "left:36%;bottom:56px;width:50px",
-   "anim": "putar",
+   "gaya": "left:36%;bottom:56px;width:50px;--dy:-34px",
+   "anim": "lantun",
    "hp": false
   }
  ]

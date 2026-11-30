@@ -37,8 +37,8 @@
   },
   {
    "svg": "<svg viewBox=\"0 0 70 90\"><circle cx=\"20\" cy=\"70\" r=\"12\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"44\" r=\"9\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"18\" r=\"7\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"3\"/></svg>",
-   "gaya": "right:22px;top:46%;width:60px",
-   "anim": "apung",
+   "gaya": "right:22px;top:46%;width:60px;--dy:-36px",
+   "anim": "naik",
    "hp": false
   },
   {

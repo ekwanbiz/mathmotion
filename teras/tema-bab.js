@@ -44,6 +44,16 @@
     stage.querySelectorAll('*').forEach(e => {
       const t = e.tagName.toLowerCase();
       if (e.closest('svg') && t !== 'svg') return;
+      if (t === 'svg') { // rajah: ikut bentuk sebenar yang dilukis, bukan seluruh kotak svg
+        const R = e.getBoundingClientRect();
+        e.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse,text,image,foreignObject').forEach(k => {
+          if (k.closest('defs,clipPath,mask,pattern,marker')) return;
+          const r = k.getBoundingClientRect(); if (!r.width && !r.height) return;
+          if (r.width > R.width * 0.95 && r.height > R.height * 0.95) return; // latar rajah
+          out.push(r);
+        });
+        return;
+      }
       let box = KIND[t];
       if (!box) { const cs = getComputedStyle(e); box = (cs.backgroundColor && !/rgba\(.*,\s*0\)|transparent/.test(cs.backgroundColor)) || parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || cs.backgroundImage !== 'none'; }
       if (box) { const r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) out.push(r); }
@@ -68,8 +78,10 @@
       a.classList.remove('tbx');
       if (a.dataset.sub && a.dataset.sub !== sub) { a.classList.add('tbx'); return; }
       if (getComputedStyle(a).display === 'none') return;
-      const r = a.getBoundingClientRect(), ix = r.width * 0.12, iy = r.height * 0.12;
-      const core = { left: r.left + ix, right: r.right - ix, top: r.top + iy, bottom: r.bottom - iy };
+      // kedudukan asal (tanpa animasi) + jarak gerak --dx/--dy, supaya hiasan bergerak pun tidak melalui tulisan
+      const o = d.getBoundingClientRect(), r = { left: o.left + a.offsetLeft, top: o.top + a.offsetTop, width: a.offsetWidth, height: a.offsetHeight }; r.right = r.left + r.width; r.bottom = r.top + r.height;
+      const ix = r.width * 0.12, iy = r.height * 0.12, dx = parseFloat(a.style.getPropertyValue('--dx')) || 0, dy = parseFloat(a.style.getPropertyValue('--dy')) || 0;
+      const core = { left: r.left + ix + Math.min(0, dx), right: r.right - ix + Math.max(0, dx), top: r.top + iy + Math.min(0, dy), bottom: r.bottom - iy + Math.max(0, dy) };
       if (rs.some(c => hit(core, c, 6))) a.classList.add('tbx');
     });
   }

@@ -17,7 +17,7 @@
  },
  "latar": "radial-gradient(circle at 20px 20px,#F0DDFB 3px,transparent 4px) 0 0/40px 40px,linear-gradient(160deg,#FFF5FB 0%,#FBF4FF 55%,#F2F0FF 100%)",
  "lapis": "",
- "css": "& .stage .sl-kick{color:#A21CAF}",
+ "css": ".plK{animation:plKelip 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.plK:nth-of-type(2){animation-delay:.4s}.plK:nth-of-type(3){animation-delay:.8s}.plK:nth-of-type(4){animation-delay:1.2s}.plK:nth-of-type(5){animation-delay:1.6s}@keyframes plKelip{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}\n& .stage .sl-kick{color:#A21CAF}",
  "art": [
   {
    "svg": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#F5D0FE\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#A21CAF\" transform=\"rotate(0 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#DB2777\" transform=\"rotate(45 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#A21CAF\" transform=\"rotate(90 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#DB2777\" transform=\"rotate(135 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#A21CAF\" transform=\"rotate(180 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#DB2777\" transform=\"rotate(225 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#A21CAF\" transform=\"rotate(270 60 60)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"12\" ry=\"22\" fill=\"#DB2777\" transform=\"rotate(315 60 60)\"/><circle cx=\"60\" cy=\"60\" r=\"14\" fill=\"#FDE047\"/><circle cx=\"60\" cy=\"60\" r=\"6\" fill=\"#A21CAF\"/></svg>",
@@ -25,7 +25,7 @@
    "anim": "putar"
   },
   {
-   "svg": "<svg viewBox=\"0 0 140 110\"><path d=\"M70 6 C118 6 136 44 124 70 C116 88 96 80 86 92 C76 104 60 108 40 100 C10 88 4 56 18 34 C30 14 48 6 70 6Z\" fill=\"#FDE68A\"/><circle cx=\"82\" cy=\"78\" r=\"10\" fill=\"#FFF9E6\"/><circle cx=\"40\" cy=\"36\" r=\"11\" fill=\"#EF4444\"/><circle cx=\"66\" cy=\"24\" r=\"11\" fill=\"#3B82F6\"/><circle cx=\"94\" cy=\"30\" r=\"11\" fill=\"#22C55E\"/><circle cx=\"110\" cy=\"52\" r=\"11\" fill=\"#A855F7\"/><circle cx=\"34\" cy=\"66\" r=\"11\" fill=\"#F97316\"/></svg>",
+   "svg": "<svg viewBox=\"0 0 140 110\"><path d=\"M70 6 C118 6 136 44 124 70 C116 88 96 80 86 92 C76 104 60 108 40 100 C10 88 4 56 18 34 C30 14 48 6 70 6Z\" fill=\"#FDE68A\"/><circle cx=\"82\" cy=\"78\" r=\"10\" fill=\"#FFF9E6\"/><circle class=\"plK\" cx=\"40\" cy=\"36\" r=\"11\" fill=\"#EF4444\"/><circle class=\"plK\" cx=\"66\" cy=\"24\" r=\"11\" fill=\"#3B82F6\"/><circle class=\"plK\" cx=\"94\" cy=\"30\" r=\"11\" fill=\"#22C55E\"/><circle class=\"plK\" cx=\"110\" cy=\"52\" r=\"11\" fill=\"#A855F7\"/><circle class=\"plK\" cx=\"34\" cy=\"66\" r=\"11\" fill=\"#F97316\"/></svg>",
    "gaya": "right:10px;bottom:8px;width:140px",
    "anim": "goyang"
   },

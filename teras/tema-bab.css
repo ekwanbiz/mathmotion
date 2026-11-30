@@ -15,3 +15,32 @@ html.tb-on .ajp-main>.ajpen{z-index:3}
 @media (max-width:600px){.tbart.tbnohp{display:none}.tbart{max-width:30vw}}
 @media (prefers-reduced-motion:reduce){.tbdeco *,html.tb-on .stage *{animation:none !important}}
 @media print{.tbdeco{display:none !important}}
+/* ---------- animasi tambahan (30 Nov): --dx/--dy = jarak gerak; enjin semak pertindihan merangkumi jarak ini ---------- */
+.tb-bolak{animation:tbBolak 14s ease-in-out infinite}
+.tb-bolak2{animation:tbBolak2 14s ease-in-out infinite}
+.tb-terbang{animation:tbTerbang 9s ease-in-out infinite}
+.tb-awan{animation:tbAwan 30s ease-in-out infinite alternate}
+.tb-kibar{animation:tbKibar 1.6s ease-in-out infinite alternate;transform-origin:left center}
+.tb-lantun{animation:tbLantun 1.4s cubic-bezier(.3,0,.5,1) infinite}
+.tb-naik>svg>*{animation:tbNaik 3.2s ease-in infinite}
+.tb-naik>svg>*:nth-child(2){animation-delay:1.1s}.tb-naik>svg>*:nth-child(3){animation-delay:2.2s}
+.tb-guling{animation:tbGuling 7s ease-in-out infinite}
+.tb-ayun{animation:tbAyun 4s ease-in-out infinite;transform-origin:50% 90%}
+.tb-putarb{animation:tbPutar 22s linear infinite reverse}
+@keyframes tbBolak{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(var(--dx,0)) scaleX(1)}50%{transform:translateX(var(--dx,0)) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes tbBolak2{0%{transform:translateX(0) scaleX(-1)}46%{transform:translateX(var(--dx,0)) scaleX(-1)}50%{transform:translateX(var(--dx,0)) scaleX(1)}96%{transform:translateX(0) scaleX(1)}100%{transform:translateX(0) scaleX(-1)}}
+@keyframes tbTerbang{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(calc(var(--dx,0px)*.5),var(--dy,0)) rotate(-8deg)}50%{transform:translate(var(--dx,0),calc(var(--dy,0px)*.3)) rotate(4deg)}75%{transform:translate(calc(var(--dx,0px)*.4),calc(var(--dy,0px)*.8)) rotate(8deg)}}
+@keyframes tbAwan{from{transform:translateX(0)}to{transform:translateX(var(--dx,0))}}
+@keyframes tbKibar{from{transform:skewY(-3deg) scaleX(1)}to{transform:skewY(3deg) scaleX(.94)}}
+@keyframes tbLantun{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(var(--dy,-20px)) scale(.97,1.03)}}
+@keyframes tbNaik{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-36px);opacity:0}}
+@keyframes tbGuling{0%,78%{transform:rotate(0) translateY(0)}86%{transform:rotate(200deg) translateY(-14px)}94%,100%{transform:rotate(360deg) translateY(0)}}
+@keyframes tbAyun{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-6px)}}
+/* isi slaid masuk satu per satu (semua pek; pek boleh tulis ganti) */
+html.tb-on .ajp-main>.stage .sl-text>*{animation:tbMasuk .5s cubic-bezier(.2,.9,.3,1.2) both}
+html.tb-on .ajp-main>.stage .sl-text>*:nth-child(2){animation-delay:.06s}html.tb-on .ajp-main>.stage .sl-text>*:nth-child(3){animation-delay:.12s}
+html.tb-on .ajp-main>.stage .sl-text>*:nth-child(4){animation-delay:.18s}html.tb-on .ajp-main>.stage .sl-text>*:nth-child(n+5){animation-delay:.24s}
+html.tb-on .ajp-main>.stage .sl-fig{animation:tbMasuk .65s cubic-bezier(.2,.9,.3,1.2) .15s both}
+html.tb-on .ajp-main>.stage .slide.full>*{animation:tbMasuk .55s cubic-bezier(.2,.9,.3,1.2) .08s both}
+@keyframes tbMasuk{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tbdeco *,.tbart,html.tb-on .stage *{animation:none !important}}

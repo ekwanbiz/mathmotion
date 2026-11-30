@@ -38,14 +38,11 @@
     lapis: '<div class="pmkonf"></div>',
     css: `.pmkonf{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(3px 3px at 30px 40px,#F43F5E 50%,transparent 55%),radial-gradient(3px 3px at 150px 90px,#FBBF24 50%,transparent 55%),radial-gradient(2.5px 2.5px at 250px 30px,#38BDF8 50%,transparent 55%),radial-gradient(3px 3px at 90px 170px,#22C55E 50%,transparent 55%),radial-gradient(2.5px 2.5px at 210px 200px,#A78BFA 50%,transparent 55%);background-size:300px 240px;opacity:.35}
 & .stage .sl-kick{color:#D97706}
-& .tbart>svg{filter:drop-shadow(0 6px 10px rgba(120,80,30,.18))}
-& .stage .sl-text>*{animation:pmMasuk .45s cubic-bezier(.2,.9,.3,1.25) both}
-& .stage .sl-fig{animation:pmMasuk .6s cubic-bezier(.2,.9,.3,1.25) .12s both}
-@keyframes pmMasuk{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}`,
+& .tbart>svg{filter:drop-shadow(0 6px 10px rgba(120,80,30,.18))}`,
     art: [
-      { svg: DADU, gaya: 'right:26px;top:18px;width:132px', anim: 'goyang' },
+      { svg: DADU, gaya: 'right:26px;top:18px;width:132px', anim: 'guling' },
       { svg: KAD, gaya: 'right:-6px;bottom:10px;width:178px', anim: 'apung' },
-      { svg: GULI, gaya: 'left:92px;bottom:8px;width:150px', hp: false },
+      { svg: GULI, gaya: 'left:92px;bottom:8px;width:150px;--dx:40px', anim: 'bolak', hp: false },
       { svg: RODA, gaya: 'right:24%;bottom:-34px;width:120px;opacity:.85', anim: 'putar', hp: false },
       { svg: SYILING, gaya: 'right:22px;top:46%;width:58px', anim: 'apung', hp: false },
       { svg: CONGKAK, gaya: 'left:30%;bottom:-22px;width:230px;opacity:.6', hp: false }

@@ -29,7 +29,7 @@
   {
    "svg": "<svg viewBox=\"0 0 180 130\"><path d=\"M90 10 V86\" stroke=\"#78350F\" stroke-width=\"5\"/><path d=\"M94 14 L150 78 H94Z\" fill=\"#FFFFFF\"/><path d=\"M86 22 L44 78 H86Z\" fill=\"#F43F5E\"/><path d=\"M14 88 H166 L144 118 H36Z\" fill=\"#B45309\"/><path d=\"M0 122 Q22 112 44 122 T88 122 T132 122 T176 122\" stroke=\"#E0F2FE\" stroke-width=\"5\" fill=\"none\"/></svg>",
    "gaya": "right:6px;bottom:0;width:160px",
-   "anim": "apung"
+   "anim": "ayun"
   },
   {
    "svg": "<svg viewBox=\"0 0 200 110\"><ellipse cx=\"100\" cy=\"96\" rx=\"96\" ry=\"18\" fill=\"#FDE68A\"/><path d=\"M96 92 Q92 54 104 30\" stroke=\"#92400E\" stroke-width=\"7\" fill=\"none\"/><path d=\"M104 30 Q64 36.0 64 50\" stroke=\"#16A34A\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 30 Q144 36.6 144 52\" stroke=\"#16A34A\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 30 Q74 27.0 74 20\" stroke=\"#16A34A\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 30 Q136 27.6 136 22\" stroke=\"#16A34A\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
@@ -39,8 +39,8 @@
   },
   {
    "svg": "<svg viewBox=\"0 0 90 60\"><path d=\"M10 30 Q40 2 70 30 Q40 58 10 30Z\" fill=\"#FB923C\"/><path d=\"M68 30 L88 14 V46Z\" fill=\"#F97316\"/><circle cx=\"26\" cy=\"26\" r=\"4\" fill=\"#1E293B\"/><path d=\"M40 16 Q46 30 40 44\" stroke=\"#FED7AA\" stroke-width=\"3\" fill=\"none\"/></svg>",
-   "gaya": "right:22px;top:46%;width:60px",
-   "anim": "apung",
+   "gaya": "right:24px;top:52%;width:60px;--dx:-140px",
+   "anim": "bolak",
    "hp": false
   },
   {
