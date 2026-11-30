@@ -10,6 +10,7 @@ Menarik minat murid semasa nota ditayang di kelas, supaya slaid tidak nampak ham
 - Bila dipilih, setiap bab memakai pek temanya sendiri secara automatik.
 - **Maksimum 13 pek.** Dalam satu tingkatan, tiada dua bab berkongsi pek. Pek boleh diulang merentas tingkatan.
 - Tema Angkasa (T1 Bab 1, percubaan) menjadi pek pertama dan dipindah ke sistem ini.
+- Pilihan "Tema Bab" diingati (localStorage, kunci tema sedia ada). Setiap kali slaid dibuka (NOTA, Pelan Mengajar, tayangan penuh, pautan kongsi), slaid terus naik dengan pek bab itu, tanpa perlu pilih semula. (Permintaan cikgu, 30 Nov.)
 
 ## Bukan matlamat
 - Tidak mengubah isi slaid (slides.js) atau saiz/letak tulisan nota.
