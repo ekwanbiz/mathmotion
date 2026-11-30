@@ -55,6 +55,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 }
 @media(max-height:760px){.wrap{gap:6px;padding-top:8px}.modes button{padding:8px 4px;font-size:14px}.info{padding:7px 11px;font-size:14px}.info .ln{font-size:15px;padding:0}.info b.t{font-size:15px}.big{padding:8px 4px}.chip,.kd,.tab{min-height:36px;padding:5px 2px}.chip{font-size:18px}.sl input[type=range]{height:22px}.pm{height:32px}.sl .v{padding:3px 2px}}
 @media(max-width:420px){.info .bt{display:none}.info .box{margin-top:4px;padding:5px 8px}.modes button{font-size:13px;padding:10px 3px}.info{font-size:14px}.info .tip{font-size:12px}.tab{font-size:12px}.kd{font-size:12.5px}}
+.top{justify-content:flex-end}
 </style>
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head>
@@ -62,9 +63,8 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 <div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#38BDF8;color:#03202e;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #38bdf844">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
  <div class="top">
-  <div class="modes" role="tablist" aria-label="Mod">
+  <div class="modes" style="display:none" role="tablist" aria-label="Mod">
    <button data-m="bina" class="on" role="tab">🧩 Bina Sistem</button>
-   <button data-m="cabar" role="tab">🎯 Cari Rantau Sepunya</button>
   </div>
   <span id="sndslot" style="display:flex"></span>
  </div>

@@ -50,6 +50,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 }
 @media(max-height:700px){.wrap{gap:6px;padding-top:6px}.modes button{padding:7px 4px;font-size:14px}.info{padding:8px 11px;font-size:14px}.info b.t{font-size:16px}.big{padding:9px 4px}.chip{padding:6px 3px;min-height:40px;font-size:13px}}
 @media(max-width:420px){.chip{font-size:12.5px}.line label{min-width:70px;font-size:13px}}
+.top{justify-content:flex-end}
 </style>
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head>
@@ -57,9 +58,8 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 <div id="backAL" style="padding:calc(12px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#8F9BFF;color:#10133a;border-radius:14px;padding:11px 20px;font:900 16px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #8f9bff44">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
  <div class="top">
-  <div class="modes" role="tablist" aria-label="Mod">
+  <div class="modes" style="display:none" role="tablist" aria-label="Mod">
    <button data-m="teroka" class="on" role="tab">Pilih Dua Syarat</button>
-   <button data-m="cabaran" role="tab">Cabaran</button>
   </div>
   <span id="sndslot" style="display:flex"></span>
  </div>

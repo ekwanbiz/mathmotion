@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 @media(max-height:780px) and (max-width:899px){.info .hb{display:none}}
 @media(max-height:620px){.wrap{gap:7px;padding-top:8px}.modes button{padding:8px 4px;font-size:14px}.chip{padding:8px 3px;font-size:14px}.big{padding:9px 4px}.views svg{height:54px}}
 @media(max-width:420px){.chip,.big{font-size:13.5px}.modes button{font-size:13.5px;padding:10px 3px}}
+.top{justify-content:flex-end}
 </style>
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head>
@@ -52,9 +53,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 <div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#38BDF8;color:#04202e;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #38bdf844">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
  <div class="top">
-  <div class="modes" role="tablist" aria-label="Mod">
+  <div class="modes" style="display:none" role="tablist" aria-label="Mod">
    <button data-m="bina" class="on" role="tab">🧱 Bina Bebas</button>
-   <button data-m="cabaran" role="tab">🎯 Cabaran</button>
   </div>
   <span id="sndslot" style="display:flex"></span>
  </div>
