@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 @media(max-height:620px){.wrap{gap:7px;padding-top:8px}.chip{padding:9px 3px;font-size:14px}.info{padding:8px 11px;min-height:62px;font-size:14px}.info b.t{font-size:17px}.big{padding:10px 4px}}
 @media(max-width:420px){.chip,.big{font-size:13.5px}.chip{padding:10px 2px}}
 </style>
+<link rel="stylesheet" href="../../teras/hp.css">
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head>
 <body>
@@ -53,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
  <div class="top">
   <span id="sndslot" style="display:flex"></span>
  </div>
- <div class="stage" id="stage"><svg id="svg" viewBox="0 0 480 400" aria-label="Pola objek dan jadual sebutan"></svg></div>
+ <div class="stage" id="stage"><svg id="svg" data-hp-txt="1.4" viewBox="0 0 480 400" aria-label="Pola objek dan jadual sebutan"></svg></div>
  <div class="info" id="info" aria-live="polite"></div>
  <div class="ctrl" id="ctrl"></div>
 </div>
@@ -143,6 +144,7 @@ const end=()=>{drag=null};svg.addEventListener('pointerup',end);svg.addEventList
 setCtrl();render();
 </script>
 <script src="../../teras/fx.js"></script>
+<script src="../../teras/hp.js"></script>
 <script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button()}</script>
 <script id="nozoomjs">(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
 </body>

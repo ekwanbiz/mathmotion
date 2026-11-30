@@ -1,0 +1,27 @@
+/* hp.css: susun atur simulasi untuk telefon (skrin tegak, lebar <=600px).
+   Paparan laptop/projektor tidak terjejas. Dipakai bersama hp.js. */
+@media (max-width:600px) and (orientation:portrait){
+ .wrap{position:relative;grid-template-rows:minmax(0,1fr) auto auto !important;gap:8px !important;padding:8px 8px calc(8px + env(safe-area-inset-bottom)) !important}
+ /* butang bunyi terapung di penjuru rajah */
+ .wrap>.top{position:absolute;top:14px;right:14px;z-index:5}
+ .wrap>.top .snd-btn{min-height:36px !important;height:36px !important;width:36px;padding:0;border-radius:11px !important;opacity:.85}
+ /* rajah: sekurang-kurangnya separuh ruang */
+ .stage{position:relative;min-height:46vh !important;border-radius:14px !important}
+ /* kotak penerangan ringkas */
+ .info{position:relative;min-height:0 !important;padding:8px 40px 8px 12px !important;font-size:14px !important;line-height:1.4 !important;border-radius:13px !important}
+ .info b.t{font-size:16.5px !important;margin-bottom:1px !important}
+ .info .tip{display:none}
+ body.hp-tip .info .tip{display:block}
+ .hp-i{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd2,#2E3E5C);background:var(--sf2,#1A2540);color:var(--mu,#94A3B8);font:800 14px/1 Georgia,serif;font-style:italic;padding:0;display:flex;align-items:center;justify-content:center}
+ body.hp-tip .hp-i{background:var(--c2,#38BDF8);border-color:var(--c2,#38BDF8);color:#04263a}
+ /* butang padat */
+ .ctrl{display:flex !important;flex-wrap:wrap;gap:6px !important}
+ .ctrl>*{grid-column:auto !important}
+ .ctrl .chip{flex:1 1 auto;min-width:46px;padding:8px 8px !important;font-size:13.5px !important;border-radius:11px !important}
+ .ctrl .big{flex:1 1 28%;padding:10px 6px !important;font-size:13.5px !important;border-radius:11px !important}
+ .ctrl .step{flex:1 1 52%;padding:4px 6px !important;gap:6px !important;border-radius:12px !important}
+ .ctrl .step button{width:40px !important;height:38px !important;font-size:20px !important;border-radius:10px !important}
+ .ctrl .step b{min-width:0 !important;font-size:15px !important}
+ .ctrl .step input{display:none}
+ .hp-x{display:none}
+}

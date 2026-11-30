@@ -45,13 +45,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 @media(max-height:620px){.wrap{gap:7px;padding-top:8px}.chip{padding:9px 3px;font-size:14px}.info{padding:8px 11px;min-height:62px;font-size:14px}.info b.t{font-size:17px}.big{padding:10px 4px}}
 @media(max-width:420px){.chip,.big{font-size:13.5px}.chip{padding:10px 2px}}
 </style>
+<link rel="stylesheet" href="../../teras/hp.css">
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head>
 <body>
 <div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#FBBF24;color:#2a1d03;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #fbbf2444">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
  <div class="top"><span id="sndslot" style="display:flex"></span></div>
- <div class="stage" id="stage"><svg id="svg" viewBox="0 0 600 400" aria-label="Rajah pola titik dan nombor"></svg></div>
+ <div class="stage" id="stage"><svg id="svg" data-hp-txt="1.4" viewBox="0 0 600 400" aria-label="Rajah pola titik dan nombor"></svg></div>
  <div class="info" id="info" aria-live="polite"></div>
  <div class="ctrl" id="ctrl"></div>
 </div>
@@ -124,7 +125,7 @@ function setCtrl(){
  const showAns=S.sorok&&!S.buka&&S.n>1;
  ctrl.innerHTML=Object.keys(POLA).map(k=>`<button class="chip ${S.p===k?'on':''}" data-p="${k}">${POLA[k].nama}</button>`).join('')+
   `<div class="step"><button id="mn" aria-label="Sebelumnya">−</button><b id="nb" style="flex:1">${S.p==='pascal'?'Baris':'Rajah'} ${S.n}</b><button id="pl" aria-label="Seterusnya">+</button></div>`+
-  (showAns?`<button class="big" id="ans" style="grid-column:1/-1">Tunjuk jawapan</button>`:`<button class="big ${S.sorok?'':'alt'}" id="sk" style="grid-column:1/-1">${S.sorok?'Mod teka: HIDUP':'Mod teka: sorok nombor baharu'}</button>`);
+  (showAns?`<button class="big" id="ans" style="grid-column:1/-1">Tunjuk jawapan</button>`:`<button class="big ${S.sorok?'':'alt'}" id="sk" style="grid-column:1/-1">${S.sorok?'Mod teka<span class="hp-x">: HIDUP</span>':'Mod teka<span class="hp-x">: sorok nombor baharu</span>'}</button>`);
  ctrl.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.p=b.dataset.p;S.n=S.p==='pascal'?4:3;S.buka=!S.sorok;render()});
  document.getElementById('mn').onclick=()=>setN(S.n-1);document.getElementById('pl').onclick=()=>setN(S.n+1);
  const a=document.getElementById('ans');if(a)a.onclick=()=>{S.buka=true;snd('betul');if(window.FX)FX.stars(a,8);render()};
@@ -134,6 +135,7 @@ render();
 </script>
 
 <script src="../../teras/fx.js"></script>
+<script src="../../teras/hp.js"></script>
 <script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button()}</script>
 <script id="nozoomjs">(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
 </body>
