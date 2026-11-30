@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'seni', // Tema Bab (teras/tema/seni.js)
   id: 'isomove',
   nama: ['ISO', 'MOVE'],            // nama app: bahagian kedua berwarna
   ting: 2, no: 11, tajuk: 'Transformasi Isometri',

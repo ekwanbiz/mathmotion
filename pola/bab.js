@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'taman', // Tema Bab (teras/tema/taman.js)
   id: 'pola',
   nama: ['PO', 'LA'],               // nama app: bahagian kedua berwarna
   ting: 2, no: 1, tajuk: 'Pola dan Jujukan',

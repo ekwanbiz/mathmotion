@@ -14,6 +14,7 @@ st.querySelectorAll('svg,img,table,canvas').forEach(e=>{if(e.closest('svg')&&e.t
 let bad=[];d.querySelectorAll('.tbart').forEach(a=>{const cs=getComputedStyle(a);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;
  const r=a.getBoundingClientRect(),ix=r.width*.12,iy=r.height*.12,c={l:r.left+ix,r:r.right-ix,t:r.top+iy,b:r.bottom-iy};
  if(rs.some(q=>c.l<q.right&&c.r>q.left&&c.t<q.bottom&&c.b>q.top))bad.push(a.className)});
+const H=m.getBoundingClientRect().height;[...d.children].forEach(e=>{if(e.classList.contains('tbart'))return;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)return;const r=e.getBoundingClientRect();if(r.height&&r.height<H*.4&&rs.some(q=>r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top))bad.push('jalur:'+e.className)});
 return {deco:true,shown:[...d.querySelectorAll('.tbart')].filter(a=>getComputedStyle(a).visibility!=='hidden'&&getComputedStyle(a).display!=='none').length,bad}})()"""
 
 async def main(bab, tanpa=None):
@@ -39,7 +40,7 @@ async def main(bab, tanpa=None):
             # jalan semua slaid
             n = await pg.evaluate("SLIDES.length"); seen = 0
             for i in range(n):
-                await pg.evaluate(f"goSlide({i},99)"); await pg.wait_for_timeout(450)
+                await pg.evaluate(f"goSlide({i},99)"); await pg.wait_for_timeout(1200)
                 r = await pg.evaluate(OVER)
                 if not r.get('deco'): fails.append(f'{vp["width"]} slaid {i}: tiada hiasan'); continue
                 seen += r['shown']

@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'lautan', // Tema Bab (teras/tema/lautan.js)
   id: 'koordinat',
   nama: ['KOOR', 'DINAT'],          // nama app: bahagian kedua berwarna
   ting: 2, no: 7, tajuk: 'Koordinat',

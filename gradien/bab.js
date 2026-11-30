@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'gunung', // Tema Bab (teras/tema/gunung.js)
   id: 'gradien',
   nama: ['GRAD', 'IEN'],            // nama app: bahagian kedua berwarna
   ting: 2, no: 10, tajuk: 'Kecerunan Garis Lurus',

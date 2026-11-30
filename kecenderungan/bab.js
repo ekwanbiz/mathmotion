@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'sukan', // Tema Bab (teras/tema/sukan.js)
   id: 'kecenderungan',
   nama: ['MIN', 'MOD'],             // nama app: bahagian kedua berwarna
   ting: 2, no: 12, tajuk: 'Sukatan Kecenderungan Memusat',

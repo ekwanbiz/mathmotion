@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'pasar', // Tema Bab (teras/tema/pasar.js)
   id: 'bentuk3d',
   nama: ['BENTUK', '3D'],           // nama app: bahagian kedua berwarna
   ting: 2, no: 6, tajuk: 'Bentuk Geometri Tiga Dimensi',

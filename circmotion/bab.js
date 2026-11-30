@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'mesin', // Tema Bab (teras/tema/mesin.js)
   id: 'circmotion',
   nama: ['CIRC', 'MOTION'],         // nama app: bahagian kedua berwarna
   ting: 2, no: 5, tajuk: 'Bulatan',

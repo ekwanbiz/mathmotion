@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'pembinaan', // Tema Bab (teras/tema/pembinaan.js)
   id: 'pemfaktoran',
   nama: ['FAK', 'TOR'],             // nama app: bahagian kedua berwarna
   ting: 2, no: 2, tajuk: 'Pemfaktoran dan Pecahan Algebra',

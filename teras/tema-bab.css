@@ -5,7 +5,7 @@ html.tb-on .ajp-main>canvas.ink{z-index:2}
 html.tb-on .ajp-main>.ajpen{z-index:3}
 .tbart{position:absolute;display:block;line-height:0;transition:opacity .35s}
 .tbart>svg{width:100%;height:auto;display:block}
-.tbart.tbx{opacity:0 !important;visibility:hidden}
+.tbart.tbx,.tbdeco>.tbx{opacity:0 !important;visibility:hidden}
 .tb-apung{animation:tbApung 12s ease-in-out infinite}
 .tb-goyang{animation:tbGoyang 5s ease-in-out infinite}
 .tb-putar{animation:tbPutar 30s linear infinite}

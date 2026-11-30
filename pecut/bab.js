@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'bandar', // Tema Bab (teras/tema/bandar.js)
   id: 'pecut',
   nama: ['PE', 'CUT'],              // nama app: bahagian kedua berwarna
   ting: 2, no: 9, tajuk: 'Laju dan Pecutan',

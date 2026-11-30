@@ -3,6 +3,7 @@
 // Fail ini (bersama slides.js, soalan.js, logo.svg dan simulasi/) ialah SATU-SATUNYA
 // isi khusus bab. Enjin (Mula Mengajar, NOTA, LATIHAN, GAMES ...) ada dalam ../teras/.
 const BAB = {
+  pek: 'angkasa', // Tema Bab (teras/tema/angkasa.js)
   id: 'graphx',
   nama: ['GRAPH', 'X'],             // nama app: bahagian kedua berwarna
   ting: 2, no: 8, tajuk: 'Graf Fungsi',

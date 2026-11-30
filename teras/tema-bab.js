@@ -56,6 +56,14 @@
     if (!d || !st) return;
     const rs = contentRects(st);
     const sm = (location.hash || '').match(/^#\/nota\/([\d.]+)\//), sub = sm ? sm[1] : '';
+    // jalur latar (jalan raya, trek, ombak, kanopi): sorok jika isi slaid sampai ke situ
+    const H = main.getBoundingClientRect().height;
+    [...d.children].forEach(e => {
+      if (e.classList.contains('tbart')) return;
+      e.classList.remove('tbx');
+      const r = e.getBoundingClientRect();
+      if (r.height && r.height < H * 0.4 && rs.some(c => hit(r, c, 4))) e.classList.add('tbx');
+    });
     d.querySelectorAll('.tbart').forEach(a => {
       a.classList.remove('tbx');
       if (a.dataset.sub && a.dataset.sub !== sub) { a.classList.add('tbx'); return; }
@@ -76,8 +84,8 @@
     if (!k || !slide) { if (old) old.remove(); return; }
     if (!old || old.dataset.pek !== k.id) { if (old) old.remove(); main.insertBefore(layer(k), main.firstChild); }
     check(main);
-    // semak semula selepas fon/gambar slaid siap dimuat
-    setTimeout(() => { const m = document.getElementById('ajpMain'); if (m) check(m); }, 350);
+    // semak semula selepas fon/gambar dimuat dan animasi masuk isi slaid tamat
+    [350, 1000].forEach(t => setTimeout(() => { const m = document.getElementById('ajpMain'); if (m) check(m); }, t));
   }
 
   let q = 0;
