@@ -22,7 +22,8 @@
  .ctrl .btn{padding:8px 10px !important;font-size:13.5px !important;border-radius:11px !important}
  .ctrl .big{flex:1 1 28%;padding:10px 6px !important;font-size:13.5px !important;border-radius:11px !important}
  .ctrl .step{flex:1 1 52%;padding:4px 6px !important;gap:6px !important;border-radius:12px !important}
- .ctrl .step button{width:40px !important;height:38px !important;font-size:20px !important;border-radius:10px !important}
+ .ctrl .step button{width:auto !important;min-width:40px;padding:0 4px !important;height:38px !important;font-size:20px !important;border-radius:10px !important}
+ .ctrl .step:has(button:nth-of-type(4)) button{flex:1 1 0;min-width:0;font-size:14px !important}
  .ctrl .step b{min-width:0 !important;font-size:15px !important}
  .ctrl .step input{display:none}
  .hp-x{display:none}

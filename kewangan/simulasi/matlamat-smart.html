@@ -60,7 +60,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
   </div>
   <span id="sndslot" style="display:flex"></span>
  </div>
- <div class="stage" id="stage"><svg data-hp-txt="1" id="svg" aria-label="Balang simpanan matlamat"></svg></div>
+ <div class="stage" data-hp-min="0" id="stage"><svg data-hp-txt="1" id="svg" aria-label="Balang simpanan matlamat"></svg></div>
  <div class="info" id="info" aria-live="polite"></div>
  <div class="ctrl" id="ctrl"></div>
 </div>
@@ -96,7 +96,7 @@ function drawSimpan(){
  // panel kanan
  const px=jx+jw+18,pw=w-px-12,fs=Math.min(15,pw/11);
  const lines=[['Simpanan sebulan',rm(r2(need())),C1],['% daripada gaji',`${r2(pct())}%`,rc],['Tempoh',`${S.mo} bulan`,TX],['Jenis matlamat',jenis()[0],jenis()[1]]];
- lines.forEach(([a,b,c],i)=>{const y=jy+10+i*Math.min(56,(jh-10)/4);g+=T(px,y,a,MU,fs*0.9,700,'start')+T(px,y+fs*1.35,b,c,fs*1.1,900,'start')});
+ const lst=Math.min(56,(jh-10)/4);if(lst<fs*2.7){/* ruang sempit (telefon): label dan nilai sebaris */lines.forEach(([a,b,c],i)=>{const y=jy+10+i*Math.max(fs*1.9,lst);g+=T(px,y,a,MU,fs*0.85,700,'start')+T(px,y+fs*0.95,b,c,fs,900,'start')})}else lines.forEach(([a,b,c],i)=>{const y=jy+10+i*lst;g+=T(px,y,a,MU,fs*0.9,700,'start')+T(px,y+fs*1.35,b,c,fs*1.1,900,'start')});
  // garis masa
  const tx0=24,tx1=w-24,ty=h-34;G={tx0,tx1,ty};
  g+=`<line x1="${tx0}" y1="${ty}" x2="${tx1}" y2="${ty}" stroke="${MU}" stroke-width="3" stroke-linecap="round"/>`;
