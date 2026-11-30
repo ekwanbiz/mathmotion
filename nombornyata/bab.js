@@ -1,6 +1,7 @@
 'use strict';
 /* =================== NOMBOR NYATA · KONFIGURASI BAB (Tingkatan 1 Bab 1, KP2027) =================== */
 const BAB = {
+  pek: 'angkasa', // Tema Bab (teras/tema/angkasa.js)
   id: 'nombornyata',
   nama: ['NOMBOR', 'NYATA'],
   ting: 1, no: 1, tajuk: 'Nombor Nyata',

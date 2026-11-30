@@ -297,6 +297,9 @@ const TEMA = [
   { id: 'lavender', ms: 'Lavender', en: 'Lavender', b: 'l', bg: 'radial-gradient(800px 480px at 10% 0%,#FCE7F3 0%,transparent 60%),linear-gradient(160deg,#F3E8FF 0%,#E7EBFF 100%)',
     p: { bg: '#EFEAFF', surf: '#FFFFFF', nav: '#FDFCFF', bd: '#D9CFF3', tx: '#24183F', mu: '#625684', grid: '#E8E1FA', dim: '#CEC2EE' } }
 ];
+/* Pek Tema Bab (teras/tema/<id>.js, dimuat sebelum asas.js): palet + gambar hiasan setiap bab. Tidak dipapar dalam grid; dipilih melalui "Tema Bab". */
+(window.TM_PEK || []).forEach(k => TEMA.push({ id: 'pek-' + k.id, ms: k.ms, en: k.en, b: k.b || 'd', bg: k.bg, p: Object.assign({}, k.p || {}), pek: k.id }));
+const pekBab = () => (typeof BAB !== 'undefined' && BAB.pek && TEMA.find(t => t.id === 'pek-' + BAB.pek)) || null;
 TEMA.forEach(t => {
   const base = t.b === 'l' ? Object.assign({}, LIGHT, { te: '#0D9488', in: '#4F46E5' }) : Object.assign({}, DARK, { te: '#2DD4BF', in: '#818CF8' });
   t.p = Object.assign(base, t.p);
@@ -304,7 +307,14 @@ TEMA.forEach(t => {
   Object.assign(m, { '#2dd4bf': t.p.te, '#818cf8': t.p.in, '#26344f': t.p.bd, '#1b2a44': t.p.surf, '#0b1220': t.p.bg });
   t.map = m;
 });
-const temaNow = () => { let id = ''; try { id = localStorage.getItem(TEMA_KEY) || ''; } catch (e) {} return TEMA.find(t => t.id === id) || null; };
+const temaId = () => { try { return localStorage.getItem(TEMA_KEY) || ''; } catch (e) { return ''; } };
+// 'bab' = Tema Bab: pek bab ini (jika ada), jika tiada pek ikut mod gelap/cerah
+const temaNow = () => { const id = temaId(); if (id === 'bab') return pekBab(); return TEMA.find(t => t.id === id && !t.pek) || null; };
+function temaApply() {
+  const t = temaNow(), r = document.documentElement;
+  if (t) r.dataset.tema = t.id; else delete r.dataset.tema;
+  if (t && t.pek) r.dataset.tbab = t.pek; else delete r.dataset.tbab;
+}
 // palet untuk slaid di skrin: peta tema jika dipilih, jika tidak ikut mod gelap/cerah
 const slPal = () => { const t = temaNow(); return t ? t.map : isLight(); };
 (function temaCss() {
@@ -312,13 +322,13 @@ const slPal = () => { const t = temaNow(); return t ? t.map : isLight(); };
   const css = TEMA.map(t => { const p = t.p, s = `html[data-tema="${t.id}"]`;
     return `${s} .stage,${s} .ajpv{--bg:${p.bg};--surf:${p.surf};--surf2:${p.bg};--diag:${p.nav};--nav:${p.nav};--bd:${p.bd};--tx:${p.tx};--mu:${p.mu};--grid:${p.grid};--dim:${p.dim};--tr:${p.tr};--pa:${p.pa};--pu:${p.pu};--am:${p.am};--gr:${p.gr};--pk:${p.pk};--rd:${p.rd};--on:${t.b === 'l' ? '#FFFFFF' : p.bg};${t.b === 'l' ? LATL : LATD};color:var(--tx);background:${t.bg}}`; }).join('\n');
   const st = document.createElement('style'); st.id = 'temaCss'; st.textContent = css; document.head.appendChild(st);
-  const t = temaNow(); if (t) document.documentElement.dataset.tema = t.id;
+  temaApply();
 })();
 IC.tema = sv('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>');
 // butang + panel pilihan tema (dipanggil dari bar slaid)
 const temaBtn = () => `<button type="button" class="ib" id="temaBtn" aria-label="${typeof tmEN !== 'undefined' && tmEN ? 'Slide theme' : 'Tema slaid'}" title="${typeof tmEN !== 'undefined' && tmEN ? 'Slide theme' : 'Tema slaid'}" aria-haspopup="true">${IC.tema}</button>`;
 function temaPanel(onPick, btnId) {
-  const EN = typeof tmEN !== 'undefined' && tmEN, cur = (temaNow() || {}).id || '';
+  const EN = typeof tmEN !== 'undefined' && tmEN, cur = temaId() === 'bab' ? 'bab' : ((temaNow() || {}).id || ''), pb = pekBab();
   const old = document.getElementById('temaPop'); if (old) { old.remove(); return; }
   const sw = t => { const p = t ? t.p : null;
     return `<button type="button" class="tmsw${(t ? t.id : '') === cur ? ' on' : ''}" data-tema="${t ? t.id : ''}" aria-pressed="${(t ? t.id : '') === cur}">
@@ -326,8 +336,9 @@ function temaPanel(onPick, btnId) {
       <span class="tmnm">${t ? (EN ? t.en : t.ms) : (EN ? 'Follow mode' : 'Ikut mod')}</span></button>`; };
   const pop = document.createElement('div'); pop.id = 'temaPop'; pop.className = 'tmpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', EN ? 'Slide theme' : 'Tema slaid');
   pop.innerHTML = `<div class="tmhd"><b>${EN ? 'Slide theme' : 'Tema slaid'}</b><span>${EN ? 'Applies to all note slides' : 'Untuk semua slaid nota'}</span></div>
-    <div class="tmh">${EN ? 'DARK' : 'GELAP'}</div><div class="tmgrid">${sw(null)}${TEMA.filter(t => t.b === 'd').map(sw).join('')}</div>
-    <div class="tmh">${EN ? 'LIGHT' : 'CERAH'}</div><div class="tmgrid">${TEMA.filter(t => t.b === 'l').map(sw).join('')}</div>`;
+    ${pb ? `<div class="tmh">${EN ? 'CHAPTER' : 'IKUT BAB'}</div><div class="tmgrid"><button type="button" class="tmsw tmbab${cur === 'bab' ? ' on' : ''}" data-tema="bab" aria-pressed="${cur === 'bab'}"><span class="tmpv" style="background:${pb.bg};color:${pb.p.tx}"><b>✨</b><i style="background:${pb.p.tr}"></i><i style="background:${pb.p.am}"></i><i style="background:${pb.p.gr}"></i><i style="background:${pb.p.pk}"></i></span><span class="tmnm">${EN ? 'Chapter theme' : 'Tema Bab'}</span></button></div>` : ''}
+    <div class="tmh">${EN ? 'DARK' : 'GELAP'}</div><div class="tmgrid">${sw(null)}${TEMA.filter(t => t.b === 'd' && !t.pek).map(sw).join('')}</div>
+    <div class="tmh">${EN ? 'LIGHT' : 'CERAH'}</div><div class="tmgrid">${TEMA.filter(t => t.b === 'l' && !t.pek).map(sw).join('')}</div>`;
   document.body.appendChild(pop);
   const btn = document.getElementById(btnId || 'temaBtn');
   if (btn) { // letak dekat butang, sentiasa dalam skrin (telefon & bar pen tayangan)
@@ -350,7 +361,7 @@ function temaPanel(onPick, btnId) {
   setTimeout(() => { document.addEventListener('pointerdown', out, true); document.addEventListener('keydown', esc_, true); });
   pop.querySelectorAll('[data-tema]').forEach(b => b.onclick = () => {
     const id = b.dataset.tema; try { id ? localStorage.setItem(TEMA_KEY, id) : localStorage.removeItem(TEMA_KEY); } catch (e) {}
-    if (id) document.documentElement.dataset.tema = id; else delete document.documentElement.dataset.tema;
+    temaApply();
     close(); if (onPick) onPick();
   });
 }

@@ -1,0 +1,17 @@
+/* =================== TEMA BAB (enjin): lapisan hiasan di belakang slaid =================== */
+.tbdeco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip}
+html.tb-on .ajp-main>.stage{position:relative;z-index:1;background:transparent}
+html.tb-on .ajp-main>canvas.ink{z-index:2}
+html.tb-on .ajp-main>.ajpen{z-index:3}
+.tbart{position:absolute;display:block;line-height:0;transition:opacity .35s}
+.tbart>svg{width:100%;height:auto;display:block}
+.tbart.tbx{opacity:0 !important;visibility:hidden}
+.tb-apung{animation:tbApung 12s ease-in-out infinite}
+.tb-goyang{animation:tbGoyang 5s ease-in-out infinite}
+.tb-putar{animation:tbPutar 30s linear infinite}
+@keyframes tbApung{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
+@keyframes tbGoyang{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes tbPutar{to{transform:rotate(360deg)}}
+@media (max-width:600px){.tbart.tbnohp{display:none}}
+@media (prefers-reduced-motion:reduce){.tbdeco *,html.tb-on .stage *{animation:none !important}}
+@media print{.tbdeco{display:none !important}}
