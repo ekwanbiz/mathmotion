@@ -23,7 +23,7 @@ const SUBDESC = {
   '1.3': 'Sebutan ke-n, ungkapan algebra Tn, sebutan tertentu dan penyelesaian masalah'
 };
 const SHORT = { '1.1': 'Pola', '1.2': 'Jujukan', '1.3': 'Sebutan ke-n' };
-const SUBSIM = { '1.1': 'pascal-fibonacci', '1.2': 'pembina-pola', '1.3': 'mesin-sebutan' };
+const SUBSIM = { '1.1': 'pola-titik', '1.2': 'lompat-katak', '1.3': 'pembina-pola' };
 
 /* ---------- simulasi TEROKA: [fail dalam simulasi/, nama, warna] ---------- */
-const SIMLIST = [['pembina-pola', 'Pembina Pola', 'am'], ['pascal-fibonacci', 'Pascal & Fibonacci', 'tr'], ['mesin-sebutan', 'Mesin Sebutan ke-n', 'gr']];
+const SIMLIST = [['pola-titik', 'Pola Titik', 'tr'], ['lompat-katak', 'Lompat Katak', 'gr'], ['pembina-pola', 'Pembina Pola', 'am']];

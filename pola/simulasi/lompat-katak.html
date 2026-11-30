@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lompat Katak · Bab 1</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../../teras/fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../../teras/fonts/inter-latin-700-normal.woff2') format('woff2')}
+:root{--bg:#0B1220;--sf:#131C2E;--sf2:#1A2540;--sf3:#0E1626;--bd:#22304A;--bd2:#2E3E5C;--tx:#E6EDF7;--mu:#94A3B8;--c1:#FBBF24;--c2:#38BDF8;--c3:#34D399;--pk:#F472B6;--pu:#A78BFA;--ok:#34D399;--bad:#F87171;
+ font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:32px 32px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));max-width:1200px;width:100%;margin:0 auto}
+.top{display:flex;gap:8px;align-items:stretch;justify-content:flex-end}
+.top .snd-btn{height:auto;min-height:44px;border-radius:16px}
+.stage{min-height:0;background:var(--sf3);border:1px solid var(--bd);border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.info{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;min-height:74px;line-height:1.5;font-size:15px}
+.info b.t{display:block;font-size:19px;color:var(--c1);margin-bottom:2px}
+.info .tip{color:var(--mu);font-size:13px;margin-top:4px}
+.info .row{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700}
+.info .row span b{color:var(--c2)}
+.info .ok{color:var(--ok);font-weight:800}.info .no{color:var(--bad);font-weight:800}
+.info .eq{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd2);font-weight:700}
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{background:var(--sf);border:2px solid var(--bd2);border-radius:13px;padding:12px 4px;font-weight:800;font-size:15px}
+.chip.on{background:var(--c1);border-color:var(--c1);color:#2a1d03}
+.chip.ok{border-color:var(--ok);background:#34d39922}.chip.no{border-color:var(--bad);background:#f8717122}
+.big{background:var(--c2);border:0;color:#04263a;border-radius:13px;padding:13px 6px;font-weight:900;font-size:15px}
+.big.alt{background:var(--sf);border:2px solid var(--bd2);color:var(--tx)}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.step{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:6px 8px}
+.step button{width:48px;height:44px;border-radius:12px;border:2px solid var(--bd2);background:var(--sf2);font-weight:900;font-size:22px}
+.step input{flex:1;accent-color:var(--c1);height:30px}
+.step b{min-width:92px;text-align:center;font-size:17px}
+.nextb{margin-top:8px;background:var(--c1);border:0;color:#2a1d03;border-radius:11px;padding:9px 16px;font-weight:900}
+@media(min-width:900px) and (min-aspect-ratio:4/3){
+ .wrap{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"m m" "s i" "s c"}
+ .top{grid-area:m}.stage{grid-area:s}.info{grid-area:i;align-self:start;font-size:16px;padding:18px}.ctrl{grid-area:c;align-self:end;grid-template-columns:1fr 1fr}
+ .info b.t{font-size:24px}.info .eq{font-size:17px}
+}
+@media(max-height:620px){.wrap{gap:7px;padding-top:8px}.chip{padding:9px 3px;font-size:14px}.info{padding:8px 11px;min-height:62px;font-size:14px}.info b.t{font-size:17px}.big{padding:10px 4px}}
+@media(max-width:420px){.chip,.big{font-size:13.5px}.chip{padding:10px 2px}}
+@media not all and (min-width:900px) and (min-aspect-ratio:4/3){#jp,#rs{grid-column:span 2}}
+</style>
+<style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+</head>
+<body>
+<div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#FBBF24;color:#2a1d03;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #fbbf2444">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
+<div class="wrap">
+ <div class="top"><span id="sndslot" style="display:flex"></span></div>
+ <div class="stage" id="stage"><svg id="svg" viewBox="0 0 600 400" aria-label="Katak melompat pada garis nombor"></svg></div>
+ <div class="info" id="info" aria-live="polite"></div>
+ <div class="ctrl" id="ctrl"></div>
+</div>
+<script>
+'use strict';
+const svg=document.getElementById('svg'),info=document.getElementById('info'),ctrl=document.getElementById('ctrl');
+const C1='#FBBF24',C2='#38BDF8',C3='#34D399',PK='#F472B6',PU='#A78BFA',MU='#94A3B8',TX='#E6EDF7',BD='#22304A',SF='#131C2E',BD2='#2E3E5C';
+const NMAX=6;
+/* peraturan: op, nilai, nombor mula lalai, julat & langkah nombor mula */
+const RULE={
+ 'p3':{t:'+3',op:'+',v:3,s:2,min:0,max:20,st:1,kata:'tambah 3 kepada nombor sebelumnya'},
+ 'p5':{t:'+5',op:'+',v:5,s:1,min:0,max:20,st:1,kata:'tambah 5 kepada nombor sebelumnya'},
+ 'm2':{t:'−2',op:'−',v:2,s:20,min:10,max:40,st:1,kata:'tolak 2 daripada nombor sebelumnya'},
+ 'm4':{t:'−4',op:'−',v:4,s:30,min:20,max:40,st:1,kata:'tolak 4 daripada nombor sebelumnya'},
+ 'x2':{t:'×2',op:'×',v:2,s:1,min:1,max:5,st:1,kata:'darab nombor sebelumnya dengan 2'},
+ 'b2':{t:'÷2',op:'÷',v:2,s:64,min:32,max:160,st:32,kata:'bahagi nombor sebelumnya dengan 2'}
+};
+let S={r:'p3',a:2,n:1,teka:false,buka:true,anim:null};
+const snd=n=>{if(window.FX)FX.play(n)};
+const R=()=>RULE[S.r];
+const nx=v=>{const r=R();return r.op==='+'?v+r.v:r.op==='−'?v-r.v:r.op==='×'?v*r.v:v/r.v};
+const terms=()=>{const t=[S.a];for(let i=1;i<NMAX;i++)t.push(nx(t[i-1]));return t};
+function lbl(x,y,t,c=TX,s=18,a='middle'){return `<text x="${x}" y="${y}" fill="${c}" font-size="${s}" font-weight="800" text-anchor="${a}" dominant-baseline="middle" font-family="Inter,Arial,sans-serif" paint-order="stroke" stroke="#0E1626" stroke-width="5" stroke-linejoin="round">${t}</text>`}
+/* skala garis nombor ikut semua 6 sebutan supaya tidak berubah semasa melompat */
+function scale(){
+ const T=terms(),lo=Math.min(...T),hi=Math.max(...T),span=Math.max(hi-lo,1);
+ const steps=[1,2,4,5,10,20,25,50];const tk=steps.find(s=>span/s<=12)||100;
+ const a=Math.floor(lo/tk)*tk-(lo%tk===0?tk:0),b=Math.ceil(hi/tk)*tk+(hi%tk===0?tk:0);
+ const X=v=>40+(v-Math.max(0,a))/(b-Math.max(0,a))*520;return{X,a:Math.max(0,a),b,tk}}
+const LY=220;
+function frog(x,y,s=1){return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s})">
+ <ellipse cx="0" cy="-14" rx="20" ry="15" fill="${C3}"/><ellipse cx="0" cy="-10" rx="12" ry="8" fill="#A7F3D0"/>
+ <circle cx="-9" cy="-28" r="7" fill="${C3}"/><circle cx="9" cy="-28" r="7" fill="${C3}"/>
+ <circle cx="-9" cy="-29" r="3.5" fill="#0E1626"/><circle cx="9" cy="-29" r="3.5" fill="#0E1626"/>
+ <path d="M-6 -17 Q0 -13 6 -17" stroke="#0E1626" stroke-width="2" fill="none" stroke-linecap="round"/></g>`}
+const hid=k=>S.teka&&!S.buka&&k===S.n;
+function arcPath(x1,x2){const h=Math.min(110,Math.abs(x2-x1)*.6+30);return{d:`M${x1} ${LY-6} Q${(x1+x2)/2} ${LY-6-h*2} ${x2} ${LY-6}`,h}}
+function draw(fx){
+ const {X,a,b,tk}=scale(),T=terms();let g='';
+ g+=`<line x1="24" y1="${LY}" x2="576" y2="${LY}" stroke="${BD2}" stroke-width="4" stroke-linecap="round"/>`;
+ for(let v=a;v<=b+1e-9;v+=tk)g+=`<line x1="${X(v)}" y1="${LY-8}" x2="${X(v)}" y2="${LY+8}" stroke="${MU}" stroke-width="2"/>`+lbl(X(v),LY+26,v,MU,14);
+ for(let k=1;k<S.n;k++){const x1=X(T[k-1]),x2=X(T[k]),A=arcPath(x1,x2);
+  g+=`<path d="${A.d}" stroke="${PU}" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/>`;
+  if(!hid(k+1))g+=lbl((x1+x2)/2,LY-6-A.h-12,R().t,PU,16)}
+ for(let k=1;k<=S.n;k++){const x=X(T[k-1]),on=k===S.n;
+  g+=`<circle cx="${x}" cy="${LY}" r="9" fill="${on?C1:C2}" stroke="#0E1626" stroke-width="3"/>`;
+  const bx=40+(k-.5)*520/NMAX,by=LY+58;
+  g+=`<rect x="${bx-32}" y="${by}" width="64" height="44" rx="10" fill="${on?'#FBBF2422':SF}" stroke="${on?C1:BD}"/>`;
+  g+=lbl(bx,by+22,hid(k)?'?':T[k-1],hid(k)?C1:(on?C1:TX),20);
+  g+=lbl(bx,by+62,'T'+'₀₁₂₃₄₅₆₇₈₉'[k],MU,14)}
+ for(let k=2;k<=S.n;k++)if(!hid(k))g+=lbl(40+(k-1)*520/NMAX,LY+80,R().t,PU,13);
+ const p=fx||{x:X(T[S.n-1]),y:LY-8};g+=frog(p.x,p.y);
+ svg.innerHTML=g}
+function showInfo(){
+ const T=terms().slice(0,S.n).map((v,i)=>hid(i+1)?'?':v);
+ let h=`<b class="t">Jujukan: ${T.join(', ')}${S.n<NMAX?', …':''}</b>`;
+ h+=`<div class="row"><span>Pola: <b style="color:var(--pu)">${hid(S.n)?'cuba teka dahulu':S.n>1?R().kata:'tekan Lompat untuk lihat'}</b></span></div>`;
+ h+=`<div class="tip">${S.teka&&!S.buka?'Minta murid teka nombor seterusnya, kemudian tekan <b>Tunjuk jawapan</b>.':'Pilih peraturan dan nombor mula, kemudian tekan <b>Lompat</b>.'}</div>`;
+ info.innerHTML=h}
+function render(){draw();showInfo();setCtrl()}
+function jump(){
+ if(S.n>=NMAX||S.anim)return;const {X}=scale(),T=terms(),x1=X(T[S.n-1]),x2=X(T[S.n]),A=arcPath(x1,x2);
+ S.n++;S.buka=!S.teka;snd('langkah');const t0=performance.now(),D=650;
+ const step=t=>{let u=Math.min(1,(t-t0)/D);const x=x1+(x2-x1)*u,y=LY-8-4*A.h*u*(1-u)*.95;draw({x,y});
+  if(u<1)S.anim=requestAnimationFrame(step);else{S.anim=null;render();if(S.n===NMAX&&!S.teka&&window.FX)FX.stars(document.getElementById('stage'),10)}};
+ S.anim=requestAnimationFrame(step);setCtrl()}
+function reset(){if(S.anim){cancelAnimationFrame(S.anim);S.anim=null}S.n=1;S.buka=true;render()}
+function setCtrl(){
+ const r=R(),ask=S.teka&&!S.buka;
+ ctrl.innerHTML=Object.keys(RULE).map(k=>`<button class="chip ${S.r===k?'on':''}" data-r="${k}">${RULE[k].t}</button>`).join('')+
+  `<div class="step"><button id="mn" aria-label="Kurangkan nombor mula">−</button><b style="flex:1">Mula: ${S.a}</b><button id="pl" aria-label="Tambah nombor mula">+</button></div>`+
+  (ask?`<button class="big" id="ans" style="grid-column:1/-1">Tunjuk jawapan</button>`:
+  `<button class="big" id="jp" ${S.n>=NMAX||S.anim?'disabled':''}>Lompat ▶</button><button class="big alt" id="rs">Ulang</button>`)+
+  `<button class="big ${S.teka?'':'alt'}" id="tk" style="grid-column:1/-1">${S.teka?'Mod teka: HIDUP':'Mod teka: sorok nombor baharu'}</button>`;
+ ctrl.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.r=b.dataset.r;S.a=RULE[S.r].s;reset()});
+ document.getElementById('mn').onclick=()=>{if(S.a-r.st>=r.min){S.a-=r.st;snd('ketik');reset()}};
+ document.getElementById('pl').onclick=()=>{if(S.a+r.st<=r.max){S.a+=r.st;snd('ketik');reset()}};
+ const jp=document.getElementById('jp');if(jp)jp.onclick=jump;
+ const rs=document.getElementById('rs');if(rs)rs.onclick=reset;
+ const an=document.getElementById('ans');if(an)an.onclick=()=>{S.buka=true;snd('betul');if(window.FX)FX.stars(an,8);render()};
+ document.getElementById('tk').onclick=()=>{S.teka=!S.teka;S.buka=true;render()};
+}
+render();
+</script>
+
+<script src="../../teras/fx.js"></script>
+<script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button()}</script>
+<script id="nozoomjs">(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
+</body>
+</html>
