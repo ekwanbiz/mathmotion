@@ -110,7 +110,7 @@ function showInfo(){
  const T=terms().slice(0,S.n).map((v,i)=>hid(i+1)?'?':v);
  let h=`<b class="t">Jujukan: ${T.join(', ')}${S.n<NMAX?', …':''}</b>`;
  h+=`<div class="row"><span>Pola: <b style="color:var(--pu)">${hid(S.n)?'cuba teka dahulu':S.n>1?R().kata:'tekan Lompat untuk lihat'}</b></span></div>`;
- h+=`<div class="tip">${S.teka&&!S.buka?'Minta murid teka nombor seterusnya, kemudian tekan <b>Tunjuk jawapan</b>.':'Pilih peraturan dan nombor mula, kemudian tekan <b>Lompat</b>.'}</div>`;
+ h+=`<div class="tip">${S.teka&&!S.buka?'Minta murid teka nombor seterusnya, kemudian tekan <b>Tunjuk jawapan</b>.':'Pilih peraturan, kemudian tekan <b>Lompat</b>.'}</div>`;
  info.innerHTML=h}
 function render(){draw();showInfo();setCtrl()}
 function jump(){
@@ -123,13 +123,10 @@ function reset(){if(S.anim){cancelAnimationFrame(S.anim);S.anim=null}S.n=1;S.buk
 function setCtrl(){
  const r=R(),ask=S.teka&&!S.buka;
  ctrl.innerHTML=Object.keys(RULE).map(k=>`<button class="chip ${S.r===k?'on':''}" data-r="${k}">${RULE[k].t}</button>`).join('')+
-  `<div class="step"><button id="mn" aria-label="Kurangkan nombor mula">−</button><b style="flex:1">Mula: ${S.a}</b><button id="pl" aria-label="Tambah nombor mula">+</button></div>`+
   (ask?`<button class="big" id="ans" style="grid-column:1/-1">Tunjuk jawapan</button>`:
   `<button class="big" id="jp" ${S.n>=NMAX||S.anim?'disabled':''}>Lompat ▶</button><button class="big alt" id="rs">Ulang</button>`)+
   `<button class="big ${S.teka?'':'alt'}" id="tk" style="grid-column:1/-1">${S.teka?'Mod teka: HIDUP':'Mod teka: sorok nombor baharu'}</button>`;
  ctrl.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.r=b.dataset.r;S.a=RULE[S.r].s;reset()});
- document.getElementById('mn').onclick=()=>{if(S.a-r.st>=r.min){S.a-=r.st;snd('ketik');reset()}};
- document.getElementById('pl').onclick=()=>{if(S.a+r.st<=r.max){S.a+=r.st;snd('ketik');reset()}};
  const jp=document.getElementById('jp');if(jp)jp.onclick=jump;
  const rs=document.getElementById('rs');if(rs)rs.onclick=reset;
  const an=document.getElementById('ans');if(an)an.onclick=()=>{S.buka=true;snd('betul');if(window.FX)FX.stars(an,8);render()};
