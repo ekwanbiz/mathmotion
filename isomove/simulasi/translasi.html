@@ -125,6 +125,7 @@ input[type=range]{accent-color:var(--accent)}.note{background:var(--bg);border:1
 </style>
 <style>.inframe #backbtn{display:none}</style>
 <script>if(window.top!==window.self)document.documentElement.classList.add('inframe');</script>
+<link rel="stylesheet" href="../../teras/hp.css">
 </head>
 <body>
 <main class="wrap">
@@ -166,5 +167,6 @@ E('play').onclick=function(){if(!valid)return;if(playing){stop();draw();return}i
 <script>(function(){var b=document.getElementById('backbtn');b.addEventListener('click',function(e){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(x){}})})();</script>
 <script src="../../teras/fx.js"></script>
 <script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button();FX.watchSim('status',document.querySelector('.canvasbox'))}</script>
+<script src="../../teras/hp.js"></script>
 </body>
 </html>

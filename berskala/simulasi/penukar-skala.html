@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 </style>
 <style id="infofix">@media(max-width:899px),(max-aspect-ratio:4/3){.info{height:178px;overflow:auto}}@media(max-height:620px){.info{height:138px}}</style>
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<link rel="stylesheet" href="../../teras/hp.css">
 </head>
 <body>
 <div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#8F9BFF;color:#10133a;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #8f9bff44">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
@@ -68,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   </div>
   <span id="sndslot" style="display:flex"></span>
  </div>
- <div class="stage" id="stage"><svg id="svg" viewBox="0 0 500 360" aria-label="Kertas grid dengan lukisan berskala"></svg></div>
+ <div class="stage" id="stage"><svg data-hp-txt="1.3" id="svg" viewBox="0 0 500 360" aria-label="Kertas grid dengan lukisan berskala"></svg></div>
  <div class="info" id="info" aria-live="polite"></div>
  <div class="ctrl" id="ctrl"></div>
 </div>
@@ -179,5 +180,6 @@ setCtrl();render();
 <script src="../../teras/fx.js"></script>
 <script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button()}</script>
 <script id="nozoomjs">(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
+<script src="../../teras/hp.js"></script>
 </body>
 </html>

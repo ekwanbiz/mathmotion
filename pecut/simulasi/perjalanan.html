@@ -46,12 +46,13 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .line label{min-width:80px}.seg button{font-size:13.5px}@media(max-height:700px){.seg button{padding:7px 2px}.big{padding:10px 4px}.info .f2{font-size:13px}}
 </style>
 <style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<link rel="stylesheet" href="../../teras/hp.css">
 </head>
 <body>
 <div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#4FD1FF;color:#04263a;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #4FD1FF44">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
  <div class="modes" role="tablist" id="ssel"></div>
- <div class="stage" id="stage"><svg id="svg" aria-label="Peta perjalanan"></svg></div>
+ <div class="stage" id="stage"><svg data-hp-txt="1.3" id="svg" aria-label="Peta perjalanan"></svg></div>
  <div class="info" id="info" aria-live="polite"></div>
  <div class="ctrl">
   <div class="line"><label>Rehat di B</label><div class="seg" id="rsel"></div></div>
@@ -100,5 +101,6 @@ go.onclick=run;document.getElementById('rs').onclick=reset;
 new ResizeObserver(()=>draw()).observe(stage);draw();showInfo();
 </script>
 <script id="nozoomjs">(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
+<script src="../../teras/hp.js"></script>
 </body>
 </html>

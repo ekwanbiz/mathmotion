@@ -30,13 +30,14 @@ input[type=range]{width:100%;height:30px;accent-color:var(--c1);margin:0}
 .w{color:var(--mu);font-size:14px}.w b{color:var(--tx)}
 @media (max-width:760px){.main{grid-template-columns:1fr;grid-template-rows:minmax(150px,1fr) auto}.side{overflow:visible}.card{padding:7px 11px;font-size:13px}.big{font-size:19px}.top h1{font-size:16px}label{font-size:13px;margin:1px 0 0}input[type=range]{height:24px}.chips button{min-height:30px;padding:4px 9px;font-size:13px}.w{font-size:12.5px}}
 </style>
+<link rel="stylesheet" href="../../teras/hp.css">
 </head>
 <body>
 <div id="backAL" style="padding:calc(10px + env(safe-area-inset-top)) 12px 0;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#38BDF8;color:#0B1220;border-radius:14px;padding:9px 18px;font:900 16px Inter,system-ui,sans-serif;text-decoration:none">&#8592; Kembali</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
 <div class="wrap">
 <div class="top"><h1>Premium Insurans Hayat</h1><span id="sndslot" style="display:flex"></span></div>
 <div class="main">
-<div class="stage"><svg id="sv" viewBox="0 0 600 400" aria-label="Graf bar kadar premium mengikut umur"></svg></div>
+<div class="stage"><svg data-hp-txt="1.3" id="sv" viewBox="0 0 600 400" aria-label="Graf bar kadar premium mengikut umur"></svg></div>
 <div class="side">
 <div class="card"><div class="chips" id="jc"><button data-j="0">Lelaki</button><button data-j="1">Perempuan</button></div>
 <div class="chips" id="rc"><button data-r="0">Bukan perokok</button><button data-r="1">Perokok</button></div>
@@ -80,4 +81,5 @@ draw();
 </script>
 <script src="../../teras/fx.js"></script>
 <script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button()}</script>
+<script src="../../teras/hp.js"></script>
 </body></html>
