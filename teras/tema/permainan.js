@@ -31,14 +31,14 @@
     ${[0, 1, 2, 3, 4].map(i => lubang(76 + i * 32, 32, (i % 3) + 2, '#F8FAFC') + lubang(76 + i * 32, 60, ((i + 1) % 3) + 2, '#FDE68A')).join('')}</svg>`;
 
   (window.TM_PEK = window.TM_PEK || []).push({
-    id: 'permainan', ms: 'Permainan', en: 'Games', b: 'd',
-    bg: 'radial-gradient(900px 520px at 85% 5%,#2B3F8F 0%,transparent 65%),linear-gradient(160deg,#16224F 0%,#101A3D 60%,#0C1431 100%)',
-    p: { bg: '#121D45', surf: '#1B2858', nav: '#16224D', bd: '#33457F', tx: '#F1F4FF', mu: '#AAB5DA', grid: '#1F2D60', dim: '#3B4E8C', mu2: '#7F8CBA', mu3: '#D2D9F2' },
-    latar: 'radial-gradient(900px 520px at 85% 5%,rgba(59,91,219,.45) 0%,transparent 65%),radial-gradient(700px 420px at 5% 95%,rgba(244,63,94,.16) 0%,transparent 70%),linear-gradient(160deg,#16224F 0%,#101A3D 60%,#0C1431 100%)',
+    id: 'permainan', ms: 'Permainan', en: 'Games', b: 'l',
+    bg: 'linear-gradient(45deg,#F6E7CC 25%,transparent 25%,transparent 75%,#F6E7CC 75%) 0 0/36px 36px,linear-gradient(45deg,#F6E7CC 25%,transparent 25%,transparent 75%,#F6E7CC 75%) 18px 18px/36px 36px,#FFF8EC',
+    p: { bg: '#FFF8EC', surf: '#FFFFFF', nav: '#FFFDF8', bd: '#EADBC1', tx: '#2B2118', mu: '#6F5E4C', grid: '#F4E8D4', dim: '#E3D2B6', mu2: '#8A7864', mu3: '#4A3D30' },
+    latar: 'radial-gradient(700px 420px at 92% 0%,rgba(251,191,36,.18) 0%,transparent 65%),radial-gradient(640px 400px at 0% 100%,rgba(244,63,94,.10) 0%,transparent 70%),repeating-conic-gradient(#FBF0DC 0% 25%,#FFF8EC 0% 50%) 0 0/64px 64px',
     lapis: '<div class="pmkonf"></div>',
-    css: `.pmkonf{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(3px 3px at 30px 40px,#F43F5E 50%,transparent 55%),radial-gradient(3px 3px at 150px 90px,#FBBF24 50%,transparent 55%),radial-gradient(2.5px 2.5px at 250px 30px,#38BDF8 50%,transparent 55%),radial-gradient(3px 3px at 90px 170px,#22C55E 50%,transparent 55%),radial-gradient(2.5px 2.5px at 210px 200px,#A78BFA 50%,transparent 55%);background-size:300px 240px}
-& .stage .sl-kick{color:#FBBF24}
-& .stage .sl-title{text-shadow:0 3px 0 rgba(0,0,0,.25)}
+    css: `.pmkonf{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(3px 3px at 30px 40px,#F43F5E 50%,transparent 55%),radial-gradient(3px 3px at 150px 90px,#FBBF24 50%,transparent 55%),radial-gradient(2.5px 2.5px at 250px 30px,#38BDF8 50%,transparent 55%),radial-gradient(3px 3px at 90px 170px,#22C55E 50%,transparent 55%),radial-gradient(2.5px 2.5px at 210px 200px,#A78BFA 50%,transparent 55%);background-size:300px 240px;opacity:.35}
+& .stage .sl-kick{color:#D97706}
+& .tbart>svg{filter:drop-shadow(0 6px 10px rgba(120,80,30,.18))}
 & .stage .sl-text>*{animation:pmMasuk .45s cubic-bezier(.2,.9,.3,1.25) both}
 & .stage .sl-fig{animation:pmMasuk .6s cubic-bezier(.2,.9,.3,1.25) .12s both}
 @keyframes pmMasuk{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}`,
