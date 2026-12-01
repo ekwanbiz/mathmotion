@@ -1,0 +1,373 @@
+Mata yang dijaringkan oleh dua orang pemain bola keranjang dalam 5 perlawanan ditunjukkan di bawah.<br>Pemain P: ${kcL(A)}<br>Pemain Q: ${kcL(Bp)}<br>(a) Hitung min dan median bagi setiap pemain. (b) Jurulatih ingin memilih pemain yang lebih konsisten menjaringkan mata yang tinggi. Pemain manakah patut dipilih? Wajarkan.	The points scored by two basketball players in 5 matches are shown below.<br>Player P: ${kcL(A)}<br>Player Q: ${kcL(Bp)}<br>(a) Calculate the mean and median for each player. (b) The coach wants to choose the player who more consistently scores high points. Which player should be chosen? Justify.
+Plot titik di bawah menunjukkan markah kuiz ${dd.length} orang murid. Seorang murid lagi mengambil kuiz itu dan min markah semua murid menjadi ${M2}. (a) Cari mod dan median bagi ${dd.length} orang murid itu. (b) Berapakah markah murid yang baharu?	The dot plot below shows the quiz marks of ${dd.length} pupils. Another pupil takes the quiz and the mean mark of all the pupils becomes ${M2}. (a) Find the mode and median of the ${dd.length} pupils. (b) What is the mark of the new pupil?
+Histogram di bawah menunjukkan masa, dalam minit, yang diambil oleh sekumpulan murid untuk menyiapkan satu tugasan. (a) Nyatakan kelas mod. (b) Hitung min masa. (c) Berapakah peratus murid yang mengambil masa sekurang-kurangnya ${lim} minit?	The histogram below shows the time, in minutes, taken by a group of pupils to complete a task. (a) State the modal class. (b) Calculate the mean time. (c) What percentage of the pupils took at least ${lim} minutes?
+Mod, median dan min bagi suatu set data masing-masing ialah ${kcN(s.mo)}, ${kcN(s.me)} dan ${kcN(s.mn)}. Setiap nilai dalam set data itu didarab ${A} dan kemudian ditolak ${Bv}. Cari mod, median dan min yang baharu.	The mode, median and mean of a set of data are ${kcN(s.mo)}, ${kcN(s.me)} and ${kcN(s.mn)} respectively. Each value in the set of data is multiplied by ${A} and then subtracted by ${Bv}. Find the new mode, median and mean.
+Min markah ${na} orang murid Kelas Bestari ialah ${ma}. Min markah murid Kelas Cemerlang ialah ${mb}. Apabila kedua-dua kelas digabungkan, min markah menjadi ${M}. Berapakah bilangan murid Kelas Cemerlang?	The mean mark of ${na} pupils of Class Bestari is ${ma}. The mean mark of the pupils of Class Cemerlang is ${mb}. When both classes are combined, the mean mark becomes ${M}. How many pupils are there in Class Cemerlang?
+(a) P: min ${kcN(kcMean(A))}, median ${kcN(kcMed(A))}; Q: min ${kcN(kcMean(Bp))}, median ${kcN(kcMed(Bp))} (b) Pemain P, kerana min Q dipengaruhi nilai ekstrem ${Math.max(...Bp)}; median P lebih tinggi.	(a) P: mean ${kcN(kcMean(A))}, median ${kcN(kcMed(A))}; Q: mean ${kcN(kcMean(Bp))}, median ${kcN(kcMed(Bp))} (b) Player P, because the mean of Q is affected by the extreme value ${Math.max(...Bp)}; the median of P is higher.
+Mod, median dan min markah suatu kuiz ialah ${mo}, ${me} dan ${mn}. Guru mendarab setiap markah dengan ${k} untuk menukarnya kepada markah peperiksaan. Cari mod, median dan min markah yang baharu.	The mode, median and mean of the marks of a quiz are ${mo}, ${me} and ${mn}. The teacher multiplies each mark by ${k} to change it into an examination mark. Find the new mode, median and mean of the marks.
+Mod, median dan min jisim beberapa karung baja ialah ${mo} kg, ${me} kg dan ${mn} kg. Setiap karung dibahagi sama rata kepada ${k} beg kecil. Cari mod, median dan min jisim sebuah beg kecil.	The mode, median and mean of the masses of several sacks of fertiliser are ${mo} kg, ${me} kg and ${mn} kg. Each sack is divided equally into ${k} small bags. Find the mode, median and mean of the mass of a small bag.
+Mod, median dan min harga beberapa jenis buku ialah RM${mo}, RM${me} dan RM${mn}. Semasa jualan murah, harga setiap buku dikurangkan RM${k}. Cari mod, median dan min harga yang baharu.	The mode, median and mean of the prices of several types of books are RM${mo}, RM${me} and RM${mn}. During a sale, the price of each book is reduced by RM${k}. Find the new mode, median and mean of the prices.
+Min markah ${n} ujian Daniel ialah ${m}. Dia berharap min ${n + 1} ujian menjadi ${T}. Markah maksimum setiap ujian ialah 100. Adakah harapan Daniel boleh dicapai? Tunjukkan pengiraan.	The mean mark of Daniel's ${n} tests is ${m}. He hopes the mean of ${n + 1} tests will become ${T}. The maximum mark of each test is 100. Can Daniel's hope be achieved? Show your calculations.
+Masa, dalam minit, beberapa orang murid berjalan ke sekolah ialah ${L}. Seorang murid lagi mengambil masa ${X} minit. Bandingkan min dan median sebelum dan selepas data ${X} ditambah.	The times, in minutes, taken by several pupils to walk to school are ${L}. Another pupil takes ${X} minutes. Compare the mean and median before and after the data ${X} is added.
+Sebuah pasukan bola keranjang menjaringkan min ${m} mata dalam ${n} perlawanan. Berapakah mata yang perlu dijaringkan dalam perlawanan seterusnya supaya min menjadi ${T} mata?	A basketball team scored a mean of ${m} points in ${n} matches. How many points need to be scored in the next match so that the mean becomes ${T} points?
+Min markah ${na} orang murid ialah ${ma} dan min markah ${nb} orang murid lain ialah ${mb}. ${N} berkata min markah semua murid ialah ${kcN((ma + mb) / 2)}. Adakah ${N} betul?	The mean mark of ${na} pupils is ${ma} and the mean mark of ${nb} other pupils is ${mb}. ${N} says the mean mark of all the pupils is ${kcN((ma + mb) / 2)}. Is ${N} correct?
+Kelas-kelas dalam suatu jadual ialah ${kcKel(a, b)}, ${kcKel(a + w, b + w)}, ${kcKel(a + 2 * w, b + 2 * w)}. Nyatakan saiz selang kelas dan titik tengah kelas ${kcKel(a, b)}.	The classes in a table are ${kcKel(a, b)}, ${kcKel(a + w, b + w)}, ${kcKel(a + 2 * w, b + 2 * w)}. State the size of the class interval and the midpoint of the class ${kcKel(a, b)}.
+Data berikut menunjukkan ${nm} ${who}.<br>${L}<br>Dengan menggunakan kelas ${kcDan(cls.map(c => kcKel(c[0], c[1])))}, bina jadual kekerapan. Nyatakan kekerapan setiap kelas.	The data below show the ${nm} of ${who}.<br>${L}<br>By using the classes ${kcDan(cls.map(c => kcKel(c[0], c[1])))}, construct a frequency table. State the frequency of each class.
+Jadual di bawah menunjukkan jisim, dalam kg, murid dalam Kumpulan A dan Kumpulan B. Hitung min jisim setiap kumpulan. Kumpulan manakah mempunyai min jisim yang lebih tinggi?	The table below shows the masses, in kg, of the pupils in Group A and Group B. Calculate the mean mass of each group. Which group has the higher mean mass?
+Harga, dalam RM ribu, beberapa buah rumah di sebuah taman ialah ${L}. Sukatan manakah, min atau median, lebih sesuai untuk mewakili harga rumah itu? Tunjukkan pengiraan.	The prices, in RM thousand, of several houses in a housing estate are ${L}. Which measure, the mean or the median, is more suitable to represent the house prices? Show your calculations.
+Mod, median dan min markah suatu kuiz ialah ${mo}, ${me} dan ${mn}. Guru memberi bonus ${k} markah kepada setiap murid. Cari mod, median dan min markah yang baharu.	The mode, median and mean of the marks of a quiz are ${mo}, ${me} and ${mn}. The teacher gives a bonus of ${k} marks to each pupil. Find the new mode, median and mean of the marks.
+Min umur ${n} orang ahli sebuah kelab ialah ${m} tahun. Seorang ahli berhenti dan min umur ahli yang tinggal menjadi ${m2} tahun. Berapakah umur ahli yang berhenti?	The mean age of ${n} members of a club is ${m} years. One member leaves and the mean age of the remaining members becomes ${m2} years. What is the age of the member who left?
+Sekumpulan ${na} orang lelaki mempunyai min jisim ${ma} kg dan sekumpulan ${nb} orang perempuan mempunyai min jisim ${mb} kg. Hitung min jisim semua orang itu.	A group of ${na} boys has a mean mass of ${ma} kg and a group of ${nb} girls has a mean mass of ${mb} kg. Calculate the mean mass of all of them.
+Min markah ${na} orang murid Kelas A ialah ${ma} dan min markah ${nb} orang murid Kelas B ialah ${mb}. Cari min markah bagi semua murid dalam kedua-dua kelas.	The mean mark of ${na} pupils of Class A is ${ma} and the mean mark of ${nb} pupils of Class B is ${mb}. Find the mean mark of all the pupils in both classes.
+Data berikut menunjukkan gaji harian${u} beberapa orang pekerja: ${L}. Hitung min dan median. Sukatan manakah lebih sesuai untuk mewakili data itu? Wajarkan.	The data below show the daily wages${u} of several workers: ${L}. Calculate the mean and median. Which measure is more suitable to represent the data? Justify.
+Suatu set data mempunyai mod ${mo}, median ${me} dan min ${mn}. Setiap nilai ${opTxt}. ${N} berkata mod, median dan min tidak berubah. Adakah ${N} betul?	A set of data has a mode of ${mo}, a median of ${me} and a mean of ${mn}. Each value is ${opTxt}. ${N} says the mode, median and mean do not change. Is ${N} correct?
+Min markah ${n} ujian seorang murid ialah ${m}. Berapakah markah yang perlu diperolehnya dalam ujian ke-${n + 1} supaya min ${n + 1} ujian menjadi ${T}?	The mean mark of ${n} tests of a pupil is ${m}. What mark does he need to obtain in test ${n + 1} so that the mean of the ${n + 1} tests becomes ${T}?
+Mod, median dan min bagi suatu set data masing-masing ialah ${mo}, ${me} dan ${mn}. Jika setiap nilai ${opTxt}, cari mod, median dan min yang baharu.	The mode, median and mean of a set of data are ${mo}, ${me} and ${mn} respectively. If each value is ${opTxt}, find the new mode, median and mean.
+Min markah ${n} orang murid dikira sebagai ${m}. Kemudian, didapati satu markah ${a} telah tersalah catat sebagai ${b}. Cari min markah yang betul.	The mean mark of ${n} pupils was calculated as ${m}. Later, it was found that a mark of ${a} had been wrongly recorded as ${b}. Find the correct mean mark.
+Kumpulkan data berikut ke dalam kelas ${kcDan(cls.map(c => kcKel(c[0], c[1])))}, kemudian nyatakan kekerapan setiap kelas dan kelas mod.<br>${L}	Group the following data into the classes ${kcDan(cls.map(c => kcKel(c[0], c[1])))}, then state the frequency of each class and the modal class.<br>${L}
+Setiap nilai dalam suatu set data ${opTxt}. Sebelum itu, mod = ${mo}, median = ${me} dan min = ${mn}. Tentukan mod, median dan min yang baharu.	Each value in a set of data is ${opTxt}. Before that, mode = ${mo}, median = ${me} and mean = ${mn}. Determine the new mode, median and mean.
+Data: ${L}. Nilai ${X} ditambah ke dalam set data itu. Hitung min dan median sebelum dan selepas ${X} ditambah. Sukatan manakah lebih terjejas?	Data: ${L}. The value ${X} is added to the set of data. Calculate the mean and median before and after ${X} is added. Which measure is more affected?
+Min jualan sebuah gerai bagi ${n} hari ialah RM${m}. Berapakah jualan pada hari ke-${n + 1} supaya min jualan ${n + 1} hari itu menjadi RM${T}?	The mean sales of a stall for ${n} days is RM${m}. What are the sales on day ${n + 1} so that the mean sales for the ${n + 1} days become RM${T}?
+Jadual kekerapan di bawah menunjukkan bilangan buku yang dibaca oleh sekumpulan murid. Diberi min bilangan buku ialah ${kcN(m)}, cari nilai p.	The frequency table below shows the number of books read by a group of pupils. Given the mean number of books is ${kcN(m)}, find the value of p.
+Suatu set data mempunyai mod ${mo}, median ${me} dan min ${mn}. Setiap nilai data itu ${opTxt}. Nyatakan mod, median dan min yang baharu.	A set of data has a mode of ${mo}, a median of ${me} and a mean of ${mn}. Each data value is ${opTxt}. State the new mode, median and mean.
+Min bagi ${n} nombor ialah ${m}. Apabila satu nombor dikeluarkan, min bagi nombor yang tinggal ialah ${m2}. Cari nombor yang dikeluarkan.	The mean of ${n} numbers is ${m}. When one number is removed, the mean of the remaining numbers is ${m2}. Find the number removed.
+Min bagi ${n1} nombor ialah ${m1}. Apabila dua nombor, ${p} dan y, ditambah, min bagi ${n1 + 2} nombor itu menjadi ${M1}. Cari nilai y.	The mean of ${n1} numbers is ${m1}. When two numbers, ${p} and y, are added, the mean of the ${n1 + 2} numbers becomes ${M1}. Find the value of y.
+Min markah ${n} orang murid ialah ${m}. Seorang murid baharu dengan markah ${x} menyertai kumpulan itu. Hitung min markah yang baharu.	The mean mark of ${n} pupils is ${m}. A new pupil with a mark of ${x} joins the group. Calculate the new mean mark.
+Min skor ${n} orang pemain ialah ${m}. Selepas skor seorang pemain dibatalkan, min skor menjadi ${m2}. Berapakah skor yang dibatalkan?	The mean score of ${n} players is ${m}. After the score of one player is cancelled, the mean score becomes ${m2}. What is the score cancelled?
+Buat gundalan bagi data berikut menggunakan kelas ${kcDan(cls.map(c => kcKel(c[0], c[1])))}. Berapakah kekerapan setiap kelas?<br>${L}	Tally the following data using the classes ${kcDan(cls.map(c => kcKel(c[0], c[1])))}. What is the frequency of each class?<br>${L}
+Bagi set data ${L}, cari min dan median. Seterusnya, pilih sukatan yang lebih sesuai untuk mewakili data itu dan beri sebab.	For the set of data ${L}, find the mean and median. Then, choose the more suitable measure to represent the data and give a reason.
+Min jisim ${n} buah kotak buku ialah ${m} kg. Sebuah kotak lagi berjisim ${x} kg ditambah. Berapakah min jisim yang baharu?	The mean mass of ${n} boxes of books is ${m} kg. Another box with a mass of ${x} kg is added. What is the new mean mass?
+Set data ${L} ditambah satu nilai ekstrem, ${X}. Cari min dan median yang baharu, dan nyatakan sukatan yang lebih terjejas.	An extreme value, ${X}, is added to the set of data ${L}. Find the new mean and median, and state the measure that is more affected.
+Min jisim ${n} bungkus beras ialah ${m} kg. Jisim ${n - 1} bungkus ialah ${Lk} kg. Berapakah jisim bungkus yang terakhir?	The mean mass of ${n} packets of rice is ${m} kg. The masses of ${n - 1} packets are ${Lk} kg. What is the mass of the last packet?
+Gaji bulanan 8 orang pekerja sebuah syarikat, termasuk gaji pengurus yang jauh lebih tinggi daripada pekerja lain.	The monthly salaries of 8 workers of a company, including the salary of the manager which is much higher than the other workers.
+Bilangan pengunjung harian sebuah muzium dalam sebulan, termasuk satu hari cuti umum yang sangat ramai pengunjung.	The number of daily visitors to a museum in a month, including one public holiday with very many visitors.
+Apabila setiap nilai ditambah atau ditolak nombor yang sama, mod, median dan min juga berubah dengan nombor itu.	When each value is added or subtracted by the same number, the mode, median and mean also change by that number.
+${X} jauh lebih besar daripada nilai lain (nilai ekstrem), menyebabkan min lebih besar daripada kebanyakan data.	${X} is much larger than the other values (an extreme value), making the mean larger than most of the data.
+Median suatu set data ialah ${md}. Setiap nilai ${mul ? 'didarab' : 'dibahagi'} ${k}. Apakah median yang baharu?	The median of a set of data is ${md}. Each value is ${mul ? 'multiplied by' : 'divided by'} ${k}. What is the new median?
+Jadual kekerapan di bawah menunjukkan markah sekumpulan murid. Diberi min markah ialah ${kcN(m)}, cari nilai p.	The frequency table below shows the marks of a group of pupils. Given the mean mark is ${kcN(m)}, find the value of p.
+Median sesuai untuk mewakili harga rumah di suatu kawasan yang mempunyai beberapa rumah yang sangat mahal.	The median is suitable to represent the house prices in an area that has a few very expensive houses.
+Data asal: ${L}. Setiap nilai ${opTxt}. Tanpa menyenaraikan data baharu, cari min dan median yang baharu.	Original data: ${L}. Each value is ${opTxt}. Without listing the new data, find the new mean and median.
+Dalam suatu jadual kekerapan ${nm}, salah satu kelas ialah ${kcKel(a, b)}. Hitung titik tengah kelas itu.	In a frequency table of ${nm}, one of the classes is ${kcKel(a, b)}. Calculate the midpoint of the class.
+Min suatu set data ialah ${m}. Setiap nilai ${add ? 'ditambah' : 'ditolak'} ${k}. Apakah min yang baharu?	The mean of a set of data is ${m}. Each value is ${add ? 'added by' : 'subtracted by'} ${k}. What is the new mean?
+Seorang guru ingin mewakili markah ujian 30 orang murid. Markah antara 45 hingga 85 tanpa nilai ekstrem.	A teacher wants to represent the test marks of 30 pupils. The marks are between 45 and 85 with no extreme value.
+${N} berkata median bagi data ${L} ialah ${wrong}, iaitu nilai di tengah senarai itu. Adakah ${N} betul?	${N} says the median of the data ${L} is ${wrong}, which is the value in the middle of the list. Is ${N} correct?
+Gaji harian (RM) 6 orang pekerja ditunjukkan. Sukatan manakah paling sesuai untuk mewakili gaji mereka?	The daily wages (RM) of 6 workers are shown. Which measure is the most suitable to represent their wages?
+Min bagi set data ${terms.join(', ')} ialah ${M}. Cari nilai x, kemudian tentukan median set data itu.	The mean of the set of data ${terms.join(', ')} is ${M}. Find the value of x, then determine the median of the set of data.
+Kira kekerapan setiap nilai: ${kcSort([...c.keys()]).map(k => `${kcN(k)} (${c.get(k)})`).join(', ')}	Count the frequency of each value: ${kcSort([...c.keys()]).map(k => `${kcN(k)} (${c.get(k)})`).join(', ')}
+Q: min = ${kcSum(Bp)} ÷ 5 = ${kcN(kcMean(Bp))}; susun ${kcL(kcSort(Bp))}, median = ${kcN(kcMed(Bp))}	Q: mean = ${kcSum(Bp)} ÷ 5 = ${kcN(kcMean(Bp))}; arranged ${kcL(kcSort(Bp))}, median = ${kcN(kcMed(Bp))}
+Masa larian 10 orang peserta, dengan seorang peserta tercedera dan mengambil masa yang sangat lama.	The running times of 10 participants, with one injured participant taking a very long time.
+${N} membahagikan hasil tambah dengan ${n - 1}. Sepatutnya bahagi dengan bilangan data, iaitu ${n}.	${N} divided the sum by ${n - 1}. It should be divided by the number of data, which is ${n}.
+${N} berkata mod bagi data ${L} ialah ${mc} kerana nilai mod muncul ${mc} kali. Adakah ${N} betul?	${N} says the mode of the data ${L} is ${mc} because the mode appears ${mc} times. Is ${N} correct?
+Nilai ${Math.max(...d) * 8} ditambah ke dalam set data ini. Sukatan manakah paling banyak berubah?	The value ${Math.max(...d) * 8} is added to this set of data. Which measure changes the most?
+Jadual kekerapan di bawah menunjukkan ${x.toLowerCase()} bagi sekumpulan murid. Tentukan median.	The frequency table below shows the ${x.toLowerCase()} of a group of pupils. Determine the median.
+${sc} Sukatan kecenderungan memusat manakah yang paling sesuai digunakan? Wajarkan jawapan anda.	${sc} Which measure of central tendency is the most suitable to use? Justify your answer.
+P: min = ${kcSum(A)} ÷ 5 = ${kcN(kcMean(A))}; susun ${kcL(kcSort(A))}, median = ${kcN(kcMed(A))}	P: mean = ${kcSum(A)} ÷ 5 = ${kcN(kcMean(A))}; arranged ${kcL(kcSort(A))}, median = ${kcN(kcMed(A))}
+${sc} ${N} berkata ${wrongM.toLowerCase()} ialah sukatan yang paling sesuai. Adakah ${N} betul?	${sc} ${N} says the ${wrongM.toLowerCase()} is the most suitable measure. Is ${N} correct?
+Tambah nombor yang sama kepada setiap nilai: mod, median dan min bertambah dengan nombor itu.	Add the same number to each value: the mode, median and mean increase by that number.
+Jadual kekerapan di bawah menunjukkan ${x.toLowerCase()} bagi sekumpulan murid. Nyatakan mod.	The frequency table below shows the ${x.toLowerCase()} of a group of pupils. State the mode.
+Min bagi ${n} nombor ialah ${m}. Nombor ${x} ditambah ke dalam set itu. Cari min yang baharu.	The mean of ${n} numbers is ${m}. The number ${x} is added to the set. Find the new mean.
+${kcN(Math.max(gA.mean, gB.mean))} > ${kcN(Math.min(gA.mean, gB.mean))}, maka Kumpulan ${hi}.	${kcN(Math.max(gA.mean, gB.mean))} > ${kcN(Math.min(gA.mean, gB.mean))}, so Group ${hi}.
+${N} berkata titik tengah bagi kelas ${kcKel(a, b)} ialah ${kcN(b - a)}. Adakah ${N} betul?	${N} says the midpoint of the class ${kcKel(a, b)} is ${kcN(b - a)}. Is ${N} correct?
+${mf} ialah kekerapan tertinggi. Kelas mod ialah selang kelas yang mempunyai kekerapan itu.	${mf} is the highest frequency. The modal class is the class interval that has that frequency.
+Min = ${kcN(mn)}, median = ${kcN(md)}. Median lebih sesuai kerana ${X} ialah nilai ekstrem.	Mean = ${kcN(mn)}, median = ${kcN(md)}. The median is more suitable because ${X} is an extreme value.
+Q mempunyai nilai ekstrem ${Math.max(...Bp)}, jadi median lebih sesuai untuk membandingkan.	Q has an extreme value of ${Math.max(...Bp)}, so the median is more suitable for comparing.
+Jadual kekerapan di bawah menunjukkan ${x.toLowerCase()} bagi sekumpulan murid. Cari min.	The frequency table below shows the ${x.toLowerCase()} of a group of pupils. Find the mean.
+Harga rumah di sebuah taman perumahan yang mempunyai beberapa banglo yang sangat mahal.	The house prices in a housing estate that has a few very expensive bungalows.
+Plot titik di bawah menunjukkan suatu data bagi beberapa ${who}. Cari ${what} data itu.	The dot plot below shows data for a number of ${who}. Find the ${what} of the data.
+Dengan menggunakan titik tengah setiap kelas, cari min bagi data dalam jadual di bawah.	By using the midpoint of each class, find the mean of the data in the table below.
+Nilai yang mempunyai kekerapan ${mf} ialah ${kcModTxt(mo)}, maka mod = ${kcModTxt(mo)}.	The value with a frequency of ${mf} is ${kcModTxt(mo)}, so mode = ${kcModTxt(mo)}.
+Setiap ● dalam plot titik di bawah mewakili satu ${who}. Apakah ${what} bagi data itu?	Each ● in the dot plot below represents one of the ${who}. What is the ${what} of the data?
+${N} berkata kelas mod bagi data dalam jadual di bawah ialah ${mf}. Adakah ${N} betul?	${N} says the modal class of the data in the table below is ${mf}. Is ${N} correct?
+Plot batang-dan-daun di bawah menunjukkan markah ujian sekumpulan murid. Cari ${what}.	The stem-and-leaf plot below shows the test marks of a group of pupils. Find the ${what}.
+Min ${n} ujian ialah ${m}. Berapakah markah ujian ke-${n + 1} supaya min menjadi ${T}?	The mean of ${n} tests is ${m}. What mark is needed in test ${n + 1} so that the mean becomes ${T}?
+Jika setiap nilai dalam suatu set data ditambah 5, min set data itu juga bertambah 5.	If each value in a set of data is added by 5, the mean of the set of data also increases by 5.
+Histogram di bawah mewakili data bagi beberapa ${who}. Kelas manakah ialah kelas mod?	The histogram below represents data for a number of ${who}. Which class is the modal class?
+Bilangan murid dalam dua kumpulan tidak sama, jadi min gabungan bukan purata dua min.	The numbers of pupils in the two groups are not the same, so the combined mean is not the average of the two means.
+Jika setiap nilai dalam suatu set data didarab 2, median set data itu tidak berubah.	If each value in a set of data is multiplied by 2, the median of the set of data does not change.
+Suhu harian sebuah bandar selama seminggu: 30°C, 31°C, 29°C, 32°C, 30°C, 31°C, 30°C.	The daily temperatures of a town for a week: 30°C, 31°C, 29°C, 32°C, 30°C, 31°C, 30°C.
+${N} menolak had bawah daripada had atas. Titik tengah = (had bawah + had atas) ÷ 2.	${N} subtracted the lower limit from the upper limit. Midpoint = (lower limit + upper limit) ÷ 2.
+Min A = ${kcN(gA.mean)} kg, min B = ${kcN(gB.mean)} kg. Kumpulan ${hi} lebih tinggi.	Mean of A = ${kcN(gA.mean)} kg, mean of B = ${kcN(gB.mean)} kg. Group ${hi} is higher.
+Selang kelas dalam jadual kekerapan boleh bertindih, contohnya 10 – 20 dan 20 – 30.	The class intervals in a frequency table can overlap, for example 10 – 20 and 20 – 30.
+${mf} ialah kekerapan tertinggi. Mod ialah nilai data yang mempunyai kekerapan itu.	${mf} is the highest frequency. The mode is the data value that has that frequency.
+Berdasarkan jadual kekerapan di bawah, lengkapkan: Min = Σfx ÷ Σf = ___ ÷ ___ = ___	Based on the frequency table below, complete: Mean = Σfx ÷ Σf = ___ ÷ ___ = ___
+saiz baju ialah data kategori dan pemilik ingin tahu saiz yang paling kerap dibeli	shirt size is categorical data and the owner wants to know the size bought most often
+Jadual kekerapan di bawah menunjukkan ${nm} sekumpulan ${who}. Nyatakan kelas mod.	The frequency table below shows the ${nm} of a group of ${who}. State the modal class.
+Nilai ke-${n / 2} = ${kcN(s[n / 2 - 1])}, nilai ke-${n / 2 + 1} = ${kcN(s[n / 2])}	The ${n / 2}th value = ${kcN(s[n / 2 - 1])}, the ${n / 2 + 1}th value = ${kcN(s[n / 2])}
+Min: ${kcN(m0)} → ${kcN(m1)}; median: ${kcN(d0)} → ${kcN(d1)}. Min lebih terjejas.	Mean: ${kcN(m0)} → ${kcN(m1)}; median: ${kcN(d0)} → ${kcN(d1)}. The mean is more affected.
+Mod ialah sukatan yang paling sesuai untuk data kategori seperti warna kegemaran.	The mode is the most suitable measure for categorical data such as favourite colours.
+Hasil tambah bertambah dengan min dan bilangan data bertambah 1, maka min kekal.	The sum increases by the mean and the number of data increases by 1, so the mean stays the same.
+${N} berkata mod bagi data dalam jadual di bawah ialah ${mf}. Adakah ${N} betul?	${N} says the mode of the data in the table below is ${mf}. Is ${N} correct?
+Jadual kekerapan di bawah menunjukkan ${nm} sekumpulan ${who}. Hitung min ${nm}.	The frequency table below shows the ${nm} of a group of ${who}. Calculate the mean ${nm}.
+Nilai sebenar setiap data dalam kelas tidak diketahui, maka min ialah anggaran.	The actual value of each data in a class is not known, so the mean is an estimate.
+Susun data berikut mengikut tertib menaik, kemudian nyatakan mediannya.<br>${L}	Arrange the following data in ascending order, then state the median.<br>${L}
+Sebelum: min = ${kcN(kcSum(d))} ÷ ${d.length} = ${kcN(m0)}, median = ${kcN(d0)}	Before: mean = ${kcN(kcSum(d))} ÷ ${d.length} = ${kcN(m0)}, median = ${kcN(d0)}
+(c) Murid ≥ ${lim} minit = ${kcPlus(h.fs.slice(-2))} = ${kcSum(h.fs.slice(-2))}	(c) Pupils ≥ ${lim} minutes = ${kcPlus(h.fs.slice(-2))} = ${kcSum(h.fs.slice(-2))}
+Jenama telefon pintar yang paling ramai digunakan oleh guru di sebuah sekolah.	The brand of smartphone used by the most teachers in a school.
+Mod ialah nilai data yang paling kerap muncul, bukan bilangan kali ia muncul.	The mode is the data value that appears most often, not the number of times it appears.
+${sc} Pilih sukatan yang paling sesuai (mod, median atau min) dan beri sebab.	${sc} Choose the most suitable measure (mode, median or mean) and give a reason.
+Min menggunakan semua nilai data, jadi nilai ekstrem menarik min ke arahnya.	The mean uses all the data values, so an extreme value pulls the mean towards it.
+Nilai ekstrem mengubah min dengan banyak kerana min menggunakan semua data.	An extreme value changes the mean a lot because the mean uses all the data.
+Selang kelas tidak boleh bertindih supaya setiap data dikira sekali sahaja.	Class intervals cannot overlap so that each data is counted only once.
+Histogram di bawah menunjukkan ${nm} sekumpulan ${who}. Nyatakan kelas mod.	The histogram below shows the ${nm} of a group of ${who}. State the modal class.
+Min berubah sebanyak ${kcN(m1 - m0)}, median hanya berubah ${kcN(d1 - d0)}.	The mean changes by ${kcN(m1 - m0)}, the median only changes by ${kcN(d1 - d0)}.
+Seorang pemilik kedai ingin mengetahui saiz baju yang paling laris dijual.	A shop owner wants to know the shirt size that sells the most.
+Data mesti disusun mengikut tertib dahulu sebelum mencari nilai di tengah.	The data must be arranged in order first before finding the value in the middle.
+${N} mengira min bagi data ${L} dan mendapat ${wrong}. Adakah ${N} betul?	${N} calculated the mean of the data ${L} and got ${wrong}. Is ${N} correct?
+(a) ${kcKel(...h.cls[jj])} minit (b) ${kcN(h.mean)} minit (c) ${kcN(pc)}%	(a) ${kcKel(...h.cls[jj])} minutes (b) ${kcN(h.mean)} minutes (c) ${kcN(pc)}%
+Median P (${kcN(kcMed(A))}) > median Q (${kcN(kcMed(Bp))}), maka pilih P.	Median of P (${kcN(kcMed(A))}) > median of Q (${kcN(kcMed(Bp))}), so choose P.
+Menambah satu data yang sama dengan min tidak mengubah min set data itu.	Adding a data value equal to the mean does not change the mean of the set of data.
+Hasil tambah baharu = ${M2} × ${dd.length + 1} = ${M2 * (dd.length + 1)}	New sum = ${M2} × ${dd.length + 1} = ${M2 * (dd.length + 1)}
+bilangan gol yang dijaringkan oleh sebuah pasukan dalam ${n} perlawanan	the number of goals scored by a team in ${n} matches
+n ganjil: median ialah nilai ke-${(n + 1) / 2} = ${kcN(s[(n - 1) / 2])}	n is odd: the median is the ${(n + 1) / 2}th value = ${kcN(s[(n - 1) / 2])}
+Nilai ekstrem paling banyak mempengaruhi min berbanding mod dan median.	An extreme value affects the mean the most compared to the mode and median.
+Bahagi setiap nilai dengan 4, maka mod, median dan min juga dibahagi 4.	Divide each value by 4, so the mode, median and mean are also divided by 4.
+Lengkapkan: Titik tengah kelas ${kcKel(a, b)} = (${a} + ${b}) ÷ 2 = ___	Complete: Midpoint of the class ${kcKel(a, b)} = (${a} + ${b}) ÷ 2 = ___
+(a) Mod = ${kcModTxt(kcMod(dd))}, median = ${kcN(kcMed(dd))} (b) ${add}	(a) Mode = ${kcModTxt(kcMod(dd))}, median = ${kcN(kcMed(dd))} (b) ${add}
+Min bagi ${n} nombor ialah ${m}. Apakah hasil tambah nombor-nombor itu?	The mean of ${n} numbers is ${m}. What is the sum of the numbers?
+Rumah yang sangat mahal ialah nilai ekstrem, maka median lebih sesuai.	The very expensive houses are extreme values, so the median is more suitable.
+Tinggi 25 anak benih dalam satu eksperimen yang tumbuh dengan seragam.	The heights of 25 seedlings in an experiment that grew uniformly.
+Mod = ${kcN(f(s.mo))}, median = ${kcN(f(s.me))}, min = ${kcN(f(s.mn))}	Mode = ${kcN(f(s.mo))}, median = ${kcN(f(s.me))}, mean = ${kcN(f(s.mn))}
+Satu set data boleh mempunyai lebih daripada satu mod atau tiada mod.	A set of data can have more than one mode or no mode.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Tentukan median data itu.	The data below show ${ctx}.<br>${L}<br>Determine the median of the data.
+Berdasarkan plot batang-dan-daun di bawah, tentukan ${what} data itu.	Based on the stem-and-leaf plot below, determine the ${what} of the data.
+Markah murid baharu = ${M2 * (dd.length + 1)} − ${kcSum(dd)} = ${add}	Mark of the new pupil = ${M2 * (dd.length + 1)} − ${kcSum(dd)} = ${add}
+Hasil tambah selepas dikeluarkan = ${n - 1} × ${m2} = ${(n - 1) * m2}	Sum after removal = ${n - 1} × ${m2} = ${(n - 1) * m2}
+Tentukan mod bagi data yang diwakili oleh jadual kekerapan di bawah.	Determine the mode of the data represented by the frequency table below.
+Min ${n} nombor ialah ${m}. Nombor ${x} ditambah. Apakah min baharu?	The mean of ${n} numbers is ${m}. The number ${x} is added. What is the new mean?
+Min data terkumpul dikira dengan menggunakan had atas setiap kelas.	The mean of grouped data is calculated using the upper limit of each class.
+Dalam histogram, kelas mod diwakili oleh palang yang paling tinggi.	In a histogram, the modal class is represented by the tallest bar.
+Yang diperlukan = ${(n + 1) * T} − ${n * m} = ${rm ? 'RM' : ''}${x}	Needed = ${(n + 1) * T} − ${n * m} = ${rm ? 'RM' : ''}${x}
+data berangka tanpa nilai ekstrem dan min menggunakan semua markah	numerical data with no extreme value and the mean uses all the marks
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Nyatakan mod data itu.	The data below show ${ctx}.<br>${L}<br>State the mode of the data.
+Median baharu = ${kcN(kcMed(d))} ${sym} ${k} = ${kcN(f(kcMed(d)))}	New median = ${kcN(kcMed(d))} ${sym} ${k} = ${kcN(f(kcMed(d)))}
+Jumlah ${n + 1} yang diperlukan = ${n + 1} × ${T} = ${(n + 1) * T}	Total of ${n + 1} needed = ${n + 1} × ${T} = ${(n + 1) * T}
+Min ialah sukatan yang paling sesuai jika terdapat nilai ekstrem.	The mean is the most suitable measure if there is an extreme value.
+Plot batang-dan-daun di bawah mewakili ${n} data. Apakah ${what}?	The stem-and-leaf plot below represents ${n} data. What is the ${what}?
+Min baharu = ${kcN(kcMean(d))} ${sym} ${k} = ${kcN(f(kcMean(d)))}	New mean = ${kcN(kcMean(d))} ${sym} ${k} = ${kcN(f(kcMean(d)))}
+Peratus = ${kcSum(h.fs.slice(-2))} ÷ ${h.sf} × 100% = ${kcN(pc)}%	Percentage = ${kcSum(h.fs.slice(-2))} ÷ ${h.sf} × 100% = ${kcN(pc)}%
+Min gabungan = (${na * ma} + ${nb * mb}) ÷ ${na + nb} = ${kcN(M)}	Combined mean = (${na * ma} + ${nb * mb}) ÷ ${na + nb} = ${kcN(M)}
+Membuang data yang lebih besar daripada min akan menurunkan min.	Removing a data value that is greater than the mean will decrease the mean.
+data berangka tanpa nilai ekstrem dan min menggunakan semua data	numerical data with no extreme value and the mean uses all the data
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Hitung min data itu.	The data below show ${ctx}.<br>${L}<br>Calculate the mean of the data.
+Jika setiap nilai dibahagi 4, min set data itu juga dibahagi 4.	If each value is divided by 4, the mean of the set of data is also divided by 4.
+Membuang data yang lebih besar daripada min akan menaikkan min.	Removing a data value that is greater than the mean will increase the mean.
+Saiz selang kelas bagi kelas 10 – 14, 15 – 19, 20 – 24 ialah 4.	The size of the class interval for the classes 10 – 14, 15 – 19, 20 – 24 is 4.
+Min gabungan dua kelas sentiasa sama dengan purata dua min itu.	The combined mean of two classes is always equal to the average of the two means.
+Min gabungan bergantung pada bilangan murid dalam setiap kelas.	The combined mean depends on the number of pupils in each class.
+Warna kereta yang paling popular di sebuah tempat letak kereta.	The most popular car colour in a car park.
+bilangan mesej yang diterima oleh ${n} orang murid dalam sejam	the number of messages received by ${n} pupils in an hour
+Kekunci: ${lo} | ${st[lo][0]} bermaksud ${lo * 10 + st[lo][0]}	Key: ${lo} | ${st[lo][0]} means ${lo * 10 + st[lo][0]}
+n genap: median = purata nilai ke-${n / 2} dan ke-${n / 2 + 1}	n is even: median = average of the ${n / 2}th and ${n / 2 + 1}th values
+Berdasarkan jadual kekerapan di bawah, apakah median data itu?	Based on the frequency table below, what is the median of the data?
+Hitung min anggaran bagi data terkumpul dalam jadual di bawah.	Calculate the estimated mean of the grouped data in the table below.
+Setiap nilai ${opTxt}, maka mod, median dan min juga ${opTxt}.	Each value is ${opTxt}, so the mode, median and mean are also ${opTxt}.
+Hasil tambah betul = ${n * m} − ${b} + ${a} = ${n * m - b + a}	Correct sum = ${n * m} − ${b} + ${a} = ${n * m - b + a}
+bilangan buku yang dibaca oleh ${n} orang murid dalam sebulan	the number of books read by ${n} pupils in a month
+Min yang dikira daripada data terkumpul ialah nilai anggaran.	The mean calculated from grouped data is an estimated value.
+Min = Σfx ÷ Σf, iaitu jumlah kekerapan, bukan bilangan kelas.	Mean = Σfx ÷ Σf, that is the total frequency, not the number of classes.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Tidak boleh, kerana Daniel perlu mendapat ${x} markah (> 100)	No, because Daniel needs to get ${x} marks (> 100)
+Data kategori bukan nombor, jadi hanya mod boleh ditentukan.	Categorical data are not numbers, so only the mode can be determined.
+Saiz selang kelas = ${w}, titik tengah = ${kcN((a + b) / 2)}	Size of the class interval = ${w}, midpoint = ${kcN((a + b) / 2)}
+Kekerapan tertinggi ialah ${mx}, maka mod = ${kcModTxt(ms)}	The highest frequency is ${mx}, so mode = ${kcModTxt(ms)}
+Jisim 20 biji telur yang hampir sama antara satu sama lain.	The masses of 20 eggs that are almost the same as one another.
+bilangan pengunjung pada hari cuti umum ialah nilai ekstrem	the number of visitors on the public holiday is an extreme value
+Berdasarkan jadual kekerapan di bawah, apakah mod data itu?	Based on the frequency table below, what is the mode of the data?
+Hasil tambah = min × bilangan data = ${m} × ${n} = ${m * n}	Sum = mean × number of data = ${m} × ${n} = ${m * n}
+Maka ${ans.toLowerCase()} ialah sukatan yang paling sesuai.	So the ${ans.toLowerCase()} is the most suitable measure.
+Jika setiap nilai ditolak 3, mod set data itu bertambah 3.	If 3 is subtracted from each value, the mode of the set of data increases by 3.
+Saiz baju ialah data kategori; hanya mod boleh ditentukan.	Shirt size is categorical data; only the mode can be determined.
+Apakah nilai yang paling kerap muncul dalam set data ${L}?	What is the most frequent value in the set of data ${L}?
+Berdasarkan jadual kekerapan di bawah, tentukan kelas mod.	Based on the frequency table below, determine the modal class.
+Nilai yang dikeluarkan = ${n * m} − ${(n - 1) * m2} = ${x}	Value removed = ${n * m} − ${(n - 1) * m2} = ${x}
+Selepas: min = ${kcN(kcSum(e))} ÷ ${e.length} = ${kcN(m1)}	After: mean = ${kcN(kcSum(e))} ÷ ${e.length} = ${kcN(m1)}
+Hasil tambah baharu = ${n1 + 2} × ${M1} = ${(n1 + 2) * M1}	New sum = ${n1 + 2} × ${M1} = ${(n1 + 2) * M1}
+Markah ujian seterusnya = ${(n + 1) * T} − ${n * m} = ${x}	Mark of the next test = ${(n + 1) * T} − ${n * m} = ${x}
+Min = Σfx ÷ Σf = ${kcN(g.sfx)} ÷ ${g.sf} = ${kcN(g.mean)}	Mean = Σfx ÷ Σf = ${kcN(g.sfx)} ÷ ${g.sf} = ${kcN(g.mean)}
+Kelas mod ialah kelas yang mempunyai kekerapan tertinggi.	The modal class is the class with the highest frequency.
+Min data terkumpul menggunakan titik tengah setiap kelas.	The mean of grouped data uses the midpoint of each class.
+Median asal = ${kcN(kcMed(d))} (susun: ${kcL(kcSort(d))})	Original median = ${kcN(kcMed(d))} (arranged: ${kcL(kcSort(d))})
+Kelas dengan kekerapan ${mf} ialah ${kcKel(...g.cls[j])}.	The class with a frequency of ${mf} is ${kcKel(...g.cls[j])}.
+Min = ${kcN(kcSum(d))} ÷ ${d.length} = ${kcN(kcMean(d))}	Mean = ${kcN(kcSum(d))} ÷ ${d.length} = ${kcN(kcMean(d))}
+Kelas mod ialah selang kelas dengan kekerapan tertinggi.	The modal class is the class interval with the highest frequency.
+Min = ${kcN(f(kcMean(d)))}, median = ${kcN(f(kcMed(d)))}	Mean = ${kcN(f(kcMean(d)))}, median = ${kcN(f(kcMed(d)))}
+Median hanya bergantung pada kedudukan nilai di tengah.	The median only depends on the position of the value in the middle.
+Mod = RM${nm[0]}, median = RM${nm[1]}, min = RM${nm[2]}	Mode = RM${nm[0]}, median = RM${nm[1]}, mean = RM${nm[2]}
+Setiap sukatan didarab ${A} dan kemudian ditolak ${Bv}.	Each measure is multiplied by ${A} and then subtracted by ${Bv}.
+gaji pengurus ialah nilai ekstrem yang menjejaskan min	the manager's salary is an extreme value that affects the mean
+Cari median bagi data dalam jadual kekerapan di bawah.	Find the median of the data in the frequency table below.
+Titik tengah = (${a} + ${b}) ÷ 2 = ${kcN((a + b) / 2)}	Midpoint = (${a} + ${b}) ÷ 2 = ${kcN((a + b) / 2)}
+bilangan jam ${n} orang murid bersukan dalam seminggu	the number of hours ${n} pupils play sports in a week
+Hitung min bagi data dalam jadual kekerapan di bawah.	Calculate the mean of the data in the frequency table below.
+${n} nombor ${Lx} mempunyai min ${m}. Hitung nilai x.	The ${n} numbers ${Lx} have a mean of ${m}. Calculate the value of x.
+Cari min ${nm} berdasarkan jadual kekerapan di bawah.	Find the mean ${nm} based on the frequency table below.
+Mod = ${kcN(s.mo)} ${add ? '+' : '−'} ${k} = ${nm[0]}	Mode = ${kcN(s.mo)} ${add ? '+' : '−'} ${k} = ${nm[0]}
+Min = ${kcN(s.mn)} ${add ? '+' : '−'} ${k} = ${nm[2]}	Mean = ${kcN(s.mn)} ${add ? '+' : '−'} ${k} = ${nm[2]}
+Min boleh dikira bagi data saiz baju S, M, L dan XL.	The mean can be calculated for shirt size data S, M, L and XL.
+Nilai ke-${(n + 1) / 2} ialah ${kcN(s[(n - 1) / 2])}	The ${(n + 1) / 2}th value is ${kcN(s[(n - 1) / 2])}
+Setiap nilai ${opTxt}, maka setiap sukatan ${opTxt}.	Each value is ${opTxt}, so each measure is ${opTxt}.
+Hasil tambah baharu = ${n * m} + ${x} = ${n * m + x}	New sum = ${n * m} + ${x} = ${n * m + x}
+Jumlah diperlukan = ${n + 1} × ${T} = ${(n + 1) * T}	Total needed = ${n + 1} × ${T} = ${(n + 1) * T}
+Setiap nilai didarab 2, maka median juga didarab 2.	Each value is multiplied by 2, so the median is also multiplied by 2.
+Palang paling tinggi mempunyai kekerapan tertinggi.	The tallest bar has the highest frequency.
+Nilai ekstrem menjejaskan min; median lebih sesuai.	An extreme value affects the mean; the median is more suitable.
+Diberi min bagi ${Lx} ialah ${m}. Tentukan nilai x.	Given the mean of ${Lx} is ${m}. Determine the value of x.
+Cari titik tengah bagi selang kelas ${kcKel(a, b)}.	Find the midpoint of the class interval ${kcKel(a, b)}.
+Berdasarkan histogram di bawah, tentukan kelas mod.	Based on the histogram below, determine the modal class.
+Min asal = ${kcN(kcSum(d))} ÷ 5 = ${kcN(kcMean(d))}	Original mean = ${kcN(kcSum(d))} ÷ 5 = ${kcN(kcMean(d))}
+Mod = ${kcN(s.mo)} × ${A} − ${Bv} = ${kcN(f(s.mo))}	Mode = ${kcN(s.mo)} × ${A} − ${Bv} = ${kcN(f(s.mo))}
+Min = ${kcN(s.mn)} × ${A} − ${Bv} = ${kcN(f(s.mn))}	Mean = ${kcN(s.mn)} × ${A} − ${Bv} = ${kcN(f(s.mn))}
+Setiap nilai ditolak 3, maka mod juga berkurang 3.	3 is subtracted from each value, so the mode also decreases by 3.
+harga banglo yang sangat mahal ialah nilai ekstrem	the prices of the very expensive bungalows are extreme values
+Berdasarkan plot titik di bawah, tentukan ${what}.	Based on the dot plot below, determine the ${what}.
+suhu, dalam °C, di sebuah bandar selama ${n} hari	the temperatures, in °C, in a town for ${n} days
+Satu set data sentiasa mempunyai satu mod sahaja.	A set of data always has only one mode.
+Perisa aiskrim kegemaran murid-murid Tingkatan 2.	The favourite ice cream flavours of Form 2 pupils.
+Min bagi set data ${Lx} ialah ${m}. Cari nilai x.	The mean of the set of data ${Lx} is ${m}. Find the value of x.
+Mod = ${nm[0]}, median = ${nm[1]}, min = ${nm[2]}	Mode = ${nm[0]}, median = ${nm[1]}, mean = ${nm[2]}
+Hasil tambah yang dikira = ${n} × ${m} = ${n * m}	Sum calculated = ${n} × ${m} = ${n * m}
+Min = ${kcN(kcSum(e))} ÷ ${e.length} = ${kcN(mn)}	Mean = ${kcN(kcSum(e))} ÷ ${e.length} = ${kcN(mn)}
+Nilai ekstrem tidak mengubah min suatu set data.	An extreme value does not change the mean of a set of data.
+Median tidak banyak terjejas oleh nilai ekstrem.	The median is not much affected by an extreme value.
+Min baharu = ${n * m + x} ÷ ${n + 1} = ${kcN(M)}	New mean = ${n * m + x} ÷ ${n + 1} = ${kcN(M)}
+Boleh, Daniel perlu mendapat ${x} markah (≤ 100)	Yes, Daniel needs to get ${x} marks (≤ 100)
+Min = hasil tambah semua nilai ÷ bilangan data.	Mean = sum of all values ÷ number of data.
+masa peserta yang tercedera ialah nilai ekstrem	the time of the injured participant is an extreme value
+Min betul = ${n * m - b + a} ÷ ${n} = ${kcN(M)}	Correct mean = ${n * m - b + a} ÷ ${n} = ${kcN(M)}
+Plot titik menunjukkan markah kuiz. Apakah mod?	The dot plot shows quiz marks. What is the mode?
+Hasil tambah = ${kcPlus(d)} = ${kcN(kcSum(d))}	Sum = ${kcPlus(d)} = ${kcN(kcSum(d))}
+Apakah kelas mod bagi data terkumpul di bawah?	What is the modal class of the grouped data below?
+Hasil tambah asal = ${n1} × ${m1} = ${n1 * m1}	Original sum = ${n1} × ${m1} = ${n1 * m1}
+Palang paling tinggi mewakili kekerapan ${mf}.	The tallest bar represents a frequency of ${mf}.
+Apakah titik tengah bagi kelas ${kcKel(a, b)}?	What is the midpoint of the class ${kcKel(a, b)}?
+Susun: ${kcL(kcSort(e))}, median = ${kcN(d1)}	Arranged: ${kcL(kcSort(e))}, median = ${kcN(d1)}
+Baca data (sudah tersusun): ${kcL(kcSort(d))}	Read the data (already arranged): ${kcL(kcSort(d))}
+Jumlah ${n} sekarang = ${n} × ${m} = ${n * m}	Current total of ${n} = ${n} × ${m} = ${n * m}
+purata nilai ke-${n / 2} dan ke-${n / 2 + 1}	the average of the ${n / 2}th and ${n / 2 + 1}th values
+(a) Palang tertinggi: ${kcKel(...h.cls[jj])}	(a) Tallest bar: ${kcKel(...h.cls[jj])}
+Berdasarkan jadual kekerapan, apakah median?	Based on the frequency table, what is the median?
+Apakah min anggaran bagi data terkumpul ini?	What is the estimated mean of this grouped data?
+Titik tengah bagi kelas 20 – 29 ialah 24.5.	The midpoint of the class 20 – 29 is 24.5.
+Min menggunakan semua nilai dalam set data.	The mean uses all the values in a set of data.
+Jumlah pertama = ${na} × ${ma} = ${na * ma}	First total = ${na} × ${ma} = ${na * ma}
+Katakan bilangan murid Kelas Cemerlang = n.	Let the number of pupils of Class Cemerlang = n.
+Titik tengah, x: ${kcDan(g.mids.map(kcN))}	Midpoint, x: ${kcDan(g.mids.map(kcN))}
+Min data terkumpul = Σfx ÷ bilangan kelas.	Mean of grouped data = Σfx ÷ number of classes.
+Cari median bagi set data berikut.<br>${L}	Find the median of the following set of data.<br>${L}
+Saiz selang kelas = ${a + w} − ${a} = ${w}	Size of the class interval = ${a + w} − ${a} = ${w}
+Hasil tambah asal = ${n} × ${m} = ${n * m}	Original sum = ${n} × ${m} = ${n * m}
+Hitung min bagi set data berikut.<br>${L}	Calculate the mean of the following set of data.<br>${L}
+${wrongM} kurang sesuai bagi situasi ini.	The ${wrongM.toLowerCase()} is less suitable for this situation.
+Mod = ${kcN(s.mo)} ${sym} ${k} = ${nm[0]}	Mode = ${kcN(s.mo)} ${sym} ${k} = ${nm[0]}
+Min = ${kcN(s.mn)} ${sym} ${k} = ${nm[2]}	Mean = ${kcN(s.mn)} ${sym} ${k} = ${nm[2]}
+Titik tengah = (had bawah + had atas) ÷ 2	Midpoint = (lower limit + upper limit) ÷ 2
+Jumlah kedua = ${nb} × ${mb} = ${nb * mb}	Second total = ${nb} × ${mb} = ${nb * mb}
+Berdasarkan jadual kekerapan, apakah mod?	Based on the frequency table, what is the mode?
+Berdasarkan jadual kekerapan, apakah min?	Based on the frequency table, what is the mean?
+Histogram ${c.nm}, kelas mod diserlahkan	Histogram of ${c.nm}, modal class highlighted
+Jumlah sekarang = ${n} × ${m} = ${n * m}	Current total = ${n} × ${m} = ${n * m}
+Berdasarkan histogram, apakah kelas mod?	Based on the histogram, what is the modal class?
+Susun mengikut tertib menaik: ${kcL(s)}	Arrange in ascending order: ${kcL(s)}
+Cari mod bagi set data berikut.<br>${L}	Find the mode of the following set of data.<br>${L}
+Cari min bagi ${n} nombor berikut: ${L}	Find the mean of the following ${n} numbers: ${L}
+${vcap(ctx)} ialah ${L}. Berapakah min?	${vcap(ctx)} are ${L}. What is the mean?
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Min = ${sfx} ÷ ${sf} = ${kcN(sfx / sf)}	Mean = ${sfx} ÷ ${sf} = ${kcN(sfx / sf)}
+Semak: ${kcPlus(fs)} = ${d.length} data	Check: ${kcPlus(fs)} = ${d.length} data
+Titik tengah: ${kcDan(g.mids.map(kcN))}	Midpoints: ${kcDan(g.mids.map(kcN))}
+bilangan adik-beradik ${n} orang murid	the number of siblings of ${n} pupils
+Semua nilai sama kerap, maka tiada mod	All values are equally frequent, so there is no mode
+${vcap(ctx)} ialah ${L}. Tentukan mod.	${vcap(ctx)} are ${L}. Determine the mode.
+Kekerapan longgokan: ${cum.join(', ')}	Cumulative frequencies: ${cum.join(', ')}
+${ft}. Kelas mod = ${kcKel(...cls[j])}	${ft}. Modal class = ${kcKel(...cls[j])}
+${x} > 100, maka tidak boleh dicapai.	${x} > 100, so it cannot be achieved.
+Σf = ${n}, maka median ialah ${pos}.	Σf = ${n}, so the median is ${pos}.
+Median = nilai ke-3 = ${x0 + off[2]}	Median = the 3rd value = ${x0 + off[2]}
+(b) Hasil tambah asal = ${kcSum(dd)}	(b) Original sum = ${kcSum(dd)}
+setiap nilai ${add ? '+' : '−'} ${k}	each value ${add ? '+' : '−'} ${k}
+setiap nilai ${mul ? '×' : '÷'} ${k}	each value ${mul ? '×' : '÷'} ${k}
+${sc} Sukatan manakah paling sesuai?	${sc} Which measure is the most suitable?
+jisim, dalam kg, ${n} biji tembikai	the masses, in kg, of ${n} watermelons
+Titik tengah = (20 + 29) ÷ 2 = 24.5	Midpoint = (20 + 29) ÷ 2 = 24.5
+Jadual kekerapan dengan kekerapan p	Frequency table with frequency p
+data berangka tanpa nilai ekstrem	numerical data with no extreme value
+Hasil tambah = 5x + ${kcSum(off)}	Sum = 5x + ${kcSum(off)}
+Kelas mod = ${kcKel(...g.cls[j])}	Modal class = ${kcKel(...g.cls[j])}
+Saiz selang kelas = 15 − 10 = 5.	Size of the class interval = 15 − 10 = 5.
+Kekerapan tertinggi ialah ${mf}.	The highest frequency is ${mf}.
+Apakah median bagi set data ini?	What is the median of this set of data?
+Jadual kekerapan data terkumpul	Frequency table of grouped data
+Plot titik ${c.x.toLowerCase()}	Dot plot of ${c.x.toLowerCase()}
+${x} ≤ 100, maka boleh dicapai.	${x} ≤ 100, so it can be achieved.
+Jadual kekerapan dua kumpulan	Frequency table of two groups
+Apakah mod bagi set data ini?	What is the mode of this set of data?
+Apakah min bagi set data ini?	What is the mean of this set of data?
+markah kuiz ${n} orang murid	the quiz marks of ${n} pupils
+saiz kasut ${n} orang murid	the shoe sizes of ${n} pupils
+Bilangan data = ${d.length}	Number of data = ${d.length}
+perisa ialah data kategori	flavour is categorical data
+jenama ialah data kategori	brand is categorical data
+Ketiga-tiganya sama sesuai	All three are equally suitable
+warna ialah data kategori	colour is categorical data
+Kira bilangan titik: n = 	Count the number of dots: n = 
+Bilangan data, n = ${n}	Number of data, n = ${n}
+Tidak, ${N} tidak betul	No, ${N} is not correct
+nilai ke-${(n + 1) / 2}	the ${(n + 1) / 2}th value
+Betul atau salah? ${s}	True or false? ${s}
+Bilangan adik-beradik	Number of siblings
+${ans}, kerana ${why}	${ans}, because ${why}
+${n} nombor, min ${m}	${n} numbers, mean ${m}
+Bilangan buku dibaca	Number of books read
+Plot batang-dan-daun	Stem-and-leaf plot
+kelas ${kcKel(a, b)}	class ${kcKel(a, b)}
+${n} ujian: min ${m}	${n} tests: mean ${m}
+Histogram ${c.nm}	Histogram of ${c.nm}
+sasaran: min ${T}	target: mean ${T}
+Jadual kekerapan	Frequency table
+Situasi: ${why}.	Situation: ${why}.
+hasil tambah = ?	sum = ?
+Bilangan kereta	Number of cars
+Maklumat soalan	Question information
+Kesan perubahan	Effect of changes
+Memilih sukatan	Choosing a measure
+Ya, ${N} betul	Yes, ${N} is correct
+jisim terakhir	last mass
+Jisim terakhir	Last mass
+Bilangan murid	Number of pupils
+Data terkumpul	Grouped data
+Bilangan buku	Number of books
+ditambah ${k}	added by ${k}
+dibahagi ${k}	divided by ${k}
+Bilangan gol	Number of goals
+Masa (minit)	Time (minutes)
+Umur (tahun)	Age (years)
+Carta palang	Bar chart
+ditolak ${k}	subtracted by ${k}
+didarab ${k}	multiplied by ${k}
+Markah kuiz	Quiz marks
+Tinggi (cm)	Height (cm)
+, dalam RM,	, in RM,
+${nb} orang	${nb} pupils
+Saiz kasut	Shoe size
+Jisim (kg)	Mass (kg)
+Plot titik	Dot plot
+Kumpulan A	Group A
+Kumpulan B	Group B
+min = ${m}	mean = ${m}
+Semua sama	All the same
+tiada mod	no mode
+Kekerapan	Frequency
+Set data	Set of data
+Markah	Marks
+ minit	 minutes
+ tahun	 years
+Batang	Stem
+ dan 	 and 
+Betul	True
+Salah	False
+ jam	 hours
+Daun	Leaf
+Mod?	Mode?
+Min?	Mean?
+Mod	Mode
+Min	Mean

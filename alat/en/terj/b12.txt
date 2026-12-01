@@ -1,0 +1,17 @@
+Sukatan Kecenderungan Memusat	Measures of Central Tendencies
+Susun.	Arrange.
+Kira.	Calculate.
+Wakili!	Represent!
+Ada soalan <b>pilih jawapan</b> tentang mod, median, min, kesan perubahan data, data terkumpul dan memilih sukatan yang sesuai.	There are <b>multiple-choice</b> questions on the mode, median, mean, effect of changing data, grouped data and choosing a suitable measure.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Mod, median dan min bagi data tak terkumpul, jadual kekerapan dan plot titik	Mode, median and mean of ungrouped data, frequency tables and dot plots
+Kesan tambah, tolak, darab, bahagi, tambah atau buang data dan nilai ekstrem	Effect of adding, subtracting, multiplying, dividing, adding or removing data and extreme values
+Selang kelas, titik tengah, kelas mod dan min data terkumpul	Class intervals, midpoints, modal class and mean of grouped data
+Memilih sukatan yang paling sesuai, plot batang-dan-daun dan penyelesaian masalah	Choosing the most suitable measure, stem-and-leaf plots and problem solving
+Mod, median dan min, kesan perubahan data, data terkumpul dan pemilihan sukatan yang sesuai	Mode, median and mean, effect of changing data, grouped data and choosing a suitable measure
+Mod, Median & Min	Mode, Median & Mean
+Kesan Perubahan	Effect of Changes
+Data Terkumpul	Grouped Data
+Memilih Sukatan	Choosing a Measure
+Plot Titik	Dot Plot
+Neraca Min	Mean Balance

@@ -1,0 +1,69 @@
+data-terkumpul:0	>Grouped Data · Chapter 12<
+data-terkumpul:3	>📊 Table &amp; Histogram<
+data-terkumpul:5	="Mode"
+data-terkumpul:6	="Histogram of grouped data"
+data-terkumpul:8	'Mass (kg)'
+data-terkumpul:9	'Marks'
+data-terkumpul:10	'Time (minutes)'
+data-terkumpul:11	`<text x="${(L+R)/2}" y="${B+42}" fill="${MU}" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,Arial,sans-serif">${ctx().nm}</text><text x="${L-4}" y="${T-22}" fill="${MU}" font-size="13" font-weight="700" font-family="Inter,Arial,sans-serif">Frequency</text>`
+data-terkumpul:12	'mean = '
+data-terkumpul:13	'Modal class: '
+data-terkumpul:14	' and '
+data-terkumpul:15	'No data'
+data-terkumpul:16	`<table><thead><tr><th>${c.nm}</th><th>Frequency, <i>f</i></th><th>Midpoint, <i>x</i></th><th><i>fx</i></th></tr></thead><tbody>`
+data-terkumpul:17	`</tbody><tfoot><tr><td>Total</td><td>Σf = ${C.sf}</td><td></td><td>Σfx = ${f2(C.sfx)}</td></tr></tfoot></table>`
+data-terkumpul:18	`<div class="eq">Mean = Σfx ÷ Σf = ${f2(C.sfx)} ÷ ${C.sf} = <span style="color:var(--min)">${C.mean===null?'–':f2(C.mean)}</span></div>`
+data-terkumpul:20	`<b class="t">${jenis==='mod'?'What is the modal class?':'Calculate the estimated mean.'}</b><div class="tip">${jenis==='min'?'Tip: use the midpoint of each class, then Σfx ÷ Σf.':'Tip: find the tallest bar.'} Score: ${S.score}/${S.tot-1}</div>`
+data-terkumpul:21	`Highest frequency = ${Math.max(...Q.f)}, so the modal class = <b>${Q.ans}</b>`
+data-terkumpul:22	`Midpoints: ${C.m.map(f2).join(', ')}<br>Σf = ${C.sf}, Σfx = ${Q.f.map((x,i)=>x+'('+f2(C.m[i])+')').join(' + ')} = ${f2(C.sfx)}<br>Mean = ${f2(C.sfx)} ÷ ${C.sf} = <b>${Q.ans}</b>`
+data-terkumpul:23	`<b class="t">${ok?'<span class="ok">✓ Correct!</span>':'<span class="no">✗ Answer: '+Q.ans+'</span>'}</b><div class="eq">${w}</div><div class="tip">Score: ${S.score}/${S.tot}</div><button class="nextb" id="nx">Next ▶</button>`
+data-terkumpul:+1	u:'minit'	u:'minutes'
+neraca-min:0	>Mean Balance · Chapter 12<
+neraca-min:3	>⚖️ Explore<
+neraca-min:5	="Mode"
+neraca-min:6	="Weighted ruler balance"
+neraca-min:8	'balance point '
+neraca-min:9	'mean = '
+neraca-min:10	'<span class="ok">⚖️ Balanced</span>'
+neraca-min:11	'<span class="no">Tilts to the right</span>'
+neraca-min:12	'<span class="no">Tilts to the left</span>'
+neraca-min:13	`<b class="t">The mean is the balance point</b><div class="row"><span>Data: <b>${S.d.length?S.d.slice().sort((a,b)=>a-b).join(', '):'–'}</b></span></div>`
+neraca-min:14	`<div class="row"><span>Mean = ${sum(S.d)} ÷ ${n} = <b>${f2(m)}</b></span><span>${st}</span></div>`
+neraca-min:15	`<div class="eq">Left distances: ${kiri.join(' + ')||'0'} = ${f2(sum(kiri.map(Number)))}<br>Right distances: ${kanan.join(' + ')||'0'} = ${f2(sum(kanan.map(Number)))}</div>`
+neraca-min:16	`<div class="tip">Tap the beam to add a weight · drag a weight to move it · drag the green triangle to change the balance point. At the mean, the total distance to the left = the total distance to the right.</div>`
+neraca-min:17	`<b class="t">Drag ▲ until the beam balances</b><div class="row"><span>Data: <b>${S.d.slice().sort((a,b)=>a-b).join(', ')}</b></span><span>${st}</span></div>`
+neraca-min:18	`<div class="eq ok">✓ Balanced! Mean = ${sum(S.d)} ÷ ${n} = ${f2(m)}</div>`
+neraca-min:19	`<div class="tip">The balance point moves 0.1 each step. Estimate first, then check with a calculation.</div>`
+neraca-min:20	`<div class="tip">Score: ${S.score}/${S.tot}</div>`
+neraca-min:21	`<button class="chip" id="p1">All + 1</button><button class="chip" id="m1">All − 1</button><button class="chip" id="ek">+ Extreme weight</button><button class="chip" id="bu">Remove last</button><button class="big alt" id="au">${S.auto?'Release the balance point':'Place at the mean'}</button><button class="big" id="rw">Random data</button>`
+neraca-min:22	`<button class="chip" id="kk">◀ 0.1</button><button class="chip" id="kn">0.1 ▶</button><button class="big" id="sm" style="grid-column:span 2">New question</button>`
+plot-titik:0	>Dot Plot · Chapter 12<
+plot-titik:3	>● Build Data<
+plot-titik:4	>± Effect of Changes<
+plot-titik:6	="Mode"
+plot-titik:7	="Interactive dot plot"
+plot-titik:9	' and '
+plot-titik:10	'Drag here to remove'
+plot-titik:11	'median '
+plot-titik:12	'mean '
+plot-titik:13	'Tap above the number line to add data'
+plot-titik:14	`<div class="stats"><div class="stat"><small>n</small><b>${st?st.n:0}</b></div><div class="stat"><small>Mode</small><b style="color:var(--mod)">${st?modTxt(st.mod):'–'}</b></div><div class="stat"><small>Median</small><b style="color:var(--med)">${st?f2(st.med):'–'}</b></div><div class="stat"><small>Mean</small><b style="color:var(--min)">${st?f2(st.mean):'–'}</b></div></div>`
+plot-titik:15	`<b class="t">Build your set of data</b>${statBox(st)}`
+plot-titik:16	`<div class="eq">Mean = ${sum(S.d)} ÷ ${st.n} = ${f2(st.mean)}${st.n<=14?`<br>Arranged: ${st.s.join(', ')}`:''}</div>`
+plot-titik:17	`<div class="tip">Tap to add ● · drag ● left/right to change the value · drag down to remove. Try adding an <b>extreme value</b> and see the mean move!</div>`
+plot-titik:18	`<b class="t">Effect of a uniform change</b>${statBox(st)}`
+plot-titik:19	`<div class="eq">Before → after: mode ${modTxt(p.mod)} → ${modTxt(st.mod)} · median ${f2(p.med)} → ${f2(st.med)} · mean ${f2(p.mean)} → ${f2(st.mean)}<br><span style="color:var(--c1)">${S.last}</span></div>`
+plot-titik:20	`<div class="tip">Press a button to change <b>every</b> value. The dashed triangle shows the mean before the change.</div>`
+plot-titik:21	`<b class="t">Challenge: build a set of data with</b><div class="chk">${G.map((c,i)=>`<span class="${ok[i]?'ok':'no'}">${ok[i]?'✓':'○'} ${c[0]}</span>`).join('')}</div>${statBox(st)}`
+plot-titik:22	`<div class="eq ok">✓ Great! All conditions are met. Score: ${S.score}</div>`
+plot-titik:23	`<div class="tip">Tap to add ●, drag to change, drag down to remove. Score: ${S.score}</div>`
+plot-titik:25	`mode = ${mo}`
+plot-titik:27	`mean = ${mn}`
+plot-titik:28	'Not possible: some values would go off the number line 0 – 20.'
+plot-titik:29	`<button class="chip" id="ek">+ Extreme value</button><button class="chip" id="bu">Remove last</button><button class="big alt" id="ko">Clear</button><button class="big" id="rw">Random data</button>`
+plot-titik:30	`<button class="chip" id="p2">Each value + 2</button><button class="chip" id="m2">Each value − 2</button><button class="chip" id="x2">Each value × 2</button><button class="big" id="rw">Random data</button>`
+plot-titik:31	'Each value + 2: the mode, median and mean all + 2.'
+plot-titik:32	'Each value − 2: the mode, median and mean all − 2.'
+plot-titik:33	'Each value × 2: the mode, median and mean all × 2.'
+plot-titik:34	`<button class="big alt" id="ko" style="grid-column:span 2">Clear</button><button class="big" id="nb" style="grid-column:span 2">New challenge</button>`
+plot-titik:+1	'tiada'	'none'

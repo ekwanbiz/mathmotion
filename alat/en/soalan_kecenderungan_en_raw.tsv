@@ -1,0 +1,14 @@
+who: 'murid'	who: 'pupils'
+who: 'perlawanan'	who: 'matches'
+who: 'keluarga'	who: 'families'
+who: 'pokok'	who: 'plants'
+who: 'pengunjung'	who: 'visitors'
+nm: 'jisim'	nm: 'mass'
+nm: 'markah'	nm: 'marks'
+nm: 'masa'	nm: 'time'
+nm: 'tinggi'	nm: 'height'
+nm: 'umur'	nm: 'age'
+['mod', 'median', 'min'][k	['mode', 'median', 'mean'][k
+what === 'mod'	what === 'mode'
+/tidak berubah/.test(v.q)	/do not change/.test(v.q)
+/kelas mod/.test(v.q)	/modal class/.test(v.q)

@@ -6,9 +6,9 @@ s = open(f'{B}/bab.js', encoding='utf-8').read()
 P = [l.rstrip('\n').split('\t', 1) for l in open(T, encoding='utf-8') if l.strip() and not l.startswith('#')]
 miss = []
 for a, b in sorted(P, key=lambda r: -len(r[0])):
-    k = "'" + a + "'"
-    if k not in s: miss.append(a); continue
-    s = s.replace(k, "'" + b.replace("'", "\\'") + "'")
+    k, k2 = "'" + a + "'", '"' + a + '"'
+    if k not in s and k2 not in s: miss.append(a); continue
+    s = s.replace(k, "'" + b.replace("'", "\\'") + "'").replace(k2, '"' + b.replace('"', '\\"') + '"')
 if miss: sys.exit('tak jumpa: ' + repr(miss))
 s = re.sub(r'/\*.*?\*/\n?', '', s, flags=re.S)
 s = re.sub(r'[ \t]*//[^\n\'"]*$', '', s, flags=re.M)
