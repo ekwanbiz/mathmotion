@@ -1,0 +1,347 @@
+Dalam satu kejohanan, ${L.n} pasukan bermain. Setiap pasukan bermain tepat sekali dengan setiap pasukan lain. Kejohanan ini diwakili oleh graf: pasukan sebagai bucu dan perlawanan sebagai tepi. (a) Nyatakan darjah setiap bucu. (b) Hitung bilangan perlawanan.	In a tournament, ${L.n} teams play. Each team plays exactly once against every other team. This tournament is represented by a graph: teams as vertices and matches as edges. (a) State the degree of each vertex. (b) Calculate the number of matches.
+Rajah di bawah menunjukkan jarak (km) jalan antara beberapa tempat. (a) Cari laluan terpendek dari ${R.s} ke ${R.t} dan jaraknya. (b) Jalan ${R.cl} ditutup untuk kerja pembaikan. Cari laluan terpendek yang baharu dan pertambahan jarak.	The diagram below shows the distances (km) of the roads between several places. (a) Find the shortest route from ${R.s} to ${R.t} and its distance. (b) Road ${R.cl} is closed for repair works. Find the new shortest route and the increase in distance.
+Sebuah ambulans bergerak dari ${R.s} ke ${R.t} dalam rangkaian di bawah (masa dalam minit). (a) Nyatakan laluan paling cepat. (b) Jika jalan ${R.cl} sesak dan tidak boleh digunakan, berapakah masa tambahan yang diperlukan?	An ambulance travels from ${R.s} to ${R.t} in the network below (time in minutes). (a) State the fastest route. (b) If road ${R.cl} is congested and cannot be used, how much additional time is needed?
+Rajah di bawah menunjukkan graf G dengan ${A.n} bucu dan ${A.m} tepi. (a) Berapakah bilangan tepi bagi pokok yang merangkumi semua bucu G? (b) Berapakah bilangan tepi yang perlu dibuang? (c) Lukis satu pokok bagi G.	The diagram below shows graph G with ${A.n} vertices and ${A.m} edges. (a) How many edges does a tree that includes all the vertices of G have? (b) How many edges need to be removed? (c) Draw a tree for G.
+Rajah di bawah menunjukkan masa (minit) dan bayaran tol (RM) bagi jalan dari rumah (R) ke pejabat (L). Encik Hadi mesti tiba dalam masa ${T} minit dengan bayaran tol paling rendah. Laluan manakah patut dipilih?	The diagram below shows the time (minutes) and toll charges (RM) for the roads from home (R) to the office (L). Encik Hadi must arrive within ${T} minutes with the lowest toll charges. Which route should be chosen?
+Graf terarah berpemberat di bawah mewakili laluan penghantaran (km). (a) Nyatakan laluan terpendek dari ${D.s} ke ${D.t}. (b) Berapakah perbezaan jarak antara laluan terpanjang dengan laluan terpendek?	The weighted directed graph below represents delivery routes (km). (a) State the shortest route from ${D.s} to ${D.t}. (b) What is the difference in distance between the longest route and the shortest route?
+Rajah di bawah menunjukkan sebuah pokok. (a) Senaraikan bucu yang boleh dibuang supaya graf yang tinggal masih pokok. (b) Jika bucu ${Cd.x} dibuang, adakah graf yang tinggal masih pokok? Terangkan.	The diagram below shows a tree. (a) List the vertices that can be removed so that the remaining graph is still a tree. (b) If vertex ${Cd.x} is removed, is the remaining graph still a tree? Explain.
+${N} memilih laluan ${few} dari ${s} ke ${t} kerana laluan itu melalui paling sedikit tepi. Jumlah pemberatnya ialah ${fw}. Adakah laluan itu paling pendek? Jika tidak, nyatakan laluan terpendek.	${N} chooses the route ${few} from ${s} to ${t} because the route passes through the fewest edges. Its total weight is ${fw}. Is the route the shortest? If not, state the shortest route.
+Rajah di bawah menunjukkan jalan sehala dan masa perjalanan (minit) antara beberapa lokasi. (a) Senaraikan semua laluan dari ${D.s} ke ${D.t}. (b) Laluan manakah paling cepat? Berapakah masanya?	The diagram below shows one-way roads and the travel time (minutes) between several locations. (a) List all the routes from ${D.s} to ${D.t}. (b) Which route is the fastest? What is its time?
+Rajah di bawah menunjukkan rangkaian terarah berpemberat. Pemberat ialah kos (RM). (a) Berapakah bilangan laluan dari ${D.s} ke ${D.t}? (b) Cari laluan dengan kos minimum dan nyatakan kosnya.	The diagram below shows a weighted directed network. The weight is the cost (RM). (a) What is the number of routes from ${D.s} to ${D.t}? (b) Find the route with the minimum cost and state its cost.
+Rangkaian di bawah menunjukkan kos (RM) penghantaran antara gudang. (a) Cari kos minimum dari ${R.s} ke ${R.t}. (b) Laluan ${R.cl} tidak lagi digunakan. Berapakah kos minimum yang baharu?	The network below shows the delivery costs (RM) between warehouses. (a) Find the minimum cost from ${R.s} to ${R.t}. (b) Route ${R.cl} is no longer used. What is the new minimum cost?
+Sebuah pokok mempunyai ${Bp.n} bucu. Darjah ${Bp.n - 1} daripada bucunya ialah ${tg5Dan(Bp.ds.slice(0, -1))}. (a) Berapakah bilangan tepi pokok itu? (b) Cari darjah bucu yang terakhir.	A tree has ${Bp.n} vertices. The degrees of ${Bp.n - 1} of its vertices are ${tg5Dan(Bp.ds.slice(0, -1))}. (a) What is the number of edges of the tree? (b) Find the degree of the last vertex.
+Sebuah graf mempunyai V = ${Mx.V} dan E = ${Mx.E}. (a) Nyatakan darjah setiap bucu. (b) Tunjukkan bahawa jumlah darjah = 2 × bilangan tepi. (c) Adakah graf ini graf mudah? Terangkan.	A graph has V = ${Mx.V} and E = ${Mx.E}. (a) State the degree of each vertex. (b) Show that the sum of degrees = 2 × the number of edges. (c) Is this graph a simple graph? Explain.
+Sebuah rangkaian mempunyai ${m} tepi. ${nm.length - 1} bucu mempunyai darjah ${tg5Dan(ds.slice(0, -1))}. Bucu terakhir, ${nm[nm.length - 1]}, mempunyai darjah x. Cari nilai x.	A network has ${m} edges. ${nm.length - 1} vertices have degrees ${tg5Dan(ds.slice(0, -1))}. The last vertex, ${nm[nm.length - 1]}, has degree x. Find the value of x.
+Sebuah graf mudah mempunyai ${Rg.n} bucu dan setiap bucu berdarjah ${Rg.d}. (a) Hitung bilangan tepi. (b) Jika satu tepi baharu ditambah, berapakah jumlah darjah yang baharu?	A simple graph has ${Rg.n} vertices and each vertex has degree ${Rg.d}. (a) Calculate the number of edges. (b) If one new edge is added, what is the new sum of degrees?
+Graf terarah di bawah menunjukkan siapa mengikut siapa di media sosial (anak panah dari pengikut kepada orang yang diikut). Siapakah mempunyai paling ramai pengikut?	The directed graph below shows who follows whom on social media (arrows from the follower to the person followed). Who has the most followers?
+Sebuah syarikat ingin mengurangkan kabel dalam rangkaian di bawah tetapi semua bucu mesti kekal bersambung tanpa litar. Berapakah bilangan kabel yang boleh dibuang?	A company wants to reduce the cables in the network below but all the vertices must remain connected without circuits. How many cables can be removed?
+${N} ingin bergerak dari ${s} ke ${t}. Pemberat dalam rangkaian di bawah ialah ${u[2]} (${u[0]}). Laluan manakah patut dipilih oleh ${N} untuk meminimumkan ${u[1]}?	${N} wants to travel from ${s} to ${t}. The weight in the network below is the ${u[2]} (${u[0]}). Which route should ${N} choose to minimise the ${u[1]}?
+Darjah bucu terakhir = ${2 * (Bp.n - 1)} − (${Bp.ds.slice(0, -1).join(' + ')}) = ${2 * (Bp.n - 1)} − ${tg5Sum(Bp.ds.slice(0, -1))} = ${Bp.ds[Bp.ds.length - 1]}	Degree of the last vertex = ${2 * (Bp.n - 1)} − (${Bp.ds.slice(0, -1).join(' + ')}) = ${2 * (Bp.n - 1)} − ${tg5Sum(Bp.ds.slice(0, -1))} = ${Bp.ds[Bp.ds.length - 1]}
+Puan Siti memandu dari R ke L dalam rangkaian di bawah. Dia mempunyai paling lama ${T} minit. Cari laluan dengan kos tol minimum yang memenuhi syarat masa itu.	Puan Siti drives from R to L in the network below. She has at most ${T} minutes. Find the route with the minimum toll cost that satisfies the time condition.
+Berdasarkan rangkaian di bawah, senaraikan semua laluan dari R ke L yang mengambil masa tidak lebih daripada ${T} minit. Seterusnya, pilih laluan paling murah.	Based on the network below, list all the routes from R to L that take no more than ${T} minutes. Hence, choose the cheapest route.
+Sebuah graf mempunyai ${m} tepi. Darjah bucu ${tg5Dan(nm.slice(0, -1))} masing-masing ialah ${tg5Dan(ds.slice(0, -1))}. Cari darjah bucu ${nm[nm.length - 1]}.	A graph has ${m} edges. The degrees of vertices ${tg5Dan(nm.slice(0, -1))} are ${tg5Dan(ds.slice(0, -1))} respectively. Find the degree of vertex ${nm[nm.length - 1]}.
+Sebanyak ${n} buah rumah perlu disambung dengan kabel supaya semua rumah bersambung dan tiada litar (sebuah pokok). Berapakah bilangan kabel yang diperlukan?	A total of ${n} houses need to be connected with cables so that all the houses are connected and there are no circuits (a tree). How many cables are needed?
+Graf terkait di bawah mempunyai ${n} bucu dan ${m} tepi. Berapakah bilangan tepi yang perlu dibuang supaya graf itu menjadi pokok yang merangkumi semua bucu?	The connected graph below has ${n} vertices and ${m} edges. How many edges need to be removed so that the graph becomes a tree that includes all the vertices?
+Sebuah van penghantaran bergerak dari ${s} ke ${t} melalui jalan sehala dalam rajah di bawah. Pemberat ialah ${u[2]} (${u[0]}). Laluan manakah paling jimat?	A delivery van travels from ${s} to ${t} through the one-way roads in the diagram below. The weight is the ${u[2]} (${u[0]}). Which route is the most economical?
+Graf G mempunyai ${nm.length} bucu dan ${m} tepi. Diberi ${nm.slice(0, -1).map((v, i) => `d(${v}) = ${ds[i]}`).join(', ')}. Cari d(${nm[nm.length - 1]}).	Graph G has ${nm.length} vertices and ${m} edges. Given ${nm.slice(0, -1).map((v, i) => `d(${v}) = ${ds[i]}`).join(', ')}. Find d(${nm[nm.length - 1]}).
+Rajah di bawah menunjukkan rangkaian mengikut di media sosial. Kenal pasti individu yang menerima paling banyak anak panah dan nyatakan bilangannya.	The diagram below shows a social media follow network. Identify the individual who receives the most arrows and state the number.
+Sebuah rangkaian jalan raya menghubungkan ${n} bandar. Darjah setiap bandar ialah ${tg5Dan(ds)}. Berapakah bilangan jalan raya dalam rangkaian itu?	A road network connects ${n} towns. The degree of each town is ${tg5Dan(ds)}. What is the number of roads in the network?
+Graf terarah di bawah menunjukkan jalan sehala dan ${u[2]} (${u[0]}). Cari laluan dari ${s} ke ${t} yang mempunyai jumlah ${u[1]} paling kecil.	The directed graph below shows one-way roads and the ${u[2]} (${u[0]}). Find the route from ${s} to ${t} that has the smallest total ${u[1]}.
+Berapakah bilangan minimum tepi yang perlu dibuang daripada graf di bawah untuk mendapatkan sebuah pokok yang masih menyambungkan semua bucu?	What is the minimum number of edges that need to be removed from the graph below to obtain a tree that still connects all the vertices?
+(c) Pilih ${A.n - 1} tepi yang menyambungkan semua bucu tanpa litar, contohnya ${A.tree}. Jawapan lain yang memenuhi syarat juga diterima.	(c) Choose ${A.n - 1} edges that connect all the vertices without circuits, for example ${A.tree}. Other answers that satisfy the conditions are also accepted.
+Sebuah syarikat bas menyediakan laluan terus berikut: ${list}. Bandar manakah mempunyai paling banyak laluan terus? Gunakan konsep darjah.	A bus company provides the following direct routes: ${list}. Which town has the most direct routes? Use the concept of degree.
+Senaraikan semua laluan dari ${s} ke ${t} dalam graf terarah di bawah. Seterusnya, kenal pasti laluan dengan jumlah pemberat terkecil.	List all the routes from ${s} to ${t} in the directed graph below. Hence, identify the route with the smallest total weight.
+Bucu ${v} dan semua tepi yang bersambung dengannya dibuang daripada graf di bawah. Berapakah bilangan tepi dalam subgraf yang tinggal?	Vertex ${v} and all the edges connected to it are removed from the graph below. How many edges are there in the remaining subgraph?
+Stesen ${v} dalam rangkaian di bawah ditutup, jadi semua laluan ke stesen itu juga ditutup. Berapakah bilangan laluan yang masih ada?	Station ${v} in the network below is closed, so all the routes to the station are also closed. How many routes are still available?
+Graf di bawah menunjukkan ${u[2]} (${u[0]}) antara beberapa tempat. Cari laluan dari ${s} ke ${t} dengan jumlah ${u[1]} paling kecil.	The graph below shows the ${u[2]} (${u[0]}) between several places. Find the route from ${s} to ${t} with the smallest total ${u[1]}.
+${N} melalui laluan ${path} dalam rangkaian di bawah. Pemberat ialah ${u[2]} (${u[0]}). Berapakah jumlah ${u[1]} perjalanan ${N}?	${N} travels along the route ${path} in the network below. The weight is the ${u[2]} (${u[0]}). What is the total ${u[1]} of ${N}'s journey?
+Dengan mengikut arah anak panah, tentukan laluan dari ${s} ke ${t} yang jumlah pemberatnya minimum. Nyatakan jumlah pemberat itu.	By following the direction of the arrows, determine the route from ${s} to ${t} whose total weight is the minimum. State the total weight.
+Laluan bas terus yang disediakan ialah: ${list}. Wakilkan maklumat ini sebagai graf. Berapakah bilangan bucu dan bilangan tepi?	The direct bus routes provided are: ${list}. Represent this information as a graph. What is the number of vertices and the number of edges?
+Lengkapkan: Graf di bawah ada ${n} bucu dan ${m} tepi. Pokok perlu ${n} − 1 = ${n - 1} tepi, maka bilangan tepi dibuang = ___	Complete: The graph below has ${n} vertices and ${m} edges. A tree needs ${n} − 1 = ${n - 1} edges, so the number of edges removed = ___
+Dalam rangkaian sosial di bawah, setiap tepi bermaksud dua murid berkawan. Nyatakan darjah bucu ${v} dan terangkan maksudnya.	In the social network below, each edge means two pupils are friends. State the degree of vertex ${v} and explain its meaning.
+Satu subgraf dibina dengan membuang bucu ${v} daripada graf di bawah. Berapakah bilangan bucu dan bilangan tepi subgraf itu?	A subgraph is formed by removing vertex ${v} from the graph below. State the number of vertices and the number of edges of the subgraph.
+(b) d(${Cd.x}) = ${Cd.dx}. Apabila ${Cd.x} dibuang, ${Cd.dx} tepi turut dibuang dan pokok terpisah kepada ${Cd.dx} bahagian.	(b) d(${Cd.x}) = ${Cd.dx}. When ${Cd.x} is removed, ${Cd.dx} edges are also removed and the tree separates into ${Cd.dx} parts.
+Berdasarkan graf di bawah, pemberat setiap tepi ialah ${u[1]} dalam ${u[0]}. Berapakah jumlah ${u[1]} bagi laluan ${path}?	Based on the graph below, the weight of each edge is the ${u[1]} in ${u[0]}. What is the total ${u[1]} of the route ${path}?
+Situasi: ${s}. Adakah graf yang mewakili situasi ini terarah atau tidak terarah, dan berpemberat atau tidak berpemberat?	Situation: ${s}. Is the graph that represents this situation directed or undirected, and weighted or unweighted?
+Darjah bucu-bucu sebuah graf ialah ${tg5Dan(ds)}. ${N} berkata bilangan tepinya ialah ${tg5Sum(ds)}. Adakah ${N} betul?	The degrees of the vertices of a graph are ${tg5Dan(ds)}. ${N} says the number of edges is ${tg5Sum(ds)}. Is ${N} correct?
+Graf di bawah mewakili beberapa stesen bas dan jalan yang menghubungkannya. Berapakah bilangan bucu dan bilangan tepi?	The graph below represents several bus stations and the roads that connect them. What is the number of vertices and the number of edges?
+Perhatikan graf di bawah. Adakah ia mempunyai gelung atau berbilang tepi? Seterusnya nyatakan sama ada ia graf mudah.	Observe the graph below. Does it have loops or multiple edges? Hence state whether it is a simple graph.
+Graf terarah di bawah menunjukkan siapa menghantar mesej kepada siapa. Berapakah bilangan anak panah yang ${io} ${v}?	The directed graph below shows who sends messages to whom. How many arrows ${io} ${v}?
+Kira bilangan bucu dan bilangan tepi dalam graf di bawah. Ingat: gelung dan berbilang tepi juga dikira sebagai tepi.	Count the number of vertices and the number of edges in the graph below. Remember: loops and multiple edges are also counted as edges.
+Tidak, kerana graf mempunyai litar (${g.E.length} tepi, sedangkan pokok dengan ${n} bucu hanya ada ${n - 1} tepi)	No, because the graph has a circuit (${g.E.length} edges, whereas a tree with ${n} vertices has only ${n - 1} edges)
+Sebuah rangkaian kabel berbentuk pokok menggunakan ${n - 1} kabel. Berapakah bilangan rumah yang disambungkan?	A tree-shaped cable network uses ${n - 1} cables. How many houses are connected?
+Tentukan laluan terpendek dari ${s} ke ${t} dalam graf berpemberat di bawah dan nyatakan jumlah pemberatnya.	Determine the shortest route from ${s} to ${t} in the weighted graph below and state its total weight.
+Tidak, kerana tepi (${g.nm[Math.min(extra.a, extra.b)]}, ${g.nm[Math.max(extra.a, extra.b)]}) tiada dalam G	No, because edge (${g.nm[Math.min(extra.a, extra.b)]}, ${g.nm[Math.max(extra.a, extra.b)]}) is not in G
+(a) Setiap pasukan menentang ${L.n} − 1 = ${L.n - 1} pasukan lain, maka darjah setiap bucu = ${L.n - 1}.	(a) Each team plays against ${L.n} − 1 = ${L.n - 1} other teams, so the degree of each vertex = ${L.n - 1}.
+Graf itu juga mesti terkait dan tiada litar. Contohnya segi tiga dengan satu bucu terasing bukan pokok.	The graph must also be connected and have no circuits. For example, a triangle with one isolated vertex is not a tree.
+Laluan penerbangan dua hala: ${list}. Jika maklumat ini diwakili sebagai graf, apakah darjah bucu ${v}?	Two-way flight routes: ${list}. If this information is represented as a graph, what is the degree of vertex ${v}?
+(b) Jumlah darjah = ${Mx.ds.join(' + ')} = ${Mx.sum}; bilangan tepi = ${Mx.m}; 2 × ${Mx.m} = ${Mx.sum}	(b) Sum of degrees = ${Mx.ds.join(' + ')} = ${Mx.sum}; number of edges = ${Mx.m}; 2 × ${Mx.m} = ${Mx.sum}
+Adakah wujud sebuah graf dengan ${O.ds.length} bucu yang mempunyai darjah ${tg5Dan(O.ds)}? Terangkan.	Does a graph with ${O.ds.length} vertices that have degrees ${tg5Dan(O.ds)} exist? Explain.
+(c) ${Mx.loop} ialah gelung dan ${Mx.multi} muncul dua kali (berbilang tepi), maka bukan graf mudah.	(c) ${Mx.loop} is a loop and ${Mx.multi} appears twice (multiple edges), so it is not a simple graph.
+Graf berpemberat di bawah menunjukkan ${u[2]} (${u[0]}). Hitung jumlah pemberat bagi laluan ${path}.	The weighted graph below shows ${u[2]} (${u[0]}). Calculate the total weight of the route ${path}.
+Rajah di bawah menunjukkan rangkaian kawan dalam satu kumpulan murid. Berapakah bilangan kawan ${v}?	The diagram below shows a network of friends in a group of pupils. How many friends does ${v} have?
+Nyatakan sama ada graf di bawah terarah atau tidak terarah, dan berpemberat atau tidak berpemberat.	State whether the graph below is directed or undirected, and weighted or unweighted.
+Graf terarah di bawah mewakili jalan sehala. Berapakah bilangan jalan yang ${io} persimpangan ${v}?	The directed graph below represents one-way roads. How many roads ${io} junction ${v}?
+Tuliskan set tepi, E bagi graf terarah di bawah. Ingat: tertib bucu dalam setiap pasangan penting.	Write the set of edges, E of the directed graph below. Remember: the order of the vertices in each pair is important.
+Semak sama ada graf di bawah terkait dan tiada litar. Seterusnya tentukan sama ada graf itu pokok.	Check whether the graph below is connected and has no circuits. Hence determine whether the graph is a tree.
+Rangkaian di bawah menunjukkan hubungan kawan. Siapakah murid yang mempunyai paling ramai kawan?	The network below shows friendships. Who is the pupil with the most friends?
+Set tepi sebuah graf ialah E = ${E}. Tanpa melukis graf, tentukan jumlah darjah semua bucunya.	The set of edges of a graph is E = ${E}. Without drawing the graph, determine the sum of the degrees of all its vertices.
+Sebuah graf mempunyai ${n} bucu dengan darjah ${tg5Dan(ds)}. Berapakah bilangan tepi graf itu?	A graph has ${n} vertices with degrees ${tg5Dan(ds)}. What is the number of edges of the graph?
+Rajah di bawah menunjukkan sebuah graf terarah. Berapakah bilangan tepi yang ${io} bucu ${v}?	The diagram below shows a directed graph. How many edges ${io} vertex ${v}?
+rangkaian rakan di media sosial, dengan kedua-dua pihak mesti bersetuju untuk menjadi rakan	a network of friends on social media, where both parties must agree to become friends
+Dalam rangkaian di bawah, X → Y bermaksud X mengikut Y. Siapakah yang paling ramai diikuti?	In the network below, X → Y means X follows Y. Who is followed the most?
+Graf di bawah mewakili jalan yang menghubungkan beberapa kampung. Apakah darjah bucu ${v}?	The graph below represents the roads that connect several villages. What is the degree of vertex ${v}?
+Rajah di bawah menunjukkan sebuah graf. Nyatakan bilangan bucu dan bilangan tepi graf itu.	The diagram below shows a graph. State the number of vertices and the number of edges of the graph.
+(a) ${Mx.dtxt} (b) ${Mx.sum} = 2 × ${Mx.m} (c) Bukan, kerana ada gelung dan berbilang tepi	(a) ${Mx.dtxt} (b) ${Mx.sum} = 2 × ${Mx.m} (c) No, because there are loops and multiple edges
+(a) ${R.b1}, ${R.w1} minit (b) ${R.w2 - R.w1} minit (laluan baharu ${R.b2}, ${R.w2} minit)	(a) ${R.b1}, ${R.w1} minutes (b) ${R.w2 - R.w1} minutes (new route ${R.b2}, ${R.w2} minutes)
+Lengkapkan: Graf dengan E = ${E} mempunyai ${m} tepi, maka jumlah darjah = 2 × ${m} = ___	Complete: The graph with E = ${E} has ${m} edges, so the sum of degrees = 2 × ${m} = ___
+Dalam graf terarah, (A, B) bermaksud dari A ke B, manakala (B, A) bermaksud dari B ke A.	In a directed graph, (A, B) means from A to B, whereas (B, A) means from B to A.
+Jika satu bucu dibuang daripada graf, semua tepi yang bersambung dengannya juga dibuang.	If a vertex is removed from a graph, all the edges connected to it are also removed.
+Rangkaian ialah graf yang mempunyai sekurang-kurangnya sepasang bucu yang disambungkan.	A network is a graph that has at least one pair of connected vertices.
+Lengkapkan: Jumlah darjah = ${ds.join(' + ')} = ${tg5Sum(ds)}, maka bilangan tepi = ___	Complete: Sum of degrees = ${ds.join(' + ')} = ${tg5Sum(ds)}, so the number of edges = ___
+Graf ${d ? 'terarah' : 'tidak terarah'} dan ${w ? 'berpemberat' : 'tidak berpemberat'}	${d ? 'Directed' : 'Undirected'} and ${w ? 'weighted' : 'unweighted'} graph
+(b) Satu tepi menambah 2 kepada jumlah darjah: ${Rg.n * Rg.d} + 2 = ${Rg.n * Rg.d + 2}	(b) One edge adds 2 to the sum of degrees: ${Rg.n * Rg.d} + 2 = ${Rg.n * Rg.d + 2}
+${N} berkata graf H ialah subgraf bagi graf G dalam rajah di bawah. Adakah ${N} betul?	${N} says graph H is a subgraph of graph G in the diagram below. Is ${N} correct?
+${N} berkata sebuah pokok dengan ${n - 1} tepi mempunyai ${w} bucu. Adakah ${N} betul?	${N} says a tree with ${n - 1} edges has ${w} vertices. Is ${N} correct?
+Berdasarkan rangkaian kawan di bawah, siapakah yang <b>tidak</b> berkawan dengan ${v}?	Based on the network of friends below, who is <b>not</b> friends with ${v}?
+Setiap tepi mempunyai dua hujung, jadi setiap tepi menyumbang 2 kepada jumlah darjah.	Each edge has two ends, so each edge contributes 2 to the sum of degrees.
+Panjang lukisan tidak penting. Pemberat dibaca daripada nilai yang ditulis pada tepi.	The length of the drawing is not important. The weight is read from the value written on the edge.
+Laluan terpanjang: ${D.mx} km, maka perbezaan = ${D.mx} − ${D.bw} = ${D.mx - D.bw} km	Longest route: ${D.mx} km, so the difference = ${D.mx} − ${D.bw} = ${D.mx - D.bw} km
+Semakan: ${g.nm.map((v, i) => `d(${v}) = ${d[i]}`).join(', ')}; jumlah = ${tg5Sum(d)}	Check: ${g.nm.map((v, i) => `d(${v}) = ${d[i]}`).join(', ')}; sum = ${tg5Sum(d)}
+Graf ini: ${n} bucu, ${g.E.length} tepi, ${tg5Conn(g) ? 'terkait' : 'tidak terkait'}.	This graph: ${n} vertices, ${g.E.length} edges, ${tg5Conn(g) ? 'connected' : 'not connected'}.
+Graf ada ${m} tepi. Darjah ${ds.length} bucu: ${ds.join(', ')}. Darjah bucu terakhir?	The graph has ${m} edges. Degrees of ${ds.length} vertices: ${ds.join(', ')}. Degree of the last vertex?
+Berbilang tepi ialah dua atau lebih tepi yang menyambungkan pasangan bucu yang sama.	Multiple edges are two or more edges that connect the same pair of vertices.
+${N} berkata darjah bucu ${v} dalam graf di bawah ialah ${wrong}. Adakah ${N} betul?	${N} says the degree of vertex ${v} in the graph below is ${wrong}. Is ${N} correct?
+Pemberat ialah nilai pada tepi yang mewakili kuantiti seperti jarak, masa atau kos.	A weight is a value on an edge that represents a quantity such as distance, time or cost.
+Tulis setiap tepi sebagai pasangan bucu di hujungnya. Gelung pada X ditulis (X, X).	Write each edge as the pair of vertices at its ends. A loop at X is written as (X, X).
+rangkaian kabel elektrik antara rumah yang menunjukkan kos pemasangan setiap kabel	a network of electric cables between houses that shows the installation cost of each cable
+Rajah di bawah menunjukkan graf G dan graf H. Adakah H subgraf bagi G? Beri sebab.	The diagram below shows graph G and graph H. Is H a subgraph of G? Give a reason.
+${N} berkata sebuah pokok dengan ${n} bucu mempunyai ${w} tepi. Adakah ${N} betul?	${N} says a tree with ${n} vertices has ${w} edges. Is ${N} correct?
+Setiap tepi ditulis sebagai (bucu permulaan, bucu akhir) mengikut arah anak panah.	Each edge is written as (initial vertex, terminal vertex) following the direction of the arrow.
+Graf tidak terarah boleh berpemberat, contohnya peta jalan dua hala dengan jarak.	An undirected graph can be weighted, for example a map of two-way roads with distances.
+Sebuah graf G mempunyai V = ${V} dan E = ${E}. Hitung jumlah darjah bucu-bucu G.	A graph G has V = ${V} and E = ${E}. Calculate the sum of the degrees of the vertices of G.
+pengikut di aplikasi media sosial, dengan A boleh mengikut B tanpa B mengikut A	followers on a social media app, where A can follow B without B following A
+Bucu hanya titik yang ditanda. Dua tepi boleh bersilang tanpa bertemu di bucu.	Vertices are only the marked points. Two edges can cross without meeting at a vertex.
+Rangkaian rakan yang saling berkawan paling sesuai diwakili oleh graf terarah.	A network of friends who are friends with each other is best represented by a directed graph.
+(a) Hanya bucu berdarjah 1 boleh dibuang tanpa memutuskan pokok: ${Cd.leaves}.	(a) Only vertices of degree 1 can be removed without breaking the tree: ${Cd.leaves}.
+Tepi yang dilukis lebih panjang sentiasa mempunyai pemberat yang lebih besar.	An edge that is drawn longer always has a greater weight.
+${tg5PStr(g, x.p)}: ${x.m} min, RM${x.k}${x.m <= T ? '' : ' (melebihi masa)'}	${tg5PStr(g, x.p)}: ${x.m} min, RM${x.k}${x.m <= T ? '' : ' (exceeds the time)'}
+Gelung menyentuh bucu A pada dua hujung, jadi ia menambah 2 kepada darjah A.	A loop touches vertex A at both ends, so it adds 2 to the degree of A.
+(a) ${R.b1}, ${R.w1} km (b) ${R.b2}, ${R.w2} km; bertambah ${R.w2 - R.w1} km	(a) ${R.b1}, ${R.w1} km (b) ${R.b2}, ${R.w2} km; an increase of ${R.w2 - R.w1} km
+Ya, kerana graf terkait, tiada litar dan bilangan tepi = ${n} − 1 = ${n - 1}	Yes, because the graph is connected, has no circuits and the number of edges = ${n} − 1 = ${n - 1}
+${N} berkata graf di bawah ialah ${wrong.toLowerCase()}. Adakah ${N} betul?	${N} says the graph below is a ${wrong.toLowerCase()}. Is ${N} correct?
+Semak sama ada tepi mempunyai anak panah (terarah) dan nilai (berpemberat).	Check whether the edges have arrows (directed) and values (weighted).
+${N} berkata graf di bawah ialah graf mudah. Adakah ${N} betul? Terangkan.	${N} says the graph below is a simple graph. Is ${N} correct? Explain.
+Lengkapkan: Pokok dengan ${n - 1} tepi mempunyai ${n - 1} + 1 = ___ bucu.	Complete: A tree with ${n - 1} edges has ${n - 1} + 1 = ___ vertices.
+(a) ${A.n - 1} (b) ${A.m - A.n + 1} (c) Contoh: ${A.tree} (rajah jawapan)	(a) ${A.n - 1} (b) ${A.m - A.n + 1} (c) Example: ${A.tree} (answer diagram)
+Pemberat: ${p.e.map(i => `${tg5Ed(g, g.E[i])} = ${g.E[i].w}`).join(', ')}	Weights: ${p.e.map(i => `${tg5Ed(g, g.E[i])} = ${g.E[i].w}`).join(', ')}
+Darjah sesuatu bucu ialah bilangan tepi yang bersambung dengan bucu itu.	The degree of a vertex is the number of edges connected to that vertex.
+Jumlah darjah semua bucu dalam sebuah graf ialah dua kali bilangan tepi.	The sum of the degrees of all the vertices in a graph is twice the number of edges.
+Hubungan berkawan adalah dua hala, maka graf tidak terarah lebih sesuai.	Friendship is two-way, so an undirected graph is more suitable.
+Pokok: graf terkait, tiada litar, dan bilangan tepi = bilangan bucu − 1.	Tree: a connected graph, no circuits, and number of edges = number of vertices − 1.
+penghantaran e-mel yang menunjukkan siapa menghantar e-mel kepada siapa	the sending of e-mails that shows who sends e-mails to whom
+Nyatakan sama ada graf di bawah ialah graf mudah atau bukan. Terangkan.	State whether the graph below is a simple graph or not. Explain.
+Tidak wujud, kerana jumlah darjah = ${tg5Sum(O.ds)} ialah nombor ganjil	It does not exist, because the sum of degrees = ${tg5Sum(O.ds)} is an odd number
+Senaraikan semua tepi graf terarah di bawah sebagai pasangan bertertib.	List all the edges of the directed graph below as ordered pairs.
+Bandingkan bucu dan tepi graf H dengan graf G. Adakah H subgraf bagi G?	Compare the vertices and edges of graph H with graph G. Is H a subgraph of G?
+${N} menolak 1 daripada bilangan tepi, sedangkan sepatutnya menambah 1.	${N} subtracted 1 from the number of edges, when 1 should have been added.
+Tidak, kerana ada berbilang tepi antara ${g.nm[e2.a]} dan ${g.nm[e2.b]}	No, because there are multiple edges between ${g.nm[e2.a]} and ${g.nm[e2.b]}
+Berapakah tepi yang mesti dibuang supaya graf ini menjadi <b>pokok</b>?	How many edges must be removed so that this graph becomes a <b>tree</b>?
+Sebuah graf boleh menjadi terarah dan berpemberat pada masa yang sama.	A graph can be directed and weighted at the same time.
+Hubungan ibu bapa kepada anak adalah sehala dan tiada nilai pada tepi.	The parent-to-child relationship is one-way and there are no values on the edges.
+Jumlah darjah mesti sama dengan 2 × bilangan tepi, iaitu nombor genap.	The sum of degrees must be equal to 2 × the number of edges, which is an even number.
+Diberi V = ${V} dan E = ${E}. Cari jumlah darjah semua bucu graf itu.	Given V = ${V} and E = ${E}. Find the sum of the degrees of all the vertices of the graph.
+${N} berkata graf di bawah ialah pokok. Adakah ${N} betul? Terangkan.	${N} says the graph below is a tree. Is ${N} correct? Explain.
+penerbangan sehala syarikat penerbangan yang menunjukkan harga tiket	one-way flights of an airline that show the ticket prices
+Ya, kerana graf tidak terarah, tiada gelung dan tiada berbilang tepi	Yes, because the graph is undirected, has no loops and no multiple edges
+Jumlah darjah yang diberi = ${ds.slice(0, -1).join(' + ')} = ${rest}	Sum of the given degrees = ${ds.slice(0, -1).join(' + ')} = ${rest}
+Tepi yang ${out ? 'keluar dari' : 'masuk ke'} ${V}: ${es.join(', ')}	Edges that ${out ? 'go out of' : 'come into'} ${V}: ${es.join(', ')}
+Sebarang graf dengan bilangan tepi = bilangan bucu − 1 ialah pokok.	Any graph with number of edges = number of vertices − 1 is a tree.
+Rajah di bawah menunjukkan sebuah rangkaian. Apakah jenis graf ini?	The diagram below shows a network. What type of graph is this?
+Arah setiap tepi dalam graf terarah ditunjukkan dengan anak panah.	The direction of each edge in a directed graph is shown by an arrow.
+laluan LRT dua hala yang menunjukkan masa perjalanan antara stesen	a two-way LRT route that shows the travel time between stations
+Rajah di bawah menunjukkan sebuah graf. Nyatakan darjah bucu ${v}.	The diagram below shows a graph. State the degree of vertex ${v}.
+Berdasarkan graf di bawah, senaraikan set bucu, V dan set tepi, E.	Based on the graph below, list the set of vertices, V and the set of edges, E.
+Berdasarkan graf terarah di bawah, kira tepi yang ${io} bucu ${v}.	Based on the directed graph below, count the edges that ${io} vertex ${v}.
+Nyatakan sama ada graf di bawah ialah pokok atau bukan. Terangkan.	State whether the graph below is a tree or not. Explain.
+(a) ${Cd.leaves} (b) Tidak, kerana graf yang tinggal tidak terkait	(a) ${Cd.leaves} (b) No, because the remaining graph is not connected
+Tidak, kerana graf tidak terkait walaupun bilangan tepi = ${n - 1}	No, because the graph is not connected even though the number of edges = ${n - 1}
+Rajah di bawah menunjukkan sebuah graf G. Nyatakan V(G) dan E(G).	The diagram below shows a graph G. State V(G) and E(G).
+Sebuah pokok mempunyai ${n - 1} tepi. Berapakah bilangan bucunya?	A tree has ${n - 1} edges. What is its number of vertices?
+Lengkapkan: Pokok dengan ${n} bucu mempunyai ${n} − 1 = ___ tepi.	Complete: A tree with ${n} vertices has ${n} − 1 = ___ edges.
+Graf mudah: tidak terarah, tiada gelung dan tiada berbilang tepi.	Simple graph: undirected, no loops and no multiple edges.
+Sebuah rangkaian dilukis untuk mewakili ${s}. Kelaskan graf itu.	A network is drawn to represent ${s}. Classify the graph.
+Bilangan tepi = ${L.n * (L.n - 1)} ÷ 2 = ${L.n * (L.n - 1) / 2}	Number of edges = ${L.n * (L.n - 1)} ÷ 2 = ${L.n * (L.n - 1) / 2}
+${tg5Sum(O.ds)} ialah nombor ganjil, maka graf itu tidak wujud.	${tg5Sum(O.ds)} is an odd number, so the graph does not exist.
+Jumlah darjah = 2 × bilangan tepi, maka sentiasa nombor genap.	Sum of degrees = 2 × number of edges, so it is always an even number.
+Titik persilangan dua tepi dalam lukisan graf ialah satu bucu.	The point where two edges cross in a drawing of a graph is a vertex.
+Anak panah menunjukkan arah dari bucu permulaan ke bucu akhir.	The arrow shows the direction from the initial vertex to the terminal vertex.
+Tentukan sama ada graf H ialah subgraf bagi graf G. Terangkan.	Determine whether graph H is a subgraph of graph G. Explain.
+d(${V[0]}) = ${d[v]}, iaitu ${V} mempunyai ${d[v]} orang kawan	d(${V[0]}) = ${d[v]}, that is ${V} has ${d[v]} friends
+Nilai itu dipanggil pemberat, contohnya jarak, masa atau kos.	The value is called a weight, for example distance, time or cost.
+Dalam pokok, hanya ada satu laluan antara mana-mana dua bucu.	In a tree, there is only one path between any two vertices.
+jalan sehala di pusat bandar yang menunjukkan masa perjalanan	one-way roads in a town centre that show the travel time
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Graf terarah di bawah mewakili laluan sehala. Nyatakan set E.	The directed graph below represents one-way routes. State the set E.
+Sebuah pokok mempunyai ${n} bucu. Berapakah bilangan tepinya?	A tree has ${n} vertices. What is its number of edges?
+Dalam ${T} minit, tol paling rendah: ${tg5PStr(g, best[0].p)}	Within ${T} minutes, the lowest toll: ${tg5PStr(g, best[0].p)}
+${tg5PStr(g, best[0].p)} (${best[0].m} minit, RM${best[0].k})	${tg5PStr(g, best[0].p)} (${best[0].m} minutes, RM${best[0].k})
+Semua bucu dan tepi subgraf mesti datang daripada graf asal.	All the vertices and edges of a subgraph must come from the original graph.
+Semua bucu dan tepinya ialah bucu dan tepi graf itu sendiri.	All its vertices and edges are the vertices and edges of the graph itself.
+Penerbangan sehala ada arah, dan harga tiket ialah pemberat.	One-way flights have direction, and the ticket price is the weight.
+(b) Jumlah darjah = ${L.n} × ${L.n - 1} = ${L.n * (L.n - 1)}	(b) Sum of degrees = ${L.n} × ${L.n - 1} = ${L.n * (L.n - 1)}
+Ya, kerana semua bucu dan semua tepi H ialah bucu dan tepi G	Yes, because all the vertices and all the edges of H are vertices and edges of G
+Darjah bucu-bucu: ${ds.join(', ')}. Berapakah bilangan tepi?	Degrees of the vertices: ${ds.join(', ')}. What is the number of edges?
+Penghantaran e-mel adalah sehala dan tiada nilai pada tepi.	Sending e-mails is one-way and there are no values on the edges.
+Nyatakan jenis graf yang paling sesuai untuk mewakili ${s}.	State the most suitable type of graph to represent ${s}.
+(a) RM${R.w1} melalui ${R.b1} (b) RM${R.w2} melalui ${R.b2}	(a) RM${R.w1} through ${R.b1} (b) RM${R.w2} through ${R.b2}
+Darjah ${g.nm[g.nm.length - 1]} = ${2 * m} − ${rest} = ${x}	Degree of ${g.nm[g.nm.length - 1]} = ${2 * m} − ${rest} = ${x}
+Hubungan mengikut adalah sehala dan tiada nilai pada tepi.	The follow relationship is one-way and there are no values on the edges.
+${N} terlupa bahawa jumlah darjah ialah 2 × bilangan tepi.	${N} forgot that the sum of degrees is 2 × the number of edges.
+Kelaskan graf di bawah mengikut arah dan pemberat tepinya.	Classify the graph below according to the direction and weights of its edges.
+Paling kecil: ${tg5PStr(g, D.best)} (${tg5U(u, D.best.w)})	Smallest: ${tg5PStr(g, D.best)} (${tg5U(u, D.best.w)})
+Pokok dengan ${n} bucu mempunyai ${n} − 1 = ${n - 1} tepi.	A tree with ${n} vertices has ${n} − 1 = ${n - 1} edges.
+Laluan <b>terpendek</b> dari ${g.nm[D.s]} ke ${g.nm[D.t]}?	<b>Shortest</b> route from ${g.nm[D.s]} to ${g.nm[D.t]}?
+Tepi tidak boleh wujud tanpa bucu di kedua-dua hujungnya.	An edge cannot exist without vertices at both of its ends.
+Hubungan rakan adalah dua hala dan tiada nilai pada tepi.	The friend relationship is two-way and there are no values on the edges.
+(b) Tepi dibuang = ${A.m} − ${A.n - 1} = ${A.m - A.n + 1}	(b) Edges removed = ${A.m} − ${A.n - 1} = ${A.m - A.n + 1}
+Kawan ${V}: ${tg5Dan(S.ppl.filter((p, i) => nbr.has(i)))}	Friends of ${V}: ${tg5Dan(S.ppl.filter((p, i) => nbr.has(i)))}
+Darjah: ${S.ppl.map((p, i) => `${p} ${d[i]}`).join(', ')}	Degrees: ${S.ppl.map((p, i) => `${p} ${d[i]}`).join(', ')}
+Jarak <b>terpendek</b> dari ${g.nm[D.s]} ke ${g.nm[D.t]}?	<b>Shortest</b> distance from ${g.nm[D.s]} to ${g.nm[D.t]}?
+Dalam graf terarah, tepi (A, B) sama dengan tepi (B, A).	In a directed graph, edge (A, B) is the same as edge (B, A).
+Subgraf boleh mempunyai tepi yang tiada dalam graf asal.	A subgraph can have edges that are not in the original graph.
+peta jalan dua hala yang menunjukkan jarak antara bandar	a map of two-way roads that shows the distances between towns
+salasilah keluarga yang menunjukkan ibu bapa kepada anak	a family tree that shows parents to children
+Cari jumlah pemberat laluan ${path} dalam graf di bawah.	Find the total weight of the route ${path} in the graph below.
+Jika ada dua laluan, kedua-duanya akan membentuk litar.	If there were two paths, both of them would form a circuit.
+Bilangan tepi = ${Rg.n * Rg.d} ÷ 2 = ${Rg.n * Rg.d / 2}	Number of edges = ${Rg.n * Rg.d} ÷ 2 = ${Rg.n * Rg.d / 2}
+(b) Jumlah darjah = 2 × ${Bp.n - 1} = ${2 * (Bp.n - 1)}	(b) Sum of degrees = 2 × ${Bp.n - 1} = ${2 * (Bp.n - 1)}
+Darjah: ${nmL.map((b, i) => `${b} ${d[i]}`).join(', ')}	Degrees: ${nmL.map((b, i) => `${b} ${d[i]}`).join(', ')}
+Terpendek: ${tg5PStr(g, D.best)} = ${tg5U(u, D.best.w)}	Shortest: ${tg5PStr(g, D.best)} = ${tg5U(u, D.best.w)}
+Berapakah tepi yang <b>keluar</b> dari bucu ${g.nm[v]}?	How many edges go <b>out</b> of vertex ${g.nm[v]}?
+Jumlah darjah sebuah graf boleh menjadi nombor ganjil.	The sum of degrees of a graph can be an odd number.
+(a) Jumlah darjah = ${Rg.n} × ${Rg.d} = ${Rg.n * Rg.d}	(a) Sum of degrees = ${Rg.n} × ${Rg.d} = ${Rg.n * Rg.d}
+Tepi pada ${V}: ${es.map(e => tg5Ed(g, e)).join(', ')}	Edges at ${V}: ${es.map(e => tg5Ed(g, e)).join(', ')}
+Graf berpemberat mempunyai nilai pada setiap tepinya.	A weighted graph has a value on each of its edges.
+Jumlah darjah = ${O.ds.join(' + ')} = ${tg5Sum(O.ds)}	Sum of degrees = ${O.ds.join(' + ')} = ${tg5Sum(O.ds)}
+Bilangan tepi pokok = bilangan bucu − 1 = 8 − 1 = 7.	Number of edges of a tree = number of vertices − 1 = 8 − 1 = 7.
+Jalan dua hala tiada arah, dan jarak ialah pemberat.	Two-way roads have no direction, and the distance is the weight.
+(a) ${L.n - 1} (b) ${L.n * (L.n - 1) / 2} perlawanan	(a) ${L.n - 1} (b) ${L.n * (L.n - 1) / 2} matches
+Pertambahan = ${mn} − ${D.best.w} = ${mn - D.best.w}	Increase = ${mn} − ${D.best.w} = ${mn - D.best.w}
+Satu gelung pada bucu A menambah 1 kepada darjah A.	A loop at vertex A adds 1 to the degree of A.
+Contohnya peta jalan sehala yang menunjukkan jarak.	For example, a map of one-way roads that shows distances.
+${N} menyamakan bilangan tepi dengan bilangan bucu.	${N} equated the number of edges with the number of vertices.
+Graf tidak terarah tidak boleh mempunyai pemberat.	An undirected graph cannot have weights.
+Kabel menyambung dua hala, dan kos ialah pemberat.	Cables connect two ways, and the cost is the weight.
+Adakah graf di bawah ialah graf mudah? Beri sebab.	Is the graph below a simple graph? Give a reason.
+Graf mudah tiada gelung dan tiada berbilang tepi.	A simple graph has no loops and no multiple edges.
+Setiap laluan ialah satu tepi: ${g.E.length} tepi	Each route is one edge: ${g.E.length} edges
+(a) ${R.b1}: ${tg5PSum(g, D.best)} (paling kecil)	(a) ${R.b1}: ${tg5PSum(g, D.best)} (smallest)
+(b) Tanpa ${R.cl}: ${R.b2}: ${tg5PSum(g2, b2[0])}	(b) Without ${R.cl}: ${R.b2}: ${tg5PSum(g2, b2[0])}
+Jumlah pemberat laluan <b>${tg5PStr(D.g, p)}</b>?	Total weight of the route <b>${tg5PStr(D.g, p)}</b>?
+Tren bergerak dua hala, dan masa ialah pemberat.	Trains move two ways, and the time is the weight.
+Setiap graf ialah subgraf bagi dirinya sendiri.	Every graph is a subgraph of itself.
+Jalan sehala ada arah, dan masa ialah pemberat.	One-way roads have direction, and the time is the weight.
+Tuliskan graf di bawah dalam bentuk G = (V, E).	Write the graph below in the form G = (V, E).
+Tepi tiada anak panah, maka graf tidak terarah.	The edges have no arrows, so the graph is undirected.
+Lengkapkan: Dalam graf di bawah, d(${v}) = ___	Complete: In the graph below, d(${v}) = ___
+Berdasarkan graf di bawah, cari n(V) dan n(E).	Based on the graph below, find n(V) and n(E).
+Tepi tiada nilai, maka graf tidak berpemberat.	The edges have no values, so the graph is unweighted.
+Bagi pokok: bilangan tepi = bilangan bucu − 1.	For a tree: number of edges = number of vertices − 1.
+Pemberat boleh mewakili jarak, masa atau kos.	Weights can represent distance, time or cost.
+Adakah graf di bawah ialah pokok? Beri sebab.	Is the graph below a tree? Give a reason.
+Kira semula tepi yang bersambung dengan ${V}.	Recount the edges connected to ${V}.
+Tidak, kerana ada gelung pada bucu ${g.nm[v]}	No, because there is a loop at vertex ${g.nm[v]}
+Tepi mempunyai anak panah, maka graf terarah.	The edges have arrows, so the graph is directed.
+Setiap tepi ada nilai, maka graf berpemberat.	Each edge has a value, so the graph is weighted.
+Tepi dibuang = ${m} − ${n - 1} = ${m - n + 1}	Edges removed = ${m} − ${n - 1} = ${m - n + 1}
+d(${V}) = ${d}, jadi ${d} tepi turut dibuang.	d(${V}) = ${d}, so ${d} edges are also removed.
+Pengikut = anak panah yang masuk ke bucu itu.	Followers = the arrows that come into the vertex.
+Sebuah pokok dengan 8 bucu mempunyai 8 tepi.	A tree with 8 vertices has 8 edges.
+Pokok ialah graf terkait yang tiada litar.	A tree is a connected graph that has no circuits.
+Gelung ialah litar, dan pokok tiada litar.	A loop is a circuit, and a tree has no circuits.
+(a) ${D.list} (b) ${D.best}, ${D.bw} minit	(a) ${D.list} (b) ${D.best}, ${D.bw} minutes
+(a) ${D.n} laluan (b) ${D.best}, RM${D.bw}	(a) ${D.n} routes (b) ${D.best}, RM${D.bw}
+Tepi yang tinggal = ${m} − ${d} = ${m - d}	Remaining edges = ${m} − ${d} = ${m - d}
+Berapakah <b>jumlah darjah</b> semua bucu?	What is the <b>sum of the degrees</b> of all the vertices?
+Gelung pada ${V} mesti dikira 2, bukan 1.	A loop at ${V} must be counted as 2, not 1.
+Tidak. Laluan terpendek ialah ${data.ans}	No. The shortest route is ${data.ans}
+Berdasarkan graf di bawah, cari d(${v}).	Based on the graph below, find d(${v}).
+(a) Tepi pokok = ${A.n} − 1 = ${A.n - 1}	(a) Edges of the tree = ${A.n} − 1 = ${A.n - 1}
+Tepi: ${tg5Eset(g)} → ${g.E.length} tepi	Edges: ${tg5Eset(g)} → ${g.E.length} edges
+Jumlah darjah = ${ds.join(' + ')} = ${S}	Sum of degrees = ${ds.join(' + ')} = ${S}
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Rajah di bawah menunjukkan sebuah pokok	The diagram below shows a tree
+${g.nm.length} bucu, ${g.E.length} tepi	${g.nm.length} vertices, ${g.E.length} edges
+Pokok tidak mempunyai sebarang litar.	A tree does not have any circuits.
+Bucu H: ${tg5Vset(H)} ⊆ ${tg5Vset(g)}	Vertices of H: ${tg5Vset(H)} ⊆ ${tg5Vset(g)}
+Apakah darjah bucu <b>${g.nm[v]}</b>?	What is the degree of vertex <b>${g.nm[v]}</b>?
+(a) Tepi = ${Bp.n} − 1 = ${Bp.n - 1}	(a) Edges = ${Bp.n} − 1 = ${Bp.n - 1}
+Graf yang tidak terkait bukan pokok.	A graph that is not connected is not a tree.
+Bucu: ${g.nm.join(', ')} → ${n} bucu	Vertices: ${g.nm.join(', ')} → ${n} vertices
+${S.ppl[top]} (${din[top]} pengikut)	${S.ppl[top]} (${din[top]} followers)
+Jumlah darjah = 2 × ${m} = ${2 * m}	Sum of degrees = 2 × ${m} = ${2 * m}
+Bilangan tepi = ${S} ÷ 2 = ${S / 2}	Number of edges = ${S} ÷ 2 = ${S / 2}
+Laluan minimum: ${D.best} = ${D.bw}	Minimum route: ${D.best} = ${D.bw}
+Bilangan tepi = ${n} − 1 = ${n - 1}	Number of edges = ${n} − 1 = ${n - 1}
+Bilangan bucu = ${n - 1} + 1 = ${n}	Number of vertices = ${n - 1} + 1 = ${n}
+Graf mudah boleh mempunyai gelung.	A simple graph can have loops.
+Jumlah darjah = 2 × bilangan tepi	Sum of degrees = 2 × number of edges
+Ini ialah takrif berbilang tepi.	This is the definition of multiple edges.
+(a) ${Mx.dtxt} (gelung dikira 2)	(a) ${Mx.dtxt} (a loop is counted as 2)
+Graf manakah ialah <b>pokok</b>?	Which graph is a <b>tree</b>?
+${S.ppl[top]} (${d[top]} kawan)	${S.ppl[top]} (${d[top]} friends)
+Senaraikan semua bucu dalam V.	List all the vertices in V.
+${nmL[top]} (darjah ${d[top]})	${nmL[top]} (degree ${d[top]})
+Ini ialah takrif darjah bucu.	This is the definition of the degree of a vertex.
+Pokok boleh mempunyai gelung.	A tree can have loops.
+Gelung (${V}, ${V}) dikira 2.	Loop (${V}, ${V}) is counted as 2.
+${n} bucu, ${g.E.length} tepi	${n} vertices, ${g.E.length} edges
+Tiada (berkawan dengan semua)	None (friends with everyone)
+${n - 1} bucu, ${m - d} tepi	${n - 1} vertices, ${m - d} edges
+Laluan terpendek diserlahkan	Shortest route highlighted
+Ini ialah takrif rangkaian.	This is the definition of a network.
+ (termasuk ${loops} gelung)	 (including ${loops} loops)
+Laluan terbaik diserlahkan	Best route highlighted
+Laluan minimum diserlahkan	Minimum route highlighted
+Jumlah = ${tg5PSum(g, p)}	Total = ${tg5PSum(g, p)}
+Graf terarah berpemberat	Weighted directed graph
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Satu pokok yang mungkin	A possible tree
+Betul atau salah? ${s}	True or false? ${s}
+Rangkaian masa dan tol	Network of time and tolls
+Apakah jenis graf ini?	What type of graph is this?
+Tepi H: ${tg5Eset(H)}	Edges of H: ${tg5Eset(H)}
+Rangkaian berpemberat	Weighted network
+Laluan terpendek asal	Original shortest route
+Bilangan tepi = ${m}	Number of edges = ${m}
+Bucu: ${tg5Dan(nmL)}	Vertices: ${tg5Dan(nmL)}
+Paling ramai: ${ans}	Most: ${ans}
+${d[v]} orang kawan	${d[v]} friends
+paling sedikit tepi	fewest edges
+Rangkaian mengikut	Follow network
+Graf G dan graf H	Graph G and graph H
+Tepi yang dibuang	Edges removed
+bilangan bucu dan	number of vertices and
+Satu pokok bagi G	A tree for G
+Graf berpemberat	Weighted graph
+Lukis satu pokok	Draw a tree
+Rangkaian bandar	Network of towns
+ (melebihi masa)	 (exceeds the time)
+Laluan terpendek	Shortest routes
+masa perjalanan	travel time
+${n} buah rumah	${n} houses
+Bilangan = ${c}	Number = ${c}
+${m - d} laluan	${m - d} routes
+Rangkaian kawan	Network of friends
+Nyatakan darjah	State the degree
+Subgraf & pokok	Subgraphs & trees
+Ya, ${N} betul	Yes, ${N} is correct
+${n - 1} kabel	${n - 1} cables
+Laluan dipilih	Chosen route
+tidak terkait	not connected
+${n - 1} tepi	${n - 1} edges
+${m - d} tepi	${m - d} edges
+apakah darjah	what is the degree
+Darjah & tepi	Degrees & edges
+Graf terarah	Directed graph
+Graf terkait	Connected graph
+Contoh pokok	Example of a tree
+keluar dari	go out of
+Jenis graf	Types of graphs
+${n} bucu	${n} vertices
+Dua graf	Two graphs
+masuk ke	come into
+tambang	fare
+terkait	connected
+Stesen	Station
+Graf G	Graph G
+ dan 	 and 
+jarak	distance
+minit	minutes
+Betul	True
+Salah	False
+Pokok	Tree
+Graf	Graph
+masa	time
+kos	cost

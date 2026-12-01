@@ -1,0 +1,3 @@
+aria-label="Empat graf W, X, Y dan Z"	aria-label="Four graphs W, X, Y and Z"
+ans.startsWith('Ya') ? `Ya, ${N} betul, ${ans.slice(4)}` : `Tidak, ${N} tidak betul, ${ans.slice(7)}`	ans.startsWith('Yes') ? `Yes, ${N} is correct, ${ans.slice(5)}` : `No, ${N} is not correct, ${ans.slice(4)}`
+`Ya, ${data.ans}`	`Yes, ${data.ans}`
