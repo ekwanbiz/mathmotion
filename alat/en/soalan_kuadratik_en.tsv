@@ -1,0 +1,345 @@
+Panjang sebuah taman berbentuk segi empat tepat ialah ${v1.p} m lebih daripada lebarnya, x m. Luas taman itu ialah ${v1.q} m². (a) Bentukkan fungsi luas, L(x). (b) Bentukkan persamaan kuadratik dalam bentuk am. (c) Tentusahkan bahawa x = ${v1.r} ialah punca dan jelaskan mengapa punca ${fmt(v1.s)} ditolak.	The length of a rectangular garden is ${v1.p} m more than its width, x m. The area of the garden is ${v1.q} m². (a) Form the area function, L(x). (b) Form a quadratic equation in the general form. (c) Verify that x = ${v1.r} is a root and explain why the root ${fmt(v1.s)} is rejected.
+Hasil tambah kuasa dua bagi dua nombor bulat positif berturutan ialah ${v4.q}. Katakan nombor yang lebih kecil ialah x. (a) Tunjukkan bahawa x² + x − ${(v4.q - 1) / 2} = 0. (b) Tentusahkan bahawa x = ${v4.r} ialah punca. (c) Nyatakan kedua-dua nombor itu.	The sum of the squares of two consecutive positive integers is ${v4.q}. Let the smaller number be x. (a) Show that x² + x − ${(v4.q - 1) / 2} = 0. (b) Verify that x = ${v4.r} is a root. (c) State both numbers.
+Graf f(x) = x² ${v1.b < 0 ? '−' : '+'} ${Math.abs(v1.b)}x + c mempunyai titik minimum (${fmt(v1.h)}, ${fmt(v1.k)}). (a) Cari nilai c. (b) Nilai c diubah supaya graf hanya menyentuh paksi-x. Cari nilai c yang baharu. (c) Huraikan perubahan pada graf.	The graph of f(x) = x² ${v1.b < 0 ? '−' : '+'} ${Math.abs(v1.b)}x + c has a minimum point (${fmt(v1.h)}, ${fmt(v1.k)}). (a) Find the value of c. (b) The value of c is changed so that the graph only touches the x-axis. Find the new value of c. (c) Describe the change in the graph.
+Sisi sebuah segi tiga bersudut tegak ialah x cm, (x + ${v3.k}) cm dan hipotenusnya (x + ${2 * v3.k}) cm. (a) Tunjukkan bahawa x² − ${2 * v3.k}x − ${3 * v3.k * v3.k} = 0. (b) Cari nilai x. (c) Hitung perimeter segi tiga itu.	The sides of a right-angled triangle are x cm, (x + ${v3.k}) cm and its hypotenuse is (x + ${2 * v3.k}) cm. (a) Show that x² − ${2 * v3.k}x − ${3 * v3.k * v3.k} = 0. (b) Find the value of x. (c) Calculate the perimeter of the triangle.
+Sebuah kolam ${v4.m} m × ${v4.n} m dikelilingi oleh laluan yang sama lebar, x m. Jumlah luas kolam dan laluan ialah ${v4.A} m². (a) Tunjukkan bahawa 2x² + ${v4.m + v4.n}x − ${v4.C} = 0. (b) Cari lebar laluan itu.	A pool of ${v4.m} m × ${v4.n} m is surrounded by a path of the same width, x m. The total area of the pool and the path is ${v4.A} m². (a) Show that 2x² + ${v4.m + v4.n}x − ${v4.C} = 0. (b) Find the width of the path.
+Persamaan kuadratik x² + bx + c = 0 mempunyai punca ${fmt(v3.r)} dan ${fmt(v3.s)}. (a) Cari nilai b dan c. (b) Nyatakan pintasan-y dan pintasan-x graf y = x² + bx + c. (c) Cari persamaan paksi simetri graf itu.	The quadratic equation x² + bx + c = 0 has roots ${fmt(v3.r)} and ${fmt(v3.s)}. (a) Find the values of b and c. (b) State the y-intercept and the x-intercepts of the graph of y = x² + bx + c. (c) Find the equation of the axis of symmetry of the graph.
+Tinggi sebiji bola, h m, t saat selepas dilontar ke atas ialah h(t) = −5t² + ${v2.u}t. (a) Bilakah bola berada pada ketinggian ${v2.H} m? (b) Cari tinggi maksimum bola. (c) Bilakah bola jatuh semula ke tanah?	The height of a ball, h m, t seconds after being thrown upwards is h(t) = −5t² + ${v2.u}t. (a) When is the ball at a height of ${v2.H} m? (b) Find the maximum height of the ball. (c) When does the ball fall back to the ground?
+Graf f(x) = −x² + ${2 * v4.h}x + c melalui titik (${fmt(v4.x1)}, ${fmt(v4.y1)}). (a) Cari nilai c. (b) Cari titik maksimum graf. (c) Jika c bertambah ${v4.d}, nyatakan titik maksimum yang baharu.	The graph of f(x) = −x² + ${2 * v4.h}x + c passes through the point (${fmt(v4.x1)}, ${fmt(v4.y1)}). (a) Find the value of c. (b) Find the maximum point of the graph. (c) If c increases by ${v4.d}, state the new maximum point.
+Diberi ${fmt(v2.r)} ialah punca bagi persamaan 2x² + px ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = 0. (a) Cari nilai p. (b) Tentusahkan bahawa x = ${fr(1, 2)} juga ialah punca persamaan itu.	Given ${fmt(v2.r)} is a root of the equation 2x² + px ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = 0. (a) Find the value of p. (b) Verify that x = ${fr(1, 2)} is also a root of the equation.
+Titik (${fmt(v3.x1)}, m) dan (${fmt(v3.x2)}, m) terletak pada graf f(x) = x² + bx + c. Nilai minimum f ialah ${fmt(v3.k)}. Cari (a) persamaan paksi simetri, (b) nilai b dan c, (c) nilai m.	The points (${fmt(v3.x1)}, m) and (${fmt(v3.x2)}, m) lie on the graph of f(x) = x² + bx + c. The minimum value of f is ${fmt(v3.k)}. Find (a) the equation of the axis of symmetry, (b) the values of b and c, (c) the value of m.
+Panjang sekeping papan kenyataan berbentuk segi empat tepat ialah ${v1.p} cm lebih daripada lebarnya. Luasnya ialah ${v1.q} cm². Cari panjang dan lebar papan kenyataan itu.	The length of a rectangular notice board is ${v1.p} cm more than its width. Its area is ${v1.q} cm². Find the length and width of the notice board.
+Paksi simetri beralih daripada x = ${fmt(h1)} kepada x = ${fmt(h2)} (${Math.abs(d)} unit ke ${d > 0 ? 'kanan' : 'kiri'}); bentuk dan pintasan-y (${fmt(c)}) tidak berubah	The axis of symmetry shifts from x = ${fmt(h1)} to x = ${fmt(h2)} (${Math.abs(d)} units to the ${d > 0 ? 'right' : 'left'}); the shape and the y-intercept (${fmt(c)}) do not change
+Graf y = ${v3.e1} berubah menjadi graf y = ${v3.e2}. (a) Pekali manakah yang berubah? (b) Cari paksi simetri setiap graf. (c) Nyatakan hubungan antara kedua-dua graf.	The graph of y = ${v3.e1} changes to the graph of y = ${v3.e2}. (a) Which coefficient changes? (b) Find the axis of symmetry of each graph. (c) State the relationship between the two graphs.
+Bentuk dan paksi simetri sama; pintasan-y berbeza (${fmt(c1)} dan ${fmt(c2)}): graf kedua ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'} daripada graf pertama	The shape and axis of symmetry are the same; the y-intercepts are different (${fmt(c1)} and ${fmt(c2)}): the second graph is ${Math.abs(d)} units ${d > 0 ? 'up' : 'down'} from the first graph
+(a) L(x) = x² + ${v1.p}x (b) x² + ${v1.p}x − ${v1.q} = 0 (c) ${v1.r}² + ${v1.p}(${v1.r}) − ${v1.q} = 0; ${fmt(v1.s)} ditolak kerana lebar tidak boleh negatif	(a) L(x) = x² + ${v1.p}x (b) x² + ${v1.p}x − ${v1.q} = 0 (c) ${v1.r}² + ${v1.p}(${v1.r}) − ${v1.q} = 0; ${fmt(v1.s)} is rejected because the width cannot be negative
+${fmt(t)} berada ${Math.abs(t - h)} unit dari paksi simetri, maka nilai x yang lagi satu = ${fmt(h)} ${t2 > h ? '+' : '−'} ${Math.abs(t - h)} = ${fmt(t2)}	${fmt(t)} is ${Math.abs(t - h)} units from the axis of symmetry, so the other value of x = ${fmt(h)} ${t2 > h ? '+' : '−'} ${Math.abs(t - h)} = ${fmt(t2)}
+Semakin besar nilai a (abaikan tanda), semakin sempit graf. Maka graf ${narrowName} lebih sempit dan graf ${narrowName === 'f' ? 'g' : 'f'} lebih lebar.	The larger the value of a (ignore the sign), the narrower the graph. So the graph of ${narrowName} is narrower and the graph of ${narrowName === 'f' ? 'g' : 'f'} is wider.
+Sisi sebuah segi empat sama ialah x cm. Panjangnya ditambah ${p} cm dan lebarnya dikurangkan ${s} cm untuk membentuk segi empat tepat seluas ${q} cm².	The side of a square is x cm. Its length is increased by ${p} cm and its width is decreased by ${s} cm to form a rectangle with an area of ${q} cm².
+Graf f(x) = ${e1} digerakkan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}. ${N} berkata fungsi baharu ialah g(x) = ${wrong}. Adakah ${N} betul?	The graph of f(x) = ${e1} is moved ${Math.abs(d)} units ${d > 0 ? 'up' : 'down'}. ${N} says the new function is g(x) = ${wrong}. Is ${N} correct?
+Rajah di bawah menunjukkan graf f(x) = ax² + bx + c. Nyatakan (a) sama ada a positif atau negatif, (b) nilai c, (c) sama ada b positif atau negatif.	The diagram below shows the graph of f(x) = ax² + bx + c. State (a) whether a is positive or negative, (b) the value of c, (c) whether b is positive or negative.
+Diberi fungsi kuadratik f(x) = ${v1.e}. Nyatakan (a) bentuk graf, (b) pintasan-y, (c) persamaan paksi simetri, (d) koordinat titik ${kqTp(v1.a)}.	Given the quadratic function f(x) = ${v1.e}. State (a) the shape of the graph, (b) the y-intercept, (c) the equation of the axis of symmetry, (d) the coordinates of the ${kqTp(v1.a)} point.
+Gerakan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'} menukar pintasan-y: c = ${fmt(c)} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${fmt(c + d)}.	Moving ${Math.abs(d)} units ${d > 0 ? 'up' : 'down'} changes the y-intercept: c = ${fmt(c)} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${fmt(c + d)}.
+Diberi f(x) = ${kqT([[v4.a, 'x²'], [v4.b, 'x']])} + c. Nilai ${kqTp(v4.a)} f ialah ${fmt(v4.k)}. Cari nilai c dan koordinat titik ${kqTp(v4.a)}.	Given f(x) = ${kqT([[v4.a, 'x²'], [v4.b, 'x']])} + c. The ${kqTp(v4.a)} value of f is ${fmt(v4.k)}. Find the value of c and the coordinates of the ${kqTp(v4.a)} point.
+Tanpa melukis, tentukan sama ada graf y = ${e} berbentuk ∪ atau ∩. Seterusnya nyatakan sama ada graf itu mempunyai titik maksimum atau minimum.	Without drawing, determine whether the graph of y = ${e} is ∪-shaped or ∩-shaped. Hence, state whether the graph has a maximum or minimum point.
+Bentuk ${kqShape(a)}; pintasan-x ${fmt(p)} dan ${fmt(q)}; pintasan-y ${fmt(C)}; paksi simetri x = ${fmt(h)}; titik ${tp} (${fmt(h)}, ${fmt(k)})	${kqShape(a)}-shaped; x-intercepts ${fmt(p)} and ${fmt(q)}; y-intercept ${fmt(C)}; axis of symmetry x = ${fmt(h)}; ${tp} point (${fmt(h)}, ${fmt(k)})
+Graf y = f(x) ditunjukkan di bawah. Adakah graf itu mempunyai titik maksimum atau minimum? Nyatakan koordinatnya dan persamaan paksi simetri.	The graph of y = f(x) is shown below. Does the graph have a maximum or minimum point? State its coordinates and the equation of the axis of symmetry.
+${N} mendapati paksi simetri graf f(x) = ${e} ialah x = ${fmt(-h)}. Adakah ${N} betul? Seterusnya cari titik maksimum atau minimum graf itu.	${N} found that the axis of symmetry of the graph of f(x) = ${e} is x = ${fmt(-h)}. Is ${N} correct? Hence, find the maximum or minimum point of the graph.
+Titik (${fmt(t)}, ${fmt(v)}) terletak pada graf y = ${e}. Nyatakan koordinat satu lagi titik pada graf itu yang mempunyai nilai y yang sama.	The point (${fmt(t)}, ${fmt(v)}) lies on the graph of y = ${e}. State the coordinates of another point on the graph that has the same value of y.
+Rajah di bawah menunjukkan graf suatu fungsi kuadratik. Nyatakan persamaan paksi simetri dan koordinat titik maksimum atau minimum graf itu.	The diagram below shows the graph of a quadratic function. State the equation of the axis of symmetry and the coordinates of the maximum or minimum point of the graph.
+(c) c bertambah ${fmt(v1.c2 - v1.c)}, graf bergerak ${Math.abs(v1.k)} unit ke atas; bentuk dan paksi simetri x = ${fmt(v1.h)} tidak berubah.	(c) c increases by ${fmt(v1.c2 - v1.c)}, the graph moves ${Math.abs(v1.k)} units up; the shape and the axis of symmetry x = ${fmt(v1.h)} do not change.
+Fungsi f(x) = ${e} ialah hubungan banyak kepada satu. Cari nilai x yang lain yang mempunyai imej yang sama dengan imej bagi x = ${fmt(t)}.	The function f(x) = ${e} is a many-to-one relation. Find another value of x that has the same image as the image of x = ${fmt(t)}.
+Graf f(x) = ${e1} diubah supaya pintasan-y menjadi ${fmt(c2)}, tanpa mengubah bentuk dan paksi simetrinya. Tulis fungsi bagi graf baharu.	The graph of f(x) = ${e1} is changed so that the y-intercept becomes ${fmt(c2)}, without changing its shape and axis of symmetry. Write the function of the new graph.
+Jika pekali x² dalam y = ${e1} diubah menjadi ${a2}, adakah graf baharu berbentuk ∪ atau ∩, dan adakah ia lebih lebar atau lebih sempit?	If the coefficient of x² in y = ${e1} is changed to ${a2}, is the new graph ∪-shaped or ∩-shaped, and is it wider or narrower?
+Nilai b dalam f(x) = ${e1} ditukar daripada ${fmt(b1)} kepada ${fmt(b2)}. Huraikan kesan perubahan ini terhadap paksi simetri graf.	The value of b in f(x) = ${e1} is changed from ${fmt(b1)} to ${fmt(b2)}. Describe the effect of this change on the axis of symmetry of the graph.
+Diberi f(x) = ${e1}. Jika nilai b ditukar kepada ${fmt(b2)}, di manakah kedudukan paksi simetri graf baharu? Nyatakan persamaannya.	Given f(x) = ${e1}. If the value of b is changed to ${fmt(b2)}, where is the axis of symmetry of the new graph? State its equation.
+Bentuk graf bertukar daripada ${kqShape(a1)} kepada ${kqShape(a2)} (titik ${kqTp(a1)} menjadi titik ${kqTp(a2)}); graf baharu ${wd}	The shape of the graph changes from ${kqShape(a1)} to ${kqShape(a2)} (the ${kqTp(a1)} point becomes a ${kqTp(a2)} point); the new graph is ${wd}
+Tinggi sebiji bola, h m, selepas t saat ialah h = −5t² + ${u}t. Bola itu berada pada ketinggian ${H} m. (Gunakan pemboleh ubah t.)	The height of a ball, h m, after t seconds is h = −5t² + ${u}t. The ball is at a height of ${H} m. (Use the variable t.)
+Graf di bawah memotong paksi-x pada dua titik. Apakah kaitan titik-titik itu dengan punca persamaan f(x) = 0? Nyatakan punca itu.	The graph below cuts the x-axis at two points. What is the relationship between these points and the roots of the equation f(x) = 0? State the roots.
+(c) Bentuk dan pintasan-y (${fmt(v3.c)}) sama, paksi simetri bertentangan: graf kedua ialah pantulan graf pertama pada paksi-y.	(c) The shape and the y-intercept (${fmt(v3.c)}) are the same, the axes of symmetry are opposite: the second graph is the reflection of the first graph in the y-axis.
+(a) b = ${fmt(v3.b)}, c = ${fmt(v3.c)} (b) pintasan-y ${fmt(v3.c)}; pintasan-x ${fmt(v3.r)} dan ${fmt(v3.s)} (c) x = ${v3.hs}	(a) b = ${fmt(v3.b)}, c = ${fmt(v3.c)} (b) y-intercept ${fmt(v3.c)}; x-intercepts ${fmt(v3.r)} and ${fmt(v3.s)} (c) x = ${v3.hs}
+Titik (${fmt(x1)}, ${fmt(y)}) dan (${fmt(x2)}, ${fmt(y)}) terletak pada graf suatu fungsi kuadratik. Paksi simetrinya ialah	The points (${fmt(x1)}, ${fmt(y)}) and (${fmt(x2)}, ${fmt(y)}) lie on the graph of a quadratic function. Its axis of symmetry is
+Ungkapan ${e} diberi. Nyatakan sama ada ungkapan itu ialah ungkapan kuadratik dalam satu pemboleh ubah dan berikan alasan.	The expression ${e} is given. State whether the expression is a quadratic expression in one variable and give a reason.
+Lengkapkan: Jika c dalam f(x) = ${e1} ditukar kepada ${fmt(c2)}, graf bergerak ___ unit ke ___ dan pintasan-y menjadi ___.	Complete: If c in f(x) = ${e1} is changed to ${fmt(c2)}, the graph moves ___ units ___ and the y-intercept becomes ___.
+Graf bergerak ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}; pintasan-y berubah daripada ${fmt(c1)} kepada ${fmt(c2)}	The graph moves ${Math.abs(d)} units ${d > 0 ? 'up' : 'down'}; the y-intercept changes from ${fmt(c1)} to ${fmt(c2)}
+Graf f(x) = ${e1} digerakkan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}. Tulis fungsi kuadratik bagi graf baharu.	The graph of f(x) = ${e1} is moved ${Math.abs(d)} units ${d > 0 ? 'up' : 'down'}. Write the quadratic function of the new graph.
+Diberi f(x) = ${v2.e1} dan g(x) = ${v2.e2}. Bandingkan (a) bentuk graf, (b) paksi simetri, (c) pintasan-y kedua-dua graf.	Given f(x) = ${v2.e1} and g(x) = ${v2.e2}. Compare (a) the shapes of the graphs, (b) the axes of symmetry, (c) the y-intercepts of both graphs.
+Graf f(x) = ${e1} dan g(x) = ${e2} dilukis pada satah yang sama. Bandingkan paksi simetri dan pintasan-y kedua-dua graf.	The graphs of f(x) = ${e1} and g(x) = ${e2} are drawn on the same plane. Compare the axes of symmetry and the y-intercepts of both graphs.
+(b) Graf menyentuh paksi-x apabila nilai minimum = 0: ${fmt(v1.h * v1.h + v1.b * v1.h)} + c = 0 → c = ${fmt(v1.c2)}	(b) The graph touches the x-axis when the minimum value = 0: ${fmt(v1.h * v1.h + v1.b * v1.h)} + c = 0 → c = ${fmt(v1.c2)}
+Faktor sepunya ${g === 1 ? '' : g === -1 ? '−' : fmt(g)}x: ${g === 1 ? '' : g === -1 ? '−' : fmt(g)}x(${inner}) = 0	Common factor ${g === 1 ? '' : g === -1 ? '−' : fmt(g)}x: ${g === 1 ? '' : g === -1 ? '−' : fmt(g)}x(${inner}) = 0
+Berdasarkan graf y = ax² + bx + c di bawah, tentukan tanda a, nilai c dan tanda b. Beri sebab bagi setiap jawapan.	Based on the graph of y = ax² + bx + c below, determine the sign of a, the value of c and the sign of b. Give a reason for each answer.
+Kembangkan: ${kqT([[p, 'x'], [-1, 'x²']])} = ${fmt(q)}; pindahkan semua sebutan ke sebelah kanan supaya a positif.	Expand: ${kqT([[p, 'x'], [-1, 'x²']])} = ${fmt(q)}; move all the terms to the right-hand side so that a is positive.
+Graf fungsi kuadratik f(x) = ax² + bx + c ditunjukkan di bawah. Apakah yang boleh disimpulkan tentang a, b dan c?	The graph of the quadratic function f(x) = ax² + bx + c is shown below. What can be concluded about a, b and c?
+Sisi-sisi sebuah segi tiga bersudut tegak ialah x cm dan (x + ${k}) cm, manakala hipotenusnya (x + ${2 * k}) cm.	The sides of a right-angled triangle are x cm and (x + ${k}) cm, whereas its hypotenuse is (x + ${2 * k}) cm.
+Graf fungsi f(x) = x² + px + q mempunyai titik minimum (${fmt(v2.h)}, ${fmt(v2.k)}). Cari nilai p dan nilai q.	The graph of the function f(x) = x² + px + q has a minimum point (${fmt(v2.h)}, ${fmt(v2.k)}). Find the values of p and q.
+Pemalar c dalam fungsi f(x) = ${e1} ditukar kepada ${fmt(c2)}. Nyatakan kesan perubahan ini terhadap graf f.	The constant c in the function f(x) = ${e1} is changed to ${fmt(c2)}. State the effect of this change on the graph of f.
+Paksi simetri x = ${fmt(h)} ${kqSide(h)}, maka a dan b ${h < 0 ? 'sama tanda' : 'berlainan tanda'}: b ${sb}.	The axis of symmetry x = ${fmt(h)} is ${kqSide(h)}, so a and b have ${h < 0 ? 'the same sign' : 'different signs'}: b is ${sb}.
+${N} berkata ${e} ${ok ? 'bukan' : 'ialah'} ungkapan kuadratik dalam satu pemboleh ubah. Adakah ${N} betul?	${N} says ${e} ${ok ? 'is not' : 'is'} a quadratic expression in one variable. Is ${N} correct?
+Berdasarkan graf di bawah, nyatakan (a) persamaan paksi simetri, (b) koordinat titik maksimum atau minimum.	Based on the graph below, state (a) the equation of the axis of symmetry, (b) the coordinates of the maximum or minimum point.
+${N} membahagikan kedua-dua belah ${eq} dengan x dan mendapat x = ${r} sahaja. Adakah jawapan ${N} lengkap?	${N} divides both sides of ${eq} by x and obtains x = ${r} only. Is ${N}'s answer complete?
+f berbentuk ${kqShape(a1)} (titik ${kqTp(a1)}), g berbentuk ${kqShape(a2)} (titik ${kqTp(a2)}); graf ${wg}	f is ${kqShape(a1)}-shaped (${kqTp(a1)} point), g is ${kqShape(a2)}-shaped (${kqTp(a2)} point); ${wg}
+(a) b (b) x = ${fmt(v3.h)} dan x = ${fmt(-v3.h)} (c) graf kedua ialah pantulan graf pertama pada paksi-y	(a) b (b) x = ${fmt(v3.h)} and x = ${fmt(-v3.h)} (c) the second graph is the reflection of the first graph in the y-axis
+Jika (x − p)(x − q) = 0, maka x = p atau x = q. Tanda punca berlawanan dengan tanda nombor dalam faktor.	If (x − p)(x − q) = 0, then x = p or x = q. The sign of the root is opposite to the sign of the number in the factor.
+Sekeping gambar berukuran ${m} cm × ${n} cm diletakkan dalam bingkai yang lebarnya x cm di setiap sisi.	A picture measuring ${m} cm × ${n} cm is placed in a frame with a width of x cm on each side.
+Jika ${fmt(r)} ialah salah satu punca bagi ${e} = 0, cari nilai k dan seterusnya punca yang satu lagi.	If ${fmt(r)} is one of the roots of ${e} = 0, find the value of k and hence the other root.
+(a) x² + (x + 1)² = ${v4.q} (b) ${v4.r}² + ${v4.r} − ${(v4.q - 1) / 2} = 0 (c) ${v4.r} dan ${v4.r + 1}	(a) x² + (x + 1)² = ${v4.q} (b) ${v4.r}² + ${v4.r} − ${(v4.q - 1) / 2} = 0 (c) ${v4.r} and ${v4.r + 1}
+Fungsi kuadratik f(x) = ${e} diberi. Adakah graf f mempunyai titik maksimum atau minimum? Beri sebab.	The quadratic function f(x) = ${e} is given. Does the graph of f have a maximum or minimum point? Give a reason.
+Graf f(x) = ${e1} dan g(x) = ${e2} dilukis pada satah yang sama. Graf manakah lebih ${w}? Beri sebab.	The graphs of f(x) = ${e1} and g(x) = ${e2} are drawn on the same plane. Which graph is ${w}? Give a reason.
+Hasil darab dua nombor bulat positif berturutan ialah ${q}. Katakan nombor yang lebih kecil ialah x.	The product of two consecutive positive integers is ${q}. Let the smaller number be x.
+Nyatakan bentuk graf f(x) = ${e} dan sama ada graf itu mempunyai titik maksimum atau titik minimum.	State the shape of the graph of f(x) = ${e} and whether the graph has a maximum point or a minimum point.
+Cari dua nombor dengan hasil darab ${fmt(C)} dan hasil tambah ${fmt(B)}: ${fmt(-p)} dan ${fmt(-q)}.	Find two numbers with a product of ${fmt(C)} and a sum of ${fmt(B)}: ${fmt(-p)} and ${fmt(-q)}.
+Graf f(x) = ${e1} dan g(x) = ${e2} dibandingkan. Nyatakan dua perbezaan antara kedua-dua graf itu.	The graphs of f(x) = ${e1} and g(x) = ${e2} are compared. State two differences between the two graphs.
+Nyatakan nilai a, b dan c bagi ungkapan kuadratik ${e} apabila ditulis dalam bentuk ax² + bx + c.	State the values of a, b and c for the quadratic expression ${e} when written in the form ax² + bx + c.
+Nilai a dalam f(x) = ${e1} ditukar kepada ${a2}. Apakah kesan perubahan ini terhadap bentuk graf?	The value of a in f(x) = ${e1} is changed to ${a2}. What is the effect of this change on the shape of the graph?
+Nilai b dalam y = ${kqPoly(1, -2 * h1, c)} ditukar kepada ${fmt(b2)}. Paksi simetri baharu ialah	The value of b in y = ${kqPoly(1, -2 * h1, c)} is changed to ${fmt(b2)}. The new axis of symmetry is
+Diberi f(x) = ${e1} dan g(x) = ${e2}. ${N} berkata graf ${other} lebih ${w}. Adakah ${N} betul?	Given f(x) = ${e1} and g(x) = ${e2}. ${N} says the graph of ${other} is ${w}. Is ${N} correct?
+Diberi x = ${fmt(r)} ialah punca bagi persamaan ${e} = 0, dengan k ialah pemalar. Cari nilai k.	Given x = ${fmt(r)} is a root of the equation ${e} = 0, where k is a constant. Find the value of k.
+${N} menyelesaikan ${e} = 0 dan mendapat x = ${fmt(-p)} atau x = ${fmt(-q)}. Adakah ${N} betul?	${N} solves ${e} = 0 and obtains x = ${fmt(-p)} or x = ${fmt(-q)}. Is ${N} correct?
+Hanya c berubah: ${fmt(c1)} → ${fmt(c2)} (${d > 0 ? 'bertambah' : 'berkurang'} ${Math.abs(d)}).	Only c changes: ${fmt(c1)} → ${fmt(c2)} (${d > 0 ? 'increases by' : 'decreases by'} ${Math.abs(d)}).
+Graf y = ${e} mempunyai satu titik ${tp}. Cari koordinat titik itu dan nyatakan nilai ${tp} y.	The graph of y = ${e} has a ${tp} point. Find the coordinates of the point and state the ${tp} value of y.
+Bandingkan kelebaran graf f(x) = ${e1} dan graf g(x) = ${e2}. Nyatakan graf yang lebih sempit.	Compare the widths of the graph of f(x) = ${e1} and the graph of g(x) = ${e2}. State the graph that is narrower.
+Gantikan x = ${fmt(rr)}: (${fmt(rr)})² + k(${fmt(rr)}) ${c < 0 ? '−' : '+'} ${Math.abs(c)} = 0	Substitute x = ${fmt(rr)}: (${fmt(rr)})² + k(${fmt(rr)}) ${c < 0 ? '−' : '+'} ${Math.abs(c)} = 0
+Panjang sebuah segi empat tepat ialah (x + ${p}) cm dan lebarnya x cm. Luasnya ialah ${q} cm².	The length of a rectangle is (x + ${p}) cm and its width is x cm. Its area is ${q} cm².
+(c) −5t² + ${v2.u}t = 0 → −5t(t − ${v2.tl}) = 0 → t = ${v2.tl} s (t = 0 ialah masa dilontar)	(c) −5t² + ${v2.u}t = 0 → −5t(t − ${v2.tl}) = 0 → t = ${v2.tl} s (t = 0 is the time it is thrown)
+(a) c = ${fmt(v1.c)} (b) c = ${fmt(v1.c2)} (c) graf bergerak ${Math.abs(v1.k)} unit ke atas	(a) c = ${fmt(v1.c)} (b) c = ${fmt(v1.c2)} (c) the graph moves ${Math.abs(v1.k)} units up
+Semak: ${kqPoly(1, kk, c)} = ${kqFac(rr)}${kqFac(s)}; punca yang satu lagi ialah ${fmt(s)}.	Check: ${kqPoly(1, kk, c)} = ${kqFac(rr)}${kqFac(s)}; the other root is ${fmt(s)}.
+Semak: ${kqPoly(1, b, kk)} = ${kqFac(rr)}${kqFac(s)}; punca yang satu lagi ialah ${fmt(s)}.	Check: ${kqPoly(1, b, kk)} = ${kqFac(rr)}${kqFac(s)}; the other root is ${fmt(s)}.
+${e} = 0 → ${a < 0 ? '−' : ''}${kqFac(p)}${kqFac(q)} = 0 → x = ${fmt(p)} atau x = ${fmt(q)}	${e} = 0 → ${a < 0 ? '−' : ''}${kqFac(p)}${kqFac(q)} = 0 → x = ${fmt(p)} or x = ${fmt(q)}
+(a) Paksi simetri di tengah-tengah: x = (${fmt(v3.x1)} + ${par(v3.x2)}) ÷ 2 = ${fmt(v3.h)}	(a) The axis of symmetry is in the middle: x = (${fmt(v3.x1)} + ${par(v3.x2)}) ÷ 2 = ${fmt(v3.h)}
+(a) f: ∪, g: ∩ (b) f: x = ${fmt(v2.h1)}, g: x = ${fmt(v2.h2)} (c) sama, iaitu ${fmt(v2.c)}	(a) f: ∪, g: ∩ (b) f: x = ${fmt(v2.h1)}, g: x = ${fmt(v2.h2)} (c) the same, that is ${fmt(v2.c)}
+Graf ${nm}, kerana nilai a (abaikan tanda) ${kqAbsA(aa)} ${wide ? '<' : '>'} ${kqAbsA(ab)}	The graph of ${nm}, because the value of a (ignore the sign) ${kqAbsA(aa)} ${wide ? '<' : '>'} ${kqAbsA(ab)}
+Diberi f(x) = ${e}. Cari satu lagi nilai x, selain ${fmt(t)}, supaya f(x) = f(${fmt(t)}).	Given f(x) = ${e}. Find another value of x, other than ${fmt(t)}, such that f(x) = f(${fmt(t)}).
+Adakah ${fmt(t)} merupakan punca persamaan kuadratik ${e} = 0? Tunjukkan pengiraan anda.	Is ${fmt(t)} a root of the quadratic equation ${e} = 0? Show your calculation.
+Bahagi dengan −5: t² − ${v2.u / 5}t + ${v2.H / 5} = 0 → (t − ${v2.t1})(t − ${v2.t2}) = 0	Divide by −5: t² − ${v2.u / 5}t + ${v2.H / 5} = 0 → (t − ${v2.t1})(t − ${v2.t2}) = 0
+(b) Paksi simetri t = ${fr(`−${v2.u}`, '2 × (−5)')} = ${v2.tm}; h(${v2.tm}) = ${v2.hm} m	(b) Axis of symmetry t = ${fr(`−${v2.u}`, '2 × (−5)')} = ${v2.tm}; h(${v2.tm}) = ${v2.hm} m
+Bandingkan graf y = ${e1} dan graf y = ${e2}. Apakah yang sama dan apakah yang berbeza?	Compare the graph of y = ${e1} and the graph of y = ${e2}. What is the same and what is different?
+Rajah di bawah menunjukkan graf y = f(x). Nyatakan punca-punca bagi persamaan f(x) = 0.	The diagram below shows the graph of y = f(x). State the roots of the equation f(x) = 0.
+Lakar graf f(x) = ${e}. Tandakan pintasan-x, pintasan-y, paksi simetri dan titik ${tp}.	Sketch the graph of f(x) = ${e}. Mark the x-intercepts, y-intercept, axis of symmetry and ${tp} point.
+Graf y = ${kqPoly(a, b, c1)} berubah menjadi y = ${kqPoly(a, b, c2)}. Graf itu bergerak	The graph of y = ${kqPoly(a, b, c1)} changes to y = ${kqPoly(a, b, c2)}. The graph moves
+Rumus paksi simetri ialah x = −${fr('b', '2a')}; tanda negatif tidak boleh tertinggal.	The formula of the axis of symmetry is x = −${fr('b', '2a')}; the negative sign must not be left out.
+Graf f(x) = ${e1} berubah menjadi graf g(x) = ${e2}. Huraikan perubahan pada graf itu.	The graph of f(x) = ${e1} changes to the graph of g(x) = ${e2}. Describe the change in the graph.
+Susun semula persamaan kuadratik ${eq} supaya sebelah kanan ialah sifar dan a positif.	Rearrange the quadratic equation ${eq} so that the right-hand side is zero and a is positive.
+Berdasarkan graf fungsi kuadratik di bawah, apakah punca persamaan f(x) = 0? Jelaskan.	Based on the graph of the quadratic function below, what are the roots of the equation f(x) = 0? Explain.
+Pintasan-y = c, jadi graf bergerak ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}.	y-intercept = c, so the graph moves ${Math.abs(d)} units ${d > 0 ? 'up' : 'down'}.
+Jika a dan b mempunyai tanda yang sama, paksi simetri berada di sebelah kiri paksi-y.	If a and b have the same sign, the axis of symmetry is on the left of the y-axis.
+Tentukan sama ada ${e} ialah ungkapan kuadratik dalam satu pemboleh ubah. Beri sebab.	Determine whether ${e} is a quadratic expression in one variable. Give a reason.
+Tanda di hadapan sebutan x mesti diambil bersama sebagai sebahagian daripada nilai b.	The sign in front of the x term must be taken together as part of the value of b.
+${sit} Tulis satu persamaan kuadratik bagi situasi ini dalam bentuk ax² + bx + c = 0.	${sit} Write a quadratic equation for this situation in the form ax² + bx + c = 0.
+Bagi fungsi f(x) = ${e}, (a) selesaikan f(x) = 0, (b) seterusnya lakar graf y = f(x).	For the function f(x) = ${e}, (a) solve f(x) = 0, (b) hence sketch the graph of y = f(x).
+a = ${A}, c = ${fmt(C)}: guna kaedah silang (${u}x dan x; ${fmt(-v)} dan ${fmt(-s)}).	a = ${A}, c = ${fmt(C)}: use the cross method (${u}x and x; ${fmt(-v)} and ${fmt(-s)}).
+Dengan kaedah penggantian, tentusahkan sama ada ${fmt(t)} ialah punca bagi ${e} = 0.	By the substitution method, verify whether ${fmt(t)} is a root of ${e} = 0.
+Bagi fungsi kuadratik f(x) = ${e}, tentukan paksi simetri graf dan titik ${tp}nya.	For the quadratic function f(x) = ${e}, determine the axis of symmetry of the graph and its ${tp} point.
+a = ${fmt(a)} ${a > 0 ? '> 0: bentuk ∪' : '< 0: bentuk ∩'}; pintasan-y = ${fmt(C)}	a = ${fmt(a)} ${a > 0 ? '> 0: ∪-shaped' : '< 0: ∩-shaped'}; y-intercept = ${fmt(C)}
+(c) ${v4.r} dan ${v4.r + 1}; semak: ${v4.r * v4.r} + ${(v4.r + 1) ** 2} = ${v4.q}	(c) ${v4.r} and ${v4.r + 1}; check: ${v4.r * v4.r} + ${(v4.r + 1) ** 2} = ${v4.q}
+Membahagi dengan x menghilangkan punca x = 0. Faktorkan x sebagai faktor sepunya.	Dividing by x removes the root x = 0. Factorise x as a common factor.
+Ada satu pemboleh ubah, x, dan kuasa tertingginya ialah 2 (a = ${fmt(a)}, b = 0).	There is one variable, x, and its highest power is 2 (a = ${fmt(a)}, b = 0).
+Bandingkan dengan ax² + bx + c; tanda di hadapan setiap sebutan diambil bersama.	Compare with ax² + bx + c; the sign in front of each term is taken together.
+(b) (x − ${3 * v3.k})(x + ${v3.k}) = 0 → x = ${3 * v3.k} (x = −${v3.k} ditolak)	(b) (x − ${3 * v3.k})(x + ${v3.k}) = 0 → x = ${3 * v3.k} (x = −${v3.k} is rejected)
+x(${kqT([[1, 'x'], [b, '']])}) = ${kqPoly(1, b, 0)}; kuasa tertinggi x ialah 2.	x(${kqT([[1, 'x'], [b, '']])}) = ${kqPoly(1, b, 0)}; the highest power of x is 2.
+Pada titik itu, y = f(x) = 0, maka nilai-nilai x itu ialah punca bagi f(x) = 0.	At these points, y = f(x) = 0, so these values of x are the roots of f(x) = 0.
+Paksi simetri: x = ${fr(`−(${fmt(v4.b)})`, `2 × ${par(v4.a)}`)} = ${fmt(v4.h)}	Axis of symmetry: x = ${fr(`−(${fmt(v4.b)})`, `2 × ${par(v4.a)}`)} = ${fmt(v4.h)}
+${kqFac(p).replace(/[()]/g, '')} = 0 atau ${kqFac(q).replace(/[()]/g, '')} = 0	${kqFac(p).replace(/[()]/g, '')} = 0 or ${kqFac(q).replace(/[()]/g, '')} = 0
+${N} berkata graf f(x) = ${e} mempunyai titik ${kqTp(-a)}. Adakah ${N} betul?	${N} says the graph of f(x) = ${e} has a ${kqTp(-a)} point. Is ${N} correct?
+Cari persamaan paksi simetri dan koordinat titik ${tp} bagi graf f(x) = ${e}.	Find the equation of the axis of symmetry and the coordinates of the ${tp} point of the graph of f(x) = ${e}.
+(c) Sisi: ${3 * v3.k}, ${4 * v3.k}, ${5 * v3.k}; perimeter = ${12 * v3.k} cm	(c) Sides: ${3 * v3.k}, ${4 * v3.k}, ${5 * v3.k}; perimeter = ${12 * v3.k} cm
+Panjang sebuah segi empat tepat ialah ${p} cm lebih daripada lebarnya, x cm.	The length of a rectangle is ${p} cm more than its width, x cm.
+${fmt(v2.h * v2.h + v2.p * v2.h)} + q = ${fmt(v2.k)}, maka q = ${fmt(v2.q)}	${fmt(v2.h * v2.h + v2.p * v2.h)} + q = ${fmt(v2.k)}, so q = ${fmt(v2.q)}
+(c) Graf bergerak ${v4.d} unit ke atas: (${fmt(v4.h)}, ${fmt(v4.k + v4.d)})	(c) The graph moves ${v4.d} units up: (${fmt(v4.h)}, ${fmt(v4.k + v4.d)})
+Paksi simetri ialah garis mencancang yang melalui titik itu: x = ${fmt(h)}.	The axis of symmetry is the vertical line that passes through the point: x = ${fmt(h)}.
+Tulis persamaan ${eq} dalam bentuk am, kemudian nyatakan nilai a, b dan c.	Write the equation ${eq} in the general form, then state the values of a, b and c.
+a ${a > 0 ? '> 0' : '< 0'}, maka (${fmt(h)}, ${fmt(k)}) ialah titik ${tp}.	a ${a > 0 ? '> 0' : '< 0'}, so (${fmt(h)}, ${fmt(k)}) is the ${tp} point.
+${N} berkata bagi ungkapan ${e}, nilai b = ${fmt(-b)}. Adakah ${N} betul?	${N} says that for the expression ${e}, the value of b = ${fmt(-b)}. Is ${N} correct?
+Cari punca-punca bagi persamaan ${eq} dengan memfaktorkan faktor sepunya.	Find the roots of the equation ${eq} by factorising the common factor.
+${N} berkata punca bagi ${eq} ialah x = ${pos} sahaja. Adakah ${N} betul?	${N} says the root of ${eq} is x = ${pos} only. Is ${N} correct?
+x = ${v1.r} atau x = −${v1.r + v1.p} (ditolak kerana lebar mesti positif)	x = ${v1.r} or x = −${v1.r + v1.p} (rejected because the width must be positive)
+Semak: f(${fmt(t2)}) = ${kqSub(a, b, c, t2)} = ${fmt(kqVal(a, b, c, t2))}	Check: f(${fmt(t2)}) = ${kqSub(a, b, c, t2)} = ${fmt(kqVal(a, b, c, t2))}
+Panjang sebuah bilik ialah ${p} m kurang daripada dua kali lebarnya, x m.	The length of a room is ${p} m less than twice its width, x m.
+Jika nilai c dalam f(x) = ax² + bx + c bertambah, graf bergerak ke atas.	If the value of c in f(x) = ax² + bx + c increases, the graph moves up.
+Adakah ${e} suatu ungkapan kuadratik dalam satu pemboleh ubah? Jelaskan.	Is ${e} a quadratic expression in one variable? Explain.
+Antara graf f(x) = ${e1} dan graf g(x) = ${e2}, yang manakah lebih ${w}?	Between the graph of f(x) = ${e1} and the graph of g(x) = ${e2}, which one is ${w}?
+${sit} Ungkapkan ${what} dalam sebutan x sebagai suatu fungsi kuadratik.	${sit} Express ${what} in terms of x as a quadratic function.
+Semak sebutan tengah: ${u}x × ${par(-s)} + x × ${par(-v)} = ${fmt(B)}x ✓	Check the middle term: ${u}x × ${par(-s)} + x × ${par(-v)} = ${fmt(B)}x ✓
+${N} menulis ${eq} dalam bentuk am sebagai ${wrong}. Adakah ${N} betul?	${N} writes ${eq} in the general form as ${wrong}. Is ${N} correct?
+Apabila sesuatu sebutan dipindahkan ke sebelah lain, tandanya bertukar.	When a term is moved to the other side, its sign changes.
+Persamaan kuadratik ${e} = 0 mempunyai punca ${fmt(r)}. Hitung nilai k.	The quadratic equation ${e} = 0 has a root of ${fmt(r)}. Calculate the value of k.
+(a) t = ${v2.t1} s dan t = ${v2.t2} s (b) ${v2.hm} m (c) t = ${v2.tl} s	(a) t = ${v2.t1} s and t = ${v2.t2} s (b) ${v2.hm} m (c) t = ${v2.tl} s
+Dengan menggunakan kaedah pemfaktoran, cari punca-punca bagi ${e} = 0.	Using the factorisation method, find the roots of ${e} = 0.
+Graf berbentuk ${kqShape(a)}, maka a ${a > 0 ? 'positif' : 'negatif'}.	The graph is ${kqShape(a)}-shaped, so a is ${a > 0 ? 'positive' : 'negative'}.
+x = ${fmt(v1.s)} juga memuaskan persamaan tetapi lebar mesti positif.	x = ${fmt(v1.s)} also satisfies the equation but the width must be positive.
+Paksi simetri: x = ${fr(`−(${fmt(b)})`, `2 × ${par(a)}`)} = ${fmt(h)}	Axis of symmetry: x = ${fr(`−(${fmt(b)})`, `2 × ${par(a)}`)} = ${fmt(h)}
+Tentukan sama ada x = ${fmt(t)} ialah punca bagi persamaan ${e} = 0.	Determine whether x = ${fmt(t)} is a root of the equation ${e} = 0.
+${N} berkata ${fmt(t)} ialah punca bagi ${e} = 0. Adakah ${N} betul?	${N} says ${fmt(t)} is a root of ${e} = 0. Is ${N} correct?
+Lengkapkan: ${e} = 0 → (x ___)(x ___) = 0, maka x = ___ atau x = ___	Complete: ${e} = 0 → (x ___)(x ___) = 0, so x = ___ or x = ___
+Tulis ${eq} dalam bentuk am, kemudian selesaikan dengan pemfaktoran.	Write ${eq} in the general form, then solve by factorisation.
+x = ${v4.r} atau x = ${kqFr(-(2 * v4.r + v4.m + v4.n), 2)} (ditolak)	x = ${v4.r} or x = ${kqFr(-(2 * v4.r + v4.m + v4.n), 2)} (rejected)
+Kuasa bagi x dalam ${rt('x')} ialah ${fr(1, 2)}, bukan nombor bulat.	The power of x in ${rt('x')} is ${fr(1, 2)}, not a whole number.
+Semak bilangan pemboleh ubah dan kuasa tertinggi pemboleh ubah itu.	Check the number of variables and the highest power of the variable.
+${sit} Bentukkan persamaan kuadratik dan ungkapkan dalam bentuk am.	${sit} Form a quadratic equation and express it in the general form.
+Perubahan b hanya mengalihkan paksi simetri; a dan c tidak berubah.	Changing b only shifts the axis of symmetry; a and c do not change.
+x = −${fr('b', '2a')} bernilai negatif apabila a dan b sama tanda.	x = −${fr('b', '2a')} is negative when a and b have the same sign.
+Bandingkan ${e} dengan ax² + bx + c. Kenal pasti nilai a, b dan c.	Compare ${e} with ax² + bx + c. Identify the values of a, b and c.
+Pekali x² ialah ${fmt(a)}, iaitu ${a > 0 ? 'positif' : 'negatif'}.	The coefficient of x² is ${fmt(a)}, which is ${a > 0 ? 'positive' : 'negative'}.
+c = ${fmt(v4.c)}; titik ${kqTp(v4.a)} (${fmt(v4.h)}, ${fmt(v4.k)})	c = ${fmt(v4.c)}; ${kqTp(v4.a)} point (${fmt(v4.h)}, ${fmt(v4.k)})
+Dua nilai x mempunyai imej yang sama: hubungan banyak kepada satu.	Two values of x have the same image: a many-to-one relation.
+Bagi ${e}, apakah nilai <b>${which}</b> dalam bentuk ax² + bx + c?	For ${e}, what is the value of <b>${which}</b> in the form ax² + bx + c?
+Persamaan ini mempunyai dua punca, satu positif dan satu negatif.	This equation has two roots, one positive and one negative.
+Graf y = x² + 5 ialah graf y = x² yang bergerak 5 unit ke kanan.	The graph of y = x² + 5 is the graph of y = x² moved 5 units to the right.
+Hitung nilai fungsi kuadratik f(x) = ${e} apabila x = ${fmt(t)}.	Calculate the value of the quadratic function f(x) = ${e} when x = ${fmt(t)}.
+Baharu: x = ${fr(`−(${fmt(b2)})`, `2 × ${par(a)}`)} = ${fmt(h2)}	New: x = ${fr(`−(${fmt(b2)})`, `2 × ${par(a)}`)} = ${fmt(h2)}
+Cari imej bagi ${fmt(t)} di bawah fungsi kuadratik f(x) = ${e}.	Find the image of ${fmt(t)} under the quadratic function f(x) = ${e}.
+Paksi simetri x = ${fmt(h)}; titik ${tp} (${fmt(h)}, ${fmt(k)})	Axis of symmetry x = ${fmt(h)}; ${tp} point (${fmt(h)}, ${fmt(k)})
+Tapak sebuah segi tiga ialah 2x cm dan tingginya (x + ${p}) cm.	The base of a triangle is 2x cm and its height is (x + ${p}) cm.
+Lakarkan graf y = ${e} dengan menunjukkan semua titik penting.	Sketch the graph of y = ${e} showing all the important points.
+Graf berbentuk ${kqShape(a)}, maka graf mempunyai titik ${tp}.	The graph is ${kqShape(a)}-shaped, so the graph has a ${tp} point.
+Abaikan tanda: ${kqAbsA(a1)} → ${kqAbsA(a2)}, maka graf ${wd}.	Ignore the sign: ${kqAbsA(a1)} → ${kqAbsA(a2)}, so the graph is ${wd}.
+Nilai c ialah pintasan-y; c bertambah, graf bergerak ke atas.	The value of c is the y-intercept; as c increases, the graph moves up.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+f(${fmt(h)}) = ${fmt(k)} → titik ${tp} (${fmt(h)}, ${fmt(k)})	f(${fmt(h)}) = ${fmt(k)} → ${tp} point (${fmt(h)}, ${fmt(k)})
+Graf y = ax² + bx + c ditunjukkan. Yang manakah <b>benar</b>?	The graph of y = ax² + bx + c is shown. Which is <b>true</b>?
+Paksi simetri x = −${fr('b', '2a')} tidak bergantung pada c.	The axis of symmetry x = −${fr('b', '2a')} does not depend on c.
+Graf asal dan graf baharu dengan paksi simetri masing-masing	Original graph and new graph with their axes of symmetry
+Ungkapkan persamaan ${eq} dalam bentuk am ax² + bx + c = 0.	Express the equation ${eq} in the general form ax² + bx + c = 0.
+Cari punca-punca bagi ${eq} menggunakan beza dua kuasa dua.	Find the roots of ${eq} using the difference of two squares.
+a dan b tidak berubah, maka bentuk dan paksi simetri kekal.	a and b do not change, so the shape and the axis of symmetry remain.
+Pindahkan semua sebutan ke sebelah kiri dan tukar tandanya.	Move all the terms to the left-hand side and change their signs.
+Graf memotong paksi-x pada x = ${fmt(p)} dan x = ${fmt(q)}.	The graph cuts the x-axis at x = ${fmt(p)} and x = ${fmt(q)}.
+(b) Pintasan-y = c = ${fmt(v3.c)}; punca ialah pintasan-x.	(b) y-intercept = c = ${fmt(v3.c)}; the roots are the x-intercepts.
+Ada satu pemboleh ubah, x, dan kuasa tertingginya ialah 2.	There is one variable, x, and its highest power is 2.
+Ada satu pemboleh ubah, y, dan kuasa tertingginya ialah 2.	There is one variable, y, and its highest power is 2.
+Ya, x = ${fmt(t)} ialah punca kerana hasil gantian ialah 0	Yes, x = ${fmt(t)} is a root because the result of the substitution is 0
+Pindahkan semua sebutan ke sebelah kanan supaya a positif.	Move all the terms to the right-hand side so that a is positive.
+Paksi simetri: x = (${fmt(p)} + ${par(q)}) ÷ 2 = ${fmt(h)}	Axis of symmetry: x = (${fmt(p)} + ${par(q)}) ÷ 2 = ${fmt(h)}
+Titik ${tp} (${fmt(h)}, ${fmt(k)}); nilai ${tp} ${fmt(k)}	${vcap(tp)} point (${fmt(h)}, ${fmt(k)}); ${tp} value ${fmt(k)}
+Cari punca-punca bagi ${e} = 0 dengan kaedah pemfaktoran.	Find the roots of ${e} = 0 by factorisation.
+Graf memotong paksi-y pada ${fmt(c)}, maka c = ${fmt(c)}.	The graph cuts the y-axis at ${fmt(c)}, so c = ${fmt(c)}.
+Perubahan nilai c mengubah kedudukan paksi simetri graf.	Changing the value of c changes the position of the axis of symmetry of the graph.
+Fungsi kuadratik f(x) = ${e}. Nyatakan nilai a, b dan c.	The quadratic function f(x) = ${e}. State the values of a, b and c.
+Pintasan-y ialah c, jadi perubahan b tidak mengubahnya.	The y-intercept is c, so changing b does not change it.
+Kelebaran graf bergantung pada nilai a (abaikan tanda).	The width of the graph depends on the value of a (ignore the sign).
+Gerakan ke atas atau ke bawah hanya mengubah pemalar c.	Moving up or down only changes the constant c.
+Abaikan tanda: 4 > 2, maka graf y = −4x² lebih sempit.	Ignore the sign: 4 > 2, so the graph of y = −4x² is narrower.
+Paksi simetri: x = −${fr('p', '2 × 1')} = ${fmt(v2.h)}	Axis of symmetry: x = −${fr('p', '2 × 1')} = ${fmt(v2.h)}
+${sit} Bentukkan fungsi kuadratik bagi ${what}, ${fn}.	${sit} Form a quadratic function for ${what}, ${fn}.
+Gantikan x = ${fmt(rr)}: ${kqSub(1, b, 0, rr)} + k = 0	Substitute x = ${fmt(rr)}: ${kqSub(1, b, 0, rr)} + k = 0
+${Math.abs(d) + k} unit ke ${d > 0 ? 'atas' : 'bawah'}	${Math.abs(d) + k} units ${d > 0 ? 'up' : 'down'}
+Diberi ${fmt(rr)} ialah punca bagi ${e}. Nilai k ialah	Given ${fmt(rr)} is a root of ${e}. The value of k is
+Graf y = 2x² − 3 memotong paksi-y pada titik (0, −3).	The graph of y = 2x² − 3 cuts the y-axis at the point (0, −3).
+Lengkapkan: Jika f(x) = ${e}, maka f(${fmt(t)}) = ___	Complete: If f(x) = ${e}, then f(${fmt(t)}) = ___
+(a) Pekali x²: f ialah 1 > 0 (∪); g ialah −1 < 0 (∩).	(a) Coefficient of x²: f is 1 > 0 (∪); g is −1 < 0 (∩).
+a < 0: graf berbentuk ∩ dan mempunyai titik maksimum.	a < 0: the graph is ∩-shaped and has a maximum point.
+Sisi sebuah petak segi empat sama ialah (x + ${p}) m.	The side of a square plot is (x + ${p}) m.
+Tidak betul kerana hasil gantian ialah ${fmt(v)} ≠ 0	Not correct because the result of the substitution is ${fmt(v)} ≠ 0
+Bahagi dengan 2: 2x² + ${v4.m + v4.n}x − ${v4.C} = 0	Divide by 2: 2x² + ${v4.m + v4.n}x − ${v4.C} = 0
+a > 0: graf berbentuk ∪ dan mempunyai titik minimum.	a > 0: the graph is ∪-shaped and has a minimum point.
+Nilai a yang negatif menghasilkan graf berbentuk ∪.	A negative value of a produces a ∪-shaped graph.
+k = ${fmt(k)}; punca yang satu lagi ialah ${fmt(s)}	k = ${fmt(k)}; the other root is ${fmt(s)}
+Ukuran keseluruhan: (${m} + 2x) cm × (${n} + 2x) cm	Overall measurements: (${m} + 2x) cm × (${n} + 2x) cm
+Pekali x², a = ${fmt(a)} ${a > 0 ? '> 0' : '< 0'}.	Coefficient of x², a = ${fmt(a)} ${a > 0 ? '> 0' : '< 0'}.
+Kembangkan: ${kqPoly(1, p + q, p * q)} = ${fmt(v)}	Expand: ${kqPoly(1, p + q, p * q)} = ${fmt(v)}
+Kembangkan: ${kqPoly(1, m + n, m * n)} = ${fmt(R)}	Expand: ${kqPoly(1, m + n, m * n)} = ${fmt(R)}
+${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}	${Math.abs(d)} units ${d > 0 ? 'up' : 'down'}
+${Math.abs(d)} unit ke ${d > 0 ? 'bawah' : 'atas'}	${Math.abs(d)} units ${d > 0 ? 'down' : 'up'}
+Perubahan nilai b tidak mengubah pintasan-y graf.	Changing the value of b does not change the y-intercept of the graph.
+Graf itu bergerak 5 unit ke atas, bukan ke kanan.	The graph moves 5 units up, not to the right.
+(a) Hanya b berubah: ${fmt(v3.b)} → ${fmt(-v3.b)}	(a) Only b changes: ${fmt(v3.b)} → ${fmt(-v3.b)}
+${sit} Tunjukkan bahawa ${what}, ${fn} = ${poly}.	${sit} Show that ${what}, ${fn} = ${poly}.
+Graf y = −4x² lebih lebar daripada graf y = 2x².	The graph of y = −4x² is wider than the graph of y = 2x².
+Bentuk ${kqShape(a)}; mempunyai titik ${kqTp(a)}	${kqShape(a)}-shaped; has a ${kqTp(a)} point
+Graf y = 3x² lebih sempit daripada graf y = x².	The graph of y = 3x² is narrower than the graph of y = x².
+Bahagi dengan 2: x² + x − ${(v4.q - 1) / 2} = 0	Divide by 2: x² + x − ${(v4.q - 1) / 2} = 0
+Dengan pemfaktoran, selesaikan persamaan ${eq}.	By factorisation, solve the equation ${eq}.
+Faktorkan ${e}, seterusnya selesaikan ${e} = 0.	Factorise ${e}, hence solve ${e} = 0.
+Lebar = ${v1.r} cm, panjang = ${v1.r + v1.p} cm	Width = ${v1.r} cm, length = ${v1.r + v1.p} cm
+Abaikan tanda: ${kqAbsA(a1)} dan ${kqAbsA(a2)}.	Ignore the sign: ${kqAbsA(a1)} and ${kqAbsA(a2)}.
+a: ${kqAv(a1)} → ${kqAv(a2)}; tanda a bertukar.	a: ${kqAv(a1)} → ${kqAv(a2)}; the sign of a changes.
+Bukan, kerana hasil gantian ialah ${fmt(v)} ≠ 0	No, because the result of the substitution is ${fmt(v)} ≠ 0
+(c) Kedua-dua graf mempunyai c = ${fmt(v2.c)}.	(c) Both graphs have c = ${fmt(v2.c)}.
+Katakan lebar = x cm: x(x + ${v1.p}) = ${v1.q}	Let width = x cm: x(x + ${v1.p}) = ${v1.q}
+Jika b = 0, paksi simetri graf ialah paksi-y.	If b = 0, the axis of symmetry of the graph is the y-axis.
+t = ${v2.t1} (naik) atau t = ${v2.t2} (turun)	t = ${v2.t1} (going up) or t = ${v2.t2} (coming down)
+Ada pemboleh ubah x pada penyebut (kuasa −1).	There is a variable x in the denominator (power −1).
+Kembangkan: ${kqPoly(1, 2 * p, p * p)} = ${q}	Expand: ${kqPoly(1, 2 * p, p * p)} = ${q}
+Kembangkan: ${kqPoly(1, -S, 0)} = ${fmt(-Pr)}	Expand: ${kqPoly(1, -S, 0)} = ${fmt(-Pr)}
+Pindahkan ${kqT([[S, 'x']])} ke sebelah kiri.	Move ${kqT([[S, 'x']])} to the left-hand side.
+Diberi f(x) = ${e}. Cari nilai f(${fmt(t)}).	Given f(x) = ${e}. Find the value of f(${fmt(t)}).
+Tiada sebutan x²; kuasa tertinggi x ialah 1.	There is no x² term; the highest power of x is 1.
+Gantikan x = ${fmt(t)}: ${kqSub(A, B, C, t)}	Substitute x = ${fmt(t)}: ${kqSub(A, B, C, t)}
+Faktor sepunya ${k}: ${k}(x² − ${m * m}) = 0	Common factor ${k}: ${k}(x² − ${m * m}) = 0
+Ya, ${N} betul kerana hasil gantian ialah 0	Yes, ${N} is correct because the result of the substitution is 0
+Semak: ${v1.r} × ${v1.r + v1.p} = ${v1.q} ✓	Check: ${v1.r} × ${v1.r + v1.p} = ${v1.q} ✓
+Pekali x²: f → ${kqAv(a1)}, g → ${kqAv(a2)}	Coefficient of x²: f → ${kqAv(a1)}, g → ${kqAv(a2)}
+Punca bagi ${kqFac(p)}${kqFac(q)} = 0 ialah	The roots of ${kqFac(p)}${kqFac(q)} = 0 are
+Dengan memfaktorkan, selesaikan ${e} = 0.	By factorising, solve ${e} = 0.
+Titik ${tp} ialah (${fmt(h)}, ${fmt(k)}).	The ${tp} point is (${fmt(h)}, ${fmt(k)}).
+Selesaikan persamaan kuadratik ${e} = 0.	Solve the quadratic equation ${e} = 0.
+Cari nilai-nilai x yang memuaskan ${eq}.	Find the values of x that satisfy ${eq}.
+Pindahkan semua sebutan ke sebelah kiri.	Move all the terms to the left-hand side.
+x = −${fr(0, '2a')} = 0, iaitu paksi-y.	x = −${fr(0, '2a')} = 0, that is the y-axis.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Graf asal (putus-putus) dan graf baharu	Original graph (dashed) and new graph
+Dua titik pada graf dengan nilai y sama	Two points on the graph with the same value of y
+Graf manakah yang <b>paling sempit</b>?	Which graph is the <b>narrowest</b>?
+3 > 1, maka graf y = 3x² lebih sempit.	3 > 1, so the graph of y = 3x² is narrower.
+Selesaikan persamaan kuadratik ${eq}.	Solve the quadratic equation ${eq}.
+Kembangkan: ${kqPoly(1, p, 0)} = ${q}	Expand: ${kqPoly(1, p, 0)} = ${q}
+a < 0 menghasilkan graf berbentuk ∩.	a < 0 produces a ∩-shaped graph.
+Tidak lengkap. Jawapan penuh: ${ans}	Not complete. Full answer: ${ans}
+Susun mengikut kuasa menurun: ${std}	Arrange in descending powers: ${std}
+Kuasa tertinggi x ialah 3, bukan 2.	The highest power of x is 3, not 2.
+Bentuk am: ${kqPoly(1, -S, Pr)} = 0	General form: ${kqPoly(1, -S, Pr)} = 0
+Apakah paksi simetri graf y = ${e}?	What is the axis of symmetry of the graph of y = ${e}?
+x = ${kqFr(-m, n)} atau x = ${pos}	x = ${kqFr(-m, n)} or x = ${pos}
+Titik ${tp} graf f(x) = ${e} ialah	The ${tp} point of the graph of f(x) = ${e} is
+(b) Pintasan-y = c = ${fmt(v1.c)}	(b) y-intercept = c = ${fmt(v1.c)}
+Bentuk am: ${kqPoly(a, b, 0)} = 0	General form: ${kqPoly(a, b, 0)} = 0
+${sit} Tunjukkan bahawa ${ans}.	${sit} Show that ${ans}.
+Ada dua pemboleh ubah, x dan y.	There are two variables, x and y.
+a < 0: bentuk ∩, titik maksimum	a < 0: ∩-shaped, maximum point
+x = ${fmt(p)} dan x = ${fmt(q)}	x = ${fmt(p)} and x = ${fmt(q)}
+Apakah bentuk graf f(x) = ${e}?	What is the shape of the graph of f(x) = ${e}?
+Pintasan-x ialah punca: ${ans}	The x-intercepts are the roots: ${ans}
+a > 0: bentuk ∪, titik minimum	a > 0: ∪-shaped, minimum point
+jumlah luas gambar dan bingkai	the total area of the picture and the frame
+${Math.abs(d)} unit ke kanan	${Math.abs(d)} units to the right
+${Math.abs(c2)} unit ke atas	${Math.abs(c2)} units up
+Selesaikan persamaan ${eq}.	Solve the equation ${eq}.
+Maka ${fmt(t)} ialah punca.	Hence ${fmt(t)} is a root.
+Maka ${fmt(t)} bukan punca.	Hence ${fmt(t)} is not a root.
+${Math.abs(d)} unit ke kiri	${Math.abs(d)} units to the left
+kedua-dua graf sama lebar	both graphs have the same width
+luas segi empat tepat itu	the area of the rectangle
+di sebelah kanan paksi-y	on the right of the y-axis
+Paksi untuk melakar graf	Axes for sketching the graph
+di sebelah kiri paksi-y	on the left of the y-axis
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Panjang = (x + ${p}) cm	Length = (x + ${p}) cm
+Panjang = (2x − ${p}) m	Length = (2x − ${p}) m
+x = 0 atau ${inner} = 0	x = 0 or ${inner} = 0
+Betul atau salah? ${s}	True or false? ${s}
+a dan b tidak berubah.	a and b do not change.
+Graf fungsi kuadratik	Graph of a quadratic function
+luas lantai bilik itu	the floor area of the room
+x = 0 atau x = ${rtv}	x = 0 or x = ${rtv}
+Lakaran graf y = ${e}	Sketch of the graph of y = ${e}
+a dan b tidak berubah	a and b do not change
+a dan c tidak berubah	a and c do not change
+Paksi simetri & titik	Axis of symmetry & points
+Pintasan-y = c = −3.	y-intercept = c = −3.
+Selesaikan ${e} = 0.	Solve ${e} = 0.
+punca x = ${fmt(rr)}	root x = ${fmt(rr)}
+Lakaran bentuk graf	Sketch of the shape of the graph
+Punca & pemfaktoran	Roots & factorisation
+luas segi tiga itu	the area of the triangle
+Empat graf y = ax²	Four graphs of y = ax²
+Selesaikan ${eq}.	Solve ${eq}.
+∩, titik maksimum	∩, maximum point
+∪, titik maksimum	∪, maximum point
+∪, titik minimum	∪, minimum point
+∩, titik minimum	∩, minimum point
+berlainan tanda	different signs
+Bentuk & pekali	Shapes & coefficients
+Ya, ${N} betul	Yes, ${N} is correct
+g lebih sempit	g is narrower
+luas petak itu	the area of the plot
+> 0, bentuk ∪	 > 0, ∪-shaped
+< 0, bentuk ∩	 < 0, ∩-shaped
+Bukan. ${why}	No. ${why}
+g lebih lebar	g is wider
+> 0: bentuk ∪	> 0: ∪-shaped
+< 0: bentuk ∩	< 0: ∩-shaped
+Kesan a, b, c	Effects of a, b, c
+pada paksi-y	on the y-axis
+lebih sempit	narrower
+lebih lebar	wider
+sama lebar	the same width
+sama tanda	the same sign
+maksimum	maximum
+positif	positive
+negatif	negative
+ atau 	 or 
+sempit	narrower
+bawah	down
+Betul	True
+Salah	False
+lebar	wider
+atas	up
