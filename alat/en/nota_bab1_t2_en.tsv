@@ -119,3 +119,4 @@ f'1 hari = 24 jam, 1 kali = {fr(24, 3)} = 8 jam'	f'1 day = 24 hours, each feed =
 'Pola: 8 jam. T<sub>1</sub> = 6:15 pagi, T<sub>2</sub> = 6:15 pagi + 8 jam = 2:15 petang, T<sub>3</sub> = 2:15 petang + 8 jam = 10:15 malam'	'Pattern: 8 hours. T<sub>1</sub> = 6:15 a.m., T<sub>2</sub> = 6:15 a.m. + 8 hours = 2:15 p.m., T<sub>3</sub> = 2:15 p.m. + 8 hours = 10:15 p.m.'
 'Maka, ikan diberi makanan kali ketiga pada pukul 10:15 malam.'	'Hence, fishes are fed for the third time at 10:15 p.m.'
 'Garis masa pemberian makanan ikan'	'Timeline of feeding the fishes'
+f'<g class="rv">{T(130, 400, "ganjil", IMG, 20)}{T(370, 400, "genap", PU, 20)}</g>'	f'<g class="rv">{T(130, 400, "odd", IMG, 20)}{T(370, 400, "even", PU, 20)}</g>'

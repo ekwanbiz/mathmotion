@@ -1,0 +1,256 @@
+Sebuah poligon sekata mempunyai ${s.n} paksi simetri dan perimeter ${s.p} cm. (a) Namakan poligon itu. (b) Cari panjang sisinya. (c) Berapakah sudut pusat yang perlu diukur untuk membinanya dalam bulatan?	A regular polygon has ${s.n} axes of symmetry and a perimeter of ${s.p} cm. (a) Name the polygon. (b) Find the length of its side. (c) What is the angle at the centre that needs to be measured to construct it in a circle?
+Sudut peluaran sebuah poligon sekata ialah (x + ${al.a})° dan sudut pedalamannya ialah (${al.b}x ${al.c < 0 ? '−' : '+'} ${Math.abs(al.c)})°. (a) Cari nilai x. (b) Berapakah bilangan sisi poligon itu?	The exterior angle of a regular polygon is (x + ${al.a})° and its interior angle is (${al.b}x ${al.c < 0 ? '−' : '+'} ${Math.abs(al.c)})°. (a) Find the value of x. (b) How many sides does the polygon have?
+Sebuah heksagon sekata ABCDEF dibina dalam bulatan berpusat O dan berjejari ${h.j} cm. (a) Hitung ∠AOB. (b) Apakah jenis segi tiga OAB? Beri sebab. (c) Hitung perimeter heksagon itu.	A regular hexagon ABCDEF is constructed in a circle with centre O and a radius of ${h.j} cm. (a) Calculate ∠AOB. (b) What type of triangle is OAB? Give a reason. (c) Calculate the perimeter of the hexagon.
+Sebuah ${pgSek(t.n)} dibina dalam bulatan berpusat O. A dan B ialah dua bucu bersebelahan. (a) Hitung ∠AOB. (b) Hitung ∠OAB. (c) Seterusnya, tentukan sudut pedalaman poligon itu.	${vcap(aan(pgSek(t.n)))} is constructed in a circle with centre O. A and B are two adjacent vertices. (a) Calculate ∠AOB. (b) Calculate ∠OAB. (c) Hence, determine the interior angle of the polygon.
+Sebuah poligon ${n} sisi dibahagikan kepada segi tiga dengan melukis pepenjuru dari satu bucu. Berapakah bilangan segi tiga yang terbentuk dan hasil tambah sudut pedalamannya?	${vcap(aan(n))}-sided polygon is divided into triangles by drawing diagonals from one vertex. How many triangles are formed and what is the total sum of its interior angles?
+Sudut pedalaman sebuah poligon sekata ialah ${pgD(a)}. ${N} mengira bilangan sisinya sebagai 360° ÷ ${pgD(a)}. Adakah kaedah ${N} betul? Cari bilangan sisi yang betul.	The interior angle of a regular polygon is ${pgD(a)}. ${N} calculated the number of sides as 360° ÷ ${pgD(a)}. Is ${N}'s method correct? Find the correct number of sides.
+Rajah di bawah menunjukkan sebuah ${nm} yang dibahagikan kepada beberapa segi tiga dari satu bucu. Nyatakan bilangan segi tiga dan hasil tambah sudut pedalamannya.	The diagram below shows ${aan(nm)} divided into triangles from one vertex. State the number of triangles and the total sum of its interior angles.
+Nisbah sudut pedalaman kepada sudut peluaran sebuah poligon sekata ialah ${rt.p} : ${rt.q}. (a) Hitung sudut peluaran poligon itu. (b) Berapakah bilangan sisinya?	The ratio of the interior angle to the exterior angle of a regular polygon is ${rt.p} : ${rt.q}. (a) Calculate the exterior angle of the polygon. (b) How many sides does it have?
+Pepenjuru dilukis dari satu bucu sebuah ${nm}. (a) Berapakah bilangan segi tiga yang terbentuk? (b) Seterusnya, cari hasil tambah sudut pedalaman ${nm} itu.	Diagonals are drawn from one vertex of ${aan(nm)}. (a) How many triangles are formed? (b) Hence, find the total sum of interior angles of the ${nm}.
+Lengkapkan: Sudut pedalaman + sudut peluaran = 180°, maka jika sudut ${giv} = ${pgD(v)}, sudut ${giv === 'pedalaman' ? 'peluaran' : 'pedalaman'} = ___	Complete: Interior angle + exterior angle = 180°, so if the ${giv === 'pedalaman' ? 'interior' : 'exterior'} angle = ${pgD(v)}, the ${giv === 'pedalaman' ? 'exterior' : 'interior'} angle = ___
+Rajah di bawah menunjukkan satu sudut pusat, ${pgD(a)}, yang digunakan untuk membina sebuah poligon sekata. Berapakah bilangan sisi poligon itu?	The diagram below shows an angle at the centre, ${pgD(a)}, used to construct a regular polygon. How many sides does the polygon have?
+Sudut ${giv} pada satu bucu sebuah poligon ialah ${pgD(v)}. Cari sudut ${giv === 'pedalaman' ? 'peluaran' : 'pedalaman'} pada bucu yang sama.	The ${giv === 'pedalaman' ? 'interior' : 'exterior'} angle at one vertex of a polygon is ${pgD(v)}. Find the ${giv === 'pedalaman' ? 'exterior' : 'interior'} angle at the same vertex.
+Tanpa mengubah bukaan jangka lukis (${j} cm), buat lengkok dari A untuk mendapat B, kemudian dari B untuk C, dan seterusnya hingga F.	Without changing the compasses opening (${j} cm), make an arc from A to get B, then from B to get C, and so on until F.
+Rajah di bawah menunjukkan satu bucu sebuah poligon dengan sisinya dipanjangkan. Cari nilai ${giv === 'pedalaman' ? 'y' : 'x'}.	The diagram below shows a vertex of a polygon with its side extended. Find the value of ${giv === 'pedalaman' ? 'y' : 'x'}.
+Sudut-sudut pedalaman sebuah ${ex.nm} ialah ${pgDan(ex.labs)}. (a) Cari nilai x. (b) Hitung sudut pedalaman yang paling besar.	The interior angles of ${aan(ex.nm)} are ${pgDan(ex.labs)}. (a) Find the value of x. (b) Calculate the largest interior angle.
+Bina sebuah heksagon sekata dalam bulatan berjejari ${j} cm menggunakan jangka lukis. Terangkan mengapa kaedah ini berfungsi.	Construct a regular hexagon in a circle with a radius of ${j} cm using compasses. Explain why this method works.
+Rajah di bawah menunjukkan sebuah ${pgSek(du.n1)} dan sebuah ${pgSek(du.n2)} yang berkongsi sisi AB. Hitung nilai x.	The diagram below shows ${aan(pgSek(du.n1))} and ${aan(pgSek(du.n2))} sharing the side AB. Calculate the value of x.
+Sebuah ${sek} hendak dibina dalam sebuah bulatan menggunakan protraktor. Berapakah sudut pusat yang perlu diukur?	${vcap(aan(sek))} is to be constructed in a circle using a protractor. What is the angle at the centre that needs to be measured?
+${N} berkata hasil tambah sudut pedalaman sebuah ${nm} ialah ${n} × 180° = ${pgD(n * 180)}. Adakah ${N} betul?	${N} says the total sum of interior angles of ${aan(nm)} is ${n} × 180° = ${pgD(n * 180)}. Is ${N} correct?
+Sebuah poligon sekata dibina dalam bulatan dengan sudut pusat ${pgD(a)}. Berapakah bilangan sisi poligon itu?	A regular polygon is constructed in a circle with an angle at the centre of ${pgD(a)}. How many sides does the polygon have?
+${N} membahagi 360° dengan sudut pedalaman. Cari sudut peluaran dahulu: 180° − ${pgD(a)} = ${pgD(180 - a)}.	${N} divided 360° by the interior angle. Find the exterior angle first: 180° − ${pgD(a)} = ${pgD(180 - a)}.
+Segi empat sama mempunyai 4 paksi simetri: 2 pepenjuru dan 2 garis melalui titik tengah sisi bertentangan.	A square has 4 axes of symmetry: 2 diagonals and 2 lines through the midpoints of opposite sides.
+Lukis bulatan berjejari ${j} cm. Dengan mengukur sudut pusat ${pgD(a)} berturut-turut, bina sebuah ${sek}.	Draw a circle with a radius of ${j} cm. By measuring the angle at the centre ${pgD(a)} successively, construct ${aan(sek)}.
+Untuk membina sebuah ${sek} dalam bulatan, ${N} mengukur sudut pusat ${pgD(pgPed(n))}. Adakah ${N} betul?	To construct ${aan(sek)} in a circle, ${N} measures an angle at the centre of ${pgD(pgPed(n))}. Is ${N} correct?
+Seutas dawai sepanjang ${p} cm dibengkokkan untuk membentuk sebuah ${sek}. Berapakah panjang setiap sisi?	A piece of wire ${p} cm long is bent to form ${aan(sek)}. What is the length of each side?
+(c) OA membahagi dua sama sudut pedalaman di A, maka sudut pedalaman = 2 × ${pgD(t.b)} = ${pgD(2 * t.b)}	(c) OA bisects the interior angle at A, so interior angle = 2 × ${pgD(t.b)} = ${pgD(2 * t.b)}
+${N} menggunakan ${n} × 180°. Hasil tambah sudut pedalaman ${nm} = (${n} − 2) × 180° = ${pgD(pgJum(n))}.	${N} used ${n} × 180°. Total sum of interior angles of ${aan(nm)} = (${n} − 2) × 180° = ${pgD(pgJum(n))}.
+Nyatakan sama ada poligon dalam rajah di bawah ialah poligon sekata atau bukan. Terangkan jawapan anda.	State whether the polygon in the diagram below is a regular polygon or not. Explain your answer.
+${N} berkata poligon dalam rajah di bawah ${ok ? 'bukan' : 'ialah'} poligon sekata. Adakah ${N} betul?	${N} says the polygon in the diagram below ${ok ? 'is not' : 'is'} a regular polygon. Is ${N} correct?
+(b) OA = OB (jejari), maka ∠OAB = ∠OBA = (180° − 60°) ÷ 2 = 60°. Semua sudut 60°, jadi ∆OAB sama sisi.	(b) OA = OB (radii), so ∠OAB = ∠OBA = (180° − 60°) ÷ 2 = 60°. All the angles are 60°, so ∆OAB is equilateral.
+Sebuah poligon sekata mempunyai ${n} paksi simetri. Berapakah bilangan sisinya? Namakan poligon itu.	A regular polygon has ${n} axes of symmetry. How many sides does it have? Name the polygon.
+${N} menggunakan hasil tambah sudut pedalaman. Hasil tambah sudut peluaran mana-mana poligon = 360°.	${N} used the total sum of interior angles. The total sum of exterior angles of any polygon = 360°.
+Heksagon sekata boleh dibina dengan jangka lukis kerana panjang sisinya sama dengan jejari bulatan.	A regular hexagon can be constructed with compasses because the length of its sides is equal to the radius of the circle.
+Semua sisi sama panjang (${a} cm), tetapi sudutnya ${pgD(t)} dan ${pgD(180 - t)}, tidak sama besar.	All the sides are equal in length (${a} cm), but its angles are ${pgD(t)} and ${pgD(180 - t)}, not the same size.
+Dengan menggunakan jangka lukis dan pembaris sahaja, bina sebuah heksagon sekata bersisi ${j} cm.	Using only compasses and a ruler, construct a regular hexagon with sides of ${j} cm.
+Dengan menggunakan jangka lukis, bina sebuah segi tiga sama sisi dalam bulatan berjejari ${j} cm.	Using compasses, construct an equilateral triangle in a circle with a radius of ${j} cm.
+Hasil tambah sudut pedalaman sebuah poligon ialah ${pgD(S)}. Berapakah bilangan sisi poligon itu?	The total sum of interior angles of a polygon is ${pgD(S)}. How many sides does the polygon have?
+Poligon sekata mempunyai semua sisi yang sama panjang dan semua sudut pedalaman yang sama besar.	A regular polygon has all sides of equal length and all interior angles of the same size.
+Sebuah poligon sekata mempunyai perimeter ${p} cm dan panjang sisi ${a} cm. Namakan poligon itu.	A regular polygon has a perimeter of ${p} cm and a side length of ${a} cm. Name the polygon.
+Rajah di bawah menunjukkan sebuah poligon. Kira bilangan sisinya, kemudian namakan poligon itu.	The diagram below shows a polygon. Count its sides, then name the polygon.
+Dengan menggunakan protraktor dan pembaris, bina sebuah ${sek} dalam bulatan berjejari ${j} cm.	Using a protractor and a ruler, construct ${aan(sek)} in a circle with a radius of ${j} cm.
+Sudut-sudut pedalaman sebuah ${nm} ialah ${pgDan(giv.map(pgD).concat(['x']))}. Hitung nilai x.	The interior angles of ${aan(nm)} are ${pgDan(giv.map(pgD).concat(['x']))}. Calculate the value of x.
+Dengan protraktor, ukur ${pgD(a)} berturut-turut dari OA dan tandakan ${n} titik pada bulatan.	With a protractor, measure ${pgD(a)} successively from OA and mark ${n} points on the circle.
+Berdasarkan ukuran sisi dan sudut dalam rajah di bawah, tentukan sama ada poligon itu sekata.	Based on the measurements of the sides and angles in the diagram below, determine whether the polygon is regular.
+Sudut pusat sebuah poligon sekata ialah ${pgD(a)}. Tentukan bilangan sisi poligon sekata itu.	The angle at the centre of a regular polygon is ${pgD(a)}. Determine the number of sides of the regular polygon.
+Sudut-sudut peluaran sebuah ${nm} ialah ${pgDan(giv.map(pgD).concat(['y']))}. Hitung nilai y.	The exterior angles of ${aan(nm)} are ${pgDan(giv.map(pgD).concat(['y']))}. Calculate the value of y.
+Bina sebuah ${sek} di dalam bulatan berjejari ${j} cm. Tunjukkan sudut pusat yang digunakan.	Construct ${aan(sek)} in a circle with a radius of ${j} cm. Show the angle at the centre used.
+Bagi ${nm} dalam rajah di bawah, ${N} mendapati y = ${pgD(pgJum(n) - s)}. Adakah ${N} betul?	For the ${nm} in the diagram below, ${N} got y = ${pgD(pgJum(n) - s)}. Is ${N} correct?
+Bagi ${nm} dalam rajah di bawah, ${N} mendapati x = ${pgD(n * 180 - s)}. Adakah ${N} betul?	For the ${nm} in the diagram below, ${N} got x = ${pgD(n * 180 - s)}. Is ${N} correct?
+Sudut pedalaman sebuah poligon sekata ialah ${pgD(a)}. Berapakah bilangan sisi poligon itu?	The interior angle of a regular polygon is ${pgD(a)}. How many sides does the polygon have?
+Poligon sekata n sisi mempunyai n paksi simetri, maka heksagon sekata ada 6 paksi simetri.	A regular n-sided polygon has n axes of symmetry, so a regular hexagon has 6 axes of symmetry.
+Sudut peluaran sebuah poligon sekata ialah ${pgD(e)}. Berapakah bilangan sisi poligon itu?	The exterior angle of a regular polygon is ${pgD(e)}. How many sides does the polygon have?
+Pepenjuru dari satu bucu membahagi poligon ${n} sisi kepada ${n} − 2 = ${n - 2} segi tiga.	Diagonals from one vertex divide ${aan(`${n}-sided polygon`)} into ${n} − 2 = ${n - 2} triangles.
+Sudut pedalaman : sudut peluaran poligon sekata = ${p} : ${q}. Berapakah bilangan sisinya?	Interior angle : exterior angle of a regular polygon = ${p} : ${q}. How many sides does it have?
+Sudut pada titik B: x = 360° − ${pgD(pgPed(du.n1))} − ${pgD(pgPed(du.n2))} = ${pgD(du.x)}	Angle at point B: x = 360° − ${pgD(pgPed(du.n1))} − ${pgD(pgPed(du.n2))} = ${pgD(du.x)}
+(b) OA = OB (jejari), jadi ∆OAB sama kaki: ∠OAB = (180° − ${pgD(t.c)}) ÷ 2 = ${pgD(t.b)}	(b) OA = OB (radii), so ∆OAB is isosceles: ∠OAB = (180° − ${pgD(t.c)}) ÷ 2 = ${pgD(t.b)}
+Hasil tambah sudut pedalaman sebuah poligon ialah ${pgD(S)}. Berapakah bilangan sisinya?	The total sum of interior angles of a polygon is ${pgD(S)}. How many sides does it have?
+Sebuah poligon mempunyai hasil tambah sudut pedalaman ${pgD(S)}. Cari bilangan sisinya.	A polygon has a total sum of interior angles of ${pgD(S)}. Find the number of sides.
+Dengan bukaan jangka lukis ${j} cm, tandakan 6 titik A hingga F di sekeliling bulatan.	With the compasses opened to ${j} cm, mark 6 points A to F around the circle.
+Sudut peluaran = 360° ÷ n, jadi semakin banyak sisi, semakin kecil sudut peluarannya.	Exterior angle = 360° ÷ n, so the more sides, the smaller the exterior angle.
+Sudut peluaran tidak boleh sifar, jadi sudut pedalaman sentiasa kurang daripada 180°.	An exterior angle cannot be zero, so the interior angle is always less than 180°.
+Lengkapkan: Hasil tambah sudut pedalaman poligon ${n} sisi = (${n} − 2) × 180° = ___	Complete: Total sum of interior angles of ${aan(`${n}-sided polygon`)} = (${n} − 2) × 180° = ___
+${N} berkata sudut peluaran sebuah ${sek} ialah ${pgD(pgPed(n))}. Adakah ${N} betul?	${N} says the exterior angle of ${aan(sek)} is ${pgD(pgPed(n))}. Is ${N} correct?
+Setiap sudut pedalaman sebuah poligon sekata ialah ${pgD(a)}. Cari bilangan sisinya.	Each interior angle of a regular polygon is ${pgD(a)}. Find the number of sides.
+Setiap sudut peluaran sebuah poligon sekata ialah ${pgD(e)}. Cari bilangan sisinya.	Each exterior angle of a regular polygon is ${pgD(e)}. Find the number of sides.
+Poligon sekata mesti mempunyai semua sisi sama panjang dan semua sudut sama besar.	A regular polygon must have all sides equal in length and all angles of the same size.
+Semua sisi sebuah ${nm} dipanjangkan seperti dalam rajah di bawah. Hitung nilai y.	All the sides of ${aan(nm)} are extended as shown in the diagram below. Calculate the value of y.
+Sebab: OA = OB = AB = ${j} cm, jadi ∆OAB sama sisi dan ∠AOB = 60°; 6 × 60° = 360°.	Reason: OA = OB = AB = ${j} cm, so ∆OAB is equilateral and ∠AOB = 60°; 6 × 60° = 360°.
+Sudut pedalaman sebuah poligon sekata ialah ${pgD(a)}. Berapakah bilangan sisinya?	The interior angle of a regular polygon is ${pgD(a)}. How many sides does it have?
+${N} berkata poligon dengan ${n} sisi ialah ${PGNAMA[wrongN]}. Adakah ${N} betul?	${N} says the polygon with ${n} sides is ${aan(PGNAMA[wrongN])}. Is ${N} correct?
+Sekeping jubin berbentuk ${sek}. Berapakah saiz setiap sudut pedalaman jubin itu?	A tile is in the shape of ${aan(sek)}. What is the size of each interior angle of the tile?
+Sudut pedalaman + sudut peluaran = 180°, dibahagi dalam nisbah ${rt.p} : ${rt.q}.	Interior angle + exterior angle = 180°, divided in the ratio ${rt.p} : ${rt.q}.
+Sudut peluaran sebuah poligon sekata ialah ${pgD(e)}. Berapakah bilangan sisinya?	The exterior angle of a regular polygon is ${pgD(e)}. How many sides does it have?
+Sisi segi empat tepat tidak semuanya sama panjang, jadi ia bukan poligon sekata.	The sides of a rectangle are not all equal in length, so it is not a regular polygon.
+Berjalan mengelilingi poligon, kita berpusing satu pusingan lengkap, iaitu 360°.	Walking around a polygon, we turn one complete turn, that is 360°.
+Poligon sekata dengan n sisi mempunyai n paksi simetri, maka ${n} paksi simetri.	A regular polygon with n sides has n axes of symmetry, so ${n} axes of symmetry.
+Sudut-sudut rombus tidak semuanya sama besar, jadi rombus bukan poligon sekata.	The angles of a rhombus are not all the same size, so a rhombus is not a regular polygon.
+Untuk membina pentagon sekata dalam bulatan, sudut pusat yang diukur ialah 72°.	To construct a regular pentagon in a circle, the angle at the centre measured is 72°.
+Sebuah jam dinding berbentuk ${sek}. Berapakah bilangan paksi simetri jam itu?	A wall clock is in the shape of ${aan(sek)}. How many axes of symmetry does the clock have?
+Sudut pusat sebuah poligon sekata ialah ${pgD(a)}. Berapakah bilangan sisinya?	The angle at the centre of a regular polygon is ${pgD(a)}. How many sides does it have?
+Rajah di bawah menunjukkan sebuah ${sek}. Nyatakan bilangan paksi simetrinya.	The diagram below shows ${aan(sek)}. State its number of axes of symmetry.
+Sebuah papan tanda berbentuk ${nm}. Berapakah bilangan sisi papan tanda itu?	A signboard is in the shape of ${aan(nm)}. How many sides does the signboard have?
+Hitung sudut pusat yang digunakan untuk membina sebuah ${sek} dalam bulatan.	Calculate the angle at the centre used to construct ${aan(sek)} in a circle.
+${N} berkata sebuah ${sek} mempunyai ${w} paksi simetri. Adakah ${N} betul?	${N} says ${aan(sek)} has ${w} axes of symmetry. Is ${N} correct?
+Rajah di bawah menunjukkan sudut-sudut peluaran sebuah ${nm}. Cari nilai y.	The diagram below shows the exterior angles of ${aan(nm)}. Find the value of y.
+Hasil tambah sudut pedalaman ${ex.nm} = (${ex.n} − 2) × 180° = ${pgD(ex.S)}	Total sum of interior angles of ${aan(ex.nm)} = (${ex.n} − 2) × 180° = ${pgD(ex.S)}
+${vcap(pgSek(n1))} dan ${pgSek(n2)} berkongsi sisi AB. Cari nilai <i>x</i>.	${vcap(pgSek(n1))} and ${pgSek(n2)} share the side AB. Find the value of <i>x</i>.
+Sudut peluaran = 360° ÷ 8 = 45°, maka sudut pedalaman = 180° − 45° = 135°.	Exterior angle = 360° ÷ 8 = 45°, so interior angle = 180° − 45° = 135°.
+Sekeping jubin berbentuk seperti rajah di bawah. Apakah nama poligon itu?	A tile is shaped as shown in the diagram below. What is the name of the polygon?
+Sebuah poligon mempunyai ${n} sisi. Cari hasil tambah sudut pedalamannya.	A polygon has ${n} sides. Find the total sum of its interior angles.
+Hasil tambah sudut pedalaman ${nm} = (${n} − 2) × 180° = ${pgD(pgJum(n))}	Total sum of interior angles of ${aan(nm)} = (${n} − 2) × 180° = ${pgD(pgJum(n))}
+Sebuah poligon sekata mempunyai ${n} paksi simetri. Namakan poligon itu.	A regular polygon has ${n} axes of symmetry. Name the polygon.
+Lengkapkan: Poligon sekata yang mempunyai ${n} paksi simetri ialah ___.	Complete: The regular polygon that has ${n} axes of symmetry is a ___.
+Sebuah poligon sekata mempunyai ${n} paksi simetri. Apakah poligon itu?	A regular polygon has ${n} axes of symmetry. What is the polygon?
+Sudut pedalaman pada satu bucu ialah ${pgD(v)}. Sudut peluarannya ialah	The interior angle at one vertex is ${pgD(v)}. Its exterior angle is
+Adakah poligon dalam rajah di bawah sebuah poligon sekata? Beri sebab.	Is the polygon in the diagram below a regular polygon? Give a reason.
+${pgD(pgPed(n))} ialah sudut pedalaman. Sudut peluaran = 360° ÷ ${n}.	${pgD(pgPed(n))} is the interior angle. Exterior angle = 360° ÷ ${n}.
+Semakin banyak sisi poligon sekata, semakin besar sudut peluarannya.	The more sides a regular polygon has, the larger its exterior angle.
+Hasil tambah sudut pedalaman sebuah heksagon ialah 6 × 180° = 1080°.	The total sum of interior angles of a hexagon is 6 × 180° = 1080°.
+Sudutnya ${pgD(b)}, ${pgD(t)} dan ${pgD(t)}: tidak semua sama besar.	Its angles are ${pgD(b)}, ${pgD(t)} and ${pgD(t)}: not all the same size.
+Sudut pedalaman ${pgSek(n)} sepatutnya ${pgD(pgPed(n))} setiap satu.	The interior angle of ${aan(pgSek(n))} should be ${pgD(pgPed(n))} each.
+Setiap ∆OAB ialah segi tiga sama sisi, jadi sisi heksagon = jejari.	Each ∆OAB is an equilateral triangle, so the side of the hexagon = radius.
+Perimeter sebuah ${sek} ialah ${p} cm. Cari panjang setiap sisinya.	The perimeter of ${aan(sek)} is ${p} cm. Find the length of each side.
+Sebuah poligon sekata mempunyai ${n} sisi. Cari sudut pedalamannya.	A regular polygon has ${n} sides. Find its interior angle.
+Lengkapkan: Sudut pedalaman ${sek} = (${n} − 2) × 180° ÷ ${n} = ___	Complete: Interior angle of ${aan(sek)} = (${n} − 2) × 180° ÷ ${n} = ___
+(a) Sudut peluaran = ${fr(rt.q, rt.p + rt.q)} × 180° = ${pgD(rt.e)}	(a) Exterior angle = ${fr(rt.q, rt.p + rt.q)} × 180° = ${pgD(rt.e)}
+Lukis bulatan berpusat O dengan jejari ${j} cm dan lukis jejari OA.	Draw a circle with centre O and a radius of ${j} cm and draw the radius OA.
+Hasil tambah sudut pedalaman = (${n} − 2) × 180° = ${pgD(pgJum(n))}	Total sum of interior angles = (${n} − 2) × 180° = ${pgD(pgJum(n))}
+Sebuah poligon sekata mempunyai ${n} sisi. Cari sudut peluarannya.	A regular polygon has ${n} sides. Find its exterior angle.
+Segi empat tepat ialah poligon sekata kerana semua sudutnya 90°.	A rectangle is a regular polygon because all its angles are 90°.
+Lengkapkan: Sudut pusat untuk membina ${sek} = 360° ÷ ${n} = ___	Complete: Angle at the centre to construct ${aan(sek)} = 360° ÷ ${n} = ___
+Semua sudut sama besar (90°), tetapi sisinya tidak sama panjang.	All the angles are of the same size (90°), but its sides are not equal in length.
+Sudut pedalaman + sudut peluaran = 180° (sudut pada garis lurus)	Interior angle + exterior angle = 180° (angles on a straight line)
+Itulah takrif poligon sekata: kedua-dua syarat mesti dipenuhi.	That is the definition of a regular polygon: both conditions must be fulfilled.
+Rombus ialah poligon sekata kerana semua sisinya sama panjang.	A rhombus is a regular polygon because all its sides are equal in length.
+Panjang sisi sebuah ${sek} ialah ${a} cm. Hitung perimeternya.	The length of the side of ${aan(sek)} is ${a} cm. Calculate its perimeter.
+Dalam rajah di bawah, ${L} ialah sebuah ${nm}. Hitung nilai x.	In the diagram below, ${L} is ${aan(nm)}. Calculate the value of x.
+Sudut-sudutnya (${angs.map(pgD).join(', ')}) tidak sama besar.	Its angles (${angs.map(pgD).join(', ')}) are not the same size.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Sebuah poligon mempunyai ${n} bucu. Apakah nama poligon itu?	A polygon has ${n} vertices. What is the name of the polygon?
+${N} menggunakan sudut pedalaman. Sudut pusat = 360° ÷ ${n}.	${N} used the interior angle. Angle at the centre = 360° ÷ ${n}.
+Poligon itu mempunyai ${n} sisi, maka ia ialah ${PGNAMA[n]}.	The polygon has ${n} sides, so it is ${aan(PGNAMA[n])}.
+Poligon sekata dengan sudut peluaran 30° mempunyai 12 sisi.	A regular polygon with an exterior angle of 30° has 12 sides.
+Hasil tambah sudut peluaran bagi semua poligon ialah 360°.	The total sum of exterior angles of all polygons is 360°.
+Pada setiap bucu, sudut pedalaman + sudut peluaran = 180°.	At each vertex, interior angle + exterior angle = 180°.
+Sudut pedalaman sebuah poligon sekata boleh bernilai 180°.	The interior angle of a regular polygon can be 180°.
+Poligon sekata ${n1} sisi dan ${n2} sisi berkongsi sisi AB	Regular ${n1}-sided and ${n2}-sided polygons sharing the side AB
+Hasil tambah sudut pedalaman = ${n - 2} × 180° = ${pgD(S)}	Total sum of interior angles = ${n - 2} × 180° = ${pgD(S)}
+Hasil tambah sudut <b>peluaran</b> poligon ${n} sisi ialah	The total sum of <b>exterior</b> angles of ${aan(`${n}-sided polygon`)} is
+Pentagon sekata mempunyai 5 paksi simetri sahaja (n = 5).	A regular pentagon has only 5 axes of symmetry (n = 5).
+Sudut pusat untuk membina ${pgSek(n)} dalam bulatan ialah	The angle at the centre to construct ${aan(pgSek(n))} in a circle is
+Hasil tambah sudut pedalaman sebuah pentagon ialah 540°.	The total sum of interior angles of a pentagon is 540°.
+Rumus yang betul ialah (n − 2) × 180° = 4 × 180° = 720°.	The correct formula is (n − 2) × 180° = 4 × 180° = 720°.
+Hasil tambah sudut peluaran sebuah heksagon ialah 720°.	The total sum of exterior angles of a hexagon is 720°.
+Poligon sekata dengan n sisi mempunyai n paksi simetri.	A regular polygon with n sides has n axes of symmetry.
+(a) ${s.n} paksi simetri → ${s.n} sisi → ${pgSek(s.n)}	(a) ${s.n} axes of symmetry → ${s.n} sides → ${pgSek(s.n)}
+Rajah di bawah menunjukkan sebuah ${nm}. Cari nilai x.	The diagram below shows ${aan(nm)}. Find the value of x.
+Sudut pedalaman ${pgSek(du.n1)} = ${pgD(pgPed(du.n1))}	Interior angle of ${aan(pgSek(du.n1))} = ${pgD(pgPed(du.n1))}
+Sudut pedalaman ${pgSek(du.n2)} = ${pgD(pgPed(du.n2))}	Interior angle of ${aan(pgSek(du.n2))} = ${pgD(pgPed(du.n2))}
+Poligon sekata mesti mempunyai semua sudut sama besar.	A regular polygon must have all angles of the same size.
+Lengkapkan: Sudut peluaran ${sek} = 360° ÷ ${n} = ___	Complete: Exterior angle of ${aan(sek)} = 360° ÷ ${n} = ___
+${vcap(PGNAMA[n])} mempunyai ${n} sisi dan ${n} bucu.	${vcap(aan(PGNAMA[n]))} has ${n} sides and ${n} vertices.
+Lukis bulatan berjejari ${j} cm dan tandakan titik A.	Draw a circle with a radius of ${j} cm and mark the point A.
+Sudut pedalaman = ${pgD(pgJum(n))} ÷ ${n} = ${pgD(a)}	Interior angle = ${pgD(pgJum(n))} ÷ ${n} = ${pgD(a)}
+Berapakah bilangan paksi simetri bagi sebuah ${sek}?	How many axes of symmetry does ${aan(sek)} have?
+Lengkapkan: (n − 2) × 180° = ${pgD(S)}, maka n = ___	Complete: (n − 2) × 180° = ${pgD(S)}, so n = ___
+Semua sudut pedalaman sama besar (${pgD(pgPed(n))}).	All the interior angles are of the same size (${pgD(pgPed(n))}).
+${vcap(nm)} dibahagi kepada segi tiga dari satu bucu	${vcap(nm)} divided into triangles from one vertex
+Lengkapkan: Poligon dengan ${n} sisi dinamakan ___.	Complete: A polygon with ${n} sides is named ___.
+(c) Sudut pusat = 360° ÷ ${s.n} = ${pgD(360 / s.n)}	(c) Angle at the centre = 360° ÷ ${s.n} = ${pgD(360 / s.n)}
+${vcap(sek)} mempunyai ${n} sisi yang sama panjang.	${vcap(aan(sek))} has ${n} sides of equal length.
+Sudut peluaran = 180° − ${pgD(a)} = ${pgD(180 - a)}	Exterior angle = 180° − ${pgD(a)} = ${pgD(180 - a)}
+Antara berikut, yang manakah <b>poligon sekata</b>?	Which of the following is a <b>regular polygon</b>?
+Semua sisinya sama panjang dan semua sudutnya 60°.	All its sides are equal in length and all its angles are 60°.
+Kedua-dua syarat dipenuhi, maka ia poligon sekata.	Both conditions are fulfilled, so it is a regular polygon.
+Segi empat sama mempunyai 2 paksi simetri sahaja.	A square has only 2 axes of symmetry.
+Sudut pedalaman sebuah oktagon sekata ialah 135°.	The interior angle of a regular octagon is 135°.
+Sudut pedalaman dan sudut peluaran pada satu bucu	Interior angle and exterior angle at one vertex
+Pembinaan segi tiga sama sisi dengan jangka lukis	Construction of an equilateral triangle with compasses
+${vcap(PGNAMA[wrongN])} mempunyai ${wrongN} sisi.	${vcap(aan(PGNAMA[wrongN]))} has ${wrongN} sides.
+(a) 60° (b) Segi tiga sama sisi (c) ${6 * h.j} cm	(a) 60° (b) Equilateral triangle (c) ${6 * h.j} cm
+Hitung hasil tambah sudut pedalaman sebuah ${nm}.	Calculate the total sum of interior angles of ${aan(nm)}.
+Hitung saiz setiap sudut pedalaman sebuah ${sek}.	Calculate the size of each interior angle of ${aan(sek)}.
+Sudut peluaran = ${al.x} + ${al.a} = ${pgD(al.e)}	Exterior angle = ${al.x} + ${al.a} = ${pgD(al.e)}
+Hitung saiz setiap sudut peluaran sebuah ${sek}.	Calculate the size of each exterior angle of ${aan(sek)}.
+Poligon dengan ${n} sisi dinamakan ${PGNAMA[n]}.	A polygon with ${n} sides is named ${aan(PGNAMA[n])}.
+Poligon sekata n sisi mempunyai n paksi simetri.	A regular n-sided polygon has n axes of symmetry.
+${vcap(pgNama(n))} dengan sisi dan sudut ditanda	${vcap(pgNama(n))} with sides and angles marked
+${p} cm ≠ ${q} cm, jadi ia bukan poligon sekata.	${p} cm ≠ ${q} cm, so it is not a regular polygon.
+Kedua-dua sudut terletak pada satu garis lurus.	Both angles lie on a straight line.
+Hasil tambah sudut pedalaman ${PGNAMA[n]} ialah	The total sum of interior angles of ${aan(PGNAMA[n])} is
+(b) Panjang sisi = ${s.p} ÷ ${s.n} = ${s.a} cm	(b) Length of side = ${s.p} ÷ ${s.n} = ${s.a} cm
+Pembinaan heksagon sekata dengan jangka lukis	Construction of a regular hexagon with compasses
+Sudut pusat ∠AOC = 2 × 60° = 120° = 360° ÷ 3.	Angle at the centre ∠AOC = 2 × 60° = 120° = 360° ÷ 3.
+${n} paksi simetri → ${n} sisi → ${pgSek(n)}.	${n} axes of symmetry → ${n} sides → ${pgSek(n)}.
+Hasil tambah sudut pedalaman = (n − 2) × 180°	Total sum of interior angles = (n − 2) × 180°
+Berapakah bilangan paksi simetri ${pgSek(n)}?	How many axes of symmetry does ${aan(pgSek(n))} have?
+${vcap(sek)} dalam bulatan berjejari ${j} cm	${vcap(sek)} in a circle with a radius of ${j} cm
+Pentagon sekata mempunyai 10 paksi simetri.	A regular pentagon has 10 axes of symmetry.
+Sambungkan titik-titik itu dengan pembaris.	Join the points with a ruler.
+Cari nilai <i>x</i> dalam ${PGNAMA[n]} ini.	Find the value of <i>x</i> in this ${PGNAMA[n]}.
+Heksagon sekata mempunyai 6 paksi simetri.	A regular hexagon has 6 axes of symmetry.
+Segi tiga sama sisi ialah poligon sekata.	An equilateral triangle is a regular polygon.
+Namakan poligon yang mempunyai ${n} sisi.	Name the polygon that has ${n} sides.
+Nyatakan bilangan bucu bagi sebuah ${nm}.	State the number of vertices of ${aan(nm)}.
+Sudut peluaran = 360° ÷ ${n} = ${pgD(e)}	Exterior angle = 360° ÷ ${n} = ${pgD(e)}
+Poligon ${n} sisi dengan sudut peluaran	${n}-sided polygon with exterior angles
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Sudut pedalaman + sudut peluaran = 180°	Interior angle + exterior angle = 180°
+Semua ${n} sisi sama panjang (${a} cm).	All ${n} sides are equal in length (${a} cm).
+Semua sisi poligon sekata sama panjang.	All the sides of a regular polygon are equal in length.
+Sambungkan titik berselang A, C dan E.	Join the alternate points A, C and E.
+Rumus yang betul ialah (n − 2) × 180°.	The correct formula is (n − 2) × 180°.
+Lengkapkan: n = 360° ÷ ${pgD(e)} = ___	Complete: n = 360° ÷ ${pgD(e)} = ___
+Sudut pusat = 360° ÷ ${n} = ${pgD(a)}.	Angle at the centre = 360° ÷ ${n} = ${pgD(a)}.
+Poligon sekata ${n} sisi ialah ${sek}.	A regular ${n}-sided polygon is ${aan(sek)}.
+Berapakah bilangan sisi sebuah ${nm}?	How many sides does ${aan(nm)} have?
+Namakan poligon dalam rajah di bawah.	Name the polygon in the diagram below.
+Cari nilai <i>y</i> (sudut peluaran).	Find the value of <i>y</i> (exterior angle).
+Panjang sisi = ${p} ÷ ${n} = ${a} cm	Length of side = ${p} ÷ ${n} = ${a} cm
+Ya, ia poligon sekata (${pgSek(n)})	Yes, it is a regular polygon (${pgSek(n)})
+Sudut pusat = 360° ÷ bilangan sisi	Angle at the centre = 360° ÷ number of sides
+Bilangan sisi = 360° ÷ sudut pusat	Number of sides = 360° ÷ angle at the centre
+Bilangan sisi = ${p} ÷ ${a} = ${n}	Number of sides = ${p} ÷ ${a} = ${n}
+Hasil tambah sudut peluaran = 360°	Total sum of exterior angles = 360°
+${vcap(sek)} mempunyai ${n} sisi.	${vcap(aan(sek))} has ${n} sides.
+Sudut pedalaman ${pgSek(n)} ialah	The interior angle of ${aan(pgSek(n))} is
+Lukis bulatan berjejari ${j} cm.	Draw a circle with a radius of ${j} cm.
+Sudut peluaran ${pgSek(n)} ialah	The exterior angle of ${aan(pgSek(n))} is
+Sudut paling besar = ${ex.bigW}	Largest angle = ${ex.bigW}
+Heksagon sekata bersisi ${j} cm	Regular hexagon with sides of ${j} cm
+Sambungkan A, B, C, D, E dan F.	Join A, B, C, D, E and F.
+Sudut pusat = 360° ÷ 5 = 72°.	Angle at the centre = 360° ÷ 5 = 72°.
+${vcap(pgNama(n))} tak sekata	Irregular ${pgNama(n)}
+${n - 2} segi tiga; ${pgD(S)}	${n - 2} triangles; ${pgD(S)}
+Sudut pusat dalam bulatan	Angle at the centre of a circle
+n = 360° ÷ sudut peluaran	n = 360° ÷ exterior angle
+poligon sekata ${n} sisi	regular ${n}-sided polygon
+Poligon sekata ${n} sisi	Regular ${n}-sided polygon
+Apakah nama poligon ini?	What is the name of this polygon?
+Segi tiga bersudut tegak	Right-angled triangle
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Segi tiga sama sisi ACE	Equilateral triangle ACE
+${n} sisi (${pgSek(n)})	${n} sides (${pgSek(n)})
+semua sisi sama panjang	all sides are equal in length
+Betul atau salah? ${s}	True or false? ${s}
+semua sudut sama besar	all angles are of the same size
+Bukan poligon sekata	Not a regular polygon
+Nama & paksi simetri	Names & axes of symmetry
+Sudut poligon sekata	Angles of regular polygons
+segi tiga sama sisi	equilateral triangle
+${PGNAMA[n]} sekata	regular ${PGNAMA[n]}
+Segi tiga sama kaki	Isosceles triangle
+Segi tiga sama sisi	Equilateral triangle
+${n} paksi simetri	${n} axes of symmetry
+Hasil tambah sudut	Total sum of angles
+poligon ${n} sisi	${n}-sided polygon
+Poligon ${n} sisi	${n}-sided polygon
+Segi empat selari	Parallelogram
+Segi empat tepat	Rectangle
+segi empat sama	square
+Segi empat sama	Square
+Heksagon sekata	Regular hexagon
+Ya, ${N} betul	Yes, ${N} is correct
+Poligon sekata	Regular polygon
+Bilangan sisi	Number of sides
+sisi poligon	side of polygon
+sisi empat	quadrilateral
+Cari sudut	Finding angles
+segi tiga	triangle
+${n} sisi	${n} sides
+Lelayang	Kite
+Rombus	Rhombus
+ dan 	 and 
+Betul	True
+Salah	False

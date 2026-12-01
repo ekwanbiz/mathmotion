@@ -31,7 +31,8 @@ if __name__ == '__main__':
         for k, (a, b) in enumerate(S):
             t = src[a:b]
             body = re.sub(r'\{[^{}]*\}', '', t)
-            if re.search(r'[a-z]{3}', re.sub(r'<[^>]*>|&\w+;', '', body)): print(f'{k}\t{esc(t)}')
+            inner = ' '.join(re.findall(r'\{[^{}]*\}', t))
+            if re.search(r'[a-z]{3}', re.sub(r'<[^>]*>|&\w+;', '', body)) or re.search(r'"[^"{}<>]*[a-z]{3}[^"{}<>]*"', inner): print(f'{k}\t{esc(t)}')
     else:
         P = {}
         for l in open(sys.argv[3], encoding='utf-8'):

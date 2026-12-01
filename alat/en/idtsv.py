@@ -44,7 +44,7 @@ if __name__ == '__main__':
         for k, t in L: print(f'{k}\t{t}')
         sys.exit()
     T = baca(sys.argv[-1]); src = dict(L)
-    for k in [k for k in T if ':+' in k]:  # pasangan tambahan (sim): 'sid:+n<TAB>BM<TAB>EN'
+    for k in [k for k in T if ':+' in k or k.startswith('+')]:  # pasangan tambahan: 'sid:+n' (sim) atau '+n' (nota/soalan) <TAB>BM<TAB>EN
         x, y = T.pop(k).split('\t', 1); src[k] = x; T[k] = y
     bad = [k for k in T if k not in src]
     if bad: sys.exit('id tiada: ' + repr(bad[:20]))

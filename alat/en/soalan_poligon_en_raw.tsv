@@ -1,0 +1,10 @@
+const PGNAMA = { 3: 'segi tiga', 4: 'sisi empat', 5: 'pentagon', 6: 'heksagon', 7: 'heptagon', 8: 'oktagon', 9: 'nonagon', 10: 'dekagon' };	const PGNAMA = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon', 9: 'nonagon', 10: 'decagon' };
+const pgSek = n =>	const aan = s => (/^([aeio]|8|11|18)/i.test(String(s)) ? 'an ' : 'a ') + s; const pgSek = n =>
+'dipanjangkan'	'extended'
+label || 'Rumus'	label || 'Formula'
+/segi tiga sama sisi/.test	/equilateral triangle/.test
+/Hitung perimeternya/.test	/Calculate its perimeter/.test
+/heksagon sekata ABCDEF/.test	/regular hexagon ABCDEF/.test
+/Cari nilai/.test	/Find the value/.test
+/berkongsi sisi AB/.test	/sharing the side AB/.test
+/Sudut-sudut pedalaman sebuah/.test	/The interior angles of an? /.test

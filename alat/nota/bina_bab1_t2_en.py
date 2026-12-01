@@ -93,7 +93,7 @@ for i, v in enumerate(nums):
     x = 40 + (i % 7) * 70; y = 140 + (i // 7) * 120
     c = IMG if v % 2 else PU
     k.append(f'<g class="rv"><circle cx="{x}" cy="{y - 7}" r="27" fill="{c}22" stroke="{c}" stroke-width="2.5"/></g>' + T(x, y, str(v), TX, 20, fam=HEAD))
-k.append(f'<g class="rv">{T(130, 400, "ganjil", IMG, 20)}{T(370, 400, "genap", PU, 20)}</g>')
+k.append(f'<g class="rv">{T(130, 400, "odd", IMG, 20)}{T(370, 400, "even", PU, 20)}</g>')
 S(s, 'EXAMPLE 3', 'Even numbers and odd numbers',
   bul(s, ['<b>Even numbers:</b> numbers that can be divided by 2 exactly, such as 2, 4, 6, 8, ...', '<b>Odd numbers:</b> numbers that cannot be divided by 2 exactly, such as 1, 3, 5, 7, ...'])
   + p('For the number sequence 3, 8, 13, 18, 23, ..., 63, state the number pattern for (i) odd numbers (ii) even numbers')
