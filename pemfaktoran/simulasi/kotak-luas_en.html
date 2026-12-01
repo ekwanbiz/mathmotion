@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Area Box · Chapter 2</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../../teras/fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../../teras/fonts/inter-latin-700-normal.woff2') format('woff2')}
+:root{--bg:#0B1220;--sf:#131C2E;--sf2:#1A2540;--sf3:#0E1626;--bd:#22304A;--bd2:#2E3E5C;--tx:#E6EDF7;--mu:#94A3B8;--c1:#FBBF24;--c2:#38BDF8;--c3:#34D399;--pk:#F472B6;--pu:#A78BFA;--ok:#34D399;--bad:#F87171;
+ font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:32px 32px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));max-width:1200px;width:100%;margin:0 auto}
+.top{display:flex;gap:8px;align-items:stretch;justify-content:flex-end}
+.top .snd-btn{height:auto;min-height:44px;border-radius:16px}
+.stage{min-height:0;background:var(--sf3);border:1px solid var(--bd);border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.info{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;min-height:74px;line-height:1.5;font-size:15px}
+.info b.t{display:block;font-size:19px;color:var(--c1);margin-bottom:2px}
+.info .tip{color:var(--mu);font-size:13px;margin-top:4px}
+.info .row{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700}
+.info .row span b{color:var(--c2)}
+.info .ok{color:var(--ok);font-weight:800}.info .no{color:var(--bad);font-weight:800}
+.info .eq{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd2);font-weight:700}
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{background:var(--sf);border:2px solid var(--bd2);border-radius:13px;padding:12px 4px;font-weight:800;font-size:15px}
+.chip.on{background:var(--c1);border-color:var(--c1);color:#2a1d03}
+.chip.ok{border-color:var(--ok);background:#34d39922}.chip.no{border-color:var(--bad);background:#f8717122}
+.big{background:var(--c2);border:0;color:#04263a;border-radius:13px;padding:13px 6px;font-weight:900;font-size:15px}
+.big.alt{background:var(--sf);border:2px solid var(--bd2);color:var(--tx)}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.step{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:6px 8px}
+.step button{width:48px;height:44px;border-radius:12px;border:2px solid var(--bd2);background:var(--sf2);font-weight:900;font-size:22px}
+.step input{flex:1;accent-color:var(--c1);height:30px}
+.step b{min-width:92px;text-align:center;font-size:17px}
+.nextb{margin-top:8px;background:var(--c1);border:0;color:#2a1d03;border-radius:11px;padding:9px 16px;font-weight:900}
+@media(min-width:900px) and (min-aspect-ratio:4/3){
+ .wrap{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"m m" "s i" "s c"}
+ .top{grid-area:m}.stage{grid-area:s}.info{grid-area:i;align-self:start;font-size:16px;padding:18px}.ctrl{grid-area:c;align-self:end;grid-template-columns:1fr 1fr}
+ .info b.t{font-size:24px}.info .eq{font-size:17px}
+}
+@media(max-height:620px){.wrap{gap:7px;padding-top:8px}.chip{padding:9px 3px;font-size:14px}.info{padding:8px 11px;min-height:62px;font-size:14px}.info b.t{font-size:17px}.big{padding:10px 4px}}
+@media(max-width:420px){.chip,.big{font-size:13.5px}.chip{padding:10px 2px}}
+@media not all and (min-width:900px) and (min-aspect-ratio:4/3){.ctrl .chip{grid-column:span 2}}
+</style>
+<style id="nozoom">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<link rel="stylesheet" href="../../teras/hp.css">
+</head>
+<body>
+<div id="backAL" style="padding:calc(14px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:50;max-width:1200px;width:100%;margin:0 auto"><a href="../#/teroka" style="display:inline-flex;align-items:center;gap:10px;background:#FBBF24;color:#2a1d03;border-radius:14px;padding:12px 22px;font:900 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #fbbf2444">&#8592; Back</a></div><script>if(window.top!==window.self)document.getElementById("backAL").style.display="none"</script>
+<div class="wrap">
+ <div class="top"><span id="sndslot" style="display:flex"></span></div>
+ <div class="stage" id="stage"><svg data-hp-txt="1.3" id="svg" viewBox="0 0 600 400" aria-label="Area box for expansion and factorisation"></svg></div>
+ <div class="info" id="info" aria-live="polite"></div>
+ <div class="ctrl" id="ctrl"></div>
+</div>
+<script>
+'use strict';
+const svg=document.getElementById('svg'),info=document.getElementById('info'),ctrl=document.getElementById('ctrl');
+const C1='#FBBF24',C2='#38BDF8',C3='#34D399',PK='#F472B6',PU='#A78BFA',MU='#94A3B8',TX='#E6EDF7',BD='#22304A',SF='#131C2E',RD='#F87171';
+const VAL=[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6];
+let S={a:3,b:2,sorok:'',buka:false};
+const snd=n=>{if(window.FX)FX.play(n)};
+const M='−';
+const sg=v=>v<0?` ${M} ${-v}`:` + ${v}`;                       // " + 3" / " − 3"
+const fk=v=>`(x${sg(v)})`;                                        // (x + 3)
+const kx=(v,lead)=>{const s=Math.abs(v)===1?'x':Math.abs(v)+'x';return lead?(v<0?M+s:s):(v<0?` ${M} ${s}`:` + ${s}`)};
+const ex=()=>{const m=S.a+S.b,c=S.a*S.b;return 'x²'+(m?kx(m):'')+sg(c)};
+const hidE=()=>S.sorok==='e'&&!S.buka, hidF=()=>S.sorok==='f'&&!S.buka;
+function lbl(x,y,t,c=TX,s=18,a='middle'){return `<text x="${x}" y="${y}" fill="${c}" font-size="${s}" font-weight="800" text-anchor="${a}" dominant-baseline="middle" font-family="Inter,Arial,sans-serif" paint-order="stroke" stroke="#0E1626" stroke-width="5" stroke-linejoin="round">${t}</text>`}
+function cell(x,y,w,h,col,neg,t,ts){
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${neg?'#F8717122':col+'26'}" stroke="${neg?RD:col}" stroke-width="2.5" ${neg?'stroke-dasharray="7 5"':''}/>`+lbl(x+w/2,y+h/2,t,neg?RD:col,ts)}
+function draw(){
+ const X=190,U=hidF()?100:Math.min(26,150/6)*1;               // lebar bahagian x, saiz 1 unit
+ const wa=hidF()?100:Math.max(40,Math.abs(S.a)*U),hb=hidF()?100:Math.max(40,Math.abs(S.b)*U);
+ const W=X+wa,H=X+hb,x0=(600-W)/2+20,y0=(400-H)/2+22;let g='';
+ // label sisi
+ const qa=hidF()?'?':(S.a<0?M+(-S.a):S.a),qb=hidF()?'?':(S.b<0?M+(-S.b):S.b);
+ g+=lbl(x0+X/2,y0-18,'x',C2,20)+lbl(x0+X+wa/2,y0-18,qa,hidF()?C1:(S.a<0?RD:C1),20);
+ g+=lbl(x0-20,y0+X/2,'x',C2,20)+lbl(x0-20,y0+X+hb/2,qb,hidF()?C1:(S.b<0?RD:C1),20);
+ g+=lbl(x0+W/2,y0-52,hidF()?'( ? )( ? )':`${fk(S.a)}${fk(S.b)}`,hidF()?C1:TX,22);
+ // petak
+ const q=hidE();
+ g+=cell(x0,y0,X-4,X-4,C2,false,q?'?':'x²',34);
+ g+=cell(x0+X,y0,wa,X-4,C3,S.a<0&&!hidF(),q||hidF()?'?':kx(S.a,true),22);
+ g+=cell(x0,y0+X,X-4,hb,C3,S.b<0&&!hidF(),q||hidF()?'?':kx(S.b,true),22);
+ const c=S.a*S.b;g+=cell(x0+X,y0+X,wa,hb,C1,c<0&&!hidF(),q?'?':(c<0?M+(-c):c),20);
+ svg.innerHTML=g}
+function showInfo(){
+ const a=S.a,b=S.b,m=a+b,c=a*b;let h;
+ if(hidF()){
+  h=`<b class="t">Factorise ${ex()}</b><div class="row"><span>Find two numbers: <b>product = ${c<0?M+(-c):c}</b>, <b>sum = ${m<0?M+(-m):m}</b></span></div>`;
+  h+=`<div class="tip">Ask the pupils to find the factors, then press <b>Show answer</b>.</div>`;
+ }else if(hidE()){
+  h=`<b class="t">Expand ${fk(a)}${fk(b)}</b><div class="eq">= ?</div><div class="tip">Ask the pupils to expand, then press <b>Show answer</b>.</div>`;
+ }else{
+  h=`<b class="t">${fk(a)}${fk(b)} = ${ex()}</b>`;
+  h+=`<div class="eq">= x²${kx(a)}${kx(b)}${sg(c)}<br>= ${ex()}</div>`;
+  h+=`<div class="tip">Area of rectangle = total area of the 4 parts. The parts with <b style="color:var(--bad)">red dashed lines</b> are negative.</div>`;
+ }
+ info.innerHTML=h}
+function render(){draw();showInfo();setCtrl()}
+function step(k,d){const i=VAL.indexOf(S[k])+d;if(i<0||i>=VAL.length)return;S[k]=VAL[i];S.buka=false;snd('ketik');render()}
+function rawak(){let a,b;do{a=VAL[Math.floor(Math.random()*VAL.length)];b=VAL[Math.floor(Math.random()*VAL.length)]}while(a===S.a&&b===S.b);S.a=a;S.b=b;S.buka=false;snd('langkah');render()}
+function setCtrl(){
+ const ask=hidE()||hidF();
+ const st=(k,n)=>`<div class="step"><button data-s="${k}" data-d="-1" aria-label="Kurangkan ${n}">−</button><b style="flex:1">${n} = ${S[k]<0?M+(-S[k]):S[k]}</b><button data-s="${k}" data-d="1" aria-label="Tambah ${n}">+</button></div>`;
+ ctrl.innerHTML=(S.sorok?'':st('a','a')+st('b','b'))+
+  `<button class="chip ${S.sorok==='e'?'on':''}" data-t="e">Guess the expansion</button><button class="chip ${S.sorok==='f'?'on':''}" data-t="f">Guess the factors</button>`+
+  (S.sorok?(ask?`<button class="big" id="ans" style="grid-column:1/-1">Show answer</button>`:`<button class="big" id="rw" style="grid-column:1/-1">Another question ▶</button>`):'');
+ ctrl.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>step(b.dataset.s,+b.dataset.d));
+ ctrl.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.sorok=S.sorok===b.dataset.t?'':b.dataset.t;S.buka=false;if(S.sorok)rawak();else render()});
+ const an=document.getElementById('ans');if(an)an.onclick=()=>{S.buka=true;snd('betul');if(window.FX)FX.stars(an,8);render()};
+ const rw=document.getElementById('rw');if(rw)rw.onclick=rawak;
+}
+render();
+</script>
+
+<script src="../../teras/fx.js"></script>
+<script>if(window.FX){document.getElementById('sndslot').innerHTML=FX.button()}</script>
+<script id="nozoomjs">(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0','_'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
+<script src="../../teras/hp.js"></script>
+</body>
+</html>
