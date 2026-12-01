@@ -1,0 +1,430 @@
+${a.N} menerima gaji bersih ${kwRM(a.g)} dan sewa bilik ${kwRM(a.p)} sebulan. Perbelanjaan tetapnya ${kwRM(a.tf)} dan perbelanjaan tidak tetapnya ${kwRM(a.tv)}. Dia menyimpan 10% daripada jumlah pendapatan. (a) Hitung jumlah pendapatan. (b) Hitung simpanan bulanan. (c) Hitung lebihan atau kurangan pendapatan. (d) ${a.neg ? 'Berapakah perbelanjaan tidak tetap yang perlu dikurangkan supaya tiada kurangan?' : `Berapa bulankah lebihan itu diperlukan untuk mengumpul ${kwRM(a.T)}?`}	${a.N} receives a net salary of ${kwRM(a.g)} and room rent of ${kwRM(a.p)} a month. The fixed expenses are ${kwRM(a.tf)} and the variable expenses are ${kwRM(a.tv)}. 10% of the total income is saved. (a) Calculate the total income. (b) Calculate the monthly savings. (c) Calculate the surplus or deficit income. (d) ${a.neg ? 'How much of the variable expenses need to be reduced so that there is no deficit?' : `How many months of the surplus are needed to collect ${kwRM(a.T)}?`}
+${a.N} menerima gaji bersih ${kwRM(a.I)} sebulan. Perbelanjaan tetapnya ${kwRM(a.tf)} dan perbelanjaan tidak tetapnya ${kwRM(a.tv)}. Dia mahu ${a.item} bernilai ${kwRM(a.goal)} dalam ${a.y} tahun. (a) Hitung lebihan pendapatannya. (b) Hitung simpanan bulanan yang diperlukan. (c) Adakah pelan ini boleh dilaksanakan? (d) ${a.ok ? 'Berapakah baki lebihan selepas simpanan?' : 'Cadangkan tempoh minimum (dalam bulan) jika dia menyimpan semua lebihannya.'}	${a.N} receives a net salary of ${kwRM(a.I)} a month. The fixed expenses are ${kwRM(a.tf)} and the variable expenses are ${kwRM(a.tv)}. The plan is ${a.item} worth ${kwRM(a.goal)} in ${a.y} years. (a) Calculate the surplus income. (b) Calculate the monthly savings needed. (c) Is this plan feasible? (d) ${a.ok ? 'What is the balance of the surplus after the savings?' : 'Suggest the minimum period (in months) if all the surplus is saved.'}
+${c.N} ialah pelajar Tingkatan 4. Dia menerima wang saku ${kwRM(c.ws)} dan upah kerja sambilan ${kwRM(c.up)} sebulan. Dia berbelanja ${kwRM(c.mk)} untuk makanan, ${kwRM(c.tb)} untuk tambang dan ${kwRM(c.hb)} untuk hiburan. (a) Hitung aliran tunainya. (b) ${c.N} mahu menyimpan 10% daripada pendapatannya. Adakah lebihannya cukup? (c) Jika dia mengurangkan hiburan separuh, berapakah lebihan baharunya selepas simpanan 10%?	${c.N} is a Form 4 pupil. The pocket money received is ${kwRM(c.ws)} and the part-time work wages are ${kwRM(c.up)} a month. The spending is ${kwRM(c.mk)} on food, ${kwRM(c.tb)} on fares and ${kwRM(c.hb)} on entertainment. (a) Calculate the cash flow. (b) ${c.N} wants to save 10% of the income. Is the surplus enough? (c) If the entertainment is reduced by half, what is the new surplus after the 10% savings?
+${a.N} menerima gaji bersih ${kwRM(a.g)} sebulan. Dia ada dua matlamat: (i) ${a.g1} bernilai ${kwRM(a.c1)} dalam ${a.m1} bulan, (ii) mengumpul ${a.g2} sebanyak ${kwRM(a.c2)} dalam ${a.y2} tahun. (a) Kelaskan setiap matlamat sebagai jangka pendek atau jangka panjang. (b) Hitung simpanan bulanan bagi setiap matlamat. (c) Berapakah baki gajinya selepas kedua-dua simpanan itu?	${a.N} receives a net salary of ${kwRM(a.g)} a month. There are two goals: (i) ${a.g1} worth ${kwRM(a.c1)} in ${a.m1} months, (ii) collecting ${a.g2} of ${kwRM(a.c2)} in ${a.y2} years. (a) Classify each goal as short-term or long-term. (b) Calculate the monthly savings for each goal. (c) What is the balance of the salary after both savings?
+Pendapatan ${b.N} ialah ${kwRM(b.I)} setiap bulan. Pada bulan Januari, perbelanjaannya ${kwRM(b.E1)}. Pada bulan Februari, perbelanjaan tetapnya tidak berubah tetapi perbelanjaan tidak tetapnya bertambah ${kwRM(b.d)}. (a) Hitung aliran tunai bulan Januari. (b) Hitung aliran tunai bulan Februari dan nyatakan jenisnya. (c) Berapakah perubahan aliran tunai?	The income of ${b.N} is ${kwRM(b.I)} every month. In January, the expenses are ${kwRM(b.E1)}. In February, the fixed expenses do not change but the variable expenses increase by ${kwRM(b.d)}. (a) Calculate the cash flow for January. (b) Calculate the cash flow for February and state its type. (c) What is the change in the cash flow?
+${b.N} mahu mengumpul ${kwRM(b.goal)} untuk wang pendahuluan kereta. Lebihan pendapatannya ${kwRM(b.L)} sebulan dan semuanya disimpan. (a) Berapa bulankah diperlukan? (b) Jika dia mengurangkan perbelanjaan hiburan sebanyak ${kwRM(b.x)} sebulan dan menyimpan wang itu juga, berapa bulankah diperlukan? (c) Berapa bulan lebih awal matlamat itu tercapai?	${b.N} wants to collect ${kwRM(b.goal)} for a car down payment. The surplus income is ${kwRM(b.L)} a month and all of it is saved. (a) How many months are needed? (b) If the entertainment expenses are reduced by ${kwRM(b.x)} a month and that money is saved too, how many months are needed? (c) How many months earlier is the goal reached?
+${c.N} sudah mempunyai simpanan ${kwRM(c.S0)}. Dia mahu ${c.item} bernilai ${kwRM(c.goal)} dalam ${c.m} bulan. Lebihan pendapatannya ${kwRM(c.L)} sebulan. (a) Berapakah lagi wang yang perlu dikumpul? (b) Hitung simpanan bulanan yang diperlukan. (c) Adakah pelan itu boleh dilaksanakan? Beri sebab.	${c.N} already has savings of ${kwRM(c.S0)}. The plan is ${c.item} worth ${kwRM(c.goal)} in ${c.m} months. The surplus income is ${kwRM(c.L)} a month. (a) How much more money needs to be collected? (b) Calculate the monthly savings needed. (c) Is the plan feasible? Give a reason.
+${b.N} mahu mengumpul ${kwRM(b.D)} untuk ${b.what} dalam tempoh ${b.y} tahun. Gaji bersihnya ${kwRM(b.g)} sebulan. (a) Hitung simpanan bulanan yang diperlukan. (b) Berapa peratus daripada gajinya simpanan itu? (c) Jika dia hanya mampu menyimpan 10% daripada gajinya, berapa tahunkah diperlukan?	${b.N} wants to collect ${kwRM(b.D)} for ${b.what} within ${b.y} years. The net salary is ${kwRM(b.g)} a month. (a) Calculate the monthly savings needed. (b) What percentage of the salary are the savings? (c) If only 10% of the salary can be saved, how many years are needed?
+${N} menerima gaji bersih ${kwRM(g)} dan pendapatan pasif ${kwRM(p)} sebulan. Dia menyimpan 10% daripada jumlah pendapatan dan ${kwRM(dk)} untuk dana kecemasan. Perbelanjaan tetapnya ${kwRM(tf)} dan perbelanjaan tidak tetapnya ${kwRM(tv)}. Hitung lebihan atau kurangan pendapatannya.	${N} receives a net salary of ${kwRM(g)} and a passive income of ${kwRM(p)} a month. 10% of the total income is saved and ${kwRM(dk)} goes to an emergency fund. The fixed expenses are ${kwRM(tf)} and the variable expenses are ${kwRM(tv)}. Calculate the surplus or deficit income.
+Matlamat ${c.N}: "Saya mahu ${c.goal}." (a) Nyatakan dua ciri SMART yang tidak dipenuhi. (b) Kos yang dianggarkan ialah ${kwRM(c.cost)} dan ${c.N} mahu mencapainya dalam ${c.m} bulan. Tulis semula matlamat itu sebagai matlamat SMART. (c) Hitung simpanan bulanan yang diperlukan.	The goal of ${c.N}: "My goal is ${c.goal}." (a) State two SMART characteristics that are not met. (b) The estimated cost is ${kwRM(c.cost)} and ${c.N} wants to achieve it in ${c.m} months. Rewrite the goal as a SMART goal. (c) Calculate the monthly savings needed.
+Dalam pelan kewangan ${N}, jumlah pendapatan ialah ${kwRM(g + p)}. Selepas simpanan tetap 10% dan dana kecemasan ${kwRM(dk)}, dia membayar perbelanjaan tetap ${kwRM(tf)} dan perbelanjaan tidak tetap ${kwRM(tv)}. Berapakah baki akhirnya?	In the financial plan of ${N}, the total income is ${kwRM(g + p)}. After the 10% fixed savings and the emergency fund of ${kwRM(dk)}, the fixed expenses of ${kwRM(tf)} and the variable expenses of ${kwRM(tv)} are paid. What is the final balance?
+Untuk menilai sama ada matlamatnya realistik, ${N} (gaji bersih ${kwRM(g)}) mengira simpanan bulanan untuk ${item} bernilai ${kwRM(goal)} dalam ${m} bulan sebagai peratus daripada gajinya. Apakah jawapannya?	To evaluate whether the goal is realistic, ${N} (net salary ${kwRM(g)}) calculates the monthly savings for ${item} worth ${kwRM(goal)} in ${m} months as a percentage of the salary. What is the answer?
+${N} menerima gaji bersih ${kwRM(g)} sebulan. Dia mahu menyimpan ${kwRM(goal)} untuk ${item} dalam ${m} bulan. Hitung simpanan bulanannya dan nyatakan simpanan itu sebagai peratus daripada gaji bersih.	${N} receives a net salary of ${kwRM(g)} a month. The plan is to save ${kwRM(goal)} for ${item} in ${m} months. Calculate the monthly savings and state the savings as a percentage of the net salary.
+${N} mahu mengumpul ${kwRM(goal)} dalam ${m} bulan. Lebihan pendapatannya ${kwRM(L)} sebulan. Berapakah perbelanjaan tidak tetap yang perlu dikurangkan setiap bulan supaya pelan itu boleh dilaksanakan?	${N} wants to collect ${kwRM(goal)} in ${m} months. The surplus income is ${kwRM(L)} a month. How much of the variable expenses needs to be reduced every month so that the plan is feasible?
+${N} mahu mengumpul ${kwRM(goal)} dalam ${m} bulan, tetapi lebihan pendapatannya hanya ${kwRM(L)} sebulan. Jika dia menyimpan semua lebihannya, berapakah tempoh minimum yang diperlukan?	${N} wants to collect ${kwRM(goal)} in ${m} months, but the surplus income is only ${kwRM(L)} a month. If all the surplus is saved, what is the minimum period needed?
+Matlamat ${N} ialah mengumpul ${kwRM(goal)} dalam tempoh ${m} bulan. Gaji bersihnya ${kwRM(g)} sebulan. Berapakah simpanan bulanan yang diperlukan, dan berapa peratus daripada gajinya?	The goal of ${N} is to collect ${kwRM(goal)} within ${m} months. The net salary is ${kwRM(g)} a month. How much monthly savings are needed, and what percentage of the salary is it?
+Lima langkah: (1) menetapkan matlamat kewangan, (2) menilai status kewangan, (3) mewujudkan pelan kewangan, (4) melaksanakan pelan kewangan, (5) mengkaji semula dan menyemak kemajuan.	Five steps: (1) setting financial goals, (2) evaluating financial status, (3) creating a financial plan, (4) carrying out the financial plan, (5) reviewing and revising the progress.
+Untuk mencapai ${kwRM(goal)} dalam ${m} bulan, ${N} yang mempunyai lebihan ${kwRM(L)} sebulan perlu mengurangkan perbelanjaan. Hitung jumlah minimum yang perlu dikurangkan sebulan.	To reach ${kwRM(goal)} in ${m} months, ${N}, who has a surplus of ${kwRM(L)} a month, needs to reduce expenses. Calculate the minimum amount that needs to be reduced a month.
+Pelan ${N} untuk mengumpul ${kwRM(goal)} dalam ${m} bulan tidak boleh dilaksanakan kerana lebihannya ${kwRM(L)} sebulan. Cadangkan tempoh baharu (dalam bulan) yang paling singkat.	The plan of ${N} to collect ${kwRM(goal)} in ${m} months is not feasible because the surplus is ${kwRM(L)} a month. Suggest the shortest new period (in months).
+(a) Boleh diukur (tiada jumlah wang) dan tempoh masa (tiada tempoh) (b) "Saya mahu menyimpan ${kwRM(c.cost)} untuk ${c.goal} dalam tempoh ${c.m} bulan." (c) ${kwRM(c.cost / c.m)}	(a) Measurable (no amount of money) and time-bound (no time period) (b) "I want to save ${kwRM(c.cost)} for ${c.goal} within ${c.m} months." (c) ${kwRM(c.cost / c.m)}
+${N} mempunyai aliran tunai positif ${kwRM(CF)} sebulan. Pendapatannya ${kwRM(I)}, dan perbelanjaannya terdiri daripada ${known} serta ${x}. Cari perbelanjaan untuk ${x}.	${N} has a positive cash flow of ${kwRM(CF)} a month. The income is ${kwRM(I)}, and the expenses consist of ${known} and ${x}. Find the expense for ${x}.
+Lebihan pendapatan bulanan ${N} ialah ${kwRM(L)}. Dia mahu mengumpul ${kwRM(goal)} dalam ${y} tahun. Bolehkah dia mencapainya? Jika tidak, berapakah kekurangan sebulan?	The monthly surplus income of ${N} is ${kwRM(L)}. The goal is to collect ${kwRM(goal)} in ${y} years. Can it be achieved? If not, what is the shortfall a month?
+${N} mempunyai lebihan ${kwRM(L)} sebulan. Matlamatnya ${kwRM(goal)} dalam ${m} bulan. Berapakah pendapatan tambahan sebulan yang diperlukan daripada kerja sambilan?	${N} has a surplus of ${kwRM(L)} a month. The goal is ${kwRM(goal)} in ${m} months. How much additional income a month is needed from a part-time job?
+${N} mahu ${item} bernilai ${kwRM(goal)} dalam ${y} tahun. Lebihan pendapatannya ialah ${kwRM(L)} sebulan. Adakah pelan ini boleh dilaksanakan? Tunjukkan pengiraan.	${N} is planning on ${item} worth ${kwRM(goal)} in ${y} years. The surplus income is ${kwRM(L)} a month. Is this plan feasible? Show the calculation.
+${N} perlu menyimpan ${kwRM(need)} sebulan untuk mencapai matlamatnya. Lebihan pendapatannya ialah ${kwRM(L)} sebulan. Adakah pelan kewangannya boleh dilaksanakan?	${N} needs to save ${kwRM(need)} a month to achieve the goal. The surplus income is ${kwRM(L)} a month. Is the financial plan feasible?
+Matlamat ${kwRM(goal)} dalam ${m} bulan tidak dapat dicapai dengan lebihan ${kwRM(L)} sebulan. Berapa bulankah sebenarnya diperlukan jika semua lebihan disimpan?	The goal of ${kwRM(goal)} in ${m} months cannot be achieved with a surplus of ${kwRM(L)} a month. How many months are actually needed if all the surplus is saved?
+Pendapatan ${N} ialah ${kwRM(I)} dan perbelanjaannya ${kwRM(E)}. ${N} mengira aliran tunainya sebagai ${kwN(E)} − ${kwN(I)} = ${kwRM(E - I)}. Adakah ${N} betul?	The income of ${N} is ${kwRM(I)} and the expenses are ${kwRM(E)}. ${N} calculates the cash flow as ${kwN(E)} − ${kwN(I)} = ${kwRM(E - I)}. Is ${N} correct?
+Jumlah pendapatan ${N} ialah ${kwRM(I)} sebulan. Perbelanjaannya ialah ${known} serta ${x}. Jika aliran tunainya ${kwRM(CF)}, berapakah perbelanjaan untuk ${x}?	The total income of ${N} is ${kwRM(I)} a month. The expenses are ${known} and ${x}. If the cash flow is ${kwRM(CF)}, what is the expense for ${x}?
+Jumlah pendapatan bulanan ${N} ialah ${kwRM(I)} dan jumlah perbelanjaannya ${kwRM(E)}. Hitung aliran tunainya dan nyatakan sama ada positif atau negatif.	The total monthly income of ${N} is ${kwRM(I)} and the total expenses are ${kwRM(E)}. Calculate the cash flow and state whether it is positive or negative.
+${N} mahu mengumpul ${kwRM(goal)} dalam ${y} tahun. Dia mengira simpanan bulanannya sebagai ${kwN(goal)} ÷ ${y} = ${kwRM(goal / y)}. Adakah ${N} betul?	${N} wants to collect ${kwRM(goal)} in ${y} years. ${N} calculates the monthly savings as ${kwN(goal)} ÷ ${y} = ${kwRM(goal / y)}. Is ${N} correct?
+Lebihan pendapatan ${N} ialah ${kwRM(L)} sebulan. Matlamatnya memerlukan simpanan ${kwRM(need)} sebulan. Bolehkah matlamat itu dicapai mengikut pelan?	The surplus income of ${N} is ${kwRM(L)} a month. The goal requires savings of ${kwRM(need)} a month. Can the goal be achieved according to the plan?
+Nilaikan kebolehlaksanaan pelan ${N}: matlamat ${kwRM(goal)} untuk ${item} dalam tempoh ${y} tahun, dengan lebihan pendapatan ${kwRM(L)} sebulan.	Evaluate the feasibility of the plan of ${N}: a goal of ${kwRM(goal)} for ${item} within ${y} years, with a surplus income of ${kwRM(L)} a month.
+(c) Hiburan baharu = ${c.hb} ÷ 2 = ${kwRM(c.hb / 2)}; lebihan = ${kwN(c.CF)} + ${kwN(c.hb / 2)} − ${kwN(c.sv)} = ${kwRM(c.CF + c.hb / 2 - c.sv)}	(c) New entertainment = ${c.hb} ÷ 2 = ${kwRM(c.hb / 2)}; surplus = ${kwN(c.CF)} + ${kwN(c.hb / 2)} − ${kwN(c.sv)} = ${kwRM(c.CF + c.hb / 2 - c.sv)}
+(a) ${kwRM(c.goal - c.S0)} (b) ${kwRM(c.need)} (c) ${c.ok ? 'Boleh' : 'Tidak boleh'}, kerana ${kwRM(c.need)} ${c.ok ? '≤' : '>'} ${kwRM(c.L)}	(a) ${kwRM(c.goal - c.S0)} (b) ${kwRM(c.need)} (c) ${c.ok ? 'Feasible' : 'Not feasible'}, because ${kwRM(c.need)} ${c.ok ? '≤' : '>'} ${kwRM(c.L)}
+(c) Bandingkan dengan lebihan: ${kwRM(c.need)} ${c.ok ? '≤' : '>'} ${kwRM(c.L)}, maka pelan ${c.ok ? 'boleh' : 'tidak boleh'} dilaksanakan.	(c) Compare with the surplus: ${kwRM(c.need)} ${c.ok ? '≤' : '>'} ${kwRM(c.L)}, so the plan ${c.ok ? 'can' : 'cannot'} be carried out.
+Simpanan bulanan yang diperlukan ialah ${kwRM(need)} dan lebihan pendapatan bulanan ialah ${kwRM(L)}. Nilaikan kebolehlaksanaan pelan ini.	The monthly savings needed are ${kwRM(need)} and the monthly surplus income is ${kwRM(L)}. Evaluate the feasibility of this plan.
+${N} mahu ${item} bernilai ${kwRM(goal)} dalam ${m} bulan. Dia berkata dia perlu menyimpan ${kwRM(goal * m)} sebulan. Adakah ${N} betul?	${N} is planning on ${item} worth ${kwRM(goal)} in ${m} months. ${N} says ${kwRM(goal * m)} needs to be saved a month. Is ${N} correct?
+Rajah di bawah menunjukkan pendapatan dan perbelanjaan bulanan ${N}. Hitung aliran tunainya dan nyatakan sama ada positif atau negatif.	The diagram below shows the monthly income and expenses of ${N}. Calculate the cash flow and state whether it is positive or negative.
+Rajah di bawah menunjukkan pelan kewangan bulanan ${N}. Lengkapkan pelan itu dengan mencari nilai lebihan atau kurangan pendapatan.	The diagram below shows the monthly financial plan of ${N}. Complete the plan by finding the value of the surplus or deficit income.
+${N} menyimpan ${kwRM(s)} sebulan untuk ${item} bernilai ${kwRM(goal)}. Berapa bulankah yang diperlukan untuk mencapai matlamatnya?	${N} saves ${kwRM(s)} a month for ${item} worth ${kwRM(goal)}. How many months are needed to achieve the goal?
+${N} merancang untuk ${goal} bernilai ${amt} dalam tempoh ${per}. Adakah ini matlamat kewangan jangka pendek atau jangka panjang?	${N} is planning on ${goal} worth ${amt} within ${per}. Is this a short-term or long-term financial goal?
+Gaji bersih ${kwRM(g)}. Simpan 10%, perbelanjaan tetap ${kwRM(tf)}, tidak tetap ${kwRM(tv)}. Berapakah lebihan (atau kurangan)?	Net salary ${kwRM(g)}. Save 10%, fixed expenses ${kwRM(tf)}, variable ${kwRM(tv)}. What is the surplus (or deficit)?
+${N} menyenaraikan pendapatan dan perbelanjaan bulanannya seperti dalam rajah. Berapakah lebihan atau defisit wangnya sebulan?	${N} lists the monthly income and expenses as in the diagram. What is the surplus or deficit a month?
+Rajah di bawah menunjukkan perbelanjaan bulanan ${N}. Hitung jumlah perbelanjaan tetap dan jumlah perbelanjaan tidak tetapnya.	The diagram below shows the monthly expenses of ${N}. Calculate the total fixed expenses and the total variable expenses.
+Berdasarkan penyata bulanan ${N} dalam rajah, adakah ${N} mempunyai aliran tunai positif atau negatif? Tunjukkan pengiraan.	Based on the monthly statement of ${N} in the diagram, does ${N} have a positive or negative cash flow? Show the calculation.
+Berdasarkan senarai perbelanjaan ${N} dalam rajah, berapakah jumlah perbelanjaan tetap dan jumlah perbelanjaan tidak tetap?	Based on the list of expenses of ${N} in the diagram, what are the total fixed expenses and the total variable expenses?
+${N} menyimpan ${kwRM(s)} sebulan untuk mengumpul ${kwRM(goal)}. Dia berkata dia memerlukan ${lo} bulan. Adakah ${N} betul?	${N} saves ${kwRM(s)} a month to collect ${kwRM(goal)}. ${N} says ${lo} months are needed. Is ${N} correct?
+${N} menyimpan ${kwRM(s)} sebulan untuk ${item} berharga ${kwRM(goal)}. Berapakah bilangan bulan minimum yang diperlukan?	${N} saves ${kwRM(s)} a month for ${item} costing ${kwRM(goal)}. What is the minimum number of months needed?
+(a) ${kwRM(c.CF)} (b) ${c.CF >= c.sv ? 'Ya' : 'Tidak'}, simpanan 10% = ${kwRM(c.sv)} (c) ${kwRM(c.CF + c.hb / 2 - c.sv)}	(a) ${kwRM(c.CF)} (b) ${c.CF >= c.sv ? 'Yes' : 'No'}, 10% savings = ${kwRM(c.sv)} (c) ${kwRM(c.CF + c.hb / 2 - c.sv)}
+Matlamat sebuah keluarga ialah mengumpul ${kwRM(goal)} dalam tempoh ${y} tahun. Hitung simpanan bulanan yang diperlukan.	The goal of a family is to collect ${kwRM(goal)} within ${y} years. Calculate the monthly savings needed.
+(b) Simpanan baharu = ${kwN(b.L)} + ${kwN(b.x)} = ${kwRM(b.L + b.x)}; ${kwN(b.goal)} ÷ ${kwN(b.L + b.x)} = ${b.m2} bulan	(b) New savings = ${kwN(b.L)} + ${kwN(b.x)} = ${kwRM(b.L + b.x)}; ${kwN(b.goal)} ÷ ${kwN(b.L + b.x)} = ${b.m2} months
+${N} merancang untuk ${item} bernilai ${kwRM(goal)} dalam masa ${y} tahun. Berapakah yang perlu disimpan setiap bulan?	${N} is planning on ${item} worth ${kwRM(goal)} within ${y} years. How much needs to be saved every month?
+${N} mahu mengumpul ${kwRM(goal)} untuk ${item} dalam tempoh ${m} bulan. Berapakah simpanan bulanan yang diperlukan?	${N} wants to collect ${kwRM(goal)} for ${item} within ${m} months. How much monthly savings are needed?
+Proses pengurusan kewangan ialah satu kitaran. Selepas langkah "${prev}", proses bermula semula dengan langkah apa?	The financial management process is a cycle. After the step "${prev}", which step does the process start again with?
+${N} mencatat langkah pengurusan kewangan secara rawak: ${list}. Bantu ${N} menyusunnya mengikut urutan yang betul.	${N} wrote down the financial management steps randomly: ${list}. Help ${N} arrange them in the correct order.
+Kelaskan matlamat berikut sebagai jangka pendek atau jangka panjang: ${goal} bernilai ${amt} dalam tempoh ${per}.	Classify the following goal as short-term or long-term: ${goal} worth ${amt} within ${per}.
+${N} menyenaraikan semua sumber pendapatannya seperti dalam rajah. Berapakah jumlah aliran tunai masuk sebulan?	${N} lists all the sources of income as in the diagram. What is the total cash inflow a month?
+Dengan menyimpan ${kwRM(s)} setiap bulan, dalam berapa bulankah ${N} dapat ${item} yang berharga ${kwRM(goal)}?	By saving ${kwRM(s)} every month, in how many months can ${N} achieve ${item} that costs ${kwRM(goal)}?
+(a) (i) jangka pendek, (ii) jangka panjang (b) ${kwRM(a.s1)} dan ${kwRM(a.s2)} (c) ${kwRM(a.g - a.s1 - a.s2)}	(a) (i) short-term, (ii) long-term (b) ${kwRM(a.s1)} and ${kwRM(a.s2)} (c) ${kwRM(a.g - a.s1 - a.s2)}
+(a) Pendapatan = ${c.ws} + ${c.up} = ${kwRM(c.I)}; perbelanjaan = ${c.mk} + ${c.tb} + ${c.hb} = ${kwRM(c.E)}	(a) Income = ${c.ws} + ${c.up} = ${kwRM(c.I)}; expenses = ${c.mk} + ${c.tb} + ${c.hb} = ${kwRM(c.E)}
+${kwRM(need)} > ${kwRM(L)} → tidak boleh; kekurangan = ${kwN(need)} − ${kwN(L)} = ${kwRM(need - L)} sebulan.	${kwRM(need)} > ${kwRM(L)} → not feasible; shortfall = ${kwN(need)} − ${kwN(L)} = ${kwRM(need - L)} a month.
+(a) ${kwRM(b.I - b.E1)} (b) ${kwRM(b.I - b.E1 - b.d)}, ${kwCF(b.I - b.E1 - b.d)} (c) berkurang ${kwRM(b.d)}	(a) ${kwRM(b.I - b.E1)} (b) ${kwRM(b.I - b.E1 - b.d)}, ${kwCF(b.I - b.E1 - b.d)} (c) decreases by ${kwRM(b.d)}
+Pelan kewangan boleh dilaksanakan jika simpanan bulanan yang diperlukan tidak melebihi lebihan pendapatan.	A financial plan is feasible if the monthly savings needed do not exceed the surplus income.
+Pada bulan ${mo}, ${N} menerima ${kwRM(I)} dan membelanjakan ${kwRM(E)}. Berapakah aliran tunai bulan itu?	In ${mo}, ${N} receives ${kwRM(I)} and spends ${kwRM(E)}. What is the cash flow for that month?
+(c) ${kwRM(a.need)} ${a.ok ? '≤' : '>'} ${kwRM(a.L)}, maka ${a.ok ? 'boleh' : 'tidak boleh'} dilaksanakan.	(c) ${kwRM(a.need)} ${a.ok ? '≤' : '>'} ${kwRM(a.L)}, so it ${a.ok ? 'can' : 'cannot'} be carried out.
+Membeli rumah memerlukan jumlah wang yang besar dan tempoh yang panjang, maka ia matlamat jangka panjang.	Buying a house needs a large amount of money and a long period, so it is a long-term goal.
+Kelaskan perbelanjaan ${N} dalam rajah kepada tetap dan tidak tetap, kemudian hitung jumlah setiap jenis.	Classify the expenses of ${N} in the diagram into fixed and variable, then calculate the total of each type.
+Aliran tunai = ${kwN(b.I)} − ${kwN(b.E1 + b.d)} = ${kwRM(b.I - b.E1 - b.d)} (${kwCF(b.I - b.E1 - b.d)})	Cash flow = ${kwN(b.I)} − ${kwN(b.E1 + b.d)} = ${kwRM(b.I - b.E1 - b.d)} (${kwCF(b.I - b.E1 - b.d)})
+Matlamat ${kwRM(need * m)} dalam ${m} bulan, lebihan ${kwRM(L)} sebulan. Berapakah kekurangan sebulan?	Goal ${kwRM(need * m)} in ${m} months, surplus ${kwRM(L)} a month. What is the shortfall a month?
+Hitung tempoh minimum (dalam bulan) untuk mengumpul ${kwRM(goal)} dengan simpanan ${kwRM(s)} sebulan.	Calculate the minimum period (in months) to collect ${kwRM(goal)} with savings of ${kwRM(s)} a month.
+Perbelanjaan lain = ${others.map(v => kwN(v[1])).join(' + ')} = ${kwRM(kwSum(others.map(v => v[1])))}	Other expenses = ${others.map(v => kwN(v[1])).join(' + ')} = ${kwRM(kwSum(others.map(v => v[1])))}
+Rajah di bawah menunjukkan penyata bulanan ${N}. Perbelanjaan untuk ${x} tertinggal. Cari nilai itu.	The diagram below shows the monthly statement of ${N}. The expense for ${x} is missing. Find the value.
+Selepas ${lo} bulan, simpanan hanya ${kwRM(s * lo)}, belum cukup. Tempoh mesti dibundarkan ke atas.	After ${lo} months, the savings are only ${kwRM(s * lo)}, not enough yet. The period must be rounded up.
+Tidak tetap: ${vr_.map(x => x[0]).join(', ')} → ${vr_.map(x => kwN(x[1])).join(' + ')} = ${kwRM(V)}	Variable: ${vr_.map(x => x[0]).join(', ')} → ${vr_.map(x => kwN(x[1])).join(' + ')} = ${kwRM(V)}
+${kwRM(need)} > ${kwRM(L)}, maka pelan tidak boleh dilaksanakan (kurang ${kwRM(need - L)} sebulan).	${kwRM(need)} > ${kwRM(L)}, so the plan is not feasible (short by ${kwRM(need - L)} a month).
+Matlamat ${N}: "Saya mahu ${goal} (${amt}) dalam masa ${per}." Apakah jenis matlamat kewangan ini?	The goal of ${N}: "${vcap(goal)} (${amt}) within ${per}." What type of financial goal is this?
+Tanya: adakah wang itu diperoleh dengan bekerja (aktif) atau tanpa bekerja secara aktif (pasif)?	Ask: is the money earned by working (active) or without actively working (passive)?
+(a) (i) ${a.m1} bulan ≤ 1 tahun → jangka pendek; (ii) ${a.y2} tahun > 5 tahun → jangka panjang.	(a) (i) ${a.m1} months ≤ 1 year → short-term; (ii) ${a.y2} years > 5 years → long-term.
+Berapa bulankah diperlukan untuk mengumpul ${kwRM(goal)} jika ${kwRM(s)} disimpan setiap bulan?	How many months are needed to collect ${kwRM(goal)} if ${kwRM(s)} is saved every month?
+Langkah-langkah pengurusan kewangan di bawah tidak tersusun: ${list}. Tulis urutan yang betul.	The financial management steps below are not in order: ${list}. Write the correct order.
+(c) Aliran tunai berkurang sebanyak ${kwRM(b.d)}, iaitu pertambahan perbelanjaan tidak tetap.	(c) The cash flow decreases by ${kwRM(b.d)}, that is the increase in variable expenses.
+Tetap: ${fix.map(x => x[0]).join(', ')} → ${fix.map(x => kwN(x[1])).join(' + ')} = ${kwRM(F)}	Fixed: ${fix.map(x => x[0]).join(', ')} → ${fix.map(x => kwN(x[1])).join(' + ')} = ${kwRM(F)}
+Kebolehlaksanaan pelan dinilai dengan membandingkan simpanan perlu dengan jumlah pendapatan.	The feasibility of a plan is evaluated by comparing the savings needed with the total income.
+Tempoh ${per} lebih daripada 5 tahun dan jumlah wang besar, maka ia matlamat jangka panjang.	A period of ${per} is more than 5 years and the amount of money is large, so it is a long-term goal.
+Kenal pasti ciri SMART yang perlu ditambah supaya matlamat "${st}" menjadi matlamat SMART.	Identify the SMART characteristic that needs to be added so that the goal "${st}" becomes a SMART goal.
+${N} menulis matlamat kewangan "${st}" Nyatakan ciri SMART yang tiada dalam matlamat itu.	${N} writes the financial goal "${st}" State the SMART characteristic that is missing from the goal.
+Rajah di bawah menunjukkan sumber pendapatan ${N}. Hitung jumlah pendapatan ${jenis}nya.	The diagram below shows the sources of income of ${N}. Calculate the total ${jenis} income.
+Selepas ${lo} bulan: ${kwRM(s * lo)} (belum cukup); selepas ${m} bulan: ${kwRM(s * m)} ✓	After ${lo} months: ${kwRM(s * lo)} (not enough yet); after ${m} months: ${kwRM(s * m)} ✓
+${N} ${akt}. Langkah manakah dalam proses pengurusan kewangan yang sedang dilakukannya?	${N} ${akt}. Which step in the financial management process is being carried out?
+Perbelanjaan untuk ${item} berubah-ubah setiap bulan, maka ia perbelanjaan tidak tetap.	The expense for ${item} changes every month, so it is a variable expense.
+Simpanan perlu dalam ${m} bulan = ${kwN(goal)} ÷ ${m} = ${kwRM(goal / m)} > ${kwRM(L)}	Savings needed in ${m} months = ${kwN(goal)} ÷ ${m} = ${kwRM(goal / m)} > ${kwRM(L)}
+${N} mahu menggunakan wangnya untuk ${item}. Adakah ini satu keperluan atau kehendak?	${N} wants to use the money for ${item}. Is this a need or a want?
+Langkah pertama dalam proses pengurusan kewangan ialah menetapkan matlamat kewangan.	The first step in the financial management process is setting financial goals.
+(ii) ${a.y2} tahun = ${a.y2 * 12} bulan; ${kwN(a.c2)} ÷ ${a.y2 * 12} = ${kwRM(a.s2)}	(ii) ${a.y2} years = ${a.y2 * 12} months; ${kwN(a.c2)} ÷ ${a.y2 * 12} = ${kwRM(a.s2)}
+(b) ${a.y} tahun = ${a.y * 12} bulan; ${kwN(a.goal)} ÷ ${a.y * 12} = ${kwRM(a.need)}	(b) ${a.y} years = ${a.y * 12} months; ${kwN(a.goal)} ÷ ${a.y * 12} = ${kwRM(a.need)}
+${N} ${akt}. Nyatakan langkah pengurusan kewangan yang sepadan dengan tindakan ini.	${N} ${akt}. State the financial management step that matches this action.
+Adakah perbelanjaan untuk ${item} perbelanjaan tetap atau perbelanjaan tidak tetap?	Is spending on ${item} a fixed expense or a variable expense?
+Matlamat kewangan jangka pendek biasanya dicapai dalam tempoh setahun atau kurang.	A short-term financial goal is usually achieved within a year or less.
+Dalam proses pengurusan kewangan, apakah langkah yang dilakukan selepas "${prev}"?	In the financial management process, which step is carried out after "${prev}"?
+${N} ${akt}. Rakannya berkata ini ialah langkah "${wrong}". Adakah rakannya betul?	${N} ${akt}. A friend says this is the step "${wrong}". Is the friend correct?
+${N} membelanjakan wang untuk ${item} setiap bulan. Apakah jenis perbelanjaan ini?	${N} spends money on ${item} every month. What type of expense is this?
+Tanya: adakah jumlahnya sama setiap bulan (tetap) atau berubah-ubah (tidak tetap)?	Ask: is the amount the same every month (fixed) or does it change (variable)?
+Jumlah perbelanjaan = ${all.map(x => kwN(x[1])).join(' + ')} = ${kwRM(p.F + p.V)}	Total expenses = ${all.map(x => kwN(x[1])).join(' + ')} = ${kwRM(p.F + p.V)}
+Matlamat ${N}: "${st}" Ciri SMART manakah yang tidak dipenuhi oleh matlamat ini?	The goal of ${N}: "${st}" Which SMART characteristic is not met by this goal?
+Rajah di bawah menunjukkan pendapatan bulanan ${N}. Hitung jumlah pendapatannya.	The diagram below shows the monthly income of ${N}. Calculate the total income.
+Berapakah perbelanjaan tidak tetap yang perlu dikurangkan supaya tiada kurangan?	How much of the variable expenses need to be reduced so that there is no deficit?
+(d) Kurangkan perbelanjaan tidak tetap sekurang-kurangnya ${kwRM(-a.L)} sebulan.	(d) Reduce the variable expenses by at least ${kwRM(-a.L)} a month.
+${N} mendarab dengan bilangan bulan. Sepatutnya nilai matlamat ÷ bilangan bulan.	${N} multiplied by the number of months. It should be the goal value ÷ the number of months.
+Perbelanjaan untuk ${item} adalah sama setiap bulan, maka ia perbelanjaan tetap.	The expense for ${item} is the same every month, so it is a fixed expense.
+Lebihan = pendapatan − perbelanjaan; perbelanjaan berkurang, lebihan bertambah.	Surplus = income − expenses; when expenses decrease, the surplus increases.
+Hitung simpanan bulanan untuk mencapai matlamat ${kwRM(goal)} dalam ${m} bulan.	Calculate the monthly savings to achieve the goal of ${kwRM(goal)} in ${m} months.
+Aktiviti ini ialah sebahagian daripada langkah ${st + 1}: ${ans.toLowerCase()}.	This activity is part of step ${st + 1}: ${ans.toLowerCase()}.
+Aliran tunai positif bermaksud jumlah pendapatan melebihi jumlah perbelanjaan.	A positive cash flow means the total income exceeds the total expenses.
+(a) ${b.y} tahun = ${b.y * 12} bulan; ${kwN(b.D)} ÷ ${b.y * 12} = ${kwRM(b.s)}	(a) ${b.y} years = ${b.y * 12} months; ${kwN(b.D)} ÷ ${b.y * 12} = ${kwRM(b.s)}
+Status kewangan dinilai melalui pendapatan, perbelanjaan, aset dan liabiliti.	Financial status is evaluated through income, expenses, assets and liabilities.
+Berdasarkan rajah, kenal pasti pendapatan ${jenis} ${N} dan hitung jumlahnya.	Based on the diagram, identify the ${jenis} income of ${N} and calculate the total.
+${vcap(item)} diperoleh tanpa bekerja secara aktif, maka ia pendapatan pasif.	${vcap(item)} is earned without actively working, so it is passive income.
+Perbelanjaan perlu dikurangkan (atau pendapatan ditambah) sebanyak nilai ini.	The expenses need to be reduced (or the income increased) by this value.
+memasukkan RM200 ke dalam akaun simpanan setiap bulan seperti yang dirancang	puts RM200 into a savings account every month as planned
+Memanjangkan tempoh simpanan akan menambah simpanan bulanan yang diperlukan.	Extending the savings period will increase the monthly savings needed.
+Proses pengurusan kewangan mempunyai lima langkah. Nyatakan langkah ke-${n}.	The financial management process has five steps. State step ${n}.
+Kelaskan "${item}" sebagai perbelanjaan tetap atau perbelanjaan tidak tetap.	Classify "${item}" as a fixed expense or a variable expense.
+(b) Perbelanjaan Februari = ${kwN(b.E1)} + ${kwN(b.d)} = ${kwRM(b.E1 + b.d)}	(b) February expenses = ${kwN(b.E1)} + ${kwN(b.d)} = ${kwRM(b.E1 + b.d)}
+Jumlah bil elektrik berubah setiap bulan, maka ia perbelanjaan tidak tetap.	The amount of the electricity bill changes every month, so it is a variable expense.
+Berdasarkan maklumat dalam rajah, berapakah jumlah pendapatan bulanan ${N}?	Based on the information in the diagram, what is the total monthly income of ${N}?
+Cadangkan tempoh minimum (dalam bulan) jika dia menyimpan semua lebihannya.	Suggest the minimum period (in months) if all the surplus is saved.
+Jumlah pendapatan = ${p.inc.map(x => kwN(x[1])).join(' + ')} = ${kwRM(p.I)}	Total income = ${p.inc.map(x => kwN(x[1])).join(' + ')} = ${kwRM(p.I)}
+Aliran tunai negatif bermaksud perbelanjaan melebihi pendapatan (defisit).	A negative cash flow means the expenses exceed the income (deficit).
+Jika simpanan bulanan RM250 dan matlamat RM1 000, tempohnya ialah 4 bulan.	If the monthly savings are RM250 and the goal is RM1 000, the period is 4 months.
+Susun langkah berikut mengikut urutan proses pengurusan kewangan: ${list}.	Arrange the following steps in the order of the financial management process: ${list}.
+(a) Matlamat itu tidak menyatakan jumlah wang dan tidak menyatakan tempoh.	(a) The goal does not state the amount of money and does not state the time period.
+Aliran tunai = jumlah pendapatan − jumlah perbelanjaan, bukan sebaliknya.	Cash flow = total income − total expenses, not the other way round.
+Antara pendapatan ${N} dalam rajah, berapakah jumlah pendapatan ${jenis}?	Out of the income of ${N} in the diagram, what is the total ${jenis} income?
+Berapakah simpanan sebulan untuk mencapai ${kwRM(goal)} dalam ${y} tahun?	How much needs to be saved a month to reach ${kwRM(goal)} in ${y} years?
+Sewa yang diterima daripada rumah yang disewakan ialah pendapatan pasif.	The rent received from a house that is rented out is passive income.
+Selepas 16 bulan simpanan belum cukup, maka bundarkan ke atas: 17 bulan.	After 16 months the savings are not enough yet, so round up: 17 months.
+Mengurangkan perbelanjaan tidak tetap boleh menambah lebihan pendapatan.	Reducing variable expenses can increase the surplus income.
+(d) ${kwN(a.goal)} ÷ ${kwN(a.L)} = ${kwD2(a.goal / a.L)} → ${a.mo} bulan	(d) ${kwN(a.goal)} ÷ ${kwN(a.L)} = ${kwD2(a.goal / a.L)} → ${a.mo} months
+Tempoh ${per} ialah setahun atau kurang, maka ia matlamat jangka pendek.	A period of ${per} is a year or less, so it is a short-term goal.
+Matlamat tidak menyatakan jumlah wang, jadi kemajuan tidak boleh diukur.	The goal does not state the amount of money, so the progress cannot be measured.
+mendapati matlamatnya tidak realistik lalu memanjangkan tempoh simpanan	finds the goal unrealistic and extends the savings period
+Dividen diperoleh tanpa bekerja secara aktif, maka ia pendapatan pasif.	Dividends are earned without actively working, so they are passive income.
+Simpanan sebaik-baiknya diasingkan pada awal bulan, sebelum berbelanja.	Savings should preferably be set aside at the beginning of the month, before spending.
+Menambah pendapatan pasif ialah satu cara menambah baik pelan kewangan.	Increasing passive income is one way to improve a financial plan.
+Aktiviti "${akt}" termasuk dalam langkah pengurusan kewangan yang mana?	The activity "${akt}" belongs to which financial management step?
+Pendapatan ${kwRM(I)}, perbelanjaan ${kwRM(E)}. Berapakah aliran tunai?	Income ${kwRM(I)}, expenses ${kwRM(E)}. What is the cash flow?
+Matlamat itu tidak spesifik, tidak boleh diukur dan tiada tempoh masa.	The goal is not specific, not measurable and has no time period.
+menentukan bahawa dia mahu membeli komputer riba dalam tempoh setahun	decides to buy a laptop within a year
+membandingkan perbelanjaan sebenar dengan perbelanjaan yang dirancang	compares the actual expenses with the planned expenses
+${N} berkata ${item} ialah ${claim.toLowerCase()}. Adakah ${N} betul?	${N} says ${item} is ${claim.toLowerCase()}. Is ${N} correct?
+Panduan: simpanan sekitar 10% daripada pendapatan dianggap munasabah.	Guide: savings of about 10% of income are considered reasonable.
+Boleh dilaksanakan; simpanan perlu ${kwRM(need)} ≤ lebihan ${kwRM(L)}	Feasible; savings needed ${kwRM(need)} ≤ surplus ${kwRM(L)}
+menyemak kemajuan simpanan setiap tiga bulan dan mengubah suai pelan	checks the savings progress every three months and modifies the plan
+Lengkapkan: Langkah ${n} dalam proses pengurusan kewangan ialah ___.	Complete: Step ${n} in the financial management process is ___.
+Berapa bulankah lebihan itu diperlukan untuk mengumpul ${kwRM(a.T)}?	How many months of the surplus are needed to collect ${kwRM(a.T)}?
+Menilai status kewangan termasuk mengenal pasti aset dan liabiliti.	Evaluating financial status includes identifying assets and liabilities.
+${kwN(b.D)} ÷ ${kwN(b.g / 10)} = ${b.Y2 * 12} bulan = ${b.Y2} tahun	${kwN(b.D)} ÷ ${kwN(b.g / 10)} = ${b.Y2 * 12} months = ${b.Y2} years
+(b) Tambah jumlah wang (${kwRM(c.cost)}) dan tempoh (${c.m} bulan).	(b) Add the amount of money (${kwRM(c.cost)}) and the time period (${c.m} months).
+merancang untuk mengasingkan 10% daripada gajinya sebagai simpanan	plans to set aside 10% of the salary as savings
+Bil elektrik ialah perbelanjaan tetap kerana dibayar setiap bulan.	An electricity bill is a fixed expense because it is paid every month.
+Gaji bersih ialah wang yang benar-benar diterima selepas potongan.	The net salary is the money actually received after deductions.
+Kelaskan "${item}" sebagai pendapatan aktif atau pendapatan pasif.	Classify "${item}" as active income or passive income.
+Jumlah perbelanjaan = ${kwN(p.I)} − ${kwN(CF)} = ${kwRM(p.I - CF)}	Total expenses = ${kwN(p.I)} − ${kwN(CF)} = ${kwRM(p.I - CF)}
+Tempoh baharu = ${kwN(goal)} ÷ ${kwN(L)} = ${kwD2(goal / L)} bulan	New period = ${kwN(goal)} ÷ ${kwN(L)} = ${kwD2(goal / L)} months
+Langkah kelima ialah mengkaji semula dan menyemak kemajuan pelan.	The fifth step is reviewing and revising the progress of the plan.
+${N} menerima wang daripada ${item}. Apakah jenis pendapatan ini?	${N} receives money from ${item}. What type of income is this?
+${vcap(item)} diperoleh dengan bekerja, maka ia pendapatan aktif.	${vcap(item)} is earned by working, so it is active income.
+Baki = ${kwN(I)} − ${kwN(sv)} − ${kwN(dk)} = ${kwRM(I - sv - dk)}	Balance = ${kwN(I)} − ${kwN(sv)} − ${kwN(dk)} = ${kwRM(I - sv - dk)}
+Kekurangan = ${kwN(need)} − ${kwN(L)} = ${kwRM(need - L)} sebulan	Shortfall = ${kwN(need)} − ${kwN(L)} = ${kwRM(need - L)} a month
+memutuskan untuk mengumpul RM5 000 bagi wang pendahuluan kereta	decides to collect RM5 000 for a car down payment
+Aliran tunai negatif bermaksud ada lebihan wang untuk disimpan.	A negative cash flow means there is surplus money to save.
+Adakah perbelanjaan untuk ${item} satu keperluan atau kehendak?	Is spending on ${item} a need or a want?
+Lengkapkan: Simpanan bulanan = ${kwRM(goal)} ÷ ${m} bulan = ___	Complete: Monthly savings = ${kwRM(goal)} ÷ ${m} months = ___
+mengira jumlah pendapatan dan perbelanjaan bulanannya sekarang	calculates the current total monthly income and expenses
+Pelan kewangan tidak perlu dikaji semula selepas dilaksanakan.	A financial plan does not need to be reviewed after it is carried out.
+Bandingkan dengan lebihan pendapatan, bukan jumlah pendapatan.	Compare with the surplus income, not the total income.
+${vcap(item)} perlu untuk kehidupan harian, maka ia keperluan.	${vcap(item)} is necessary for daily life, so it is a need.
+Simpan ${kwRM(s)} sebulan untuk ${kwRM(goal)}. Tempoh minimum?	Save ${kwRM(s)} a month for ${kwRM(goal)}. Minimum period?
+menyenaraikan barang yang diingini dan mengutamakan keperluan	lists the desired items and prioritises needs
+menyediakan belanjawan bulanan dan menetapkan jumlah simpanan	prepares a monthly budget and sets the amount of savings
+Lima langkah: matlamat, status, pelan, laksana, semak semula.	Five steps: goals, status, plan, carry out, review.
+Membeli rumah biasanya ialah matlamat kewangan jangka pendek.	Buying a house is usually a short-term financial goal.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+${N} berkata ${item} ialah satu ${claim}. Adakah ${N} betul?	${N} says ${item} is a ${claim}. Is ${N} correct?
+(a) ${b.m1} bulan (b) ${b.m2} bulan (c) ${b.m1 - b.m2} bulan	(a) ${b.m1} months (b) ${b.m2} months (c) ${b.m1 - b.m2} months
+Pendapatan melebihi perbelanjaan, maka aliran tunai positif.	The income exceeds the expenses, so the cash flow is positive.
+Perbelanjaan melebihi pendapatan, maka aliran tunai negatif.	The expenses exceed the income, so the cash flow is negative.
+Aliran tunai = ${kwN(p.I)} − ${kwN(p.F + p.V)} = ${kwRM(CF)}	Cash flow = ${kwN(p.I)} − ${kwN(p.F + p.V)} = ${kwRM(CF)}
+Simpan ${kwRM(s)} sebulan untuk ${kwRM(goal)}. Berapa bulan?	Save ${kwRM(s)} a month for ${kwRM(goal)}. How many months?
+Lengkapkan: Tempoh = ${kwRM(goal)} ÷ ${kwRM(s)} = ___ bulan	Complete: Period = ${kwRM(goal)} ÷ ${kwRM(s)} = ___ months
+Tempoh = ${kwN(goal)} ÷ ${kwN(s)} = ${kwD2(goal / s)} bulan	Period = ${kwN(goal)} ÷ ${kwN(s)} = ${kwD2(goal / s)} months
+Langkah manakah datang selepas "${KWLANGKAH[(n + 3) % 5]}"?	Which step comes after "${KWLANGKAH[(n + 3) % 5]}"?
+merancang dana kecemasan dan had perbelanjaan setiap bulan	plans an emergency fund and a monthly spending limit
+T: matlamat mesti mempunyai tempoh masa atau tarikh akhir.	T: the goal must have a time period or a deadline.
+${kwRM(need)} ≤ ${kwRM(L)}, maka pelan boleh dilaksanakan.	${kwRM(need)} ≤ ${kwRM(L)}, so the plan is feasible.
+Tidak boleh dilaksanakan; kurang ${kwRM(need - L)} sebulan	Not feasible; short by ${kwRM(need - L)} a month
+Matlamat ${kwRM(goal)} dalam ${m} bulan. Simpanan bulanan?	Goal ${kwRM(goal)} in ${m} months. Monthly savings?
+Matlamat ${kwRM(goal)} dalam ${y} tahun. Simpanan bulanan?	Goal ${kwRM(goal)} in ${y} years. Monthly savings?
+Simpanan perlu = ${kwN(goal)} ÷ ${y * 12} = ${kwRM(need)}	Savings needed = ${kwN(goal)} ÷ ${y * 12} = ${kwRM(need)}
+Gaji diperoleh dengan bekerja, maka ia pendapatan aktif.	Salary is earned by working, so it is active income.
+Apakah langkah ke-${n} dalam proses pengurusan kewangan?	What is step ${n} in the financial management process?
+Lengkapkan: Aliran tunai = ${kwRM(I)} − ${kwRM(E)} = ___	Complete: Cash flow = ${kwRM(I)} − ${kwRM(E)} = ___
+Aliran tunai = ${kwN(c.I)} − ${kwN(c.E)} = ${kwRM(c.CF)}	Cash flow = ${kwN(c.I)} − ${kwN(c.E)} = ${kwRM(c.CF)}
+Saya mahu menyimpan wang untuk ${g} dalam tempoh ${per}.	I want to save money for ${g} within ${per}.
+Jumlah pendapatan = ${all.map(kwN).join(' + ')} = ${ans}	Total income = ${all.map(kwN).join(' + ')} = ${ans}
+Simpanan bulanan = ${kwN(goal)} ÷ ${y * 12} = ${kwRM(s)}	Monthly savings = ${kwN(goal)} ÷ ${y * 12} = ${kwRM(s)}
+menyenaraikan semua aset dan liabiliti yang dimilikinya	lists all the assets and liabilities owned
+Matlamat "Saya mahu menjadi kaya" ialah matlamat SMART.	The goal "I want to be rich" is a SMART goal.
+Tempoh simpanan 16.2 bulan dibundarkan kepada 16 bulan.	A savings period of 16.2 months is rounded to 16 months.
+Kita masih boleh hidup tanpa ${item}, maka ia kehendak.	We can still live without ${item}, so it is a want.
+Adakah ${item} pendapatan aktif atau pendapatan pasif?	Is ${item} active income or passive income?
+Matlamat tidak menyatakan untuk apa wang itu disimpan.	The goal does not state what the money is saved for.
+Aliran tunai = jumlah pendapatan − jumlah perbelanjaan	Cash flow = total income − total expenses
+Jumlah pendapatan = ${kwN(g)} + ${kwN(p)} = ${kwRM(I)}	Total income = ${kwN(g)} + ${kwN(p)} = ${kwRM(I)}
+Langkah "${wrong}" tidak sepadan dengan aktiviti ini.	The step "${wrong}" does not match this activity.
+${N} tidak menukar ${y} tahun kepada ${y * 12} bulan.	${N} did not convert ${y} years into ${y * 12} months.
+${kwRM(s)} sebulan, iaitu ${pc}% daripada gaji bersih	${kwRM(s)} a month, that is ${pc}% of the net salary
+mengubah pelan kewangannya selepas gajinya meningkat	changes the financial plan after a salary increase
+Gaji bersih digunakan dalam pelan kewangan peribadi.	The net salary is used in a personal financial plan.
+Tempoh lebih panjang → simpanan bulanan lebih kecil.	A longer period → smaller monthly savings.
+Simpanan perlu = ${kwRM(need)}; lebihan = ${kwRM(L)}	Savings needed = ${kwRM(need)}; surplus = ${kwRM(L)}
+Simpanan perlu = ${kwN(goal)} ÷ ${m} = ${kwRM(need)}	Savings needed = ${kwN(goal)} ÷ ${m} = ${kwRM(need)}
+Berdasarkan penyata, berapakah aliran tunai bulanan?	Based on the statement, what is the monthly cash flow?
+menyemak baki akaun bank dan jumlah hutang yang ada	checks the bank account balance and the total debts
+Proses bermula dengan menetapkan matlamat kewangan.	The process starts with setting financial goals.
+Kelaskan "${item}" sebagai keperluan atau kehendak.	Classify "${item}" as a need or a want.
+Matlamat tidak menyatakan tempoh atau tarikh akhir.	The goal does not state a time period or a deadline.
+Simpanan bulanan = ${kwN(goal)} ÷ ${m} = ${kwRM(s)}	Monthly savings = ${kwN(goal)} ÷ ${m} = ${kwRM(s)}
+Pendapatan pasif: ${pas.map(x => x[0]).join(', ')}.	Passive income: ${pas.map(x => x[0]).join(', ')}.
+Pendapatan aktif: ${akt.map(x => x[0]).join(', ')}.	Active income: ${akt.map(x => x[0]).join(', ')}.
+Proses pengurusan kewangan mempunyai lima langkah.	The financial management process has five steps.
+Simpanan bulanan = nilai matlamat ÷ bilangan bulan	Monthly savings = goal value ÷ number of months
+Antara berikut, yang manakah satu <b>kehendak</b>?	Which of the following is a <b>want</b>?
+Mengapakah matlamat "${st}" bukan matlamat SMART?	Why is the goal "${st}" not a SMART goal?
+(c) 10% × ${kwN(b.g)} = ${kwRM(b.g / 10)} sebulan	(c) 10% × ${kwN(b.g)} = ${kwRM(b.g / 10)} a month
+(a) ${kwN(b.goal)} ÷ ${kwN(b.L)} = ${b.m1} bulan	(a) ${kwN(b.goal)} ÷ ${kwN(b.L)} = ${b.m1} months
+${kwRM(need)} ≤ ${kwRM(L)} → boleh dilaksanakan.	${kwRM(need)} ≤ ${kwRM(L)} → feasible.
+merekod perbelanjaan harian mengikut belanjawan	records daily expenses according to the budget
+(a) ${kwRM(b.s)} (b) ${b.pc}% (c) ${b.Y2} tahun	(a) ${kwRM(b.s)} (b) ${b.pc}% (c) ${b.Y2} years
+Saya mahu menyimpan ${amt} dalam tempoh ${per}.	I want to save ${amt} within ${per}.
+Peratus = ${kwN(s)} ÷ ${kwN(g)} × 100% = ${pc}%	Percentage = ${kwN(s)} ÷ ${kwN(g)} × 100% = ${pc}%
+Simpanan perlu ≤ lebihan → boleh dilaksanakan.	Savings needed ≤ surplus → feasible.
+Simpanan tetap = 10% × ${kwN(I)} = ${kwRM(sv)}	Fixed savings = 10% × ${kwN(I)} = ${kwRM(sv)}
+Aliran tunai = pendapatan − perbelanjaan > 0.	Cash flow = income − expenses > 0.
+Pendapatan bertambah, maka lebihan bertambah.	The income increases, so the surplus increases.
+(d) ${kwN(a.T)} ÷ ${kwN(a.L)} = ${a.mo} bulan	(d) ${kwN(a.T)} ÷ ${kwN(a.L)} = ${a.mo} months
+Nilai negatif: kurangan pendapatan (defisit).	Negative value: deficit income.
+Kehendak perlu diutamakan sebelum keperluan.	Wants need to be prioritised before needs.
+Keperluan mesti diutamakan sebelum kehendak.	Needs must be prioritised before wants.
+Matlamat jangka pendek: setahun atau kurang.	Short-term goal: a year or less.
+Dividen saham ialah contoh pendapatan aktif.	Share dividends are an example of active income.
+(c) ${b.m1} − ${b.m2} = ${b.m1 - b.m2} bulan	(c) ${b.m1} − ${b.m2} = ${b.m1 - b.m2} months
+Jumlah = ${vp.map(kwN).join(' + ')} = ${ans}	Total = ${vp.map(kwN).join(' + ')} = ${ans}
+Jumlah = ${va.map(kwN).join(' + ')} = ${ans}	Total = ${va.map(kwN).join(' + ')} = ${ans}
+sewa rumah yang disewakan kepada orang lain	rent from a house rented out to others
+Seorang pekerja ${akt}. Ini ialah langkah …	A worker ${akt}. This is the step …
+Huruf T dalam SMART bermaksud tempoh masa.	The letter T in SMART means time-bound.
+Tetap: ${kwRM(F)}; tidak tetap: ${kwRM(V)}	Fixed: ${kwRM(F)}; variable: ${kwRM(V)}
+Tempoh = nilai matlamat ÷ simpanan bulanan	Period = goal value ÷ monthly savings
+Sewa diterima tanpa bekerja secara aktif.	The rent is received without actively working.
+Tempoh 2 tahun bersamaan dengan 24 bulan.	A period of 2 years is equivalent to 24 months.
+${vcap(item)} ialah ${ans.toLowerCase()}.	${vcap(item)} is a ${ans.toLowerCase()}.
+Ansuran kereta ialah perbelanjaan tetap.	A car instalment is a fixed expense.
+Jumlah ansuran kereta sama setiap bulan.	The amount of the car instalment is the same every month.
+Berapakah baki lebihan selepas simpanan?	What is the balance of the surplus after the savings?
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+= ${kwN(goal)} ÷ ${kwN(s)} = ${m} bulan	= ${kwN(goal)} ÷ ${kwN(s)} = ${m} months
+Yang manakah <b>perbelanjaan tetap</b>?	Which one is a <b>fixed expense</b>?
+Saya mahu menyimpan ${amt} untuk ${g}.	I want to save ${amt} for ${g}.
+Mengkaji semula dan menyemak kemajuan	Reviewing and revising the progress
+Yang manakah <b>pendapatan pasif</b>?	Which one is <b>passive income</b>?
+Tempoh = ${y} × 12 = ${y * 12} bulan	Period = ${y} × 12 = ${y * 12} months
+membiayai pengajian universiti anak	financing a child's university studies
+Gaji ialah contoh pendapatan aktif.	Salary is an example of active income.
+Konsep "bayar diri sendiri dahulu".	The concept of "pay yourself first".
+Nilai positif: lebihan pendapatan.	Positive value: surplus income.
+langganan permainan dalam talian	an online game subscription
+membayar wang pendahuluan kereta	paying a car down payment
+Jumlah pendapatan = ${kwRM(p.I)}	Total income = ${kwRM(p.I)}
+membayar wang pendahuluan rumah	paying a house down payment
+Tempoh = 1 000 ÷ 250 = 4 bulan.	Period = 1 000 ÷ 250 = 4 months.
+telefon pintar model terbaharu	the latest smartphone model
+bonus tahunan daripada majikan	annual bonus from the employer
+bayaran menjahit baju tempahan	payment for sewing tailored clothes
+Bundarkan ke atas: ${mo} bulan	Round up: ${mo} months
+makan malam di restoran mewah	dinner at a luxury restaurant
+membayar yuran kursus memandu	paying driving course fees
+Aliran tunai = masuk − keluar	Cash flow = in − out
+Bundarkan ke atas: ${m} bulan	Round up: ${m} months
+Menetapkan matlamat kewangan	Setting financial goals
+bayaran balik pinjaman PTPTN	PTPTN loan repayment
+Melaksanakan pelan kewangan	Carrying out the financial plan
+buku latihan dan alat tulis	exercise books and stationery
+Spesifik · Diukur · Dicapai	Specific · Measurable · Attainable
+yuran tuisyen bulanan anak	child's monthly tuition fees
+membuka perniagaan sendiri	opening a business
+Mewujudkan pelan kewangan	Creating a financial plan
+membeli peti sejuk baharu	buying a new refrigerator
+menyimpan untuk persaraan	saving for retirement
+mengubah suai dapur rumah	renovating the house kitchen
+Perbelanjaan bulanan ${N}	Monthly expenses of ${N}
+Pendapatan & perbelanjaan	Income & expenses
+percutian ke luar negara	a holiday abroad
+Ikon pengurusan kewangan	Financial management icon
+Perbelanjaan tidak tetap	Variable expense
+Tidak boleh dilaksanakan	Not feasible
+Menilai status kewangan	Evaluating financial status
+pakaian seragam sekolah	school uniforms
+upah menghantar makanan	food delivery wages
+yuran gimnasium bulanan	monthly gym fees
+membeli set sofa baharu	buying a new sofa set
+membeli kereta terpakai	buying a used car
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Pendapatan bulanan ${N}	Monthly income of ${N}
+Bukan matlamat kewangan	Not a financial goal
+tambang bas ke sekolah	bus fare to school
+konsol permainan video	a video game console
+elaun kerja lebih masa	overtime allowance
+membeli telefon pintar	buying a smartphone
+wang pendahuluan rumah	a house down payment
+membeli perabot baharu	buying new furniture
+Betul atau salah? ${s}	True or false? ${s}
+membeli basikal baharu	buying a new bicycle
+kasut sukan berjenama	branded sports shoes
+upah mengajar tuisyen	tuition teaching fees
+faedah simpanan tetap	fixed deposit interest
+faedah akaun simpanan	savings account interest
+membeli komputer riba	buying a laptop
+Langkah ${n}: ${ans}.	Step ${n}: ${ans}.
+aliran tunai positif	positive cash flow
+aliran tunai negatif	negative cash flow
+beg tangan berjenama	a branded handbag
+dividen amanah saham	unit trust dividends
+Penyata bulanan ${N}	Monthly statement of ${N}
+Simpanan tetap (10%)	Fixed savings (10%)
+"${vcap(t)}" ialah …	"${vcap(t)}" is a …
+beras dan lauk-pauk	rice and side dishes
+upah kerja sambilan	part-time work wages
+membeli mesin jahit	buying a sewing machine
+dana pengajian anak	a child's education fund
+Kurangan pendapatan	Deficit income
+Pelan kewangan ${N}	Financial plan of ${N}
+aliran tunai sifar	zero cash flow
+melancong ke Sabah	travelling to Sabah
+melancong ke Jepun	travelling to Japan
+2 × 12 = 24 bulan.	2 × 12 = 24 months.
+Realistik · Tempoh	Realistic · Time-bound
+Perbelanjaan tetap	Fixed expense
+Lebihan pendapatan	Surplus income
+Lebihan / kurangan	Surplus / deficit
+Boleh dilaksanakan	Feasible
+${kwRM(s)} sebulan	${kwRM(s)} a month
+jam tangan pintar	a smartwatch
+ansuran motosikal	motorcycle instalment
+membeli motosikal	buying a motorcycle
+Matlamat kewangan	Financial goals
+Simpanan & tempoh	Savings & period
+hasil sewa kedai	shop rental income
+hasil sewa tanah	land rental income
+premium insurans	insurance premium
+modal perniagaan	business capital
+Boleh diukur (M)	Measurable (M)
+Pendapatan aktif	Active income
+Pendapatan pasif	Passive income
+Keperluan harian	Daily need
+membeli basikal	buying a bicycle
+menunaikan haji	performing the hajj
+Tempoh masa (T)	Time-bound (T)
+Balang simpanan	Savings jar
+Penyata bulanan	Monthly statement
+komisen jualan	sales commission
+ansuran kereta	car instalment
+dana persaraan	a retirement fund
+Ya, ${N} betul	Yes, ${N} is correct
+Jangka panjang	Long-term
+dana pengajian	an education fund
+Dana kecemasan	Emergency fund
+Proses & SMART	Process & SMART
+dividen saham	share dividends
+ansuran rumah	house instalment
+makan di luar	eating out
+membeli rumah	buying a house
+tabungan haji	hajj savings
+Jangka pendek	Short-term
+Realistik (R)	Realistic (R)
+bil elektrik	electricity bill
+gaji bulanan	monthly salary
+royalti buku	book royalties
+barang dapur	groceries
+Spesifik (S)	Specific (S)
+Aliran tunai	Cash flow
+ubat-ubatan	medicines
+Tidak boleh	Not feasible
+tidak boleh	cannot
+gaji bersih	net salary
+Gaji bersih	Net salary
+${mo} bulan	${mo} months
+sewa rumah	house rent
+${m} bulan	${m} months
+${y} tahun	${y} years
+${v} bulan	${v} months
+Kurangan 	Deficit 
+Keperluan	Need
+keperluan	need
+Lebihan 	Surplus 
+Kehendak	Want
+kehendak	want
+Disember	December
+bil air	water bill
+makanan	food
+hiburan	entertainment
+pakaian	clothing
+1 tahun	1 year
+Januari	January
+Oktober	October
+petrol	petrol
+Keluar	Out
+ bulan	 months
+ dan 	 and 
+Masuk	In
+Betul	True
+Salah	False
+Tidak	No
+Boleh	Feasible
+boleh	can
+Julai	July
+pasif	passive
+aktif	active
+Mac	March
+Mei	May
