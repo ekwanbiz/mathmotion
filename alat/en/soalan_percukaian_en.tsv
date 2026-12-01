@@ -1,0 +1,177 @@
+Dalam sebulan, ${nama} membeli televisyen berharga ${ckRM(p1)} (cukai jualan 10%), makan di restoran dengan bil ${ckRM(p2)} (cukai perkhidmatan 6%) dan memperbaharui cukai jalan kereta ${ckN(cc)} cc (${ckRM(tj)}). Hitung jumlah cukai yang dibayarnya dan nyatakan agensi yang memungut setiap cukai.	In a month, ${nama} buys a television priced at ${ckRM(p1)} (sales tax 10%), eats at a restaurant with a bill of ${ckRM(p2)} (service tax 6%) and renews the road tax of a ${ckN(cc)} cc car (${ckRM(tj)}). Calculate the total tax paid and state the agency that collects each tax.
+Pendapatan tahunan ${nama} ialah ${ckRM(inc)} dengan pelepasan ${ckList(L)}. Majikannya memotong potongan cukai bulanan (PCB) ${ckRM(m)} sebulan. Adakah ${nama} perlu membayar baki cukai atau menerima bayaran balik? Hitung amaunnya. Gunakan jadual di bawah.	The annual income of ${nama} is ${ckRM(inc)} with reliefs of ${ckList(L)}. The employer deducts a monthly tax deduction (PCB) of ${ckRM(m)} a month. Does ${nama} need to pay the balance of tax or receive a refund? Calculate the amount. Use the table below.
+Rumah ${nama} mempunyai nilai tahunan ${ckRM(nt)} dengan kadar cukai pintu ${rr}%. Tanahnya seluas ${ckN(L)} m² dikenakan cukai tanah ${k} sen per m². Hitung jumlah cukai harta setahun dan nyatakan kepada siapa setiap cukai dibayar.	The house of ${nama} has an annual value of ${ckRM(nt)} with an assessment tax rate of ${rr}%. The land has an area of ${ckN(L)} m² and is charged a quit rent of ${k} sen per m². Calculate the total property tax per year and state to whom each tax is paid.
+${nama} menjamu ${n} orang rakan di sebuah restoran. Harga setiap hidangan ialah ${ckRM(p)}. Cukai perkhidmatan 6% dikenakan ke atas bil. Jika bil dikongsi sama rata oleh ${n + 1} orang, hitung bayaran setiap orang.	${nama} treats ${n} friends at a restaurant. The price of each meal is ${ckRM(p)}. A service tax of 6% is charged on the bill. If the bill is shared equally by ${n + 1} people, calculate the payment for each person.
+${nama} mempunyai dua buah kereta persendirian di Semenanjung Malaysia berkapasiti ${ckN(a)} cc dan ${ckN(b)} cc. Hitung jumlah cukai jalan setahun bagi kedua-dua kereta. Gunakan jadual di bawah.	${nama} has two private cars in Peninsular Malaysia with engine capacities of ${ckN(a)} cc and ${ckN(b)} cc. Calculate the total road tax per year for both cars. Use the table below.
+${nama} membayar cukai pintu ${ckRM(h)} setiap setengah tahun dan cukai tanah bagi tanah seluas ${ckN(L)} m² pada kadar ${k} sen per m². Hitung jumlah cukai harta yang dibayarnya setahun.	${nama} pays a property assessment tax of ${ckRM(h)} every half year and a quit rent for land with an area of ${ckN(L)} m² at a rate of ${k} sen per m². Calculate the total property tax paid per year.
+${d.nama} berpendapatan ${ckRM(d.inc)} setahun dan menuntut pelepasan ${d.list}. ${d.rb} Berdasarkan jadual di bawah, cari cukai pendapatan yang perlu dibayar.	${d.nama} earns ${ckRM(d.inc)} a year and claims reliefs of ${d.list}. ${d.rb} Based on the table below, find the income tax payable.
+PBT mengenakan cukai pintu ${d.r}% ke atas nilai tahunan sebuah kedai, ${ckRM(d.nt)}. Cari cukai pintu setahun dan bayaran setiap penggal (dua kali setahun).	A local authority charges a property assessment tax of ${d.r}% on the annual value of a shop, ${ckRM(d.nt)}. Find the property assessment tax per year and the payment for each instalment (twice a year).
+Pendapatan tahunan ${d.nama} ialah ${ckRM(d.inc)} dengan pelepasan ${d.list}. ${N} berkata pendapatan bercukainya ialah ${ckRM(d.wrong)}. Adakah ${N} betul?	The annual income of ${d.nama} is ${ckRM(d.inc)} with reliefs of ${d.list}. ${N} says the chargeable income is ${ckRM(d.wrong)}. Is ${N} correct?
+Kapasiti enjin kereta ${d.nama} ialah ${ckN(d.cc)} cc (Semenanjung Malaysia, kereta persendirian). Berdasarkan jadual di bawah, hitung cukai jalan setahun.	The engine capacity of ${d.nama}'s car is ${ckN(d.cc)} cc (Peninsular Malaysia, private car). Based on the table below, calculate the road tax per year.
+Sebuah rumah mempunyai nilai tahunan ${ckRM(d.nt)}. Jika kadar cukai pintu ialah ${d.r}%, berapakah cukai pintu setahun dan bayaran setiap setengah tahun?	A house has an annual value of ${ckRM(d.nt)}. If the assessment tax rate is ${d.r}%, what is the property assessment tax per year and the payment for every half year?
+${d.nama} ingin memperbaharui cukai jalan keretanya yang berkapasiti ${ckN(d.cc)} cc. Berapakah cukai jalan yang perlu dibayar? Gunakan jadual di bawah.	${d.nama} wants to renew the road tax of a car with an engine capacity of ${ckN(d.cc)} cc. What is the road tax payable? Use the table below.
+Nilai tahunan rumah ${d.nama} ialah ${ckRM(d.nt)}. Kadar cukai pintu ialah ${d.r}%. Hitung cukai pintu setahun dan bayaran bagi setiap setengah tahun.	The annual value of ${d.nama}'s house is ${ckRM(d.nt)}. The assessment tax rate is ${d.r}%. Calculate the property assessment tax per year and the payment for every half year.
+Pendapatan tahunan ${d.nama} ialah ${ckRM(d.inc)}. Pelepasan: ${d.list}. ${d.rb} Hitung cukai pendapatan yang perlu dibayar. Gunakan jadual di bawah.	The annual income of ${d.nama} is ${ckRM(d.inc)}. Reliefs: ${d.list}. ${d.rb} Calculate the income tax payable. Use the table below.
+Dia layak menerima rebat individu RM400 jika pendapatan bercukai tidak melebihi RM35 000${z ? ` dan telah membayar zakat ${ckRM(z)}` : ''}.	The taxpayer is eligible for an individual rebate of RM400 if the chargeable income does not exceed RM35 000${z ? ` and has paid zakat of ${ckRM(z)}` : ''}.
+Pendapatan bercukai ${d.nama} ialah ${ckRM(d.ci)}. Berdasarkan jadual kadar cukai di bawah, hitung cukai pendapatannya (sebelum rebat).	The chargeable income of ${d.nama} is ${ckRM(d.ci)}. Based on the tax rate table below, calculate the income tax (before rebate).
+Diberi pendapatan tahunan ${ckRM(d.inc)}, pelepasan ${d.list}. ${d.rb} Tentukan cukai yang perlu dibayar menggunakan jadual di bawah.	Given an annual income of ${ckRM(d.inc)} and reliefs of ${d.list}. ${d.rb} Determine the tax payable using the table below.
+${d.nama} mempunyai pendapatan bercukai ${ckRM(d.ci)}. ${d.rb} Cari cukai pendapatan yang perlu dibayarnya. Gunakan jadual di bawah.	${d.nama} has a chargeable income of ${ckRM(d.ci)}. ${d.rb} Find the income tax payable. Use the table below.
+Pendapatan bercukai ${d.nama} ialah ${ckRM(d.ci)}. ${d.rb} Berdasarkan jadual di bawah, hitung cukai pendapatan yang perlu dibayar.	The chargeable income of ${d.nama} is ${ckRM(d.ci)}. ${d.rb} Based on the table below, calculate the income tax payable.
+Pendapatan tahunan ${d.nama} ialah ${ckRM(d.inc)}. Dia menuntut pelepasan cukai berikut: ${d.list}. Hitung pendapatan bercukainya.	The annual income of ${d.nama} is ${ckRM(d.inc)}. The following tax reliefs are claimed: ${d.list}. Calculate the chargeable income.
+Diberi pendapatan bercukai ${ckRM(d.ci)}. ${d.rb} Tentukan cukai pendapatan yang perlu dibayar berdasarkan jadual di bawah.	Given a chargeable income of ${ckRM(d.ci)}. ${d.rb} Determine the income tax payable based on the table below.
+Gunakan jadual di bawah. Cari cukai jalan bagi kereta persendirian berkapasiti ${ckN(d.cc)} cc di Semenanjung Malaysia.	Use the table below. Find the road tax for a private car with an engine capacity of ${ckN(d.cc)} cc in Peninsular Malaysia.
+Luas tanah milik ${d.nama} ialah ${ckN(d.L)} m². Kadar cukai tanah ialah ${d.k} sen per m². Hitung cukai tanah setahun.	The area of the land owned by ${d.nama} is ${ckN(d.L)} m². The quit rent rate is ${d.k} sen per m². Calculate the quit rent per year.
+Sebidang tanah seluas ${ckN(d.L)} m² dikenakan cukai tanah ${d.k} sen per m². Cari cukai tanah yang perlu dibayar.	A plot of land with an area of ${ckN(d.L)} m² is charged a quit rent of ${d.k} sen per m². Find the quit rent payable.
+${d.nama} memperoleh ${ckRM(d.inc)} setahun. Pelepasan yang layak dituntut: ${d.list}. Cari pendapatan bercukai.	${d.nama} earns ${ckRM(d.inc)} a year. The eligible reliefs claimed: ${d.list}. Find the chargeable income.
+${vcap(d.jen)} ${d.r}% dikenakan ke atas ${d.item} berharga ${ckRM(d.p)}. Berapakah cukai dan jumlah bayaran?	${vcap(d.jen)} of ${d.r}% is charged on ${d.item} priced at ${ckRM(d.p)}. What are the tax and the total payment?
+Diberi jumlah pendapatan tahunan ${ckRM(d.inc)} dan pelepasan cukai ${d.list}. Tentukan pendapatan bercukai.	Given a total annual income of ${ckRM(d.inc)} and tax reliefs of ${d.list}. Determine the chargeable income.
+Berapakah cukai pendapatan (sebelum rebat) bagi pendapatan bercukai ${ckRM(d.ci)}? Gunakan jadual di bawah.	What is the income tax (before rebate) for a chargeable income of ${ckRM(d.ci)}? Use the table below.
+${d.nama} membeli ${d.item} berharga ${ckRM(d.p)}. ${vcap(d.jen)} ${d.r}% dikenakan. Hitung jumlah bayaran.	${d.nama} buys ${d.item} priced at ${ckRM(d.p)}. ${vcap(d.jen)} of ${d.r}% is charged. Calculate the total payment.
+Lebihan = ${ckN(cc)} − ${ckN(b[0])} = ${cc - b[0]} cc × ${ckRM(b[3])} = ${ckRM((cc - b[0]) * b[3])}	Excess = ${ckN(cc)} − ${ckN(b[0])} = ${cc - b[0]} cc × ${ckRM(b[3])} = ${ckRM((cc - b[0]) * b[3])}
+${d.nama} perlu membayar cukai bagi ${d.sit}. Nyatakan jenis cukai itu dan agensi yang memungutnya.	${d.nama} has to pay tax for ${d.sit}. State the type of tax and the agency that collects it.
+Gunakan jadual kadar cukai di bawah. Cari cukai pendapatan bagi pendapatan bercukai ${ckRM(d.ci)}.	Use the tax rate table below. Find the income tax for a chargeable income of ${ckRM(d.ci)}.
+Cukai perlu dibayar = ${ckN(t)} − ${ckN(tot)}${t - tot < 0 ? ' < 0, maka RM0' : ` = ${ckRM(pay)}`}	Tax payable = ${ckN(t)} − ${ckN(tot)}${t - tot < 0 ? ' < 0, so RM0' : ` = ${ckRM(pay)}`}
+Baki ${ckN(ci)} − ${ckN(b[0])} = ${ckN(ci - b[0])} × ${b[2]}% = ${ckRM((ci - b[0]) * b[2] / 100)}	Balance ${ckN(ci)} − ${ckN(b[0])} = ${ckN(ci - b[0])} × ${b[2]}% = ${ckRM((ci - b[0]) * b[2] / 100)}
+${ckN(cc)} cc berada dalam julat ${b[0] === 0 ? '≤ 1 000' : ckN(b[0] + 1) + ' – ' + ckN(b[1])} cc	${ckN(cc)} cc lies in the range ${b[0] === 0 ? '≤ 1 000' : ckN(b[0] + 1) + ' – ' + ckN(b[1])} cc
+${ckN(cc)} cc berada dalam julat ${ckN(b[0] + 1)} – ${ckN(b[1])} cc: kadar asas ${ckRM(b[2])}	${ckN(cc)} cc lies in the range ${ckN(b[0] + 1)} – ${ckN(b[1])} cc: base rate ${ckRM(b[2])}
+Harga ${d.item} ialah ${ckRM(d.p)} sebelum ${d.jen} ${d.r}%. Cari jumlah yang perlu dibayar.	The price of ${d.item} is ${ckRM(d.p)} before ${d.jen} of ${d.r}%. Find the total amount to be paid.
+Kerajaan menggunakan hasil cukai untuk ${d.a}. Nyatakan tujuan percukaian yang ditunjukkan.	The government uses tax revenue to ${d.a}. State the purpose of taxation shown.
+Pendapatan tahunan ${ckRM(inc)}, jumlah pelepasan ${ckRM(rel)}. Pendapatan bercukai ialah	Annual income ${ckRM(inc)}, total relief ${ckRM(rel)}. The chargeable income is
+Langkah kerajaan ${d.a} menunjukkan salah satu tujuan percukaian. Terangkan tujuan itu.	The government action to ${d.a} shows one of the purposes of taxation. Explain the purpose.
+Berapakah cukai tanah bagi tanah seluas ${ckN(d.L)} m² jika kadarnya ${d.k} sen per m²?	What is the quit rent for land with an area of ${ckN(d.L)} m² if the rate is ${d.k} sen per m²?
+${vcap(it[0])} berharga ${ckRM(p)} dikenakan ${it[1]} ${it[2]}%. Jumlah bayaran ialah	${vcap(it[0])} priced at ${ckRM(p)} is charged ${it[1]} of ${it[2]}%. The total payment is
+${ckRM(ci)} berada dalam julat ${ckRM(b[0] + 1)} – ${ckRM(b[1])} (kadar ${b[2]}%)	${ckRM(ci)} lies in the range ${ckRM(b[0] + 1)} – ${ckRM(b[1])} (rate ${b[2]}%)
+Cukai tanah = ${ckN(L)} × RM${(k / 100).toFixed(2)} = ${ckRM(tt)} (Pejabat Tanah)	Quit rent = ${ckN(L)} × RM${(k / 100).toFixed(2)} = ${ckRM(tt)} (Land Office)
+Cukai jalan kereta persendirian ${ckN(cc)} cc (Semenanjung) ialah (rujuk jadual)	The road tax for a ${ckN(cc)} cc private car (Peninsular) is (refer to the table)
+Cukai jalan = ${ckN(b[2])} + ${ckN((cc - b[0]) * b[3])} = ${ckRM(ckJalan(cc))}	Road tax = ${ckN(b[2])} + ${ckN((cc - b[0]) * b[3])} = ${ckRM(ckJalan(cc))}
+Cukai = ${ckN(b[3])} + ${ckN((ci - b[0]) * b[2] / 100)} = ${ckRM(ckTax(ci))}	Tax = ${ckN(b[3])} + ${ckN((ci - b[0]) * b[2] / 100)} = ${ckRM(ckTax(ci))}
+${ckRM(tp + tt)} (cukai pintu kepada PBT, cukai tanah kepada Pejabat Tanah)	${ckRM(tp + tt)} (assessment tax to the local authority, quit rent to the Land Office)
+${d.nama} berkata ${d.cukai} dibayar kepada ${d.wrong}. Adakah dia betul?	${d.nama} says that ${d.cukai} is paid to ${d.wrong}. Is that correct?
+Setiap orang = ${ckN(tot + t)} ÷ ${n + 1} = ${ckRM((tot + t) / (n + 1))}	Each person = ${ckN(tot + t)} ÷ ${n + 1} = ${ckRM((tot + t) / (n + 1))}
+Jumlah pelepasan = ${L.map(x => ckN(x[1])).join(' + ')} = ${ckRM(tr)}	Total relief = ${L.map(x => ckN(x[1])).join(' + ')} = ${ckRM(tr)}
+${ckRM(tot)}; JKDM (cukai jualan & perkhidmatan), JPJ (cukai jalan)	${ckRM(tot)}; RMCD (sales & service tax), JPJ (road tax)
+Namakan agensi kerajaan yang bertanggungjawab mengutip ${d.cukai}.	Name the government agency responsible for collecting ${d.cukai}.
+Apakah tujuan percukaian dalam tindakan kerajaan berikut: ${d.a}?	What is the purpose of taxation in the following government action: ${d.a}?
+Pendapatan bercukai ${ckRM(ci)} ≤ RM5 000, kadar 0%: cukai = RM0	Chargeable income ${ckRM(ci)} ≤ RM5 000, rate 0%: tax = RM0
+Kenal pasti cukai yang terlibat dalam situasi berikut: ${d.sit}.	Identify the tax involved in the following situation: ${d.sit}.
+${d.nama} membayar cukai bagi ${d.sit}. Apakah jenis cukai itu?	${d.nama} pays tax for ${d.sit}. What type of tax is it?
+Cukai tanah = ${ckN(L)} × ${(k / 100).toFixed(2)} = ${ckRM(tt)}	Quit rent = ${ckN(L)} × ${(k / 100).toFixed(2)} = ${ckRM(tt)}
+Cukai bagi pendapatan bercukai ${ckRM(ci)} ialah (rujuk jadual)	The tax for a chargeable income of ${ckRM(ci)} is (refer to the table)
+Cukai tanah = ${ckN(L)} × ${(k / 100).toFixed(2)} = ${ckRM(t)}	Quit rent = ${ckN(L)} × ${(k / 100).toFixed(2)} = ${ckRM(t)}
+Jumlah = ${ckN(t1)} + ${ckN(t2)} + ${ckN(tj)} = ${ckRM(tot)}	Total = ${ckN(t1)} + ${ckN(t2)} + ${ckN(tj)} = ${ckRM(tot)}
+Pendapatan bercukai = ${ckN(inc)} − ${ckN(tr)} = ${ckRM(ci)}	Chargeable income = ${ckN(inc)} − ${ckN(tr)} = ${ckRM(ci)}
+Pendapatan bercukai ≤ RM35 000: layak rebat individu RM400	Chargeable income ≤ RM35 000: eligible for individual rebate of RM400
+Pendapatan bercukai > RM35 000: tidak layak rebat individu	Chargeable income > RM35 000: not eligible for individual rebate
+rumah teres yang dimiliki di kawasan majlis perbandaran	a terrace house owned in a municipal council area
+Cukai pintu setahun = ${ckN(h)} × 2 = ${ckRM(tp)} (PBT)	Property assessment tax per year = ${ckN(h)} × 2 = ${ckRM(tp)} (local authority)
+mengenakan duti import yang tinggi ke atas barang luar	impose high import duties on foreign goods
+Cukai pintu = ${ckN(nt)} × ${rr}% = ${ckRM(t)} setahun	Property assessment tax = ${ckN(nt)} × ${rr}% = ${ckRM(t)} per year
+Nyatakan jenis cukai yang dikenakan ke atas ${d.sit}.	State the type of tax imposed on ${d.sit}.
+Jumlah bayaran = ${ckN(p)} + ${ckN(t)} = ${ckRM(tot)}	Total payment = ${ckN(p)} + ${ckN(t)} = ${ckRM(tot)}
+Tidak betul. ${vcap(d.cukai)} dipungut oleh ${d.ag}.	Not correct. ${vcap(d.cukai)} is collected by ${d.ag}.
+${ckRM(t)} setahun; ${ckRM(h)} setiap setengah tahun	${ckRM(t)} per year; ${ckRM(h)} every half year
+Jumlah = ${ckN(ta)} + ${ckN(tb)} = ${ckRM(ta + tb)}	Total = ${ckN(ta)} + ${ckN(tb)} = ${ckRM(ta + tb)}
+Cukai perkhidmatan = ${ckN(p2)} × 6% = ${ckRM(t2)}	Service tax = ${ckN(p2)} × 6% = ${ckRM(t2)}
+Setiap setengah tahun = ${ckN(t)} ÷ 2 = ${ckRM(h)}	Every half year = ${ckN(t)} ÷ 2 = ${ckRM(h)}
+Cukai perkhidmatan = ${ckN(tot)} × 6% = ${ckRM(t)}	Service tax = ${ckN(tot)} × 6% = ${ckRM(t)}
+Cukai bagi ${ckRM(b[0])} pertama = ${ckRM(b[3])}	Tax on the first ${ckRM(b[0])} = ${ckRM(b[3])}
+Pejabat Tanah dan Galian / Pejabat Tanah Daerah	Land and Mines Office / District Land Office
+Jumlah = ${ckN(tp)} + ${ckN(tt)} = ${ckRM(tot)}	Total = ${ckN(tp)} + ${ckN(tt)} = ${ckRM(tot)}
+Cukai pintu = ${ckN(nt)} × ${rr}% = ${ckRM(tp)}	Property assessment tax = ${ckN(nt)} × ${rr}% = ${ckRM(tp)}
+Kerajaan Persekutuan (melalui pengusaha hotel)	Federal Government (through hotel operators)
+Cukai jualan = ${ckN(p1)} × 10% = ${ckRM(t1)}	Sales tax = ${ckN(p1)} × 10% = ${ckRM(t1)}
+Lembaga Hasil Dalam Negeri Malaysia (LHDNM)	Inland Revenue Board of Malaysia (IRBM)
+mengawal penggunaan barang yang tidak sihat	controlling the use of unhealthy goods
+${vcap(a[0])} dipungut oleh ${CKAGN[a[1]]}.	${vcap(a[0])} is collected by ${CKAGN[a[1]]}.
+Jumlah PCB = ${ckN(m)} × 12 = ${ckRM(paid)}	Total PCB = ${ckN(m)} × 12 = ${ckRM(paid)}
+${ckN(b[1])} pertama: ${ckN(ckTax(b[1]))}	First ${ckN(b[1])}: ${ckN(ckTax(b[1]))}
+kereta yang dibawa masuk dari luar negara	a car brought in from overseas
+Cukai ${ckRM(d.t)}; jumlah ${ckRM(d.tot)}	Tax ${ckRM(d.t)}; total ${ckRM(d.tot)}
+Cukai jalan = kadar asas = ${ckRM(b[2])}	Road tax = base rate = ${ckRM(b[2])}
+peti sejuk yang dibeli di kedai elektrik	a refrigerator bought at an electrical shop
+Agensi manakah yang memungut ${d.cukai}?	Which agency collects ${d.cukai}?
+memperbaharui lesen kenderaan motosikal	renewing a motorcycle licence
+pelancong asing yang menginap di hotel	foreign tourists staying at a hotel
+menampung perbelanjaan mengurus negara	meeting the expenses of administering the country
+Jabatan Kastam Diraja Malaysia (JKDM)	Royal Malaysian Customs Department (RMCD)
+Situasi “${a[2]}” melibatkan ${a[0]}.	The situation “${a[2]}” involves ${a[0]}.
+Bil = ${ckN(p)} × ${n} = ${ckRM(tot)}	Bill = ${ckN(p)} × ${n} = ${ckRM(tot)}
+bil makan di restoran berhawa dingin	a meal bill at an air-conditioned restaurant
+Hasil cukai digunakan untuk ${a[1]}.	Tax revenue is used for ${a[1]}.
+ dan telah membayar zakat ${ckRM(z)}	 and has paid zakat of ${ckRM(z)}
+Menerima bayaran balik ${ckRM(diff)}	Receives a refund of ${ckRM(diff)}
+${k} sen = RM${(k / 100).toFixed(2)}	${k} sen = RM${(k / 100).toFixed(2)}
+pendapatan tahunan seorang jurutera	the annual income of an engineer
+membiayai pasukan polis dan tentera	finance the police and armed forces
+${N} tidak menolak semua pelepasan.	${N} did not subtract all the reliefs.
+sebidang tanah dusun yang dimiliki	a plot of orchard land owned
+Cukai perlu dibayar = ${ckRM(pay)}	Tax payable = ${ckRM(pay)}
+Tiada baki dan tiada bayaran balik	No balance and no refund
+Perlu membayar baki ${ckRM(-diff)}	Needs to pay a balance of ${ckRM(-diff)}
+Agensi yang memungut ${a[0]} ialah	The agency that collects ${a[0]} is
+Jabatan Pengangkutan Jalan (JPJ)	Road Transport Department (JPJ)
+keuntungan menjual sebuah rumah	the profit from selling a house
+membina jalan raya dan jambatan	build roads and bridges
+Pihak Berkuasa Tempatan (PBT)	Local Authority (PBT)
+menaikkan cukai ke atas rokok	raise the tax on cigarettes
+memberi subsidi kepada petani	give subsidies to farmers
+mengagihkan semula pendapatan	redistributing income
+cukai keuntungan harta tanah	real property gains tax
+membina sekolah dan hospital	build schools and hospitals
+melindungi industri tempatan	protecting local industries
+membayar gaji penjawat awam	pay the salaries of civil servants
+Cukai jualan & perkhidmatan	Sales & service tax
+pembangunan kemudahan awam	development of public facilities
+menjaga keselamatan negara	maintaining national security
+Rebat zakat = ${ckRM(R.z)}	Zakat rebate = ${ckRM(R.z)}
+pembangunan infrastruktur	infrastructure development
+Cukai jalan = ${ckRM(tj)}	Road tax = ${ckRM(tj)}
+Jumlah = ${ckRM(tot + t)}	Total = ${ckRM(tot + t)}
+Jumlah = ${ckRM(tp + tt)}	Total = ${ckRM(tp + tt)}
+Pendapatan bercukai (RM)	Chargeable income (RM)
+sebuah telefon pintar	a smartphone
+bil makan di restoran	a restaurant meal bill
+Agensi pemungut cukai	Tax-collecting agency
+bil penginapan hotel	a hotel accommodation bill
+Kapasiti enjin (cc)	Engine capacity (cc)
+bil telefon bulanan	a monthly phone bill
+cukai perkhidmatan	service tax
+perubatan ibu bapa	parents' medical expenses
+sebuah mesin basuh	a washing machine
+cukai pelancongan	tourism tax
+bil servis kereta	a car service bill
+cukai pendapatan	income tax
+Cukai pendapatan	Income tax
+Cukai terkumpul	Cumulative tax
+Kadar progresif	Progressive rate
+insurans nyawa	life insurance
+ < 0, maka RM0	 < 0, so RM0
+sepasang kasut	a pair of shoes
+Pejabat Tanah	Land Office
+Cik Mei Ling	Ms Mei Ling
+Encik Daniel	Mr Daniel
+Encik Ah Kow	Mr Ah Kow
+cukai jualan	sales tax
+Encik Kamal	Mr Kamal
+Puan Aisyah	Mrs Aisyah
+cukai jalan	road tax
+cukai pintu	property assessment tax
+cukai tanah	quit rent
+duti import	import duty
+set perabot	a furniture set
+Cukai jalan	Road tax
+Encik Ravi	Mr Ravi
+Encik Faiz	Mr Faiz
+Kadar asas	Base rate
+gaya hidup	lifestyle
+pendidikan	education
+Puan Lina	Mrs Lina
+Cik Nurul	Ms Nurul
+Puan Devi	Mrs Devi
+Berapakah	What is
+individu	individual
+pasangan	spouse
+Hitung	Calculate
+Kadar	Rate
+Cari	Find
+KWSP	EPF

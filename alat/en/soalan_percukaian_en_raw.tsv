@@ -1,0 +1,4 @@
+aria-label="Jadual kadar cukai jalan"	aria-label="Road tax rate table"
+aria-label="Jadual kadar cukai pendapatan"	aria-label="Income tax rate table"
+const A = { LHDNM: 'LHDNM', JKDM: 'JKDM', JPJ: 'JPJ', PBT: 'PBT', 'Pejabat Tanah': 'Pejabat Tanah' }	const A = { LHDNM: 'IRBM', JKDM: 'RMCD', JPJ: 'JPJ', PBT: 'Local Authority (PBT)', 'Pejabat Tanah': 'Pejabat Tanah' }
+d.q.replace('Adakah', 'Tentukan sama ada').replace(/\? /, '. ')	d.q.replace(/Does (.+?) need to/, 'Determine whether $1 needs to').replace(/\? /, '. ')
