@@ -1,0 +1,56 @@
+"""English (DLP) simulasi graphx. Dijana oleh alat/en/idtsv.py; jalankan dari akar repo."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sim_en import jalankan
+T = {
+ 'bentuk-graf': [
+  ('`<div class="eq">${eq()}</div><div class="f">${shape()}</div><div class="rd">Bila x = <b>${N(px)}</b>, y = <b>${N(y)}</b>${inside?\'\':\' <span class="tip">(di luar skrin)</span>\'}</div>`', '`<div class="eq">${eq()}</div><div class="f">${shape()}</div><div class="rd">When x = <b>${N(px)}</b>, y = <b>${N(y)}</b>${inside?\'\':\' <span class="tip">(off the screen)</span>\'}</div>`'),
+  ("'Lengkung bentuk <b>S</b> terbalik, turun ke kanan'", "'An inverted <b>S</b>-shaped curve, falling to the right'"),
+  ("'Lengkung licin bentuk <b>∪</b> (a &gt; 0)'", "'A smooth <b>∪</b>-shaped curve (a &gt; 0)'"),
+  ("'Lengkung licin bentuk <b>∩</b> (a &lt; 0)'", "'A smooth <b>∩</b>-shaped curve (a &lt; 0)'"),
+  ("'Lengkung bentuk <b>S</b>, naik ke kanan'", "'An <b>S</b>-shaped curve, rising to the right'"),
+  ("'<b>Dua lengkung</b> di sukuan I dan III'", "'<b>Two curves</b> in quadrants I and III'"),
+  ("'<b>Dua lengkung</b> di sukuan II dan IV'", "'<b>Two curves</b> in quadrants II and IV'"),
+  ("'Garis lurus <b>turun</b> ke kanan'", "'A straight line <b>falling</b> to the right'"),
+  ("'Garis lurus <b>naik</b> ke kanan'", "'A straight line <b>rising</b> to the right'"),
+  ('>Bentuk Graf · Bab 8<', '>Shapes of Graphs · Chapter 8<'),
+  ("'Kuadratik'", "'Quadratic'"),
+  ("'Salingan'", "'Reciprocal'"),
+  ('="Graf"', '="Graph"'),
+  ("'Kubik'", "'Cubic'"),
+ ],
+ 'lukis-graf': [
+  ('`<div class="f">${F.t}</div><div class="tip">Tekan <b>?</b> dalam jadual atau butang di bawah untuk kira y dan plot titik.</div>`', '`<div class="f">${F.t}</div><div class="tip">Press <b>?</b> in the table or the button below to calculate y and plot the point.</div>`'),
+  ("'Graf <b>salingan</b> ada <b>dua lengkung</b> yang tidak menyentuh paksi.'", "'The graph of a <b>reciprocal</b> function has <b>two curves</b> that do not touch the axes.'"),
+  ("'Graf <b>kuadratik</b> ialah lengkung licin berbentuk <b>∪</b>.'", "'The graph of a <b>quadratic</b> function is a smooth <b>∪</b>-shaped curve.'"),
+  ("'Graf <b>kubik</b> ialah lengkung licin berbentuk <b>S</b>.'", "'The graph of a <b>cubic</b> function is a smooth <b>S</b>-shaped curve.'"),
+  ("'Graf <b>linear</b> ialah <b>garis lurus</b>.'", "'The graph of a <b>linear</b> function is a <b>straight line</b>.'"),
+  ('>Lukis Graf · Bab 8<', '>Draw Graphs · Chapter 8<'),
+  ('>▶ Titik seterusnya<', '>▶ Next point<'),
+  ("'▶ Titik seterusnya'", "'▶ Next point'"),
+  ("'〰 Sambung titik'", "'〰 Join the points'"),
+  ("'✓ Graf siap'", "'✓ Graph completed'"),
+  ("'Kuadratik'", "'Quadratic'"),
+  ('>↺ Semula<', '>↺ Reset<'),
+  ("'Salingan'", "'Reciprocal'"),
+  ('="Graf"', '="Graph"'),
+  ("'Kubik'", "'Cubic'"),
+ ],
+ 'mesin-fungsi': [
+  ('`<div class="seg">${FN.map((F,i)=>`<button data-f="${i}" class="${i===fi?\'on\':\'\'}">f(x) = ${F.t}</button>`).join(\'\')}</div>\n <div class="btns"><div class="stepper"><button id="mn" aria-label="Kurang">−</button><span class="v" id="xv">x = ${N(X)}</span><button id="pl" aria-label="Tambah">+</button></div><button class="big" id="go">▶ Masuk</button><button class="big alt" id="cl" aria-label="Kosongkan">↺</button></div>`', '`<div class="seg">${FN.map((F,i)=>`<button data-f="${i}" class="${i===fi?\'on\':\'\'}">f(x) = ${F.t}</button>`).join(\'\')}</div>\n <div class="btns"><div class="stepper"><button id="mn" aria-label="Decrease">−</button><span class="v" id="xv">x = ${N(X)}</span><button id="pl" aria-label="Increase">+</button></div><button class="big" id="go">▶ Enter</button><button class="big alt" id="cl" aria-label="Clear">↺</button></div>`'),
+  ('`<b class="t">${ok?\'<span class="ok">✓ Betul!</span>\':\'<span class="no">✗ Belum tepat</span>\'} Ini ${Q.fn?\'suatu fungsi\':\'bukan fungsi\'}.</b>${why}<div class="tip">Skor: ${score}/${tot}</div><button class="nextb" id="nx">Seterusnya ▶</button>`', '`<b class="t">${ok?\'<span class="ok">✓ Correct!</span>\':\'<span class="no">✗ Not exact yet</span>\'} This is ${Q.fn?\'a function\':\'not a function\'}.</b>${why}<div class="tip">Score: ${score}/${tot}</div><button class="nextb" id="nx">Next ▶</button>`'),
+  ('`<b class="t">Adakah hubungan ini suatu fungsi?</b><div class="tip">Fungsi: setiap objek dalam P ada <b>tepat satu</b> imej dalam Q. Skor: ${score}/${tot}</div>`', '`<b class="t">Is this relation a function?</b><div class="tip">Function: each object in P has <b>exactly one</b> image in Q. Score: ${score}/${tot}</div>`'),
+  ('`<div class="btns"><button class="big ok" data-a="1">✓ Fungsi</button><button class="big no" data-a="0">✗ Bukan fungsi</button></div>`', '`<div class="btns"><button class="big ok" data-a="1">✓ Function</button><button class="big no" data-a="0">✗ Not a function</button></div>`'),
+  ('`<div class="tip">Pilih x, tekan <b>Masuk</b>. Setiap input ada <b>satu</b> output sahaja — itulah fungsi.</div>`', '`<div class="tip">Choose x, press <b>Enter</b>. Each input has only <b>one</b> output — that is a function.</div>`'),
+  ("'Dua objek boleh berkongsi imej yang sama (banyak kepada satu) — tetap fungsi.'", "'Two objects can share the same image (many-to-one) — still a function.'"),
+  ('`Objek <b>${Q.Pv[Q.bad]}</b> mempunyai <b>dua</b> imej (satu kepada banyak).`', '`The object <b>${Q.Pv[Q.bad]}</b> has <b>two</b> images (one-to-many).`'),
+  ("'Setiap objek ada tepat satu imej (satu kepada satu).'", "'Each object has exactly one image (one-to-one).'"),
+  ('`<b class="t">Masukkan nilai x ke dalam mesin</b>`', '`<b class="t">Put a value of x into the machine</b>`'),
+  ('`Objek <b>${Q.Pv[Q.bad]}</b> tiada imej.`', '`The object <b>${Q.Pv[Q.bad]}</b> has no image.`'),
+  ('>Mesin Fungsi · Bab 8<', '>Function Machine · Chapter 8<'),
+  ('>🔗 Fungsi atau Bukan?<', '>🔗 Function or Not?<'),
+  ('>⚙️ Mesin Fungsi<', '>⚙️ Function Machine<'),
+  ('="Rajah"', '="Diagram"'),
+ ],
+}
+jalankan('graphx', T, awal=True)

@@ -1,0 +1,43 @@
+bentuk-graf:0	>Shapes of Graphs · Chapter 8<
+bentuk-graf:4	="Graph"
+bentuk-graf:7	'Quadratic'
+bentuk-graf:8	'Cubic'
+bentuk-graf:9	'Reciprocal'
+bentuk-graf:10	'A straight line <b>rising</b> to the right'
+bentuk-graf:11	'A straight line <b>falling</b> to the right'
+bentuk-graf:12	'A smooth <b>∪</b>-shaped curve (a &gt; 0)'
+bentuk-graf:13	'A smooth <b>∩</b>-shaped curve (a &lt; 0)'
+bentuk-graf:14	'An <b>S</b>-shaped curve, rising to the right'
+bentuk-graf:15	'An inverted <b>S</b>-shaped curve, falling to the right'
+bentuk-graf:16	'<b>Two curves</b> in quadrants I and III'
+bentuk-graf:17	'<b>Two curves</b> in quadrants II and IV'
+bentuk-graf:19	`<div class="eq">${eq()}</div><div class="f">${shape()}</div><div class="rd">When x = <b>${N(px)}</b>, y = <b>${N(y)}</b>${inside?'':' <span class="tip">(off the screen)</span>'}</div>`
+lukis-graf:0	>Draw Graphs · Chapter 8<
+lukis-graf:3	>▶ Next point<
+lukis-graf:4	>↺ Reset<
+lukis-graf:6	="Graph"
+lukis-graf:9	'The graph of a <b>linear</b> function is a <b>straight line</b>.'
+lukis-graf:10	'Quadratic'
+lukis-graf:11	'The graph of a <b>quadratic</b> function is a smooth <b>∪</b>-shaped curve.'
+lukis-graf:12	'Cubic'
+lukis-graf:13	'The graph of a <b>cubic</b> function is a smooth <b>S</b>-shaped curve.'
+lukis-graf:14	'Reciprocal'
+lukis-graf:15	'The graph of a <b>reciprocal</b> function has <b>two curves</b> that do not touch the axes.'
+lukis-graf:17	`<div class="f">${F.t}</div><div class="tip">Press <b>?</b> in the table or the button below to calculate y and plot the point.</div>`
+lukis-graf:18	'✓ Graph completed'
+lukis-graf:19	'〰 Join the points'
+lukis-graf:20	'▶ Next point'
+mesin-fungsi:0	>Function Machine · Chapter 8<
+mesin-fungsi:3	>⚙️ Function Machine<
+mesin-fungsi:4	>🔗 Function or Not?<
+mesin-fungsi:6	="Diagram"
+mesin-fungsi:9	`<b class="t">Put a value of x into the machine</b>`
+mesin-fungsi:10	`<div class="tip">Choose x, press <b>Enter</b>. Each input has only <b>one</b> output — that is a function.</div>`
+mesin-fungsi:11	`<b class="t">Is this relation a function?</b><div class="tip">Function: each object in P has <b>exactly one</b> image in Q. Score: ${score}/${tot}</div>`
+mesin-fungsi:12	`<div class="btns"><button class="big ok" data-a="1">✓ Function</button><button class="big no" data-a="0">✗ Not a function</button></div>`
+mesin-fungsi:13	'Each object has exactly one image (one-to-one).'
+mesin-fungsi:14	'Two objects can share the same image (many-to-one) — still a function.'
+mesin-fungsi:15	`The object <b>${Q.Pv[Q.bad]}</b> has <b>two</b> images (one-to-many).`
+mesin-fungsi:16	`The object <b>${Q.Pv[Q.bad]}</b> has no image.`
+mesin-fungsi:17	`<b class="t">${ok?'<span class="ok">✓ Correct!</span>':'<span class="no">✗ Not exact yet</span>'} This is ${Q.fn?'a function':'not a function'}.</b>${why}<div class="tip">Score: ${score}/${tot}</div><button class="nextb" id="nx">Next ▶</button>`
+mesin-fungsi:18	`<div class="seg">${FN.map((F,i)=>`<button data-f="${i}" class="${i===fi?'on':''}">f(x) = ${F.t}</button>`).join('')}</div>\n <div class="btns"><div class="stepper"><button id="mn" aria-label="Decrease">−</button><span class="v" id="xv">x = ${N(X)}</span><button id="pl" aria-label="Increase">+</button></div><button class="big" id="go">▶ Enter</button><button class="big alt" id="cl" aria-label="Clear">↺</button></div>`

@@ -1,0 +1,269 @@
+1	 and 
+2	Linear function
+3	Quadratic function
+4	Cubic function
+5	Reciprocal function
+6	The highest power of x is 1, so this function is a <b>linear function</b>.
+7	The highest power of x is 2, so this function is a <b>quadratic function</b>.
+8	The highest power of x is 3, so this function is a <b>cubic function</b>.
+9	x is in the denominator (y = 
+10	), so this function is a <b>reciprocal function</b>.
+11	A straight line
+12	A ∪-shaped curve (parabola opening upwards)
+13	A ∩-shaped curve (parabola opening downwards)
+14	An S-shaped curve rising from left to right
+15	An S-shaped curve falling from left to right
+16	Two separate curves in quadrants I and III, not touching the axes
+17	Two separate curves in quadrants II and IV, not touching the axes
+18	The graph of a linear function is a <b>straight line</b>.
+19	The graph of a quadratic function is a <b>∪</b>- or <b>∩</b>-shaped curve (parabola).
+20	The graph of a cubic function is an <b>S</b>-shaped curve.
+21	The graph of a reciprocal function consists of <b>two separate curves</b> that do not touch the x-axis and the y-axis.
+22	Set A
+23	Set B
+24	Arrow diagram
+25	Table of values
+26	Function machine
+27	Function equation
+28	Set of ordered pairs
+29	Graph of function
+30	one-to-one
+31	one-to-many
+32	many-to-one
+33	many-to-many
+34	every object has one image and every image has one object
+35	there is an object that has more than one image
+36	there is an image that has more than one object, but every object has only one image
+37	there is an object with several images and an image with several objects
+38	a straight line
+39	a ∪- or ∩-shaped curve
+40	an S-shaped curve
+41	two separate curves
+42	the highest power of x is 1
+43	the highest power of x is 2
+44	the highest power of x is 3
+45	x is in the denominator
+46	Every object has exactly one image and every image has exactly one object.
+47	The object ${gxN(P[dua])} has two images, that is ${gxDan(out[dua].map(gxN))}.
+48	The image ${gxN(Q[ramai])} has more than one object (${gxDan(inn[ramai].map(gxN))}), but every object has only one image.
+49	The object ${gxN(P[dua])} has two images and the image ${gxN(Q[ramai])} has two objects.
+50	The object ${gxN(P[tiada])} has no image.
+51	Every object has <b>exactly one</b> image, so this relation is a <b>function</b>.
+52	The object ${gxN(P[tiada])} has no image, so this relation is <b>not a function</b>.
+53	The object ${gxN(P[dua])} has two images, so this relation is <b>not a function</b>.
+54	${c} is added to each object to get its image.
+55	${c} is subtracted from each object to get its image.
+56	Each object is multiplied by ${c} to get its image.
+57	Each object is squared to get its image.
+58	The total payment, <i>B</i> (RM), depends on the number of cinema tickets, <i>t</i>, bought.
+59	number of tickets
+60	The distance travelled by a car, <i>d</i> km, depends on the time of the journey, <i>t</i> hours.
+61	time of the journey
+62	The area of a square, <i>L</i> cm², depends on the length of its side, <i>s</i> cm.
+63	length of side
+64	The volume of water in a tank, <i>V</i> litres, changes with the filling time, <i>m</i> minutes.
+65	filling time
+66	The daily wage of a worker, <i>U</i> (RM), depends on the number of hours worked, <i>j</i>.
+67	number of hours worked
+68	The temperature of a liquid, <i>T</i> °C, changes with the heating time, <i>m</i> minutes.
+69	heating time
+70	The postage of a parcel, <i>K</i> (RM), depends on the mass of the parcel, <i>w</i> kg.
+71	mass of the parcel
+72	The number of calories burned, <i>E</i>, depends on the running distance, <i>x</i> km.
+73	running distance
+74	The diagram below shows the relation between set ${A} and set ${B}. State the type of the relation.
+75	Identify the type of relation shown by the arrow diagram below.
+76	Based on the arrow diagram below, is the relation one-to-one, one-to-many, many-to-one or many-to-many?
+77	${N} says the relation in the diagram below is a ${claim} relation. Is ${N} correct? If not, state the correct type.
+78	Complete: The relation from set ${A} to set ${B} in the diagram below is a ______ relation.
+79	Is the relation shown in the arrow diagram below a function? Give a reason.
+80	Determine whether the relation below is a function or not a function.
+81	${N} says the relation below is a function. Do you agree? Explain.
+82	Agree, this relation is a function
+83	Disagree, this relation is not a function
+84	Check each object in set ${A}. Is the relation in the diagram below a function?
+85	Based on the arrow diagram below, state the image of ${gxN(p)}.
+86	In the diagram below, what is the object of ${gxN(q)}?
+87	State the image of ${gxN(p)} and the object of ${gxN(q)} in the relation below.
+88	Image of ${gxN(p)} = ${gxN(ip)}; object of ${gxN(q)} = ${gxN(oq)}
+89	The diagram below shows the function f. Find the value of f(${gxN(p)}).
+90	Complete: In the diagram below, ${gxN(q)} is the image of ___.
+91	Given f(x) = ${e}. Find the value of f(${gxN(k)}).
+92	Given the function f : x → ${e}. Find the image of ${gxN(k)}.
+93	Calculate f(${gxN(k)}) if f(x) = ${e}.
+94	Given f(x) = ${e}. ${N} found f(${gxN(k)}) = ${gxN(a * k)}. Is ${N} correct?
+95	${N} only calculated ${gxN(a)} × ${gxPar(k)} and forgot to ${b > 0 ? 'add' : 'subtract'} ${Math.abs(b)}.
+96	The function f is defined by f(x) = ${e}. What is the value of f(${gxN(k)})?
+97	The diagram below shows a function machine. What is the output if the input is ${gxN(k)}?
+98	The number ${gxN(k)} is put into the function machine below. Find its output.
+99	The function machine below ${desc}. Find the output for the input ${gxN(k)}.
+100	Write the function of the machine below in the form f(x) = …, then find f(${gxN(k)}).
+101	The machine gives f(x) = ${ex}.
+102	Write the relation in the diagram below using the function notation f : x → … .
+103	Complete the function notation for the diagram below: f : x → ____
+104	Express the function in the arrow diagram below in the form f(x) = … .
+105	Each object in the diagram below is mapped to its image by the same rule. Write the rule as f(x) = … .
+106	Given f(x) = ${e}. Find the value of x if f(x) = ${gxN(v)}.
+107	Given the function f : x → ${e}. Find the object that has the image ${gxN(v)}.
+108	If f(x) = ${e} and f(k) = ${gxN(v)}, find the value of k.
+109	The function machine f(x) = ${e} produces the output ${gxN(v)}. What is its input?
+110	Find the image of ${gxN(k)} under the function f : x → ${e}.
+111	Calculate the value of f(${gxN(k)}) for the function f(x) = ${e}.
+112	Complete: If f(x) = ${e}, then f(${gxN(k)}) = ___.
+113	A relation is represented by the set of ordered pairs ${S}. State the type of the relation.
+114	Given the set of ordered pairs ${S}. Is this relation a function? Give a reason.
+115	The ordered pairs ${S} represent a relation. State the type of the relation and whether the relation is a function.
+116	Represent the relation ${S} with an arrow diagram, then state the type of the relation.
+117	${ctx} State the dependent variable and the independent variable.
+118	Dependent: ${dep}; independent: ${ind}
+119	${ctx} Which is the independent variable?
+120	${ctx} Identify the dependent variable.
+121	${ctx} ${N} says ${dep} is the independent variable. Is ${N} correct?
+122	${dep} is the dependent variable; ${ind} is the independent variable
+123	${N} mixed up the dependent variable and the independent variable.
+124	Given f(x) = ${e}. Find the values of x if f(x) = ${gxN(v)}.
+125	The function f is defined by f : x → ${e}. Find the objects that have the image ${gxN(v)}.
+126	Given f(x) = ${e}. ${N} says the only object of the image ${gxN(v)} is ${s}. Is ${N} correct?
+127	(−${s})² = ${s * s} as well, so −${s} is also an object of ${gxN(v)}.
+128	Given f(x) = ax + b where a and b are constants. If f(${m}) = ${gxN(fm)} and f(${n}) = ${gxN(fn)}, find the value of a and the value of b.
+129	(2) − (1): ${n - m === 1 ? '' : n - m}a = ${gxN(fn - fm)}, so a = ${gxN(a)}
+130	From (1): b = ${gxN(fm)} − ${gxPar(m * a)} = ${gxN(b)}
+131	Given f(x) = px ${b < 0 ? '−' : '+'} ${Math.abs(b)} where p is a constant. If f(${m}) = ${gxN(fm)}, find the value of p. Hence, find f(−2).
+132	${m === 1 ? '' : m}p = ${gxN(fm - b)}, so p = ${gxN(a)}
+133	For the function f(x) = ${gxE(F)}, find the object whose image is the same as the object itself, that is f(x) = x.
+134	${a - 1 === 1 ? '' : a - 1}x = ${gxN(-bf)}, so x = ${gxN(x0)}
+135	The taxi fare, T (RM), for a journey of x km is given by the function T(x) = ${rate}x + ${base}. ${N} paid RM${fare}. What is the distance of ${N}'s journey?
+136	Given f(x) = x² + hx where h is a constant. If f(${mm}) = ${gxN(vv)}, find the value of h.
+137	Complete the table of values below for the function y = ${e}. Find the values of p and q.
+138	The table below is a table of values for y = ${e}. Calculate the value of p and the value of q.
+139	Find the values of p and q in the table of values for the equation y = ${e} below.
+140	The table below is prepared to draw the graph of y = ${e}. Determine the value of p and the value of q.
+141	Given y = ${e}. Calculate the values of y marked p and q in the table below.
+142	The values of p and q in the table below satisfy the equation y = ${e}. Find p and q.
+143	The diagram below shows the graph of a function. State the type of the function.
+144	Describe the shape of the graph below.
+145	Identify the type of function for the graph below. State also the shape of the graph.
+146	Among the equations ${list}, which one may represent the graph below?
+147	${N} says the graph below is the graph of a ${claim.toLowerCase()}. Is ${N} correct?
+148	State the type of function for y = ${e}.
+149	Is y = ${e} a linear, quadratic, cubic or reciprocal function?
+150	What is the shape of the graph of y = ${e}?
+151	${N} says y = ${e} is a ${claim.toLowerCase()}. Is ${N} correct?
+152	Identify the type of the function y = ${e}. Give a reason.
+153	On the ${ax}-axis, a scale of ${cm} cm represents ${k} units. What is the distance (in cm) from 0 to the mark ${ax} = ${gxN(v)}?
+154	${k} units → ${cm} cm
+155	${gxN(Math.abs(v))} units → ${gxN(Math.abs(v))} ÷ ${k} × ${cm} = ${gxN(Lv)} cm
+156	A graph is drawn with a scale of ${cm} cm to ${k} units on the ${ax}-axis. A mark is made ${gxN(Lv)} cm from 0 in the positive direction. What is the value of ${ax} at the mark?
+157	${cm} cm → ${k} units
+158	${gxN(Lv)} cm → ${gxN(Lv)} ÷ ${cm} × ${k} = ${gxN(Math.abs(v))} units
+159	${N} draws the ${ax}-axis with a scale of ${cm} cm to ${k} units for the values of ${ax} from ${gxN(lo)} to ${gxN(hi)}. What is the length of the axis in cm?
+160	Range of values = ${gxN(hi)} − ${gxPar(lo)} = ${gxN(hi - lo)} units
+161	Length = ${gxN(hi - lo)} ÷ ${k} × ${cm} = ${gxN(Lt)} cm
+162	Complete: If ${cm} cm represents ${k} units, then ${gxN(Math.abs(v))} units are represented by ___ cm.
+163	Determine whether the point ${pt} lies on the graph y = ${e}.
+164	Is the point ${pt} on the graph of the function y = ${e}? Show your working.
+165	${N} says the point ${pt} lies on the graph y = ${e}. Is ${N} correct?
+166	Yes, ${N} is correct
+167	No, ${N} is not correct
+168	Check whether the graph y = ${e} passes through the point ${pt}.
+169	The diagram below shows the graph y = ${eqT}. From the graph, find the value of y when x = ${gxN(k)}.
+170	Based on the graph below, what is the value of y when x = ${gxN(k)}?
+171	Use the graph below to find the value of y that corresponds to x = ${gxN(k)}.
+172	The point (${gxN(k)}, h) lies on the graph below. Read the value of h from the graph.
+173	The diagram below shows the graph y = ${eqT}. From the graph, find the values of x when y = ${gxN(v)}.
+174	Based on the graph below, find the values of x that give y = ${gxN(v)}.
+175	From the graph below, ${N} says x = ${s} only when y = ${gxN(v)}. Is ${N} correct?
+176	${N} overlooked the second intersection point on the left of the y-axis.
+177	The point (${gxN(h)}, k) lies on the graph y = ${eL}. Find the value of k.
+178	The point (k, ${gxN(v)}) lies on the graph y = ${eL}. Find the value of k.
+179	The point (${gxN(m)}, k) lies on the graph y = ${eQ}. Find the value of k.
+180	The graph of the function y = ${eL} passes through the point P(${gxN(h)}, t). Calculate the value of t.
+181	Complete the table of values for y = ${e} below. Then, using the scale of 2 cm to 1 unit on the x-axis and 2 cm to ${ys} units on the y-axis, draw the graph y = ${e} for ${gxN(lo)} ≤ x ≤ ${gxN(hi)}.
+182	Copy and complete the table below for the function y = ${e}. Hence, draw the graph of the function on graph paper. Use the scale of 2 cm to 1 unit (x-axis) and 2 cm to ${ys} units (y-axis).
+183	Construct a table of values for y = ${e} by completing the table below, then plot the points and draw a smooth graph. Scale: 2 cm to 1 unit (x-axis), 2 cm to ${ys} units (y-axis).
+184	The graph y = ax² + c passes through the points (0, ${gxN(c2)}) and (${m}, ${gxN(v2)}). Find the value of a and the value of c.
+185	At (0, ${gxN(c2)}): y = a(0)² + c, so c = ${gxN(c2)}
+186	At (${m}, ${gxN(v2)}): a(${m})² ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)} = ${gxN(v2)}
+187	${m * m}a = ${gxN(v2 - c2)}, so a = ${gxN(a2)}
+188	A straight line y = ax + c passes through the points (0, ${gxN(c)}) and (${m}, ${gxN(v)}). Find the equation of the line, hence find the value of y when x = ${gxN(n)}.
+189	At (0, ${gxN(c)}): c = ${gxN(c)}
+190	At (${m}, ${gxN(v)}): ${m}a ${c < 0 ? '−' : '+'} ${Math.abs(c)} = ${gxN(v)}, so a = ${gxN(a)}
+191	Equation: y = ${gxE(F)}
+192	The graph y = x² + c passes through the point (${m}, ${gxN(w)}). Find the value of c, then find the value of y when x = −${n}.
+193	${m}² + c = ${gxN(w)}, so c = ${gxN(w)} − ${m * m} = ${gxN(c3)}
+194	The graph y = ${gxE(F)} cuts the x-axis at two points. Find the coordinates of both points.
+195	(−${s}, 0) and (${s}, 0)
+196	On the x-axis, y = 0.
+197	${a3 === 1 ? '' : a3}x² = ${a3 * s * s}, so x² = ${s * s}
+198	x = −${s} or x = ${s}
+199	For the graph y = x³ + c, when x = 2, y = ${gxN(8 + c4)}. Find the value of c and the value of y when x = −2.
+200	2³ + c = ${gxN(8 + c4)}, so c = ${gxN(c4)}
+203	A ${claim} relation means ${GXTD[ck]}; this diagram is not like that.
+205	Yes, this relation is a function
+206	Not a function
+208	Follow the arrow from ${gxN(p)}: the image of ${gxN(p)} is ${gxN(ip)}.
+209	The arrow pointing to ${gxN(q)} starts from ${gxN(oq)}, so its object is ${gxN(oq)}.
+210	Object
+211	Image
+213	multiplies the input by ${a}, then adds ${b}
+214	multiplies the input by ${a}, then subtracts ${b}
+215	adds ${b} to the input, then multiplies by ${a}
+216	subtracts ${b} from the input, then multiplies by ${a}
+217	Hence f(x) = ${ex}.
+221	Function
+222	The value of ${dep} depends on the value of ${ind}.
+223	Hence ${dep} is the <b>dependent</b> variable and ${ind} is the <b>independent</b> variable.
+225	Remember: x ≠ 0 for a reciprocal function.
+226	Table of values with two unknown values of y
+228	The graph of a ${claim.toLowerCase()} is ${GXSH[ck]}, unlike this graph.
+229	This graph is the graph of a ${ans.toLowerCase()}.
+230	Graph of a function
+232	For a ${claim.toLowerCase()}, ${GXKW[ck]}; this does not match y = ${gxE(F)}.
+234	Yes, the point lies on the graph
+235	No, the point does not lie on the graph
+236	Substitute x = ${gxN(p)} into y = ${gxE(F)}:
+237	y = ${gxN(q)}, which is the same as the y-coordinate of the point.
+238	${gxN(yv)} ≠ ${gxN(q)}, so the point ${gxP(p, q)} does not lie on the graph.
+239	Graph of a function on a Cartesian plane
+240	From x = ${gxN(k)} on the x-axis, draw a vertical line until it touches the graph.
+241	From that point, draw a horizontal line to the y-axis.
+242	Reading: y = ${gxN(v)}.
+243	Graph of a quadratic function
+244	Draw the horizontal line y = ${gxN(v)}.
+245	The line cuts the graph at two points: x = −${s} and x = ${s}.
+246	. The graph is 
+247	 that passes through all the points in the table.
+248	Plot all the points (x, y), then join them with 
+249	a straight line.
+250	a smooth curve.
+251	Table of values to be completed
+252	The graph drawn
+257	A function, because every object has exactly one image
+258	Not a function, because there is an object that has two images
+259	Not a function, because there is an object with no image
+260	Not a function, because there is an image that has two objects
+261	What type of relation is this?
+262	Which statement is <b>true</b> about this relation?
+263	For the function f : x → x², what is the object of ${s * s}?
+264	−${s} and ${s}
+265	${s} only
+266	−${s} only
+267	What type of relation do these ordered pairs represent?
+268	f(x) = ${gxE(F)}. Find f(${k}).
+269	f(x) = ${gxE(F)}. Find f(${gxN(k)}).
+270	What is the output of this function machine?
+271	f(x) = ${gxE(F)} and f(k) = ${gxN(v)}. Find k.
+272	Table of values for y = ${D.e}. What is the missing value of y?
+273	Table of values for y = ${gxE(F)}. What is the missing value of y?
+274	What type of function is this graph?
+275	What type of function is this?
+276	From the graph, what is the value of y when x = ${k}?
+277	From the graph, find the values of x when y = ${gxN(v)}.
+278	x = −${s} and x = ${s}
+279	x = ${s} only
+280	x = −${s} only
+281	x = 0 and x = ${s}
+282	Which equation may represent this graph?
+283	Relations & functions
+284	Values of functions
+285	Types & readings of graphs

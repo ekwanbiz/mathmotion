@@ -1,0 +1,11 @@
+Graf Fungsi	Graphs of Functions
+Masuk.	Input.
+Kenal!	Identify!
+Ada soalan <b>pilih jawapan</b> tentang fungsi, objek dan imej, nilai f(x), jadual nilai dan bentuk graf.	There are <b>multiple-choice</b> questions on functions, objects and images, the values of f(x), tables of values and the shapes of graphs.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Hubungan, objek dan imej, jenis hubungan, tatatanda f(x) dan mesin fungsi	Relations, objects and images, types of relations, the notation f(x) and function machines
+Jadual nilai, skala, plot titik, lukis dan baca graf, bentuk graf	Tables of values, scales, plotting points, drawing and reading graphs, shapes of graphs
+Fungsi	Functions
+Mesin Fungsi	Function Machine
+Lukis Graf	Draw Graphs
+Bentuk Graf	Shapes of Graphs

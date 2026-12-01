@@ -1,0 +1,267 @@
+Lengkapkan jadual nilai bagi y = ${e} di bawah. Kemudian, dengan menggunakan skala 2 cm kepada 1 unit pada paksi-x dan 2 cm kepada ${ys} unit pada paksi-y, lukis graf y = ${e} untuk ${gxN(lo)} ≤ x ≤ ${gxN(hi)}.	Complete the table of values for y = ${e} below. Then, using the scale of 2 cm to 1 unit on the x-axis and 2 cm to ${ys} units on the y-axis, draw the graph y = ${e} for ${gxN(lo)} ≤ x ≤ ${gxN(hi)}.
+Bina jadual nilai bagi y = ${e} dengan melengkapkan jadual di bawah, kemudian plot titik-titik itu dan lukis graf yang licin. Skala: 2 cm kepada 1 unit (paksi-x), 2 cm kepada ${ys} unit (paksi-y).	Construct a table of values for y = ${e} by completing the table below, then plot the points and draw a smooth graph. Scale: 2 cm to 1 unit (x-axis), 2 cm to ${ys} units (y-axis).
+Salin dan lengkapkan jadual di bawah bagi fungsi y = ${e}. Seterusnya, lukis graf fungsi itu pada kertas graf. Guna skala 2 cm kepada 1 unit (paksi-x) dan 2 cm kepada ${ys} unit (paksi-y).	Copy and complete the table below for the function y = ${e}. Hence, draw the graph of the function on graph paper. Use the scale of 2 cm to 1 unit (x-axis) and 2 cm to ${ys} units (y-axis).
+Graf dilukis dengan skala ${cm} cm kepada ${k} unit pada paksi-${ax}. Satu tanda dibuat ${gxN(Lv)} cm dari 0 pada arah positif. Apakah nilai ${ax} pada tanda itu?	A graph is drawn with a scale of ${cm} cm to ${k} units on the ${ax}-axis. A mark is made ${gxN(Lv)} cm from 0 in the positive direction. What is the value of ${ax} at the mark?
+Tambang teksi, T (RM), bagi perjalanan sejauh x km diberi oleh fungsi T(x) = ${rate}x + ${base}. ${N} membayar RM${fare}. Berapakah jarak perjalanan ${N}?	The taxi fare, T (RM), for a journey of x km is given by the function T(x) = ${rate}x + ${base}. ${N} paid RM${fare}. What is the distance of ${N}'s journey?
+${N} melukis paksi-${ax} dengan skala ${cm} cm kepada ${k} unit untuk nilai ${ax} dari ${gxN(lo)} hingga ${gxN(hi)}. Berapakah panjang paksi itu dalam cm?	${N} draws the ${ax}-axis with a scale of ${cm} cm to ${k} units for the values of ${ax} from ${gxN(lo)} to ${gxN(hi)}. What is the length of the axis in cm?
+Satu garis lurus y = ax + c melalui titik (0, ${gxN(c)}) dan (${m}, ${gxN(v)}). Cari persamaan garis itu, seterusnya cari nilai y apabila x = ${gxN(n)}.	A straight line y = ax + c passes through the points (0, ${gxN(c)}) and (${m}, ${gxN(v)}). Find the equation of the line, hence find the value of y when x = ${gxN(n)}.
+Berdasarkan gambar rajah anak panah di bawah, adakah hubungan itu satu kepada satu, satu kepada banyak, banyak kepada satu atau banyak kepada banyak?	Based on the arrow diagram below, is the relation one-to-one, one-to-many, many-to-one or many-to-many?
+Diberi f(x) = px ${b < 0 ? '−' : '+'} ${Math.abs(b)} dengan keadaan p ialah pemalar. Jika f(${m}) = ${gxN(fm)}, cari nilai p. Seterusnya, cari f(−2).	Given f(x) = px ${b < 0 ? '−' : '+'} ${Math.abs(b)} where p is a constant. If f(${m}) = ${gxN(fm)}, find the value of p. Hence, find f(−2).
+Diberi f(x) = ax + b dengan keadaan a dan b ialah pemalar. Jika f(${m}) = ${gxN(fm)} dan f(${n}) = ${gxN(fn)}, cari nilai a dan nilai b.	Given f(x) = ax + b where a and b are constants. If f(${m}) = ${gxN(fm)} and f(${n}) = ${gxN(fn)}, find the value of a and the value of b.
+Imej ${gxN(Q[ramai])} mempunyai lebih daripada satu objek (${gxDan(inn[ramai].map(gxN))}), tetapi setiap objek hanya ada satu imej.	The image ${gxN(Q[ramai])} has more than one object (${gxDan(inn[ramai].map(gxN))}), but every object has only one image.
+Setiap objek dalam rajah di bawah dipetakan kepada imejnya oleh satu peraturan yang sama. Tulis peraturan itu sebagai f(x) = … .	Each object in the diagram below is mapped to its image by the same rule. Write the rule as f(x) = … .
+${N} berkata hubungan dalam rajah di bawah ialah hubungan ${claim}. Adakah ${N} betul? Jika tidak, nyatakan jenis yang betul.	${N} says the relation in the diagram below is a ${claim} relation. Is ${N} correct? If not, state the correct type.
+Pasangan bertertib ${S} mewakili satu hubungan. Nyatakan jenis hubungan itu dan sama ada hubungan itu suatu fungsi.	The ordered pairs ${S} represent a relation. State the type of the relation and whether the relation is a function.
+Pada paksi-${ax}, skala ${cm} cm mewakili ${k} unit. Berapakah jarak (dalam cm) dari 0 ke tanda ${ax} = ${gxN(v)}?	On the ${ax}-axis, a scale of ${cm} cm represents ${k} units. What is the distance (in cm) from 0 to the mark ${ax} = ${gxN(v)}?
+Graf fungsi salingan terdiri daripada <b>dua lengkung berasingan</b> yang tidak menyentuh paksi-x dan paksi-y.	The graph of a reciprocal function consists of <b>two separate curves</b> that do not touch the x-axis and the y-axis.
+${N} hanya mengira ${gxN(a)} × ${gxPar(k)} dan terlupa ${b > 0 ? 'menambah' : 'menolak'} ${Math.abs(b)}.	${N} only calculated ${gxN(a)} × ${gxPar(k)} and forgot to ${b > 0 ? 'add' : 'subtract'} ${Math.abs(b)}.
+Graf y = x² + c melalui titik (${m}, ${gxN(w)}). Cari nilai c, kemudian cari nilai y apabila x = −${n}.	The graph y = x² + c passes through the point (${m}, ${gxN(w)}). Find the value of c, then find the value of y when x = −${n}.
+Maka ${dep} ialah pemboleh ubah <b>bersandar</b> dan ${ind} ialah pemboleh ubah <b>tak bersandar</b>.	Hence ${dep} is the <b>dependent</b> variable and ${ind} is the <b>independent</b> variable.
+Adakah hubungan yang ditunjukkan dalam gambar rajah anak panah di bawah suatu fungsi? Berikan sebab.	Is the relation shown in the arrow diagram below a function? Give a reason.
+Bagi fungsi f(x) = ${gxE(F)}, cari objek yang imejnya sama dengan objek itu sendiri, iaitu f(x) = x.	For the function f(x) = ${gxE(F)}, find the object whose image is the same as the object itself, that is f(x) = x.
+Rajah di bawah menunjukkan graf y = ${eqT}. Daripada graf, cari nilai-nilai x apabila y = ${gxN(v)}.	The diagram below shows the graph y = ${eqT}. From the graph, find the values of x when y = ${gxN(v)}.
+Isi padu air dalam sebuah tangki, <i>V</i> liter, berubah mengikut masa pengisian, <i>m</i> minit.	The volume of water in a tank, <i>V</i> litres, changes with the filling time, <i>m</i> minutes.
+Lengkapkan: Jika ${cm} cm mewakili ${k} unit, maka ${gxN(Math.abs(v))} unit diwakili oleh ___ cm.	Complete: If ${cm} cm represents ${k} units, then ${gxN(Math.abs(v))} units are represented by ___ cm.
+Pada (${m}, ${gxN(v)}): ${m}a ${c < 0 ? '−' : '+'} ${Math.abs(c)} = ${gxN(v)}, maka a = ${gxN(a)}	At (${m}, ${gxN(v)}): ${m}a ${c < 0 ? '−' : '+'} ${Math.abs(c)} = ${gxN(v)}, so a = ${gxN(a)}
+Bagi graf y = x³ + c, apabila x = 2, y = ${gxN(8 + c4)}. Cari nilai c dan nilai y apabila x = −2.	For the graph y = x³ + c, when x = 2, y = ${gxN(8 + c4)}. Find the value of c and the value of y when x = −2.
+Graf y = ax² + c melalui titik (0, ${gxN(c2)}) dan (${m}, ${gxN(v2)}). Cari nilai a dan nilai c.	The graph y = ax² + c passes through the points (0, ${gxN(c2)}) and (${m}, ${gxN(v2)}). Find the value of a and the value of c.
+Diberi f(x) = x² + hx dengan keadaan h ialah pemalar. Jika f(${mm}) = ${gxN(vv)}, cari nilai h.	Given f(x) = x² + hx where h is a constant. If f(${mm}) = ${gxN(vv)}, find the value of h.
+Rajah di bawah menunjukkan hubungan antara set ${A} dan set ${B}. Nyatakan jenis hubungan itu.	The diagram below shows the relation between set ${A} and set ${B}. State the type of the relation.
+Rajah di bawah menunjukkan graf y = ${eqT}. Daripada graf, cari nilai y apabila x = ${gxN(k)}.	The diagram below shows the graph y = ${eqT}. From the graph, find the value of y when x = ${gxN(k)}.
+Daripada graf di bawah, ${N} berkata x = ${s} sahaja apabila y = ${gxN(v)}. Adakah ${N} betul?	From the graph below, ${N} says x = ${s} only when y = ${gxN(v)}. Is ${N} correct?
+Jarak yang dilalui sebuah kereta, <i>d</i> km, bergantung pada masa perjalanan, <i>t</i> jam.	The distance travelled by a car, <i>d</i> km, depends on the time of the journey, <i>t</i> hours.
+Jumlah bayaran, <i>B</i> (RM), bergantung pada bilangan tiket wayang, <i>t</i>, yang dibeli.	The total payment, <i>B</i> (RM), depends on the number of cinema tickets, <i>t</i>, bought.
+Wakilkan hubungan ${S} dengan gambar rajah anak panah, kemudian nyatakan jenis hubungan itu.	Represent the relation ${S} with an arrow diagram, then state the type of the relation.
+Diberi f(x) = ${e}. ${N} berkata objek bagi imej ${gxN(v)} hanyalah ${s}. Adakah ${N} betul?	Given f(x) = ${e}. ${N} says the only object of the image ${gxN(v)} is ${s}. Is ${N} correct?
+Anak panah yang menuju ke ${gxN(q)} bermula dari ${gxN(oq)}, maka objeknya ialah ${gxN(oq)}.	The arrow pointing to ${gxN(q)} starts from ${gxN(oq)}, so its object is ${gxN(oq)}.
+ada imej yang mempunyai lebih daripada satu objek, tetapi setiap objek ada satu imej sahaja	there is an image that has more than one object, but every object has only one image
+Upah harian seorang pekerja, <i>U</i> (RM), bergantung pada bilangan jam bekerja, <i>j</i>.	The daily wage of a worker, <i>U</i> (RM), depends on the number of hours worked, <i>j</i>.
+Lengkapkan: Hubungan dari set ${A} ke set ${B} dalam rajah di bawah ialah hubungan ______.	Complete: The relation from set ${A} to set ${B} in the diagram below is a ______ relation.
+Rajah di bawah menunjukkan sebuah mesin fungsi. Apakah output jika input ialah ${gxN(k)}?	The diagram below shows a function machine. What is the output if the input is ${gxN(k)}?
+Luas sebuah segi empat sama, <i>L</i> cm², bergantung pada panjang sisinya, <i>s</i> cm.	The area of a square, <i>L</i> cm², depends on the length of its side, <i>s</i> cm.
+Fungsi f ditakrifkan oleh f : x → ${e}. Cari objek-objek yang mempunyai imej ${gxN(v)}.	The function f is defined by f : x → ${e}. Find the objects that have the image ${gxN(v)}.
+Graf y = ${gxE(F)} memotong paksi-x pada dua titik. Cari koordinat kedua-dua titik itu.	The graph y = ${gxE(F)} cuts the x-axis at two points. Find the coordinates of both points.
+Objek ${gxN(P[dua])} mempunyai dua imej dan imej ${gxN(Q[ramai])} mempunyai dua objek.	The object ${gxN(P[dua])} has two images and the image ${gxN(Q[ramai])} has two objects.
+Kos pos sebuah bungkusan, <i>K</i> (RM), bergantung pada jisim bungkusan, <i>w</i> kg.	The postage of a parcel, <i>K</i> (RM), depends on the mass of the parcel, <i>w</i> kg.
+Setiap objek mempunyai <b>tepat satu</b> imej, maka hubungan ini ialah <b>fungsi</b>.	Every object has <b>exactly one</b> image, so this relation is a <b>function</b>.
+Semak setiap objek dalam set ${A}. Adakah hubungan dalam rajah di bawah suatu fungsi?	Check each object in set ${A}. Is the relation in the diagram below a function?
+Satu hubungan diwakili oleh set pasangan bertertib ${S}. Nyatakan jenis hubungan itu.	A relation is represented by the set of ordered pairs ${S}. State the type of the relation.
+Jadual di bawah disediakan untuk melukis graf y = ${e}. Tentukan nilai p dan nilai q.	The table below is prepared to draw the graph of y = ${e}. Determine the value of p and the value of q.
+Diberi set pasangan bertertib ${S}. Adakah hubungan ini suatu fungsi? Berikan sebab.	Given the set of ordered pairs ${S}. Is this relation a function? Give a reason.
+Pada (${m}, ${gxN(v2)}): a(${m})² ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)} = ${gxN(v2)}	At (${m}, ${gxN(v2)}): a(${m})² ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)} = ${gxN(v2)}
+Objek ${gxN(P[tiada])} tidak mempunyai imej, maka hubungan ini <b>bukan fungsi</b>.	The object ${gxN(P[tiada])} has no image, so this relation is <b>not a function</b>.
+Diberi f(x) = ${e}. ${N} mendapati f(${gxN(k)}) = ${gxN(a * k)}. Adakah ${N} betul?	Given f(x) = ${e}. ${N} found f(${gxN(k)}) = ${gxN(a * k)}. Is ${N} correct?
+Tulis fungsi bagi mesin di bawah dalam bentuk f(x) = …, kemudian cari f(${gxN(k)}).	Write the function of the machine below in the form f(x) = …, then find f(${gxN(k)}).
+Setiap objek mempunyai tepat satu imej dan setiap imej mempunyai tepat satu objek.	Every object has exactly one image and every image has exactly one object.
+Suhu sejenis cecair, <i>T</i> °C, berubah mengikut masa pemanasan, <i>m</i> minit.	The temperature of a liquid, <i>T</i> °C, changes with the heating time, <i>m</i> minutes.
+Bilangan kalori yang dibakar, <i>E</i>, bergantung pada jarak larian, <i>x</i> km.	The number of calories burned, <i>E</i>, depends on the running distance, <i>x</i> km.
+Kenal pasti jenis hubungan yang ditunjukkan oleh gambar rajah anak panah di bawah.	Identify the type of relation shown by the arrow diagram below.
+Graf fungsi kuadratik ialah lengkung berbentuk <b>∪</b> atau <b>∩</b> (parabola).	The graph of a quadratic function is a <b>∪</b>- or <b>∩</b>-shaped curve (parabola).
+Bagi ${claim.toLowerCase()}, ${GXKW[ck]}; ini tidak sepadan dengan y = ${gxE(F)}.	For a ${claim.toLowerCase()}, ${GXKW[ck]}; this does not match y = ${gxE(F)}.
+${N} berkata hubungan di bawah ialah suatu fungsi. Adakah anda setuju? Jelaskan.	${N} says the relation below is a function. Do you agree? Explain.
+${ctx} ${N} berkata ${dep} ialah pemboleh ubah tak bersandar. Adakah ${N} betul?	${ctx} ${N} says ${dep} is the independent variable. Is ${N} correct?
+${N} tertukar antara pemboleh ubah bersandar dengan pemboleh ubah tak bersandar.	${N} mixed up the dependent variable and the independent variable.
+${N} berkata graf di bawah ialah graf ${claim.toLowerCase()}. Adakah ${N} betul?	${N} says the graph below is the graph of a ${claim.toLowerCase()}. Is ${N} correct?
+Objek ${gxN(P[dua])} mempunyai dua imej, maka hubungan ini <b>bukan fungsi</b>.	The object ${gxN(P[dua])} has two images, so this relation is <b>not a function</b>.
+Ungkapkan fungsi dalam gambar rajah anak panah di bawah dalam bentuk f(x) = … .	Express the function in the arrow diagram below in the form f(x) = … .
+Nyatakan imej bagi ${gxN(p)} dan objek bagi ${gxN(q)} dalam hubungan di bawah.	State the image of ${gxN(p)} and the object of ${gxN(q)} in the relation below.
+${dep} ialah pemboleh ubah bersandar; ${ind} ialah pemboleh ubah tak bersandar	${dep} is the dependent variable; ${ind} is the independent variable
+Diberi y = ${e}. Hitung nilai y yang ditandakan p dan q dalam jadual di bawah.	Given y = ${e}. Calculate the values of y marked p and q in the table below.
+Nilai p dan q dalam jadual di bawah memenuhi persamaan y = ${e}. Cari p dan q.	The values of p and q in the table below satisfy the equation y = ${e}. Find p and q.
+Gunakan graf di bawah untuk mencari nilai y yang sepadan dengan x = ${gxN(k)}.	Use the graph below to find the value of y that corresponds to x = ${gxN(k)}.
+(2) − (1): ${n - m === 1 ? '' : n - m}a = ${gxN(fn - fm)}, maka a = ${gxN(a)}	(2) − (1): ${n - m === 1 ? '' : n - m}a = ${gxN(fn - fm)}, so a = ${gxN(a)}
+Jadual di bawah ialah jadual nilai bagi y = ${e}. Hitung nilai p dan nilai q.	The table below is a table of values for y = ${e}. Calculate the value of p and the value of q.
+${gxN(Math.abs(v))} unit → ${gxN(Math.abs(v))} ÷ ${k} × ${cm} = ${gxN(Lv)} cm	${gxN(Math.abs(v))} units → ${gxN(Math.abs(v))} ÷ ${k} × ${cm} = ${gxN(Lv)} cm
+Titik (${gxN(k)}, h) terletak pada graf di bawah. Baca nilai h daripada graf.	The point (${gxN(k)}, h) lies on the graph below. Read the value of h from the graph.
+Tulis hubungan dalam rajah di bawah menggunakan tatatanda fungsi f : x → … .	Write the relation in the diagram below using the function notation f : x → … .
+Objek ${gxN(P[dua])} mempunyai dua imej, iaitu ${gxDan(out[dua].map(gxN))}.	The object ${gxN(P[dua])} has two images, that is ${gxDan(out[dua].map(gxN))}.
+Berdasarkan gambar rajah anak panah di bawah, nyatakan imej bagi ${gxN(p)}.	Based on the arrow diagram below, state the image of ${gxN(p)}.
+Nombor ${gxN(k)} dimasukkan ke dalam mesin fungsi di bawah. Cari outputnya.	The number ${gxN(k)} is put into the function machine below. Find its output.
+Kenal pasti jenis fungsi bagi graf di bawah. Nyatakan juga bentuk graf itu.	Identify the type of function for the graph below. State also the shape of the graph.
+Adakah titik ${pt} berada pada graf fungsi y = ${e}? Tunjukkan jalan kerja.	Is the point ${pt} on the graph of the function y = ${e}? Show your working.
+Lengkapkan jadual nilai di bawah bagi fungsi y = ${e}. Cari nilai p dan q.	Complete the table of values below for the function y = ${e}. Find the values of p and q.
+Kuasa tertinggi x ialah 2, maka fungsi ini ialah <b>fungsi kuadratik</b>.	The highest power of x is 2, so this function is a <b>quadratic function</b>.
+Berdasarkan graf di bawah, cari nilai-nilai x yang memberi y = ${gxN(v)}.	Based on the graph below, find the values of x that give y = ${gxN(v)}.
+${gxN(yv)} ≠ ${gxN(q)}, maka titik ${gxP(p, q)} tidak terletak pada graf.	${gxN(yv)} ≠ ${gxN(q)}, so the point ${gxP(p, q)} does not lie on the graph.
+Dari x = ${gxN(k)} pada paksi-x, lukis garis tegak hingga menyentuh graf.	From x = ${gxN(k)} on the x-axis, draw a vertical line until it touches the graph.
+Mesin fungsi f(x) = ${e} menghasilkan output ${gxN(v)}. Apakah inputnya?	The function machine f(x) = ${e} produces the output ${gxN(v)}. What is its input?
+${ctx} Nyatakan pemboleh ubah bersandar dan pemboleh ubah tak bersandar.	${ctx} State the dependent variable and the independent variable.
+Rajah di bawah menunjukkan graf suatu fungsi. Nyatakan jenis fungsi itu.	The diagram below shows the graph of a function. State the type of the function.
+${N} berkata titik ${pt} terletak pada graf y = ${e}. Adakah ${N} betul?	${N} says the point ${pt} lies on the graph y = ${e}. Is ${N} correct?
+Cari nilai p dan q dalam jadual nilai bagi persamaan y = ${e} di bawah.	Find the values of p and q in the table of values for the equation y = ${e} below.
+Kuasa tertinggi x ialah 1, maka fungsi ini ialah <b>fungsi linear</b>.	The highest power of x is 1, so this function is a <b>linear function</b>.
+Antara persamaan ${list}, yang manakah mungkin mewakili graf di bawah?	Among the equations ${list}, which one may represent the graph below?
+${N} berkata y = ${e} ialah ${claim.toLowerCase()}. Adakah ${N} betul?	${N} says y = ${e} is a ${claim.toLowerCase()}. Is ${N} correct?
+${N} terlepas pandang titik persilangan kedua di sebelah kiri paksi-y.	${N} overlooked the second intersection point on the left of the y-axis.
+Graf ${claim.toLowerCase()} ialah ${GXSH[ck]}, bukan seperti graf ini.	The graph of a ${claim.toLowerCase()} is ${GXSH[ck]}, unlike this graph.
+Kuasa tertinggi x ialah 3, maka fungsi ini ialah <b>fungsi kubik</b>.	The highest power of x is 3, so this function is a <b>cubic function</b>.
+Dua lengkung berasingan dalam sukuan I dan III, tidak menyentuh paksi	Two separate curves in quadrants I and III, not touching the axes
+Dua lengkung berasingan dalam sukuan II dan IV, tidak menyentuh paksi	Two separate curves in quadrants II and IV, not touching the axes
+Diberi fungsi f : x → ${e}. Cari objek yang mempunyai imej ${gxN(v)}.	Given the function f : x → ${e}. Find the object that has the image ${gxN(v)}.
+(−${s})² = ${s * s} juga, jadi −${s} juga ialah objek bagi ${gxN(v)}.	(−${s})² = ${s * s} as well, so −${s} is also an object of ${gxN(v)}.
+Ikut anak panah dari ${gxN(p)}: imej bagi ${gxN(p)} ialah ${gxN(ip)}.	Follow the arrow from ${gxN(p)}: the image of ${gxN(p)} is ${gxN(ip)}.
+Adakah y = ${e} suatu fungsi linear, kuadratik, kubik atau salingan?	Is y = ${e} a linear, quadratic, cubic or reciprocal function?
+${gxN(Lv)} cm → ${gxN(Lv)} ÷ ${cm} × ${k} = ${gxN(Math.abs(v))} unit	${gxN(Lv)} cm → ${gxN(Lv)} ÷ ${cm} × ${k} = ${gxN(Math.abs(v))} units
+Graf fungsi y = ${eL} melalui titik P(${gxN(h)}, t). Hitung nilai t.	The graph of the function y = ${eL} passes through the point P(${gxN(h)}, t). Calculate the value of t.
+Tentukan sama ada hubungan di bawah ialah fungsi atau bukan fungsi.	Determine whether the relation below is a function or not a function.
+Imej bagi ${gxN(p)} = ${gxN(ip)}; objek bagi ${gxN(q)} = ${gxN(oq)}	Image of ${gxN(p)} = ${gxN(ip)}; object of ${gxN(q)} = ${gxN(oq)}
+ada objek dengan beberapa imej dan ada imej dengan beberapa objek	there is an object with several images and an image with several objects
+Fungsi f ditakrifkan oleh f(x) = ${e}. Apakah nilai f(${gxN(k)})?	The function f is defined by f(x) = ${e}. What is the value of f(${gxN(k)})?
+${m}² + c = ${gxN(w)}, maka c = ${gxN(w)} − ${m * m} = ${gxN(c3)}	${m}² + c = ${gxN(w)}, so c = ${gxN(w)} − ${m * m} = ${gxN(c3)}
+Lengkapkan: Dalam rajah di bawah, ${gxN(q)} ialah imej bagi ___.	Complete: In the diagram below, ${gxN(q)} is the image of ___.
+Mesin fungsi di bawah ${desc}. Cari output bagi input ${gxN(k)}.	The function machine below ${desc}. Find the output for the input ${gxN(k)}.
+Berdasarkan graf di bawah, apakah nilai y apabila x = ${gxN(k)}?	Based on the graph below, what is the value of y when x = ${gxN(k)}?
+Titik (${gxN(h)}, k) terletak pada graf y = ${eL}. Cari nilai k.	The point (${gxN(h)}, k) lies on the graph y = ${eL}. Find the value of k.
+Titik (k, ${gxN(v)}) terletak pada graf y = ${eL}. Cari nilai k.	The point (k, ${gxN(v)}) lies on the graph y = ${eL}. Find the value of k.
+Titik (${gxN(m)}, k) terletak pada graf y = ${eQ}. Cari nilai k.	The point (${gxN(m)}, k) lies on the graph y = ${eQ}. Find the value of k.
+Hubungan ${claim} bermaksud ${GXTD[ck]}; rajah ini tidak begitu.	A ${claim} relation means ${GXTD[ck]}; this diagram is not like that.
+${a - 1 === 1 ? '' : a - 1}x = ${gxN(-bf)}, maka x = ${gxN(x0)}	${a - 1 === 1 ? '' : a - 1}x = ${gxN(-bf)}, so x = ${gxN(x0)}
+Garis itu memotong graf pada dua titik: x = −${s} dan x = ${s}.	The line cuts the graph at two points: x = −${s} and x = ${s}.
+Julat nilai = ${gxN(hi)} − ${gxPar(lo)} = ${gxN(hi - lo)} unit	Range of values = ${gxN(hi)} − ${gxPar(lo)} = ${gxN(hi - lo)} units
+Rajah di bawah menunjukkan fungsi f. Cari nilai f(${gxN(p)}).	The diagram below shows the function f. Find the value of f(${gxN(p)}).
+Lengkapkan tatatanda fungsi bagi rajah di bawah: f : x → ____	Complete the function notation for the diagram below: f : x → ____
+Diberi f(x) = ${e}. Cari nilai-nilai x jika f(x) = ${gxN(v)}.	Given f(x) = ${e}. Find the values of x if f(x) = ${gxN(v)}.
+Jadual nilai bagi y = ${gxE(F)}. Apakah nilai y yang hilang?	Table of values for y = ${gxE(F)}. What is the missing value of y?
+${a3 === 1 ? '' : a3}x² = ${a3 * s * s}, maka x² = ${s * s}	${a3 === 1 ? '' : a3}x² = ${a3 * s * s}, so x² = ${s * s}
+Daripada (1): b = ${gxN(fm)} − ${gxPar(m * a)} = ${gxN(b)}	From (1): b = ${gxN(fm)} − ${gxPar(m * a)} = ${gxN(b)}
+Tentukan sama ada titik ${pt} terletak pada graf y = ${e}.	Determine whether the point ${pt} lies on the graph y = ${e}.
+menolak ${b} daripada input, kemudian mendarab dengan ${a}	subtracts ${b} from the input, then multiplies by ${a}
+Pernyataan manakah yang <b>betul</b> tentang hubungan ini?	Which statement is <b>true</b> about this relation?
+setiap objek ada satu imej dan setiap imej ada satu objek	every object has one image and every image has one object
+${m === 1 ? '' : m}p = ${gxN(fm - b)}, maka p = ${gxN(a)}	${m === 1 ? '' : m}p = ${gxN(fm - b)}, so p = ${gxN(a)}
+menambah ${b} kepada input, kemudian mendarab dengan ${a}	adds ${b} to the input, then multiplies by ${a}
+Jadual nilai bagi y = ${D.e}. Apakah nilai y yang hilang?	Table of values for y = ${D.e}. What is the missing value of y?
+Setiap objek didarab dengan ${c} untuk mendapat imejnya.	Each object is multiplied by ${c} to get its image.
+Panjang = ${gxN(hi - lo)} ÷ ${k} × ${cm} = ${gxN(Lt)} cm	Length = ${gxN(hi - lo)} ÷ ${k} × ${cm} = ${gxN(Lt)} cm
+Pada (0, ${gxN(c2)}): y = a(0)² + c, maka c = ${gxN(c2)}	At (0, ${gxN(c2)}): y = a(0)² + c, so c = ${gxN(c2)}
+Daripada graf, cari nilai-nilai x apabila y = ${gxN(v)}.	From the graph, find the values of x when y = ${gxN(v)}.
+Diberi f(x) = ${e}. Cari nilai x jika f(x) = ${gxN(v)}.	Given f(x) = ${e}. Find the value of x if f(x) = ${gxN(v)}.
+Cari imej bagi ${gxN(k)} di bawah fungsi f : x → ${e}.	Find the image of ${gxN(k)} under the function f : x → ${e}.
+Lengkapkan: Jika f(x) = ${e}, maka f(${gxN(k)}) = ___.	Complete: If f(x) = ${e}, then f(${gxN(k)}) = ___.
+Bukan fungsi, kerana ada objek yang mempunyai dua imej	Not a function, because there is an object that has two images
+Bukan fungsi, kerana ada imej yang mempunyai dua objek	Not a function, because there is an image that has two objects
+Diberi fungsi f : x → ${e}. Cari imej bagi ${gxN(k)}.	Given the function f : x → ${e}. Find the image of ${gxN(k)}.
+Lengkung berbentuk S yang menurun dari kiri ke kanan	An S-shaped curve falling from left to right
+Graf fungsi kubik ialah lengkung berbentuk <b>S</b>.	The graph of a cubic function is an <b>S</b>-shaped curve.
+Jika f(x) = ${e} dan f(k) = ${gxN(v)}, cari nilai k.	If f(x) = ${e} and f(k) = ${gxN(v)}, find the value of k.
+Plot semua titik (x, y), kemudian sambungkan dengan 	Plot all the points (x, y), then join them with 
+Lengkung berbentuk S yang menaik dari kiri ke kanan	An S-shaped curve rising from left to right
+Bagi fungsi f : x → x², apakah objek bagi ${s * s}?	For the function f : x → x², what is the object of ${s * s}?
+Pasangan bertertib ini mewakili hubungan jenis apa?	What type of relation do these ordered pairs represent?
+Setiap objek ditambah ${c} untuk mendapat imejnya.	${c} is added to each object to get its image.
+Setiap objek dikuasaduakan untuk mendapat imejnya.	Each object is squared to get its image.
+Dalam rajah di bawah, apakah objek bagi ${gxN(q)}?	In the diagram below, what is the object of ${gxN(q)}?
+Hitung nilai f(${gxN(k)}) bagi fungsi f(x) = ${e}.	Calculate the value of f(${gxN(k)}) for the function f(x) = ${e}.
+mendarab input dengan ${a}, kemudian menambah ${b}	multiplies the input by ${a}, then adds ${b}
+ada objek yang mempunyai lebih daripada satu imej	there is an object that has more than one image
+Setiap objek ditolak ${c} untuk mendapat imejnya.	${c} is subtracted from each object to get its image.
+Kenal pasti jenis fungsi y = ${e}. Berikan sebab.	Identify the type of the function y = ${e}. Give a reason.
+Semak sama ada graf y = ${e} melalui titik ${pt}.	Check whether the graph y = ${e} passes through the point ${pt}.
+mendarab input dengan ${a}, kemudian menolak ${b}	multiplies the input by ${a}, then subtracts ${b}
+y = ${gxN(q)}, sama dengan koordinat-y titik itu.	y = ${gxN(q)}, which is the same as the y-coordinate of the point.
+Persamaan manakah yang mungkin mewakili graf ini?	Which equation may represent this graph?
+), maka fungsi ini ialah <b>fungsi salingan</b>.	), so this function is a <b>reciprocal function</b>.
+Lengkung berbentuk ∩ (parabola terbuka ke bawah)	A ∩-shaped curve (parabola opening downwards)
+${ctx} Yang manakah pemboleh ubah tak bersandar?	${ctx} Which is the independent variable?
+${m * m}a = ${gxN(v2 - c2)}, maka a = ${gxN(a2)}	${m * m}a = ${gxN(v2 - c2)}, so a = ${gxN(a2)}
+Dari titik itu, lukis garis mendatar ke paksi-y.	From that point, draw a horizontal line to the y-axis.
+Lengkung berbentuk ∪ (parabola terbuka ke atas)	A ∪-shaped curve (parabola opening upwards)
+Jadual nilai dengan dua nilai y tidak diketahui	Table of values with two unknown values of y
+Fungsi, kerana setiap objek ada tepat satu imej	A function, because every object has exactly one image
+Daripada graf, apakah nilai y apabila x = ${k}?	From the graph, what is the value of y when x = ${k}?
+Gantikan x = ${gxN(p)} ke dalam y = ${gxE(F)}:	Substitute x = ${gxN(p)} into y = ${gxE(F)}:
+Bukan fungsi, kerana ada objek yang tiada imej	Not a function, because there is an object with no image
+f(x) = ${gxE(F)} dan f(k) = ${gxN(v)}. Cari k.	f(x) = ${gxE(F)} and f(k) = ${gxN(v)}. Find k.
+Graf fungsi linear ialah <b>garis lurus</b>.	The graph of a linear function is a <b>straight line</b>.
+Objek ${gxN(P[tiada])} tidak mempunyai imej.	The object ${gxN(P[tiada])} has no image.
+Diberi f(x) = ${e}. Cari nilai f(${gxN(k)}).	Given f(x) = ${e}. Find the value of f(${gxN(k)}).
+2³ + c = ${gxN(8 + c4)}, maka c = ${gxN(c4)}	2³ + c = ${gxN(8 + c4)}, so c = ${gxN(c4)}
+${ctx} Kenal pasti pemboleh ubah bersandar.	${ctx} Identify the dependent variable.
+Nilai ${dep} bergantung pada nilai ${ind}.	The value of ${dep} depends on the value of ${ind}.
+Graf ini ialah graf ${ans.toLowerCase()}.	This graph is the graph of a ${ans.toLowerCase()}.
+Tidak, titik itu tidak terletak pada graf	No, the point does not lie on the graph
+Bersandar: ${dep}; tak bersandar: ${ind}	Dependent: ${dep}; independent: ${ind}
+Tidak setuju, hubungan ini bukan fungsi	Disagree, this relation is not a function
+ yang melalui semua titik dalam jadual.	 that passes through all the points in the table.
+Hitung f(${gxN(k)}) jika f(x) = ${e}.	Calculate f(${gxN(k)}) if f(x) = ${e}.
+Nyatakan jenis fungsi bagi y = ${e}.	State the type of function for y = ${e}.
+f(x) = ${gxE(F)}. Cari f(${gxN(k)}).	f(x) = ${gxE(F)}. Find f(${gxN(k)}).
+Lukis garis mendatar y = ${gxN(v)}.	Draw the horizontal line y = ${gxN(v)}.
+Pada (0, ${gxN(c)}): c = ${gxN(c)}	At (0, ${gxN(c)}): c = ${gxN(c)}
+Ingat: x ≠ 0 bagi fungsi salingan.	Remember: x ≠ 0 for a reciprocal function.
+Apakah jenis fungsi bagi graf ini?	What type of function is this graph?
+Setuju, hubungan ini ialah fungsi	Agree, this relation is a function
+Apakah bentuk graf bagi y = ${e}?	What is the shape of the graph of y = ${e}?
+Perihalkan bentuk graf di bawah.	Describe the shape of the graph below.
+Ya, titik itu terletak pada graf	Yes, the point lies on the graph
+Mesin itu memberi f(x) = ${ex}.	The machine gives f(x) = ${ex}.
+Jadual nilai untuk dilengkapkan	Table of values to be completed
+f(x) = ${gxE(F)}. Cari f(${k}).	f(x) = ${gxE(F)}. Find f(${k}).
+Apakah output mesin fungsi ini?	What is the output of this function machine?
+Ya, hubungan ini ialah fungsi	Yes, this relation is a function
+Graf fungsi pada satah Cartes	Graph of a function on a Cartesian plane
+x berada pada penyebut (y = 	x is in the denominator (y = 
+lengkung berbentuk ∪ atau ∩	a ∪- or ∩-shaped curve
+Apakah jenis hubungan ini?	What type of relation is this?
+kuasa tertinggi x ialah 1	the highest power of x is 1
+kuasa tertinggi x ialah 2	the highest power of x is 2
+kuasa tertinggi x ialah 3	the highest power of x is 3
+Persamaan: y = ${gxE(F)}	Equation: y = ${gxE(F)}
+(−${s}, 0) dan (${s}, 0)	(−${s}, 0) and (${s}, 0)
+Apakah jenis fungsi ini?	What type of function is this?
+Gambar rajah anak panah	Arrow diagram
+dua lengkung berasingan	two separate curves
+Tidak, ${N} tidak betul	No, ${N} is not correct
+x = −${s} atau x = ${s}	x = −${s} or x = ${s}
+Set pasangan bertertib	Set of ordered pairs
+x berada pada penyebut	x is in the denominator
+Bacaan: y = ${gxN(v)}.	Reading: y = ${gxN(v)}.
+x = −${s} dan x = ${s}	x = −${s} and x = ${s}
+Graf fungsi kuadratik	Graph of a quadratic function
+banyak kepada banyak	many-to-many
+lengkung berbentuk S	an S-shaped curve
+bilangan jam bekerja	number of hours worked
+${k} unit → ${cm} cm	${k} units → ${cm} cm
+${cm} cm → ${k} unit	${cm} cm → ${k} units
+Pada paksi-x, y = 0.	On the x-axis, y = 0.
+Jenis & bacaan graf	Types & readings of graphs
+satu kepada banyak	one-to-many
+banyak kepada satu	many-to-one
+Maka f(x) = ${ex}.	Hence f(x) = ${ex}.
+x = 0 dan x = ${s}	x = 0 and x = ${s}
+Graf suatu fungsi	Graph of a function
+Graf yang dilukis	The graph drawn
+Hubungan & fungsi	Relations & functions
+Fungsi kuadratik	Quadratic function
+Persamaan fungsi	Function equation
+satu kepada satu	one-to-one
+x = −${s} sahaja	x = −${s} only
+Fungsi salingan	Reciprocal function
+masa perjalanan	time of the journey
+jisim bungkusan	mass of the parcel
+lengkung licin.	a smooth curve.
+x = ${s} sahaja	x = ${s} only
+bilangan tiket	number of tickets
+masa pengisian	filling time
+masa pemanasan	heating time
+Ya, ${N} betul	Yes, ${N} is correct
+−${s} dan ${s}	−${s} and ${s}
+Fungsi linear	Linear function
+. Graf ialah 	. The graph is 
+Fungsi kubik	Cubic function
+Jadual nilai	Table of values
+Mesin fungsi	Function machine
+panjang sisi	length of side
+jarak larian	running distance
+Bukan fungsi	Not a function
+garis lurus.	a straight line.
+−${s} sahaja	−${s} only
+Nilai fungsi	Values of functions
+Garis lurus	A straight line
+Graf fungsi	Graph of function
+garis lurus	a straight line
+${s} sahaja	${s} only
+Fungsi	Function
+ dan 	 and 
+Objek	Object
+Imej	Image
