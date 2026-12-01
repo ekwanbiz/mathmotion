@@ -9,3 +9,10 @@ B = sys.argv[1]
 rd = lambda f: [l.rstrip('\n').split('\t') for l in open(f, encoding='utf-8') if l.strip()] if os.path.exists(f) else []
 P = rd(os.path.join(HERE, f'soalan_{B}_en.tsv')); RAW = rd(os.path.join(HERE, f'soalan_{B}_en_raw.tsv'))
 terjemah(f'{B}/soalan.js', f'{B}/soalan_en.js', P, RAW, f'alat/en/soalan_en.py {B}')
+# Penggantian regex selepas terjemahan (cth. kunci fungsi 'kos' -> 'cos') dalam soalan_<bab>_en_post.tsv jika ada.
+import re
+POST = rd(os.path.join(HERE, f'soalan_{B}_en_post.tsv'))
+if POST:
+    p = f'{B}/soalan_en.js'; s = open(p, encoding='utf-8').read()
+    for a, b in POST: s = re.sub(a, b, s)
+    open(p, 'w', encoding='utf-8').write(s); print('post', len(POST))

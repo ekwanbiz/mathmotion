@@ -1,0 +1,123 @@
+Suatu graf fungsi ${f} berbentuk y = a ${f} bx + c (a > 0, b > 0) berkala ${K}° dengan julat nilai y dari ${fmt(m)} hingga ${fmt(M)}. Tulis persamaan graf itu.	A graph of the ${f} function of the form y = a ${f} bx + c (a > 0, b > 0) has a period of ${K}° with y-values ranging from ${fmt(m)} to ${fmt(M)}. Write the equation of the graph.
+Graf y = a ${f} bx + c (a > 0, b > 0) mempunyai nilai maksimum ${fmt(M)}, nilai minimum ${fmt(m)} dan kala ${K}°. Cari nilai a, b dan c.	The graph of y = a ${f} bx + c (a > 0, b > 0) has a maximum value of ${fmt(M)}, a minimum value of ${fmt(m)} and a period of ${K}°. Find the values of a, b and c.
+Sudut θ memuaskan ${syarat} dan ${g} θ = ${v}. Lukis segi tiga rujukan dan tentukan nilai dua nisbah trigonometri yang lain bagi θ.	Angle θ satisfies ${syarat} and ${g} θ = ${v}. Draw the reference triangle and determine the values of the other two trigonometric ratios of θ.
+${obj} diberi oleh ${e}, dengan t dalam ${u}. Cari (i) ketinggian maksimum dan minimum, (ii) kala, (iii) ketinggian apabila t = 1.	${obj} is given by ${e}, with t in ${u}. Find (i) the maximum and minimum heights, (ii) the period, (iii) the height when t = 1.
+Tulis persamaan y = a ${f} bx + c (a > 0, b > 0) yang mempunyai kala ${K}°, nilai maksimum ${fmt(M)} dan nilai minimum ${fmt(m)}.	Write the equation y = a ${f} bx + c (a > 0, b > 0) which has a period of ${K}°, a maximum value of ${fmt(M)} and a minimum value of ${fmt(m)}.
+Model ${e} (t dalam ${u}) mewakili ${obj.toLowerCase()}. Tentukan ketinggian maksimum, minimum, kala dan nilai h ketika t = 1.	The model ${e} (t in ${u}) represents ${obj.toLowerCase()}. Determine the maximum height, minimum height, period and the value of h when t = 1.
+${obj} berubah mengikut ${e} (t dalam ${u}). Hitung nilai maksimum dan minimum h, kala bagi fungsi itu, dan h apabila t = 1.	${obj} changes according to ${e} (t in ${u}). Calculate the maximum and minimum values of h, the period of the function, and h when t = 1.
+Dalam Sukuan ${TFROM[q]}, ${['', 'semua nisbah positif', 'hanya sin positif', 'hanya tan positif', 'hanya kos positif'][q]}.	In Quadrant ${TFROM[q]}, ${['', 'all ratios are positive', 'only sin is positive', 'only tan is positive', 'only cos is positive'][q]}.
+${N} menyelesaikan ${f} θ = ${v} (0° ≤ θ ≤ 360°) dan hanya memperoleh satu jawapan. Adakah jawapan ${N} lengkap?	${N} solves ${f} θ = ${v} (0° ≤ θ ≤ 360°) and only obtains one answer. Is ${N}'s answer complete?
+Diberi ${g} θ = ${v} dengan ${syarat}. Tanpa kalkulator, cari nilai dua nisbah trigonometri yang lain bagi θ.	Given ${g} θ = ${v} with ${syarat}. Without a calculator, find the values of the other two trigonometric ratios of θ.
+Jika ${g} θ = ${v} dan ${syarat}, ungkapkan dua nisbah trigonometri yang lain bagi θ dalam bentuk pecahan.	If ${g} θ = ${v} and ${syarat}, express the other two trigonometric ratios of θ in the form of fractions.
+${N} berkata sudut rujukan bagi ${t}° ialah ${tfRef(t) === 45 ? t : 90 - tfRef(t)}°. Adakah ${N} betul?	${N} says the reference angle of ${t}° is ${tfRef(t) === 45 ? t : 90 - tfRef(t)}°. Is ${N} correct?
+Graf dalam rajah ialah graf y = a ${f} bx + c dengan a > 0. Nyatakan amplitud, kala dan persamaan graf.	The graph in the diagram is the graph of y = a ${f} bx + c with a > 0. State the amplitude, period and equation of the graph.
+Sisi OP pada bulatan unit diputar ${t}° lawan arah jam dari paksi-x positif. Nyatakan sukuan bagi P.	Side OP of a unit circle is rotated ${t}° anticlockwise from the positive x-axis. State the quadrant of P.
+Maksimum ${fmt(a + c)}, minimum ${fmt(-a + c)} → a = (${fmt(a + c)} − (${fmt(-a + c)})) ÷ 2 = ${a}	Maximum ${fmt(a + c)}, minimum ${fmt(-a + c)} → a = (${fmt(a + c)} − (${fmt(-a + c)})) ÷ 2 = ${a}
+Rajah menunjukkan graf y = a ${f} bx + c bagi 0° ≤ x ≤ 360°, dengan a > 0. Cari nilai a, b dan c.	The diagram shows the graph of y = a ${f} bx + c for 0° ≤ x ≤ 360°, with a > 0. Find the values of a, b and c.
+(i) maksimum ${a + c} m, minimum ${c - a} m; (ii) kala ${tfN(K)} ${u}; (iii) h = ${tfN(h1, 2)} m	(i) maximum ${a + c} m, minimum ${c - a} m; (ii) period ${tfN(K)} ${u}; (iii) h = ${tfN(h1, 2)} m
+Sudut ${t}° dilukis pada bulatan unit. Berapakah sudut tirus di antara sisi OP dengan paksi-x?	The angle ${t}° is drawn on a unit circle. What is the acute angle between side OP and the x-axis?
+Dengan menggunakan sudut rujukan dan kalkulator, hitung ${f} ${t}° (4 tempat perpuluhan).	Using the reference angle and a calculator, calculate ${f} ${t}° (4 decimal places).
+Tanda dalam Sukuan ${TFROM[Q]}: sin ${sS || '+'}, kos ${sC || '+'}, tan ${sT || '+'}.	Signs in Quadrant ${TFROM[Q]}: sin ${sS || '+'}, kos ${sC || '+'}, tan ${sT || '+'}.
+Berdasarkan graf y = a ${f} bx + c (a > 0) dalam rajah, tentukan persamaan graf itu.	Based on the graph of y = a ${f} bx + c (a > 0) in the diagram, determine the equation of the graph.
+${N} berkata ${f} ${t}° bernilai ${pos ? 'negatif' : 'positif'}. Adakah ${N} betul?	${N} says ${f} ${t}° is ${pos ? 'negative' : 'positive'}. Is ${N} correct?
+Bagi 0° ≤ θ ≤ 360°, cari dalam kedua-dua sukuan yang mempunyai tanda yang sama.	For 0° ≤ θ ≤ 360°, look in both quadrants that have the same sign.
+${N} berkata sudut ${t}° terletak dalam Sukuan ${TFROM[w]}. Adakah ${N} betul?	${N} says the angle ${t}° lies in Quadrant ${TFROM[w]}. Is ${N} correct?
+Tanpa kalkulator, tentukan sama ada ${f} ${t}° bernilai positif atau negatif.	Without a calculator, determine whether ${f} ${t}° is positive or negative.
+Cari semua sudut θ dengan keadaan 0° ≤ θ ≤ 360° yang memuaskan ${f} θ = ${v}.	Find all angles θ such that 0° ≤ θ ≤ 360° which satisfy ${f} θ = ${v}.
+Sudut θ dalam Sukuan ${TFROM[q]} mempunyai sudut rujukan ${a}°. Nilai θ ialah	Angle θ in Quadrant ${TFROM[q]} has a reference angle of ${a}°. The value of θ is
+${N} berkata kala bagi graf ${e} ialah ${kala * 4}°. Adakah ${N} betul?	${N} says the period of the graph ${e} is ${kala * 4}°. Is ${N} correct?
+${f} ${neg ? 'negatif' : 'positif'} dalam Sukuan ${qs[0]} dan ${qs[1]}.	${f} is ${neg ? 'negative' : 'positive'} in Quadrants ${qs[0]} and ${qs[1]}.
+${N} berkata nilai maksimum bagi ${e} ialah ${A}. Adakah ${N} betul?	${N} says the maximum value of ${e} is ${A}. Is ${N} correct?
+Nilaikan ${f} ${t}°. Beri jawapan betul kepada 4 tempat perpuluhan.	Evaluate ${f} ${t}°. Give the answer correct to 4 decimal places.
+Segi tiga rujukan bersisi ${p}, ${q}, ${h} (${p}² + ${q}² = ${h}²).	Reference triangle with sides ${p}, ${q}, ${h} (${p}² + ${q}² = ${h}²).
+Maksimum = ${a} + ${c} = ${a + c}; minimum = ${c} − ${a} = ${c - a}	Maximum = ${a} + ${c} = ${a + c}; minimum = ${c} − ${a} = ${c - a}
+Dengan menggunakan sudut rujukan, tentukan nilai tepat ${f} ${t}°.	Using the reference angle, determine the exact value of ${f} ${t}°.
+Satu kitaran lengkap dalam ${kala}° → b = 360° ÷ ${kala}° = ${b}	One complete cycle in ${kala}° → b = 360° ÷ ${kala}° = ${b}
+Diberi ${f} θ = ${v} dan 0° ≤ θ ≤ 360°. Cari nilai-nilai θ.	Given ${f} θ = ${v} and 0° ≤ θ ≤ 360°. Find the values of θ.
+Tanpa menggunakan kalkulator, cari nilai tepat ${f} ${t}°.	Without using a calculator, find the exact value of ${f} ${t}°.
+Graf ${e} dilakar. Nyatakan nilai maksimum dan minimumnya.	The graph ${e} is sketched. State its maximum and minimum values.
+Ketinggian sebuah kabin roda Ferris, h meter, dari tanah	The height of a Ferris wheel cabin, h metres, from the ground
+Cari nilai ${f} ${t}° betul kepada 4 tempat perpuluhan.	Find the value of ${f} ${t}° correct to 4 decimal places.
+Titik (${x}°, k) terletak pada graf ${e}. Cari nilai k.	The point (${x}°, k) lies on the graph ${e}. Find the value of k.
+Sudut yang ditunjukkan pada bulatan unit terletak dalam	The angle shown on the unit circle lies in
+Bagi fungsi ${e}, tentukan amplitud dan kala graf itu.	For the function ${e}, determine the amplitude and period of the graph.
+Hanya ${set.find(x => x !== 'sin' || q === 2)} positif	Only ${set.find(x => x !== 'sin' || q === 2)} positive
+Dalam Sukuan ${TFROM[q]}, nisbah manakah yang positif?	In Quadrant ${TFROM[q]}, which ratios are positive?
+Ingat: Semua – Sin – Tan – Kos (Sukuan I hingga IV).	Remember: All – Sin – Tan – Cos (Quadrants I to IV).
+${t}° dalam Sukuan ${TFROM[tfSuk(t)]}; ${tfRefW(t)}.	${t}° is in Quadrant ${TFROM[tfSuk(t)]}; ${tfRefW(t)}.
+Ketinggian hujung bilah kipas, h meter, dari lantai	The height of the tip of a fan blade, h metres, from the floor
+Graf ${e} dilukis. Berapakah amplitud dan kalanya?	The graph ${e} is drawn. What are its amplitude and period?
+Sudut rujukan diukur dari paksi-x, bukan paksi-y.	The reference angle is measured from the x-axis, not the y-axis.
+Cari nilai maksimum dan nilai minimum bagi ${e}.	Find the maximum value and the minimum value of ${e}.
+Tentukan nilai maksimum dan minimum fungsi ${e}.	Determine the maximum and minimum values of the function ${e}.
+Bandingkan sudut itu dengan 90°, 180° dan 270°.	Compare the angle with 90°, 180° and 270°.
+Nyatakan sudut rujukan α bagi sudut θ = ${t}°.	State the reference angle α of the angle θ = ${t}°.
+Kala = 360° ÷ ${b === .5 ? '½' : b} = ${kala}°	Period = 360° ÷ ${b === .5 ? '½' : b} = ${kala}°
+Ketinggian air pasang, h meter, di sebuah jeti	The height of the tide, h metres, at a jetty
+Adakah nilai ${f} ${t}° positif atau negatif?	Is the value of ${f} ${t}° positive or negative?
+Kala = 360° dibahagi dengan b, bukan didarab.	Period = 360° divided by b, not multiplied.
+Selesaikan ${f} θ = ${v} bagi 0° ≤ θ ≤ 360°.	Solve ${f} θ = ${v} for 0° ≤ θ ≤ 360°.
+Diberi ${e}. Cari nilai y apabila x = ${x}°.	Given ${e}. Find the value of y when x = ${x}°.
+Sudut rujukan: ${f} α = ${base} → α = ${a}°.	Reference angle: ${f} α = ${base} → α = ${a}°.
+Nyatakan tanda bagi ${f} ${t}°. Beri sebab.	State the sign of ${f} ${t}°. Give a reason.
+Ketinggian sebuah buai, h meter, dari tanah	The height of a swing, h metres, from the ground
+Dalam sukuan manakah sudut ${t}° terletak?	In which quadrant does the angle ${t}° lie?
+Nyatakan amplitud dan kala bagi graf ${e}.	State the amplitude and period of the graph ${e}.
+Maksimum = |a| + c; jangan lupa anjakan c.	Maximum = |a| + c; do not forget the shift c.
+Persamaan bagi graf yang ditunjukkan ialah	The equation of the graph shown is
+Salah satu penyelesaian pada bulatan unit	One of the solutions on the unit circle
+Maksimum = ${fmt(M)}, minimum = ${fmt(m)}	Maximum = ${fmt(M)}, minimum = ${fmt(m)}
+Maksimum = ${A} + (${fmt(c)}) = ${fmt(M)}	Maximum = ${A} + (${fmt(c)}) = ${fmt(M)}
+Minimum = −${A} + (${fmt(c)}) = ${fmt(m)}	Minimum = −${A} + (${fmt(c)}) = ${fmt(m)}
+Hitung nilai y bagi ${e} pada x = ${x}°.	Calculate the value of y for ${e} at x = ${x}°.
+Selesaikan ${f} θ = ${v}, 0° ≤ θ ≤ 360°.	Solve ${f} θ = ${v}, 0° ≤ θ ≤ 360°.
+${t}° dalam Sukuan ${TFROM[tfSuk(t)]}.	${t}° is in Quadrant ${TFROM[tfSuk(t)]}.
+Tentukan sukuan bagi sudut θ = ${t}°.	Determine the quadrant of the angle θ = ${t}°.
+Nyatakan nilai tepat bagi ${f} ${t}°.	State the exact value of ${f} ${t}°.
+Amplitud = |a| = ${A}, c = ${fmt(c)}	Amplitude = |a| = ${A}, c = ${fmt(c)}
+Kala = 360° ÷ ${b}° = ${tfN(K)} ${u}	Period = 360° ÷ ${b}° = ${tfN(K)} ${u}
+θ = ${sol[0]}° atau θ = ${sol[1]}°	θ = ${sol[0]}° or θ = ${sol[1]}°
+Amplitud = ${A}, kala = ${kala}°	Amplitude = ${A}, period = ${kala}°
+${t}° dalam Sukuan ${TFROM[q]}.	${t}° is in Quadrant ${TFROM[q]}.
+Cari sudut rujukan bagi ${t}°.	Find the reference angle of ${t}°.
+Sudut rujukan bagi ${t}° ialah	The reference angle of ${t}° is
+Amplitud bagi graf ${e} ialah	The amplitude of the graph ${e} is
+Nilai tepat ${f} ${t}° ialah	The exact value of ${f} ${t}° is
+θ dalam Sukuan ${TFROM[Q]}.	θ is in Quadrant ${TFROM[Q]}.
+Tanda bagi ${f} ${t}° ialah	The sign of ${f} ${t}° is
+Sudut ${t}° terletak dalam	The angle ${t}° lies in
+Amplitud = ${a}, c = ${c}	Amplitude = ${a}, c = ${c}
+Sukuan ${TFROM[tfSuk(t)]}	Quadrant ${TFROM[tfSuk(t)]}
+Kala bagi graf ${e} ialah	The period of the graph ${e} is
+Graf fungsi trigonometri	Graph of a trigonometric function
+Sudut pada bulatan unit	Angle on a unit circle
+Amplitud = |a| = ${A}	Amplitude = |a| = ${A}
+semua nisbah positif	all ratios are positive
+Nilai sin, kos, tan	Values of sin, cos, tan
+Sukuan ${TFROM[q]}	Quadrant ${TFROM[q]}
+hanya sin positif	only sin is positive
+hanya tan positif	only tan is positive
+hanya kos positif	only cos is positive
+Hanya sin positif	Only sin positive
+Hanya kos positif	Only cos positive
+Hanya tan positif	Only tan positive
+Graf fungsi trigo	Graphs of trigonometric functions
+tidak tertakrif	undefined
+Tidak tertakrif	Undefined
+Sukuan & tanda	Quadrants & signs
+Semua positif	All positive
+Sudut rujukan	Reference angle
+Graf y = a 	Graph y = a 
+Sukuan ${k}	Quadrant ${k}
+Sukuan III	Quadrant III
+Sukuan II	Quadrant II
+Sukuan IV	Quadrant IV
+Sukuan I	Quadrant I
+negatif	negative
+positif	positive
+Positif	Positive
+Negatif	Negative
+minit	minutes
+Sifar	Zero
+saat	seconds
+jam	hours
