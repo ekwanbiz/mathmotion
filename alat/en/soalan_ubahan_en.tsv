@@ -1,0 +1,76 @@
+${Y} berubah secara langsung dengan ${num.map(t => ubW(t.L, t.n)).join(' dan ')} dan secara songsang dengan ${den.map(t => ubW(t.L, t.n)).join(' dan ')}	${Y} varies directly as ${num.map(t => ubW(t.L, t.n)).join(' and ')} and inversely as ${den.map(t => ubW(t.L, t.n)).join(' and ')}
+${Y} berubah secara langsung dengan ${num.map(t => ubW(t.L, t.n)).join(' dan ')}	${Y} varies directly as ${num.map(t => ubW(t.L, t.n)).join(' and ')}
+${Y} berubah secara songsang dengan ${den.map(t => ubW(t.L, t.n)).join(' dan ')}	${Y} varies inversely as ${den.map(t => ubW(t.L, t.n)).join(' and ')}
+kuasa dua 	the square of 
+kuasa tiga 	the cube of 
+punca kuasa dua 	the square root of 
+punca kuasa tiga 	the cube root of 
+Diberi ${d.ayat}. Tuliskan hubungan itu dengan simbol ∝ dan dalam bentuk persamaan.	Given ${d.ayat}. Write the relation using the symbol ∝ and in the form of an equation.
+Ungkapkan pernyataan berikut menggunakan simbol ubahan dan pemalar k: “${d.ayat}”.	Express the following statement using the variation symbol and the constant k: “${d.ayat}”.
+Tulis persamaan yang menghubungkan pemboleh ubah bagi pernyataan “${d.ayat}”. Gunakan k sebagai pemalar.	Write the equation that relates the variables for the statement “${d.ayat}”. Use k as the constant.
+Hubungan ${d.prop} diberikan. Huraikan hubungan ini dalam ayat dan tulis persamaannya.	The relation ${d.prop} is given. Describe this relation in words and write its equation.
+Diberi ${d.ayat}. Apabila ${d.c1}, ${d.Y} = ${d.y1}. Ungkapkan ${d.Y} dalam sebutan ${d.vars}.	Given ${d.ayat}. When ${d.c1}, ${d.Y} = ${d.y1}. Express ${d.Y} in terms of ${d.vars}.
+Diberi ${d.prop} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Cari nilai pemalar k dan tulis persamaan yang menghubungkan pemboleh ubah itu.	Given ${d.prop} and ${d.Y} = ${d.y1} when ${d.c1}. Find the value of the constant k and write the equation that relates the variables.
+Diberi ${d.prop}. Jika ${d.Y} = ${d.y1} apabila ${d.c1}, cari nilai k.	Given ${d.prop}. If ${d.Y} = ${d.y1} when ${d.c1}, find the value of k.
+Diberi ${d.ayat}. Diketahui ${d.Y} = ${d.y1} apabila ${d.c1}. Bentukkan persamaan ${d.Y} dalam sebutan ${d.vars}.	Given ${d.ayat}. It is known that ${d.Y} = ${d.y1} when ${d.c1}. Form an equation of ${d.Y} in terms of ${d.vars}.
+Diberi ${d.ayat} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Hitung nilai ${d.Y} apabila ${d.c2}.	Given ${d.ayat} and ${d.Y} = ${d.y1} when ${d.c1}. Calculate the value of ${d.Y} when ${d.c2}.
+Diketahui ${d.ayat}. Jika ${d.Y} = ${d.y1} apabila ${d.c1}, cari nilai ${d.Y} apabila ${d.c2}.	It is known that ${d.ayat}. If ${d.Y} = ${d.y1} when ${d.c1}, find the value of ${d.Y} when ${d.c2}.
+Diberi ${d.prop} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Cari ${d.Y} apabila ${d.c2}.	Given ${d.prop} and ${d.Y} = ${d.y1} when ${d.c1}. Find ${d.Y} when ${d.c2}.
+Diberi ${d.prop}, dengan ${d.Y} = ${d.y1} apabila ${d.c1}. ${N} berkata ${d.Y} = ${d.wrong} apabila ${d.c2}. Adakah ${N} betul?	Given ${d.prop}, with ${d.Y} = ${d.y1} when ${d.c1}. ${N} says ${d.Y} = ${d.wrong} when ${d.c2}. Is ${N} correct?
+${N} tidak mencari nilai pemalar k dahulu.	${N} did not find the value of the constant k first.
+Lengkapkan: ${d.prop}; ${d.Y} = ${d.y1} apabila ${d.c1}. Maka apabila ${d.c2}, ${d.Y} = ___	Complete: ${d.prop}; ${d.Y} = ${d.y1} when ${d.c1}. Hence when ${d.c2}, ${d.Y} = ___
+Diberi ${d.ayat} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Cari nilai ${d.X} apabila ${d.c2}${d.pos}.	Given ${d.ayat} and ${d.Y} = ${d.y1} when ${d.c1}. Find the value of ${d.X} when ${d.c2}${d.pos}.
+Diketahui ${d.ayat}. Jika ${d.Y} = ${d.y1} apabila ${d.c1}, hitung nilai ${d.X} apabila ${d.c2}${d.pos}.	It is known that ${d.ayat}. If ${d.Y} = ${d.y1} when ${d.c1}, calculate the value of ${d.X} when ${d.c2}${d.pos}.
+Diberi ${d.prop} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Tentukan nilai ${d.X} yang menjadikan ${d.c2}${d.pos}.	Given ${d.prop} and ${d.Y} = ${d.y1} when ${d.c1}. Determine the value of ${d.X} that gives ${d.c2}${d.pos}.
+Hubungan ${d.prop} mempunyai ${d.Y} = ${d.y1} apabila ${d.c1}. Berapakah nilai ${d.X} apabila ${d.c2}${d.pos}?	The relation ${d.prop} has ${d.Y} = ${d.y1} when ${d.c1}. What is the value of ${d.X} when ${d.c2}${d.pos}?
+Jadual di bawah menunjukkan nilai ${d.X} dan ${d.Y}. Tentukan sama ada ${d.Y} berubah secara langsung atau secara songsang dengan ${d.wx}. Seterusnya, tulis persamaannya.	The table below shows the values of ${d.X} and ${d.Y}. Determine whether ${d.Y} varies directly or inversely as ${d.wx}. Hence, write its equation.
+Berdasarkan jadual di bawah, tunjukkan bahawa ${d.Y} berubah secara ${d.jenis} dengan ${d.wx}. Cari nilai pemalar k.	Based on the table below, show that ${d.Y} varies ${d.jenis} as ${d.wx}. Find the value of the constant k.
+Jadual di bawah memberikan beberapa pasangan nilai ${d.X} dan ${d.Y}. Nyatakan hubungan antara ${d.Y} dan ${d.wx}, dan tulis persamaannya.	The table below gives several pairs of values of ${d.X} and ${d.Y}. State the relation between ${d.Y} and ${d.wx}, and write its equation.
+“${rel.ayat}” ditulis ${rel.prop}.	“${rel.ayat}” is written as ${rel.prop}.
+Gantikan ∝ dengan “= k ×”: ${rel.eq()}, k ialah pemalar.	Replace ∝ with “= k ×”: ${rel.eq()}, k is a constant.
+Maka ${rel.eq(g.k)}	Hence ${rel.eq(g.k)}
+Apabila ${d.c2}: ${rel.Y} = ${ubSubs(rel.T, g.v2, g.k)} = ${g.y2}	When ${d.c2}: ${rel.Y} = ${ubSubs(rel.T, g.v2, g.k)} = ${g.y2}
+Darab ${Y} dengan ${ubPw(X, n)}: ${chk}	Multiply ${Y} by ${ubPw(X, n)}: ${chk}
+Bahagi ${Y} dengan ${ubPw(X, n)}: ${chk}	Divide ${Y} by ${ubPw(X, n)}: ${chk}
+Nilai ${inv ? Y + ubPw(X, n) : fr(Y, ubPw(X, n))} sentiasa ${k}, maka ${rel.prop}.	The value of ${inv ? Y + ubPw(X, n) : fr(Y, ubPw(X, n))} is always ${k}, hence ${rel.prop}.
+Jisim, J g, seutas dawai berubah secara langsung dengan panjangnya, p cm.	The mass, J g, of a wire varies directly as its length, p cm.
+jisim dawai	the mass of the wire
+Jarak, d m, yang dilalui oleh sebiji bola yang jatuh bebas berubah secara langsung dengan kuasa dua masa, t saat.	The distance, d m, travelled by a ball in free fall varies directly as the square of the time, t seconds.
+saat	s
+jarak yang dilalui	the distance travelled
+Harga, H sen, sekeping biskut bulat berubah secara langsung dengan kuasa dua jejarinya, j cm.	The price, H sen, of a round biscuit varies directly as the square of its radius, j cm.
+harga biskut	the price of the biscuit
+Tempoh ayunan, T saat, sebuah bandul berubah secara langsung dengan punca kuasa dua panjangnya, L cm.	The period of oscillation, T seconds, of a pendulum varies directly as the square root of its length, L cm.
+tempoh ayunan	the period of oscillation
+Isi padu, V cm³, sebuah kubus ais berubah secara langsung dengan kuasa tiga panjang sisinya, s cm.	The volume, V cm³, of an ice cube varies directly as the cube of the length of its side, s cm.
+isi padu kubus	the volume of the cube
+hari	days
+Masa, t hari, untuk menyiapkan sebuah rumah berubah secara songsang dengan bilangan pekerja, n.	The time, t days, to complete a house varies inversely as the number of workers, n.
+orang	people
+masa yang diperlukan	the time needed
+jam	hours
+Masa, t jam, bagi suatu perjalanan berubah secara songsang dengan laju purata, v km/j.	The time, t hours, for a journey varies inversely as the average speed, v km/h.
+masa perjalanan	the travel time
+unit	units
+Keamatan cahaya, I unit, daripada sebuah lampu berubah secara songsang dengan kuasa dua jarak, d m, dari lampu itu.	The light intensity, I units, from a lamp varies inversely as the square of the distance, d m, from the lamp.
+keamatan cahaya	the light intensity
+biji	pieces
+Bilangan gula-gula, B biji, yang diterima setiap murid berubah secara songsang dengan bilangan murid, m.	The number of sweets, B pieces, received by each pupil varies inversely as the number of pupils, m.
+bilangan gula-gula setiap murid	the number of sweets for each pupil
+Jumlah upah, RM U, berubah secara langsung dengan bilangan pekerja, p, dan bilangan hari bekerja, h.	The total wage, RM U, varies directly as the number of workers, p, and the number of working days, h.
+jumlah upah	the total wage
+Isi padu, V cm³, sebuah tin berubah secara langsung dengan kuasa dua jejari, j cm, dan tinggi, t cm.	The volume, V cm³, of a tin varies directly as the square of its radius, j cm, and its height, t cm.
+isi padu tin	the volume of the tin
+Masa, t jam, berubah secara langsung dengan jarak, s km, dan secara songsang dengan laju, v km/j.	The time, t hours, varies directly as the distance, s km, and inversely as the speed, v km/h.
+masa yang diambil	the time taken
+Daya, F N, berubah secara langsung dengan jisim, m kg, dan secara songsang dengan kuasa dua jarak, d m.	The force, F N, varies directly as the mass, m kg, and inversely as the square of the distance, d m.
+daya	the force
+km/j	km/h
+${c.intro} Diberi ${c.Y} = ${g.y1} apabila ${cond(g.v1)}. Hitung ${c.ask} apabila ${cond(g.v2)}.	${c.intro} Given ${c.Y} = ${g.y1} when ${cond(g.v1)}. Calculate ${c.ask} when ${cond(g.v2)}.
+Diberi ${rel.ayat}. Hubungan yang betul ialah	Given ${rel.ayat}. The correct relation is
+Diberi ${rel.prop} dan ${rel.Y} = ${g.y1} apabila ${ubVals(rel.T, g.v1)}. Cari nilai k.	Given ${rel.prop} and ${rel.Y} = ${g.y1} when ${ubVals(rel.T, g.v1)}. Find the value of k.
+Diberi ${rel.prop} dan ${rel.Y} = ${g.y1} apabila ${ubVals(rel.T, g.v1)}. Cari ${rel.Y} apabila ${ubVals(rel.T, g.v2)}.	Given ${rel.prop} and ${rel.Y} = ${g.y1} when ${ubVals(rel.T, g.v1)}. Find ${rel.Y} when ${ubVals(rel.T, g.v2)}.
+Ubahan langsung	Direct variation
+Ubahan songsang	Inverse variation
+Ubahan bergabung	Combined variation
+ dan 	 and 

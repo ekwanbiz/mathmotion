@@ -1,15 +1,15 @@
-"""Jana skrip nota English: python3 alat/en/nota_en.py <N>   (contoh 6)
-Baca alat/nota/bina_bab<N>_t3.py + alat/en/nota_bab<N>_t3_en.tsv, tulis alat/nota/bina_bab<N>_t3_en.py, kemudian jalankannya.
+"""Jana skrip nota English: python3 alat/en/nota_en.py <N> [t3|t4|t5]   (contoh: 6, atau 1 t5)
+Baca alat/nota/bina_bab<N>_<T>.py + alat/en/nota_bab<N>_<T>_en.tsv, tulis alat/nota/bina_bab<N>_t3_en.py, kemudian jalankannya.
 Label kicker huruf besar (CONTOH, DEFINISI...) dan label pen/note ditukar automatik."""
 import sys, os, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
 from py_en import segs, unesc
-N = sys.argv[1]
-src_p = os.path.join(ROOT, 'alat', 'nota', f'bina_bab{N}_t3.py'); out_p = src_p.replace('.py', '_en.py')
+N = sys.argv[1]; T = sys.argv[2] if len(sys.argv) > 2 else 't3'
+src_p = os.path.join(ROOT, 'alat', 'nota', f'bina_bab{N}_{T}.py'); out_p = src_p.replace('.py', '_en.py')
 src = open(src_p).read()
 P = {}
-for l in open(os.path.join(HERE, f'nota_bab{N}_t3_en.tsv'), encoding='utf-8'):
+for l in open(os.path.join(HERE, f'nota_bab{N}_{T}_en.tsv'), encoding='utf-8'):
     l = l.rstrip('\n')
     if l and not l.startswith('#'):
         x, y = l.split('\t', 1); P[unesc(x)] = unesc(y)
