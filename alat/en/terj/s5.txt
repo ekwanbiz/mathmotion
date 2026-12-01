@@ -1,0 +1,353 @@
+1	Use π = 
+2	Use π = 3.142 and give the answer correct to two decimal places.
+3	= ${raw} ≈ ${r} ${u} (2 decimal places)
+4	 and 
+7	Centre
+8	Radius
+9	The fixed point in the middle of a circle is the <b>centre</b>.
+10	All points on the circumference are equidistant from the centre.
+11	Diameter
+12	A straight line from the centre to a point on the circumference is a <b>radius</b>.
+13	A chord that passes through the centre of the circle is a <b>diameter</b>.
+14	Diameter = 2 × radius.
+15	Chord
+16	A straight line that joins two points on the circumference is a <b>chord</b>.
+17	This chord does not pass through the centre, so it is not a diameter.
+18	Minor arc
+19	Major arc
+20	Part of the circumference is an <b>arc</b>.
+21	This arc is shorter than half of the circumference: <b>minor arc</b>.
+22	This arc is longer than half of the circumference: <b>major arc</b>.
+23	Minor sector
+24	Minor segment
+25	The region enclosed by two radii and an arc is a <b>sector</b>.
+26	This sector is smaller than half of the circle: <b>minor sector</b>.
+27	Major sector
+28	This sector is larger than half of the circle: <b>major sector</b>.
+29	The region enclosed by a chord and an arc is a <b>segment</b>.
+30	This segment is smaller than half of the circle: <b>minor segment</b>.
+31	Major segment
+32	This segment is larger than half of the circle: <b>major segment</b>.
+33	Circumference
+34	The boundary (perimeter) of a circle is the <b>circumference</b>.
+35	Circle with one labelled point
+42	Circle with one labelled part
+43	Circle with centre O and some straight lines
+44	Sector of a circle
+45	Circle with centre O and a chord
+46	Name the part of the circle labelled ${lab} in the diagram below.
+47	The diagram below shows a circle. What is the name of the part ${lab} marked?
+48	Identify the part ${lab} on the circle below.
+49	${N} says the part ${lab} in the diagram below is the ${claim.toLowerCase()}. Is ${N} correct? If not, state the correct name.
+50	The part ${lab} is the ${ans.toLowerCase()}, not the ${claim.toLowerCase()}.
+51	Complete: The part ${lab} in the diagram below is the ______.
+52	What is the term for ${def}?
+53	What is ${def} called?
+54	Complete: ${vcap(def)} is called ______.
+55	Name the part of the circle defined as ${def}.
+56	The radius of a circle is ${bn(j)} cm. Find the diameter of the circle.
+57	Find the diameter of a circle with a radius of ${bn(j)} cm.
+58	A circular wall clock has a radius of ${bn(j)} cm. What is the diameter of the clock?
+59	The radius of a circle is ${bn(j)} cm. ${N} says its diameter is ${bn(j / 2)} cm. Is ${N} correct?
+60	${N} halved the radius; it should be diameter = 2 × radius.
+61	Complete: If the radius of a circle = ${bn(j)} cm, then its diameter = ___ cm.
+62	The diameter of a circle is ${bn(dd)} cm. Find the radius of the circle.
+63	Find the radius of a circle with a diameter of ${bn(dd)} cm.
+64	A circular plate has a diameter of ${bn(dd)} cm. What is the radius of the plate?
+65	The diameter of a circle is ${bn(dd)} cm. ${N} says its radius is ${bn(dd * 2)} cm. Is ${N} correct?
+66	${N} doubled the diameter; it should be radius = diameter ÷ 2.
+67	Complete: If the diameter of a circle = ${bn(dd)} cm, then its radius = ___ cm.
+68	State whether the following statement is true or false: "${s}"
+69	True
+70	False
+71	True or false? ${s}
+72	${N} says, "${s}" Is ${N} correct?
+73	Yes, ${N} is correct
+74	No, ${N} is not correct
+75	The diagram below shows a circle with centre O. Name the ${what} in the diagram.
+76	Based on the diagram below, which straight line is the ${what}?
+77	Among the lines ${list} in the diagram below, which one is the ${what}?
+78	O is the centre of the circle below. ${N} says the line ${claim} is the ${what}. Is ${N} correct?
+79	The angle at the centre of the minor sector ${A}O${B} is ${th}°. Find the angle at the centre of the major sector ${A}O${B}.
+80	The minor arc ${A}${B} subtends an angle of ${th}° at the centre O. What is the angle subtended by the major arc ${A}${B} at the centre O?
+81	Complete: If the angle at the centre of the minor sector is ${th}°, then the angle at the centre of the major sector is ___°.
+82	${N} says if the angle at the centre of the minor sector is ${th}°, then the angle at the centre of the major sector is ${180 - th}°. Is ${N} correct?
+83	The total angle at the centre is 360°, not 180°.
+84	The angle at the centre of the major sector of a circle is ${360 - th}°. Find the angle at the centre of the minor sector.
+85	Angle of minor sector + angle of major sector = 360°.
+86	Angle of minor sector = 360° − ${360 - th}° = ${th}°.
+87	The longest chord in a circle is ${2 * j} cm. Find the radius of the circle.
+88	The longest chord is the diameter.
+89	Radius = ${2 * j} ÷ 2 = ${j} cm.
+90	The diameter of a small circle is equal to the radius of a large circle. The diameter of the large circle is ${4 * j} cm. Find the radius of the small circle.
+91	Radius of large circle = ${4 * j} ÷ 2 = ${2 * j} cm.
+92	So the diameter of the small circle = ${2 * j} cm.
+93	Radius of small circle = ${2 * j} ÷ 2 = ${j} cm.
+94	${n} coins of the same size are arranged in a row touching one another. The length of the row of coins is ${2 * n * j} mm. Find the radius of each coin.
+95	Length of row = ${n} × diameter.
+96	Diameter = ${2 * n * j} ÷ ${n} = ${2 * j} mm.
+97	Radius = ${2 * j} ÷ 2 = ${j} mm.
+98	The sum of the radius and the diameter of a circle is ${3 * j} cm. Find the diameter of the circle.
+99	Diameter = 2 × radius, so radius + diameter = 3 × radius.
+100	Radius = ${3 * j} ÷ 3 = ${j} cm.
+101	Diameter = 2 × ${j} = ${2 * j} cm.
+102	Points A and B lie on the circumference of a circle with centre O such that AOB is a straight line. Given OA = ${j} cm. ${N} says the length of AB is ${j} cm. Is ${N} correct?
+103	AOB is a straight line through the centre, so AB is a diameter = 2 × OA = ${2 * j} cm.
+104	O is the centre of the circle and O${M} is perpendicular to the chord ${A}${B}. Given ${A}${B} = ${ab} cm, find the length of ${A}${M}.
+105	In the diagram below, the line O${M} from the centre O is perpendicular to the chord ${A}${B}. If the length of ${A}${B} is ${ab} cm, what is the length of ${M}${B}?
+106	O${M} is perpendicular to the chord ${A}${B} and ${A}${M} = ${am} cm. Find the length of the chord ${A}${B}.
+107	A line from the centre that is perpendicular to the chord bisects the chord.
+108	O${M} is perpendicular to the chord ${A}${B} of length ${ab} cm. ${N} says ${A}${M} = ${ab} cm. Is ${N} correct?
+109	${M} is the midpoint of ${A}${B}, so ${A}${M} is half of ${A}${B}.
+110	Complete: Since O${M} is perpendicular to ${A}${B}, ${A}${M} = ${M}${B}. If ${A}${B} = ${ab} cm, then ${A}${M} = ___ cm.
+111	A straight rod ${A}${B} of length ${ab} cm is fixed across a circular hoop with centre O. A string from O is tied perpendicular to the rod at point ${M}. Find the distance ${A}${M}.
+112	In the diagram below, AB = CD = ${ab} cm. The distance of the chord AB from the centre O is ${d} cm. What is the distance of the chord CD from O?
+113	The chords AB and CD in a circle with centre O are equal in length. Given OM = ${d} cm where OM is perpendicular to AB. Find the length of ON, that is the distance of CD from O.
+114	In the diagram below, OM = ON = ${d} cm. Given AB = ${ab} cm, find the length of CD.
+115	Chords that are equidistant from the centre of the circle are equal in length.
+116	So CD = AB = ${ab} cm.
+117	The chords AB and CD are each ${d} cm from the centre O. ${N} says CD is longer than AB. Is ${N} correct?
+118	Not correct. CD = AB because both are equidistant from the centre
+119	Complete: If AB = CD = ${ab} cm and OM = ${d} cm, then ON = ___ cm.
+120	A circle with centre O has a radius of ${j} cm. The chord ${A}${B} is ${d} cm from O. Find the length of ${A}${B}.
+121	In the diagram below, O is the centre of the circle, O${M} is perpendicular to ${A}${B}, O${A} = ${j} cm and O${M} = ${d} cm. Calculate the length of the chord ${A}${B}.
+122	A round table has a radius of ${j} cm. A straight line is drawn from edge to edge of the table as a chord at a distance of ${d} cm from the centre of the table. What is the length of the line?
+123	The radius of a circle is ${j} cm and the distance of the chord ${A}${B} from the centre is ${d} cm. ${N} found ${A}${B} = ${h} cm. Is ${N} correct?
+124	${N} only calculated ${A}${M} = ${h} cm; the length of ${A}${B} = 2 × ${A}${M}.
+125	Given O${A} = ${j} cm and O${M} = ${d} cm where O${M} is perpendicular to the chord ${A}${B}. Find the length of ${A}${M}, hence the length of ${A}${B}.
+126	A chord ${A}${B} of length ${ab} cm lies in a circle with centre O and radius ${j} cm. Find the distance of the chord from O.
+127	In the diagram below, O${M} is perpendicular to the chord ${A}${B}. Given ${A}${B} = ${ab} cm and the radius of the circle = ${j} cm. Calculate the length of O${M}.
+128	A wheel with a radius of ${j} cm has a straight bar ${ab} cm long with both ends touching the rim of the wheel. What is the distance of the bar from the centre of the wheel?
+129	The chord ${A}${B} = ${ab} cm in a circle with a radius of ${j} cm. ${N} calculated O${M} with ${rt(`${j}² − ${ab}²`)}. Is ${N}'s method correct?
+130	${N} needs to use half of the chord, ${A}${M} = ${h} cm, not ${ab} cm.
+131	A chord ${A}${B} of length ${ab} cm is ${d} cm from the centre of the circle O. Find the radius of the circle.
+132	In the diagram below, O${M} is perpendicular to ${A}${B}, ${A}${B} = ${ab} cm and O${M} = ${d} cm. Calculate the length of O${A}.
+133	A round plate is broken. On a broken piece, a pupil measures a chord ${ab} cm long. The distance of the chord from the centre of the plate is ${d} cm. What is the diameter of the plate?
+134	Half of the chord = ${ab} ÷ 2 = ${h} cm.
+135	Radius = ${rt(`${h}² + ${d}²`)} = ${rt(h * h + d * d)} = ${j} cm.
+136	A chord ${ab} cm long is ${d} cm from the centre of a circle. ${N} calculated the radius with ${rt(`${ab}² + ${d}²`)}. Is ${N}'s method correct?
+137	Radius = ${j} cm
+138	${N} needs to use half of the chord, that is ${h} cm.
+139	The chords AB and CD are parallel in a circle with centre O and radius ${j} cm. AB = ${ab} cm and CD = ${cd} cm. Both chords are on ${same ? 'the same side' : 'opposite sides'} of the centre O. Find the distance between the two chords.
+140	In the diagram below, the chord AB is parallel to the chord CD. The radius of the circle is ${j} cm, AB = ${ab} cm and CD = ${cd} cm. Calculate the distance MN between the two chords.
+141	Two parallel wooden bars, ${ab} cm and ${cd} cm long, are fixed on a round window with a radius of ${j} cm. Both bars are on ${same ? 'the same side' : 'opposite sides'} of the centre of the window. What is the distance between the two bars?
+142	In the diagram below, the diameter CD is perpendicular to the chord AB at M. The radius of the circle is ${j} cm and AB = ${ab} cm. Find the length of MD.
+143	The diameter CD of a circle with centre O is perpendicular to the chord AB at M. Given the radius = ${j} cm and AB = ${ab} cm. Calculate the length of CM.
+144	A circular water tunnel has a radius of ${j} m. The water surface in the tunnel forms a chord ${ab} m wide below the centre. What is the greatest depth of the water?
+145	Half of the width of the water surface = ${ab} ÷ 2 = ${ab / 2} m.
+146	Distance of the water surface from the centre = ${rt(`${j}² − ${ab / 2}²`)} = ${d} m.
+147	Depth = ${j} − ${d} = ${j - d} m.
+148	Calculate the circumference of a circle ${gvb}. ${pt}
+149	Find the circumference of a circle that has ${gv}. ${pt}
+150	A circular ${obj} has ${gv}. What is the circumference of the ${obj}? ${pt}
+151	${N} calculated the circumference of a circle ${gvb} using the formula πr². Is ${N}'s method correct? If not, find the correct circumference. ${pt}
+152	πr² is the formula for area. The formula for circumference is 2πr or πd.
+153	Complete: The circumference of a circle ${gvb} = ___ ${u}. ${pt}
+154	A piece of wire is bent exactly into a circle ${gvb}. What is the length of the wire? ${pt}
+155	Calculate the area of a circle ${gvb}. ${pt}
+156	Find the area of a circle that has ${gv}. ${pt}
+157	A circular ${obj} has ${gv}. Calculate the surface area of the ${obj}. ${pt}
+158	${N} calculated the area of a circle ${gvb} using the formula 2πr. Is ${N}'s method correct? If not, find the correct area. ${pt}
+159	2πr is the formula for circumference. The formula for area is πr².
+160	Complete: The area of a circle ${gvb} = ___ ${u}². ${pt}
+161	A circular metal plate has ${gv}. What is the area of the metal plate? ${pt}
+162	The circumference of a circle is ${L} ${u}. Find the radius of the circle. ${pt}
+163	A rattan hoop has a circumference of ${L} ${u}. What is the radius of the hoop? ${pt}
+164	The circumference of a circle is ${L} ${u}. Find the diameter of the circle. ${pt}
+165	Circumference = πd.
+166	The circumference of a circle is ${L} ${u}. ${N} says the radius of the circle is ${bn(2 * j)} ${u}. Is ${N} correct? ${pt}
+167	${bn(2 * j)} ${u} is the diameter; radius = diameter ÷ 2.
+168	The area of a circle is ${A} ${u}². Find the radius of the circle. ${pt}
+169	A circular pond has a surface area of ${A} ${u}². What is the radius of the pond? ${pt}
+170	The area of a circle is ${A} ${u}². Find the diameter of the circle. ${pt}
+171	Diameter = 2 × ${bn(j)} = ${bn(2 * j)} ${u}
+172	The area of a circle is ${A} ${u}². ${N} says its radius is ${bn(j * j)} ${u}. Is ${N} correct? ${pt}
+173	${N} forgot to find the square root: r² = ${bn(j * j)}, so r = ${bn(j)}.
+174	The diagram below shows the sector ${A}O${B} with a radius of ${j} cm and ∠${A}O${B} = ${th}°. Find the length of the arc ${A}${B}. ${pt}
+175	Calculate the length of arc of a circle with a radius of ${j} cm that subtends an angle of ${th}° at the centre. ${pt}
+176	The minute hand of a wall clock is ${j} cm long. The hand rotates through ${th}°. What is the length of the arc travelled by the tip of the hand? ${pt}
+177	${N} calculated the length of arc of a sector with a radius of ${j} cm and an angle of ${th}° using the formula ${fr(`${th}°`, '360°')} × πr². Is ${N}'s method correct? If not, find the correct length of arc. ${pt}
+178	That formula is for the area of a sector. Length of arc = 
+179	Complete: Length of arc = ${fr(`${th}°`, '360°')} × 2 × π × ${j} = ___ cm. ${pt}
+180	The diagram below shows the sector ${A}O${B} with a radius of ${j} cm and ∠${A}O${B} = ${th}°. Find the area of the sector ${A}O${B}. ${pt}
+181	Calculate the area of a sector of a circle with a radius of ${j} cm if the angle at the centre of the sector is ${th}°. ${pt}
+182	A round cake has a radius of ${j} cm. A sector-shaped slice with an angle of ${th}° is cut. Calculate the area of the top surface of the slice. ${pt}
+183	${N} calculated the area of a sector with a radius of ${j} cm and an angle of ${th}° using the formula ${fr(`${th}°`, '360°')} × 2πr. Is ${N}'s method correct? If not, find the correct area. ${pt}
+184	That formula is for the length of arc. Area of sector = 
+185	Complete: Area of sector = ${fr(`${th}°`, '360°')} × π × ${j}² = ___ cm². ${pt}
+186	The length of arc ${A}${B} of a circle with centre O and a radius of ${j} cm is ${L} cm. Find ∠${A}O${B}. ${pt}
+187	An arc ${L} cm long subtends an angle θ at the centre of a circle with a radius of ${j} cm. Calculate the value of θ. ${pt}
+188	The tip of a minute hand ${j} cm long moves ${L} cm along an arc. What is the angle turned by the hand? ${pt}
+189	The area of the sector ${A}O${B} is ${S} cm² and its radius is ${j} cm. Find ∠${A}O${B}. ${pt}
+190	A sector of a circle with a radius of ${j} cm has an area of ${S} cm². Calculate the angle at the centre of the sector. ${pt}
+191	A sector-shaped slice of pizza is cut from a pizza with a radius of ${j} cm. The area of the slice is ${S} cm². What is the angle at the centre of the slice of pizza? ${pt}
+192	The length of the minor arc of a circle is ${L} cm and its angle at the centre is ${th}°. Find the radius of the circle. ${pt}
+193	A pendulum swings through an angle of ${th}°. Its tip travels along an arc ${L} cm long. What is the length of the pendulum? ${pt}
+194	A sector with an angle of ${th}° has an arc length of ${L} cm. Find the diameter of the circle. ${pt}
+195	Diameter = 2 × ${j} = ${2 * j} cm
+196	The diameter of a bicycle wheel is ${D} cm. Calculate the distance, in m, travelled by the bicycle when its wheel rotates ${n} times. Use π = ${fr(22, 7)}.
+197	A road measuring wheel with a diameter of ${D} cm rotates ${n} times along a road. What is the length of the road, in metres? Use π = ${fr(22, 7)}.
+198	The wheel of a wheelbarrow has a diameter of ${D} cm. How many complete rotations does the wheel make to travel ${bn(m)} m? Use π = ${fr(22, 7)}.
+199	${n} rotations
+200	Circumference of wheel = πd = ${fr(22, 7)} × ${D} = ${c} cm.
+201	Number of rotations = ${bn(m * 100)} ÷ ${c} = ${n}.
+202	The diagram below shows a running track consisting of two straight lines ${Pj} m long and two semicircles with a diameter of ${D} m. Calculate the perimeter of the track. Use π = ${fr(22, 7)}.
+203	The diagram below shows a field in the shape of a rectangle ${Pj} m × ${D} m with a semicircle at both ends. Calculate the area of the field. Use π = ${fr(22, 7)}.
+204	Area of rectangle = ${Pj} × ${D} = ${Pj * D} m².
+205	Two semicircles = one circle: ${fr(22, 7)} × ${D / 2}² = ${bn(area - Pj * D)} m².
+206	Area of field = ${Pj * D} + ${bn(area - Pj * D)} = ${bn(area)} m².
+207	An athlete runs ${n} laps around the track below. The track consists of two straight lines ${Pj} m long and two semicircles with a diameter of ${D} m. What is the total distance run by the athlete? Use π = ${fr(22, 7)}.
+208	One lap = 2 × ${Pj} + ${fr(22, 7)} × ${D} = ${bn(per)} m.
+209	Total distance = ${n} × ${bn(per)} = ${bn(n * per)} m.
+210	The diagram below shows two concentric circles with radii ${R} cm and ${r} cm. Calculate the area of the shaded region between the two circles. Use π = ${fr(22, 7)}.
+211	A round pond with a radius of ${r} m is surrounded by a footpath ${R - r} m wide. Find the area of the footpath. Use π = ${fr(22, 7)}.
+212	Outer radius = ${r} + ${R - r} = ${R} m.
+213	A metal ring has an outer radius of ${R} mm and an inner radius of ${r} mm. Find the surface area of the ring. Use π = ${fr(22, 7)}.
+214	A round pizza with a radius of ${j} cm is cut into ${n} equal sector-shaped slices. Calculate the area of one slice of pizza. Use π = ${fr(22, 7)}.
+215	Angle of each slice = 360° ÷ ${n} = ${bn(360 / n)}°.
+216	Area of one slice = ${fr(1, n)} × ${fr(22, 7)} × ${j}²
+217	A pizza with a radius of ${j} cm is cut into ${n} equal sector-shaped slices. Find the length of the curved edge of one slice of pizza. Use π = ${fr(22, 7)}.
+218	Circumference of pizza = 2 × ${fr(22, 7)} × ${j} = ${bn(44 / 7 * j)} cm.
+219	Length of arc of one slice = ${bn(44 / 7 * j)} ÷ ${n} = ${bn(44 / 7 * j / n)} cm.
+220	A pizza with a radius of ${j} cm is cut into ${n} equal sector-shaped slices. Calculate the perimeter of one slice of pizza. Use π = ${fr(22, 7)}.
+221	Length of arc = 2 × ${fr(22, 7)} × ${j} ÷ ${n} = ${bn(44 / 7 * j / n)} cm.
+222	Perimeter = arc + 2 radii = ${bn(44 / 7 * j / n)} + ${2 * j}
+223	The diagram below shows a semicircle with a diameter of ${D} cm. Calculate the perimeter of the diagram. Use π = ${fr(22, 7)}.
+224	Length of arc = ${fr(1, 2)} × ${fr(22, 7)} × ${D} = ${bn(11 / 7 * D)} cm.
+225	Perimeter = arc + diameter = ${bn(11 / 7 * D)} + ${D}
+226	A semicircular window has a diameter of ${D} cm. Calculate the area of the window. Use π = ${fr(22, 7)}.
+227	Radius = ${D} ÷ 2 = ${D / 2} cm.
+228	Area = ${fr(1, 2)} × ${fr(22, 7)} × ${D / 2}²
+229	${N} says the perimeter of a semicircle with a diameter of ${D} cm is ${bn(11 / 7 * D)} cm. Is ${N} correct? Use π = ${fr(22, 7)}.
+230	${N} forgot to add the length of the diameter (the straight side): ${bn(11 / 7 * D)} + ${D} = ${bn(11 / 7 * D + D)} cm.
+231	a fixed point that is equidistant from all points on the circumference
+232	a straight line that joins the centre to a point on the circumference
+233	a chord that passes through the centre of the circle
+234	a straight line that joins two points on the circumference
+235	part of the circumference of a circle
+236	Arc
+237	the region enclosed by two radii and an arc
+238	Sector
+239	the region enclosed by a chord and an arc
+240	Segment
+241	the perimeter or boundary of a circle
+242	the longest chord in a circle
+243	an arc that is longer than half of the circumference
+244	a sector that is smaller than half of the circle
+245	a segment that is larger than half of the circle
+246	The diameter is the longest chord in a circle.
+247	The diameter passes through the centre and is the longest chord.
+248	The length of the diameter is twice the length of the radius.
+249	All the radii of a circle are equal in length.
+250	A sector is enclosed by two radii and an arc.
+251	That is the definition of a sector.
+252	A segment is enclosed by a chord and an arc.
+253	That is the definition of a segment.
+254	All chords pass through the centre of the circle.
+255	Only a diameter passes through the centre of the circle.
+256	The length of the radius is twice the length of the diameter.
+257	Radius = diameter ÷ 2.
+258	A segment is enclosed by two radii and an arc.
+259	That region is a sector. A segment is enclosed by a chord and an arc.
+260	A major arc is shorter than a minor arc.
+261	A major arc is longer than half of the circumference.
+262	A circle has only one diameter.
+263	A circle has many diameters passing through the centre.
+264	A straight line from the centre of a circle that is perpendicular to a chord bisects the chord.
+265	This is a symmetrical property of chords.
+266	The perpendicular bisector of any chord passes through the centre of the circle.
+267	The perpendicular bisector of a chord is an axis of symmetry of the circle.
+268	Two equal chords are at the same distance from the centre of the circle.
+269	Equal chords are equidistant from the centre.
+270	A diameter that is perpendicular to a chord bisects the chord.
+271	A diameter passes through the centre, so it bisects the chord.
+272	A longer chord is further from the centre of the circle.
+273	A longer chord is nearer to the centre.
+274	The line from the centre to the midpoint of a chord is parallel to the chord.
+275	That line is perpendicular (90°) to the chord.
+276	Two chords that are equidistant from the centre have different lengths.
+277	Chords that are equidistant from the centre are equal in length.
+278	What is the angle between a chord and the straight line from the centre of the circle to the midpoint of the chord?
+279	The line from the centre to the midpoint of a chord is perpendicular to the chord.
+280	The perpendicular bisector of any chord always passes through a fixed point. Name the point.
+281	Centre of the circle
+282	The axis of symmetry of a circle passes through the centre.
+283	Two chords in a circle have different lengths. Which chord is nearer to the centre?
+284	The longer chord
+285	The longer the chord, the nearer the chord is to the centre.
+286	The diameter (the longest chord) passes through the centre.
+287	A straight line from the centre of a circle is perpendicular to the chord AB at point M. What is the relationship between the lengths of AM and MB?
+288	Two chords are at the same distance from the centre of a circle. What can be said about the lengths of the two chords?
+289	Both are equal in length
+290	wall clock
+291	food cover
+292	flower bed
+293	playground
+294	Use Pythagoras theorem in the triangle O${A}${M}: O${A}² = O${M}² + ${A}${M}².
+296	${vcap(def)} is the <b>${term.toLowerCase()}</b>.
+297	Diameter = 2 × radius
+298	Radius = diameter ÷ 2
+299	${C}${D} does not pass through the centre O, so ${C}${D} is only a chord. The diameter is ${A}${B}.
+300	${A}${B} passes through the centre O and joins two points on the circumference.
+301	a chord that is not a diameter
+302	O${E} joins the centre to the circumference, so O${E} is a radius.
+303	${C}${D} joins two points on the circumference but does not pass through O.
+304	a radius that does not lie on the line ${A}${B}
+305	${C}${D} joins two points on the circumference, so ${C}${D} is a chord. The radius is O${E}.
+306	O${E} joins the centre O to a point on the circumference.
+307	Minor sector and major sector
+309	Angle of major sector = 360° − ${th}° = ${360 - th}°.
+311	Circle with two equal chords
+312	Equal chords are equidistant from the centre of the circle.
+313	So ON = OM = ${d} cm.
+314	Circle with centre O and chords
+315	Right-angled triangle in a circle
+320	Distance of AB from O: OM = ${rt(`${j}² − ${h1}²`)} = ${d1} cm.
+321	Distance of CD from O: ON = ${rt(`${j}² − ${h2}²`)} = ${d2} cm.
+322	Same side: MN = ${d1} − ${d2} = ${dist} cm.
+323	Opposite sides: MN = ${d1} + ${d2} = ${dist} cm.
+324	Circle with two parallel chords
+326	Diameter perpendicular to a chord
+327	Circle with measurements
+328	a diameter of ${bn(dd)} ${u}
+329	a radius of ${bn(j)} ${u}
+330	with a diameter of ${bn(dd)} ${u}
+331	with a radius of ${bn(j)} ${u}
+332	Circumference = πd
+333	Circumference = 2πr
+334	Radius = ${bn(c.dd)} ÷ 2 = ${bn(c.j)} ${u}
+335	Area = πr² = ${blPiS(pi)} × ${bn(c.j)}²
+336	Length of arc = 
+337	Area of sector = 
+338	Distance = ${n} × ${c} = ${bn(n * c)} cm.
+339	Track with two semicircles
+340	Two semicircles = one circumference: ${fr(22, 7)} × ${D} = ${bn(22 / 7 * D)} m.
+341	Perimeter = 2 × ${Pj} + ${bn(22 / 7 * D)}
+342	Two concentric circles
+343	Shaded area = area of large circle − area of small circle
+344	Pizza cut into several equal slices
+345	Semicircle
+347	What is the name of the part labelled ${lab}?
+348	The radius of the circle is ${bn(j)} cm. What is its diameter?
+349	Which line is a chord that is <b>not</b> a diameter?
+350	Which line is a <b>diameter</b>?
+351	The angle of the minor sector is ${th}°. What is the angle of the major sector?
+352	Which statement is <b>true</b>?
+353	OM is perpendicular to the chord AB. AB = ${ab} cm. What is the length of AM?
+354	OA = ${j} cm and OM = ${d} cm. What is the length of the chord AB?
+355	Radius = ${j} cm and AB = ${2 * h} cm. What is the distance OM?
+356	The chords AB and CD are equal in length. OM = ${d} cm is the distance of AB from the centre. What is the distance of CD from the centre?
+357	AB = ${2 * h} cm and OM = ${d} cm. What is the radius OA?
+358	Radius = ${j} cm. What is the circumference of the circle? (π = ${fr(22, 7)})
+359	Radius = ${j} cm. What is the area of the circle? (π = ${fr(22, 7)})
+360	Diameter = ${dd} cm. What is the area of the circle? (π = ${fr(22, 7)})
+361	The circumference of a circle is ${bn(44 * j / 7)} cm. What is its radius? (π = ${fr(22, 7)})
+362	The area of a circle is ${bn(22 / 7 * j * j)} cm². What is its radius? (π = ${fr(22, 7)})
+363	Radius = ${j} cm, angle = ${th}°. What is the length of arc? (π = ${fr(22, 7)})
+364	Radius = ${j} cm, angle = ${th}°. What is the area of the sector? (π = ${fr(22, 7)})
+365	Radius = ${j} cm and length of arc = ${bn(L)} cm. What is θ? (π = ${fr(22, 7)})
+366	Radius = ${j} cm and area of sector = ${bn(S)} cm². What is θ? (π = ${fr(22, 7)})
+367	Parts of a circle
+368	Properties of chords
+369	Circumference & area
+370	Arcs & sectors

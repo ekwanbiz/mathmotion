@@ -1,0 +1,261 @@
+1	triangle
+2	quadrilateral
+3	${n}-sided polygon
+4	equilateral triangle
+5	square
+6	regular ${PGNAMA[n]}
+7	regular ${n}-sided polygon
+8	 and 
+9	A regular polygon has all sides of equal length and all interior angles of the same size.
+10	That is the definition of a regular polygon: both conditions must be fulfilled.
+11	A rhombus is a regular polygon because all its sides are equal in length.
+12	The angles of a rhombus are not all the same size, so a rhombus is not a regular polygon.
+13	A rectangle is a regular polygon because all its angles are 90°.
+14	The sides of a rectangle are not all equal in length, so it is not a regular polygon.
+15	A regular hexagon has 6 axes of symmetry.
+16	A regular n-sided polygon has n axes of symmetry, so a regular hexagon has 6 axes of symmetry.
+17	A square has only 2 axes of symmetry.
+18	A square has 4 axes of symmetry: 2 diagonals and 2 lines through the midpoints of opposite sides.
+19	An equilateral triangle is a regular polygon.
+20	All its sides are equal in length and all its angles are 60°.
+21	To construct a regular pentagon in a circle, the angle at the centre measured is 72°.
+22	Angle at the centre = 360° ÷ 5 = 72°.
+23	A regular hexagon can be constructed with compasses because the length of its sides is equal to the radius of the circle.
+24	Each ∆OAB is an equilateral triangle, so the side of the hexagon = radius.
+25	A regular pentagon has 10 axes of symmetry.
+26	A regular pentagon has only 5 axes of symmetry (n = 5).
+27	The total sum of interior angles of a pentagon is 540°.
+28	The total sum of exterior angles of a hexagon is 720°.
+29	The total sum of exterior angles of all polygons is 360°.
+30	Walking around a polygon, we turn one complete turn, that is 360°.
+31	At each vertex, interior angle + exterior angle = 180°.
+32	Both angles lie on a straight line.
+33	The more sides a regular polygon has, the larger its exterior angle.
+34	Exterior angle = 360° ÷ n, so the more sides, the smaller the exterior angle.
+35	The interior angle of a regular octagon is 135°.
+36	Exterior angle = 360° ÷ 8 = 45°, so interior angle = 180° − 45° = 135°.
+37	The total sum of interior angles of a hexagon is 6 × 180° = 1080°.
+38	The correct formula is (n − 2) × 180° = 4 × 180° = 720°.
+39	The interior angle of a regular polygon can be 180°.
+40	An exterior angle cannot be zero, so the interior angle is always less than 180°.
+41	A regular polygon with an exterior angle of 30° has 12 sides.
+43	Regular ${n}-sided polygon
+44	${n}-sided polygon
+45	${n}-sided polygon with exterior angles
+46	side of polygon
+47	Interior angle and exterior angle at one vertex
+48	Regular ${n1}-sided and ${n2}-sided polygons sharing the side AB
+49	Angle at the centre of a circle
+50	Construction of an equilateral triangle with compasses
+51	Construction of a regular hexagon with compasses
+53	Name the polygon that has ${n} sides.
+54	A polygon has ${n} vertices. What is the name of the polygon?
+55	Complete: A polygon with ${n} sides is named ___.
+56	${N} says the polygon with ${n} sides is ${aan(PGNAMA[wrongN])}. Is ${N} correct?
+57	${vcap(aan(PGNAMA[wrongN]))} has ${wrongN} sides.
+58	How many sides does ${aan(nm)} have?
+59	State the number of vertices of ${aan(nm)}.
+60	A signboard is in the shape of ${aan(nm)}. How many sides does the signboard have?
+61	Name the polygon in the diagram below.
+62	The diagram below shows a polygon. Count its sides, then name the polygon.
+63	A tile is shaped as shown in the diagram below. What is the name of the polygon?
+64	How many axes of symmetry does ${aan(sek)} have?
+65	The diagram below shows ${aan(sek)}. State its number of axes of symmetry.
+66	A wall clock is in the shape of ${aan(sek)}. How many axes of symmetry does the clock have?
+67	${N} says ${aan(sek)} has ${w} axes of symmetry. Is ${N} correct?
+68	A regular polygon with n sides has n axes of symmetry.
+69	A regular polygon has ${n} axes of symmetry. Name the polygon.
+70	A regular polygon has ${n} axes of symmetry. How many sides does it have? Name the polygon.
+71	Complete: The regular polygon that has ${n} axes of symmetry is a ___.
+72	Is the polygon in the diagram below a regular polygon? Give a reason.
+73	State whether the polygon in the diagram below is a regular polygon or not. Explain your answer.
+74	Based on the measurements of the sides and angles in the diagram below, determine whether the polygon is regular.
+75	${N} says the polygon in the diagram below ${ok ? 'is not' : 'is'} a regular polygon. Is ${N} correct?
+76	A regular polygon must have all sides equal in length and all angles of the same size.
+77	State whether the following statement is true or false: "${s}"
+78	True
+79	False
+80	True or false? ${s}
+81	${N} says, "${s}" Is ${N} correct?
+82	Yes, ${N} is correct
+83	No, ${N} is not correct
+84	${vcap(aan(sek))} is to be constructed in a circle using a protractor. What is the angle at the centre that needs to be measured?
+85	Calculate the angle at the centre used to construct ${aan(sek)} in a circle.
+86	Complete: Angle at the centre to construct ${aan(sek)} = 360° ÷ ${n} = ___
+87	To construct ${aan(sek)} in a circle, ${N} measures an angle at the centre of ${pgD(pgPed(n))}. Is ${N} correct?
+88	${N} used the interior angle. Angle at the centre = 360° ÷ ${n}.
+89	A regular polygon is constructed in a circle with an angle at the centre of ${pgD(a)}. How many sides does the polygon have?
+90	The diagram below shows an angle at the centre, ${pgD(a)}, used to construct a regular polygon. How many sides does the polygon have?
+91	The angle at the centre of a regular polygon is ${pgD(a)}. Determine the number of sides of the regular polygon.
+92	Using a protractor and a ruler, construct ${aan(sek)} in a circle with a radius of ${j} cm.
+93	Construct ${aan(sek)} in a circle with a radius of ${j} cm. Show the angle at the centre used.
+94	Draw a circle with a radius of ${j} cm. By measuring the angle at the centre ${pgD(a)} successively, construct ${aan(sek)}.
+95	Using only compasses and a ruler, construct a regular hexagon with sides of ${j} cm.
+96	Construct a regular hexagon in a circle with a radius of ${j} cm using compasses. Explain why this method works.
+97	Using compasses, construct an equilateral triangle in a circle with a radius of ${j} cm.
+98	Equilateral triangle ACE
+99	Draw a circle with a radius of ${j} cm.
+100	With the compasses opened to ${j} cm, mark 6 points A to F around the circle.
+101	Join the alternate points A, C and E.
+102	Angle at the centre ∠AOC = 2 × 60° = 120° = 360° ÷ 3.
+103	The length of the side of ${aan(sek)} is ${a} cm. Calculate its perimeter.
+104	The perimeter of ${aan(sek)} is ${p} cm. Find the length of each side.
+105	A regular polygon has a perimeter of ${p} cm and a side length of ${a} cm. Name the polygon.
+106	A piece of wire ${p} cm long is bent to form ${aan(sek)}. What is the length of each side?
+107	A regular hexagon ABCDEF is constructed in a circle with centre O and a radius of ${h.j} cm. (a) Calculate ∠AOB. (b) What type of triangle is OAB? Give a reason. (c) Calculate the perimeter of the hexagon.
+108	(a) 60° (b) Equilateral triangle (c) ${6 * h.j} cm
+109	(a) ∠AOB = 360° ÷ 6 = 60°
+110	(b) OA = OB (radii), so ∠OAB = ∠OBA = (180° − 60°) ÷ 2 = 60°. All the angles are 60°, so ∆OAB is equilateral.
+111	(c) AB = OA = ${h.j} cm, perimeter = 6 × ${h.j} = ${6 * h.j} cm
+112	A regular polygon has ${s.n} axes of symmetry and a perimeter of ${s.p} cm. (a) Name the polygon. (b) Find the length of its side. (c) What is the angle at the centre that needs to be measured to construct it in a circle?
+113	(a) ${s.n} axes of symmetry → ${s.n} sides → ${pgSek(s.n)}
+114	(b) Length of side = ${s.p} ÷ ${s.n} = ${s.a} cm
+115	(c) Angle at the centre = 360° ÷ ${s.n} = ${pgD(360 / s.n)}
+116	${vcap(aan(pgSek(t.n)))} is constructed in a circle with centre O. A and B are two adjacent vertices. (a) Calculate ∠AOB. (b) Calculate ∠OAB. (c) Hence, determine the interior angle of the polygon.
+117	(a) ∠AOB = 360° ÷ ${t.n} = ${pgD(t.c)}
+118	(b) OA = OB (radii), so ∆OAB is isosceles: ∠OAB = (180° − ${pgD(t.c)}) ÷ 2 = ${pgD(t.b)}
+119	(c) OA bisects the interior angle at A, so interior angle = 2 × ${pgD(t.b)} = ${pgD(2 * t.b)}
+120	Calculate the total sum of interior angles of ${aan(nm)}.
+121	A polygon has ${n} sides. Find the total sum of its interior angles.
+122	Complete: Total sum of interior angles of ${aan(`${n}-sided polygon`)} = (${n} − 2) × 180° = ___
+123	${N} says the total sum of interior angles of ${aan(nm)} is ${n} × 180° = ${pgD(n * 180)}. Is ${N} correct?
+124	The correct formula is (n − 2) × 180°.
+125	Diagonals are drawn from one vertex of ${aan(nm)}. (a) How many triangles are formed? (b) Hence, find the total sum of interior angles of the ${nm}.
+126	The diagram below shows ${aan(nm)} divided into triangles from one vertex. State the number of triangles and the total sum of its interior angles.
+127	${vcap(aan(n))}-sided polygon is divided into triangles by drawing diagonals from one vertex. How many triangles are formed and what is the total sum of its interior angles?
+128	Calculate the size of each interior angle of ${aan(sek)}.
+129	A regular polygon has ${n} sides. Find its interior angle.
+130	A tile is in the shape of ${aan(sek)}. What is the size of each interior angle of the tile?
+131	Complete: Interior angle of ${aan(sek)} = (${n} − 2) × 180° ÷ ${n} = ___
+132	Calculate the size of each exterior angle of ${aan(sek)}.
+133	A regular polygon has ${n} sides. Find its exterior angle.
+134	Complete: Exterior angle of ${aan(sek)} = 360° ÷ ${n} = ___
+135	${N} says the exterior angle of ${aan(sek)} is ${pgD(pgPed(n))}. Is ${N} correct?
+136	${pgD(pgPed(n))} is the interior angle. Exterior angle = 360° ÷ ${n}.
+137	The ${giv === 'pedalaman' ? 'interior' : 'exterior'} angle at one vertex of a polygon is ${pgD(v)}. Find the ${giv === 'pedalaman' ? 'exterior' : 'interior'} angle at the same vertex.
+138	The diagram below shows a vertex of a polygon with its side extended. Find the value of ${giv === 'pedalaman' ? 'y' : 'x'}.
+139	Complete: Interior angle + exterior angle = 180°, so if the ${giv === 'pedalaman' ? 'interior' : 'exterior'} angle = ${pgD(v)}, the ${giv === 'pedalaman' ? 'exterior' : 'interior'} angle = ___
+140	The diagram below shows ${aan(nm)}. Find the value of x.
+141	The interior angles of ${aan(nm)} are ${pgDan(giv.map(pgD).concat(['x']))}. Calculate the value of x.
+142	In the diagram below, ${L} is ${aan(nm)}. Calculate the value of x.
+143	For the ${nm} in the diagram below, ${N} got x = ${pgD(n * 180 - s)}. Is ${N} correct?
+144	${N} used ${n} × 180°. Total sum of interior angles of ${aan(nm)} = (${n} − 2) × 180° = ${pgD(pgJum(n))}.
+145	The diagram below shows the exterior angles of ${aan(nm)}. Find the value of y.
+146	The exterior angles of ${aan(nm)} are ${pgDan(giv.map(pgD).concat(['y']))}. Calculate the value of y.
+147	All the sides of ${aan(nm)} are extended as shown in the diagram below. Calculate the value of y.
+148	For the ${nm} in the diagram below, ${N} got y = ${pgD(pgJum(n) - s)}. Is ${N} correct?
+149	${N} used the total sum of interior angles. The total sum of exterior angles of any polygon = 360°.
+150	The exterior angle of a regular polygon is ${pgD(e)}. How many sides does the polygon have?
+151	Each exterior angle of a regular polygon is ${pgD(e)}. Find the number of sides.
+152	Complete: n = 360° ÷ ${pgD(e)} = ___
+153	The interior angle of a regular polygon is ${pgD(a)}. How many sides does the polygon have?
+154	Each interior angle of a regular polygon is ${pgD(a)}. Find the number of sides.
+155	The interior angle of a regular polygon is ${pgD(a)}. ${N} calculated the number of sides as 360° ÷ ${pgD(a)}. Is ${N}'s method correct? Find the correct number of sides.
+156	${N} divided 360° by the interior angle. Find the exterior angle first: 180° − ${pgD(a)} = ${pgD(180 - a)}.
+157	The total sum of interior angles of a polygon is ${pgD(S)}. How many sides does the polygon have?
+158	A polygon has a total sum of interior angles of ${pgD(S)}. Find the number of sides.
+159	Complete: (n − 2) × 180° = ${pgD(S)}, so n = ___
+160	The ratio of the interior angle to the exterior angle of a regular polygon is ${rt.p} : ${rt.q}. (a) Calculate the exterior angle of the polygon. (b) How many sides does it have?
+161	Interior angle + exterior angle = 180°, divided in the ratio ${rt.p} : ${rt.q}.
+162	(a) Exterior angle = ${fr(rt.q, rt.p + rt.q)} × 180° = ${pgD(rt.e)}
+163	The interior angles of ${aan(ex.nm)} are ${pgDan(ex.labs)}. (a) Find the value of x. (b) Calculate the largest interior angle.
+164	Total sum of interior angles of ${aan(ex.nm)} = (${ex.n} − 2) × 180° = ${pgD(ex.S)}
+165	Largest angle = ${ex.bigW}
+166	The diagram below shows ${aan(pgSek(du.n1))} and ${aan(pgSek(du.n2))} sharing the side AB. Calculate the value of x.
+167	Interior angle of ${aan(pgSek(du.n1))} = ${pgD(pgPed(du.n1))}
+168	Interior angle of ${aan(pgSek(du.n2))} = ${pgD(pgPed(du.n2))}
+169	Angle at point B: x = 360° − ${pgD(pgPed(du.n1))} − ${pgD(pgPed(du.n2))} = ${pgD(du.x)}
+170	The exterior angle of a regular polygon is (x + ${al.a})° and its interior angle is (${al.b}x ${al.c < 0 ? '−' : '+'} ${Math.abs(al.c)})°. (a) Find the value of x. (b) How many sides does the polygon have?
+171	Interior angle + exterior angle = 180°
+172	Exterior angle = ${al.x} + ${al.a} = ${pgD(al.e)}
+173	A polygon with ${n} sides is named ${aan(PGNAMA[n])}.
+175	${vcap(aan(PGNAMA[n]))} has ${n} sides and ${n} vertices.
+177	The polygon has ${n} sides, so it is ${aan(PGNAMA[n])}.
+178	${n} axes of symmetry
+179	${vcap(aan(sek))} has ${n} sides.
+180	A regular polygon with n sides has n axes of symmetry, so ${n} axes of symmetry.
+182	A regular n-sided polygon has n axes of symmetry.
+183	${n} axes of symmetry → ${n} sides → ${pgSek(n)}.
+184	${vcap(pgNama(n))} with sides and angles marked
+185	Yes, it is a regular polygon (${pgSek(n)})
+186	All ${n} sides are equal in length (${a} cm).
+187	All the interior angles are of the same size (${pgD(pgPed(n))}).
+188	Both conditions are fulfilled, so it is a regular polygon.
+189	Rhombus
+190	Not a regular polygon
+191	All the sides are equal in length (${a} cm), but its angles are ${pgD(t)} and ${pgD(180 - t)}, not the same size.
+192	A regular polygon must have all angles of the same size.
+193	Rectangle
+194	All the angles are of the same size (90°), but its sides are not equal in length.
+195	${p} cm ≠ ${q} cm, so it is not a regular polygon.
+196	Isosceles triangle
+197	Its angles are ${pgD(b)}, ${pgD(t)} and ${pgD(t)}: not all the same size.
+198	Irregular ${pgNama(n)}
+199	Its angles (${angs.map(pgD).join(', ')}) are not the same size.
+200	The interior angle of ${aan(pgSek(n))} should be ${pgD(pgPed(n))} each.
+201	Angle at the centre = 360° ÷ number of sides
+202	${n} sides (${pgSek(n)})
+203	${n} sides
+204	Number of sides = 360° ÷ angle at the centre
+206	Regular hexagon with sides of ${j} cm
+207	Draw a circle with a radius of ${j} cm and mark the point A.
+208	Without changing the compasses opening (${j} cm), make an arc from A to get B, then from B to get C, and so on until F.
+209	Join A, B, C, D, E and F.
+210	Reason: OA = OB = AB = ${j} cm, so ∆OAB is equilateral and ∠AOB = 60°; 6 × 60° = 360°.
+212	${vcap(sek)} in a circle with a radius of ${j} cm
+213	Draw a circle with centre O and a radius of ${j} cm and draw the radius OA.
+214	Angle at the centre = 360° ÷ ${n} = ${pgD(a)}.
+215	With a protractor, measure ${pgD(a)} successively from OA and mark ${n} points on the circle.
+216	Join the points with a ruler.
+217	All the sides of a regular polygon are equal in length.
+218	Perimeter = ${n} × ${a} = ${p} cm
+219	Number of sides = ${p} ÷ ${a} = ${n}
+220	A regular ${n}-sided polygon is ${aan(sek)}.
+221	${vcap(aan(sek))} has ${n} sides of equal length.
+222	Length of side = ${p} ÷ ${n} = ${a} cm
+223	Total sum of interior angles = (n − 2) × 180°
+224	${vcap(nm)} divided into triangles from one vertex
+226	${n - 2} triangles; ${pgD(S)}
+227	Diagonals from one vertex divide ${aan(`${n}-sided polygon`)} into ${n} − 2 = ${n - 2} triangles.
+228	Total sum of interior angles = ${n - 2} × 180° = ${pgD(S)}
+229	Total sum of interior angles = (${n} − 2) × 180° = ${pgD(pgJum(n))}
+230	Interior angle = ${pgD(pgJum(n))} ÷ ${n} = ${pgD(a)}
+231	Total sum of exterior angles = 360°
+232	Exterior angle = 360° ÷ ${n} = ${pgD(e)}
+234	Interior angle + exterior angle = 180° (angles on a straight line)
+236	Total sum of interior angles of ${aan(nm)} = (${n} − 2) × 180° = ${pgD(pgJum(n))}
+239	n = 360° ÷ exterior angle
+241	Exterior angle = 180° − ${pgD(a)} = ${pgD(180 - a)}
+243	What is the name of this polygon?
+244	How many axes of symmetry does ${aan(pgSek(n))} have?
+245	A regular polygon has ${n} axes of symmetry. What is the polygon?
+246	Square
+247	Right-angled triangle
+248	Equilateral triangle
+249	Regular hexagon
+250	Trapezium
+251	Parallelogram
+252	Kite
+253	Which of the following is a <b>regular polygon</b>?
+254	Regular polygon
+255	all sides are equal in length
+256	all angles are of the same size
+257	The angle at the centre to construct ${aan(pgSek(n))} in a circle is
+258	The angle at the centre of a regular polygon is ${pgD(a)}. How many sides does it have?
+259	The total sum of interior angles of ${aan(PGNAMA[n])} is
+260	The total sum of interior angles of a polygon is ${pgD(S)}. How many sides does it have?
+261	The total sum of <b>exterior</b> angles of ${aan(`${n}-sided polygon`)} is
+262	The exterior angle of ${aan(pgSek(n))} is
+263	The interior angle of ${aan(pgSek(n))} is
+264	The interior angle at one vertex is ${pgD(v)}. Its exterior angle is
+265	The exterior angle of a regular polygon is ${pgD(e)}. How many sides does it have?
+266	The interior angle of a regular polygon is ${pgD(a)}. How many sides does it have?
+267	Interior angle : exterior angle of a regular polygon = ${p} : ${q}. How many sides does it have?
+268	Find the value of <i>x</i> in this ${PGNAMA[n]}.
+269	Find the value of <i>y</i> (exterior angle).
+270	${vcap(pgSek(n1))} and ${pgSek(n2)} share the side AB. Find the value of <i>x</i>.
+271	Names & axes of symmetry
+272	Total sum of angles
+273	Angles of regular polygons
+274	Number of sides
+275	Finding angles

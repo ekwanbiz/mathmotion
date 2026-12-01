@@ -1,0 +1,276 @@
+1	 and 
+2	All the variables are given to be positive.
+6	9, 5 and 32
+7	4 and 1.5
+8	3 and 7
+9	2 and 5
+10	50 and 4
+11	12 and 3
+12	100 and 20
+13	2 and π
+14	In the formula P = 4s, the subject of formula is P.
+15	P is written on its own on the left of the = sign, so P is the subject of formula.
+16	4s is a formula.
+17	4s is an expression. A formula must have an = sign and a subject of formula, for example P = 4s.
+18	A constant is a quantity where the value is fixed.
+19	A constant does not change, for example 4 in P = 4s.
+20	In the formula A = πj², π is a variable.
+21	π is a constant (approximately 3.142); its value is fixed.
+22	If a sweet costs 20 sen, the total price, RMJ, for g sweets is J = 20g.
+23	20 sen = RM0.20, so J = 0.2g.
+24	Ali's age now is x years. His age in 5 years, U years, is given by U = x + 5.
+25	After 5 years, the age increases by 5, so U = x + 5.
+26	The formula for the area, L, of a square with sides s is L = 2s.
+27	Area = s × s, so L = s².
+28	A formula can have more than one variable on the right of the = sign.
+29	For example, T = 2x + 5y has two variables, x and y.
+31	1 m path
+32	Subtract ${d.o} from both sides: ${d.s} − ${d.o} = ${d.t}
+33	Add ${d.a} to both sides: ${d.s} + ${d.a} = ${d.t}
+34	Divide both sides by ${d.a}: ${d.s}/${d.a} = ${d.t}
+35	Multiply both sides by ${d.a}: ${d.a}${d.s} = ${d.t}
+36	Subtract ${d.b} from both sides: ${d.s} − ${d.b} = ${d.a}${d.t}
+37	Divide both sides by ${d.a}: (${d.s} − ${d.b})/${d.a} = ${d.t}
+38	Add ${d.b} to both sides: ${d.s} + ${d.b} = ${d.a}${d.t}
+39	Divide both sides by ${d.a}: (${d.s} + ${d.b})/${d.a} = ${d.t}
+40	Add ${d.a}${d.t} to both sides: ${d.s} + ${d.a}${d.t} = ${d.b}
+41	Subtract ${d.s} from both sides: ${d.a}${d.t} = ${d.b} − ${d.s}
+42	Divide by ${d.a}: ${d.t} = (${d.b} − ${d.s})/${d.a}
+43	Divide both sides by ${d.a}: ${d.s}/${d.a} = ${d.t} + ${d.b}
+44	Subtract ${d.b} from both sides: ${d.s}/${d.a} − ${d.b} = ${d.t}
+45	Subtract ${d.b} from both sides: ${d.s} − ${d.b} = ${d.t}/${d.a}
+46	Multiply both sides by ${d.a}: ${d.a}(${d.s} − ${d.b}) = ${d.t}
+47	Subtract ${d.o} from both sides: ${d.s} − ${d.o} = ${d.qt}
+48	Divide both sides by ${d.q}: (${d.s} − ${d.o})/${d.q} = ${d.t}
+49	Add ${d.t} to both sides: ${d.s} + ${d.t} = ${d.a}
+50	Subtract ${d.s} from both sides: ${d.t} = ${d.a} − ${d.s}
+51	Subtract ${d.b}${d.o} from both sides: ${d.s} − ${d.b}${d.o} = ${d.a}${d.t}
+52	Divide both sides by ${d.a}: (${d.s} − ${d.b}${d.o})/${d.a} = ${d.t}
+53	Divide both sides by ${d.a}: ${d.s}/${d.a} = ${d.t}²
+54	Square root both sides: √(${d.s}/${d.a}) = ${d.t}
+55	Subtract ${d.a} from both sides: ${d.s} − ${d.a} = ${d.t}²
+56	Square root both sides: √(${d.s} − ${d.a}) = ${d.t}
+57	Square both sides: ${d.s}² = ${d.t}
+58	Square both sides: ${d.s}² = ${d.t}/${d.a}
+59	Multiply both sides by ${d.a}: ${d.a}${d.s}² = ${d.t}
+60	Divide both sides by ${d.a}: ${d.s}/${d.a} = √${d.t}
+61	Square both sides: (${d.s}/${d.a})² = ${d.t}, that is ${d.t} = ${d.s}²/${d.a * d.a}
+62	Square both sides: ${d.s}² = ${d.t} + ${d.a}
+63	Subtract ${d.a} from both sides: ${d.s}² − ${d.a} = ${d.t}
+64	Multiply both sides by ${d.t}: ${d.s}${d.t} = ${d.a}
+65	Divide both sides by ${d.s}: ${d.t} = ${d.a}/${d.s}
+66	Multiply both sides by ${d.b}${d.t}: ${d.b}${d.s}${d.t} = ${d.a}
+67	Divide both sides by ${d.b}${d.s}: ${d.t} = ${d.a}/(${d.b}${d.s})
+68	Multiply both sides by ${d.b}: ${d.b}${d.s} = ${d.t} + ${d.a}
+69	Subtract ${d.a} from both sides: ${d.b}${d.s} − ${d.a} = ${d.t}
+70	Multiply both sides by ${d.c}: ${d.c}${d.s} = ${d.a}${d.t} − ${d.b}
+71	Add ${d.b} to both sides: ${d.c}${d.s} + ${d.b} = ${d.a}${d.t}
+72	Divide by ${d.a}: ${d.t} = (${d.c}${d.s} + ${d.b})/${d.a}
+73	Multiply both sides by 2: 2${d.s} = ${d.o}${d.t}²
+74	Divide both sides by ${d.o}: 2${d.s}/${d.o} = ${d.t}²
+75	Square root: ${d.t} = √(2${d.s}/${d.o})
+76	Divide both sides by π: ${d.s}/π = ${d.t}²
+77	Square root both sides: ${d.t} = √(${d.s}/π)
+78	(${d.a}${d.t})² = ${d.a * d.a}${d.t}², so ${d.a * d.a}${d.t}² = ${d.b}${d.s} − ${d.c}
+79	Divide by ${d.a * d.a}: ${d.t}² = (${d.b}${d.s} − ${d.c})/${d.a * d.a}
+80	Square root: ${d.t} = √(${d.b}${d.s} − ${d.c})/${d.a}
+81	√(${d.a * d.a}${d.t}²) = ${d.a}${d.t}, so ${d.a}${d.t} = ${d.b}${d.s} − ${d.c}
+82	Divide by ${d.a}: ${d.t} = (${d.b}${d.s} − ${d.c})/${d.a}
+83	Subtract ${d.c} from both sides: ${d.s} − ${d.c} = ${d.a}${d.t}/${d.b}
+84	Multiply by ${d.b}: ${d.b}(${d.s} − ${d.c}) = ${d.a}${d.t}
+85	Divide by ${d.a}: ${d.t} = ${d.b}(${d.s} − ${d.c})/${d.a}
+86	Given ${d.t} > ${d.b}.
+87	Divide by ${d.a}: ${d.s}/${d.a} = (${d.t} − ${d.b})²
+88	Square root: √(${d.s}/${d.a}) = ${d.t} − ${d.b}
+89	Add ${d.b}: ${d.t} = √(${d.s}/${d.a}) + ${d.b}
+90	The price of ${i1[1]} is RM${a} and the price of ${i2[1]} is RM${b}. Write a formula for the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]}.
+91	${N} bought ${x} ${i1[0]} at RM${a} each and ${y} ${i2[0]} at RM${b} each. Express the total payment, RM${S}, in terms of ${x} and ${y}.
+92	A shop sells ${i1[0]} at RM${a} each and ${i2[0]} at RM${b} each. Form a formula for the total sales, RM${S}, when ${x} ${i1[0]} and ${y} ${i2[0]} are sold.
+93	The price of ${i1[1]} is RM${a} and of ${i2[1]} is RM${b}. ${N} wrote the formula for the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]} as ${S} = ${ruTerm(a, y)} + ${ruTerm(b, x)}. Is ${N} correct?
+94	${N} matched the prices wrongly. The price of the ${i1[0]} (RM${a}) must be multiplied by the number of ${i1[0]}, ${x}.
+95	${N} has RM${M}. He buys ${n} ${it[0]} which cost RM${a} each. Write a formula for the balance of his money, RM${S}.
+96	A pupil brings RM${M} to a bookshop. He buys ${n} ${it[0]} at RM${a} each. Form a formula for the pupil's balance of money, RM${S}.
+97	Express the balance of money, RM${S}, after buying ${n} ${it[0]} at RM${a} each from RM${M}.
+98	${N} has RM${M} and buys ${n} ${it[0]} at RM${a} each. He writes the formula for the balance of his money as ${S} = ${a}${n} − ${M}. Is ${N} correct?
+99	Balance = original money − total price, so ${M} is written first.
+100	${N} has savings of RM${M}. He saves another RM${a} every week. Write a formula for his total savings, RM${S}, after ${n} weeks.
+101	A money box contains RM${M}. Every day RM${a} is put into the money box. Form a formula for the total money in the money box, RM${S}, after ${n} days.
+102	The height of a young plant is ${M} cm. The plant grows ${a} cm every month. Write a formula for its height, ${S} cm, after ${n} months.
+103	The diagram below shows a ${shape}. Write a formula for the ${what}, ${S} ${unit}, of the ${shape} in terms of ${vars}.
+104	Based on the diagram below, form a formula for the ${what}, ${S} ${unit}.
+105	Express the ${what}, ${S} ${unit}, of the ${shape} below in terms of ${vars}.
+106	${N} wrote the formula for the ${what}, ${S}, of the ${shape} below as ${wrong}. Is ${N} correct?
+107	State the subject of formula for the formula ${F}.
+108	List all the variables in the formula ${F}.
+109	State the constant in the formula ${F}.
+110	State whether the following statement is true or false: "${s}"
+111	True
+112	False
+113	True or false? ${s}
+114	${N} says, "${s}" Is ${N} correct?
+115	Yes, ${N} is correct
+116	No, ${N} is not correct
+117	The price of ${i1[1]} is ${sen} sen and the price of ${i2[1]} is RM${b}. Write a formula for the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]}.
+118	${N} bought ${x} ${i1[0]} at ${sen} sen each and ${y} ${i2[0]} at RM${b} each. Form a formula for the total payment, RM${S}.
+119	${vcap(i1[1])} costs ${sen} sen and ${i2[1]} costs RM${b}. ${N} wrote the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]} as ${S} = ${sen}${x} + ${b}${y}. Is ${N} correct?
+120	${N} mixed up sen and RM. ${sen} sen = RM${(sen / 100).toFixed(2)}.
+121	The length of a rope is ${p} m. A piece of rope ${q} cm long is cut from it. Write a formula for the length of the remaining rope, ${S} cm.
+122	A pipe ${p} m long is cut by ${q} cm. Form a formula for the length of the remaining pipe, ${S} cm.
+123	Express the remaining length, ${S} cm, of a ribbon ${p} m long after ${q} cm of the ribbon is used.
+124	The price of a shirt is RM${h}. During a sale, the price of each shirt is reduced by RM${d}. Write a formula for the total payment, RM${S}, for ${n} shirts.
+125	A van is rented with a basic charge of RM${a} and RM${b} for every km. The rental cost is shared equally by ${n} people. Write a formula for the cost per person, RM${S}, for a journey of ${j} km.
+126	The marks of a pupil in three tests are ${p}, ${q} and ${r}. Write a formula for his average mark, ${S}.
+127	A shop gives a discount of RM${d} for each shirt priced at RM${h}. Form a formula for the total price, RM${S}, of ${n} shirts after the discount.
+128	The rental of a boat is RM${a} plus RM${b} for every km. A total of ${n} people share the payment equally. Express the payment per person, RM${S}, for a journey of ${j} km.
+129	A basketball player scores ${p}, ${q} and ${r} points in three matches. Form a formula for his average score, ${S} points, per match.
+130	The price of a shirt, RM${h}, is reduced by RM${d}. ${N} wrote the total payment, RM${S}, for ${n} shirts as ${S} = ${n}${h} − ${d}. Is ${N} correct?
+131	The discount of RM${d} is given for each shirt, so the whole price (${h} − ${d}) must be multiplied by ${n}.
+132	The rental of a van is RM${a} plus RM${b} per kilometre, shared equally by ${n} people. ${N} wrote the cost per person, RM${S}, for ${j} km as ${S} = ${a} + ${b}${j}/${n}. Is ${N} correct?
+133	The whole payment (${a} + ${b}${j}) must be divided by ${n}, so brackets are needed.
+134	The marks of three tests are ${p}, ${q} and ${r}. ${N} wrote the average mark, ${S}, as ${S} = ${p} + ${q} + ${r}/3. Is ${N} correct?
+135	The total of the three marks must be divided by 3, so brackets are needed.
+136	${nm}'s age is ${x} years. His elder brother is ${a} years older and his younger brother is ${b} years younger than ${nm}. Write a formula for the total age of the three siblings, ${S} years.
+137	${nm} is ${x} years old. His elder sister is ${a} years older than him, while his younger sibling is ${b} years younger than him. Form a formula for the total age of the three of them, ${S} years.
+138	Express the total age, ${S} years, of ${nm} (${x} years), his elder brother who is ${a} years older and his younger brother who is ${b} years younger.
+139	The price of an adult ticket is RM${a} and the price of a child ticket is half the price of an adult ticket. A booking charge of RM${c} is charged for each booking. (a) Write a formula for the total payment, RMJ, for ${x} adult tickets and ${y} child tickets in one booking. (b) Calculate J when ${x} = ${xv} and ${y} = ${yv}.
+140	Price of a child ticket = RM${a} ÷ 2 = RM${a / 2}
+141	A rectangular garden measuring p m × l m is surrounded by a path 1 m wide as shown in the diagram. (a) Show that the area of the path, L m², is given by L = 2p + 2l + 4. (b) Calculate L when p = ${p} and l = ${l}.
+142	Outer measurements = (p + 2) m × (l + 2) m
+143	A phone plan charges a monthly fee of RM${a} which includes ${b} GB of data. Each additional GB is charged RM${c}. (a) Write a formula for the monthly payment, RMB, for using g GB of data where g > ${b}. (b) Calculate the monthly payment if ${g} GB of data is used.
+144	Additional data = (g − ${b}) GB
+145	State the subject of formula for ${F}.
+146	In the formula ${F}, which variable is the subject of formula?
+147	${N} says the subject of formula for ${F} is ${other}. Is ${N} correct?
+148	The subject of formula is the variable on its own on the left of the = sign.
+149	Make ${t} the subject of formula for ${f}.
+150	Express ${t} in terms of the other variables for the formula ${f}.
+151	Given ${f}. Change the subject of formula to ${t}.
+152	${N} made ${t} the subject of formula for ${f} and got ${wrong}. Is ${N} correct?
+153	Do the inverse operations on both sides in the reverse order.
+154	Given the formula ${f}. Rearrange the formula so that ${t} becomes the subject of formula.
+155	Given ${f}. ${note}(a) Make ${t} the subject of formula. (b) Hence, calculate the value of ${t} when ${s} = ${ruN(y)}${two ? ` and ${o} = ${ruN(w)}` : ''}.
+156	${note}(a) Express ${t} in terms of the other variables for ${f}. (b) Find the value of ${t} if ${s} = ${ruN(y)}${two ? ` and ${o} = ${ruN(w)}` : ''}.
+157	The formula ${f} is given. ${note}(a) Change the subject of formula to ${t}. (b) Use the new formula to find ${t} when ${s} = ${ruN(y)}${two ? ` and ${o} = ${ruN(w)}` : ''}.
+158	Given ${f}. Calculate the value of ${s} when ${given}.
+159	Find the value of ${s} for the formula ${f} if ${given}.
+160	Substitute ${given} into the formula ${f}. What is the value of ${s}?
+161	Given ${f}. When ${given}, ${N} got ${s} = ${wrongV}. Is ${N} correct?
+162	Given ${f}. Find the value of ${t} when ${given}.
+163	For the formula ${f}, calculate the value of ${t} if ${given}.
+164	The formula ${f} is given. Determine the value of ${t} when ${given}.
+165	Given ${f}. ${N} says ${t} = ${wv} when ${given}. Is ${N} correct?
+166	Check: substitute ${t} = ${wv} into the formula; both sides are not equal.
+167	The fare of a taxi is RM${ruN(a)} for the first kilometre and RM${ruN(b)} for every following kilometre. (a) Write a formula for the fare, RMT, for a journey of j km. (b) If the fare paid is RM${ruN(Tv)}, what is the distance of the journey?
+168	Distance after the first kilometre = (j − 1) km
+169	j − 1 = ${ruN(Tv - a)} ÷ ${ruN(b)} = ${jv - 1}, so j = ${jv}
+170	The area of a square is L cm² and its perimeter is P cm. (a) Express P in terms of L. (b) Calculate the perimeter of the square if its area is ${Lv} cm².
+171	Let the side = s cm. L = s², so s = √L.
+172	The volume of a cylinder is given by V = πj²t, where j is the radius and t is the height. (a) Make t the subject of formula. (b) Calculate the height of the cylinder if V = ${V} cm³ and j = ${j} cm. (Use π = 22/7)
+173	(a) Divide both sides by πj²: t = V/(πj²)
+175	Price of ${x} ${i1[0]} = ${a} × ${x} = ${ruTerm(a, x)}
+176	Price of ${y} ${i2[0]} = ${b} × ${y} = ${ruTerm(b, y)}
+177	Total price: ${ans}
+179	Total price = ${a} × ${n} = ${ruTerm(a, n)}
+180	Balance = original money − total price
+182	Increase in ${nn} periods = ${a} × ${nn} = ${ruTerm(a, nn)}
+183	Total = initial value + increase
+184	rectangle
+185	${p} and ${l}
+186	${p}${l} is the area. Perimeter is the total length of all four sides.
+187	Perimeter = ${p} + ${l} + ${p} + ${l}
+188	P = 2${p} + 2${l} or P = 2(${p} + ${l})
+189	2${p} + 2${l} is the perimeter. Area = length × width.
+190	Area = length × width
+191	square
+192	${s}² is the area. Perimeter = ${s} + ${s} + ${s} + ${s}.
+193	Perimeter = ${s} + ${s} + ${s} + ${s}
+194	Area = ${s} × ${s} = ${s}², not ${s} + ${s}.
+195	Area = side × side = ${s} × ${s}
+196	triangle
+197	The area of a triangle is half of base × height.
+198	Area of triangle = ½ × base × height
+199	equilateral triangle
+200	Perimeter = ${s} + ${s} + ${s} = 3${s}, not ${s} × ${s} × ${s}.
+201	Perimeter = ${s} + ${s} + ${s}
+202	Each side appears twice in the perimeter of a rectangle.
+205	Subject of formula: the variable on its own on the left of the = sign.
+206	Variables in ${F}: ${ruDan(vars)}.
+207	Constant (fixed value): ${kon}.
+209	Change sen to RM: ${sen} sen = RM${(sen / 100).toFixed(2)}
+210	Price of ${x} ${i1[0]} = ${ruN(sen / 100)}${x}
+211	${ans} (or ${S} = (${sen}${x} + ${b * 100}${y})/100)
+213	Balance = original length − length cut
+215	Price of a shirt after the discount = RM(${h} − ${d})
+216	Total for ${n} shirts = ${n} × (${h} − ${d})
+217	Total payment = ${a} + ${ruTerm(b, j)}
+218	Cost per person = total payment ÷ ${n}
+219	Average = total ÷ number
+220	Total = ${p} + ${q} + ${rr}
+229	Age of elder brother or sister = ${x} + ${a}, age of younger sibling = ${x} − ${b}
+231	${s} is written on its own on the left of the = sign with coefficient 1.
+232	Hence ${s} is the subject of formula.
+233	Hence ${ans}
+234	Make 
+235	 the subject
+236	 Is 
+237	 ${note.trim()} Is 
+238	Subtract ${d.qt} from both sides: ${d.s} − ${d.qt} = ${d.o}
+239	(b) Substitute ${sub} into ${ans}: ${d.t} = ${ruN(v.x)}
+240	${t} = ${ruN(tv)} and ${u} = ${ruN(uv)}
+241	${t} = ${p} and ${u} = ${q}
+242	√(${t}² + ${u}²) is not the same as ${t} + ${u}. Calculate ${t}² + ${u}² first, then find the square root.
+243	Calculate the square first (with brackets), then multiply and add.
+244	Put each value in brackets when substituting, and be careful with negative signs.
+246	 and ${d.o} = ${ruN(v.w)}
+248	Substitute ${given}: ${d.t} = ${ruN(v.x)}
+249	 ${nt} Is 
+250	The taxi fare, RMT, for a journey of j km is given by ${f}. Calculate the fare for a journey of ${j} km.
+251	A taxi company uses the formula ${f} to calculate the fare, RMT, for j km. What is the fare for ${j} km?
+252	Given the taxi fare ${f} (RMT, j km). A passenger takes a taxi for ${j} km. How much fare does he need to pay?
+253	The taxi fare, RMT, for a journey of j km is given by ${f}. If the fare is RM${ruN(T)}, find the distance of the journey.
+254	The formula for the taxi fare is ${f} (RMT, j km). A passenger pays RM${ruN(T)}. What is the distance of his journey?
+255	Given ${f}, where T is the fare (RM) and j is the distance (km). Calculate j when T = ${ruN(T)}.
+256	The temperature in degrees Fahrenheit, F, is given by ${f}, where C is the temperature in degrees Celsius. Convert ${ruN(C)} °C to degrees Fahrenheit.
+257	Given ${f}. The temperature of a room is ${ruN(C)} °C. What is the temperature in °F?
+258	Use the formula ${f} to find the value of F when C = ${ruN(C)}.
+259	Given ${f}, where F is the temperature in °F and C in °C. Convert ${ruN(F)} °F to degrees Celsius.
+260	The temperature of an oven is ${ruN(F)} °F. Using ${f}, find the temperature in °C.
+261	Calculate the value of C for the formula ${f} when F = ${ruN(F)}.
+262	The weekly wage of a part-time worker, RMG, for h hours of work is given by ${f}. Calculate his wage if he works ${h} hours.
+263	Given ${f}, where G is the wage (RM) and h is the number of hours. What is the wage for ${h} hours of work?
+264	A worker is paid according to the formula ${f} (RMG, h hours). What is his wage for ${h} hours?
+265	The wage, RMG, for h hours of work is given by ${f}. If a worker receives RM${G}, how many hours did he work?
+266	Given ${f} (RMG, h hours). Calculate h when G = ${G}.
+267	A worker receives a wage of RM${G} this week. His wage is calculated with ${f}. How many hours did he work?
+268	${h} hours
+269	The distance, d km, travelled by a car is given by ${f}, where v is the speed (km/h) and t is the time (hours). Calculate the distance if v = ${v} and t = ${ruN(t)}.
+270	A bus travels at a speed of ${v} km/h for ${ruN(t)} hours. Using the formula ${f}, find the distance travelled.
+271	Use ${f} to find d when v = ${v} km/h and t = ${ruN(t)} hours.
+272	Given ${f}, where d is the distance (km), v is the speed (km/h) and t is the time (hours). Find the time taken to travel ${ruN(dd)} km at a speed of ${v} km/h.
+273	A car travels ${ruN(dd)} km at a speed of ${v} km/h. By making t the subject of formula for ${f}, find the time of the journey.
+274	For the formula ${f}, calculate t when d = ${ruN(dd)} and v = ${v}.
+275	${ruN(t)} hours
+278	${vcap(i1[0])} RM${a} each, ${i2[0]} RM${b} each. Total price RMT for x ${i1[0]} and y ${i2[0]}?
+279	Total price, RMT
+280	Perimeter, P
+281	Area, L
+282	Choose the correct formula for the <b>${w}</b> of this shape.
+283	Have RM${M}. Buy n books at RM${a} each. Formula for the balance of money, RMB?
+284	Balance of money
+285	Pencils ${sen} sen each, books RM${b} each. Total price <b>RMT</b> for x pencils and y books?
+286	${sen} sen = RM${ruN(sen / 100)}
+287	Change the unit first
+288	Ali is x years old. His elder brother is ${a} years older, his younger brother is ${b} years younger. Their total age, J?
+289	Total age
+290	The average of three numbers p, q and r?
+291	Average
+293	Daily formulae
+294	Daily problems
+295	Make <b>${d.t}</b> the subject of formula for ${f}.${T.pos ? ' (All values are positive)' : ''}
+296	Subject of formula
+297	Given ${d.f}. Find the value of <b>${d.s}</b> when ${d.given}.
+298	Substitution of values
+299	Given ${f}. Find the value of <b>${d.t}</b> when ${given}.${T.pos ? ' (All values are positive)' : ''}
+300	Find 
+301	Writing formulae
+302	Finding the variable

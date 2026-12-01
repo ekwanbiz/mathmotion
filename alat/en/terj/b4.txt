@@ -1,0 +1,14 @@
+POLI	POLY
+Poligon	Polygons
+Bina.	Build.
+Sudut.	Angles.
+Pusing!	Turn!
+Ada soalan <b>pilih jawapan</b> tentang nama poligon, paksi simetri, hasil tambah sudut pedalaman, sudut peluaran dan bilangan sisi.	There are <b>multiple-choice</b> questions on the names of polygons, axes of symmetry, the total sum of interior angles, exterior angles and the number of sides.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Sifat poligon sekata, paksi simetri dan membina poligon sekata	Properties of regular polygons, axes of symmetry and constructing regular polygons
+Hasil tambah sudut pedalaman (n − 2) × 180°, sudut peluaran 360° dan bilangan sisi	Total sum of interior angles (n − 2) × 180°, exterior angles 360° and the number of sides
+Poligon Sekata	Regular Polygons
+Sudut Pedalaman & Peluaran	Interior & Exterior Angles
+Pembina Poligon	Polygon Builder
+Pembahagian Segi Tiga	Dividing into Triangles
+Jalan Keliling	Walk Around

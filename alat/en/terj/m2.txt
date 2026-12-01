@@ -1,0 +1,9 @@
+kotak-luas:0	>Area Box · Chapter 2<
+kotak-luas:4	="Area box for expansion and factorisation"
+kotak-luas:7	`<b class="t">Factorise ${ex()}</b><div class="row"><span>Find two numbers: <b>product = ${c<0?M+(-c):c}</b>, <b>sum = ${m<0?M+(-m):m}</b></span></div>`
+kotak-luas:8	`<div class="tip">Ask the pupils to find the factors, then press <b>Show answer</b>.</div>`
+kotak-luas:9	`<b class="t">Expand ${fk(a)}${fk(b)}</b><div class="eq">= ?</div><div class="tip">Ask the pupils to expand, then press <b>Show answer</b>.</div>`
+kotak-luas:10	`<div class="tip">Area of rectangle = total area of the 4 parts. The parts with <b style="color:var(--bad)">red dashed lines</b> are negative.</div>`
+kotak-luas:11	`<button class="chip ${S.sorok==='e'?'on':''}" data-t="e">Guess the expansion</button><button class="chip ${S.sorok==='f'?'on':''}" data-t="f">Guess the factors</button>`
+kotak-luas:12	`<button class="big" id="ans" style="grid-column:1/-1">Show answer</button>`
+kotak-luas:13	`<button class="big" id="rw" style="grid-column:1/-1">Another question ▶</button>`

@@ -1,0 +1,347 @@
+Dua batang palang kayu yang selari, sepanjang ${ab} cm dan ${cd} cm, dipasang pada sebuah tingkap bulat berjejari ${j} cm. Kedua-dua palang berada pada ${same ? 'sebelah yang sama' : 'sebelah yang bertentangan'} dengan pusat tingkap. Berapakah jarak di antara dua palang itu?	Two parallel wooden bars, ${ab} cm and ${cd} cm long, are fixed on a round window with a radius of ${j} cm. Both bars are on ${same ? 'the same side' : 'opposite sides'} of the centre of the window. What is the distance between the two bars?
+Perentas AB dan CD adalah selari dalam sebuah bulatan berpusat O yang berjejari ${j} cm. AB = ${ab} cm dan CD = ${cd} cm. Kedua-dua perentas berada pada ${same ? 'sebelah yang sama' : 'sebelah yang bertentangan'} dengan pusat O. Cari jarak di antara dua perentas itu.	The chords AB and CD are parallel in a circle with centre O and radius ${j} cm. AB = ${ab} cm and CD = ${cd} cm. Both chords are on ${same ? 'the same side' : 'opposite sides'} of the centre O. Find the distance between the two chords.
+Seorang atlet berlari ${n} pusingan mengelilingi trek di bawah. Trek itu terdiri daripada dua garis lurus sepanjang ${Pj} m dan dua separuh bulatan berdiameter ${D} m. Berapakah jumlah jarak larian atlet itu? Guna π = ${fr(22, 7)}.	An athlete runs ${n} laps around the track below. The track consists of two straight lines ${Pj} m long and two semicircles with a diameter of ${D} m. What is the total distance run by the athlete? Use π = ${fr(22, 7)}.
+${N} mengira panjang lengkok bagi sektor berjejari ${j} cm dan bersudut ${th}° dengan rumus ${fr(`${th}°`, '360°')} × πj². Adakah kaedah ${N} betul? Jika tidak, cari panjang lengkok yang betul. ${pt}	${N} calculated the length of arc of a sector with a radius of ${j} cm and an angle of ${th}° using the formula ${fr(`${th}°`, '360°')} × πr². Is ${N}'s method correct? If not, find the correct length of arc. ${pt}
+Rajah di bawah menunjukkan sebuah trek larian yang terdiri daripada dua garis lurus sepanjang ${Pj} m dan dua separuh bulatan berdiameter ${D} m. Hitung perimeter trek itu. Guna π = ${fr(22, 7)}.	The diagram below shows a running track consisting of two straight lines ${Pj} m long and two semicircles with a diameter of ${D} m. Calculate the perimeter of the track. Use π = ${fr(22, 7)}.
+Sebiji pinggan bulat telah pecah. Pada serpihannya, seorang murid mengukur satu perentas sepanjang ${ab} cm. Jarak perentas itu dari pusat pinggan ialah ${d} cm. Berapakah diameter pinggan itu?	A round plate is broken. On a broken piece, a pupil measures a chord ${ab} cm long. The distance of the chord from the centre of the plate is ${d} cm. What is the diameter of the plate?
+Sebuah terowong air berbentuk bulatan mempunyai jejari ${j} m. Permukaan air di dalam terowong itu membentuk perentas selebar ${ab} m di bawah pusat. Berapakah kedalaman air yang paling dalam?	A circular water tunnel has a radius of ${j} m. The water surface in the tunnel forms a chord ${ab} m wide below the centre. What is the greatest depth of the water?
+Sebatang rod lurus ${A}${B} sepanjang ${ab} cm dipasang merentasi sebuah gelung bulat berpusat O. Seutas tali dari O diikat tegak lurus pada rod itu di titik ${M}. Cari jarak ${A}${M}.	A straight rod ${A}${B} of length ${ab} cm is fixed across a circular hoop with centre O. A string from O is tied perpendicular to the rod at point ${M}. Find the distance ${A}${M}.
+Titik A dan B terletak pada lilitan sebuah bulatan berpusat O dengan keadaan AOB ialah satu garis lurus. Diberi OA = ${j} cm. ${N} berkata panjang AB ialah ${j} cm. Adakah ${N} betul?	Points A and B lie on the circumference of a circle with centre O such that AOB is a straight line. Given OA = ${j} cm. ${N} says the length of AB is ${j} cm. Is ${N} correct?
+Rajah di bawah menunjukkan sebuah padang berbentuk segi empat tepat ${Pj} m × ${D} m dengan separuh bulatan pada kedua-dua hujungnya. Hitung luas padang itu. Guna π = ${fr(22, 7)}.	The diagram below shows a field in the shape of a rectangle ${Pj} m × ${D} m with a semicircle at both ends. Calculate the area of the field. Use π = ${fr(22, 7)}.
+Sebuah meja bulat mempunyai jejari ${j} cm. Satu garis lurus dilukis dari tepi ke tepi meja sebagai perentas pada jarak ${d} cm dari pusat meja. Berapakah panjang garis itu?	A round table has a radius of ${j} cm. A straight line is drawn from edge to edge of the table as a chord at a distance of ${d} cm from the centre of the table. What is the length of the line?
+Sebuah roda berjejari ${j} cm mempunyai sebatang palang lurus sepanjang ${ab} cm yang kedua-dua hujungnya menyentuh bingkai roda. Berapakah jarak palang itu dari pusat roda?	A wheel with a radius of ${j} cm has a straight bar ${ab} cm long with both ends touching the rim of the wheel. What is the distance of the bar from the centre of the wheel?
+${N} mengira luas sektor berjejari ${j} cm dan bersudut ${th}° dengan rumus ${fr(`${th}°`, '360°')} × 2πj. Adakah kaedah ${N} betul? Jika tidak, cari luas yang betul. ${pt}	${N} calculated the area of a sector with a radius of ${j} cm and an angle of ${th}° using the formula ${fr(`${th}°`, '360°')} × 2πr. Is ${N}'s method correct? If not, find the correct area. ${pt}
+${n} keping syiling yang sama saiz disusun sebaris dan bersentuhan antara satu sama lain. Panjang barisan syiling itu ialah ${2 * n * j} mm. Cari jejari setiap syiling.	${n} coins of the same size are arranged in a row touching one another. The length of the row of coins is ${2 * n * j} mm. Find the radius of each coin.
+Dalam rajah di bawah, perentas AB selari dengan perentas CD. Jejari bulatan ialah ${j} cm, AB = ${ab} cm dan CD = ${cd} cm. Hitung jarak MN di antara dua perentas itu.	In the diagram below, the chord AB is parallel to the chord CD. The radius of the circle is ${j} cm, AB = ${ab} cm and CD = ${cd} cm. Calculate the distance MN between the two chords.
+Sekeping pizza berbentuk sektor dipotong daripada sebiji pizza berjejari ${j} cm. Luas kepingan itu ialah ${S} cm². Berapakah sudut di pusat kepingan pizza itu? ${pt}	A sector-shaped slice of pizza is cut from a pizza with a radius of ${j} cm. The area of the slice is ${S} cm². What is the angle at the centre of the slice of pizza? ${pt}
+Sebuah roda pengukur jalan berdiameter ${D} cm berputar ${n} kali di sepanjang sebatang jalan. Berapakah panjang jalan itu, dalam meter? Guna π = ${fr(22, 7)}.	A road measuring wheel with a diameter of ${D} cm rotates ${n} times along a road. What is the length of the road, in metres? Use π = ${fr(22, 7)}.
+Perentas AB dan CD dalam bulatan berpusat O adalah sama panjang. Diberi OM = ${d} cm dengan OM berserenjang dengan AB. Cari panjang ON, iaitu jarak CD dari O.	The chords AB and CD in a circle with centre O are equal in length. Given OM = ${d} cm where OM is perpendicular to AB. Find the length of ON, that is the distance of CD from O.
+Sebiji kek berbentuk bulatan berjejari ${j} cm. Sepotong kek berbentuk sektor dengan sudut ${th}° dipotong. Hitung luas permukaan atas potongan kek itu. ${pt}	A round cake has a radius of ${j} cm. A sector-shaped slice with an angle of ${th}° is cut. Calculate the area of the top surface of the slice. ${pt}
+Rajah di bawah menunjukkan dua bulatan sepusat berjejari ${R} cm dan ${r} cm. Hitung luas kawasan berlorek di antara dua bulatan itu. Guna π = ${fr(22, 7)}.	The diagram below shows two concentric circles with radii ${R} cm and ${r} cm. Calculate the area of the shaded region between the two circles. Use π = ${fr(22, 7)}.
+Diameter sebuah roda basikal ialah ${D} cm. Hitung jarak, dalam m, yang dilalui oleh basikal itu apabila rodanya berputar ${n} kali. Guna π = ${fr(22, 7)}.	The diameter of a bicycle wheel is ${D} cm. Calculate the distance, in m, travelled by the bicycle when its wheel rotates ${n} times. Use π = ${fr(22, 7)}.
+Jarum minit sebuah jam dinding panjangnya ${j} cm. Jarum itu berputar sebanyak ${th}°. Berapakah panjang lengkok yang dilalui oleh hujung jarum itu? ${pt}	The minute hand of a wall clock is ${j} cm long. The hand rotates through ${th}°. What is the length of the arc travelled by the tip of the hand? ${pt}
+Roda sebuah kereta sorong mempunyai diameter ${D} cm. Berapakah bilangan putaran lengkap roda itu untuk bergerak sejauh ${bn(m)} m? Guna π = ${fr(22, 7)}.	The wheel of a wheelbarrow has a diameter of ${D} cm. How many complete rotations does the wheel make to travel ${bn(m)} m? Use π = ${fr(22, 7)}.
+Sebiji pizza berjejari ${j} cm dipotong kepada ${n} keping sektor yang sama besar. Cari panjang tepi lengkok bagi sekeping pizza. Guna π = ${fr(22, 7)}.	A pizza with a radius of ${j} cm is cut into ${n} equal sector-shaped slices. Find the length of the curved edge of one slice of pizza. Use π = ${fr(22, 7)}.
+Dalam rajah di bawah, garis O${M} dari pusat O berserenjang dengan perentas ${A}${B}. Jika panjang ${A}${B} ialah ${ab} cm, berapakah panjang ${M}${B}?	In the diagram below, the line O${M} from the centre O is perpendicular to the chord ${A}${B}. If the length of ${A}${B} is ${ab} cm, what is the length of ${M}${B}?
+Dalam rajah di bawah, O ialah pusat bulatan, O${M} berserenjang dengan ${A}${B}, O${A} = ${j} cm dan O${M} = ${d} cm. Hitung panjang perentas ${A}${B}.	In the diagram below, O is the centre of the circle, O${M} is perpendicular to ${A}${B}, O${A} = ${j} cm and O${M} = ${d} cm. Calculate the length of the chord ${A}${B}.
+Sebiji pizza berbentuk bulatan berjejari ${j} cm dipotong kepada ${n} keping sektor yang sama besar. Hitung luas sekeping pizza. Guna π = ${fr(22, 7)}.	A round pizza with a radius of ${j} cm is cut into ${n} equal sector-shaped slices. Calculate the area of one slice of pizza. Use π = ${fr(22, 7)}.
+Sebuah cincin logam berbentuk gelang mempunyai jejari luar ${R} mm dan jejari dalam ${r} mm. Cari luas permukaan cincin itu. Guna π = ${fr(22, 7)}.	A metal ring has an outer radius of ${R} mm and an inner radius of ${r} mm. Find the surface area of the ring. Use π = ${fr(22, 7)}.
+Diberi O${A} = ${j} cm dan O${M} = ${d} cm dengan O${M} berserenjang dengan perentas ${A}${B}. Cari panjang ${A}${M}, seterusnya panjang ${A}${B}.	Given O${A} = ${j} cm and O${M} = ${d} cm where O${M} is perpendicular to the chord ${A}${B}. Find the length of ${A}${M}, hence the length of ${A}${B}.
+Dalam rajah di bawah, O${M} berserenjang dengan perentas ${A}${B}. Diberi ${A}${B} = ${ab} cm dan jejari bulatan = ${j} cm. Hitung panjang O${M}.	In the diagram below, O${M} is perpendicular to the chord ${A}${B}. Given ${A}${B} = ${ab} cm and the radius of the circle = ${j} cm. Calculate the length of O${M}.
+Jejari sebuah bulatan ialah ${j} cm dan jarak perentas ${A}${B} dari pusat ialah ${d} cm. ${N} mendapati ${A}${B} = ${h} cm. Adakah ${N} betul?	The radius of a circle is ${j} cm and the distance of the chord ${A}${B} from the centre is ${d} cm. ${N} found ${A}${B} = ${h} cm. Is ${N} correct?
+${N} berkata jika sudut di pusat bagi sektor minor ialah ${th}°, maka sudut di pusat bagi sektor major ialah ${180 - th}°. Adakah ${N} betul?	${N} says if the angle at the centre of the minor sector is ${th}°, then the angle at the centre of the major sector is ${180 - th}°. Is ${N} correct?
+Perentas sepanjang ${ab} cm berada ${d} cm dari pusat bulatan. ${N} mengira jejari dengan ${rt(`${ab}² + ${d}²`)}. Adakah kaedah ${N} betul?	A chord ${ab} cm long is ${d} cm from the centre of a circle. ${N} calculated the radius with ${rt(`${ab}² + ${d}²`)}. Is ${N}'s method correct?
+Diameter sebuah bulatan kecil sama dengan jejari sebuah bulatan besar. Diameter bulatan besar ialah ${4 * j} cm. Cari jejari bulatan kecil.	The diameter of a small circle is equal to the radius of a large circle. The diameter of the large circle is ${4 * j} cm. Find the radius of the small circle.
+Perentas ${A}${B} = ${ab} cm dalam bulatan berjejari ${j} cm. ${N} mengira O${M} dengan ${rt(`${j}² − ${ab}²`)}. Adakah kaedah ${N} betul?	The chord ${A}${B} = ${ab} cm in a circle with a radius of ${j} cm. ${N} calculated O${M} with ${rt(`${j}² − ${ab}²`)}. Is ${N}'s method correct?
+Hujung jarum minit sepanjang ${j} cm bergerak sejauh ${L} cm di sepanjang satu lengkok. Berapakah sudut yang dilalui oleh jarum itu? ${pt}	The tip of a minute hand ${j} cm long moves ${L} cm along an arc. What is the angle turned by the hand? ${pt}
+Sebiji pizza berjejari ${j} cm dipotong kepada ${n} keping sektor yang sama besar. Hitung perimeter sekeping pizza. Guna π = ${fr(22, 7)}.	A pizza with a radius of ${j} cm is cut into ${n} equal sector-shaped slices. Calculate the perimeter of one slice of pizza. Use π = ${fr(22, 7)}.
+Diameter CD sebuah bulatan berpusat O berserenjang dengan perentas AB di M. Diberi jejari = ${j} cm dan AB = ${ab} cm. Hitung panjang CM.	The diameter CD of a circle with centre O is perpendicular to the chord AB at M. Given the radius = ${j} cm and AB = ${ab} cm. Calculate the length of CM.
+Sebuah kolam bulat berjejari ${r} m dikelilingi oleh laluan pejalan kaki selebar ${R - r} m. Cari luas laluan itu. Guna π = ${fr(22, 7)}.	A round pond with a radius of ${r} m is surrounded by a footpath ${R - r} m wide. Find the area of the footpath. Use π = ${fr(22, 7)}.
+${N} berkata bahagian ${lab} dalam rajah di bawah ialah ${claim.toLowerCase()}. Adakah ${N} betul? Jika tidak, nyatakan nama yang betul.	${N} says the part ${lab} in the diagram below is the ${claim.toLowerCase()}. Is ${N} correct? If not, state the correct name.
+Dalam rajah di bawah, diameter CD berserenjang dengan perentas AB di M. Jejari bulatan ialah ${j} cm dan AB = ${ab} cm. Cari panjang MD.	In the diagram below, the diameter CD is perpendicular to the chord AB at M. The radius of the circle is ${j} cm and AB = ${ab} cm. Find the length of MD.
+${N} berkata perimeter sebuah separuh bulatan berdiameter ${D} cm ialah ${bn(11 / 7 * D)} cm. Adakah ${N} betul? Guna π = ${fr(22, 7)}.	${N} says the perimeter of a semicircle with a diameter of ${D} cm is ${bn(11 / 7 * D)} cm. Is ${N} correct? Use π = ${fr(22, 7)}.
+Lengkapkan: Oleh sebab O${M} berserenjang dengan ${A}${B}, maka ${A}${M} = ${M}${B}. Jika ${A}${B} = ${ab} cm, maka ${A}${M} = ___ cm.	Complete: Since O${M} is perpendicular to ${A}${B}, ${A}${M} = ${M}${B}. If ${A}${B} = ${ab} cm, then ${A}${M} = ___ cm.
+Perentas ${A}${B} yang panjangnya ${ab} cm terletak dalam sebuah bulatan berpusat O berjejari ${j} cm. Cari jarak perentas itu dari O.	A chord ${A}${B} of length ${ab} cm lies in a circle with centre O and radius ${j} cm. Find the distance of the chord from O.
+${N} mengira lilitan sebuah bulatan yang ${gvb} dengan rumus πj². Adakah kaedah ${N} betul? Jika tidak, cari lilitan yang betul. ${pt}	${N} calculated the circumference of a circle ${gvb} using the formula πr². Is ${N}'s method correct? If not, find the correct circumference. ${pt}
+Lengkok minor ${A}${B} mencangkum sudut ${th}° di pusat O. Berapakah sudut yang dicangkum oleh lengkok major ${A}${B} di pusat O?	The minor arc ${A}${B} subtends an angle of ${th}° at the centre O. What is the angle subtended by the major arc ${A}${B} at the centre O?
+${N} mengira luas sebuah bulatan yang ${gvb} dengan rumus 2πj. Adakah kaedah ${N} betul? Jika tidak, cari luas yang betul. ${pt}	${N} calculated the area of a circle ${gvb} using the formula 2πr. Is ${N}'s method correct? If not, find the correct area. ${pt}
+Dua perentas berada pada jarak yang sama dari pusat bulatan. Apakah yang boleh dikatakan tentang panjang kedua-dua perentas itu?	Two chords are at the same distance from the centre of a circle. What can be said about the lengths of the two chords?
+Rajah di bawah menunjukkan sektor ${A}O${B} dengan jejari ${j} cm dan ∠${A}O${B} = ${th}°. Cari panjang lengkok ${A}${B}. ${pt}	The diagram below shows the sector ${A}O${B} with a radius of ${j} cm and ∠${A}O${B} = ${th}°. Find the length of the arc ${A}${B}. ${pt}
+Perentas AB dan CD masing-masing berjarak ${d} cm dari pusat O. ${N} berkata CD lebih panjang daripada AB. Adakah ${N} betul?	The chords AB and CD are each ${d} cm from the centre O. ${N} says CD is longer than AB. Is ${N} correct?
+Rajah di bawah menunjukkan sektor ${A}O${B} dengan jejari ${j} cm dan ∠${A}O${B} = ${th}°. Cari luas sektor ${A}O${B}. ${pt}	The diagram below shows the sector ${A}O${B} with a radius of ${j} cm and ∠${A}O${B} = ${th}°. Find the area of the sector ${A}O${B}. ${pt}
+Sebuah bandul berayun melalui sudut ${th}°. Hujungnya melalui lengkok sepanjang ${L} cm. Berapakah panjang bandul itu? ${pt}	A pendulum swings through an angle of ${th}°. Its tip travels along an arc ${L} cm long. What is the length of the pendulum? ${pt}
+Dalam rajah di bawah, AB = CD = ${ab} cm. Jarak perentas AB dari pusat O ialah ${d} cm. Berapakah jarak perentas CD dari O?	In the diagram below, AB = CD = ${ab} cm. The distance of the chord AB from the centre O is ${d} cm. What is the distance of the chord CD from O?
+O${M} berserenjang dengan perentas ${A}${B} yang panjangnya ${ab} cm. ${N} berkata ${A}${M} = ${ab} cm. Adakah ${N} betul?	O${M} is perpendicular to the chord ${A}${B} of length ${ab} cm. ${N} says ${A}${M} = ${ab} cm. Is ${N} correct?
+O ialah pusat bulatan dan O${M} berserenjang dengan perentas ${A}${B}. Diberi ${A}${B} = ${ab} cm, cari panjang ${A}${M}.	O is the centre of the circle and O${M} is perpendicular to the chord ${A}${B}. Given ${A}${B} = ${ab} cm, find the length of ${A}${M}.
+Lilitan sebuah bulatan ialah ${L} ${u}. ${N} berkata jejari bulatan itu ialah ${bn(2 * j)} ${u}. Adakah ${N} betul? ${pt}	The circumference of a circle is ${L} ${u}. ${N} says the radius of the circle is ${bn(2 * j)} ${u}. Is ${N} correct? ${pt}
+Rajah di bawah menunjukkan sebuah separuh bulatan berdiameter ${D} cm. Hitung perimeter rajah itu. Guna π = ${fr(22, 7)}.	The diagram below shows a semicircle with a diameter of ${D} cm. Calculate the perimeter of the diagram. Use π = ${fr(22, 7)}.
+Dalam rajah di bawah, O${M} berserenjang dengan ${A}${B}, ${A}${B} = ${ab} cm dan O${M} = ${d} cm. Hitung panjang O${A}.	In the diagram below, O${M} is perpendicular to ${A}${B}, ${A}${B} = ${ab} cm and O${M} = ${d} cm. Calculate the length of O${A}.
+Panjang lengkok ${A}${B} bagi sebuah bulatan berpusat O yang berjejari ${j} cm ialah ${L} cm. Cari ∠${A}O${B}. ${pt}	The length of arc ${A}${B} of a circle with centre O and a radius of ${j} cm is ${L} cm. Find ∠${A}O${B}. ${pt}
+Sebuah lengkok sepanjang ${L} cm mencangkum sudut θ di pusat sebuah bulatan berjejari ${j} cm. Hitung nilai θ. ${pt}	An arc ${L} cm long subtends an angle θ at the centre of a circle with a radius of ${j} cm. Calculate the value of θ. ${pt}
+Sebuah tingkap berbentuk separuh bulatan mempunyai diameter ${D} cm. Hitung luas tingkap itu. Guna π = ${fr(22, 7)}.	A semicircular window has a diameter of ${D} cm. Calculate the area of the window. Use π = ${fr(22, 7)}.
+Garis lurus dari pusat bulatan berserenjang dengan perentas AB di titik M. Apakah hubungan antara panjang AM dan MB?	A straight line from the centre of a circle is perpendicular to the chord AB at point M. What is the relationship between the lengths of AM and MB?
+Sebuah bulatan berpusat O mempunyai jejari ${j} cm. Perentas ${A}${B} berada ${d} cm dari O. Cari panjang ${A}${B}.	A circle with centre O has a radius of ${j} cm. The chord ${A}${B} is ${d} cm from O. Find the length of ${A}${B}.
+Lengkapkan: Jika sudut di pusat bagi sektor minor ialah ${th}°, maka sudut di pusat bagi sektor major ialah ___°.	Complete: If the angle at the centre of the minor sector is ${th}°, then the angle at the centre of the major sector is ___°.
+Dua perentas dalam sebuah bulatan mempunyai panjang yang berbeza. Perentas yang manakah lebih dekat dengan pusat?	Two chords in a circle have different lengths. Which chord is nearer to the centre?
+Panjang lengkok minor sebuah bulatan ialah ${L} cm dan sudut di pusatnya ${th}°. Cari jejari bulatan itu. ${pt}	The length of the minor arc of a circle is ${L} cm and its angle at the centre is ${th}°. Find the radius of the circle. ${pt}
+Luas sebuah bulatan ialah ${A} ${u}². ${N} berkata jejarinya ialah ${bn(j * j)} ${u}. Adakah ${N} betul? ${pt}	The area of a circle is ${A} ${u}². ${N} says its radius is ${bn(j * j)} ${u}. Is ${N} correct? ${pt}
+Diameter sebuah bulatan ialah ${bn(dd)} cm. ${N} berkata jejarinya ialah ${bn(dd * 2)} cm. Adakah ${N} betul?	The diameter of a circle is ${bn(dd)} cm. ${N} says its radius is ${bn(dd * 2)} cm. Is ${N} correct?
+Seutas dawai dibengkokkan dengan tepat menjadi sebuah bulatan yang ${gvb}. Berapakah panjang dawai itu? ${pt}	A piece of wire is bent exactly into a circle ${gvb}. What is the length of the wire? ${pt}
+Jejari sebuah bulatan ialah ${bn(j)} cm. ${N} berkata diameternya ialah ${bn(j / 2)} cm. Adakah ${N} betul?	The radius of a circle is ${bn(j)} cm. ${N} says its diameter is ${bn(j / 2)} cm. Is ${N} correct?
+Sudut di pusat bagi sektor major sebuah bulatan ialah ${360 - th}°. Cari sudut di pusat bagi sektor minor.	The angle at the centre of the major sector of a circle is ${360 - th}°. Find the angle at the centre of the minor sector.
+Sudut di pusat bagi sektor minor ${A}O${B} ialah ${th}°. Cari sudut di pusat bagi sektor major ${A}O${B}.	The angle at the centre of the minor sector ${A}O${B} is ${th}°. Find the angle at the centre of the major sector ${A}O${B}.
+Hitung panjang lengkok bagi sebuah bulatan berjejari ${j} cm yang mencangkum sudut ${th}° di pusat. ${pt}	Calculate the length of arc of a circle with a radius of ${j} cm that subtends an angle of ${th}° at the centre. ${pt}
+Pembahagi dua sama serenjang bagi sebarang perentas sentiasa melalui satu titik tetap. Namakan titik itu.	The perpendicular bisector of any chord always passes through a fixed point. Name the point.
+Sebuah sektor bulatan berjejari ${j} cm mempunyai luas ${S} cm². Hitung sudut di pusat sektor itu. ${pt}	A sector of a circle with a radius of ${j} cm has an area of ${S} cm². Calculate the angle at the centre of the sector. ${pt}
+Perentas AB dan CD sama panjang. OM = ${d} cm ialah jarak AB dari pusat. Berapakah jarak CD dari pusat?	The chords AB and CD are equal in length. OM = ${d} cm is the distance of AB from the centre. What is the distance of CD from the centre?
+Hitung luas sektor sebuah bulatan berjejari ${j} cm jika sudut di pusat sektor itu ialah ${th}°. ${pt}	Calculate the area of a sector of a circle with a radius of ${j} cm if the angle at the centre of the sector is ${th}°. ${pt}
+${N} lupa menambah panjang diameter (sisi lurus): ${bn(11 / 7 * D)} + ${D} = ${bn(11 / 7 * D + D)} cm.	${N} forgot to add the length of the diameter (the straight side): ${bn(11 / 7 * D)} + ${D} = ${bn(11 / 7 * D + D)} cm.
+Sebuah kolam berbentuk bulatan mempunyai luas permukaan ${A} ${u}². Berapakah jejari kolam itu? ${pt}	A circular pond has a surface area of ${A} ${u}². What is the radius of the pond? ${pt}
+O${M} berserenjang dengan perentas ${A}${B} dan ${A}${M} = ${am} cm. Cari panjang perentas ${A}${B}.	O${M} is perpendicular to the chord ${A}${B} and ${A}${M} = ${am} cm. Find the length of the chord ${A}${B}.
+${C}${D} menyambungkan dua titik pada lilitan, jadi ${C}${D} ialah perentas. Jejari itu ialah O${E}.	${C}${D} joins two points on the circumference, so ${C}${D} is a chord. The radius is O${E}.
+Apakah sudut di antara perentas dengan garis lurus dari pusat bulatan ke titik tengah perentas itu?	What is the angle between a chord and the straight line from the centre of the circle to the midpoint of the chord?
+Perentas ${A}${B} sepanjang ${ab} cm berada ${d} cm dari pusat bulatan O. Cari jejari bulatan itu.	A chord ${A}${B} of length ${ab} cm is ${d} cm from the centre of the circle O. Find the radius of the circle.
+Garis lurus dari pusat bulatan yang berserenjang dengan perentas membahagi dua sama perentas itu.	A straight line from the centre of a circle that is perpendicular to a chord bisects the chord.
+Sebiji pinggan berbentuk bulatan mempunyai diameter ${bn(dd)} cm. Berapakah jejari pinggan itu?	A circular plate has a diameter of ${bn(dd)} cm. What is the radius of the plate?
+Sebuah jam dinding berbentuk bulatan mempunyai jejari ${bn(j)} cm. Berapakah diameter jam itu?	A circular wall clock has a radius of ${bn(j)} cm. What is the diameter of the clock?
+O ialah pusat bulatan di bawah. ${N} berkata garis ${claim} ialah ${what}. Adakah ${N} betul?	O is the centre of the circle below. ${N} says the line ${claim} is the ${what}. Is ${N} correct?
+Perentas yang paling panjang dalam sebuah bulatan ialah ${2 * j} cm. Cari jejari bulatan itu.	The longest chord in a circle is ${2 * j} cm. Find the radius of the circle.
+Hasil tambah jejari dan diameter sebuah bulatan ialah ${3 * j} cm. Cari diameter bulatan itu.	The sum of the radius and the diameter of a circle is ${3 * j} cm. Find the diameter of the circle.
+${C}${D} tidak melalui pusat O, jadi ${C}${D} ialah perentas sahaja. Diameter ialah ${A}${B}.	${C}${D} does not pass through the centre O, so ${C}${D} is only a chord. The diameter is ${A}${B}.
+Luas sebuah bulatan ialah ${bn(22 / 7 * j * j)} cm². Berapakah jejarinya? (π = ${fr(22, 7)})	The area of a circle is ${bn(22 / 7 * j * j)} cm². What is its radius? (π = ${fr(22, 7)})
+Sekeping plat logam berbentuk bulatan mempunyai ${gv}. Berapakah luas plat logam itu? ${pt}	A circular metal plate has ${gv}. What is the area of the metal plate? ${pt}
+Sektor bersudut ${th}° mempunyai panjang lengkok ${L} cm. Cari diameter bulatan itu. ${pt}	A sector with an angle of ${th}° has an arc length of ${L} cm. Find the diameter of the circle. ${pt}
+Lilitan sebuah bulatan ialah ${bn(44 * j / 7)} cm. Berapakah jejarinya? (π = ${fr(22, 7)})	The circumference of a circle is ${bn(44 * j / 7)} cm. What is its radius? (π = ${fr(22, 7)})
+AOB ialah garis lurus yang melalui pusat, jadi AB ialah diameter = 2 × OA = ${2 * j} cm.	AOB is a straight line through the centre, so AB is a diameter = 2 × OA = ${2 * j} cm.
+Sebuah ${obj} berbentuk bulatan mempunyai ${gv}. Hitung luas permukaan ${obj} itu. ${pt}	A circular ${obj} has ${gv}. Calculate the surface area of the ${obj}. ${pt}
+Rajah di bawah menunjukkan sebuah bulatan. Apakah nama bahagian ${lab} yang ditandakan?	The diagram below shows a circle. What is the name of the part ${lab} marked?
+Dua separuh bulatan = satu bulatan: ${fr(22, 7)} × ${D / 2}² = ${bn(area - Pj * D)} m².	Two semicircles = one circle: ${fr(22, 7)} × ${D / 2}² = ${bn(area - Pj * D)} m².
+Rajah di bawah menunjukkan sebuah bulatan berpusat O. Namakan ${what} dalam rajah itu.	The diagram below shows a circle with centre O. Name the ${what} in the diagram.
+Sebuah ${obj} berbentuk bulatan mempunyai ${gv}. Berapakah lilitan ${obj} itu? ${pt}	A circular ${obj} has ${gv}. What is the circumference of the ${obj}? ${pt}
+Lengkapkan: Panjang lengkok = ${fr(`${th}°`, '360°')} × 2 × π × ${j} = ___ cm. ${pt}	Complete: Length of arc = ${fr(`${th}°`, '360°')} × 2 × π × ${j} = ___ cm. ${pt}
+Garis dari pusat yang berserenjang dengan perentas membahagi dua sama perentas itu.	A line from the centre that is perpendicular to the chord bisects the chord.
+Sebuah gelung rotan mempunyai lilitan ${L} ${u}. Berapakah jejari gelung itu? ${pt}	A rattan hoop has a circumference of ${L} ${u}. What is the radius of the hoop? ${pt}
+Jejari = ${j} cm dan panjang lengkok = ${bn(L)} cm. Berapakah θ? (π = ${fr(22, 7)})	Radius = ${j} cm and length of arc = ${bn(L)} cm. What is θ? (π = ${fr(22, 7)})
+Luas sektor ${A}O${B} ialah ${S} cm² dan jejarinya ${j} cm. Cari ∠${A}O${B}. ${pt}	The area of the sector ${A}O${B} is ${S} cm² and its radius is ${j} cm. Find ∠${A}O${B}. ${pt}
+Kawasan yang dibatasi oleh satu perentas dan satu lengkok ialah <b>tembereng</b>.	The region enclosed by a chord and an arc is a <b>segment</b>.
+Lengkapkan: Jika diameter sebuah bulatan = ${bn(dd)} cm, maka jejarinya = ___ cm.	Complete: If the diameter of a circle = ${bn(dd)} cm, then its radius = ___ cm.
+Lengkapkan: Jika jejari sebuah bulatan = ${bn(j)} cm, maka diameternya = ___ cm.	Complete: If the radius of a circle = ${bn(j)} cm, then its diameter = ___ cm.
+${M} ialah titik tengah ${A}${B}, jadi ${A}${M} ialah separuh daripada ${A}${B}.	${M} is the midpoint of ${A}${B}, so ${A}${M} is half of ${A}${B}.
+Jejari = ${j} cm dan luas sektor = ${bn(S)} cm². Berapakah θ? (π = ${fr(22, 7)})	Radius = ${j} cm and area of sector = ${bn(S)} cm². What is θ? (π = ${fr(22, 7)})
+Dalam rajah di bawah, OM = ON = ${d} cm. Diberi AB = ${ab} cm, cari panjang CD.	In the diagram below, OM = ON = ${d} cm. Given AB = ${ab} cm, find the length of CD.
+Panjang lengkok sekeping = ${bn(44 / 7 * j)} ÷ ${n} = ${bn(44 / 7 * j / n)} cm.	Length of arc of one slice = ${bn(44 / 7 * j)} ÷ ${n} = ${bn(44 / 7 * j / n)} cm.
+Jejari = ${j} cm, sudut = ${th}°. Berapakah panjang lengkok? (π = ${fr(22, 7)})	Radius = ${j} cm, angle = ${th}°. What is the length of arc? (π = ${fr(22, 7)})
+Lengkapkan: Luas sektor = ${fr(`${th}°`, '360°')} × π × ${j}² = ___ cm². ${pt}	Complete: Area of sector = ${fr(`${th}°`, '360°')} × π × ${j}² = ___ cm². ${pt}
+Dua perentas yang sama panjang berada pada jarak yang sama dari pusat bulatan.	Two equal chords are at the same distance from the centre of the circle.
+Guna Teorem Pythagoras dalam segi tiga O${A}${M}: O${A}² = O${M}² + ${A}${M}².	Use Pythagoras theorem in the triangle O${A}${M}: O${A}² = O${M}² + ${A}${M}².
+Dua separuh bulatan = satu lilitan: ${fr(22, 7)} × ${D} = ${bn(22 / 7 * D)} m.	Two semicircles = one circumference: ${fr(22, 7)} × ${D} = ${bn(22 / 7 * D)} m.
+Garis lurus yang menyambungkan dua titik pada lilitan ialah <b>perentas</b>.	A straight line that joins two points on the circumference is a <b>chord</b>.
+Panjang lengkok = 2 × ${fr(22, 7)} × ${j} ÷ ${n} = ${bn(44 / 7 * j / n)} cm.	Length of arc = 2 × ${fr(22, 7)} × ${j} ÷ ${n} = ${bn(44 / 7 * j / n)} cm.
+Garis dari pusat ke titik tengah perentas adalah selari dengan perentas itu.	The line from the centre to the midpoint of a chord is parallel to the chord.
+Kawasan yang dibatasi oleh dua jejari dan satu lengkok ialah <b>sektor</b>.	The region enclosed by two radii and an arc is a <b>sector</b>.
+Tembereng ini lebih kecil daripada separuh bulatan: <b>tembereng minor</b>.	This segment is smaller than half of the circle: <b>minor segment</b>.
+Tembereng ini lebih besar daripada separuh bulatan: <b>tembereng major</b>.	This segment is larger than half of the circle: <b>major segment</b>.
+Panjang lengkok = ${fr(1, 2)} × ${fr(22, 7)} × ${D} = ${bn(11 / 7 * D)} cm.	Length of arc = ${fr(1, 2)} × ${fr(22, 7)} × ${D} = ${bn(11 / 7 * D)} cm.
+Diameter yang berserenjang dengan perentas membahagi dua sama perentas itu.	A diameter that is perpendicular to a chord bisects the chord.
+Jejari = ${j} cm, sudut = ${th}°. Berapakah luas sektor? (π = ${fr(22, 7)})	Radius = ${j} cm, angle = ${th}°. What is the area of the sector? (π = ${fr(22, 7)})
+Pembahagi dua sama serenjang bagi sebarang perentas melalui pusat bulatan.	The perpendicular bisector of any chord passes through the centre of the circle.
+Lengkok ini lebih panjang daripada separuh lilitan: <b>lengkok major</b>.	This arc is longer than half of the circumference: <b>major arc</b>.
+Bahagian ${lab} ialah ${ans.toLowerCase()}, bukan ${claim.toLowerCase()}.	The part ${lab} is the ${ans.toLowerCase()}, not the ${claim.toLowerCase()}.
+Lengkok ini lebih pendek daripada separuh lilitan: <b>lengkok minor</b>.	This arc is shorter than half of the circumference: <b>minor arc</b>.
+Lilitan sebuah bulatan ialah ${L} ${u}. Cari diameter bulatan itu. ${pt}	The circumference of a circle is ${L} ${u}. Find the diameter of the circle. ${pt}
+${N} lupa mencari punca kuasa dua: j² = ${bn(j * j)}, maka j = ${bn(j)}.	${N} forgot to find the square root: r² = ${bn(j * j)}, so r = ${bn(j)}.
+OM berserenjang dengan perentas AB. AB = ${ab} cm. Berapakah panjang AM?	OM is perpendicular to the chord AB. AB = ${ab} cm. What is the length of AM?
+Berdasarkan rajah di bawah, garis lurus manakah yang merupakan ${what}?	Based on the diagram below, which straight line is the ${what}?
+Lengkapkan: Jika AB = CD = ${ab} cm dan OM = ${d} cm, maka ON = ___ cm.	Complete: If AB = CD = ${ab} cm and OM = ${d} cm, then ON = ___ cm.
+${N} hanya mengira ${A}${M} = ${h} cm; panjang ${A}${B} = 2 × ${A}${M}.	${N} only calculated ${A}${M} = ${h} cm; the length of ${A}${B} = 2 × ${A}${M}.
+Kawasan itu ialah sektor. Tembereng dibatasi oleh perentas dan lengkok.	That region is a sector. A segment is enclosed by a chord and an arc.
+Dua perentas yang sama jarak dari pusat mempunyai panjang yang berbeza.	Two chords that are equidistant from the centre have different lengths.
+Garis dari pusat ke titik tengah perentas berserenjang dengan perentas.	The line from the centre to the midpoint of a chord is perpendicular to the chord.
+Garis lurus dari pusat ke satu titik pada lilitan ialah <b>jejari</b>.	A straight line from the centre to a point on the circumference is a <b>radius</b>.
+Jarak permukaan air dari pusat = ${rt(`${j}² − ${ab / 2}²`)} = ${d} m.	Distance of the water surface from the centre = ${rt(`${j}² − ${ab / 2}²`)} = ${d} m.
+Lilitan sebuah bulatan ialah ${L} ${u}. Cari jejari bulatan itu. ${pt}	The circumference of a circle is ${L} ${u}. Find the radius of the circle. ${pt}
+Luas sebuah bulatan ialah ${A} ${u}². Cari diameter bulatan itu. ${pt}	The area of a circle is ${A} ${u}². Find the diameter of the circle. ${pt}
+Sektor ini lebih kecil daripada separuh bulatan: <b>sektor minor</b>.	This sector is smaller than half of the circle: <b>minor sector</b>.
+Sektor ini lebih besar daripada separuh bulatan: <b>sektor major</b>.	This sector is larger than half of the circle: <b>major sector</b>.
+${N} perlu guna separuh perentas, ${A}${M} = ${h} cm, bukan ${ab} cm.	${N} needs to use half of the chord, ${A}${M} = ${h} cm, not ${ab} cm.
+${C}${D} menyambungkan dua titik pada lilitan tetapi tidak melalui O.	${C}${D} joins two points on the circumference but does not pass through O.
+Diameter sebuah bulatan ialah ${bn(dd)} cm. Cari jejari bulatan itu.	The diameter of a circle is ${bn(dd)} cm. Find the radius of the circle.
+Luas sebuah bulatan ialah ${A} ${u}². Cari jejari bulatan itu. ${pt}	The area of a circle is ${A} ${u}². Find the radius of the circle. ${pt}
+Guna π = 3.142 dan beri jawapan betul kepada dua tempat perpuluhan.	Use π = 3.142 and give the answer correct to two decimal places.
+Namakan bahagian bulatan yang berlabel ${lab} dalam rajah di bawah.	Name the part of the circle labelled ${lab} in the diagram below.
+Jejari sebuah bulatan ialah ${bn(j)} cm. Cari diameter bulatan itu.	The radius of a circle is ${bn(j)} cm. Find the diameter of the circle.
+garis lurus yang menyambungkan pusat dengan satu titik pada lilitan	a straight line that joins the centre to a point on the circumference
+Pembahagi dua sama serenjang perentas ialah paksi simetri bulatan.	The perpendicular bisector of a chord is an axis of symmetry of the circle.
+Semakin panjang perentas, semakin dekat perentas itu dengan pusat.	The longer the chord, the nearer the chord is to the centre.
+${A}${B} melalui pusat O dan menyambungkan dua titik pada lilitan.	${A}${B} passes through the centre O and joins two points on the circumference.
+O${E} menyambungkan pusat dengan lilitan, jadi O${E} ialah jejari.	O${E} joins the centre to the circumference, so O${E} is a radius.
+Jejari = ${rt(`${h}² + ${d}²`)} = ${rt(h * h + d * d)} = ${j} cm.	Radius = ${rt(`${h}² + ${d}²`)} = ${rt(h * h + d * d)} = ${j} cm.
+Perimeter = lengkok + 2 jejari = ${bn(44 / 7 * j / n)} + ${2 * j}	Perimeter = arc + 2 radii = ${bn(44 / 7 * j / n)} + ${2 * j}
+Diameter ialah perentas yang paling panjang dalam sebuah bulatan.	The diameter is the longest chord in a circle.
+Perentas yang lebih panjang berada lebih jauh dari pusat bulatan.	A longer chord is further from the centre of the circle.
+Antara garis ${list} dalam rajah di bawah, yang manakah ${what}?	Among the lines ${list} in the diagram below, which one is the ${what}?
+Perentas yang sama jarak dari pusat bulatan adalah sama panjang.	Chords that are equidistant from the centre of the circle are equal in length.
+Luas padang = ${Pj * D} + ${bn(area - Pj * D)} = ${bn(area)} m².	Area of field = ${Pj * D} + ${bn(area - Pj * D)} = ${bn(area)} m².
+Perentas yang sama panjang adalah sama jarak dari pusat bulatan.	Equal chords are equidistant from the centre of the circle.
+Satu pusingan = 2 × ${Pj} + ${fr(22, 7)} × ${D} = ${bn(per)} m.	One lap = 2 × ${Pj} + ${fr(22, 7)} × ${D} = ${bn(per)} m.
+Lilitan pizza = 2 × ${fr(22, 7)} × ${j} = ${bn(44 / 7 * j)} cm.	Circumference of pizza = 2 × ${fr(22, 7)} × ${j} = ${bn(44 / 7 * j)} cm.
+Jejari = ${j} cm. Berapakah lilitan bulatan? (π = ${fr(22, 7)})	Radius = ${j} cm. What is the circumference of the circle? (π = ${fr(22, 7)})
+Diameter = ${dd} cm. Berapakah luas bulatan? (π = ${fr(22, 7)})	Diameter = ${dd} cm. What is the area of the circle? (π = ${fr(22, 7)})
+Lengkapkan: Bahagian ${lab} dalam rajah di bawah ialah ______.	Complete: The part ${lab} in the diagram below is the ______.
+Tidak betul. CD = AB kerana kedua-duanya sama jarak dari pusat	Not correct. CD = AB because both are equidistant from the centre
+Sudut sektor minor ialah ${th}°. Berapakah sudut sektor major?	The angle of the minor sector is ${th}°. What is the angle of the major sector?
+${N} mendarab dua diameter; sepatutnya jejari = diameter ÷ 2.	${N} doubled the diameter; it should be radius = diameter ÷ 2.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+OA = ${j} cm dan OM = ${d} cm. Berapakah panjang perentas AB?	OA = ${j} cm and OM = ${d} cm. What is the length of the chord AB?
+${N} membahagi dua jejari; sepatutnya diameter = 2 × jejari.	${N} halved the radius; it should be diameter = 2 × radius.
+Sebuah bulatan mempunyai banyak diameter yang melalui pusat.	A circle has many diameters passing through the centre.
+Diameter melalui pusat, jadi ia membahagi dua sama perentas.	A diameter passes through the centre, so it bisects the chord.
+Perentas yang lebih panjang berada lebih dekat dengan pusat.	A longer chord is nearer to the centre.
+Jejari = ${j} cm. Berapakah luas bulatan? (π = ${fr(22, 7)})	Radius = ${j} cm. What is the area of the circle? (π = ${fr(22, 7)})
+Diameter = 2 × jejari, maka jejari + diameter = 3 × jejari.	Diameter = 2 × radius, so radius + diameter = 3 × radius.
+O${E} menyambungkan pusat O dengan satu titik pada lilitan.	O${E} joins the centre O to a point on the circumference.
+Perentas yang melalui pusat bulatan ialah <b>diameter</b>.	A chord that passes through the centre of the circle is a <b>diameter</b>.
+Jejari = ${j} cm dan AB = ${2 * h} cm. Berapakah jarak OM?	Radius = ${j} cm and AB = ${2 * h} cm. What is the distance OM?
+Sempadan (perimeter) sebuah bulatan ialah <b>lilitan</b>.	The boundary (perimeter) of a circle is the <b>circumference</b>.
+Namakan bahagian bulatan yang ditakrifkan sebagai ${def}.	Name the part of the circle defined as ${def}.
+Lengkapkan: Lilitan bulatan yang ${gvb} = ___ ${u}. ${pt}	Complete: The circumference of a circle ${gvb} = ___ ${u}. ${pt}
+Perimeter = lengkok + diameter = ${bn(11 / 7 * D)} + ${D}	Perimeter = arc + diameter = ${bn(11 / 7 * D)} + ${D}
+titik tetap yang sama jarak dari semua titik pada lilitan	a fixed point that is equidistant from all points on the circumference
+kawasan yang dibatasi oleh satu perentas dan satu lengkok	the region enclosed by a chord and an arc
+Diameter melalui pusat dan merupakan perentas terpanjang.	The diameter passes through the centre and is the longest chord.
+Jarak AB dari O: OM = ${rt(`${j}² − ${h1}²`)} = ${d1} cm.	Distance of AB from O: OM = ${rt(`${j}² − ${h1}²`)} = ${d1} cm.
+Jarak CD dari O: ON = ${rt(`${j}² − ${h2}²`)} = ${d2} cm.	Distance of CD from O: ON = ${rt(`${j}² − ${h2}²`)} = ${d2} cm.
+${bn(2 * j)} ${u} ialah diameter; jejari = diameter ÷ 2.	${bn(2 * j)} ${u} is the diameter; radius = diameter ÷ 2.
+Perentas yang sama panjang adalah sama jarak dari pusat.	Equal chords are equidistant from the centre.
+Perentas yang sama jarak dari pusat adalah sama panjang.	Chords that are equidistant from the centre are equal in length.
+Jejari bulatan ialah ${bn(j)} cm. Berapakah diameternya?	The radius of the circle is ${bn(j)} cm. What is its diameter?
+Garis manakah ialah perentas yang <b>bukan</b> diameter?	Which line is a chord that is <b>not</b> a diameter?
+Cari jejari bagi bulatan yang berdiameter ${bn(dd)} cm.	Find the radius of a circle with a diameter of ${bn(dd)} cm.
+Lengkapkan: Luas bulatan yang ${gvb} = ___ ${u}². ${pt}	Complete: The area of a circle ${gvb} = ___ ${u}². ${pt}
+Tembereng dibatasi oleh satu perentas dan satu lengkok.	A segment is enclosed by a chord and an arc.
+Luas berlorek = luas bulatan besar − luas bulatan kecil	Shaded area = area of large circle − area of small circle
+AB = ${2 * h} cm dan OM = ${d} cm. Berapakah jejari OA?	AB = ${2 * h} cm and OM = ${d} cm. What is the radius OA?
+Perentas ini tidak melalui pusat, jadi bukan diameter.	This chord does not pass through the centre, so it is not a diameter.
+Cari diameter bagi bulatan yang berjejari ${bn(j)} cm.	Find the diameter of a circle with a radius of ${bn(j)} cm.
+Separuh lebar permukaan air = ${ab} ÷ 2 = ${ab / 2} m.	Half of the width of the water surface = ${ab} ÷ 2 = ${ab / 2} m.
+πj² ialah rumus luas. Rumus lilitan ialah 2πj atau πd.	πr² is the formula for area. The formula for circumference is 2πr or πd.
+kawasan yang dibatasi oleh dua jejari dan satu lengkok	the region enclosed by two radii and an arc
+Sebelah bertentangan: MN = ${d1} + ${d2} = ${dist} cm.	Opposite sides: MN = ${d1} + ${d2} = ${dist} cm.
+garis lurus yang menyambungkan dua titik pada lilitan	a straight line that joins two points on the circumference
+Semua jejari bagi sebuah bulatan adalah sama panjang.	All the radii of a circle are equal in length.
+Lengkok major lebih panjang daripada separuh lilitan.	A major arc is longer than half of the circumference.
+Luas segi empat tepat = ${Pj} × ${D} = ${Pj * D} m².	Area of rectangle = ${Pj} × ${D} = ${Pj * D} m².
+Jumlah jarak = ${n} × ${bn(per)} = ${bn(n * per)} m.	Total distance = ${n} × ${bn(per)} = ${bn(n * per)} m.
+Sudut setiap keping = 360° ÷ ${n} = ${bn(360 / n)}°.	Angle of each slice = 360° ÷ ${n} = ${bn(360 / n)}°.
+Tembereng dibatasi oleh dua jejari dan satu lengkok.	A segment is enclosed by two radii and an arc.
+lengkok yang lebih panjang daripada separuh lilitan	an arc that is longer than half of the circumference
+tembereng yang lebih besar daripada separuh bulatan	a segment that is larger than half of the circle
+Sebelah yang sama: MN = ${d1} − ${d2} = ${dist} cm.	Same side: MN = ${d1} − ${d2} = ${dist} cm.
+Kenal pasti bahagian ${lab} pada bulatan di bawah.	Identify the part ${lab} on the circle below.
+Sudut sektor minor = 360° − ${360 - th}° = ${th}°.	Angle of minor sector = 360° − ${360 - th}° = ${th}°.
+Jejari bulatan besar = ${4 * j} ÷ 2 = ${2 * j} cm.	Radius of large circle = ${4 * j} ÷ 2 = ${2 * j} cm.
+Lilitan roda = πd = ${fr(22, 7)} × ${D} = ${c} cm.	Circumference of wheel = πd = ${fr(22, 7)} × ${D} = ${c} cm.
+Luas sekeping = ${fr(1, n)} × ${fr(22, 7)} × ${j}²	Area of one slice = ${fr(1, n)} × ${fr(22, 7)} × ${j}²
+Lengkok major lebih pendek daripada lengkok minor.	A major arc is shorter than a minor arc.
+Sudut sektor major = 360° − ${th}° = ${360 - th}°.	Angle of major sector = 360° − ${th}° = ${360 - th}°.
+Titik tetap di tengah bulatan ialah <b>pusat</b>.	The fixed point in the middle of a circle is the <b>centre</b>.
+Sebahagian daripada lilitan ialah <b>lengkok</b>.	Part of the circumference is an <b>arc</b>.
+perentas yang paling panjang dalam sebuah bulatan	the longest chord in a circle
+Sektor dibatasi oleh dua jejari dan satu lengkok.	A sector is enclosed by two radii and an arc.
+${N} perlu guna separuh perentas, iaitu ${h} cm.	${N} needs to use half of the chord, that is ${h} cm.
+Hitung lilitan sebuah bulatan yang ${gvb}. ${pt}	Calculate the circumference of a circle ${gvb}. ${pt}
+Cari lilitan bulatan yang mempunyai ${gv}. ${pt}	Find the circumference of a circle that has ${gv}. ${pt}
+Bilangan putaran = ${bn(m * 100)} ÷ ${c} = ${n}.	Number of rotations = ${bn(m * 100)} ÷ ${c} = ${n}.
+sektor yang lebih kecil daripada separuh bulatan	a sector that is smaller than half of the circle
+${vcap(def)} ialah <b>${term.toLowerCase()}</b>.	${vcap(def)} is the <b>${term.toLowerCase()}</b>.
+Pizza dipotong kepada beberapa keping sama besar	Pizza cut into several equal slices
+Semua titik pada lilitan sama jarak dari pusat.	All points on the circumference are equidistant from the centre.
+Sudut sektor minor + sudut sektor major = 360°.	Angle of minor sector + angle of major sector = 360°.
+Rumus itu untuk luas sektor. Panjang lengkok = 	That formula is for the area of a sector. Length of arc = 
+Rumus itu untuk panjang lengkok. Luas sektor = 	That formula is for the length of arc. Area of sector = 
+Panjang diameter ialah dua kali panjang jejari.	The length of the diameter is twice the length of the radius.
+Panjang jejari ialah dua kali panjang diameter.	The length of the radius is twice the length of the diameter.
+Bulatan berpusat O dengan beberapa garis lurus	Circle with centre O and some straight lines
+Jejari bulatan kecil = ${2 * j} ÷ 2 = ${j} cm.	Radius of small circle = ${2 * j} ÷ 2 = ${j} cm.
+2πj ialah rumus lilitan. Rumus luas ialah πj².	2πr is the formula for circumference. The formula for area is πr².
+jejari yang tidak terletak pada garis ${A}${B}	a radius that does not lie on the line ${A}${B}
+Jumlah sudut di pusat ialah 360°, bukan 180°.	The total angle at the centre is 360°, not 180°.
+Hitung luas sebuah bulatan yang ${gvb}. ${pt}	Calculate the area of a circle ${gvb}. ${pt}
+Cari luas bulatan yang mempunyai ${gv}. ${pt}	Find the area of a circle that has ${gv}. ${pt}
+Luas = ${fr(1, 2)} × ${fr(22, 7)} × ${D / 2}²	Area = ${fr(1, 2)} × ${fr(22, 7)} × ${D / 2}²
+Sebuah bulatan hanya mempunyai satu diameter.	A circle has only one diameter.
+Garis itu berserenjang (90°) dengan perentas.	That line is perpendicular (90°) to the chord.
+Diameter (perentas terpanjang) melalui pusat.	The diameter (the longest chord) passes through the centre.
+Perentas yang paling panjang ialah diameter.	The longest chord is the diameter.
+= ${raw} ≈ ${r} ${u} (2 tempat perpuluhan)	= ${raw} ≈ ${r} ${u} (2 decimal places)
+Lengkapkan: ${vcap(def)} dipanggil ______.	Complete: ${vcap(def)} is called ______.
+Maka diameter bulatan kecil = ${2 * j} cm.	So the diameter of the small circle = ${2 * j} cm.
+Hanya diameter yang melalui pusat bulatan.	Only a diameter passes through the centre of the circle.
+Jejari = ${bn(c.dd)} ÷ 2 = ${bn(c.j)} ${u}	Radius = ${bn(c.dd)} ÷ 2 = ${bn(c.j)} ${u}
+Bulatan dengan dua perentas sama panjang	Circle with two equal chords
+Bulatan berpusat O dengan satu perentas	Circle with centre O and a chord
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Separuh perentas = ${ab} ÷ 2 = ${h} cm.	Half of the chord = ${ab} ÷ 2 = ${h} cm.
+Jejari luar = ${r} + ${R - r} = ${R} m.	Outer radius = ${r} + ${R - r} = ${R} m.
+Luas = πj² = ${blPiS(pi)} × ${bn(c.j)}²	Area = πr² = ${blPiS(pi)} × ${bn(c.j)}²
+perimeter atau sempadan sebuah bulatan	the perimeter or boundary of a circle
+Segi tiga bersudut tegak dalam bulatan	Right-angled triangle in a circle
+Jarak = ${n} × ${c} = ${bn(n * c)} cm.	Distance = ${n} × ${c} = ${bn(n * c)} cm.
+Bulatan dengan satu bahagian berlabel	Circle with one labelled part
+Kedalaman = ${j} − ${d} = ${j - d} m.	Depth = ${j} − ${d} = ${j - d} m.
+Semua perentas melalui pusat bulatan.	All chords pass through the centre of the circle.
+Diameter berserenjang dengan perentas	Diameter perpendicular to a chord
+Apakah nama bahagian berlabel ${lab}?	What is the name of the part labelled ${lab}?
+Pernyataan manakah yang <b>betul</b>?	Which statement is <b>true</b>?
+Paksi simetri bulatan melalui pusat.	The axis of symmetry of a circle passes through the centre.
+Garis manakah ialah <b>diameter</b>?	Which line is a <b>diameter</b>?
+perentas yang melalui pusat bulatan	a chord that passes through the centre of the circle
+sebahagian daripada lilitan bulatan	part of the circumference of a circle
+Bulatan dengan satu titik berlabel	Circle with one labelled point
+Panjang barisan = ${n} × diameter.	Length of row = ${n} × diameter.
+Bulatan berpusat O dengan perentas	Circle with centre O and chords
+Bulatan dengan dua perentas selari	Circle with two parallel chords
+Ini ialah sifat simetri perentas.	This is a symmetrical property of chords.
+Jejari = ${2 * j} ÷ 2 = ${j} cm.	Radius = ${2 * j} ÷ 2 = ${j} cm.
+Jejari = ${2 * j} ÷ 2 = ${j} mm.	Radius = ${2 * j} ÷ 2 = ${j} mm.
+Jejari = ${3 * j} ÷ 3 = ${j} cm.	Radius = ${3 * j} ÷ 3 = ${j} cm.
+Jejari = ${D} ÷ 2 = ${D / 2} cm.	Radius = ${D} ÷ 2 = ${D / 2} cm.
+Trek dengan dua separuh bulatan	Track with two semicircles
+Sektor minor dan sektor major	Minor sector and major sector
+perentas yang bukan diameter	a chord that is not a diameter
+Apakah istilah bagi ${def}?	What is the term for ${def}?
+${vcap(def)} dipanggil apa?	What is ${def} called?
+Perentas yang lebih panjang	The longer chord
+berdiameter ${bn(dd)} ${u}	with a diameter of ${bn(dd)} ${u}
+Kedua-duanya sama panjang	Both are equal in length
+Maka CD = AB = ${ab} cm.	So CD = AB = ${ab} cm.
+Itulah takrif tembereng.	That is the definition of a segment.
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Maka ON = OM = ${d} cm.	So ON = OM = ${d} cm.
+diameter ${bn(dd)} ${u}	a diameter of ${bn(dd)} ${u}
+berjejari ${bn(j)} ${u}	with a radius of ${bn(j)} ${u}
+Diameter = 2 × jejari.	Diameter = 2 × radius.
+Betul atau salah? ${s}	True or false? ${s}
+Jejari = diameter ÷ 2.	Radius = diameter ÷ 2.
+Itulah takrif sektor.	That is the definition of a sector.
+Diameter = 2 × jejari	Diameter = 2 × radius
+Jejari = diameter ÷ 2	Radius = diameter ÷ 2
+Bulatan dengan ukuran	Circle with measurements
+jejari ${bn(j)} ${u}	a radius of ${bn(j)} ${u}
+Dua bulatan sepusat	Two concentric circles
+Panjang lengkok = 	Length of arc = 
+Jejari = ${j} cm	Radius = ${j} cm
+Bahagian bulatan	Parts of a circle
+Lengkok & sektor	Arcs & sectors
+Tembereng minor	Minor segment
+Tembereng major	Major segment
+taman permainan	playground
+Separuh bulatan	Semicircle
+Sektor bulatan	Sector of a circle
+Ya, ${N} betul	Yes, ${N} is correct
+Luas sektor = 	Area of sector = 
+Sifat perentas	Properties of chords
+Lilitan & luas	Circumference & area
+Lengkok minor	Minor arc
+Lengkok major	Major arc
+Lilitan = πd.	Circumference = πd.
+Pusat bulatan	Centre of the circle
+Lilitan = 2πj	Circumference = 2πr
+Sektor minor	Minor sector
+Sektor major	Major sector
+${n} putaran	${n} rotations
+Lilitan = πd	Circumference = πd
+jam dinding	wall clock
+tudung saji	food cover
+petak bunga	flower bed
+Guna π = 	Use π = 
+Tembereng	Segment
+Perentas	Chord
+Lilitan	Circumference
+Lengkok	Arc
+Jejari	Radius
+Sektor	Sector
+ dan 	 and 
+Pusat	Centre
+Betul	True
+Salah	False

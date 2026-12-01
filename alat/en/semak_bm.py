@@ -3,7 +3,7 @@ Abaikan kunci kod biasa; cetak konteks setiap jumpaan (maks 40 setiap fail)."""
 import sys, re
 W = set('''ialah dan yang bagi dengan nombor maka sebutan jujukan pola daripada kepada iaitu tentukan hitung nyatakan
 luas panjang sudut bulatan jawapan betul salah soalan cari berikut rajah dalam atau tidak ini itu satu dua tiga empat lima
-bilangan jumlah setiap sama sisi bucu tepi muka isi padu jejari diameter lilitan perentas lengkok sektor tembereng titik
+bilangan jumlah setiap sama sisi bucu tepi muka isi padu jejari lilitan perentas lengkok sektor tembereng titik
 garis paksi kecerunan pintasan jarak laju pecutan masa jam minit saat kebarangkalian peristiwa ruang sampel kesudahan
 min median mod julat data kekerapan jadual graf fungsi pemboleh ubah ungkapan pecahan faktor sebutan pekali rumus perkara
 pantulan putaran translasi imej objek pusat arah ikut lawan darjah poligon sekata pedalaman peluaran segi empat tepat

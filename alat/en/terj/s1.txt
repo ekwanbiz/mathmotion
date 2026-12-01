@@ -1,0 +1,256 @@
+1	 and 
+2	Add ${k} to the previous number
+3	Subtract ${k} from the previous number
+4	Multiply the previous number by ${k}
+5	Divide the previous number by ${k}
+6	matchsticks
+7	a row of squares made of matchsticks
+8	a row of triangles made of matchsticks
+9	an L-shaped arrangement of dots
+10	two rows of dots
+11	a square arrangement of dots
+12	a triangular arrangement of dots
+14	Diagram ${ns[i]}
+15	Every row of Pascal's Triangle starts and ends with the number 1.
+16	The number at the end of every row of Pascal's Triangle is 1.
+17	In Pascal's Triangle, every number is the product of the two numbers above it.
+18	Every number is the SUM of the two numbers above it.
+19	The Fibonacci Number after 8 is 13.
+20	The number before 8 is 5, so 5 + 8 = 13.
+21	All numbers ending with the digit 5 are even numbers.
+22	A number ending with 5 cannot be divided by 2 exactly, so it is an odd number.
+23	The pattern of even numbers and odd numbers is add 2 to the previous number.
+24	2, 4, 6, … and 1, 3, 5, … both increase by 2.
+25	The sum of two odd numbers is an odd number.
+26	Example: 3 + 5 = 8 is an even number.
+27	Fibonacci Numbers are obtained by adding the two previous numbers.
+28	0, 1, 1, 2, 3, 5, … : every number = the sum of the two previous numbers.
+29	The sums of the numbers in each row of Pascal's Triangle are 1, 2, 4, 8, 16, …
+30	The sum of each row is multiplied by 2.
+31	A sequence is a set of numbers or objects arranged according to a certain pattern.
+32	That is the meaning of sequence.
+33	2, 5, 9, 11, … is a sequence.
+34	The differences are 3, 4, 2 – they do not follow a fixed pattern.
+35	The pattern for the sequence 40, 36, 32, 28, … is subtract 4 from the previous number.
+36	The pattern for the sequence 3, 6, 12, 24, … is add 3 to the previous number.
+37	6 + 3 = 9, not 12. The pattern is multiply the previous number by 2.
+38	The next term of the sequence 81, 27, 9, … is 3.
+39	Pattern: divide by 3, so 9 ÷ 3 = 3.
+40	A sequence cannot contain negative numbers.
+41	Example: −8, −5, −2, 1, … is a sequence (add 3).
+42	Every number in a sequence is called a term.
+43	The numbers in a sequence are called terms.
+44	1, 4, 7, 10, … and 10, 7, 4, 1, … have the same pattern.
+45	The first sequence is add 3, the second sequence is subtract 3.
+52	Describe the pattern for the following list of numbers: ${ls}
+53	State the pattern rule for the numbers ${ls}
+54	Observe the list of numbers ${ls} What is the pattern of this list of numbers?
+55	${N} says the pattern for ${ls} is "${wrong.toLowerCase()}". Is ${N} correct?
+56	Check the relationship between each number and the previous number.
+57	State the next number for the pattern ${ls}
+58	Based on the pattern ${ls} what is the next number?
+59	The list of numbers ${ls} follows a pattern. Find number ${n + 1}.
+60	Complete the pattern: ${ls.replace(', …', '')}, ___
+61	List all the ${jenis} numbers between ${a} and ${b}.
+62	Write all the ${jenis} numbers greater than ${a} and less than ${b}.
+63	State the ${jenis} numbers between ${a} and ${b}.
+64	Which of the following numbers are ${jenis} numbers? ${ls}
+65	Circle all the ${jenis} numbers: ${ls}
+66	Identify the ${jenis} numbers in the list ${ls}
+67	The diagram below shows part of Pascal's Triangle. Find the number represented by ?.
+68	Complete Pascal's Triangle below by finding the value of ?.
+69	Based on the pattern of Pascal's Triangle below, what is the hidden number?
+70	${N} says the number ? in Pascal's Triangle below is ${wrongV}. Is ${N} correct?
+71	${N} multiplied the two numbers above it. They should be added.
+72	Complete the following Fibonacci Numbers: ${ls}
+73	The following list is Fibonacci Numbers. Find the missing number: ${ls}
+74	Fill in the blank in the Fibonacci pattern ${ls}
+75	State whether the following statement is true or false: "${s}"
+76	True
+77	False
+78	True or false? ${s}
+79	${N} says, "${s}" Is ${N} correct?
+80	Yes, ${N} is correct
+81	No, ${N} is not correct
+82	The diagram below shows a pattern of ${nama}. How many ${unit} are there in Diagram ${m}?
+83	Observe the pattern below. Calculate the number of ${unit} needed for Diagram ${m}.
+84	The pattern below continues. State the number of ${unit} in Diagram ${m}.
+85	Diagrams 1, 2 and 3 show ${nama}. If this pattern continues, how many ${unit} are there in Diagram ${m}?
+86	Calculate the sum of all the numbers in the row of Pascal's Triangle that starts with ${ls}
+87	A row of Pascal's Triangle starts with ${ls} Find the sum of all the numbers in that row.
+88	What is the sum of the numbers in the row of Pascal's Triangle that starts with ${ls}?
+89	A row of Pascal's Triangle is ${row}. Write the next row.
+90	Given the row of Pascal's Triangle ${row}. What is the row below it?
+91	Complete the next row of Pascal's Triangle after the row ${row}.
+92	The list of numbers ${ls} has a pattern. Find the next two numbers.
+93	Observe the differences between the numbers in ${ls} Write the next two numbers.
+94	State the next two numbers for the pattern ${ls}
+95	A pattern starts with ${a} and ${b}. Each following number is the sum of the two previous numbers. Find number ${m} in this pattern.
+96	Add the two previous numbers: ${list}
+97	Number ${m} = ${val}
+98	The sum of three consecutive odd numbers is ${S}. Find the three numbers.
+99	${o1}, ${o2} and ${o3}
+100	Consecutive odd numbers differ by 2. Middle number = sum ÷ 3.
+101	Middle number = ${S} ÷ 3 = ${o2}
+102	The numbers: ${o2} − 2 = ${o1}, ${o2} and ${o2} + 2 = ${o3}
+103	A row of Pascal's Triangle is ${row}. Write the next two rows and calculate the sum of the numbers in the last row.
+104	${nx}; ${nx2}; sum = ${js}
+105	Every number = the sum of the two numbers above it, the ends = 1.
+106	Next row: ${nx}
+107	The following row: ${nx2}
+108	Sum = ${js}
+109	A pattern of squares is made of matchsticks: Diagram 1 has ${c0} matchsticks and each following diagram needs 3 more matchsticks. How many matchsticks are there in Diagram ${m2}?
+110	${val2} matchsticks
+111	Pattern: add 3 to the previous number.
+112	Diagram ${m2} = ${val2} matchsticks
+113	The sum of four consecutive even numbers is ${E}. Find the largest even number.
+114	Consecutive even numbers differ by 2: x, x + 2, x + 4, x + 6.
+115	Numbers: ${e1}, ${e2}, ${e3}, ${e4}. Largest = ${e4}
+116	Determine whether ${ls.replace(', …', '')} is a sequence. Give a reason.
+117	Is the set of numbers ${ls.replace(', …', '')} a sequence? Explain.
+118	The set of numbers ${ls.replace(', …', '')}. Does this set of numbers follow a pattern?
+119	${N} says ${ls.replace(', …', '')} ${isSeq ? 'is not' : 'is'} a sequence. Is ${N} correct?
+120	All the terms follow the same pattern.
+121	The pattern between the terms is not fixed.
+122	Complete the following sequence: ${ls}
+123	Fill in the blanks in the sequence ${ls}
+124	Find the missing terms in the sequence ${ls}
+125	The sequence ${ls} has two blanks. State the numbers.
+126	Describe the pattern of the sequence ${ls} in words.
+127	Explain the pattern for the sequence ${ls} using words.
+128	Write the pattern of the sequence ${ls} in words.
+129	${N} describes the pattern of the sequence ${ls} as "${wrong.toLowerCase()}". Is ${N} correct?
+130	Compare each term with the previous term.
+131	Write the next two terms for the sequence ${ls}
+132	Extend the sequence ${ls} by two more terms.
+133	The sequence ${ls} continues according to its pattern. State the next two terms.
+134	${N} says the next two terms for the sequence ${ls} are ${d1} and ${d2}. Is ${N} correct?
+135	The sequence ${ls} has a pattern of adding or subtracting the same number. Complete the sequence.
+136	The terms of the sequence ${ls} differ by the same number. Find the missing numbers.
+137	Complete the sequence ${ls} and describe its pattern.
+138	The diagram below shows ${nama}. Write the sequence for the number of ${unit} for the first four diagrams and describe its pattern.
+139	The number of ${unit} in the diagram below forms a sequence. Write the first four terms and describe its pattern.
+140	Based on ${nama} below, form the sequence for the number of ${unit} (four terms) and state its pattern.
+141	The sequence ${a}, p, q, ${b}, … has a pattern of adding the same number. Find the values of p and q.
+142	From ${a} to ${b} there are 3 steps: difference = (${b} − ${a}) ÷ 3 = ${d}
+143	A ball is dropped from a height of ${H} cm. After each bounce, the height of the ball becomes half of the previous height. What is the height of the ball after bounce ${k}?
+144	Pattern: divide the previous height by 2.
+145	After bounce ${k}: ${v} cm
+146	${N} saves RM${s0} in the first week. Every week, he adds RM${d2} to his savings. In which week will his total savings be RM${X}?
+147	Week ${w}
+148	Sequence of total savings: ${lst2}
+149	Pattern: add ${d2} to the previous number.
+150	RM${X} is reached in week ${w}.
+151	The sequence ${a0}, ${b2}, x, ${c * r}, … has a pattern of multiplying the previous number by the same number. Find the value of x and the next term after ${c * r}.
+152	x = ${c}; next term = ${c * r * r}
+153	Pattern: ${b2} ÷ ${a0} = ${r}, that is, multiply the previous number by ${r}.
+154	Next term = ${c * r} × ${r} = ${c * r * r}
+155	Given ${e}. Find ${plT(k)}.
+156	The nth term of a sequence is ${e}. Calculate the ${k}th term.
+157	If ${e}, what is the value of the ${k}th term?
+158	Given ${e}. ${N} says ${plT(k)} = ${wrongV}. Is ${N} correct?
+159	Substitute n with the position number in the expression and calculate carefully.
+160	For the sequence ${ls} state ${plT(k1)} and ${plT(k2)}.
+161	The sequence ${ls} Write the values of the ${k1}th term and the ${k2}th term.
+162	From the sequence ${ls} identify ${plT(k1)} and ${plT(k2)}.
+163	Determine the algebraic expression for the nth term, Tₙ, for the sequence ${ls}
+164	Find Tₙ for the sequence ${ls}
+165	Write the pattern of the sequence ${ls} in the form of an algebraic expression Tₙ.
+166	${N} says the nth term for the sequence ${ls} is ${wrongE}. Is ${N} correct?
+167	Check the expression with the first term: substitute n = 1.
+168	Write the first four terms for the sequence with ${e}.
+169	Given ${e}. List T₁, T₂, T₃ and T₄.
+170	Form the first four terms of the sequence if the nth term is ${e}.
+171	Given ${e}. Which term has the value ${fmt(v)}?
+172	The nth term of a sequence is ${e}. Find the value of n when Tₙ = ${fmt(v)}.
+173	If ${e}, determine the position of the term with the value ${fmt(v)}.
+174	${fmt(v)} is a term in the sequence ${ls} Which term is ${fmt(v)}?
+175	Given ${e}. Is ${fmt(v)} a term in this sequence? Show your working.
+176	Determine whether ${fmt(v)} is a term of the sequence ${e}.
+177	Is ${fmt(v)} a term in the sequence ${ls}? Give a reason.
+178	The diagram below shows ${nama}. Find the algebraic expression Tₙ for the number of ${unit} in Diagram n.
+179	Based on the pattern below, determine Tₙ, that is, the number of ${unit} in Diagram n.
+180	Form the algebraic expression Tₙ for the number of ${unit} in the pattern below, then find the number of ${unit} in Diagram ${m}.
+181	In a hall, the first row has ${c1} chairs and each following row has ${d} more chairs than the previous row. (a) Write Tₙ for the number of chairs in the nth row. (b) How many chairs are there in row ${k}? (c) Which row has ${X} chairs?
+182	(a) ${plTn(d, c1 - d)} (b) ${ck} chairs (c) Row ${nX}
+183	Sequence: ${plLs(plArit(c1, d, 4))} → difference ${d}
+184	Two sequences have the nth terms Tₙ = ${plTnE(a, b)} and Uₙ = ${plTnE(c, e)}. At which term do both sequences have the same value? State the value.
+185	Term ${n}, its value is ${v}
+186	A row of squares is made of matchsticks following the pattern Tₙ = 3n + 1 (n is the number of squares). Sani has ${M} matchsticks. What is the largest number of squares that can be made and how many matchsticks are left?
+187	${nmax} squares, ${sisa} matchsticks left
+188	Largest number of squares = ${nmax}
+189	Matchsticks used = 3(${nmax}) + 1 = ${3 * nmax + 1}; left = ${M} − ${3 * nmax + 1} = ${sisa}
+190	The rental of a bicycle is RM${f} for the first hour and RM${h} for every additional hour. (a) Write Tₙ for the payment for n hours. (b) Calculate the payment for ${jam} hours. (c) For how many hours was the bicycle rented if the payment is RM${B}?
+191	(a) ${plTn(h, f - h)} (b) RM${kos} (c) ${jB} hours
+192	Sequence of payments: ${plLs(plArit(f, h, 4))} → difference ${h}
+194	Number patterns
+195	${jenis === 'genap' ? 'Even' : 'Odd'} numbers ${jenis === 'genap' ? 'end with 0, 2, 4, 6 or 8' : 'end with 1, 3, 5, 7 or 9'}.
+196	Pattern: add 2 → ${list.join(', ')}
+198	Check the last digit of each number.
+199	${jenis === 'genap' ? 'Even' : 'Odd'} numbers: ${ok.join(', ')}
+200	Number ? = the sum of the two numbers above it.
+201	${seg[i1]} and ${seg[i2]}
+202	Every number = the sum of the two previous numbers.
+204	Number of ${o.unit}: ${c.slice(0, 3).join(', ')}, …
+205	Pattern: add ${dif[0]} to the previous number.
+206	Differences: ${dif.slice(0, 2).join(', ')}, … (the difference increases by ${dif[1] - dif[0]})
+207	Continue: ${c.slice(0, m).join(', ')}
+208	Diagram ${m} = ${c[m - 1]} ${o.unit}
+211	The row: ${row.join(', ')}
+212	Sum = ${row.join(' + ')} = ${js}
+213	(The sum of a row is multiplied by 2 each time: 1, 2, 4, 8, …)
+215	The ends of the row = 1.
+216	Other numbers = the sum of the two numbers above it: 
+218	${L[5]} and ${L[6]}
+219	Differences: ${dif.slice(0, 4).join(', ')} → the difference increases by ${s} each time.
+220	Next differences: ${dif[4]} and ${dif[5]}
+221	Yes, a sequence. Pattern: ${K.d.desc.toLowerCase()}
+222	Not a sequence, because there is no fixed pattern
+223	Differences: ${df.map(fmt).join(', ')} – not the same.
+224	There is no fixed pattern of addition, subtraction, multiplication or division.
+226	${fmt(seq[b1])} and ${fmt(seq[b2])}
+227	Pattern: ${d.desc.toLowerCase()}.
+228	${fmt(d.next)} and ${fmt(n2)}
+230	correct?
+231	Not correct. The correct answer: ${ans}
+233	${fmt(s[1])} and ${fmt(s[3])}; ${op.toLowerCase()}
+234	From ${fmt(s[0])} to ${fmt(s[2])} there are 2 steps: (${fmt(s[2])} − ${par(s[0])}) ÷ 2 = ${fmt(d)}
+235	Pattern: ${op.toLowerCase()}.
+237	Count: Diagram 1 = ${c[0]}, Diagram 2 = ${c[1]}, Diagram 3 = ${c[2]}.
+238	Difference = ${o.a}, so Diagram 4 = ${c[2]} + ${o.a} = ${c[3]}.
+239	Pattern: ${PLOP.add(o.a).toLowerCase()}.
+241	Substitute n = ${k}.
+242	T₁ is the first term, T₂ the second term, and so on.
+243	${plT(k1)} = the ${k1}th term = ${fmt(d.seq[k1 - 1])}
+244	${plT(k2)} = the ${k2}th term = ${fmt(d.seq[k2 - 1])}
+246	Common difference = ${fmt(s[1])} − ${par(s[0])} = ${fmt(a)}, so there is ${plTnE(a, 0)}.
+247	Compare: ${plTnE(a, 0)} = ${[1, 2, 3, 4].map(n => fmt(a * n)).join(', ')}; Tₙ − (${plTnE(a, 0)}) = ${fmt(b)}
+248	Check: T₁ = ${plGanti(a, b, 1)} = ${fmt(s[0])} ✓
+249	n = ${n} (term ${n})
+250	Yes, ${fmt(v)} is term ${n}
+251	No, because n is not a whole number
+252	n is a positive whole number, so yes.
+253	n is not a whole number, so it is not a term.
+255	Diagram ${m}
+256	Sequence: ${c.join(', ')}, … → difference ${o.a}
+257	; Diagram ${m}: ${o.a * m + o.b} ${o.unit}
+258	What is the next number?
+259	What is the pattern of this list of numbers?
+260	The difference between the numbers increases. What is the next number?
+261	Which number is <b>${jenis}</b>?
+262	Pascal's Triangle: what is the number ?
+263	The next Fibonacci Number is …
+264	The sum of all the numbers in the row of Pascal's Triangle that starts 1, ${R}, … is
+265	Complete this sequence.
+266	Is this set of numbers a sequence?
+267	Yes, there is a fixed pattern
+268	No, there is no fixed pattern
+269	Yes, because all the numbers are positive
+270	No, because the numbers are large
+271	Find the number represented by ?.
+272	Given ${plTn(a, b)}. Find ${plT(k)}.
+273	What is the nth term for this sequence?
+274	Given ${plTn(a, b)}. Which term has the value ${fmt(v)}?
+275	Even, odd, Pascal & Fibonacci
+276	Sequences
+277	nth term

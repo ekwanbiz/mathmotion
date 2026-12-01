@@ -1,0 +1,95 @@
+lompat-katak:0	>Frog Jump · Chapter 1<
+#NEW lompat-katak:1	>html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}<
+#NEW lompat-katak:2	>&#8592; Kembali<
+#NEW lompat-katak:3	>=0)e.preventDefault()});})();<
+lompat-katak:4	="A frog jumping on a number line"
+#NEW lompat-katak:5	'use strict'
+lompat-katak:6	'add 3 to the previous number'
+lompat-katak:7	'add 5 to the previous number'
+lompat-katak:8	'subtract 2 from the previous number'
+lompat-katak:9	'subtract 4 from the previous number'
+lompat-katak:10	'multiply the previous number by 2'
+lompat-katak:11	'divide the previous number by 2'
+lompat-katak:12	`<b class="t">Sequence: ${T.join(', ')}${S.n<NMAX?', …':''}</b>`
+lompat-katak:13	`<div class="row"><span>Pattern: <b style="color:var(--pu)">${hid(S.n)?'try to guess first':S.n>1?R().kata:'press Jump to see'}</b></span></div>`
+#NEW lompat-katak:14	'Minta murid teka nombor seterusnya, kemudian tekan <b>Tunjuk jawapan</b>.'
+#NEW lompat-katak:15	'Pilih peraturan, kemudian tekan <b>Lompat</b>.'
+lompat-katak:16	`<button class="big" id="ans" style="grid-column:1/-1">Show answer</button>`
+lompat-katak:17	`<button class="big" id="jp" ${S.n>=NMAX||S.anim?'disabled':''}>Jump ▶</button><button class="big alt" id="rs">Repeat</button>`
+#NEW lompat-katak:18	'Mod teka<span class="hp-x">: HIDUP</span>'
+#NEW lompat-katak:19	'Mod teka<span class="hp-x">: sorok nombor baharu</span>'
+pembina-pola:0	>Pattern Builder · Chapter 1<
+#NEW pembina-pola:1	>html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}<
+#NEW pembina-pola:2	>&#8592; Kembali<
+#NEW pembina-pola:3	>=0)e.preventDefault()});})();<
+pembina-pola:4	="Object patterns and table of terms"
+#NEW pembina-pola:5	'use strict'
+pembina-pola:6	'Squares'
+pembina-pola:7	'Each new square needs 3 sticks (one side is shared).'
+pembina-pola:8	'Triangles'
+pembina-pola:9	'Each new triangle needs 2 sticks (one side is shared).'
+pembina-pola:10	'Letter L'
+pembina-pola:11	'Each diagram adds 1 dot at the top and 1 dot on the right.'
+pembina-pola:12	'Two rows'
+pembina-pola:13	'Each diagram adds a column of 2 dots.'
+pembina-pola:14	'No.'
+pembina-pola:15	`Diagram ${S.n}`
+pembina-pola:16	`<b class="t">Diagram ${S.n}: ${v} ${P.unit}</b>`
+pembina-pola:17	`<div class="row"><span>Sequence: <b>${Array.from({length:S.n},(_,i)=>cnt(S.p,i+1)).join(', ')}${S.n<NMAX?', …':''}</b></span></div>`
+pembina-pola:18	`<div class="row"><span>Pattern: <b style="color:var(--pu)">add ${P.a} to the previous number</b></span></div>`
+pembina-pola:19	`<div class="tip">${P.ket} The <b style="color:var(--c2)">blue</b> part is the newly added part. Press <b>+</b> or drag the slider.</div>`
+pembina-pola:20	'Diagram '
+pembina-pola:21	`<div class="step"><button id="mn" aria-label="Previous diagram">−</button><input id="rg" type="range" min="1" max="${NMAX}" step="1" value="${S.n}" aria-label="Diagram number"><b id="nb">Diagram ${S.n}</b><button id="pl" aria-label="Next diagram">+</button></div>`
+#NEW pembina-pola:22	'Sembunyikan Tₙ'
+#NEW pembina-pola:23	'Tunjuk ungkapan Tₙ'
+pola-titik:0	>Dot Patterns · Chapter 1<
+#NEW pola-titik:1	>html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}<
+#NEW pola-titik:2	>&#8592; Kembali<
+#NEW pola-titik:3	>=0)e.preventDefault()});})();<
+pola-titik:4	="Diagram of dot patterns and numbers"
+#NEW pola-titik:5	'use strict'
+pola-titik:6	'Even'
+pola-titik:7	'add 2 to the previous number'
+pola-titik:8	'Even numbers can be arranged in 2 rows of the same length.'
+pola-titik:9	'Odd'
+pola-titik:10	'Odd numbers arranged in 2 rows: there is always 1 dot without a pair.'
+pola-titik:11	'Triangular'
+pola-titik:12	'add 2, then 3, then 4, … (the difference increases by 1)'
+pola-titik:13	'Each diagram adds a new row at the bottom.'
+pola-titik:14	'Square'
+pola-titik:15	'add 3, 5, 7, … (odd numbers)'
+pola-titik:16	'The dots are arranged into a square: n rows, n columns.'
+#NEW pola-titik:17	'Fibonacci'
+pola-titik:18	'add the two previous numbers'
+pola-titik:19	'Starts with 1, 1. Each number is the sum of the two previous numbers.'
+#NEW pola-titik:20	'Pascal'
+pola-titik:21	'each number = the sum of the two numbers above it'
+pola-titik:22	'The ends of every row are always 1.'
+pola-titik:23	`<b class="t">Pascal's Triangle: row ${S.n}</b>`
+pola-titik:24	`<b class="t">${P.nama} numbers</b>`
+pola-titik:25	`<div class="row"><span>Sequence: <b>${sq.join(', ')}${S.n<NMAX?', …':''}</b></span></div>`
+pola-titik:26	`<div class="row"><span>Sum of each row: <b>${sq.join(', ')}${S.n<NMAX?', …':''}</b></span></div>`
+pola-titik:27	`<div class="row"><span>Pattern: <b style="color:var(--pu)">${P.pola}</b></span></div>`
+#NEW pola-titik:28	'Minta murid teka nombor yang disorok, kemudian tekan <b>Tunjuk jawapan</b>.'
+#NEW pola-titik:29	' Tekan <b>+</b> untuk rajah seterusnya.'
+#NEW pola-titik:30	'Baris'
+#NEW pola-titik:31	'Rajah'
+pola-titik:32	`<button class="big" id="ans" style="grid-column:1/-1">Show answer</button>`
+#NEW pola-titik:33	'Mod teka<span class="hp-x">: HIDUP</span>'
+#NEW pola-titik:34	'Mod teka<span class="hp-x">: sorok nombor baharu</span>'
+lompat-katak:14	'Ask the pupils to guess the next number, then press <b>Show answer</b>.'
+lompat-katak:15	'Choose a rule, then press <b>Jump</b>.'
+lompat-katak:18	'Guess mode<span class="hp-x">: ON</span>'
+lompat-katak:19	'Guess mode<span class="hp-x">: hide the new number</span>'
+pembina-pola:22	'Hide Tₙ'
+pembina-pola:23	'Show the expression Tₙ'
+pola-titik:28	'Ask the pupils to guess the hidden number, then press <b>Show answer</b>.'
+pola-titik:29	' Press <b>+</b> for the next diagram.'
+pola-titik:30	'Row'
+pola-titik:31	'Diagram'
+pola-titik:33	'Guess mode<span class="hp-x">: ON</span>'
+pola-titik:34	'Guess mode<span class="hp-x">: hide the new number</span>'
+pembina-pola:+1	unit:'batang'	unit:'sticks'
+pembina-pola:+2	unit:'titik'	unit:'dots'
+pola-titik:+1	aria-label="Sebelumnya"	aria-label="Previous"
+pola-titik:+2	aria-label="Seterusnya"	aria-label="Next"

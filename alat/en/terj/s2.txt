@@ -1,0 +1,171 @@
+2	Table method
+3	Cross multiplication method diagram
+4	Labelled rectangle
+5	Algebraic expression
+6	Expand ${E}.
+7	Use the distributive law to expand ${E}.
+8	Write the expression ${E} without brackets.
+9	Multiply ${kS} by ${inS}.
+10	${N} expanded ${E} and got ${wrong}. Is ${N} correct?
+11	${N} only multiplied ${kS} by the first term. ${kS} must be multiplied by every term in the bracket.
+12	Expand and simplify ${E}.
+13	Express ${E} in the form ax² + bx + c.
+14	Find the product of ${E}.
+15	Multiply the two expressions ${E}, then collect the like terms.
+16	${N} wrote ${E} = ${wrong}. Is ${N} correct?
+17	${N} only multiplied the first term by the first term and the second term by the second term. Every term in the first bracket must be multiplied by every term in the second bracket.
+18	Using special expansion, expand ${E}.
+19	Find the expansion of ${E}.
+20	Without using the table method, expand ${E}.
+21	${N} says ${E} = ${wrong}. Is ${N} correct?
+22	Simplify ${E}.
+23	Expand each bracket, then simplify ${E}.
+24	Express ${E} in its simplest form.
+25	Write ${E} as one expression without brackets in its simplest form.
+26	The diagram below shows a ${shape}. Express the area of the ${shape}, in cm², as an expanded expression.
+27	A ${shape} measures ${wS} cm × ${hS} cm as shown in the diagram below. Find its area in terms of x.
+28	Based on the diagram below, write an expression for the area of the ${shape} without brackets.
+29	A card is shaped as shown in the diagram below. Calculate the area of the card in terms of x (cm²) and simplify.
+30	The diagram below shows a rectangle with an unshaded square inside it. Express the area of the shaded region in terms of x.
+31	Find the area of the shaded region in the diagram below, in cm². Simplify your answer.
+32	A square of side x cm is cut out from a piece of cardboard as shown in the diagram below. Express the area of the remaining cardboard.
+33	Find the coefficient of ${v} in the expansion of ${E}.
+34	When ${E} is expanded, what is the coefficient of the term ${v}?
+35	Without expanding fully, state the coefficient of ${v} in ${E}.
+36	Given ${E} = ${R}. Find the value of m and the value of n.
+37	Expand ${E}. Hence, if ${E} = ${R}, state the values of m and n.
+38	The expression ${E} is equivalent to ${R}. Determine the values of m and n.
+39	Find the highest common factor (HCF) of ${list}.
+40	State the HCF of ${list}.
+41	What is the highest common factor of the terms ${list}?
+42	${N} says the HCF of ${list} is ${wrong}. Is ${N} correct?
+43	Factorise ${E}.
+44	Take out the highest common factor from ${E}.
+45	By taking out the HCF, factorise ${E}.
+46	${N} factorised ${E} as ${part}. Is the factorisation complete?
+47	Not complete. Complete factorisation: ${ans}
+48	There is still a common factor in the bracket. Take out the HCF.
+49	Factorise the difference of two squares ${E}.
+50	Using a² − b² = (a + b)(a − b), factorise ${E}.
+51	Express ${E} as a product of two factors.
+52	${N} factorised ${E} as ${wrong}. Is ${N} correct?
+53	a² − b² = (a + b)(a − b): one factor has a + sign and the other has a − sign.
+54	Factorise the quadratic expression ${E}.
+55	Factorise ${E} using the cross multiplication method.
+56	Express ${E} as a product of two linear expressions.
+57	Find two factors of ${E}.
+58	Expand ${wrong} to check: the result is not ${E}.
+59	Factorise ${E} by grouping the terms.
+60	By grouping the terms, express ${E} as a product of two factors.
+61	Group the terms in pairs, then factorise ${E}.
+62	Factorise the four-term expression ${E}.
+63	Factorise ${E} completely.
+64	Factorise ${E} fully.
+65	The expression in the bracket can still be factorised.
+66	Calculate ${E}.
+67	Combine ${E} into one fraction.
+68	When the denominators are the same, only the numerators are added or subtracted. The denominator stays the same.
+69	Express ${E} as a single fraction in its simplest form.
+70	Using the LCM of the denominators, calculate ${E}.
+71	Write ${E} as a single fraction.
+72	${N} added or subtracted the denominators. Equalise the denominators using the LCM first.
+73	Calculate ${E} and give the answer in its simplest form.
+74	Multiply and simplify ${E}.
+75	Divide and simplify ${E}.
+76	Find the quotient of ${E} in its simplest form.
+77	By multiplying with the reciprocal, calculate ${E}.
+78	${N} forgot to change ÷ to × the reciprocal of the second fraction.
+79	Express ${E} in its simplest form.
+80	By factorising the numerator and the denominator, simplify ${E}.
+81	${N} cancelled the term x in ${E} directly. Correct ${N}'s method and simplify the fraction.
+82	Only common factors can be cancelled, not terms. Factorise first.
+83	Express ${E} as a single fraction with a common denominator.
+84	Equalise the denominators, then simplify ${E}.
+85	Write ${E} as one fraction in its simplest form.
+86	Factorise first, then simplify ${E}.
+87	By factorisation, express ${E} in its simplest form.
+88	Calculate ${E} in its simplest form.
+89	Table method for 
+90	${E} = ${pfB(A)}${pfB(A)}. The middle term 2(${pfS(pfX('x', a))})(${s * b > 0 ? '' : '−'}${pfS(w ? pfX(w, b) : pfK(b))}) is missing.
+91	The product of the second terms is ${pfS(w ? pfX(w, b) : pfK(b))} × (−${pfS(w ? pfX(w, b) : pfK(b))}) = −${pfS(w ? pfX(w, b * b, 2) : pfK(b * b))}, and the middle term cancels out.
+92	(${b} − ${pfS(pfX('x', a))})² = (${b} − ${pfS(pfX('x', a))})(${b} − ${pfS(pfX('x', a))}). (−${pfS(pfX('x', a))})² is positive and there is a middle term.
+93	Expand the first part: ${parts[0]}
+94	Expand the second part with its sign: ${parts[1]}
+95	Collect the like terms: ${ans}
+96	square
+97	rectangle
+98	Area = ${pfB(A)} × ${pfB(B)}
+99	Shaded area = area of rectangle − area of square
+100	The term ${v} comes from the cross products: (${pfS(pfX('x', a))})(${two ? pfS(pfX('y', d)) : d}) and (${two ? pfS(pfX('y', b)) : b})(${pfS(pfX('x', c))})
+101	Coefficient of ${v} = ${fmt(co)}
+102	Compare with x² + mx + n: m = ${fmt(m)}, n = ${fmt(n)}
+103	A square picture with sides of x cm is framed. The width of the frame on the left and right is ${a} cm each, while at the top and bottom it is ${b} cm each. (a) Express the area of the frame in terms of x. (b) Calculate the area of the frame if x = ${xv}.
+104	Outer measurements = ${pfB(O1)} cm × ${pfB(O2)} cm
+105	(a) Area of frame = ${pfB(O1)}${pfB(O2)} − x² = ${pfS(pfMul(O1, O2))} − x² = ${pfS(Pv)}
+106	(a) Expand and simplify (x + ${p})² − (x − ${p})². (b) Hence, without using a calculator, calculate the value of ${X + p}² − ${X - p}².
+107	(b) ${X + p}² − ${X - p}² is (x + ${p})² − (x − ${p})² with x = ${X}
+108	Given (${a}x + m)(x ${q < 0 ? '−' : '+'} ${Math.abs(q)}) = ${a}x² + nx ${c < 0 ? '−' : '+'} ${Math.abs(c)}, where m and n are constants. Find the value of m and the value of n.
+109	Expand: ${a}x² ${a * q < 0 ? '−' : '+'} ${Math.abs(a * q)}x + mx ${q < 0 ? '−' : '+'} ${Math.abs(q)}m
+110	Compare the constants: ${fmt(q)}m = ${fmt(c)}, so m = ${fmt(m)}
+111	Compare the coefficients of x: n = ${fmt(a * q)} + m = ${fmt(a * q)} ${m < 0 ? '−' : '+'} ${Math.abs(m)} = ${fmt(n)}
+112	A rectangular garden measures ${pfB(L)} m long and x m wide. A path ${w} m wide is built along the inner sides of the garden. (a) Express the length and width of the grass area inside the path. (b) Express the area of the path in terms of x.
+113	(a) ${pfB(pfL(a, 'x', b - 2 * w))} m and ${pfB(pfL(1, 'x', -2 * w))} m (b) ${pfS(Pv)} m²
+114	(a) Length of grass = ${pfS(L)} − ${2 * w} = ${pfS(pfL(a, 'x', b - 2 * w))}; width of grass = x − ${2 * w}
+115	Area of garden = ${pfB(L)}(x) = ${pfS(pfMul(L, Wd))}
+116	Area of grass = ${pfB(pfL(a, 'x', b - 2 * w))}${pfB(pfL(1, 'x', -2 * w))} = ${pfS(inner)}
+117	(b) Area of path = ${pfS(pfMul(L, Wd))} − (${pfS(inner)}) = ${pfS(Pv)}
+118	${pfS(d.ts[0])} and ${pfS(d.ts[1])}
+119	${pfS(d.ts[0])}, ${pfS(d.ts[1])} and ${pfS(d.ts[2])}
+120	${wrong} is the HCF of the coefficients only. The common variables (${pfMonoS(pfKey(e))}) must also be taken.
+121	HCF of the coefficients ${d.ts.map(t => pfLead(t)).join(', ')} = ${d.G}
+122	Common variables with the lowest power: ${pfMonoS(pfKey(e))}
+123	HCF = ${ans}
+124	HCF of all the terms = ${pfS(d.g)}
+125	Divide each term by ${pfS(d.g)}: ${Object.keys(pfMul(d.g, d.inner)).sort(pfCmp).map(k => `${pfS({ [k]: pfMul(d.g, d.inner)[k] })} ÷ ${pfS(d.g)}`).join(', ')}
+126	Find two numbers with a product of ${fmt(c)} and a sum of ${fmt(b)}: ${fmt(o.q)} and ${fmt(o.s)}
+127	Factors of ${pfS(pfX('x', a, 2))}: ${pfS(pfX('x', o.p))} and ${pfS(pfX('x', o.r))}; factors of ${fmt(c)}: ${fmt(o.q)} and ${fmt(o.s)}
+128	Cross: (${pfS(pfX('x', o.p))})(${fmt(o.s)}) + (${fmt(o.q)})(${pfS(pfX('x', o.r))}) = ${pfS(pfX('x', b))} ✓
+129	Group: (${pfS(pfAdd(T[0], T[1]))}) ${q < 0 ? '−' : '+'} (${pfS(pfSc(pfAdd(T[2], T[3]), Math.sign(q)))})
+130	Take out the HCF ${k}: ${E} = ${part}
+131	Factorise further: ${wk}
+132	The area of a rectangle is (${pfS(P_)}) cm² and its length is ${pfB(A)} cm. (a) Factorise ${pfS(P_)}. (b) Express the width of the rectangle. (c) Calculate the perimeter of the rectangle when x = ${xv}.
+133	(a) Two numbers with a product of ${o.p * o.q} and a sum of ${o.p + o.q}: ${o.p} and ${o.q}
+134	(b) Width = area ÷ length = ${pfS(B)}
+135	(c) Perimeter = 2[${pfB(A)} + ${pfB(B)}] = ${pfS(pfSc(pfAdd(A, B), 2))} = ${2 * (2 * xv + o.p + o.q)} cm
+136	Using the factorisation of the difference of two squares, calculate the value of ${a}² − ${b}² without using a calculator. Show your working.
+137	A square garden has an area of (${pfS(P_)}) m². (a) Factorise ${pfS(P_)}. (b) Express the perimeter of the garden in terms of x.
+138	Length of side = ${pfS(A)}
+139	(b) Perimeter = 4${pfB(A)} = ${pfS(pfSc(A, 4))}
+140	(a) Factorise ${pfS(P_)}. (b) Hence, find the value of the expression when x = ${xv} and y = ${yv}.
+141	(a) Group the terms: ${pfS(pfX('x', p))}${pfB(B)} ${q < 0 ? '−' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q)}${pfB(B)} = ${pfB(A)}${pfB(B)}
+142	Same denominators: ${pfF(comb, pfS(den))}
+143	LCM of ${pfS(pfX(d.v, d.p))} and ${pfS(pfX(d.v, d.q))} = ${pfS(pfX(d.v, L))}
+144	LCM of ${v} and ${w} = ${v}${w}
+145	LCM of ${pfS(pfX(v, d.p))} and ${pfS(pfX(v, d.q, 2))} = ${pfS(pfX(v, L, 2))}
+146	Multiply numerator by numerator, denominator by denominator
+147	Multiply by the reciprocal: ${pfMFw(a)} × ${pfMFraw(b.dc, b.de, b.nc, b.ne)}
+148	Factorise: ${pfF(Nf, Df)}
+149	Cancel the common factor ${cf}
+150	LCM of ${p} and ${q} = ${L}
+151	Multiply by the reciprocal: ${pfF(`x + ${a}`, pfS(pfX('x', kk)))} × ${pfF(pfS(pfX('x', kk * m, 2)), pfS(Dm))}
+152	Factorise: ${pfS(Dm)} = (x + ${a})(x − ${a})
+153	Cancel (x + ${a}) and ${pfS(pfX('x', kk))}: ${ans}
+154	Write ${E} as a single fraction with the denominator ${Dd}.
+155	Common denominator = ${Dd}
+156	The area of a rectangle is (x² − ${a * a}) cm² and its length is (x + ${a}) cm. (a) Express the width of the rectangle in its simplest form. (b) Express the perimeter of the rectangle. (c) Calculate the perimeter when x = ${xv}.
+157	(a) Width = ${pfF(`x² − ${a * a}`, `x + ${a}`)} = ${pfF(`(x + ${a})(x − ${a})`, `x + ${a}`)} = x − ${a}
+158	(b) Perimeter = 2[(x + ${a}) + (x − ${a})] = 2(2x) = 4x
+159	Calculate and simplify ${E}.
+160	Amir cycles ${d} km at a speed of ${v1}x km/h, then walks ${d} km at a speed of ${v2}x km/h. Time = distance ÷ speed. Express the total time of his journey, in hours, as a single fraction in its simplest form.
+161	${ans} hours
+162	Time = ${pfF(d, `${v1}x`)} + ${pfF(d, `${v2}x`)}
+163	LCM = ${L}x: ${pfF(d * L / v1, `${L}x`)} + ${pfF(d * L / v2, `${L}x`)} = ${pfF(d * L / v1 + d * L / v2, `${L}x`)}
+164	Expand ${pfPre(k)}${pfB(A)}.
+165	GROUP THE TERMS
+166	Calculate
+167	Simplify
+168	Simplify ${pfF(N, D)}.
+169	Expansion
+170	HCF, difference of squares & grouping terms
+171	Trinomials (cross method)
+172	Algebraic fractions

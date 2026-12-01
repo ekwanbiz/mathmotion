@@ -1,0 +1,15 @@
+FAK	FAC
+TOR	TOR
+Pemfaktoran dan Pecahan Algebra	Factorisation and Algebraic Fractions
+Kembang.	Expand.
+Faktor.	Factorise.
+Permudah!	Simplify!
+Ada soalan <b>pilih jawapan</b> tentang kembangan, pemfaktoran (FSTB, beza dua kuasa dua, trinomial, kumpul sebutan) dan pecahan algebra.	There are <b>multiple-choice</b> questions on expansion, factorisation (HCF, difference of two squares, trinomials, grouping terms) and algebraic fractions.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Kembangan sebutan tunggal dan dua sebutan, (a ± b)², serta permudahkan ungkapan	Expansion of one and two algebraic expressions, (a ± b)², and simplifying expressions
+Faktor sepunya terbesar, beza dua kuasa dua, trinomial dan mengumpul sebutan	Highest common factor, difference of two squares, trinomials and grouping terms
+Tambah, tolak, darab dan bahagi pecahan algebra dalam bentuk termudah	Addition, subtraction, multiplication and division of algebraic fractions in the simplest form
+Kembangan	Expansion
+Pemfaktoran	Factorisation
+Pecahan Algebra	Algebraic Fractions
+Kotak Luas	Area Box

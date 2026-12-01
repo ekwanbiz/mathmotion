@@ -1,0 +1,14 @@
+Bulatan	Circles
+Kenal.	Identify.
+Golek.	Roll.
+Ukur!	Measure!
+Ada soalan <b>pilih jawapan</b> tentang bahagian, perentas, lilitan dan luas bulatan.	There are <b>multiple-choice</b> questions on the parts of a circle, chords, circumference and area of a circle.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Pusat, jejari, diameter dan bahagian bulatan	Centre, radius, diameter and parts of a circle
+Pembahagi dua sama serenjang, perentas dan pusat	Perpendicular bisectors, chords and the centre
+Nilai π, lilitan, lengkok, luas dan sektor	The value of π, circumference, arcs, area and sectors
+Sifat Bulatan	Properties of Circles
+Simetri Perentas	Symmetry of Chords
+Lilitan & Luas	Circumference & Area
+Bahagian Bulatan	Parts of a Circle
+Lengkok & Sektor	Arcs & Sectors

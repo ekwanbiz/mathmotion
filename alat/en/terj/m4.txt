@@ -1,0 +1,89 @@
+jalan-keliling:0	>Walk Around · Chapter 4<
+jalan-keliling:3	>Walk Around<
+jalan-keliling:6	="A tortoise walking around a polygon"
+jalan-keliling:7	="Total turns"
+jalan-keliling:9	'equilateral triangle'
+jalan-keliling:10	'square'
+jalan-keliling:11	'regular pentagon'
+jalan-keliling:12	'regular hexagon'
+jalan-keliling:13	'regular heptagon'
+jalan-keliling:14	'regular octagon'
+jalan-keliling:15	'regular nonagon'
+jalan-keliling:16	'regular decagon'
+jalan-keliling:18	''
+jalan-keliling:19	'-sided polygon'
+jalan-keliling:20	`<div>Vertices passed: <b>${S.turned.length}</b> / ${n}${S.reg?` · each turn = 360° ÷ ${n} = <b style="color:var(--c2)">${nf(360/n)}°</b>`:''}</div>`
+jalan-keliling:21	`<div class="eq ok">${shown.join('° + ')}° = 360°<br>The tortoise turned one complete turn!</div>`
+jalan-keliling:22	`<div class="eq">Total turns: ${shown.length?shown.join('° + ')+'°':'0°'}${S.ph==='turn'?' + …':''} = <b>${S.reg?nf(tot):Math.round(tot)}°</b></div>`
+jalan-keliling:23	`<div class="tip">The turning angle at each vertex is the <b>exterior angle</b>.${S.reg?'':' Drag the yellow points (when stopped) to change the shape.'}</div>`
+jalan-keliling:24	`A tortoise walks along the sides of a regular polygon and turns <b>${nf(e)}°</b> at each vertex. How many sides does the polygon have?`
+jalan-keliling:25	`A tortoise walks around a <b>${NAMA[n]}</b>. What is its turning angle at each vertex?`
+jalan-keliling:26	`<b class="t">Challenge</b><div>${q}</div><div class="tip">Score: ${S.score}/${S.tot}${S.streak>=3?' · '+S.streak+' in a row!':''}</div>`
+jalan-keliling:27	`Exterior angle = 360° ÷ ${Q.n} = <b>${nf(Q.e)}°</b>`
+jalan-keliling:28	`<b class="t">${ok?'<span class="ok">✓ Correct!</span>':'<span class="no">✗ Answer: '+Q.ans+Q.unitT+'</span>'}</b><div class="eq">${w}</div><div class="tip">Score: ${S.score}/${S.tot}</div><button class="nextb" id="nx">Next ▶</button>`
+jalan-keliling:29	`<div class="line"><label for="nr">Sides <i>n</i></label><button class="pm" id="mn" aria-label="Fewer sides">−</button><input type="range" id="nr" min="3" max="10" step="1" value="${S.n}"><button class="pm" id="pl" aria-label="More sides">+</button><span class="nval" id="nv">${S.n}</span></div>\n  <div class="row three"><button class="big" id="go">${S.play?'❚❚ Stop':'▶ Walk'}</button><button class="big alt" id="lk">One vertex</button><button class="big alt" id="ul">Repeat</button></div>\n  <div class="row"><button class="chip ${S.reg?'on':''}" id="rg">Regular polygon</button><button class="chip ${S.reg?'':'on'}" id="tk">Irregular (random)</button></div>`
+pembahagian-segi-tiga:0	>Dividing into Triangles · Chapter 4<
+pembahagian-segi-tiga:3	>Divide into Triangles<
+pembahagian-segi-tiga:6	="A polygon divided into triangles"
+pembahagian-segi-tiga:8	'Triangle'
+pembahagian-segi-tiga:9	'Quadrilateral'
+pembahagian-segi-tiga:11	'Hexagon'
+pembahagian-segi-tiga:13	'Octagon'
+pembahagian-segi-tiga:15	'Decagon'
+pembahagian-segi-tiga:17	`<b class="t">${NAMA[n]}: ${n} sides</b>`
+pembahagian-segi-tiga:18	`<div>Diagonals are drawn from vertex <b style="color:var(--gold)">${LET[S.v0]}</b>. Triangles: <b>${k}</b> / ${T}</div>`
+pembahagian-segi-tiga:19	`<div class="eq">Press <b>Next triangle</b> to divide the polygon.</div>`
+pembahagian-segi-tiga:20	`<div class="eq">${T} triangles × 180° = <b>${sum}°</b><br>Total sum of interior angles = (${n} − 2) × 180° = <b>${sum}°</b></div>`
+pembahagian-segi-tiga:21	`<div class="tip"><span class="ok">✓</span> Total of the measured angles = ${roundSum(raw,sum).join(' + ')} = ${sum}°</div>`
+pembahagian-segi-tiga:22	`<div class="tip">Drag a vertex to change the shape: the total of the angles stays the same!</div>`
+pembahagian-segi-tiga:23	`This ${NAMA[n].toLowerCase()}: find the value of <i>x</i>.`
+pembahagian-segi-tiga:24	`What is the total sum of interior angles of this ${NAMA[n].toLowerCase()}?`
+pembahagian-segi-tiga:25	`If diagonals are drawn from one vertex, how many triangles are formed?`
+pembahagian-segi-tiga:26	`<b class="t">${q}</b><div class="tip">Score: ${S.score}/${S.tot}${S.streak>=3?' · '+S.streak+' in a row!':''}</div>`
+pembahagian-segi-tiga:27	`Total sum = (${n} − 2) × 180° = ${Q.T}°<br>x = ${Q.T}° − (${Q.giv.join(' + ')})° = ${Q.T}° − ${Q.sg}° = <b>${Q.x}°</b>`
+pembahagian-segi-tiga:28	`${n} sides → ${n-2} triangles<br>(${n} − 2) × 180° = <b>${Q.T}°</b>`
+pembahagian-segi-tiga:29	`Number of triangles = ${n} − 2 = <b>${n-2}</b>`
+pembahagian-segi-tiga:30	`<b class="t">${ok?'<span class="ok">✓ Correct!</span>':'<span class="no">✗ Answer: '+Q.ans+Q.unitT+'</span>'}</b><div class="eq">${w}</div><div class="tip">Score: ${S.score}/${S.tot}${S.streak>=3?' · '+S.streak+' in a row!':''}</div><button class="nextb" id="nx">Next ▶</button>`
+pembahagian-segi-tiga:31	`<div class="line"><label for="nr">Sides <i>n</i></label><button class="pm" id="mn" aria-label="Fewer sides">−</button><input type="range" id="nr" min="3" max="10" step="1" value="${S.n}"><button class="pm" id="pl" aria-label="More sides">+</button><span class="nval" id="nv">${S.n}</span></div>\n  <div class="row three"><button class="big" id="nx1">Next triangle ▶</button><button class="big alt" id="all">All</button><button class="big alt" id="ul">Repeat</button></div>\n  <div class="row"><button class="chip" id="bucu">Change the starting vertex</button><button class="chip ${S.ang?'on':''}" id="ang">Vertex angles</button></div>`
+pembina-poligon:0	>Polygon Builder · Chapter 4<
+pembina-poligon:3	>Build<
+pembina-poligon:4	>Regular?<
+pembina-poligon:7	="Polygon diagram"
+pembina-poligon:9	'Equilateral triangle'
+pembina-poligon:10	'Square'
+pembina-poligon:11	'Regular pentagon'
+pembina-poligon:12	'Regular hexagon'
+pembina-poligon:13	'Regular heptagon'
+pembina-poligon:14	'Regular octagon'
+pembina-poligon:15	'Regular nonagon'
+pembina-poligon:16	'Regular decagon'
+pembina-poligon:17	'Regular 11-sided polygon'
+pembina-poligon:18	'Regular 12-sided polygon'
+pembina-poligon:19	'Triangle'
+pembina-poligon:20	'Quadrilateral'
+pembina-poligon:22	'Hexagon'
+pembina-poligon:24	'Octagon'
+pembina-poligon:26	'Decagon'
+pembina-poligon:28	`<b class="t">${NAMA[n]}</b><div class="grid2"><span>Number of sides: <b>${n}</b></span><span>Axes of symmetry: <b class="u">${n}</b></span><span>Angle at the centre: <b>${nf(c)}°</b></span><span>Interior angle: <b class="p">${nf(pd)}°</b></span><span>Exterior angle: <b class="k">${nf(c)}°</b></span><span>Sum of interior angles: <b class="p">${sum}°</b></span></div>`
+pembina-poligon:29	`<div class="eq">Step: measure ${nf(c)}° from the previous radius and mark vertex ${LET[S.anim]||''}… (${S.anim}/${n})</div>`
+pembina-poligon:30	`<div class="eq">Angle at the centre = 360° ÷ ${n} = ${nf(c)}°${Number.isInteger(c)?'':' (not a whole number: difficult to measure with a protractor)'}</div>`
+pembina-poligon:31	`<div class="tip">Change the number of sides <i>n</i>. Drag the yellow point A to rotate the polygon.</div>`
+pembina-poligon:32	`<b class="t">${NAMA0[n]}: regular or not?</b>`
+pembina-poligon:33	`<div class="grid2"><span>Sides equal in length? ${S.okSide?'<span class="ok">✓ Yes</span>':'<span class="no">✗ No</span>'}</span><span>Angles of the same size? ${S.okAng?'<span class="ok">✓ Yes</span>':'<span class="no">✗ No</span>'}</span></div>`
+pembina-poligon:34	`<div class="eq ok">A regular polygon! All the sides and all the angles (${nf(180-360/n)}°) are equal.</div>`
+pembina-poligon:35	`<div class="eq">A regular polygon needs <b>both</b> conditions. ${S.okSide&&!S.okAng?'Example: rhombus – equal sides but the angles are not.':!S.okSide&&S.okAng?'Example: rectangle – equal angles but the sides are not.':''}</div>`
+pembina-poligon:36	`<div class="tip">Drag the blue vertices. Side lengths in cm (estimates). Total of the angles = ${sum}°.</div>`
+pembina-poligon:37	`How many axes of symmetry does this regular polygon have?`
+pembina-poligon:38	`What is the angle at the centre to construct this regular polygon in a circle?`
+pembina-poligon:39	`What is the name of this regular polygon?`
+pembina-poligon:40	`What is the size of each interior angle of this regular polygon?`
+pembina-poligon:41	`What is the size of each exterior angle of this regular polygon?`
+pembina-poligon:42	`<b class="t">${q}</b><div class="tip">Count the sides in the diagram. Score: ${S.score}/${S.tot}${S.streak>=3?' · '+S.streak+' in a row!':''}</div>`
+pembina-poligon:43	`A regular ${n}-sided polygon has <b>${n}</b> axes of symmetry.`
+pembina-poligon:44	`Angle at the centre = 360° ÷ ${n} = <b>${Q.ans}°</b>`
+pembina-poligon:45	`${n} sides → <b>${Q.ans}</b>`
+pembina-poligon:46	`Exterior angle = 360° ÷ ${n} = ${360/n}°<br>Interior angle = 180° − ${360/n}° = <b>${Q.ans}°</b>`
+pembina-poligon:47	`Exterior angle = 360° ÷ ${n} = <b>${Q.ans}°</b>`
+pembina-poligon:48	`<b class="t">${ok?'<span class="ok">✓ Correct!</span>':'<span class="no">✗ Answer: '+Q.ans+Q.unitT+'</span>'}</b><div class="eq">${w}</div><div class="tip">Score: ${S.score}/${S.tot}${S.streak>=3?' · '+S.streak+' in a row!':''}</div><button class="nextb" id="nx">Next ▶</button>`
+pembina-poligon:49	`<div class="line"><label for="nr">Sides <i>n</i></label><button class="pm" id="mn" aria-label="Fewer sides">−</button><input type="range" id="nr" min="3" max="12" step="1" value="${S.n}"><button class="pm" id="pl" aria-label="More sides">+</button><span class="nval" id="nv">${S.n}</span></div>\n  <div class="chips"><button class="chip ${S.pus?'on':''}" data-t="pus">Angle at the centre</button><button class="chip ${S.ax?'on':''}" data-t="ax">Axes of symmetry</button><button class="chip ${S.ped?'on':''}" data-t="ped">Interior angle</button><button class="chip ${S.pel?'on':''}" data-t="pel">Exterior angle</button></div>\n  <button class="big" id="anim">▶ Construction animation</button>`
+pembina-poligon:50	`<div class="line"><label>Number of sides</label>${[3,4,5,6,8].map(k=>`<button class="chip ${S.un===k?'on':''}" data-n="${k}" style="flex:1">${k}</button>`).join('')}</div>\n  <div class="chips two"><button class="big alt" id="rw">Random shape</button><button class="big" id="sk">Make it regular</button></div>`

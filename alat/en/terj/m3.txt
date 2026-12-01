@@ -1,0 +1,77 @@
+kalkulator-rumus:0	>Formula Calculator · Chapter 3<
+kalkulator-rumus:3	>▶ Substitute Values<
+kalkulator-rumus:4	>◀ Find Inverse<
+kalkulator-rumus:7	="Diagram of daily formulae"
+kalkulator-rumus:9	'Area'
+kalkulator-rumus:10	'Area of rectangle (cm²)'
+kalkulator-rumus:11	'Length'
+kalkulator-rumus:12	'Width'
+kalkulator-rumus:13	'Drag ● to change the length and width'
+kalkulator-rumus:14	'The width is calculated from the area and length'
+kalkulator-rumus:15	'Fare'
+kalkulator-rumus:16	'Taxi fare RMT for j km'
+kalkulator-rumus:17	'Distance'
+kalkulator-rumus:18	'distance (km)'
+kalkulator-rumus:19	'FARE METER'
+kalkulator-rumus:20	'Drag the taxi ● along the road'
+kalkulator-rumus:21	'Move the fare slider'
+kalkulator-rumus:22	'Temperature'
+kalkulator-rumus:23	'Conversion of °C to °F'
+kalkulator-rumus:26	'Distance d km, speed v km/h, time t hours'
+kalkulator-rumus:27	'Speed'
+kalkulator-rumus:28	'Time'
+kalkulator-rumus:29	`t ${Math.abs(r2(v.t)-v.t)<1e-9?'=':'≈'} ${fN(v.t)} hours`
+kalkulator-rumus:30	`t = ${fN(v.t)} hours`
+kalkulator-rumus:31	'Drag ● to change the time of the journey'
+kalkulator-rumus:32	'Move the distance and speed sliders'
+kalkulator-rumus:33	`<b class="t">${f.ket}</b><div class="f">Formula: <span style="color:var(--gold)">${f.rumus}</span></div><div class="steps">${st.map((s,i)=>`<div class="${i===st.length-1?'r':''}">${s}</div>`).join('')}</div>${S.m==='songsang'?'<div class="tip">The subject of formula is given. Substitute the values, then use inverse operations.</div>':'<div class="tip">Substitute the values into the formula, then calculate.</div>'}`
+neraca-rumus:0	>Formula Balance · Chapter 3<
+neraca-rumus:3	>⚖️ Change the Subject<
+neraca-rumus:4	>🔢 Check Values<
+neraca-rumus:5	>Not balanced!<
+neraca-rumus:8	="Formula balance"
+neraca-rumus:10	'Invert the <b>last</b> operation (+ 5) first.'
+neraca-rumus:11	'The inverse operation of + 5 is − 5, not × 5.'
+neraca-rumus:12	'3<i>x</i> means 3 × <i>x</i>. Its inverse is ÷ 3.'
+neraca-rumus:13	'Multiplying by 3 gives 9<i>x</i>. Use the inverse operation, ÷ 3.'
+neraca-rumus:14	'Isolate the term <i>at</i> first by subtracting <i>u</i>.'
+neraca-rumus:15	'To remove + <i>u</i>, subtract <i>u</i>.'
+neraca-rumus:16	'<i>at</i> means <i>a</i> × <i>t</i>. Its inverse is ÷ <i>t</i>.'
+neraca-rumus:17	'Multiplying by <i>t</i> gives <i>at</i>². Use ÷ <i>t</i>.'
+neraca-rumus:18	'<i>p</i> is in a bracket multiplied by 2. Divide by 2 first.'
+neraca-rumus:19	'2(…) means multiply by 2. Its inverse is ÷ 2.'
+neraca-rumus:20	'<i>p</i> is added to <i>l</i>, so subtract <i>p</i>.'
+neraca-rumus:21	'To remove + <i>p</i>, subtract <i>p</i>.'
+neraca-rumus:22	'Divide by π first so that <i>j</i>² is on its own.'
+neraca-rumus:23	'π<i>j</i>² means π × <i>j</i>². Its inverse is ÷ π.'
+neraca-rumus:24	'<i>j</i>² is not 2<i>j</i>. The inverse of squaring is square root.'
+neraca-rumus:25	'Squaring again gives <i>j</i>⁴. Use √.'
+neraca-rumus:26	'Remove the square root first by squaring.'
+neraca-rumus:27	'The inverse of √ is squaring.'
+neraca-rumus:28	'<i>h</i> is being divided by 5. Its inverse is × 5.'
+neraca-rumus:29	'The fraction <i>h</i>/5 means <i>h</i> ÷ 5. Use × 5.'
+neraca-rumus:30	'Invert + 32 first (the last operation).'
+neraca-rumus:31	'+ 32 is inverted with − 32.'
+neraca-rumus:32	'Remove the denominator 5 first by multiplying by 5.'
+neraca-rumus:33	'9<i>C</i>/5 is being divided by 5. Its inverse is × 5.'
+neraca-rumus:34	'9<i>C</i> means 9 × <i>C</i>. Use ÷ 9.'
+neraca-rumus:35	'Multiplying by 9 gives 81<i>C</i>. Use ÷ 9.'
+neraca-rumus:36	'Isolate <i>v</i>² first before square rooting.'
+neraca-rumus:37	'½ means ÷ 2. Its inverse is × 2.'
+neraca-rumus:38	'<i>mv</i>² means <i>m</i> × <i>v</i>². Use ÷ <i>m</i>.'
+neraca-rumus:39	'Divide by <i>m</i> first so that <i>v</i>² is on its own.'
+neraca-rumus:40	'<i>v</i>² is not 2<i>v</i>. Use square root.'
+neraca-rumus:41	'Squaring again gives <i>v</i>⁴. Use √.'
+neraca-rumus:43	`<b class="t">Make <i style="color:var(--gold)">${p.t}</i> the subject of formula</b>`
+neraca-rumus:44	`<div>Formula: <b>${p.asal}</b></div>`
+neraca-rumus:45	`<div class="ok" style="margin-top:6px">✓ Done! ${vx(p.t)} = ${S.R}</div><div class="tip">The inverse operations are done in the reverse order, on both sides.</div>`
+neraca-rumus:46	`<div class="tip">Choose an inverse operation to do on <b>both sides</b> of the balance.</div>`
+neraca-rumus:47	'both sides'
+neraca-rumus:48	'left side only'
+neraca-rumus:49	`<div class="row"><select class="sel" id="psel" aria-label="Choose a formula">${P.map((q,i)=>`<option value="${i}"${i===S.p?' selected':''}>${q.nm}</option>`).join('')}</select><button class="big alt" id="ul">↺ Repeat</button></div>`
+neraca-rumus:53	`<div class="no" style="margin-top:6px">✗ An operation on one side only makes the balance unbalanced.</div><div class="tip">The formula stays true only if the same operation is done on <b>both sides</b>.</div>`
+neraca-rumus:54	`<div class="no" style="margin-top:6px">✗ Not exact yet. ${why}</div>`
+neraca-rumus:56	`<b class="t">Check with numbers</b>\n  <div>Original formula: <b>${p.asal}</b></div>\n  <div class="eq">${vx(p.S)} = ${p.subTxt(v)} ${asalBetul?'=':'≈'} <b style="color:var(--c3)">${fN(Sv)}</b></div>\n  <div style="margin-top:6px">New formula: <b>${vx(p.t)} = ${last.R}</b></div>\n  <div class="eq">${vx(p.t)} = ${p.inv(Sv,v)} = <b style="color:var(--c2)">${fN(back)}</b> ${ok?'<span class="ok">✓ same as '+vx(p.t)+' = '+fN(v[p.t])+'</span>':''}</div>\n  <div class="tip">Drag the slider. Both formulae always give matching values because they are the same formula.</div>`
+neraca-rumus:+1	aria-label="Pilih rumus"	aria-label="Choose a formula"
+kalkulator-rumus:+1	'km/j']	'km/h']
+kalkulator-rumus:+2	'jam']	'hours']
