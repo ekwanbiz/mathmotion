@@ -1,0 +1,290 @@
+Graf laju-masa di bawah menunjukkan gerakan sebuah kereta. Kereta itu bermula dari keadaan pegun, mencapai ${st.V} m/s dalam ${st.t1} s, bergerak dengan laju seragam selama ${st.t2} s, kemudian membrek hingga berhenti dalam ${st.t3} s. Hitung (a) pecutan dalam ${st.t1} s pertama, (b) pecutan semasa laju seragam, (c) nyahpecutan semasa membrek.	The speed-time graph below shows the motion of a car. The car starts from a stationary state, reaches ${st.V} m/s in ${st.t1} s, moves at a uniform speed for ${st.t2} s, then brakes until it stops in ${st.t3} s. Calculate (a) the acceleration in the first ${st.t1} s, (b) the acceleration during the uniform speed, (c) the deceleration in the last ${st.t3} s.
+${rt.N} memandu sejauh ${rt.D} km dari ${rt.A} ke ${rt.B} dengan laju purata ${rt.v1} km/j. Dia kembali ke ${rt.A} melalui jalan yang sama dengan laju purata ${rt.v2} km/j. (a) Hitung jumlah masa perjalanan pergi dan balik. (b) Hitung laju purata bagi seluruh perjalanan. (c) Adakah laju purata itu sama dengan (${rt.v1} + ${rt.v2}) ÷ 2?	${rt.N} drives ${rt.D} km from ${rt.A} to ${rt.B} at an average speed of ${rt.v1} km/h. He returns to ${rt.A} by the same road at an average speed of ${rt.v2} km/h. (a) Calculate the total time of the outward and return journeys. (b) Calculate the average speed for the whole journey. (c) Is the average speed equal to the mean of the two speeds? Explain.
+Sebuah ${jm.kend} bertolak dari ${jm.A} pada ${pcClock(jm.dep)} dan tiba di ${jm.B} pada ${pcClock(jm.dep + jm.dur)}. Jarak perjalanan ialah ${jm.D} km. (a) Berapakah masa perjalanan? (b) Hitung laju purata ${jm.kend} itu dalam km/j. (c) Nyatakan laju purata itu dalam m/s.	A ${jm.kend} departs from ${jm.A} at ${pcClock(jm.dep)} and arrives in ${jm.B} at ${pcClock(jm.dep + jm.dur)}. The distance of the journey is ${jm.D} km. (a) What is the time of the journey? (b) Calculate the average speed of the ${jm.kend} in km/h. (c) State the average speed in m/s.
+Sebuah bas perlu menempuh ${tg.D} km dengan laju purata ${tg.V} km/j. Dalam ${pcJM(tg.t1)} pertama, bas itu bergerak sejauh ${tg.d1} km. (a) Berapakah jumlah masa yang dibenarkan bagi seluruh perjalanan? (b) Berapakah laju purata yang diperlukan bagi baki perjalanan?	A bus needs to travel ${tg.D} km at an average speed of ${tg.V} km/h. In the first ${pcJM(tg.t1)}, the bus travels ${tg.d1} km. (a) What is the total time allowed for the whole journey? (b) What is the average speed needed for the rest of the journey?
+Kereta P memecut dari keadaan pegun hingga ${cp.v1} km/j dalam ${cp.t1} s. Kereta Q memecut dari keadaan pegun hingga ${cp.v2} km/j dalam ${cp.t2} s. (a) Hitung pecutan setiap kereta dalam km/j per s. (b) Kereta manakah mempunyai pecutan yang lebih besar?	Car P accelerates from a stationary state to ${cp.v1} km/h in ${cp.t1} s. Car Q accelerates from a stationary state to ${cp.v2} km/h in ${cp.t2} s. (a) Calculate the acceleration of each car in km/h per s. (b) Which car has the greater acceleration?
+${S} bergerak dari ${A} ke ${B} sejauh ${d1} km dalam masa ${pcJM(t1)}. ${pcCap(s)} berhenti rehat di ${B} selama ${pcJM(r)}, kemudian bergerak sejauh ${d2} km lagi ke ${C} dalam masa ${pcJM(t2)}. Hitung laju purata ${s} bagi seluruh perjalanan.	${S} moves from ${A} to ${B}, a distance of ${d1} km, in ${pcJM(t1)}. ${pcCap(s)} stops to rest at ${B} for ${pcJM(r)}, then moves another ${d2} km to ${C} in ${pcJM(t2)}. Calculate the average speed of ${s} for the whole journey.
+${S} bergerak ${d1} km dari ${A} ke ${B} dalam ${pcJM(t1)}, berhenti ${pcJM(r)} di ${B}, kemudian bergerak ${d2} km ke ${C} dalam ${pcJM(t2)}. ${N} mengira laju purata ${s} dengan membahagikan ${D} km dengan ${pcJM(t1 + t2)}. Adakah ${N} betul?	${S} moves ${d1} km from ${A} to ${B} in ${pcJM(t1)}, stops for ${pcJM(r)} at ${B}, then moves ${d2} km to ${C} in ${pcJM(t2)}. ${N} calculated the average speed of ${s} by dividing ${D} km by ${pcJM(t1 + t2)}. Is ${N} correct?
+Sebuah lori bergerak pada laju ${br.u} m/s. Pemandunya membrek dan lori itu mengalami nyahpecutan seragam ${br.a} m/s². (a) Berapakah laju lori itu selepas ${br.t1} s? (b) Berapakah masa yang diambil untuk lori itu berhenti?	A lorry moves at a speed of ${br.u} m/s. The driver brakes and the lorry experiences a uniform deceleration of ${br.a} m/s². (a) What is the speed of the lorry after ${br.t1} s? (b) What is the time taken for the lorry to stop?
+Seorang pemandu memandu ${sl} dari ${A} ke ${C}. Dia memandu ${d1} km dalam ${pcJM(t1)} pertama, berehat selama ${pcJM(r)} di ${B}, dan memandu ${d2} km lagi dalam ${pcJM(t2)}. Berapakah laju purata bagi perjalanan itu?	A driver drives ${sl} from ${A} to ${C}. He drives ${d1} km in the first ${pcJM(t1)}, rests for ${pcJM(r)} at ${B}, and drives another ${d2} km in ${pcJM(t2)}. What is the average speed for the journey?
+Seekor cheetah berlari sejauh ${ch.d} m dalam ${ch.t} s. Seekor kuda berlari dengan laju ${ch.kh} km/j. (a) Hitung laju cheetah itu dalam km/j. (b) Haiwan manakah lebih laju, dan berapakah beza laju mereka dalam m/s?	A cheetah runs ${ch.d} m in ${ch.t} s. A horse runs at a speed of ${ch.kh} km/h. (a) Calculate the speed of the cheetah in km/h. (b) Which animal is faster, and what is the difference in their speeds in m/s?
+Seorang pemandu memandu ${sl} pada laju purata ${v1} km/j bagi ${pcJM(t1)} pertama dan ${v2} km/j bagi ${pcJM(t2)} berikutnya. Hitung jumlah jarak yang dilalui dan laju purata bagi seluruh perjalanan.	A driver drives ${sl} at an average speed of ${v1} km/h for the first ${pcJM(t1)} and ${v2} km/h for the next ${pcJM(t2)}. Calculate the total distance travelled and the average speed for the whole journey.
+${S} bergerak pada ${v1} km/j selama ${pcJM(t1)}, kemudian pada ${v2} km/j selama ${pcJM(t2)}. ${N} berkata laju purata ${s} ialah (${v1} + ${v2}) ÷ 2 = ${pcN((v1 + v2) / 2)} km/j. Adakah ${N} betul?	${S} moves at ${v1} km/h for ${pcJM(t1)}, then at ${v2} km/h for ${pcJM(t2)}. ${N} says the average speed of ${s} is (${v1} + ${v2}) ÷ 2 = ${pcN((v1 + v2) / 2)} km/h. Is ${N} correct?
+${S} bergerak pada ${u} m/s dan ${dec ? `mengalami nyahpecutan ${a} m/s²` : `memecut ${a} m/s²`} selama ${t} s. ${N} berkata laju akhir ${s} ialah ${dec ? u - a : u + a} m/s. Adakah ${N} betul?	${S} moves at ${u} m/s and ${dec ? `experiences a deceleration of ${a} m/s²` : `accelerates at ${a} m/s²`} for ${t} s. ${N} says the final speed of ${s} is ${dec ? u - a : u + a} m/s. Is ${N} correct?
+Laju sebuah kereta api bertambah daripada ${km.u} km/j kepada ${km.v} km/j dalam masa ${km.t} s. (a) Nyatakan perubahan laju dalam m/s. (b) Hitung pecutan kereta api itu dalam m/s².	The speed of a train increases from ${km.u} km/h to ${km.v} km/h in ${km.t} s. (a) State the change in speed in m/s. (b) Calculate the acceleration of the train in m/s².
+${S} bergerak dengan laju purata ${v1} km/j selama ${pcJM(t1)}, kemudian dengan laju purata ${v2} km/j selama ${pcJM(t2)}. Hitung laju purata ${s} bagi keseluruhan perjalanan.	${S} moves at an average speed of ${v1} km/h for ${pcJM(t1)}, then at an average speed of ${v2} km/h for ${pcJM(t2)}. Calculate the average speed of ${s} for the whole journey.
+${S} bergerak dengan laju ${u} m/s dan ${dec ? `mengalami nyahpecutan seragam ${a} m/s²` : `memecut dengan pecutan seragam ${a} m/s²`} selama ${t} s. Hitung laju akhir ${s}.	${S} moves at a speed of ${u} m/s and ${dec ? `experiences a uniform deceleration of ${a} m/s²` : `accelerates with a uniform acceleration of ${a} m/s²`} for ${t} s. Calculate the final speed of ${s}.
+Graf jarak-masa di bawah menunjukkan perjalanan ${s}. Hitung laju ${s} dari ${tu === 'jam' ? 'jam' : 'minit'} ke-${t2} hingga ${tu === 'jam' ? 'jam' : 'minit'} ke-${t3}.	The distance-time graph below shows the journey of ${s}. Calculate the speed of ${s} from ${tu === 'hours' ? 'hour' : 'minute'} ${t2} to ${tu === 'hours' ? 'hour' : 'minute'} ${t3}.
+${S} bergerak pada laju ${u} m/s. Pemandunya menekan brek dan ${s} ${v === 0 ? 'berhenti' : `menjadi perlahan hingga ${v} m/s`} selepas ${t} saat. Cari nyahpecutan ${s}.	${S} moves at a speed of ${u} m/s. The driver applies the brake and ${s} ${v === 0 ? 'stops' : `slows down to ${v} m/s`} after ${t} seconds. Find the deceleration of ${s}.
+Hitung masa yang diperlukan oleh ${sl} yang ${act} pada laju ${v} ${vu} untuk melalui jarak ${d} ${du}.${kind === 'kmj' ? ' Beri jawapan dalam jam dan minit.' : ''}	Calculate the time needed by ${sl} moving at a speed of ${v} ${vu} to travel a distance of ${d} ${du}.${kind === 'kmj' ? ' Give the answer in hours and minutes.' : ''}
+Laju ${S[0].toLowerCase() + S.slice(1)} bertambah daripada ${u} m/s kepada ${v} m/s dalam ${t} s. ${N} berkata pecutan ${s} ialah ${v - u} m/s². Adakah ${N} betul?	The speed of ${S[0].toLowerCase() + S.slice(1)} increases from ${u} m/s to ${v} m/s in ${t} s. ${N} says the acceleration of ${s} is ${v - u} m/s². Is ${N} correct?
+Rajah di bawah menunjukkan perjalanan ${sl} dari ${A} ke ${C} melalui ${B}, termasuk masa rehat di ${B}. Cari laju purata ${s} bagi seluruh perjalanan dalam km/j.	The diagram below shows the journey of ${sl} from ${A} to ${C} through ${B}, including the rest time at ${B}. Find the average speed of ${s} for the whole journey in km/h.
+${S} ${u === 0 ? 'bermula dari keadaan pegun dan mencapai' : `memecut daripada ${u} km/j hingga`} ${v} km/j dalam ${t} s. Berapakah pecutannya dalam km/j per s?	${S} ${u === 0 ? 'starts from a stationary state and reaches' : `accelerates from ${u} km/h to`} ${v} km/h in ${t} s. What is its acceleration in km/h per s?
+${S} ${u === 0 ? 'bermula dari keadaan pegun dan mencapai' : `memecut daripada ${u} m/s hingga mencapai`} laju ${v} m/s dalam ${t} saat. Berapakah pecutannya?	${S} ${u === 0 ? 'starts from a stationary state and reaches' : `accelerates from ${u} m/s to reach`} a speed of ${v} m/s in ${t} seconds. What is its acceleration?
+Graf laju-masa di bawah menunjukkan gerakan ${s}. ${N} berkata ${s} pegun dari saat ke-${t1} hingga saat ke-${t2} kerana graf itu mengufuk. Adakah ${N} betul?	The speed-time graph below shows the motion of ${s}. ${N} says ${s} is stationary from t = ${t1} s to t = ${t2} s because the graph is horizontal. Is ${N} correct?
+${S} ${act} pada laju ${v} ${vu} selama ${tTxt}. ${N} berkata jarak yang dilalui oleh ${s} ialah ${dv ? pcN(v / tV) : pcN(v + +tV)} ${du}. Adakah ${N} betul?	${S} ${act} at a speed of ${v} ${vu} for ${tTxt}. ${N} says the distance travelled by ${s} is ${dv ? pcN(v / tV) : pcN(v + +tV)} ${du}. Is ${N} correct?
+Hitung pecutan ${sl} yang lajunya berkurang daripada ${u} m/s kepada ${v} m/s dalam ${t} s. Nyatakan sama ada gerakan itu mengalami pecutan atau nyahpecutan.	Calculate the acceleration of ${sl} whose speed decreases from ${u} m/s to ${v} m/s in ${t} s. State whether the motion is an acceleration or a deceleration.
+Jarak dari ${P1} ke ${P2} ialah ${d} ${du}. ${S} ${act} dengan laju seragam ${v} ${vu}. Berapa lamakah masa yang diambil oleh ${s} untuk sampai ke ${P2}?	The distance from ${P1} to ${P2} is ${d} ${du}. ${S} ${act} at a uniform speed of ${v} ${vu}. How long does ${s} take to reach ${P2}?
+Jadual di bawah menunjukkan jarak ${sl} dari titik permulaan pada setiap saat. Nyatakan sama ada ${s} bergerak dengan laju seragam atau laju tak seragam.	The table below shows the distance of ${sl} from the starting point every second. State whether ${s} moves at a uniform speed or a non-uniform speed.
+Beza = ${Math.max(ch.vc, ch.vk)} − ${Math.min(ch.vc, ch.vk)} = ${Math.abs(ch.vc - ch.vk)} m/s, maka ${ch.vc > ch.vk ? 'cheetah' : 'kuda'} lebih laju.	Difference = ${Math.max(ch.vc, ch.vk)} − ${Math.min(ch.vc, ch.vk)} = ${Math.abs(ch.vc - ch.vk)} m/s, so the ${ch.vc > ch.vk ? 'cheetah' : 'horse'} is faster.
+Sebuah bas bergerak ${d1} km dalam ${pcJM(t1)}, berhenti ${pcJM(rs)}, kemudian bergerak ${d2} km dalam ${pcJM(t2)}. Berapakah laju purata bas itu?	A bus travels ${d1} km in ${pcJM(t1)}, stops for ${pcJM(rs)}, then travels ${d2} km in ${pcJM(t2)}. What is the average speed of the bus?
+(b) ${pcN(Math.max(cp.a1, cp.a2))} > ${pcN(Math.min(cp.a1, cp.a2))}, maka kereta ${cp.a1 > cp.a2 ? 'P' : 'Q'} mempunyai pecutan yang lebih besar.	(b) ${pcN(Math.max(cp.a1, cp.a2))} > ${pcN(Math.min(cp.a1, cp.a2))}, so car ${cp.a1 > cp.a2 ? 'P' : 'Q'} has the greater acceleration.
+${S} memecut ${u === 0 ? 'dari keadaan pegun' : `daripada ${u} km/j`} hingga ${v} km/j dalam masa ${t} saat. Nyatakan pecutannya dalam m/s².	${S} accelerates ${u === 0 ? 'from a stationary state' : `from ${u} km/h`} to ${v} km/h in ${t} seconds. State its acceleration in m/s².
+${S} ${u > v ? 'menjadi perlahan' : 'memecut'} daripada ${u} km/j kepada ${v} km/j dalam masa ${tm} minit. Berapakah pecutannya dalam km/j²?	${S} ${u > v ? 'slows down' : 'accelerates'} from ${u} km/h to ${v} km/h in ${tm} minutes. What is its acceleration in km/h²?
+Rajah di bawah menunjukkan kedudukan ${sl} pada setiap 1 saat. ${N} berkata ${s} bergerak dengan ${claim.toLowerCase()}. Adakah ${N} betul?	The diagram below shows the position of ${sl} every 1 second. ${N} says ${s} moves at a ${claim.toLowerCase()}. Is ${N} correct?
+Laju sebuah objek bertambah sebanyak ${dv} km/j dalam ${t} s. Tukarkan perubahan laju itu kepada m/s, kemudian hitung pecutan dalam m/s².	The speed of an object increases by ${dv} km/h in ${t} s. Convert the change in speed to m/s, then calculate the acceleration in m/s².
+Laju ${sl} ${u > v ? 'berkurang' : 'bertambah'} daripada ${u} km/j kepada ${v} km/j dalam ${tm} minit. Hitung pecutan ${s} dalam km/j².	The speed of ${sl} ${u > v ? 'decreases' : 'increases'} from ${u} km/h to ${v} km/h in ${tm} minutes. Calculate the acceleration of ${s} in km/h².
+${S} ${act} sejauh ${d} ${du} dalam masa ${t} ${tu} dengan laju seragam. Berapakah jarak yang dilalui oleh ${s} dalam setiap 1 ${t1}?	${S} ${act} ${d} ${du} in ${t} ${tu} at a uniform speed. What distance does ${s} travel in every 1 ${t1}?
+${S} ${act} sejauh ${d} ${du} dalam masa ${t} ${tu}. ${N} mengira laju ${s} sebagai ${d} × ${t} = ${d * t} ${vu}. Adakah ${N} betul?	${S} ${act} ${d} ${du} in ${t} ${tu}. ${N} calculated the speed of ${s} as ${d} × ${t} = ${d * t} ${vu}. Is ${N} correct?
+Laju ${sl} berkurang daripada ${u} m/s kepada ${v} m/s dalam ${t} s. ${N} berkata pecutan ${s} ialah ${a} m/s². Adakah ${N} betul?	The speed of ${sl} decreases from ${u} m/s to ${v} m/s in ${t} s. ${N} says the acceleration of ${s} is ${a} m/s². Is ${N} correct?
+(a) ${rt.t1 + rt.t2} jam (b) ${pcN(rt.avg)} km/j (c) Tidak, kerana (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/j	(a) ${rt.t1 + rt.t2} hours (b) ${pcN(rt.avg)} km/h (c) No, because (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/h
+(c) (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/j ≠ ${pcN(rt.avg)} km/j, kerana masa pergi dan balik tidak sama.	(c) (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/h ≠ ${pcN(rt.avg)} km/h, because the outward and return times are not the same.
+Jadual di bawah menunjukkan laju ${sl} pada setiap saat. ${N} berkata ${s} mengalami ${claim.toLowerCase()}. Adakah ${N} betul?	The table below shows the speed of ${sl} every second. ${N} says ${s} experiences ${claim.toLowerCase()}. Is ${N} correct?
+Rajah di bawah menunjukkan kedudukan ${sl} pada setiap 1 saat. Adakah ${s} bergerak dengan laju seragam atau laju tak seragam?	The diagram below shows the position of ${sl} every 1 second. Does ${s} move at a uniform speed or a non-uniform speed?
+Berdasarkan graf laju-masa di bawah, nyatakan tempoh masa ${s} bergerak dengan laju seragam dan pecutannya dalam tempoh itu.	Based on the speed-time graph below, state the period of time ${s} moves at a uniform speed and its acceleration in that period.
+Laju ${sl} ${desc}. Nyatakan sama ada ${s} mengalami pecutan, nyahpecutan atau pecutan sifar, dan hitung nilai pecutannya.	The speed of ${sl} ${desc}. State whether ${s} experiences acceleration, deceleration or zero acceleration, and calculate the value of its acceleration.
+Rajah di bawah menunjukkan bacaan meter laju ${sl} sebelum dan selepas membrek selama ${t} saat. Hitung nyahpecutan ${s}.	The diagram below shows the speedometer readings of ${sl} before and after braking for ${t} seconds. Calculate the deceleration of ${s}.
+${S} ${act} sejauh ${d} km dalam ${tm} minit. ${N} berkata laju ${s} ialah ${d} ÷ ${tm} = ${wr} km/j. Adakah ${N} betul?	${S} ${act} ${d} km in ${tm} minutes. ${N} says the speed of ${s} is ${d} ÷ ${tm} = ${wr} km/h. Is ${N} correct?
+Jadual di bawah menunjukkan laju ${sl} pada setiap saat. Adakah ${s} mengalami pecutan, nyahpecutan atau pecutan sifar?	The table below shows the speed of ${sl} every second. Does ${s} experience acceleration, deceleration or zero acceleration?
+Sebuah kereta bergerak ${d1} km dalam ${t1} jam, kemudian ${d2} km dalam ${t2} jam. Berapakah laju purata kereta itu?	A car travels ${d1} km in ${t1} hours, then ${d2} km in ${t2} hours. What is the average speed of the car?
+Graf laju-masa di bawah menunjukkan gerakan ${sl}. Hitung nyahpecutan ${s} dari saat ke-${t2} hingga saat ke-${t3}.	The speed-time graph below shows the motion of ${sl}. Calculate the deceleration of ${s} from t = ${t2} s to t = ${t3} s.
+Laju ${sl} bertambah daripada ${u} km/j kepada ${v} km/j dalam ${t} saat. Hitung pecutan ${s} dalam km/j per s.	The speed of ${sl} increases from ${u} km/h to ${v} km/h in ${t} seconds. Calculate the acceleration of ${s} in km/h per s.
+Sebuah kereta membrek. Lajunya berkurang daripada ${u} m/s kepada ${v} m/s dalam ${t} s. Berapakah pecutannya?	A car brakes. Its speed decreases from ${u} m/s to ${v} m/s in ${t} s. What is the acceleration?
+Rajah di bawah menunjukkan bacaan meter laju ${sl} pada awal dan akhir tempoh ${t} saat. Hitung pecutan ${s}.	The diagram below shows the speedometer readings of ${sl} at the start and end of a period of ${t} seconds. Calculate the acceleration of ${s}.
+${S} membrek. Lajunya berkurang daripada ${u} m/s kepada ${v} m/s dalam masa ${t} s. Hitung nyahpecutan ${s}.	${S} brakes. Its speed decreases from ${u} m/s to ${v} m/s in ${t} s. Calculate the deceleration of ${s}.
+$N hanya mendarab dengan 60. 1 jam = 3600 s dan 1 km = 1000 m, maka darab dengan 3600 dan bahagi dengan 1000.	$N only multiplied by 60. 1 hour = 3600 s and 1 km = 1000 m, so multiply by 3600 and divide by 1000.
+${N} ${dv ? 'membahagikan laju dengan masa' : 'menambah laju dengan masa'}. Sepatutnya jarak = laju × masa.	${N} ${dv ? 'divided the speed by the time' : 'added the speed to the time'}. It should be distance = speed × time.
+Berdasarkan graf jarak-masa di bawah, berapa lamakah ${s} berhenti? Terangkan bagaimana anda mengetahuinya.	Based on the distance-time graph below, how long did ${s} stop? Explain how you know.
+(a) ${pcN(ch.vc * 3.6)} km/j (b) ${ch.vc > ch.vk ? 'Cheetah' : 'Kuda'}; beza ${Math.abs(ch.vc - ch.vk)} m/s	(a) ${pcN(ch.vc * 3.6)} km/h (b) ${ch.vc > ch.vk ? 'Cheetah' : 'Horse'}; difference ${Math.abs(ch.vc - ch.vk)} m/s
+Laju awal ${sl} ialah ${u} m/s. Jika pecutannya ialah ${pcN(sa)} m/s², berapakah lajunya selepas ${t} saat?	The initial speed of ${sl} is ${u} m/s. If its acceleration is ${pcN(sa)} m/s², what is its speed after ${t} seconds?
+Jumlah masa = ${pcJM(t1)} + ${pcJM(rs)} + ${pcJM(t2)} = ${pcJM(T)}${T % 60 ? ` = ${pcJamX(T)} jam` : ''}	Total time = ${pcJM(t1)} + ${pcJM(rs)} + ${pcJM(t2)} = ${pcJM(T)}${T % 60 ? ` = ${pcJamX(T)} hours` : ''}
+Graf jarak-masa di bawah menunjukkan perjalanan ${sl}. Hitung laju purata ${s} bagi seluruh perjalanan.	The distance-time graph below shows the journey of ${sl}. Calculate the average speed of ${s} for the whole journey.
+(c) Pecutan = (0 − ${st.V}) ÷ ${st.t3} = −${st.V / st.t3} m/s², maka nyahpecutan = ${st.V / st.t3} m/s²	(c) Acceleration = (0 − ${st.V}) ÷ ${st.t3} = −${st.V / st.t3} m/s², so deceleration = ${st.V / st.t3} m/s²
+Laju ${sl} bertambah daripada ${u} km/j kepada ${v} km/j dalam ${t} s. Hitung pecutan ${s} dalam m/s².	The speed of ${sl} increases from ${u} km/h to ${v} km/h in ${t} s. Calculate the acceleration of ${s} in m/s².
+(a) Masa = ${pcClock(jm.dep + jm.dur)} − ${pcClock(jm.dep)} = ${pcJM(jm.dur)} = ${pcJamX(jm.dur)} jam	(a) Time = ${pcClock(jm.dep + jm.dur)} − ${pcClock(jm.dep)} = ${pcJM(jm.dur)} = ${pcJamX(jm.dur)} hours
+${S} ${act} sejauh ${d} ${du} dengan laju seragam ${v} ${vu}. Berapakah masa yang diambil oleh ${s}?	${S} ${act} ${d} ${du} at a uniform speed of ${v} ${vu}. What is the time taken by ${s}?
+(a) P: ${pcN(cp.a1)} km/j per s, Q: ${pcN(cp.a2)} km/j per s (b) Kereta ${cp.a1 > cp.a2 ? 'P' : 'Q'}	(a) P: ${pcN(cp.a1)} km/h per s, Q: ${pcN(cp.a2)} km/h per s (b) Car ${cp.a1 > cp.a2 ? 'P' : 'Q'}
+Graf jarak-masa di bawah menunjukkan perjalanan ${sl}. Hitung laju ${s} dalam ${t1} ${tu} pertama.	The distance-time graph below shows the journey of ${sl}. Calculate the speed of ${s} in the first ${t1} ${tu}.
+(a) Masa pergi = ${rt.D} ÷ ${rt.v1} = ${rt.t1} jam; masa balik = ${rt.D} ÷ ${rt.v2} = ${rt.t2} jam	(a) Outward time = ${rt.D} ÷ ${rt.v1} = ${rt.t1} hours; return time = ${rt.D} ÷ ${rt.v2} = ${rt.t2} hours
+Baki masa = ${pcJM(tg.T)} − ${pcJM(tg.t1)} = ${pcJM(tg.T - tg.t1)} = ${pcJamX(tg.T - tg.t1)} jam	Remaining time = ${pcJM(tg.T)} − ${pcJM(tg.t1)} = ${pcJM(tg.T - tg.t1)} = ${pcJamX(tg.T - tg.t1)} hours
+Graf laju-masa di bawah menunjukkan gerakan ${sl}. Hitung pecutan ${s} dalam ${t1} saat pertama.	The speed-time graph below shows the motion of ${sl}. Calculate the acceleration of ${s} in the first ${t1} seconds.
+$N mendarab dengan 3.6. Untuk menukar km/j kepada m/s, darab dengan 1000 dan bahagi dengan 3600.	$N multiplied by 3.6. To convert km/h to m/s, multiply by 1000 and divide by 3600.
+Laju ${sl} bertambah daripada ${u} m/s kepada ${v} m/s dalam masa ${t} s. Hitung pecutan ${s}.	The speed of ${sl} increases from ${u} m/s to ${v} m/s in ${t} s. Calculate the acceleration of ${s}.
+Sebuah kereta memecut dari keadaan pegun hingga ${v} km/j dalam ${t} s. Berapakah pecutannya?	A car accelerates from a stationary state to ${v} km/h in ${t} s. What is its acceleration?
+Sebuah bas bergerak sejauh ${d} km pada laju seragam ${v} km/j. Berapakah masa yang diambil?	A bus travels ${d} km at a uniform speed of ${v} km/h. What is the time taken?
+Laju berkurang, maka pecutan bernilai negatif. Pecutan = (laju akhir − laju awal) ÷ masa.	The speed decreases, so the acceleration is negative. Acceleration = (final speed − initial speed) ÷ time.
+$N mendarab dengan 60. Sepatutnya tukar km kepada m (× 1000) dan jam kepada minit (÷ 60).	$N multiplied by 60. It should be converting km to m (× 1000) and hours to minutes (÷ 60).
+Berapakah jarak yang dilalui oleh ${sl} yang ${act} pada laju ${v} ${vu} selama ${tTxt}?	What is the distance travelled by ${sl} moving at a speed of ${v} ${vu} for ${tTxt}?
+Jarak yang sama dilalui dalam selang masa yang sama, maka laju seragam (${incs[0]} m/s).	The same distance is travelled in the same interval of time, so the speed is uniform (${incs[0]} m/s).
+Jika laju akhir kurang daripada laju awal, pecutan bernilai negatif, iaitu nyahpecutan.	If the final speed is less than the initial speed, the acceleration is negative, that is a deceleration.
+menjadi perlahan daripada ${u} m/s kepada ${v} m/s dengan nyahpecutan seragam ${a} m/s²	slows down from ${u} m/s to ${v} m/s with a uniform deceleration of ${a} m/s²
+Sebuah kereta bergerak pada ${v} km/j selama ${pcJM(tm)}. Berapakah jarak yang dilalui?	A car moves at ${v} km/h for ${pcJM(tm)}. What is the distance travelled?
+${S} ${act} dengan laju seragam ${v} ${vu} selama ${tTxt}. Hitung jarak yang dilalui.	${S} ${act} at a uniform speed of ${v} ${vu} for ${tTxt}. Calculate the distance travelled.
+Laju bertambah daripada ${u} m/s kepada ${v} m/s dalam ${t} s. Berapakah pecutannya?	The speed increases from ${u} m/s to ${v} m/s in ${t} s. What is the acceleration?
+Lengkapkan: Laju akhir = ${u} m/s ${dec ? '−' : '+'} (${a} m/s² × ${t} s) = ___ m/s	Complete: Final speed = ${u} m/s ${dec ? '−' : '+'} (${a} m/s² × ${t} s) = ___ m/s
+Laju purata bukan purata dua nilai laju. Laju purata = jumlah jarak ÷ jumlah masa.	The average speed is not the mean of the two speeds. Average speed = total distance ÷ total time.
+Graf laju-masa yang mengufuk bermaksud laju tidak berubah (${V} m/s), bukan pegun.	A horizontal speed-time graph means the speed does not change (${V} m/s), not stationary.
+Sebuah motosikal bergerak ${d} km dalam ${tm} minit. Berapakah lajunya dalam km/j?	A motorcycle travels ${d} km in ${tm} minutes. What is its speed in km/h?
+Laju sebuah objek berubah daripada ${u} m/s kepada ${v} m/s. Objek itu mengalami …	The speed of an object changes from ${u} m/s to ${v} m/s. The object experiences …
+(a) Masa = jarak ÷ laju = ${tg.D} ÷ ${tg.V} = ${pcJamX(tg.T)} jam = ${pcJM(tg.T)}	(a) Time = distance ÷ speed = ${tg.D} ÷ ${tg.V} = ${pcJamX(tg.T)} hours = ${pcJM(tg.T)}
+Laju diperlukan = ${tg.D - tg.d1} ÷ ${pcJamX(tg.T - tg.t1)} = ${pcN(tg.v2)} km/j	Speed needed = ${tg.D - tg.d1} ÷ ${pcJamX(tg.T - tg.t1)} = ${pcN(tg.v2)} km/h
+${S} ${act} sejauh ${d} km dalam masa ${tm} minit. Hitung laju ${s} dalam km/j.	${S} ${act} ${d} km in ${tm} minutes. Calculate the speed of ${s} in km/h.
+Berapakah laju, dalam km/j, ${sl} yang melalui jarak ${d} km dalam ${tm} minit?	What is the speed, in km/h, of ${sl} that travels a distance of ${d} km in ${tm} minutes?
+Jumlah jarak = ${d3} ${du}, jumlah masa = ${t3} ${tu} (termasuk masa berhenti).	Total distance = ${d3} ${du}, total time = ${t3} ${tu} (including the stopping time).
+Tidak betul. ${pcCap(s)} bergerak dengan laju seragam ${V} m/s (pecutan sifar)	Not correct. ${pcCap(s)} moves at a uniform speed of ${V} m/s (zero acceleration)
+= ${Math.floor(tm / 60)} jam + ${pcN((tm % 60) / 60)} × 60 minit = ${pcJM(tm)}	= ${Math.floor(tm / 60)} hours + ${pcN((tm % 60) / 60)} × 60 minutes = ${pcJM(tm)}
+Jarak yang dilalui dalam selang masa yang sama berbeza, maka laju tak seragam.	The distance travelled in the same interval of time is different, so the speed is non-uniform.
+membrek daripada ${u} m/s hingga berhenti dengan nyahpecutan seragam ${a} m/s²	brakes from ${u} m/s until it stops with a uniform deceleration of ${a} m/s²
+Jika laju sebuah kereta berkurang 2 m/s setiap saat, pecutannya ialah 2 m/s².	If the speed of a car decreases by 2 m/s every second, its acceleration is 2 m/s².
+${N} menukar ${from} kepada ${toU} dan mendapat ${wrong}. Adakah ${N} betul?	${N} converted ${from} to ${toU} and got ${wrong}. Is ${N} correct?
+Pegun bermaksud tidak bergerak; laju tidak berubah, maka pecutan juga sifar.	Stationary means not moving; the speed does not change, so the acceleration is also zero.
+${N} tidak memasukkan masa rehat. Jumlah masa mesti termasuk masa berhenti.	${N} did not include the rest time. The total time must include the stopping time.
+${N} terlupa mendarab pecutan dengan masa: perubahan laju = pecutan × masa.	${N} forgot to multiply the acceleration by the time: change in speed = acceleration × time.
+memecut daripada ${u} m/s kepada ${v} m/s dengan pecutan seragam ${a} m/s²	accelerates from ${u} m/s to ${v} m/s with a uniform acceleration of ${a} m/s²
+Laju bertambah ${pcN(dv)} km/j dalam ${t} s. Berapakah pecutan dalam m/s²?	The speed increases by ${pcN(dv)} km/h in ${t} s. What is the acceleration in m/s²?
+Berapakah laju ${sl} yang ${act} sejauh ${d} ${du} dalam masa ${t} ${tu}?	What is the speed of ${sl} that ${act} ${d} ${du} in ${t} ${tu}?
+(a) Perubahan laju = ${br.a} × ${br.t1} = ${br.a * br.t1} m/s (berkurang)	(a) Change in speed = ${br.a} × ${br.t1} = ${br.a * br.t1} m/s (decrease)
+Laju awal ${u} m/s, pecutan ${a} m/s², masa ${t} s. Berapakah laju akhir?	Initial speed ${u} m/s, acceleration ${a} m/s², time ${t} s. What is the final speed?
+Lengkapkan: Pecutan = (${v} − ${u}) km/j ÷ ${fr(tm, 60)} jam = ___ km/j²	Complete: Acceleration = (${v} − ${u}) km/h ÷ ${fr(tm, 60)} hour = ___ km/h²
+Laju ${J[1]}${kind === 'zero' ? '' : ` ${Math.abs(a)} m/s setiap saat`}.	The speed ${J[1]}${kind === 'zero' ? '' : ` by ${Math.abs(a)} m/s every second`}.
+${S} ${act} sejauh ${d} ${du} dalam masa ${t} ${tu}. Hitung laju ${s}.	${S} ${act} ${d} ${du} in ${t} ${tu}. Calculate the speed of ${s}.
+Lengkapkan: Jarak = laju × masa = ${v} ${vu} × ${tV} ${tu} = ___ ${du}	Complete: Distance = speed × time = ${v} ${vu} × ${tV} ${tu} = ___ ${du}
+${rest} ${tu}, kerana bahagian graf itu mengufuk (jarak tidak berubah)	${rest} ${tu}, because that part of the graph is horizontal (the distance does not change)
+Dalam 1 jam (3600 s): ${v} × 3600 = ${v * 3600} m = ${pcN(v * 3.6)} km	In 1 hour (3600 s): ${v} × 3600 = ${v * 3600} m = ${pcN(v * 3.6)} km
+Pecutan 3 m/s² bermaksud laju objek bertambah 3 m/s dalam setiap saat.	An acceleration of 3 m/s² means the speed of the object increases by 3 m/s every second.
+Graf mengufuk dari saat ke-${t1} hingga ke-${t2}: laju kekal ${V} m/s.	The graph is horizontal from t = ${t1} s to t = ${t2} s: the speed stays at ${V} m/s.
+Lengkapkan: Masa = jarak ÷ laju = ${d} ${du} ÷ ${v} ${vu} = ___ ${tu}	Complete: Time = distance ÷ speed = ${d} ${du} ÷ ${v} ${vu} = ___ ${tu}
+${N} tidak menukar minit kepada jam. ${tm} minit = ${fr(tm, 60)} jam.	${N} did not convert minutes to hours. ${tm} minutes = ${fr(tm, 60)} hour.
+$N mendarab dengan 3600. 1 minit = 60 s, maka darab dengan 60 sahaja.	$N multiplied by 3600. 1 minute = 60 s, so multiply by 60 only.
+(a) Pecutan P = (${cp.v1} − 0) ÷ ${cp.t1} = ${pcN(cp.a1)} km/j per s	(a) Acceleration of P = (${cp.v1} − 0) ÷ ${cp.t1} = ${pcN(cp.a1)} km/h per s
+${t2 - t1} s (dari saat ke-${t1} hingga ke-${t2}); pecutan = 0 m/s²	${t2 - t1} s (from t = ${t1} s to t = ${t2} s); acceleration = 0 m/s²
+Berdasarkan jadual di bawah, nyatakan jenis laju ${s}. Beri sebab.	Based on the table below, state the type of speed of ${s}. Give a reason.
+Laju purata = ${2 * rt.D} ÷ ${rt.t1 + rt.t2} = ${pcN(rt.avg)} km/j	Average speed = ${2 * rt.D} ÷ ${rt.t1 + rt.t2} = ${pcN(rt.avg)} km/h
+Lengkapkan: Pecutan = (${v} − ${u}) km/j ÷ ${t} s = ___ km/j per s	Complete: Acceleration = (${v} − ${u}) km/h ÷ ${t} s = ___ km/h per s
+Sebuah kereta yang pegun mempunyai laju 0 m/s dan pecutan 0 m/s².	A stationary car has a speed of 0 m/s and an acceleration of 0 m/s².
+Jarak ${d} ${U.du} dilalui dalam ${t} ${U.tu}. Berapakah lajunya?	A distance of ${d} ${U.du} is travelled in ${t} ${U.tu}. What is the speed?
+${N} mendarab jarak dengan masa. Sepatutnya laju = jarak ÷ masa.	${N} multiplied the distance by the time. It should be speed = distance ÷ time.
+Pecutan Q = (${cp.v2} − 0) ÷ ${cp.t2} = ${pcN(cp.a2)} km/j per s	Acceleration of Q = (${cp.v2} − 0) ÷ ${cp.t2} = ${pcN(cp.a2)} km/h per s
+Objek yang bergerak dengan laju seragam mempunyai pecutan sifar.	An object moving at a uniform speed has zero acceleration.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${st}"	State whether the following statement is true or false: "${st}"
+Lengkapkan: Masa = (${v} − ${u}) m/s ÷ ${pcP(sa)} m/s² = ___ s	Complete: Time = (${v} − ${u}) m/s ÷ ${pcP(sa)} m/s² = ___ s
+(b) Pecutan = ${km.dms} ÷ ${km.t} = ${pcN(km.dms / km.t)} m/s²	(b) Acceleration = ${km.dms} ÷ ${km.t} = ${pcN(km.dms / km.t)} m/s²
+Jumlah masa = ${pcJamX(t1)} + ${pcJamX(t2)} = ${pcJamX(T)} jam	Total time = ${pcJamX(t1)} + ${pcJamX(t2)} = ${pcJamX(T)} hours
+(a) Pecutan = (${st.V} − 0) ÷ ${st.t1} = ${st.V / st.t1} m/s²	(a) Acceleration = (${st.V} − 0) ÷ ${st.t1} = ${st.V / st.t1} m/s²
+Laju = ${br.u} − ${br.a * br.t1} = ${br.u - br.a * br.t1} m/s	Speed = ${br.u} − ${br.a * br.t1} = ${br.u - br.a * br.t1} m/s
+Dari ${tu} ke-${t1} hingga ke-${t2}, jarak kekal ${d1} ${du}.	From ${t1} to ${t2} ${tu}, the distance stays at ${d1} ${du}.
+(b) Laju purata = ${jm.D} ÷ ${pcJamX(jm.dur)} = ${jm.v} km/j	(b) Average speed = ${jm.D} ÷ ${pcJamX(jm.dur)} = ${jm.v} km/h
+(a) Perubahan laju = ${km.v} − ${km.u} = ${km.v - km.u} km/j	(a) Change in speed = ${km.v} − ${km.u} = ${km.v - km.u} km/h
+Laju tidak berubah, maka perubahan laju = 0 dan pecutan = 0.	The speed does not change, so the change in speed = 0 and the acceleration = 0.
+Rumus yang betul: pecutan = (laju akhir − laju awal) ÷ masa.	The correct formula: acceleration = (final speed − initial speed) ÷ time.
+Laju berkurang, maka pecutan = −2 m/s² (nyahpecutan 2 m/s²).	The speed decreases, so acceleration = −2 m/s² (deceleration 2 m/s²).
+Lengkapkan: Pecutan = (${v} − ${u}) m/s ÷ ${t} s = ___ m/s²	Complete: Acceleration = (${v} − ${u}) m/s ÷ ${t} s = ___ m/s²
+Objek pegun hanya jika laju = 0 m/s (graf pada paksi masa).	An object is stationary only if speed = 0 m/s (the graph is on the time axis).
+Laju ${obj} ialah ${from}. Nyatakan laju itu dalam ${toU}.	The speed of ${obj} is ${from}. State the speed in ${toU}.
+jarak yang sama (${incs[0]} m) dilalui dalam setiap 1 saat	the same distance (${incs[0]} m) is travelled in every 1 second
+Lengkapkan: Laju = ${d} km ÷ ${fr(tm, 60)} jam = ___ km/j	Complete: Speed = ${d} km ÷ ${fr(tm, 60)} hour = ___ km/h
+Nyahpecutan berlaku apabila laju sesuatu objek bertambah.	Deceleration happens when the speed of an object increases.
+Jumlah masa = ${rt.t1} + ${rt.t2} = ${rt.t1 + rt.t2} jam	Total time = ${rt.t1} + ${rt.t2} = ${rt.t1 + rt.t2} hours
+(b) Baki jarak = ${tg.D} − ${tg.d1} = ${tg.D - tg.d1} km	(b) Remaining distance = ${tg.D} − ${tg.d1} = ${tg.D - tg.d1} km
+Nyahpecutan ${pcN(a3)} m/s² (pecutan = −${pcN(a3)} m/s²)	Deceleration ${pcN(a3)} m/s² (acceleration = −${pcN(a3)} m/s²)
+m/s ialah unit laju. Unit pecutan ialah m/s² atau km/j².	m/s is a unit of speed. The unit of acceleration is m/s² or km/h².
+Lengkapkan: Laju = ${d} ${du} ÷ ${t} ${tu} = ___ ${vu}	Complete: Speed = ${d} ${du} ÷ ${t} ${tu} = ___ ${vu}
+Jumlah jarak = ${D} km, laju purata = ${pcN(avg)} km/j	Total distance = ${D} km, average speed = ${pcN(avg)} km/h
+Pecutan yang bernilai negatif menunjukkan nyahpecutan.	A negative acceleration shows a deceleration.
+(b) Laju kuda = ${ch.kh} × 1000 ÷ 3600 = ${ch.vk} m/s	(b) Speed of the horse = ${ch.kh} × 1000 ÷ 3600 = ${ch.vk} m/s
+${N} terlupa membahagikan perubahan laju dengan masa.	${N} forgot to divide the change in speed by the time.
+${tm} minit = ${fr(tm, 60)} jam = ${pcFr(tm, 60)} jam	${tm} minutes = ${fr(tm, 60)} hour = ${pcFr(tm, 60)} hour
+Masa = (0 − ${br.u}) ÷ (−${br.a}) = ${br.u / br.a} s	Time = (0 − ${br.u}) ÷ (−${br.a}) = ${br.u / br.a} s
+Laju purata = ${D} ÷ ${pcJamX(T)} = ${pcN(avg)} km/j	Average speed = ${D} ÷ ${pcJamX(T)} = ${pcN(avg)} km/h
+(a) Laju cheetah = ${ch.d} ÷ ${ch.t} = ${ch.vc} m/s	(a) Speed of the cheetah = ${ch.d} ÷ ${ch.t} = ${ch.vc} m/s
+$N terlupa menukar meter kepada kilometer (÷ 1000).	$N forgot to convert metres to kilometres (÷ 1000).
+${J[1]} daripada ${u} m/s kepada ${v} m/s dalam 4 s	${J[1]} from ${u} m/s to ${v} m/s in 4 s
+Bandingkan jarak yang dilalui dalam setiap 1 saat.	Compare the distance travelled in every 1 second.
+Berapakah masa yang diambil oleh ${sl} yang ${ph}?	What is the time taken by ${sl} that ${ph}?
+Jarak dalam setiap 1 saat: ${incs.join(' m, ')} m.	Distance in every 1 second: ${incs.join(' m, ')} m.
+Tempoh berhenti = ${t2} − ${t1} = ${t2 - t1} ${tu}	Stopping time = ${t2} − ${t1} = ${t2 - t1} ${tu}
+Pecutan negatif ialah nyahpecutan: laju berkurang.	A negative acceleration is a deceleration: the speed decreases.
+Pecutan sifar: objek bergerak dengan laju seragam.	Zero acceleration: the object moves at a uniform speed.
+${pcN(acc)} km/j² (nyahpecutan ${pcN(-acc)} km/j²)	${pcN(acc)} km/h² (deceleration ${pcN(-acc)} km/h²)
+jarak yang dilalui dalam setiap 1 saat tidak sama	the distance travelled in every 1 second is not the same
+Graf mengufuk bermaksud ${sj.s} pegun (berhenti).	A horizontal graph means ${sj.s} is stationary (stopped).
+Pecutan ialah kadar perubahan laju terhadap masa.	Acceleration is the rate of change of speed over time.
+Perubahan laju = ${v} − ${u} = ${pcN(v - u)} km/j	Change in speed = ${v} − ${u} = ${pcN(v - u)} km/h
+Jarak pertama = ${v1} × ${pcJamX(t1)} = ${d1} km	First distance = ${v1} × ${pcJamX(t1)} = ${d1} km
+(b) Jumlah jarak = 2 × ${rt.D} = ${2 * rt.D} km	(b) Total distance = 2 × ${rt.D} = ${2 * rt.D} km
+${S} ${ph}. Hitung masa yang diambil oleh ${s}.	${S} ${ph}. Calculate the time taken by ${s}.
+Dalam 1 jam (60 minit): ${v} × 60 = ${v * 60} m	In 1 hour (60 minutes): ${v} × 60 = ${v * 60} m
+Dalam ${t1} ${tu} pertama, jarak = ${d1} ${du}.	In the first ${t1} ${tu}, distance = ${d1} ${du}.
+Pecutan negatif, maka nyahpecutan = ${a3} m/s².	Negative acceleration, so deceleration = ${a3} m/s².
+${v} ${du} setiap ${t1}, iaitu laju ${v} ${vu}	${v} ${du} every ${t1}, that is a speed of ${v} ${vu}
+(b) Laju tidak berubah, maka pecutan = 0 m/s².	(b) The speed does not change, so acceleration = 0 m/s².
+Jarak kedua = ${v2} × ${pcJamX(t2)} = ${d2} km	Second distance = ${v2} × ${pcJamX(t2)} = ${d2} km
+m/s² = perubahan laju (m/s) bagi setiap saat.	m/s² = change in speed (m/s) for every second.
+Laju = ${d3 - d1} ÷ ${t3 - t2} = ${v3} ${vu}	Speed = ${d3 - d1} ÷ ${t3 - t2} = ${v3} ${vu}
+Nyahpecutan ${a} m/s² (pecutan = −${a} m/s²)	Deceleration ${a} m/s² (acceleration = −${a} m/s²)
+Pecutan = (${v} − ${u}) ÷ 4 = ${pcN(a)} m/s²	Acceleration = (${v} − ${u}) ÷ 4 = ${pcN(a)} m/s²
+Nyahpecutan berlaku apabila laju berkurang.	Deceleration happens when the speed decreases.
+Pecutan = (laju awal − laju akhir) ÷ masa.	Acceleration = (initial speed − final speed) ÷ time.
+Laju tidak berubah, maka pecutan = 0 m/s².	The speed does not change, so acceleration = 0 m/s².
+Pecutan = (laju akhir − laju awal) ÷ masa	Acceleration = (final speed − initial speed) ÷ time
+Masa = (laju akhir − laju awal) ÷ pecutan	Time = (final speed − initial speed) ÷ acceleration
+Perubahan laju = ${v} − ${u} = ${dv} km/j	Change in speed = ${v} − ${u} = ${dv} km/h
+Pecutan = ${dms} m/s ÷ ${t} s = ${a} m/s²	Acceleration = ${dms} m/s ÷ ${t} s = ${a} m/s²
+Pecutan = ${pcN(v - u)} ÷ ${pcFr(tm, 60)}	Acceleration = ${pcN(v - u)} ÷ ${pcFr(tm, 60)}
+${N} berkata, "${st}" Adakah ${N} betul?	${N} says, "${st}" Is ${N} correct?
+Dalam 1 minit (60 s): ${v} × 60 = ${o} m	In 1 minute (60 s): ${v} × 60 = ${o} m
+Laju purata = jumlah jarak ÷ jumlah masa	Average speed = total distance ÷ total time
+Jarak = ${d3} − ${d1} = ${d3 - d1} ${du}	Distance = ${d3} − ${d1} = ${d3 - d1} ${du}
+Lihat perubahan laju dalam setiap saat.	Look at the change in speed in every second.
+Masa = ${t3} − ${t2} = ${t3 - t2} ${tu}	Time = ${t3} − ${t2} = ${t3 - t2} ${tu}
+Jumlah jarak = ${d1} + ${d2} = ${D} km	Total distance = ${d1} + ${d2} = ${D} km
+Nilai negatif menunjukkan nyahpecutan.	A negative value shows a deceleration.
+Tempoh = ${t2} − ${t1} = ${t2 - t1} s	Period = ${t2} − ${t1} = ${t2 - t1} s
+${v} km/j = ${v} × 1000 m ÷ 60 minit	${v} km/h = ${v} × 1000 m ÷ 60 minutes
+Laju = ${d} km ÷ ${pcFr(tm, 60)} jam	Speed = ${d} km ÷ ${pcFr(tm, 60)} hour
+Pecutan sifar (laju seragam), 0 m/s²	Zero acceleration (uniform speed), 0 m/s²
+Nyahpecutan, pecutan = −${-a} m/s²	Deceleration, acceleration = −${-a} m/s²
+Lengkapkan: ${from} = ___ ${toU}	Complete: ${from} = ___ ${toU}
+Pecutan positif: laju bertambah.	Positive acceleration: the speed increases.
+Pecutan = perubahan laju ÷ masa.	Acceleration = change in speed ÷ time.
+Tukarkan ${from} kepada ${toU}.	Convert ${from} to ${toU}.
+Tukarkan ${v} km/j kepada m/s.	Convert ${v} km/h to m/s.
+Tukarkan ${v} m/s kepada km/j.	Convert ${v} m/s to km/h.
+Kedudukan objek setiap 1 saat	Position of the object every 1 second
+−${a} m/s², iaitu nyahpecutan	−${a} m/s², that is a deceleration
+(b) Berhenti: laju akhir = 0	(b) Stops: final speed = 0
+Unit bagi pecutan ialah m/s.	The unit of acceleration is m/s.
+${v} m/s = ${v} m dalam 1 s	${v} m/s = ${v} m in 1 s
+Laju purata = ${d3} ÷ ${t3}	Average speed = ${d3} ÷ ${t3}
+= ${v * 1000} m ÷ 60 minit	= ${v * 1000} m ÷ 60 minutes
+sebuah kereta kawalan jauh	a remote-controlled car
+Meter laju awal dan akhir	Initial and final speedometers
+seorang atlet lumba jalan	a race walker
+kekal ${u} m/s selama 4 s	stays at ${u} m/s for 4 s
+Graf jarak-masa di bawah	The distance-time graph below
+Betul atau salah? ${st}	True or false? ${st}
+Tidak, ${N} tidak betul	No, ${N} is not correct
+${tH} jam = ${pcJM(tm)}	${tH} hours = ${pcJM(tm)}
+${ans}, kerana ${why}	${ans}, because ${why}
+Pecutan & nyahpecutan	Acceleration & deceleration
+seorang pejalan kaki	a pedestrian
+Laju = jarak ÷ masa	Speed = distance ÷ time
+${tTxt} = ${tV} jam	${tTxt} = ${tV} hours
+Jarak = laju × masa	Distance = speed × time
+Masa = jarak ÷ laju	Time = distance ÷ speed
+Graf jarak-masa ini	This distance-time graph
+Pecutan, ${a} m/s²	Acceleration, ${a} m/s²
+Laju, jarak & masa	Speed, distance & time
+sebuah kereta api	a train
+rehat ${pcJM(rs)}	rest ${pcJM(rs)}
+Rajah perjalanan	Journey diagram
+Laju tak seragam	Non-uniform speed
+sebuah motosikal	a motorcycle
+sebuah bot kecil	a small boat
+sebuah eskalator	an escalator
+Graf jarak-masa	Distance-time graph
+${a} km/j per s	${a} km/h per s
+Ya, ${N} betul	Yes, ${N} is correct
+seorang pelari	a runner
+sebuah basikal	a bicycle
+Graf laju-masa	Speed-time graph
+sebuah kereta	a car
+seekor anjing	a dog
+Jarak (${du})	Distance (${du})
+Pecutan sifar	Zero acceleration
+tidak berubah	does not change
+Laju seragam	Uniform speed
+Masa (${tu})	Time (${tu})
+${tm} minit	${tm} minutes
+= ${tH} jam	= ${tH} hours
+seekor kuda	a horse
+sebuah dron	a drone
+Nyahpecutan	Deceleration
+Laju purata	Average speed
+laju akhir	final speed
+${tm} saat	${tm} seconds
+sebuah bas	a bus
+kereta api	train
+Laju (m/s)	Speed (m/s)
+km/j per s	km/h per s
+Tukar unit	Converting units
+laju awal	initial speed
+${tH} jam	${tH} hours
+Jarak (m)	Distance (m)
+${t1} jam	${t1} hours
+${t2} jam	${t2} hours
+Masa (s)	Time (s)
+di bawah	below
+Pecutan	Acceleration
+1 minit	1 minute
+Jadual	Table
+1 saat	1 second
+Betul	True
+Salah	False
+Tamat	Finish
+? jam	? hours
+0 jam	0 hours
+1 jam	1 hour
+Pegun	Stationary
+Graf	Graph
+Mula	Start

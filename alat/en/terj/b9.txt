@@ -1,0 +1,13 @@
+Laju dan Pecutan	Speed and Acceleration
+Gerak.	Move.
+Ukur.	Measure.
+Pecut!	Accelerate!
+Ada soalan <b>pilih jawapan</b> tentang laju, jarak, masa, laju purata, penukaran unit, pecutan dan nyahpecutan.	There are <b>multiple-choice</b> questions on speed, distance, time, average speed, converting units, acceleration and deceleration.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Laju = jarak ÷ masa, laju seragam & tak seragam, laju purata dan tukar unit	Speed = distance ÷ time, uniform & non-uniform speed, average speed and converting units
+Pecutan = perubahan laju ÷ masa, nyahpecutan, pecutan sifar dan unit m/s²	Acceleration = change in speed ÷ time, deceleration, zero acceleration and the unit m/s²
+Laju	Speed
+Pecutan	Acceleration
+Lumba Laju	Speed Race
+Laju Purata	Average Speed
+Pedal Minyak	Accelerator Pedal

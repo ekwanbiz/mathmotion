@@ -1,0 +1,292 @@
+44	 stroke-dasharray="${dash}"
+45	Journey diagram
+46	Position of the object every 1 second
+47	Table
+48	Graph
+49	initial speed
+50	final speed
+51	Initial and final speedometers
+52	Speed = distance ÷ time
+53	Acceleration = (final speed − initial speed) ÷ time
+54	${S} ${act} ${d} ${du} in ${t} ${tu}. Calculate the speed of ${s}.
+55	What is the speed of ${sl} that ${act} ${d} ${du} in ${t} ${tu}?
+56	Complete: Speed = ${d} ${du} ÷ ${t} ${tu} = ___ ${vu}
+57	${S} ${act} ${d} ${du} in ${t} ${tu}. ${N} calculated the speed of ${s} as ${d} × ${t} = ${d * t} ${vu}. Is ${N} correct?
+58	${N} multiplied the distance by the time. It should be speed = distance ÷ time.
+59	${S} ${act} ${d} ${du} in ${t} ${tu} at a uniform speed. What distance does ${s} travel in every 1 ${t1}?
+60	${v} ${du} every ${t1}, that is a speed of ${v} ${vu}
+61	${S} ${act} at a uniform speed of ${v} ${vu} for ${tTxt}. Calculate the distance travelled.
+62	What is the distance travelled by ${sl} moving at a speed of ${v} ${vu} for ${tTxt}?
+63	Complete: Distance = speed × time = ${v} ${vu} × ${tV} ${tu} = ___ ${du}
+64	${S} ${act} at a speed of ${v} ${vu} for ${tTxt}. ${N} says the distance travelled by ${s} is ${dv ? pcN(v / tV) : pcN(v + +tV)} ${du}. Is ${N} correct?
+65	${N} ${dv ? 'divided the speed by the time' : 'added the speed to the time'}. It should be distance = speed × time.
+66	${S} ${act} ${d} ${du} at a uniform speed of ${v} ${vu}. What is the time taken by ${s}?
+67	The distance from ${P1} to ${P2} is ${d} ${du}. ${S} ${act} at a uniform speed of ${v} ${vu}. How long does ${s} take to reach ${P2}?
+68	Complete: Time = distance ÷ speed = ${d} ${du} ÷ ${v} ${vu} = ___ ${tu}
+69	Calculate the time needed by ${sl} moving at a speed of ${v} ${vu} to travel a distance of ${d} ${du}.${kind === 'kmj' ? ' Give the answer in hours and minutes.' : ''}
+70	The diagram below shows the position of ${sl} every 1 second. Does ${s} move at a uniform speed or a non-uniform speed?
+71	The table below shows the distance of ${sl} from the starting point every second. State whether ${s} moves at a uniform speed or a non-uniform speed.
+72	The diagram below shows the position of ${sl} every 1 second. ${N} says ${s} moves at a ${claim.toLowerCase()}. Is ${N} correct?
+73	Compare the distance travelled in every 1 second.
+74	Based on the table below, state the type of speed of ${s}. Give a reason.
+75	${ans}, because ${why}
+76	Convert ${from} to ${toU}.
+77	The speed of ${obj} is ${from}. State the speed in ${toU}.
+78	Complete: ${from} = ___ ${toU}
+79	${N} converted ${from} to ${toU} and got ${wrong}. Is ${N} correct?
+80	${S} ${act} ${d} km in ${tm} minutes. Calculate the speed of ${s} in km/h.
+81	What is the speed, in km/h, of ${sl} that travels a distance of ${d} km in ${tm} minutes?
+82	${S} ${act} ${d} km in ${tm} minutes. ${N} says the speed of ${s} is ${d} ÷ ${tm} = ${wr} km/h. Is ${N} correct?
+83	${N} did not convert minutes to hours. ${tm} minutes = ${fr(tm, 60)} hour.
+84	Complete: Speed = ${d} km ÷ ${fr(tm, 60)} hour = ___ km/h
+85	${S} moves from ${A} to ${B}, a distance of ${d1} km, in ${pcJM(t1)}. ${pcCap(s)} stops to rest at ${B} for ${pcJM(r)}, then moves another ${d2} km to ${C} in ${pcJM(t2)}. Calculate the average speed of ${s} for the whole journey.
+86	The diagram below shows the journey of ${sl} from ${A} to ${C} through ${B}, including the rest time at ${B}. Find the average speed of ${s} for the whole journey in km/h.
+87	${S} moves ${d1} km from ${A} to ${B} in ${pcJM(t1)}, stops for ${pcJM(r)} at ${B}, then moves ${d2} km to ${C} in ${pcJM(t2)}. ${N} calculated the average speed of ${s} by dividing ${D} km by ${pcJM(t1 + t2)}. Is ${N} correct?
+88	${N} did not include the rest time. The total time must include the stopping time.
+89	A driver drives ${sl} from ${A} to ${C}. He drives ${d1} km in the first ${pcJM(t1)}, rests for ${pcJM(r)} at ${B}, and drives another ${d2} km in ${pcJM(t2)}. What is the average speed for the journey?
+90	${S} moves at an average speed of ${v1} km/h for ${pcJM(t1)}, then at an average speed of ${v2} km/h for ${pcJM(t2)}. Calculate the average speed of ${s} for the whole journey.
+91	${S} moves at ${v1} km/h for ${pcJM(t1)}, then at ${v2} km/h for ${pcJM(t2)}. ${N} says the average speed of ${s} is (${v1} + ${v2}) ÷ 2 = ${pcN((v1 + v2) / 2)} km/h. Is ${N} correct?
+92	The average speed is not the mean of the two speeds. Average speed = total distance ÷ total time.
+93	A driver drives ${sl} at an average speed of ${v1} km/h for the first ${pcJM(t1)} and ${v2} km/h for the next ${pcJM(t2)}. Calculate the total distance travelled and the average speed for the whole journey.
+94	Total distance = ${D} km, average speed = ${pcN(avg)} km/h
+95	The distance-time graph below shows the journey of ${sl}. Calculate the speed of ${s} in the first ${t1} ${tu}.
+96	Based on the distance-time graph below, how long did ${s} stop? Explain how you know.
+97	${rest} ${tu}, because that part of the graph is horizontal (the distance does not change)
+98	The distance-time graph below shows the journey of ${sl}. Calculate the average speed of ${s} for the whole journey.
+99	The distance-time graph below shows the journey of ${s}. Calculate the speed of ${s} from ${tu === 'hours' ? 'hour' : 'minute'} ${t2} to ${tu === 'hours' ? 'hour' : 'minute'} ${t3}.
+100	A ${jm.kend} departs from ${jm.A} at ${pcClock(jm.dep)} and arrives in ${jm.B} at ${pcClock(jm.dep + jm.dur)}. The distance of the journey is ${jm.D} km. (a) What is the time of the journey? (b) Calculate the average speed of the ${jm.kend} in km/h. (c) State the average speed in m/s.
+101	(a) Time = ${pcClock(jm.dep + jm.dur)} − ${pcClock(jm.dep)} = ${pcJM(jm.dur)} = ${pcJamX(jm.dur)} hours
+102	(b) Average speed = ${jm.D} ÷ ${pcJamX(jm.dur)} = ${jm.v} km/h
+103	${rt.N} drives ${rt.D} km from ${rt.A} to ${rt.B} at an average speed of ${rt.v1} km/h. He returns to ${rt.A} by the same road at an average speed of ${rt.v2} km/h. (a) Calculate the total time of the outward and return journeys. (b) Calculate the average speed for the whole journey. (c) Is the average speed equal to the mean of the two speeds? Explain.
+104	(a) ${rt.t1 + rt.t2} hours (b) ${pcN(rt.avg)} km/h (c) No, because (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/h
+105	(a) Outward time = ${rt.D} ÷ ${rt.v1} = ${rt.t1} hours; return time = ${rt.D} ÷ ${rt.v2} = ${rt.t2} hours
+106	Total time = ${rt.t1} + ${rt.t2} = ${rt.t1 + rt.t2} hours
+107	(b) Total distance = 2 × ${rt.D} = ${2 * rt.D} km
+108	Average speed = ${2 * rt.D} ÷ ${rt.t1 + rt.t2} = ${pcN(rt.avg)} km/h
+109	(c) (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/h ≠ ${pcN(rt.avg)} km/h, because the outward and return times are not the same.
+110	A bus needs to travel ${tg.D} km at an average speed of ${tg.V} km/h. In the first ${pcJM(tg.t1)}, the bus travels ${tg.d1} km. (a) What is the total time allowed for the whole journey? (b) What is the average speed needed for the rest of the journey?
+111	(a) Time = distance ÷ speed = ${tg.D} ÷ ${tg.V} = ${pcJamX(tg.T)} hours = ${pcJM(tg.T)}
+112	(b) Remaining distance = ${tg.D} − ${tg.d1} = ${tg.D - tg.d1} km
+113	Remaining time = ${pcJM(tg.T)} − ${pcJM(tg.t1)} = ${pcJM(tg.T - tg.t1)} = ${pcJamX(tg.T - tg.t1)} hours
+114	Speed needed = ${tg.D - tg.d1} ÷ ${pcJamX(tg.T - tg.t1)} = ${pcN(tg.v2)} km/h
+115	A cheetah runs ${ch.d} m in ${ch.t} s. A horse runs at a speed of ${ch.kh} km/h. (a) Calculate the speed of the cheetah in km/h. (b) Which animal is faster, and what is the difference in their speeds in m/s?
+116	(a) ${pcN(ch.vc * 3.6)} km/h (b) ${ch.vc > ch.vk ? 'Cheetah' : 'Horse'}; difference ${Math.abs(ch.vc - ch.vk)} m/s
+117	(a) Speed of the cheetah = ${ch.d} ÷ ${ch.t} = ${ch.vc} m/s
+118	(b) Speed of the horse = ${ch.kh} × 1000 ÷ 3600 = ${ch.vk} m/s
+119	Difference = ${Math.max(ch.vc, ch.vk)} − ${Math.min(ch.vc, ch.vk)} = ${Math.abs(ch.vc - ch.vk)} m/s, so the ${ch.vc > ch.vk ? 'cheetah' : 'horse'} is faster.
+120	The speed of ${sl} increases from ${u} m/s to ${v} m/s in ${t} s. Calculate the acceleration of ${s}.
+121	${S} ${u === 0 ? 'starts from a stationary state and reaches' : `accelerates from ${u} m/s to reach`} a speed of ${v} m/s in ${t} seconds. What is its acceleration?
+122	Complete: Acceleration = (${v} − ${u}) m/s ÷ ${t} s = ___ m/s²
+123	The speed of ${S[0].toLowerCase() + S.slice(1)} increases from ${u} m/s to ${v} m/s in ${t} s. ${N} says the acceleration of ${s} is ${v - u} m/s². Is ${N} correct?
+124	${N} forgot to divide the change in speed by the time.
+125	The diagram below shows the speedometer readings of ${sl} at the start and end of a period of ${t} seconds. Calculate the acceleration of ${s}.
+126	${S} brakes. Its speed decreases from ${u} m/s to ${v} m/s in ${t} s. Calculate the deceleration of ${s}.
+127	Calculate the acceleration of ${sl} whose speed decreases from ${u} m/s to ${v} m/s in ${t} s. State whether the motion is an acceleration or a deceleration.
+128	−${a} m/s², that is a deceleration
+129	${S} moves at a speed of ${u} m/s. The driver applies the brake and ${s} ${v === 0 ? 'stops' : `slows down to ${v} m/s`} after ${t} seconds. Find the deceleration of ${s}.
+130	The speed of ${sl} decreases from ${u} m/s to ${v} m/s in ${t} s. ${N} says the acceleration of ${s} is ${a} m/s². Is ${N} correct?
+131	The speed decreases, so the acceleration is negative. Acceleration = (final speed − initial speed) ÷ time.
+132	The diagram below shows the speedometer readings of ${sl} before and after braking for ${t} seconds. Calculate the deceleration of ${s}.
+133	The table below shows the speed of ${sl} every second. Does ${s} experience acceleration, deceleration or zero acceleration?
+134	The speed of ${sl} ${desc}. State whether ${s} experiences acceleration, deceleration or zero acceleration, and calculate the value of its acceleration.
+135	The table below shows the speed of ${sl} every second. ${N} says ${s} experiences ${claim.toLowerCase()}. Is ${N} correct?
+136	Look at the change in speed in every second.
+137	The speed of ${sl} increases from ${u} km/h to ${v} km/h in ${t} seconds. Calculate the acceleration of ${s} in km/h per s.
+138	${S} ${u === 0 ? 'starts from a stationary state and reaches' : `accelerates from ${u} km/h to`} ${v} km/h in ${t} s. What is its acceleration in km/h per s?
+139	Complete: Acceleration = (${v} − ${u}) km/h ÷ ${t} s = ___ km/h per s
+140	State whether the following statement is true or false: "${st}"
+141	True
+142	False
+143	True or false? ${st}
+144	${N} says, "${st}" Is ${N} correct?
+145	Yes, ${N} is correct
+146	No, ${N} is not correct
+147	${S} moves at a speed of ${u} m/s and ${dec ? `experiences a uniform deceleration of ${a} m/s²` : `accelerates with a uniform acceleration of ${a} m/s²`} for ${t} s. Calculate the final speed of ${s}.
+148	The initial speed of ${sl} is ${u} m/s. If its acceleration is ${pcN(sa)} m/s², what is its speed after ${t} seconds?
+149	${S} moves at ${u} m/s and ${dec ? `experiences a deceleration of ${a} m/s²` : `accelerates at ${a} m/s²`} for ${t} s. ${N} says the final speed of ${s} is ${dec ? u - a : u + a} m/s. Is ${N} correct?
+150	${N} forgot to multiply the acceleration by the time: change in speed = acceleration × time.
+151	Complete: Final speed = ${u} m/s ${dec ? '−' : '+'} (${a} m/s² × ${t} s) = ___ m/s
+152	What is the time taken by ${sl} that ${ph}?
+153	${S} ${ph}. Calculate the time taken by ${s}.
+154	Complete: Time = (${v} − ${u}) m/s ÷ ${pcP(sa)} m/s² = ___ s
+155	The speed of ${sl} increases from ${u} km/h to ${v} km/h in ${t} s. Calculate the acceleration of ${s} in m/s².
+156	${S} accelerates ${u === 0 ? 'from a stationary state' : `from ${u} km/h`} to ${v} km/h in ${t} seconds. State its acceleration in m/s².
+157	The speed of an object increases by ${dv} km/h in ${t} s. Convert the change in speed to m/s, then calculate the acceleration in m/s².
+158	The speed of ${sl} ${u > v ? 'decreases' : 'increases'} from ${u} km/h to ${v} km/h in ${tm} minutes. Calculate the acceleration of ${s} in km/h².
+159	${S} ${u > v ? 'slows down' : 'accelerates'} from ${u} km/h to ${v} km/h in ${tm} minutes. What is its acceleration in km/h²?
+160	Complete: Acceleration = (${v} − ${u}) km/h ÷ ${fr(tm, 60)} hour = ___ km/h²
+161	The speed-time graph below shows the motion of ${sl}. Calculate the acceleration of ${s} in the first ${t1} seconds.
+162	The speed-time graph below shows the motion of ${sl}. Calculate the deceleration of ${s} from t = ${t2} s to t = ${t3} s.
+163	Deceleration ${pcN(a3)} m/s² (acceleration = −${pcN(a3)} m/s²)
+164	Based on the speed-time graph below, state the period of time ${s} moves at a uniform speed and its acceleration in that period.
+165	${t2 - t1} s (from t = ${t1} s to t = ${t2} s); acceleration = 0 m/s²
+166	The speed-time graph below shows the motion of ${s}. ${N} says ${s} is stationary from t = ${t1} s to t = ${t2} s because the graph is horizontal. Is ${N} correct?
+167	Not correct. ${pcCap(s)} moves at a uniform speed of ${V} m/s (zero acceleration)
+168	The speed-time graph below shows the motion of a car. The car starts from a stationary state, reaches ${st.V} m/s in ${st.t1} s, moves at a uniform speed for ${st.t2} s, then brakes until it stops in ${st.t3} s. Calculate (a) the acceleration in the first ${st.t1} s, (b) the acceleration during the uniform speed, (c) the deceleration in the last ${st.t3} s.
+169	(a) Acceleration = (${st.V} − 0) ÷ ${st.t1} = ${st.V / st.t1} m/s²
+170	(b) The speed does not change, so acceleration = 0 m/s².
+171	(c) Acceleration = (0 − ${st.V}) ÷ ${st.t3} = −${st.V / st.t3} m/s², so deceleration = ${st.V / st.t3} m/s²
+172	The speed of a train increases from ${km.u} km/h to ${km.v} km/h in ${km.t} s. (a) State the change in speed in m/s. (b) Calculate the acceleration of the train in m/s².
+173	(a) Change in speed = ${km.v} − ${km.u} = ${km.v - km.u} km/h
+174	(b) Acceleration = ${km.dms} ÷ ${km.t} = ${pcN(km.dms / km.t)} m/s²
+175	A lorry moves at a speed of ${br.u} m/s. The driver brakes and the lorry experiences a uniform deceleration of ${br.a} m/s². (a) What is the speed of the lorry after ${br.t1} s? (b) What is the time taken for the lorry to stop?
+176	(a) Change in speed = ${br.a} × ${br.t1} = ${br.a * br.t1} m/s (decrease)
+177	Speed = ${br.u} − ${br.a * br.t1} = ${br.u - br.a * br.t1} m/s
+178	(b) Stops: final speed = 0
+179	Time = (0 − ${br.u}) ÷ (−${br.a}) = ${br.u / br.a} s
+180	Car P accelerates from a stationary state to ${cp.v1} km/h in ${cp.t1} s. Car Q accelerates from a stationary state to ${cp.v2} km/h in ${cp.t2} s. (a) Calculate the acceleration of each car in km/h per s. (b) Which car has the greater acceleration?
+181	(a) P: ${pcN(cp.a1)} km/h per s, Q: ${pcN(cp.a2)} km/h per s (b) Car ${cp.a1 > cp.a2 ? 'P' : 'Q'}
+182	(a) Acceleration of P = (${cp.v1} − 0) ÷ ${cp.t1} = ${pcN(cp.a1)} km/h per s
+183	Acceleration of Q = (${cp.v2} − 0) ÷ ${cp.t2} = ${pcN(cp.a2)} km/h per s
+184	(b) ${pcN(Math.max(cp.a1, cp.a2))} > ${pcN(Math.min(cp.a1, cp.a2))}, so car ${cp.a1 > cp.a2 ? 'P' : 'Q'} has the greater acceleration.
+186	Start
+187	Finish
+188	${tm} seconds
+189	${tm} minutes
+190	${tTxt} = ${tV} hours
+192	Distance = speed × time
+193	${tH} hours = ${pcJM(tm)}
+194	${tH} hours
+195	Time = distance ÷ speed
+196	= ${tH} hours
+197	= ${Math.floor(tm / 60)} hours + ${pcN((tm % 60) / 60)} × 60 minutes = ${pcJM(tm)}
+199	Uniform speed
+200	Non-uniform speed
+201	the same distance (${incs[0]} m) is travelled in every 1 second
+202	the distance travelled in every 1 second is not the same
+203	Distance in every 1 second: ${incs.join(' m, ')} m.
+204	The same distance is travelled in the same interval of time, so the speed is uniform (${incs[0]} m/s).
+205	The distance travelled in the same interval of time is different, so the speed is non-uniform.
+206	Time (s)
+207	Distance (m)
+208	$N multiplied by 3.6. To convert km/h to m/s, multiply by 1000 and divide by 3600.
+209	$N only multiplied by 60. 1 hour = 3600 s and 1 km = 1000 m, so multiply by 3600 and divide by 1000.
+210	${v} m/s = ${v} m in 1 s
+211	In 1 hour (3600 s): ${v} × 3600 = ${v * 3600} m = ${pcN(v * 3.6)} km
+214	$N multiplied by 60. It should be converting km to m (× 1000) and hours to minutes (÷ 60).
+215	${v} km/h = ${v} × 1000 m ÷ 60 minutes
+216	= ${v * 1000} m ÷ 60 minutes
+220	$N multiplied by 3600. 1 minute = 60 s, so multiply by 60 only.
+221	In 1 minute (60 s): ${v} × 60 = ${o} m
+224	$N forgot to convert metres to kilometres (÷ 1000).
+225	In 1 hour (60 minutes): ${v} × 60 = ${v * 60} m
+226	a car
+227	a bus
+228	a train
+229	a motorcycle
+230	a runner
+231	a horse
+232	a bicycle
+233	a drone
+234	a pedestrian
+235	a small boat
+236	an escalator
+237	a dog
+238	a race walker
+239	a remote-controlled car
+242	${tm} minutes = ${fr(tm, 60)} hour = ${pcFr(tm, 60)} hour
+243	Speed = ${d} km ÷ ${pcFr(tm, 60)} hour
+244	Total distance = ${d1} + ${d2} = ${D} km
+245	Total time = ${pcJM(t1)} + ${pcJM(rs)} + ${pcJM(t2)} = ${pcJM(T)}${T % 60 ? ` = ${pcJamX(T)} hours` : ''}
+246	Average speed = total distance ÷ total time
+248	rest ${pcJM(rs)}
+249	First distance = ${v1} × ${pcJamX(t1)} = ${d1} km
+250	Second distance = ${v2} × ${pcJamX(t2)} = ${d2} km
+251	Total time = ${pcJamX(t1)} + ${pcJamX(t2)} = ${pcJamX(T)} hours
+252	Average speed = ${D} ÷ ${pcJamX(T)} = ${pcN(avg)} km/h
+254	Time (${tu})
+255	Distance (${du})
+256	Distance-time graph
+257	In the first ${t1} ${tu}, distance = ${d1} ${du}.
+258	From ${t1} to ${t2} ${tu}, the distance stays at ${d1} ${du}.
+259	A horizontal graph means ${sj.s} is stationary (stopped).
+260	Stopping time = ${t2} − ${t1} = ${t2 - t1} ${tu}
+261	Total distance = ${d3} ${du}, total time = ${t3} ${tu} (including the stopping time).
+262	Average speed = ${d3} ÷ ${t3}
+263	Distance = ${d3} − ${d1} = ${d3 - d1} ${du}
+264	Time = ${t3} − ${t2} = ${t3 - t2} ${tu}
+265	Speed = ${d3 - d1} ÷ ${t3 - t2} = ${v3} ${vu}
+266	train
+268	Deceleration ${a} m/s² (acceleration = −${a} m/s²)
+269	A negative value shows a deceleration.
+270	Acceleration
+271	Deceleration
+272	Zero acceleration
+273	does not change
+274	Acceleration, ${a} m/s²
+275	Deceleration, acceleration = −${-a} m/s²
+276	Zero acceleration (uniform speed), 0 m/s²
+277	stays at ${u} m/s for 4 s
+278	${J[1]} from ${u} m/s to ${v} m/s in 4 s
+279	The speed ${J[1]}${kind === 'zero' ? '' : ` by ${Math.abs(a)} m/s every second`}.
+280	Acceleration = (${v} − ${u}) ÷ 4 = ${pcN(a)} m/s²
+281	Positive acceleration: the speed increases.
+282	A negative acceleration is a deceleration: the speed decreases.
+283	Zero acceleration: the object moves at a uniform speed.
+284	Speed (m/s)
+286	${a} km/h per s
+287	km/h per s
+288	Acceleration is the rate of change of speed over time.
+289	Acceleration = change in speed ÷ time.
+290	The unit of acceleration is m/s.
+291	m/s is a unit of speed. The unit of acceleration is m/s² or km/h².
+292	An object moving at a uniform speed has zero acceleration.
+293	The speed does not change, so the change in speed = 0 and the acceleration = 0.
+294	Deceleration happens when the speed of an object increases.
+295	Deceleration happens when the speed decreases.
+296	A negative acceleration shows a deceleration.
+297	If the final speed is less than the initial speed, the acceleration is negative, that is a deceleration.
+298	Acceleration = (initial speed − final speed) ÷ time.
+299	The correct formula: acceleration = (final speed − initial speed) ÷ time.
+300	An acceleration of 3 m/s² means the speed of the object increases by 3 m/s every second.
+301	m/s² = change in speed (m/s) for every second.
+302	If the speed of a car decreases by 2 m/s every second, its acceleration is 2 m/s².
+303	The speed decreases, so acceleration = −2 m/s² (deceleration 2 m/s²).
+304	A stationary car has a speed of 0 m/s and an acceleration of 0 m/s².
+305	Stationary means not moving; the speed does not change, so the acceleration is also zero.
+307	brakes from ${u} m/s until it stops with a uniform deceleration of ${a} m/s²
+308	slows down from ${u} m/s to ${v} m/s with a uniform deceleration of ${a} m/s²
+309	accelerates from ${u} m/s to ${v} m/s with a uniform acceleration of ${a} m/s²
+310	Time = (final speed − initial speed) ÷ acceleration
+312	Change in speed = ${v} − ${u} = ${dv} km/h
+313	Acceleration = ${dms} m/s ÷ ${t} s = ${a} m/s²
+315	${pcN(acc)} km/h² (deceleration ${pcN(-acc)} km/h²)
+316	Change in speed = ${v} − ${u} = ${pcN(v - u)} km/h
+317	Acceleration = ${pcN(v - u)} ÷ ${pcFr(tm, 60)}
+318	Speed-time graph
+319	Negative acceleration, so deceleration = ${a3} m/s².
+320	The graph is horizontal from t = ${t1} s to t = ${t2} s: the speed stays at ${V} m/s.
+321	Period = ${t2} − ${t1} = ${t2 - t1} s
+322	The speed does not change, so acceleration = 0 m/s².
+323	A horizontal speed-time graph means the speed does not change (${V} m/s), not stationary.
+324	An object is stationary only if speed = 0 m/s (the graph is on the time axis).
+325	A distance of ${d} ${U.du} is travelled in ${t} ${U.tu}. What is the speed?
+326	A car moves at ${v} km/h for ${pcJM(tm)}. What is the distance travelled?
+327	A bus travels ${d} km at a uniform speed of ${v} km/h. What is the time taken?
+328	? hours
+329	A motorcycle travels ${d} km in ${tm} minutes. What is its speed in km/h?
+330	A car travels ${d1} km in ${t1} hours, then ${d2} km in ${t2} hours. What is the average speed of the car?
+331	${t1} hours
+332	${t2} hours
+333	A bus travels ${d1} km in ${pcJM(t1)}, stops for ${pcJM(rs)}, then travels ${d2} km in ${pcJM(t2)}. What is the average speed of the bus?
+334	The distance-time graph below
+335	This distance-time graph
+336	below
+337	Convert ${v} km/h to m/s.
+338	0 hours
+339	1 hour
+340	Convert ${v} m/s to km/h.
+341	1 second
+342	${v} m/s = ? m/min
+343	1 minute
+344	The speed increases by ${pcN(dv)} km/h in ${t} s. What is the acceleration in m/s²?
+345	The speed increases from ${u} m/s to ${v} m/s in ${t} s. What is the acceleration?
+346	A car brakes. Its speed decreases from ${u} m/s to ${v} m/s in ${t} s. What is the acceleration?
+347	The speed of an object changes from ${u} m/s to ${v} m/s. The object experiences …
+348	Stationary
+349	Initial speed ${u} m/s, acceleration ${a} m/s², time ${t} s. What is the final speed?
+350	A car accelerates from a stationary state to ${v} km/h in ${t} s. What is its acceleration?
+351	Speed, distance & time
+352	Average speed
+353	Converting units
+354	Acceleration & deceleration

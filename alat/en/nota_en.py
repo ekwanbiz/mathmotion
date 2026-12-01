@@ -39,5 +39,12 @@ s = s.replace("exec(open(os.path.join(HERE, 'umum.py')).read())\n", "exec(open(o
 L = {"'Peringatan:'": "'Reminder:'", "'Tip:'": "'Tips:'", "'Imbas kembali:'": "'Flashback:'", "'Imbas Kembali:'": "'Flashback:'", "'Buletin:'": "'Bulletin:'", "'Kuiz:'": "'Quiz:'", "'Ingat:'": "'Reminder:'", "'Nota:'": "'Note:'", "'Sudut diskusi:'": "'Discussion corner:'", "'Bijak minda:'": "'Smart mind:'", "'Petua:'": "'Tips:'", "'Ya'": "'Yes'", "'Celik minda:'": "'Smart Mind:'", "'Contoh:'": "'Example:'", "'Nota:'": "'Note:'", "'Tidak'": "'No'"}
 for a, b in L.items(): s = s.replace(a, b)
 s = s.replace("'slides.js')", "'slides_en.js')")
+# regex selepas terjemahan (cth. unit km/j -> km/h) dalam nota_bab<N>_<T>_en_post.tsv jika ada
+_pp = os.path.join(HERE, f'nota_bab{N}_{T}_en_post.tsv')
+if os.path.exists(_pp):
+    for _l in open(_pp, encoding='utf-8'):
+        _l = _l.rstrip('\n')
+        if _l and not _l.startswith('#'):
+            _a, _b = _l.split('\t', 1); s = re.sub(_a, _b, s)
 open(out_p, 'w').write(s); print('tulis', out_p, len(used), 'literal')
 subprocess.run([sys.executable, out_p], check=True)

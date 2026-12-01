@@ -1,0 +1,52 @@
+lumba-laju:0	>Speed Race · Chapter 9<
+lumba-laju:2	>&#8592; Back<
+lumba-laju:3	>B: Uniform<
+lumba-laju:4	>▶ Start<
+lumba-laju:6	="Race track"
+lumba-laju:7	="Reset"
+lumba-laju:10	`<div class="f"><span class="ca">A</span>: ${r1(Math.min(D,vA*t))} m · <span class="cb">B</span>: ${r1(Math.min(D,posB(t)))} m</div><div class="tip">A dot is placed every <b>1 second</b>. Equal distance between dots → <b>uniform speed</b>; different → <b>non-uniform speed</b>.</div>`
+lumba-laju:11	'Draw!'
+lumba-laju:12	'<span class="ca">A</span> wins!'
+lumba-laju:13	'<span class="cb">B</span> wins!'
+lumba-laju:14	`<b class="t">🏁 ${win}</b><div class="f"><span class="ca">A</span>: ${D} ÷ ${r1(ta)} = <b>${r1(D/ta)} m/s</b> <small>(uniform)</small></div><div class="f"><span class="cb">B</span>: ${D} ÷ ${r1(tb)} = <b>${r1(D/tb)} m/s</b> <small>(${tak?'average, non-uniform':'uniform'})</small></div>`
+lumba-laju:16	'Non-uniform'
+lumba-laju:17	'Uniform'
+lumba-laju:+1	'berubah-ubah'	'varies'
+pedal-minyak:0	>Accelerator Pedal · Chapter 9<
+pedal-minyak:2	>&#8592; Back<
+pedal-minyak:3	>⬇ Brake<
+pedal-minyak:4	>⬆ Accelerator<
+pedal-minyak:+1	Tekan dan <b>tahan</b> butang. Lepas = laju seragam.	Press and <b>hold</b> a button. Release = uniform speed.
+pedal-minyak:9	="Speedometer"
+pedal-minyak:10	="Reset"
+pedal-minyak:12	'Acceleration'
+pedal-minyak:13	'Speed increases'
+pedal-minyak:14	'Deceleration'
+pedal-minyak:15	'Speed decreases'
+pedal-minyak:16	'Uniform speed'
+pedal-minyak:17	'Acceleration = 0'
+pedal-minyak:18	'Stationary'
+pedal-minyak:19	'Speed = 0'
+pedal-minyak:20	'Speed–time graph (last 20 s)'
+pedal-minyak:22	`<div class="f">Acceleration = (final speed − initial speed) ÷ time</div><div class="tip">Hold <b>Accelerator</b> for a few seconds, then release. The acceleration calculation will appear.</div>`
+pedal-minyak:23	` → <b style="color:#FF6B7A">deceleration ${f1(-a)} m/s²</b>`
+pedal-minyak:24	' → <b>uniform speed</b>'
+perjalanan:0	>Journey · Chapter 9<
+perjalanan:2	>&#8592; Back<
+perjalanan:3	>Rest at B<
+perjalanan:5	>▶ Start journey<
+perjalanan:7	="Journey map"
+perjalanan:8	="Reset"
+perjalanan:10	'🚗 Car'
+perjalanan:11	'🚌 Bus'
+perjalanan:12	'🚲 Bicycle'
+perjalanan:13	'None'
+perjalanan:15	'1 h'
+perjalanan:18	'☕ rest '
+perjalanan:19	'Resting — the distance does not change, the time keeps going'
+perjalanan:20	`<div class="f2">${r2(v)} km/h = ${r2(v)} × 1000 m ÷ 60 min = <b>${r2(v*1000/60)} m/min</b></div>`
+perjalanan:21	`<div class="f">Average speed = <span class="c1">total distance</span> ÷ <span class="c2">total time</span></div><div class="tip">Press <b>Start</b>. The rest time is also counted in the total time.</div>`
+perjalanan:22	`<div class="f2">Total distance = ${S.d1} + ${S.d2} = <span class="c1">${D} km</span></div><div class="f2">Total time = ${S.t1} + ${rest} + ${S.t2} = <span class="c2">${Tm} h</span></div><div class="f">Average speed = ${D} ÷ ${Tm} = <b>${r2(v)} km/h</b></div>${conv(v)}`
+perjalanan:+1	km/j	km/h
+perjalanan:+2	' j'	' h'
+perjalanan:+3	'0 j'	'0 h'
