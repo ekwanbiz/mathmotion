@@ -1,0 +1,252 @@
+Graf di bawah menunjukkan jarak dari bandar P bagi kereta X (bertolak dari P) dan kereta Y (bertolak dari Q menuju ke P) yang bertolak serentak. Jarak PQ ialah ${b.D} km. (a) Hitung laju kereta X dan laju kereta Y. (b) Selepas berapa jam kedua-dua kereta bertemu? (c) Berapakah jarak dari P ketika mereka bertemu?	The graph below shows the distance from town P of car X (leaving from P) and car Y (leaving from Q towards P), which leave at the same time. The distance PQ is ${b.D} km. (a) Calculate the speed of car X and the speed of car Y. (b) After how many hours do the two cars meet? (c) What is the distance from P when they meet?
+${c.o[0]} memecut secara seragam dari pegun hingga mencapai laju ${c.v} m/s dalam ${c.t1} s, kemudian mengalami nyahpecutan seragam hingga berhenti pada masa T s, seperti graf di bawah. Jumlah jarak ialah ${ggN(c.D)} m. (a) Cari nilai T. (b) Hitung nyahpecutan ${c.o[1]}.	${c.o[0]} accelerates uniformly from rest until it reaches a speed of ${c.v} m/s in ${c.t1} s, then experiences a uniform deceleration until it stops at time T s, as in the graph below. The total distance is ${ggN(c.D)} m. (a) Find the value of T. (b) Calculate the deceleration of ${c.o[1]}.
+Graf jarak-masa di bawah menunjukkan perjalanan ${a.o[0]} dari rumah ke sebuah kedai dan kembali ke rumah. (a) Hitung laju ${a.o[1]} ke kedai, dalam km/j. (b) Berapa lamakah ${a.o[1]} pegun di kedai? (c) Hitung laju purata bagi seluruh perjalanan, dalam km/j.	The distance-time graph below shows the journey of ${a.o[0]} from home to a shop and back home. (a) Calculate the speed of ${a.o[1]} to the shop, in km/h. (b) How long is ${a.o[1]} stationary at the shop? (c) Calculate the average speed for the whole journey, in km/h.
+${O[0]} bergerak ${ggN(d1)} ${U.d} dalam ${ggN(t1)} ${U.t}, berhenti ${ggN(tr)} ${U.t}, lalu bergerak ${ggN(d2)} ${U.d} dalam ${ggN(t2)} ${U.t}. ${N} berkata laju puratanya ialah ${ggN(wrong)} ${U.v}, iaitu purata bagi dua laju itu. Adakah ${N} betul?	${O[0]} moves ${ggN(d1)} ${U.d} in ${ggN(t1)} ${U.t}, stops for ${ggN(tr)} ${U.t}, then moves ${ggN(d2)} ${U.d} in ${ggN(t2)} ${U.t}. ${N} says its average speed is ${ggN(wrong)} ${U.v}, that is the mean of the two speeds. Is ${N} correct?
+Dalam satu perjalanan, ${ggLc(O[0])} menempuh ${ggN(d1)} ${U.d} dalam ${ggN(t1)} ${U.t} dan ${ggN(d2)} ${U.d} lagi dalam ${ggN(t2)} ${U.t}. Di antara dua bahagian itu, ${O[1]} berhenti selama ${ggN(tr)} ${U.t}. Berapakah laju purata ${O[1]}?	In a journey, ${ggLc(O[0])} covers ${ggN(d1)} ${U.d} in ${ggN(t1)} ${U.t} and another ${ggN(d2)} ${U.d} in ${ggN(t2)} ${U.t}. Between the two parts, ${O[1]} stops for ${ggN(tr)} ${U.t}. What is the average speed of ${O[1]}?
+${o[0]} ${kind === 'balik' ? 'bergerak dari titik mula, berhenti, kemudian kembali ke titik mula' : 'bergerak, berhenti, kemudian meneruskan perjalanan'} dalam masa ${ggN(T)} ${U.t} seperti graf di bawah. Tentukan laju purata ${o[1]}.	${o[0]} ${kind === 'balik' ? 'moves from the starting point, stops, then returns to the starting point' : 'moves, stops, then continues the journey'} in ${ggN(T)} ${U.t} as in the graph below. Determine the average speed of ${o[1]}.
+Graf jarak-masa di bawah menunjukkan perjalanan ${ggLc(c.o[0])} dari bandar P ke bandar Q dan kembali ke P. Laju purata bagi seluruh perjalanan ialah ${ggN(c.A)} km/j. (a) Cari nilai T. (b) Hitung laju ${c.o[1]} semasa kembali ke P.	The distance-time graph below shows the journey of ${ggLc(c.o[0])} from town P to town Q and back to P. The average speed for the whole journey is ${ggN(c.A)} km/h. (a) Find the value of T. (b) Calculate the speed of ${c.o[1]} when returning to P.
+${O[0]} bergerak sejauh ${ggN(d1)} ${U.d} dalam ${ggN(t1)} ${U.t}, berhenti selama ${ggN(tr)} ${U.t}, kemudian bergerak lagi sejauh ${ggN(d2)} ${U.d} dalam ${ggN(t2)} ${U.t}. Hitung laju purata ${O[1]} bagi seluruh perjalanan.	${O[0]} moves a distance of ${ggN(d1)} ${U.d} in ${ggN(t1)} ${U.t}, stops for ${ggN(tr)} ${U.t}, then moves again a distance of ${ggN(d2)} ${U.d} in ${ggN(t2)} ${U.t}. Calculate the average speed of ${O[1]} for the whole journey.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(b.o[0])}. Jumlah jarak yang dilalui ialah ${ggN(b.D)} m. (a) Cari nilai v. (b) Hitung pecutan dalam ${b.t1} s pertama. (c) Hitung nyahpecutan dalam ${b.T - b.t2} s terakhir.	The speed-time graph below shows the motion of ${ggLc(b.o[0])}. The total distance travelled is ${ggN(b.D)} m. (a) Find the value of v. (b) Calculate the acceleration in the first ${b.t1} s. (c) Calculate the deceleration in the last ${b.T - b.t2} s.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(a.o[0])} selama ${a.T} s. (a) Hitung pecutan dalam ${a.t1} s pertama. (b) Hitung jarak yang dilalui dalam tempoh laju seragam. (c) Hitung laju purata bagi seluruh gerakan.	The speed-time graph below shows the motion of ${ggLc(a.o[0])} for ${a.T} s. (a) Calculate the acceleration in the first ${a.t1} s. (b) Calculate the distance travelled during the uniform speed. (c) Calculate the average speed for the whole motion.
+${x.O[0]} bergerak ${ggN(x.d1)} ${x.U.d} dalam ${ggN(x.t1)} ${x.U.t}, berhenti ${ggN(x.tr)} ${x.U.t}, kemudian bergerak ${ggN(x.d2)} ${x.U.d} dalam ${ggN(x.t2)} ${x.U.t}. Berapakah laju puratanya?	${x.O[0]} moves ${ggN(x.d1)} ${x.U.d} in ${ggN(x.t1)} ${x.U.t}, stops for ${ggN(x.tr)} ${x.U.t}, then moves ${ggN(x.d2)} ${x.U.d} in ${ggN(x.t2)} ${x.U.t}. What is its average speed?
+Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. ${N} berkata ${o[1]} bergerak dengan laju seragam dari ${ggN(t1)} ${U.t} hingga ${ggN(t2)} ${U.t}. Adakah ${N} betul?	The distance-time graph below shows the motion of ${ggLc(o[0])}. ${N} says ${o[1]} moves at a uniform speed from ${ggN(t1)} ${U.t} to ${ggN(t2)} ${U.t}. Is ${N} correct?
+Jadual di bawah menunjukkan jarak ${ggLc(o[0])} dari titik mula pada masa tertentu. Lukis graf jarak-masa pada grid yang diberi (${U.tl.toLowerCase()} pada paksi mengufuk).	The table below shows the distance of ${ggLc(o[0])} from the starting point at certain times. Draw the distance-time graph on the given grid (${U.tl.toLowerCase()} on the horizontal axis).
+${o[0]} bergerak selama ${ggN(T)} ${U.t} seperti dalam graf jarak-masa di bawah. Baca graf untuk menentukan jarak ${o[1]} dari titik mula pada masa ${ggN(tq)} ${U.t}.	${o[0]} moves for ${ggN(T)} ${U.t} as in the distance-time graph below. Read the graph to determine the distance of ${o[1]} from the starting point at time ${ggN(tq)} ${U.t}.
+Jarak = ${d.kind === 'balik' ? ggN(d.d1) + ' − 0' : ggN(d.d3) + ' − ' + ggN(d.d1)} = ${ggN(dist)} ${U.d}, masa = ${ggN(d.T)} − ${ggN(d.t2)} = ${ggN(tt)} ${U.t}	Distance = ${d.kind === 'balik' ? ggN(d.d1) + ' − 0' : ggN(d.d3) + ' − ' + ggN(d.d1)} = ${ggN(dist)} ${U.d}, time = ${ggN(d.T)} − ${ggN(d.t2)} = ${ggN(tt)} ${U.t}
+Plot titik-titik daripada jadual di bawah dan lukis graf laju-masa bagi gerakan ${ggLc(o[0])}. Kemudian, nyatakan tempoh ${o[1]} bergerak dengan laju seragam.	Plot the points from the table below and draw the speed-time graph for the motion of ${ggLc(o[0])}. Then, state the duration ${o[1]} moves at a uniform speed.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} yang bergerak dengan laju ${v} m/s kemudian berhenti. Jumlah jarak ialah ${ggN(D)} m. Cari nilai T.	The speed-time graph below shows the motion of ${ggLc(o[0])}, which moves at a speed of ${v} m/s and then stops. The total distance is ${ggN(D)} m. Find the value of T.
+Rujuk graf laju-masa di bawah bagi ${ggLc(o[0])} dalam ${T} s. ${N} berkata jumlah jaraknya ialah ${ggN(wrong)} m (laju maksimum × masa). Adakah ${N} betul?	Refer to the speed-time graph below for ${ggLc(o[0])} in ${T} s. ${N} says its total distance is ${ggN(wrong)} m (maximum speed × time). Is ${N} correct?
+Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Laju ${o[1]} dari masa ${ggN(t2)} ${U.t} hingga T ${U.t} ialah ${ggN(v3)} ${U.v}. Cari nilai T.	The distance-time graph below shows the motion of ${ggLc(o[0])}. The speed of ${o[1]} from time ${ggN(t2)} ${U.t} to T ${U.t} is ${ggN(v3)} ${U.v}. Find the value of T.
+Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${ggN(T)} ${U.t}. Berapakah jarak ${o[1]} dari titik mula pada masa ${ggN(tq)} ${U.t}?	The distance-time graph below shows the motion of ${ggLc(o[0])} for ${ggN(T)} ${U.t}. What is the distance of ${o[1]} from the starting point at time ${ggN(tq)} ${U.t}?
+${o[0]} membuat perjalanan selama ${ggN(T)} ${U.t} dan berhenti seketika, seperti dalam graf jarak-masa di bawah. Tentukan tempoh ${o[1]} berhenti.	${o[0]} makes a journey for ${ggN(T)} ${U.t} and stops for a while, as in the distance-time graph below. Determine the duration ${o[1]} stops.
+Jarak = luas di bawah graf laju-masa. Kawasan dari ${ta} s hingga ${tb} s di bawah graf ${ggLc(o[0])} berikut berbentuk ${shape}. Hitung jarak itu.	Distance = area under the speed-time graph. The region from ${ta} s to ${tb} s under the following graph of ${ggLc(o[0])} is a ${shape}. Calculate the distance.
+Adakah ${ggLc(o[0])} dalam graf laju-masa di bawah mengalami pecutan, nyahpecutan atau bergerak dengan laju seragam dari ${ta} s hingga ${tb} s?	Does ${ggLc(o[0])} in the speed-time graph below experience acceleration, deceleration or move at a uniform speed from ${ta} s to ${tb} s?
+Rujuk graf jarak-masa di bawah. ${N} mengira laju purata ${ggLc(o[0])} bagi seluruh perjalanan sebagai ${ggN(wrong)} ${U.v}. Adakah ${N} betul?	Refer to the distance-time graph below. ${N} calculates the average speed of ${ggLc(o[0])} for the whole journey as ${ggN(wrong)} ${U.v}. Is ${N} correct?
+Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Laju ${o[1]} dalam ${ggN(t1)} ${U.t} pertama ialah ${ggN(v1)} ${U.v}. Cari nilai d.	The distance-time graph below shows the motion of ${ggLc(o[0])}. The speed of ${o[1]} in the first ${ggN(t1)} ${U.t} is ${ggN(v1)} ${U.v}. Find the value of d.
+Graf jarak-masa di bawah menunjukkan perjalanan ${ggLc(o[0])} selama ${ggN(T)} ${U.t}. Hitung laju purata ${o[1]} bagi seluruh perjalanan.	The distance-time graph below shows the journey of ${ggLc(o[0])} for ${ggN(T)} ${U.t}. Calculate the average speed of ${o[1]} for the whole journey.
+Berdasarkan graf jarak-masa di bawah, ${ggLc(o[0])} bergerak dengan laju seragam ${ggN(v1)} ${U.v} pada peringkat pertama. Hitung nilai d.	Based on the distance-time graph below, ${ggLc(o[0])} moves at a uniform speed of ${ggN(v1)} ${U.v} in the first stage. Calculate the value of d.
+${o[0]} bergerak seperti dalam graf jarak-masa di bawah. Jika laju ${o[1]} pada peringkat akhir ialah ${ggN(v3)} ${U.v}, cari nilai T.	${o[0]} moves as in the distance-time graph below. If the speed of ${o[1]} in the final stage is ${ggN(v3)} ${U.v}, find the value of T.
+Dengan menggunakan skala pada grid, plot titik-titik daripada jadual di bawah dan lukis graf jarak-masa bagi gerakan ${ggLc(o[0])}.	By using the scale on the grid, plot the points from the table below and draw the distance-time graph for the motion of ${ggLc(o[0])}.
+Berdasarkan graf jarak-masa di bawah, ${ggLc(o[0])} bergerak dengan laju ${ggN(v3)} ${U.v} pada peringkat terakhir. Hitung nilai T.	Based on the distance-time graph below, ${ggLc(o[0])} moves at a speed of ${ggN(v3)} ${U.v} in the last stage. Calculate the value of T.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${T} s. Jumlah jarak yang dilalui ialah ${ggN(D)} m. Cari nilai v.	The speed-time graph below shows the motion of ${ggLc(o[0])} for ${T} s. The total distance travelled is ${ggN(D)} m. Find the value of v.
+Graf melalui ${d.pts.map(p => `(${ggN(p[0])}, ${ggN(p[1])})`).join(', ')} (rujuk rajah jawapan); pegun selama ${ggN(d.tr)} ${d.U.t}	The graph passes through ${d.pts.map(p => `(${ggN(p[0])}, ${ggN(p[1])})`).join(', ')} (refer to the answer diagram); stationary for ${ggN(d.tr)} ${d.U.t}
+Rujuk graf laju-masa di bawah. ${N} berkata pecutan ${ggLc(o[0])} dalam ${t1} s pertama ialah ${v - u} m/s². Adakah ${N} betul?	Refer to the speed-time graph below. ${N} says the acceleration of ${ggLc(o[0])} in the first ${t1} s is ${v - u} m/s². Is ${N} correct?
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Hitung jarak yang dilalui oleh ${o[1]} dari ${ta} s hingga ${tb} s.	The speed-time graph below shows the motion of ${ggLc(o[0])}. Calculate the distance travelled by ${o[1]} from ${ta} s to ${tb} s.
+Rajah di bawah ialah graf jarak-masa bagi ${ggLc(o[0])}. Pada masa ${ggN(tq)} ${U.t}, berapa jauhkah ${o[1]} dari titik mula?	The diagram below is the distance-time graph of ${ggLc(o[0])}. At time ${ggN(tq)} ${U.t}, how far is ${o[1]} from the starting point?
+Berdasarkan graf jarak-masa di bawah bagi perjalanan ${ggN(T)} ${U.t} oleh ${ggLc(o[0])}, nyatakan tempoh masa ${o[1]} pegun.	Based on the distance-time graph below for the ${ggN(T)} ${U.t} journey of ${ggLc(o[0])}, state the duration of time ${o[1]} is stationary.
+Kecerunan graf laju-masa mewakili pecutan. Gunakan graf di bawah untuk mencari pecutan ${ggLc(o[0])} dari 0 s hingga ${t1} s.	The gradient of a speed-time graph represents acceleration. Use the graph below to find the acceleration of ${ggLc(o[0])} from 0 s to ${t1} s.
+Graf melalui ${d.pts.map(p => `(${p[0]}, ${p[1]})`).join(', ')} (rujuk rajah jawapan); laju seragam selama ${d.t2 - d.t1} s	The graph passes through ${d.pts.map(p => `(${p[0]}, ${p[1]})`).join(', ')} (refer to the answer diagram); uniform speed for ${d.t2 - d.t1} s
+Lukis graf jarak-masa bagi perjalanan ${ggLc(o[0])} berdasarkan jadual di bawah. Kemudian, nyatakan tempoh ${o[1]} pegun.	Draw the distance-time graph for the journey of ${ggLc(o[0])} based on the table below. Then, state the duration ${o[1]} is stationary.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Huraikan gerakan ${o[1]} dalam tempoh ${ta} s hingga ${tb} s.	The speed-time graph below shows the motion of ${ggLc(o[0])}. Describe the motion of ${o[1]} in the period ${ta} s to ${tb} s.
+${o[0]} bergerak selama ${T} s seperti dalam graf laju-masa di bawah sehingga berhenti. Berapakah jarak yang dilaluinya?	${o[0]} moves for ${T} s as in the speed-time graph below until it stops. What is the distance it travels?
+Graf jarak-masa di bawah menunjukkan perjalanan ${ggLc(o[0])} selama ${ggN(T)} ${U.t}. Berapa lamakah ${o[1]} berhenti?	The distance-time graph below shows the journey of ${ggLc(o[0])} for ${ggN(T)} ${U.t}. How long does ${o[1]} stop?
+Rujuk graf jarak-masa di bawah. ${N} berkata laju ${ggLc(o[0])} ${when} ialah ${ggN(dist)} ${U.v}. Adakah ${N} betul?	Refer to the distance-time graph below. ${N} says the speed of ${ggLc(o[0])} ${when} is ${ggN(dist)} ${U.v}. Is ${N} correct?
+${o[0]} mula bergerak dengan laju ${ggN(v1)} ${U.v} selama ${ggN(t1)} ${U.t} seperti graf di bawah. Apakah nilai d?	${o[0]} starts moving at a speed of ${ggN(v1)} ${U.v} for ${ggN(t1)} ${U.t} as in the graph below. What is the value of d?
+Berdasarkan graf laju-masa di bawah, ${ggLc(o[0])} bergerak sejauh ${ggN(D)} m sebelum berhenti. Hitung nilai T.	Based on the speed-time graph below, ${ggLc(o[0])} moves a distance of ${ggN(D)} m before stopping. Calculate the value of T.
+Berdasarkan graf laju-masa di bawah, cari jarak yang dilalui ${ggLc(o[0])} dalam tempoh ${ta} s hingga ${tb} s.	Based on the speed-time graph below, find the distance travelled by ${ggLc(o[0])} in the period ${ta} s to ${tb} s.
+Jadual di bawah menunjukkan laju ${ggLc(o[0])} pada masa tertentu. Lukis graf laju-masa pada grid yang diberi.	The table below shows the speed of ${ggLc(o[0])} at certain times. Draw the speed-time graph on the given grid.
+Berdasarkan graf jarak-masa di bawah, nyatakan jarak ${ggLc(o[0])} dari titik mula selepas ${ggN(tq)} ${U.t}.	Based on the distance-time graph below, state the distance of ${ggLc(o[0])} from the starting point after ${ggN(tq)} ${U.t}.
+Jumlah masa = jumlah jarak ÷ laju purata = ${2 * c.d1} ÷ ${ggN(c.A)} = ${ggN(c.T)} jam, maka T = ${ggN(c.T)}	Total time = total distance ÷ average speed = ${2 * c.d1} ÷ ${ggN(c.A)} = ${ggN(c.T)} hours, so T = ${ggN(c.T)}
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${T} s. Hitung jumlah jarak yang dilalui.	The speed-time graph below shows the motion of ${ggLc(o[0])} for ${T} s. Calculate the total distance travelled.
+Lengkapkan: Laju purata = (${ggN(d1)} + ${ggN(d2)}) ÷ (${ggN(t1)} + ${ggN(tr)} + ${ggN(t2)}) = ___ ${U.v}	Complete: Average speed = (${ggN(d1)} + ${ggN(d2)}) ÷ (${ggN(t1)} + ${ggN(tr)} + ${ggN(t2)}) = ___ ${U.v}
+(a) Laju = ${ggN(a.d1)} km ÷ ${ggN(a.t1)} minit = ${ggN(a.d1)} × ${fr(60, ggN(a.t1))} = ${ggN(a.v1)} km/j	(a) Speed = ${ggN(a.d1)} km ÷ ${ggN(a.t1)} minutes = ${ggN(a.d1)} × ${fr(60, ggN(a.t1))} = ${ggN(a.v1)} km/h
+Kecerunan graf jarak-masa mewakili laju. Gunakan graf di bawah untuk mencari laju ${ggLc(o[0])} ${when}.	The gradient of a distance-time graph represents speed. Use the graph below to find the speed of ${ggLc(o[0])} ${when}.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Hitung pecutan ${o[1]} dalam ${t1} s pertama.	The speed-time graph below shows the motion of ${ggLc(o[0])}. Calculate the acceleration of ${o[1]} in the first ${t1} s.
+Dengan menggunakan skala pada grid, lukis graf laju-masa bagi ${ggLc(o[0])} berdasarkan jadual di bawah.	By using the scale on the grid, draw the speed-time graph for ${ggLc(o[0])} based on the table below.
+Berdasarkan graf laju-masa di bawah, nyatakan jenis gerakan ${ggLc(o[0])} dari ${ta} s hingga ${tb} s.	Based on the speed-time graph below, state the type of motion of ${ggLc(o[0])} from ${ta} s to ${tb} s.
+${o[0]} berbasikal seperti dalam graf jarak-masa di bawah. Berapakah lajunya ${when} dalam unit km/j?	${o[0]} cycles as in the distance-time graph below. What is the speed ${when} in the unit km/h?
+(c) Jumlah jarak = ${ggN(a.d1)} + ${ggN(a.d1)} = ${ggN(2 * a.d1)} km; jumlah masa = ${ggN(a.T)} minit	(c) Total distance = ${ggN(a.d1)} + ${ggN(a.d1)} = ${ggN(2 * a.d1)} km; total time = ${ggN(a.T)} minutes
+Berdasarkan graf laju-masa di bawah, cari jumlah jarak yang dilalui oleh ${ggLc(o[0])} dalam ${T} s.	Based on the speed-time graph below, find the total distance travelled by ${ggLc(o[0])} in ${T} s.
+Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${T} s. Hitung laju purata ${o[1]}.	The speed-time graph below shows the motion of ${ggLc(o[0])} for ${T} s. Calculate the average speed of ${o[1]}.
+Laju purata ialah jumlah jarak ÷ jumlah masa (termasuk masa berhenti), bukan purata bagi laju-laju.	Average speed is the total distance ÷ the total time (including the time stopped), not the mean of the speeds.
+Berdasarkan graf jarak-masa di bawah, cari laju purata ${ggLc(o[0])} dalam tempoh ${ggN(T)} ${U.t}.	Based on the distance-time graph below, find the average speed of ${ggLc(o[0])} for the period of ${ggN(T)} ${U.t}.
+Berdasarkan graf laju-masa di bawah, cari pecutan ${ggLc(o[0])} dalam tempoh ${t1} s yang pertama.	Based on the speed-time graph below, find the acceleration of ${ggLc(o[0])} in the first ${t1} s.
+Graf jarak-masa di bawah menunjukkan perjalanan ${o[0]}. Hitung laju ${o[1]} ${when}, dalam km/j.	The distance-time graph below shows the journey of ${o[0]}. Calculate the speed of ${o[1]} ${when}, in km/h.
+${o[0]} bergerak seperti dalam graf laju-masa di bawah. Tentukan laju puratanya dalam ${T} s itu.	${o[0]} moves as in the speed-time graph below. Determine its average speed in the ${T} s.
+Garis mengufuk bermaksud laju tidak berubah (laju seragam). Objek pegun hanya apabila laju = 0.	A horizontal line means the speed does not change (uniform speed). The object is stationary only when the speed = 0.
+Garis yang turun dalam graf jarak-masa menunjukkan objek bergerak kembali ke arah titik mula.	A line that goes down in a distance-time graph shows that the object is moving back towards the starting point.
+Dalam graf laju-masa, garis mengufuk bermaksud laju seragam. Objek pegun apabila laju = 0.	In a speed-time graph, a horizontal line means uniform speed. The object is stationary when the speed = 0.
+${o[0]} bergerak sejauh ${ggN(D)} m seperti dalam graf laju-masa di bawah. Hitung nilai v.	${o[0]} moves a distance of ${ggN(D)} m as in the speed-time graph below. Calculate the value of v.
+Berdasarkan graf jarak-masa di bawah, cari laju ${o[0]} ${when}. Beri jawapan dalam km/j.	Based on the distance-time graph below, find the speed of ${o[0]} ${when}. Give the answer in km/h.
+Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Hitung laju ${o[1]} ${when}.	The distance-time graph below shows the motion of ${ggLc(o[0])}. Calculate the speed of ${o[1]} ${when}.
+Berdasarkan graf laju-masa di bawah, cari laju purata ${ggLc(o[0])} bagi tempoh ${T} s.	Based on the speed-time graph below, find the average speed of ${ggLc(o[0])} for the period of ${T} s.
+Garis mengufuk dalam graf jarak-masa bermaksud jarak tidak berubah, iaitu objek pegun.	A horizontal line in a distance-time graph means the distance does not change, that is the object is stationary.
+Garis mengufuk dari ${ggN(d.t1)} hingga ${ggN(d.t2)} ${d.U.t} menunjukkan objek pegun.	The horizontal line from ${ggN(d.t1)} to ${ggN(d.t2)} ${d.U.t} shows the object is stationary.
+Luas di bawah graf laju-masa ${ggLc(o[0])} berikut ialah ${ggN(D)} m. Apakah nilai v?	The area under the following speed-time graph of ${ggLc(o[0])} is ${ggN(D)} m. What is the value of v?
+Jumlah jarak = ${ggN(d.d1)} + ${ggN(d.d1)} = ${ggN(d.total)} ${U.d} (pergi dan balik)	Total distance = ${ggN(d.d1)} + ${ggN(d.d1)} = ${ggN(d.total)} ${U.d} (going and returning)
+Apakah yang berlaku kepada objek dari ${ggN(ta)} ${d.U.t} hingga ${ggN(tb)} ${d.U.t}?	What happens to the object from ${ggN(ta)} ${d.U.t} to ${ggN(tb)} ${d.U.t}?
+Garis mengufuk dalam graf jarak-masa menunjukkan objek bergerak dengan laju seragam.	A horizontal line in a distance-time graph shows that the object is moving at a uniform speed.
+Jarak = luas di bawah graf, bukan luas segi empat tepat laju maksimum × jumlah masa.	Distance = area under the graph, not the area of the rectangle maximum speed × total time.
+Dari graf, pada masa ${ggN(tq)} ${U.t}, jarak dari titik mula = ${ggN(d.d1)} ${U.d}.	From the graph, at time ${ggN(tq)} ${U.t}, the distance from the starting point = ${ggN(d.d1)} ${U.d}.
+Lengkapkan: Jarak dari ${ta} s hingga ${tb} s = luas ${shape} di bawah graf = ___ m	Complete: Distance from ${ta} s to ${tb} s = area of the ${shape} under the graph = ___ m
+${o[0]} menempuh jarak ${ggN(D)} m seperti graf laju-masa di bawah. Apakah nilai T?	${o[0]} covers a distance of ${ggN(D)} m as in the speed-time graph below. What is the value of T?
+Garis mengufuk dari ${d.t1} s hingga ${d.t2} s menunjukkan laju seragam ${d.v} m/s.	The horizontal line from ${d.t1} s to ${d.t2} s shows a uniform speed of ${d.v} m/s.
+Jika graf jarak-masa kembali ke paksi masa, jumlah jarak yang dilalui ialah sifar.	If a distance-time graph returns to the time axis, the total distance travelled is zero.
+(b) Mereka bertemu apabila jumlah jarak = ${b.D} km: (${b.vA} + ${b.vB})t = ${b.D}	(b) They meet when the total distance = ${b.D} km: (${b.vA} + ${b.vB})t = ${b.D}
+Garis turun dari kiri ke kanan: laju berkurang, maka objek mengalami nyahpecutan.	The line falls from left to right: the speed decreases, so the object experiences deceleration.
+(c) (0 − ${b.v}) ÷ ${b.T - b.t2} = −${ggN(b.dec)}, nyahpecutan ${ggN(b.dec)} m/s²	(c) (0 − ${b.v}) ÷ ${b.T - b.t2} = −${ggN(b.dec)}, deceleration ${ggN(b.dec)} m/s²
+Garis mengufuk dari ${ggN(d.t1)} hingga ${ggN(d.t2)} ${U.t}: jarak tidak berubah.	Horizontal line from ${ggN(d.t1)} to ${ggN(d.t2)} ${U.t}: the distance does not change.
+Garis yang lebih curam dalam graf jarak-masa menunjukkan laju yang lebih tinggi.	A steeper line in a distance-time graph shows a higher speed.
+Jumlah masa = ${ggN(x.t1)} + ${ggN(x.tr)} + ${ggN(x.t2)} = ${ggN(x.Tt)} ${x.U.t}	Total time = ${ggN(x.t1)} + ${ggN(x.tr)} + ${ggN(x.t2)} = ${ggN(x.Tt)} ${x.U.t}
+Objek kembali ke titik mula, tetapi jarak pergi dan jarak balik tetap dilalui.	The object returns to the starting point, but the distance going and the distance returning are still travelled.
+(a) X: ${b.vA} km/j, Y: ${b.vB} km/j (b) ${ggN(b.tm)} jam (c) ${ggN(b.dm)} km	(a) X: ${b.vA} km/h, Y: ${b.vB} km/h (b) ${ggN(b.tm)} hours (c) ${ggN(b.dm)} km
+(c) Jumlah jarak = ${ggN(a.A1)} + ${ggN(a.A2)} + ${ggN(a.A3)} = ${ggN(a.D)} m	(c) Total distance = ${ggN(a.A1)} + ${ggN(a.A2)} + ${ggN(a.A3)} = ${ggN(a.D)} m
+Garis mengufuk: laju tidak berubah, maka objek bergerak dengan laju seragam.	Horizontal line: the speed does not change, so the object moves at a uniform speed.
+Berapakah laju objek dari ${ggN(d.t2)} ${d.U.t} hingga ${ggN(d.T)} ${d.U.t}?	What is the speed of the object from ${ggN(d.t2)} ${d.U.t} to ${ggN(d.T)} ${d.U.t}?
+Luas di bawah graf laju-masa mewakili jarak. Pecutan ialah kecerunan graf.	The area under a speed-time graph represents distance. Acceleration is the gradient of the graph.
+${v - u} m/s ialah perubahan laju sahaja. Pecutan = perubahan laju ÷ masa.	${v - u} m/s is only the change in speed. Acceleration = change in speed ÷ time.
+Laju purata = ${ggN(2 * a.d1)} × ${fr(60, ggN(a.T))} = ${ggN(a.avg)} km/j	Average speed = ${ggN(2 * a.d1)} × ${fr(60, ggN(a.T))} = ${ggN(a.avg)} km/h
+Jumlah jarak = ${ggN(d.A1)} + ${ggN(d.A2)} + ${ggN(d.A3)} = ${ggN(d.D)} m	Total distance = ${ggN(d.A1)} + ${ggN(d.A2)} + ${ggN(d.A3)} = ${ggN(d.D)} m
+Masa = jarak ÷ laju = ${ggN(dist)} ÷ ${ggN(d.v3)} = ${ggN(d.t3)} ${U.t}	Time = distance ÷ speed = ${ggN(dist)} ÷ ${ggN(d.v3)} = ${ggN(d.t3)} ${U.t}
+Berdasarkan graf jarak-masa di bawah, cari laju ${ggLc(o[0])} ${when}.	Based on the distance-time graph below, find the speed of ${ggLc(o[0])} ${when}.
+Lihat arah garis: naik bermaksud pecutan, turun bermaksud nyahpecutan.	Look at the direction of the line: rising means acceleration, falling means deceleration.
+Luas segi tiga = ${fr(1, 2)} × ${d.T - d.t2} × ${d.v} = ${ggN(d.A3)} m	Area of triangle = ${fr(1, 2)} × ${d.T - d.t2} × ${d.v} = ${ggN(d.A3)} m
+${N} tidak memasukkan masa berhenti. Jumlah masa termasuk masa pegun.	${N} did not include the time stopped. The total time includes the stationary time.
+${N} hanya mengambil jarak pergi. Jumlah jarak termasuk jarak balik.	${N} only took the distance going. The total distance includes the distance returning.
+(b) Garis mengufuk: ${ggN(a.t2)} − ${ggN(a.t1)} = ${ggN(a.tr)} minit	(b) Horizontal line: ${ggN(a.t2)} − ${ggN(a.t1)} = ${ggN(a.tr)} minutes
+(a) ${ggN(a.v1)} km/j (b) ${ggN(a.tr)} minit (c) ${ggN(a.avg)} km/j	(a) ${ggN(a.v1)} km/h (b) ${ggN(a.tr)} minutes (c) ${ggN(a.avg)} km/h
+(b) Masa nyahpecutan = ${ggN(c.T)} − ${c.t1} = ${ggN(c.T - c.t1)} s	(b) Deceleration time = ${ggN(c.T)} − ${c.t1} = ${ggN(c.T - c.t1)} s
+Garis naik dari kiri ke kanan: laju bertambah, maka objek memecut.	The line rises from left to right: the speed increases, so the object accelerates.
+bergerak dari titik mula, berhenti, kemudian kembali ke titik mula	moves from the starting point, stops, then returns to the starting point
+Jumlah jarak = ${ggN(x.d1)} + ${ggN(x.d2)} = ${ggN(x.D)} ${x.U.d}	Total distance = ${ggN(x.d1)} + ${ggN(x.d2)} = ${ggN(x.D)} ${x.U.d}
+Garis mengufuk bermaksud jarak tidak berubah, iaitu objek pegun.	A horizontal line means the distance does not change, that is the object is stationary.
+(b) Masa kembali = ${ggN(c.T)} − ${ggN(c.t2)} = ${ggN(c.t3)} jam	(b) Time returning = ${ggN(c.T)} − ${ggN(c.t2)} = ${ggN(c.t3)} hours
+Luas segi empat tepat = ${d.t2 - d.t1} × ${d.v} = ${ggN(d.A2)} m	Area of rectangle = ${d.t2 - d.t1} × ${d.v} = ${ggN(d.A2)} m
+Kecerunan negatif dalam graf laju-masa menunjukkan nyahpecutan.	A negative gradient in a speed-time graph shows deceleration.
+Paksi mencancang mewakili jarak; paksi mengufuk mewakili masa.	The vertical axis represents distance; the horizontal axis represents time.
+Nyahpecutan 3 m/s² bermaksud laju berkurang 3 m/s setiap saat.	A deceleration of 3 m/s² means the speed decreases by 3 m/s every second.
+Nyahpecutan = ${c.v} ÷ ${ggN(c.T - c.t1)} = ${ggN(c.dec)} m/s²	Deceleration = ${c.v} ÷ ${ggN(c.T - c.t1)} = ${ggN(c.dec)} m/s²
+Jarak dari titik mula berkurang, jadi objek bergerak kembali.	The distance from the starting point decreases, so the object is moving back.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Kecerunan yang lebih besar bermaksud laju yang lebih tinggi.	A greater gradient means a higher speed.
+Masa berhenti tidak diambil kira semasa mengira laju purata.	The time stopped is not taken into account when calculating the average speed.
+Garis mengufuk dalam graf laju-masa menunjukkan objek pegun.	A horizontal line in a speed-time graph shows that the object is stationary.
+Luas segi tiga = ${ggN(d.D)} − ${ggN(d.A1)} = ${ggN(d.A3)} m	Area of triangle = ${ggN(d.D)} − ${ggN(d.A1)} = ${ggN(d.A3)} m
+Laju purata ialah jumlah jarak dibahagi dengan jumlah masa.	Average speed is the total distance divided by the total time.
+Pecutan = perubahan laju ÷ masa = kecerunan graf laju-masa.	Acceleration = change in speed ÷ time = gradient of the speed-time graph.
+Pecutan sifar bermaksud objek bergerak dengan laju seragam.	Zero acceleration means the object is moving at a uniform speed.
+(c) Jarak dari P = ${b.vA} × ${ggN(b.tm)} = ${ggN(b.dm)} km	(c) Distance from P = ${b.vA} × ${ggN(b.tm)} = ${ggN(b.dm)} km
+Berapakah nyahpecutan objek dalam ${d.T - d.t2} s terakhir?	What is the deceleration of the object in the last ${d.T - d.t2} s?
+Luas trapezium = ${fr(1, 2)} × (${d.u} + ${d.v}) × ${d.t1}	Area of trapezium = ${fr(1, 2)} × (${d.u} + ${d.v}) × ${d.t1}
+(a) Luas segi tiga: ${fr(1, 2)} × T × ${c.v} = ${ggN(c.D)}	(a) Area of triangle: ${fr(1, 2)} × T × ${c.v} = ${ggN(c.D)}
+semasa pulang dari minit ke-${d.t2} hingga minit ke-${d.T}	when returning home from minute ${d.t2} to minute ${d.T}
+Jarak = ${d.d1} km, masa = ${tt} minit = ${fr(tt, 60)} jam	Distance = ${d.d1} km, time = ${tt} minutes = ${fr(tt, 60)} hour
+Luas di bawah graf laju-masa mewakili jarak yang dilalui.	The area under a speed-time graph represents the distance travelled.
+Luas segi empat tepat = ${d.v} × ${d.t1} = ${ggN(d.A1)} m	Area of rectangle = ${d.v} × ${d.t1} = ${ggN(d.A1)} m
+Berapakah jarak yang dilalui dari ${ta} s hingga ${tb} s?	What is the distance travelled from ${ta} s to ${tb} s?
+Laju berkurang, maka pecutan negatif, iaitu nyahpecutan.	The speed decreases, so the acceleration is negative, that is deceleration.
+Laju = ${d.d1} ÷ ${fr(tt, 60)} = ${d.d1} × ${fr(60, tt)}	Speed = ${d.d1} ÷ ${fr(tt, 60)} = ${d.d1} × ${fr(60, tt)}
+dari masa ${ggN(d.t2)} ${U.t} hingga ${ggN(d.T)} ${U.t}	from time ${ggN(d.t2)} ${U.t} to ${ggN(d.T)} ${U.t}
+Berapakah pecutan objek berdasarkan graf laju-masa ini?	What is the acceleration of the object based on this speed-time graph?
+Apakah jenis gerakan objek dari ${ta} s hingga ${tb} s?	What is the type of motion of the object from ${ta} s to ${tb} s?
+Dalam graf jarak-masa, paksi mencancang mewakili masa.	In a distance-time graph, the vertical axis represents time.
+Laju purata = ${ggN(a.D)} ÷ ${a.T} = ${ggN(a.avg)} m/s	Average speed = ${ggN(a.D)} ÷ ${a.T} = ${ggN(a.avg)} m/s
+Jumlah masa = ${ggN(d.T)} ${U.t} (termasuk masa pegun)	Total time = ${ggN(d.T)} ${U.t} (including the stationary time)
+Laju purata = ${ggN(d.D)} ÷ ${d.T} = ${ggN(d.avg)} m/s	Average speed = ${ggN(d.D)} ÷ ${d.T} = ${ggN(d.avg)} m/s
+(a) Jumlah jarak = ${c.d1} + ${c.d1} = ${2 * c.d1} km	(a) Total distance = ${c.d1} + ${c.d1} = ${2 * c.d1} km
+Sambungkan titik-titik berturutan dengan garis lurus.	Join consecutive points with straight lines.
+Luas segi tiga = ${fr(1, 2)} × ${d.T - d.t2} × ${d.v}	Area of triangle = ${fr(1, 2)} × ${d.T - d.t2} × ${d.v}
+Berapakah laju objek berdasarkan graf jarak-masa ini?	What is the speed of the object based on this distance-time graph?
+Berapakah laju purata objek dalam ${ggN(T)} ${g.U.t}?	What is the average speed of the object in ${ggN(T)} ${g.U.t}?
+Bahagian graf yang mengufuk menunjukkan objek pegun.	The horizontal part of the graph shows the object is stationary.
+Laju purata = ${ggN(d.total)} ÷ ${ggN(d.T)} = ${ans}	Average speed = ${ggN(d.total)} ÷ ${ggN(d.T)} = ${ans}
+Tempoh pegun = ${ggN(d.t2)} − ${ggN(d.t1)} = ${ans}	Stationary period = ${ggN(d.t2)} − ${ggN(d.t1)} = ${ans}
+Plot setiap pasangan (masa, jarak) daripada jadual.	Plot each pair (time, distance) from the table.
+bergerak, berhenti, kemudian meneruskan perjalanan	moves, stops, then continues the journey
+Garis turun: objek bergerak kembali ke titik mula.	The line goes down: the object moves back to the starting point.
+Plot setiap pasangan (masa, laju) daripada jadual.	Plot each pair (time, speed) from the table.
+Berapakah laju purata bagi seluruh perjalanan ini?	What is the average speed for this whole journey?
+Laju = ${c.d1} ÷ ${ggN(c.t3)} = ${ggN(c.v3)} km/j	Speed = ${c.d1} ÷ ${ggN(c.t3)} = ${ggN(c.v3)} km/h
+Laju purata = ${ggN(x.D)} ÷ ${ggN(x.Tt)} = ${ans}	Average speed = ${ggN(x.D)} ÷ ${ggN(x.Tt)} = ${ans}
+Laju = jarak ÷ masa = kecerunan graf jarak-masa.	Speed = distance ÷ time = gradient of the distance-time graph.
+Jarak pada peringkat akhir = ${ggN(dist)} ${U.d}	Distance in the final stage = ${ggN(dist)} ${U.d}
+Bergerak menjauhi titik mula dengan laju seragam	Moves away from the starting point at a uniform speed
+Luas segi tiga = ${fr(1, 2)} × ${d.t1} × ${d.v}	Area of triangle = ${fr(1, 2)} × ${d.t1} × ${d.v}
+Luas segi empat tepat = ${d.t2 - d.t1} × ${d.v}	Area of rectangle = ${d.t2 - d.t1} × ${d.v}
+Jumlah jarak ialah ${ggN(d.D)} m. Cari nilai v.	The total distance is ${ggN(d.D)} m. Find the value of v.
+Kecerunan graf jarak-masa mewakili laju objek.	The gradient of a distance-time graph represents the speed of the object.
+Luas di bawah graf laju-masa mewakili pecutan.	The area under a speed-time graph represents acceleration.
+${N} hanya membaca jarak. Laju = jarak ÷ masa.	${N} only read the distance. Speed = distance ÷ time.
+t = ${b.D} ÷ ${b.vA + b.vB} = ${ggN(b.tm)} jam	t = ${b.D} ÷ ${b.vA + b.vB} = ${ggN(b.tm)} hours
+Berapakah jumlah jarak yang dilalui objek ini?	What is the total distance travelled by this object?
+Pecutan = kecerunan = perubahan laju ÷ masa	Acceleration = gradient = change in speed ÷ time
+Kecerunan graf laju-masa mewakili pecutan.	The gradient of a speed-time graph represents acceleration.
+Laju purata = jumlah jarak ÷ jumlah masa.	Average speed = total distance ÷ total time.
+Jumlah masa termasuk masa objek berhenti.	The total time includes the time the object stops.
+Laju purata = jumlah jarak ÷ jumlah masa	Average speed = total distance ÷ total time
+Graf laju-masa memecut kemudian berhenti	Speed-time graph accelerating then stopping
+Nyahpecutan ialah kadar laju berkurang.	Deceleration is the rate at which the speed decreases.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Unit pecutan ialah m/s² (laju ÷ masa).	The unit of acceleration is m/s² (speed ÷ time).
+dari rumah dalam ${d.t1} minit pertama	from home in the first ${d.t1} minutes
+Kawasan di bawah graf ialah trapezium.	The region under the graph is a trapezium.
+Berapakah laju objek sebelum berhenti?	What is the speed of the object before it stops?
+Jarak = luas di bawah graf laju-masa.	Distance = area under the speed-time graph.
+Laju tidak berubah, jadi pecutan = 0.	The speed does not change, so the acceleration = 0.
+Jadual dan grid untuk melukis graf	Table and grid for drawing the graph
+Jumlah jarak = ${ggN(d.d3)} ${U.d}	Total distance = ${ggN(d.d3)} ${U.d}
+dalam ${ggN(d.t1)} ${U.t} pertama	in the first ${ggN(d.t1)} ${U.t}
+Laju = kecerunan = jarak ÷ masa	Speed = gradient = distance ÷ time
+Berapa lamakah objek ini pegun?	How long is this object stationary?
+Bergerak kembali ke titik mula	Moves back to the starting point
+Laju seragam (pecutan sifar)	Uniform speed (zero acceleration)
+Nyahpecutan (laju berkurang)	Deceleration (speed decreases)
+${o[1]} pegun selama ${ans}	${o[1]} is stationary for ${ans}
+Sebuah kereta kawalan jauh	A remote-controlled car
+Seorang penunggang basikal	A cyclist
+Graf jarak-masa dua kereta	Distance-time graph of two cars
+Jarak = luas di bawah graf	Distance = area under the graph
+Pecutan (laju bertambah)	Acceleration (speed increases)
+kereta kawalan jauh itu	the remote-controlled car
+Seorang pelumba basikal	A racing cyclist
+Unit pecutan ialah m/s.	The unit of acceleration is m/s.
+Tidak, ${N} tidak betul	No, ${N} is not correct
+penunggang basikal itu	the cyclist
+Betul atau salah? ${s}	True or false? ${s}
+pelumba basikal itu	the racing cyclist
+Jarak = laju × masa	Distance = speed × time
+Sebuah kereta api	A train
+Graf yang dilukis	The graph drawn
+Jarak dari P (km)	Distance from P (km)
+Sebuah motosikal	A motorcycle
+segi empat tepat	rectangle
+Graf jarak-masa	Distance-time graph
+Seorang pelari	A runner
+kereta api itu	the train
+Graf laju-masa	Speed-time graph
+Ya, ${N} betul	Yes, ${N} is correct
+Sebuah kereta	A car
+motosikal itu	the motorcycle
+Masa (minit)	Time (min)
+Sebuah robot	A robot
+Graf gerakan	Motion graph
+Laju seragam	Uniform speed
+Jarak = luas	Distance = area
+Sebuah lori	A lorry
+Seekor kuda	A horse
+Nyahpecutan	Deceleration
+Laju purata	Average speed
+Masa (jam)	Time (h)
+Jarak (km)	Distance (km)
+kereta itu	the car
+Sebuah bas	A bus
+Sebuah van	A van
+pelari itu	the runner
+Laju (m/s)	Speed (m/s)
+Jarak (m)	Distance (m)
+robot itu	the robot
+segi tiga	triangle
+trapezium	trapezium
+Masa (s)	Time (s)
+lori itu	the lorry
+kuda itu	the horse
+kereta Y	car Y
+bas itu	the bus
+van itu	the van
+nilai T	value of T
+nilai v	value of v
+Memecut	Accelerates
+Pecutan	Acceleration
+Betul	True
+Salah	False
+Pegun	Stationary

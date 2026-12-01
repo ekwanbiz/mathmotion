@@ -1,0 +1,3 @@
+{ t: 'jam', d: 'km', v: 'km/j', tl: 'Masa (jam)', dl: 'Jarak (km)' }	{ t: 'h', d: 'km', v: 'km/h', tl: 'Time (h)', dl: 'Distance (km)' }
+{ t: 'minit', d: 'km', v: 'km/j', tl: 'Masa (minit)', dl: 'Jarak (km)' }	{ t: 'min', d: 'km', v: 'km/h', tl: 'Time (min)', dl: 'Distance (km)' }
+Rujuk graf laju-masa di bawah. ${N} berkata ${ggLc(o[0])} ${claim === 'pegun' ? 'pegun' : 'mengalami ' + claim} dari ${ta} s hingga ${tb} s. Adakah ${N} betul?	Refer to the speed-time graph below. ${N} says ${ggLc(o[0])} ${claim === 'pegun' ? 'is stationary' : 'experiences ' + ({ pecutan: 'acceleration', nyahpecutan: 'deceleration' })[claim]} from ${ta} s to ${tb} s. Is ${N} correct?
