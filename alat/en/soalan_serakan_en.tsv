@@ -1,0 +1,483 @@
+Plot titik di bawah menunjukkan bilangan buku yang dibaca oleh murid Kumpulan P dan Kumpulan Q. (a) Hitung julat setiap kumpulan. (b) Seorang murid baharu menyertai Kumpulan P dan julat Kumpulan P menjadi sama dengan julat Kumpulan Q. Murid itu membaca lebih banyak buku daripada semua murid lain dalam Kumpulan P. Berapakah bilangan buku yang dibacanya?	The dot plots below show the number of books read by the pupils of Group P and Group Q. (a) Calculate the range of each group. (b) A new pupil joins Group P and the range of Group P becomes equal to the range of Group Q. The pupil reads more books than all the other pupils in Group P. How many books did the pupil read?
+Masa, dalam saat, 7 orang peserta menyelesaikan suatu teka-teki ialah ${skL(D)}. Seorang peserta lagi mengambil masa ${X} saat. (a) Hitung julat dan julat antara kuartil bagi 7 orang peserta. (b) Hitung julat dan julat antara kuartil bagi 8 orang peserta. (c) Sukatan manakah lebih sesuai untuk mewakili serakan data 8 orang peserta? Beri sebab.	The times, in seconds, taken by 7 participants to solve a puzzle are ${skL(D)}. Another participant takes ${X} seconds. (a) Calculate the range and interquartile range for the 7 participants. (b) Calculate the range and interquartile range for the 8 participants. (c) Which measure is more suitable to represent the dispersion of the data of the 8 participants? Give a reason.
+Plot kotak di bawah menunjukkan markah ujian Kelas A dan Kelas B. (a) Hitung julat dan julat antara kuartil bagi setiap kelas. (b) Kelas manakah lebih terserak jika dinilai menggunakan julat? Menggunakan julat antara kuartil? (c) Sukatan manakah lebih baik untuk membanding serakan jika terdapat pencilan? Terangkan.	The box plots below show the test marks of Class A and Class B. (a) Calculate the range and interquartile range of each class. (b) Which class is more dispersed if judged using the range? Using the interquartile range? (c) Which measure is better for comparing dispersion if there are outliers? Explain.
+Plot titik di bawah menunjukkan skor 10 orang pemain Pasukan A dan 10 orang pemain Pasukan B. (a) Tunjukkan bahawa kedua-dua pasukan mempunyai julat yang sama. (b) Adakah julat sahaja cukup untuk membanding serakan? Gunakan julat antara kuartil untuk menentukan pasukan yang skornya lebih tertumpu.	The dot plots below show the scores of 10 players of Team A and 10 players of Team B. (a) Show that both teams have the same range. (b) Is the range alone enough to compare the dispersion? Use the interquartile range to determine the team whose scores are more concentrated.
+Data berikut menunjukkan markah 9 orang murid: ${skL(s.slice(0, 8))} dan ${st0}x, dengan ${st0}x ialah nombor dua digit yang mempunyai digit puluh ${st0} dan digit sa x. Diberi julat data ialah ${J} dan ${st0}x ialah markah tertinggi. (a) Cari nilai x. (b) Bina plot batang-dan-daun bagi data itu.	The following data show the marks of 9 pupils: ${skL(s.slice(0, 8))} and ${st0}x, where ${st0}x is a two-digit number with tens digit ${st0} and units digit x. Given the range of the data is ${J} and ${st0}x is the highest mark. (a) Find the value of x. (b) Construct a stem-and-leaf plot for the data.
+Masa, dalam saat, bagi 5 larian Atlet P ialah ${skL(A)} dan bagi Atlet Q ialah ${skL(B)}. (a) Hitung min dan sisihan piawai masa setiap atlet. (b) Masa yang lebih singkat adalah lebih baik. Atlet manakah patut dipilih? Wajarkan jawapan anda menggunakan min dan sisihan piawai.	The times, in seconds, of 5 runs of Athlete P are ${skL(A)} and of Athlete Q are ${skL(B)}. (a) Calculate the mean and standard deviation of the times of each athlete. (b) A shorter time is better. Which athlete should be chosen? Justify your answer using the mean and standard deviation.
+Panjang beberapa batang kayu mempunyai julat ${J} cm, julat antara kuartil ${Q} cm dan sisihan piawai ${s} cm. Setiap batang dipotong kepada ${k} bahagian yang sama panjang. Cari julat, julat antara kuartil, sisihan piawai dan varians bagi panjang satu bahagian.	The lengths of some sticks have a range of ${J} cm, an interquartile range of ${Q} cm and a standard deviation of ${s} cm. Each stick is cut into ${k} equal parts. Find the range, interquartile range, standard deviation and variance of the length of one part.
+Kumpulan A terdiri daripada ${nA} orang murid dengan min skor ${mA} dan varians ${vA}. Kumpulan B terdiri daripada ${nB} orang murid dengan min skor ${mB} dan varians ${vB}. Hitung min dan sisihan piawai skor bagi gabungan kedua-dua kumpulan.	Group A consists of ${nA} pupils with a mean score of ${mA} and a variance of ${vA}. Group B consists of ${nB} pupils with a mean score of ${mB} and a variance of ${vB}. Calculate the mean and standard deviation of the scores of the combined groups.
+(a) A: julat ${jA}, JAK ${qA}; B: julat ${jB}, JAK ${qB} (b) Julat: Kelas ${jA > jB ? 'A' : 'B'}; JAK: Kelas ${qA > qB ? 'A' : 'B'} (c) Julat antara kuartil, kerana tidak dipengaruhi nilai minimum atau maksimum yang mungkin pencilan.	(a) A: range ${jA}, IQR ${qA}; B: range ${jB}, IQR ${qB} (b) Range: Class ${jA > jB ? 'A' : 'B'}; IQR: Class ${qA > qB ? 'A' : 'B'} (c) The interquartile range, because it is not affected by the minimum or maximum values that may be outliers.
+Jisim beberapa bungkusan mempunyai julat ${J} kg, julat antara kuartil ${Q} kg dan sisihan piawai ${s} kg. Setiap bungkusan digandakan ${k} kali jisimnya. Cari julat, julat antara kuartil, sisihan piawai dan varians yang baharu.	The masses of some parcels have a range of ${J} kg, an interquartile range of ${Q} kg and a standard deviation of ${s} kg. The mass of each parcel is multiplied ${k} times. Find the new range, interquartile range, standard deviation and variance.
+Markah suatu kuiz mempunyai min ${m}, julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Guru menambah ${k} markah bonus kepada setiap murid. Cari min, julat, julat antara kuartil dan sisihan piawai yang baharu.	The marks of a quiz have a mean of ${m}, a range of ${J}, an interquartile range of ${Q} and a standard deviation of ${s}. The teacher adds ${k} bonus marks to every pupil. Find the new mean, range, interquartile range and standard deviation.
+Masa larian sekumpulan murid mempunyai min ${m} minit, julat ${J} minit, julat antara kuartil ${Q} minit dan sisihan piawai ${s} minit. Selepas latihan, masa setiap murid berkurang ${k} minit. Cari nilai-nilai baharu itu.	The running times of a group of pupils have a mean of ${m} minutes, a range of ${J} minutes, an interquartile range of ${Q} minutes and a standard deviation of ${s} minutes. After training, the time of every pupil decreases by ${k} minutes. Find the new values.
+(a) P: min = ${skN(skMean(A))} s, σ = ${skSdT(skVar(A))} s; Q: min = ${skN(skMean(B))} s, σ = ${skSdT(skVar(B))} s (b) Atlet P, kerana min masanya lebih singkat dan sisihan piawainya lebih kecil (lebih konsisten).	(a) P: mean = ${skN(skMean(A))} s, σ = ${skSdT(skVar(A))} s; Q: mean = ${skN(skMean(B))} s, σ = ${skSdT(skVar(B))} s (b) Athlete P, because the mean time is shorter and the standard deviation is smaller (more consistent).
+Bagi ${n} nombor, Σx = ${SX} dan Σx² = ${SX2}. (a) Hitung min dan varians. (b) Nombor ${y} ditambah ke dalam set itu. Hitung min dan varians yang baharu. (c) Adakah set data baharu lebih terserak? Terangkan.	For ${n} numbers, Σx = ${SX} and Σx² = ${SX2}. (a) Calculate the mean and variance. (b) The number ${y} is added to the set. Calculate the new mean and variance. (c) Is the new data set more dispersed? Explain.
+Suatu set ${n1} data mempunyai min ${m1} dan sisihan piawai ${s1}. Setiap data didarab ${a}, kemudian ditambah ${b}. (a) Cari min dan sisihan piawai set data baharu. (b) Hitung Σx² bagi set data baharu.	A set of ${n1} data has a mean of ${m1} and a standard deviation of ${s1}. Each data is multiplied by ${a}, then ${b} is added. (a) Find the mean and standard deviation of the new data set. (b) Calculate Σx² of the new data set.
+${vcap(nm)} ${la}: ${LA}<br>${vcap(nm)} ${lb}: ${LB}<br>Hitung min dan sisihan piawai bagi setiap set. Siapakah yang patut dipilih untuk mewakili sekolah jika jurulatih mahukan peserta yang konsisten?	${vcap(nm)} of ${la}: ${LA}<br>${vcap(nm)} of ${lb}: ${LB}<br>Calculate the mean and standard deviation of each set. Who should be chosen to represent the school if the coach wants a consistent participant?
+Masa, dalam minit, beberapa orang murid menyiapkan tugasan ialah ${L}. Seorang murid lagi mengambil masa ${X} minit. Bandingkan julat dan julat antara kuartil sebelum dan selepas data ${X} ditambah.	The times, in minutes, taken by some pupils to complete an assignment are ${L}. Another pupil takes ${X} minutes. Compare the range and the interquartile range before and after the data ${X} is added.
+Suatu set data mempunyai min ${m}, julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. Cari min, julat, julat antara kuartil dan sisihan piawai yang baharu.	A data set has a mean of ${m}, a range of ${J}, an interquartile range of ${Q} and a standard deviation of ${s}. Each value ${opTxt}. Find the new mean, range, interquartile range and standard deviation.
+(a) Julat = ${skJul(D)}, JAK = ${skN(skJak(D))} (b) Julat = ${skJul(D2)}, JAK = ${skN(skJak(D2))} (c) Julat antara kuartil, kerana ${X} ialah pencilan yang menjejaskan julat dengan banyak.	(a) Range = ${skJul(D)}, IQR = ${skN(skJak(D))} (b) Range = ${skJul(D2)}, IQR = ${skN(skJak(D2))} (c) The interquartile range, because ${X} is an outlier that affects the range greatly.
+Min dan varians bagi ${n2} nombor masing-masing ialah ${m2} dan ${v2}. (a) Cari Σx dan Σx². (b) Nombor ${y} dikeluarkan daripada set itu. Hitung min dan varians bagi nombor yang tinggal.	The mean and variance of ${n2} numbers are ${m2} and ${v2} respectively. (a) Find Σx and Σx². (b) The number ${y} is removed from the set. Calculate the mean and variance of the remaining numbers.
+Median ${la} = ${A[2]}, median ${lb} = ${B[2]}; JAK ${la} = ${A[3] - A[1]}, JAK ${lb} = ${B[3] - B[1]}. ${hiM} mempunyai median lebih tinggi; ${lessQ} lebih konsisten (JAK lebih kecil).	Median of ${la} = ${A[2]}, median of ${lb} = ${B[2]}; IQR of ${la} = ${A[3] - A[1]}, IQR of ${lb} = ${B[3] - B[1]}. ${hiM} has a higher median; ${lessQ} is more consistent (smaller IQR).
+Data berikut telah disusun mengikut tertib menaik: ${shown}. Diberi julat antara kuartil ialah ${skN(f1[3] - f1[1])}. (a) Cari nilai x. (b) Nyatakan lima nilai untuk membina plot kotak.	The following data have been arranged in ascending order: ${shown}. Given the interquartile range is ${skN(f1[3] - f1[1])}. (a) Find the value of x. (b) State the five values to construct a box plot.
+Suatu set data mempunyai julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. Cari julat, julat antara kuartil, sisihan piawai dan varians yang baharu.	A data set has a range of ${J}, an interquartile range of ${Q} and a standard deviation of ${s}. Each value ${opTxt}. Find the new range, interquartile range, standard deviation and variance.
+Suatu set data mempunyai min ${m}, julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. ${N} berkata semua nilai itu turut berubah. Adakah ${N} betul?	A data set has a mean of ${m}, a range of ${J}, an interquartile range of ${Q} and a standard deviation of ${s}. Each value ${opTxt}. ${N} says all these values also change. Is ${N} correct?
+Markah suatu ujian mempunyai min ${m} dan sisihan piawai ${s}. Untuk penskalaan, setiap markah didarab ${a} dan ditambah ${b}. Tentukan min, sisihan piawai dan varians yang baharu.	The marks of a test have a mean of ${m} and a standard deviation of ${s}. For scaling, each mark is multiplied by ${a} and ${b} is added. Determine the new mean, standard deviation and variance.
+Plot batang-dan-daun di bawah menunjukkan jisim, dalam kg, 15 orang murid. (a) Cari ${SKQ1}, median dan ${SKQ3}. (b) Bina plot kotak bagi data itu. (c) Hitung julat antara kuartil.	The stem-and-leaf plot below shows the masses, in kg, of 15 pupils. (a) Find ${SKQ1}, the median and ${SKQ3}. (b) Construct a box plot for the data. (c) Calculate the interquartile range.
+Julat = ${J}, julat antara kuartil = ${Q} dan sisihan piawai = ${s}. Jika setiap data ${opTxt}, tentukan julat, julat antara kuartil, sisihan piawai dan varians yang baharu.	Range = ${J}, interquartile range = ${Q} and standard deviation = ${s}. If each data ${opTxt}, determine the new range, interquartile range, standard deviation and variance.
+Suatu set data mempunyai julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. ${N} berkata varians baharu ialah ${wrong}. Adakah ${N} betul?	A data set has a range of ${J}, an interquartile range of ${Q} and a standard deviation of ${s}. Each value ${opTxt}. ${N} says the new variance is ${wrong}. Is ${N} correct?
+Min dan sisihan piawai suatu set data masing-masing ialah ${m} dan ${s}. Setiap nilai didarab ${a}, kemudian ditambah ${b}. Cari min, sisihan piawai dan varians yang baharu.	The mean and standard deviation of a data set are ${m} and ${s} respectively. Each value is multiplied by ${a}, then ${b} is added. Find the new mean, standard deviation and variance.
+${la}: min = ${skN(skMean(A))}, σ = ${skSdT(skVar(A))}; ${lb}: min = ${skN(skMean(B))}, σ = ${skSdT(skVar(B))}. ${less} lebih konsisten kerana sisihan piawai lebih kecil.	${la}: mean = ${skN(skMean(A))}, σ = ${skSdT(skVar(A))}; ${lb}: mean = ${skN(skMean(B))}, σ = ${skSdT(skVar(B))}. ${less} is more consistent because the standard deviation is smaller.
+Data berikut telah disusun mengikut tertib menaik: ${skL(full.slice(0, 5))}, x, ${s0[5]}. Diberi julat antara kuartil ialah ${J}, cari nilai x. Seterusnya, hitung julat.	The following data have been arranged in ascending order: ${skL(full.slice(0, 5))}, x, ${s0[5]}. Given the interquartile range is ${J}, find the value of x. Hence, calculate the range.
+Data: ${L}. Nilai ${X} ditambah ke dalam set data itu. Hitung julat dan julat antara kuartil sebelum dan selepas ${X} ditambah. Sukatan manakah lebih terjejas?	Data: ${L}. The value ${X} is added to the data set. Calculate the range and the interquartile range before and after ${X} is added. Which measure is more affected?
+Suatu set data mempunyai min ${m} dan sisihan piawai ${s}. Setiap data diubah kepada ${a}x + ${b}. Hitung min, sisihan piawai dan varians set data baharu.	A data set has a mean of ${m} and a standard deviation of ${s}. Each data is changed to ${a}x + ${b}. Calculate the mean, standard deviation and variance of the new data set.
+(a) Julat A = julat B = ${skJul(C1)} (b) Tidak cukup. JAK A = ${skN(skJak(C1))}, JAK B = ${skN(skJak(C2))}, maka skor Pasukan ${tA} lebih tertumpu.	(a) Range of A = range of B = ${skJul(C1)} (b) Not enough. IQR of A = ${skN(skJak(C1))}, IQR of B = ${skN(skJak(C2))}, so the scores of Team ${tA} are more concentrated.
+Data berikut ialah ${nm} ${la} dan ${lb} dalam 5 percubaan.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Data manakah kurang terserak? Tunjukkan pengiraan.	The following data are the ${nm} of ${la} and ${lb} in 5 trials.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Which data are less dispersed? Show the calculation.
+Minimum = ${skN(f[0])}, ${SKQ1} = ${skN(f[1])}, median = ${skN(f[2])}, ${SKQ3} = ${skN(f[3])}, maksimum = ${skN(f[4])}; JAK = ${skN(f[3] - f[1])}	Minimum = ${skN(f[0])}, ${SKQ1} = ${skN(f[1])}, median = ${skN(f[2])}, ${SKQ3} = ${skN(f[3])}, maximum = ${skN(f[4])}; IQR = ${skN(f[3] - f[1])}
+${N} berkata julat bagi data ${n} titik dalam plot di bawah ialah ${wrong}, iaitu bilangan titik pada lajur paling tinggi. Adakah ${N} betul?	${N} says the range of the ${n}-point data in the plot below is ${wrong}, that is the number of dots in the tallest column. Is ${N} correct?
+Plot batang-dan-daun berganda di bawah menunjukkan ${nm} ${la} dan ${lb}. Hitung julat setiap set data dan nyatakan set yang lebih konsisten.	The back-to-back stem-and-leaf plot below shows the ${nm} of ${la} and ${lb}. Calculate the range of each data set and state the more consistent set.
+Data berikut ialah ${nm} ${la} dan ${lb}.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Data manakah lebih terserak berdasarkan julat antara kuartil?	The following data are the ${nm} of ${la} and ${lb}.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Which data are more dispersed based on the interquartile range?
+Jadual kekerapan di bawah menunjukkan bilangan adik-beradik bagi ${n1} orang murid. Cari julat, ${SKQ1}, ${SKQ3} dan julat antara kuartil.	The frequency table below shows the number of siblings of ${n1} pupils. Find the range, ${SKQ1}, ${SKQ3} and the interquartile range.
+Dua plot kotak di bawah mewakili ${la} dan ${lb}. Nyatakan kumpulan yang mempunyai median lebih tinggi dan kumpulan yang kurang terserak.	The two box plots below represent ${la} and ${lb}. State the group that has a higher median and the group that is less dispersed.
+Data berikut ialah ${nm} ${la} dan ${lb}.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Bandingkan min dan sisihan piawai, kemudian buat kesimpulan.	The following data are the ${nm} of ${la} and ${lb}.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Compare the mean and standard deviation, then make a conclusion.
+Plot titik di bawah menunjukkan ${xl.toLowerCase()} bagi ${la} dan ${lb}. Hitung julat setiap set data. Set data manakah lebih terserak?	The dot plots below show the ${xl.toLowerCase()} of ${la} and ${lb}. Calculate the range of each data set. Which data set is more dispersed?
+${N} berkata julat antara kuartil bagi data dalam plot kotak di bawah ialah ${wrong}, iaitu panjang keseluruhan plot. Adakah ${N} betul?	${N} says the interquartile range of the data in the box plot below is ${wrong}, that is the overall length of the plot. Is ${N} correct?
+Kenal pasti pencilan dalam set data berikut. Sukatan serakan manakah, julat atau julat antara kuartil, lebih sesuai digunakan?<br>${L}	Identify the outlier in the following data set. Which measure of dispersion, the range or the interquartile range, is more suitable to be used?<br>${L}
+Set data ${L} ditambah satu pencilan, ${X}. Cari julat dan julat antara kuartil yang baharu dan nyatakan sukatan yang kurang terjejas.	An outlier, ${X}, is added to the data set ${L}. Find the new range and interquartile range and state the measure that is less affected.
+(a) Min = ${m}, varians = ${v} (b) Min = ${M}, varians = ${skN(V)} (c) ${V > v ? 'Ya, varians bertambah' : 'Tidak, varians berkurang'}	(a) Mean = ${m}, variance = ${v} (b) Mean = ${M}, variance = ${skN(V)} (c) ${V > v ? 'Yes, the variance increases' : 'No, the variance decreases'}
+Min = ${m}, julat = ${J}, julat antara kuartil = ${Q}, sisihan piawai = ${s}. Jika setiap data ${opTxt}, nyatakan nilai-nilai baharu.	Mean = ${m}, range = ${J}, interquartile range = ${Q}, standard deviation = ${s}. If each data ${opTxt}, state the new values.
+Plot kotak di bawah menunjukkan ${nm} ${la} dan ${lb}. Bandingkan median dan julat antara kuartil. Kumpulan manakah lebih konsisten?	The box plots below show the ${nm} of ${la} and ${lb}. Compare the medians and the interquartile ranges. Which group is more consistent?
+Sebelum: julat = ${skJul(d)}, JAK = ${skN(skJak(d))}. Selepas: julat = ${skJul(d2)}, JAK = ${skN(skJak(d2))}. Julat lebih terjejas.	Before: range = ${skJul(d)}, IQR = ${skN(skJak(d))}. After: range = ${skJul(d2)}, IQR = ${skN(skJak(d2))}. The range is more affected.
+(a) ${SKQ1} = ${skN(f[1])} kg, median = ${skN(f[2])} kg, ${SKQ3} = ${skN(f[3])} kg (b) plot kotak (c) JAK = ${skN(f[3] - f[1])} kg	(a) ${SKQ1} = ${skN(f[1])} kg, median = ${skN(f[2])} kg, ${SKQ3} = ${skN(f[3])} kg (b) box plot (c) IQR = ${skN(f[3] - f[1])} kg
+(b) Minimum = ${f[0]}, maksimum = ${f[4]}; lukis kotak dari ${skN(f[1])} hingga ${skN(f[3])} dengan garis median pada ${skN(f[2])}	(b) Minimum = ${f[0]}, maximum = ${f[4]}; draw a box from ${skN(f[1])} to ${skN(f[3])} with a median line at ${skN(f[2])}
+Plot di bawah membandingkan data ${la} (daun kiri) dengan ${lb} (daun kanan). Data manakah lebih terserak? Wajarkan jawapan anda.	The plot below compares the data of ${la} (left leaves) with ${lb} (right leaves). Which data are more dispersed? Justify your answer.
+${vcap(nm)} ${la}: ${LA}<br>${vcap(nm)} ${lb}: ${LB}<br>Hitung julat antara kuartil bagi setiap set. Set manakah lebih tertumpu?	${vcap(nm)} of ${la}: ${LA}<br>${vcap(nm)} of ${lb}: ${LB}<br>Calculate the interquartile range of each set. Which set is more concentrated?
+Julat = ${X} − ${Math.min(...D)} = ${skJul(D2)}; ${SKQ1} = ${skN(skQ1(D2))}, ${SKQ3} = ${skN(skQ3(D2))}, JAK = ${skN(skJak(D2))}	Range = ${X} − ${Math.min(...D)} = ${skJul(D2)}; ${SKQ1} = ${skN(skQ1(D2))}, ${SKQ3} = ${skN(skQ3(D2))}, IQR = ${skN(skJak(D2))}
+Julat = ${X} − ${Math.min(...d)} = ${skJul(d2)}, ${SKQ1} = ${skN(skQ1(d2))}, ${SKQ3} = ${skN(skQ3(d2))}, JAK = ${skN(skJak(d2))}	Range = ${X} − ${Math.min(...d)} = ${skJul(d2)}, ${SKQ1} = ${skN(skQ1(d2))}, ${SKQ3} = ${skN(skQ3(d2))}, IQR = ${skN(skJak(d2))}
+Julat = ${skJul(data)}, ${SKQ1} = ${skN(skQ1(data))}, ${SKQ3} = ${skN(skQ3(data))}, julat antara kuartil = ${skN(skJak(data))}	Range = ${skJul(data)}, ${SKQ1} = ${skN(skQ1(data))}, ${SKQ3} = ${skN(skQ3(data))}, interquartile range = ${skN(skJak(data))}
+Lukis kotak dari ${skN(f[1])} hingga ${skN(f[3])}, garis median pada ${skN(f[2])}, dan misai ke ${skN(f[0])} dan ${skN(f[4])}.	Draw a box from ${skN(f[1])} to ${skN(f[3])}, a median line at ${skN(f[2])}, and whiskers to ${skN(f[0])} and ${skN(f[4])}.
+${vcap(nm)} ${la}: ${LA}<br>${vcap(nm)} ${lb}: ${LB}<br>Hitung sisihan piawai bagi setiap set. Data manakah lebih konsisten?	${vcap(nm)} of ${la}: ${LA}<br>${vcap(nm)} of ${lb}: ${LB}<br>Calculate the standard deviation of each set. Which data are more consistent?
+Data berikut menunjukkan ${nm} sekumpulan ${who}.<br>${L}<br>Bina plot batang-dan-daun bagi data itu dan nyatakan julatnya.	The following data show the ${nm} of a group of ${who}.<br>${L}<br>Construct a stem-and-leaf plot for the data and state its range.
+Data bagi beberapa orang ${who} ditunjukkan dalam plot batang-dan-daun di bawah. Tentukan julat dan julat antara kuartil.	The data of several ${who} are shown in the stem-and-leaf plot below. Determine the range and the interquartile range.
+Hasil tambah ${n} nombor ialah ${sx} dan hasil tambah kuasa dua nombor-nombor itu ialah ${sx2}. Tentukan sisihan piawai.	The sum of ${n} numbers is ${sx} and the sum of the squares of the numbers is ${sx2}. Determine the standard deviation.
+Lima nilai plot kotak: minimum ${v[0]}, Q<sub>1</sub> ${v[1]}, median ${v[2]}, Q<sub>3</sub> ${v[3]}, maksimum ${v[4]}	Five values of the box plot: minimum ${v[0]}, Q<sub>1</sub> ${v[1]}, median ${v[2]}, Q<sub>3</sub> ${v[3]}, maximum ${v[4]}
+Minimum = ${skN(f[0])}, ${SKQ1} = ${skN(f[1])}, median = ${skN(f[2])}, ${SKQ3} = ${skN(f[3])}, maksimum = ${skN(f[4])}	Minimum = ${skN(f[0])}, ${SKQ1} = ${skN(f[1])}, median = ${skN(f[2])}, ${SKQ3} = ${skN(f[3])}, maximum = ${skN(f[4])}
+Julat ${la} = ${skJul(A)}${c.u}, julat ${lb} = ${skJul(B)}${c.u}. Data ${less} kurang terserak, maka lebih konsisten.	Range of ${la} = ${skJul(A)}${c.u}, range of ${lb} = ${skJul(B)}${c.u}. The data of ${less} are less dispersed, so they are more consistent.
+JAK ${la} = ${skN(skJak(A))}, JAK ${lb} = ${skN(skJak(B))}. Data ${less} lebih tertumpu; data ${more} lebih terserak.	IQR of ${la} = ${skN(skJak(A))}, IQR of ${lb} = ${skN(skJak(B))}. The data of ${less} are more concentrated; the data of ${more} are more dispersed.
+Julat = ${skN(f(S.J))}, julat antara kuartil = ${skN(f(S.Q))}, sisihan piawai = ${skN(sn)}, varians = ${skN(sn * sn)}	Range = ${skN(f(S.J))}, interquartile range = ${skN(f(S.Q))}, standard deviation = ${skN(sn)}, variance = ${skN(sn * sn)}
+Data lain terletak antara ${Math.min(...d)} dan ${Math.max(...d)}; ${X} jauh lebih besar, maka ${X} ialah pencilan.	The other data lie between ${Math.min(...d)} and ${Math.max(...d)}; ${X} is much larger, so ${X} is an outlier.
+Plot titik di bawah menunjukkan data bagi ${n} ${who}. Nyatakan nilai terbesar, nilai terkecil dan julat data itu.	The dot plot below shows the data for ${n} ${who}. State the largest value, the smallest value and the range of the data.
+Jadual kekerapan di bawah menunjukkan ${x.toLowerCase()} bagi sekumpulan murid. Hitung varians dan sisihan piawai.	The frequency table below shows the ${x.toLowerCase()} of a group of pupils. Calculate the variance and standard deviation.
+Kekunci: ${Math.min(...ks)} | ${st[Math.min(...ks)][0]} bermaksud ${Math.min(...ks) * 10 + st[Math.min(...ks)][0]}	Key: ${Math.min(...ks)} | ${st[Math.min(...ks)][0]} means ${Math.min(...ks) * 10 + st[Math.min(...ks)][0]}
+Setiap ● dalam plot titik di bawah mewakili satu ${who}. Terdapat ${n} ${who} semuanya. Berapakah julat data itu?	Each ● in the dot plot below represents one data value. There are ${n} data values in all. What is the range of the data?
+Set data ${L} mengandungi satu pencilan. Nyatakan pencilan itu dan terangkan sukatan serakan yang patut dipilih.	The data set ${L} contains an outlier. State the outlier and explain the measure of dispersion that should be chosen.
+Julat ${la} = ${skJul(A)}, julat ${lb} = ${skJul(B)}. Data ${more} lebih terserak; data ${less} lebih tertumpu.	Range of ${la} = ${skJul(A)}, range of ${lb} = ${skJul(B)}. The data of ${more} are more dispersed; the data of ${less} are more concentrated.
+${N} berkata julat bagi data ${L} ialah ${wrong}, iaitu nilai terakhir tolak nilai pertama. Adakah ${N} betul?	${N} says the range of the data ${L} is ${wrong}, that is the last value minus the first value. Is ${N} correct?
+Suatu set ${n} data mempunyai min ${m} dan sisihan piawai ${s}. Hitung hasil tambah kuasa dua data itu, Σx².	A set of ${n} data has a mean of ${m} and a standard deviation of ${s}. Calculate the sum of the squares of the data, Σx².
+Seramai ${N} orang ${who} terlibat. Berdasarkan plot kotak di bawah, berapakah bilangan ${who} yang ${what}?	A total of ${N} ${who} are involved. Based on the box plot below, how many ${who} ${what}?
+Julat berubah sebanyak ${skJul(d2) - skJul(d)}, JAK berubah sebanyak ${skN(Math.abs(skJak(d2) - skJak(d)))}.	The range changes by ${skJul(d2) - skJul(d)}, the IQR changes by ${skN(Math.abs(skJak(d2) - skJak(d)))}.
+Dengan menggunakan ${SKV} = ${fr(`Σfx²`, `Σf`)} − ${SKXB}², hitung varians bagi data dalam jadual di bawah.	By using ${SKV} = ${fr(`Σfx²`, `Σf`)} − ${SKXB}², calculate the variance of the data in the table below.
+Σfx = ${xs.map((t, i) => `${t}(${fs[i]})`).join(' + ')} = ${sfx}, ${SKXB} = ${fr(`${sfx}`, `${sf}`)} = ${m}	Σfx = ${xs.map((t, i) => `${t}(${fs[i]})`).join(' + ')} = ${sfx}, ${SKXB} = ${fr(`${sfx}`, `${sf}`)} = ${m}
+${N} tidak mengkuasaduakan beza (x − ${SKXB}). Varians ialah purata kuasa dua beza setiap data dengan min.	${N} did not square the differences (x − ${SKXB}). The variance is the mean of the squares of the differences between each data and the mean.
+Plot batang-dan-daun di bawah menunjukkan ${nm} sekumpulan ${who}. Hitung julat dan julat antara kuartil.	The stem-and-leaf plot below shows the ${nm} of a group of ${who}. Calculate the range and the interquartile range.
+Plot kotak di bawah mewakili data bagi beberapa ${who}. Tentukan julat dan julat antara kuartil data itu.	The box plot below represents the data of several ${who}. Determine the range and the interquartile range of the data.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Nyatakan lima nilai yang diperlukan untuk membina plot kotak.	The following data show ${ctx}.<br>${L}<br>State the five values needed to construct a box plot.
+Lukis garis nombor dari ${Math.min(...d)} hingga ${Math.max(...d)} dan tandakan satu ● bagi setiap data.	Draw a number line from ${Math.min(...d)} to ${Math.max(...d)} and mark one ● for each data.
+Julat antara kuartil tidak menggunakan nilai terbesar dan terkecil, jadi kurang terjejas oleh pencilan.	The interquartile range does not use the largest and smallest values, so it is less affected by outliers.
+Berdasarkan plot batang-dan-daun di bawah (${n} data), cari ${SKQ1}, ${SKQ3} dan julat antara kuartil.	Based on the stem-and-leaf plot below (${n} data), find ${SKQ1}, ${SKQ3} and the interquartile range.
+Julat hanya menggunakan dua nilai. JAK yang lebih kecil menunjukkan 50% data di tengah lebih tertumpu.	The range only uses two values. A smaller IQR shows that the middle 50% of the data are more concentrated.
+σ ${la} = ${skSdT(skVar(A))}, σ ${lb} = ${skSdT(skVar(B))}. ${less} lebih konsisten (kurang terserak).	σ of ${la} = ${skSdT(skVar(A))}, σ of ${lb} = ${skSdT(skVar(B))}. ${less} is more consistent (less dispersed).
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Nyatakan pencilan dan sukatan serakan yang paling sesuai.	The following data show ${ctx}.<br>${L}<br>State the outlier and the most suitable measure of dispersion.
+(c) Julat berubah ${skJul(D)} → ${skJul(D2)}, JAK hanya berubah ${skN(skJak(D))} → ${skN(skJak(D2))}.	(c) The range changes ${skJul(D)} → ${skJul(D2)}, the IQR only changes ${skN(skJak(D))} → ${skN(skJak(D2))}.
+Plot kotak di bawah menunjukkan data bagi ${N} orang ${who}. Anggarkan bilangan ${who} yang ${what}.	The box plot below shows the data of ${N} ${who}. Estimate the number of ${who} who ${what}.
+Julat ${less} lebih kecil → data ${less} lebih tertumpu dan konsisten; data ${more} lebih terserak.	The range of ${less} is smaller → the data of ${less} are more concentrated and consistent; the data of ${more} are more dispersed.
+${SKQ1} = ${skN(skQ1(d))}, ${SKQ3} = ${skN(skQ3(d))}, julat antara kuartil = ${skN(skJak(d))}${c.u}	${SKQ1} = ${skN(skQ1(d))}, ${SKQ3} = ${skN(skQ3(d))}, interquartile range = ${skN(skJak(d))}${c.u}
+JAK = ${skN(skQ3(all))} − ${skN(skQ1(all))} = ${skN(skJak(all))} (tidak menggunakan nilai ekstrem)	IQR = ${skN(skQ3(all))} − ${skN(skQ1(all))} = ${skN(skJak(all))} (does not use extreme values)
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Lukis plot titik bagi data itu dan nyatakan julatnya.	The following data show ${ctx}.<br>${L}<br>Draw a dot plot for the data and state its range.
+Julat = ${skJul(D)}; ${SKQ1} = ${skN(skQ1(D))}, ${SKQ3} = ${skN(skQ3(D))}, JAK = ${skN(skJak(D))}	Range = ${skJul(D)}; ${SKQ1} = ${skN(skQ1(D))}, ${SKQ3} = ${skN(skQ3(D))}, IQR = ${skN(skJak(D))}
+Julat = ${skJul(d)}, ${SKQ1} = ${skN(skQ1(d))}, ${SKQ3} = ${skN(skQ3(d))}, JAK = ${skN(skJak(d))}	Range = ${skJul(d)}, ${SKQ1} = ${skN(skQ1(d))}, ${SKQ3} = ${skN(skQ3(d))}, IQR = ${skN(skJak(d))}
+Sisihan piawai = ${s}. Setiap nilai ${add ? 'ditambah' : 'ditolak'} ${k}. Sisihan piawai baharu?	Standard deviation = ${s}. Each value is ${add ? 'increased' : 'decreased'} by ${k}. New standard deviation?
+Plot kotak di bawah menunjukkan ${nm} sekumpulan ${who}. Hitung julat dan julat antara kuartil.	The box plot below shows the ${nm} of a group of ${who}. Calculate the range and the interquartile range.
+Dengan menggunakan min dan sisihan piawai, bandingkan prestasi ${la} (${LA}) dan ${lb} (${LB}).	By using the mean and standard deviation, compare the performance of ${la} (${LA}) and ${lb} (${LB}).
+Setiap bahagian mengandungi kira-kira 25% data; bahagian panjang bermakna data lebih terserak.	Each part contains about 25% of the data; a long part means the data are more dispersed.
+Dengan menggunakan rumus ${SKV} = ${fr(`Σx²`, `N`)} − ${SKXB}², cari sisihan piawai bagi ${L}.	By using the formula ${SKV} = ${fr(`Σx²`, `N`)} − ${SKXB}², find the standard deviation of ${L}.
+Bagi suatu set ${n} data, Σx = ${sx} dan Σx² = ${sx2}. Hitung min, varians dan sisihan piawai.	For a set of ${n} data, Σx = ${sx} and Σx² = ${sx2}. Calculate the mean, variance and standard deviation.
+Tentukan nilai minimum, ${SKQ1}, median, ${SKQ3} dan nilai maksimum bagi data berikut.<br>${L}	Determine the minimum value, ${SKQ1}, the median, ${SKQ3} and the maximum value of the following data.<br>${L}
+Panjang keseluruhan ialah julat. Julat antara kuartil ialah panjang kotak, ${SKQ3} − ${SKQ1}.	The overall length is the range. The interquartile range is the length of the box, ${SKQ3} − ${SKQ1}.
+Min bagi set data ${Lx} ialah ${m}. (a) Cari nilai x. (b) Hitung sisihan piawai set data itu.	The mean of the data set ${Lx} is ${m}. (a) Find the value of x. (b) Calculate the standard deviation of the data set.
+Unit varians ialah kuasa dua unit data. Sisihan piawai mempunyai unit yang sama dengan data.	The unit of variance is the square of the unit of the data. The standard deviation has the same unit as the data.
+Berdasarkan plot batang-dan-daun berganda di bawah, bandingkan serakan data ${la} dan ${lb}.	Based on the back-to-back stem-and-leaf plot below, compare the dispersion of the data of ${la} and ${lb}.
+Set data ${Lx} mempunyai julat ${J}. Jika x lebih besar daripada semua nilai lain, hitung x.	The data set ${Lx} has a range of ${J}. If x is greater than all the other values, calculate x.
+Bandingkan serakan data ${la} dan ${lb} dalam plot titik di bawah dengan menggunakan julat.	Compare the dispersion of the data of ${la} and ${lb} in the dot plots below by using the range.
+Berdasarkan plot titik di bawah, data manakah lebih tertumpu, ${la} atau ${lb}? Beri sebab.	Based on the dot plots below, which data are more concentrated, ${la} or ${lb}? Give a reason.
+Diberi N = ${n}, Σx = ${sx} dan Σx² = ${sx2}. Cari varians dan sisihan piawai set data itu.	Given N = ${n}, Σx = ${sx} and Σx² = ${sx2}. Find the variance and standard deviation of the data set.
+Dengan menggunakan sisihan piawai, bandingkan serakan data ${la} (${LA}) dan ${lb} (${LB}).	By using the standard deviation, compare the dispersion of the data of ${la} (${LA}) and ${lb} (${LB}).
+Min dan sisihan piawai bagi ${n} nombor masing-masing ialah ${m} dan ${s}. Cari Σx dan Σx².	The mean and standard deviation of ${n} numbers are ${m} and ${s} respectively. Find Σx and Σx².
+Nilai terbesar = ${Math.max(...d)}, nilai terkecil = ${Math.min(...d)}, julat = ${skJul(d)}	Largest value = ${Math.max(...d)}, smallest value = ${Math.min(...d)}, range = ${skJul(d)}
+Q<sub>1</sub> = ${v[1]}, Q<sub>3</sub> = ${v[3]} → JAK = ${v[3]} − ${v[1]} = ${v[3] - v[1]}	Q<sub>1</sub> = ${v[1]}, Q<sub>3</sub> = ${v[3]} → IQR = ${v[3]} − ${v[1]} = ${v[3] - v[1]}
+${N} mengira julat antara kuartil bagi data ${L} dan mendapat ${wrong}. Adakah ${N} betul?	${N} calculates the interquartile range of the data ${L} and gets ${wrong}. Is ${N} correct?
+(b) Σx baharu = ${SXa} − ${y} = ${SXa - y}, Σx² baharu = ${SX2a} − ${y}² = ${SX2a - y * y}	(b) New Σx = ${SXa} − ${y} = ${SXa - y}, new Σx² = ${SX2a} − ${y}² = ${SX2a - y * y}
+Nilai yang sama dengan min menjadikan data lebih tertumpu, jadi sisihan piawai berkurang.	A value equal to the mean makes the data more concentrated, so the standard deviation decreases.
+Bandingkan serakan data ${la} (${LA}) dan ${lb} (${LB}) menggunakan julat antara kuartil.	Compare the dispersion of the data of ${la} (${LA}) and ${lb} (${LB}) using the interquartile range.
+${la}: median = ${A[2]}, JAK = ${A[3]} − ${A[1]} = ${A[3] - A[1]}, julat = ${A[4] - A[0]}	${la}: median = ${A[2]}, IQR = ${A[3]} − ${A[1]} = ${A[3] - A[1]}, range = ${A[4] - A[0]}
+${lb}: median = ${B[2]}, JAK = ${B[3]} − ${B[1]} = ${B[3] - B[1]}, julat = ${B[4] - B[0]}	${lb}: median = ${B[2]}, IQR = ${B[3]} − ${B[1]} = ${B[3] - B[1]}, range = ${B[4] - B[0]}
+Kekunci dalam plot batang-dan-daun menerangkan nilai yang diwakili oleh batang dan daun.	The key in a stem-and-leaf plot explains the value represented by the stem and the leaf.
+Dengan menggunakan rumus ${SKV} = ${fr(`Σ(x − ${SKXB})²`, `N`)}, cari varians bagi ${L}.	By using the formula ${SKV} = ${fr(`Σ(x − ${SKXB})²`, `N`)}, find the variance of ${L}.
+Plot kotak di bawah mewakili ${N} orang ${who}. Kira-kira berapa orang ${who} ${what}?	The box plot below represents ${N} ${who}. About how many ${who} ${what}?
+(b) A: ${SKQ1} = ${skN(skQ1(C1))}, ${SKQ3} = ${skN(skQ3(C1))}, JAK = ${skN(skJak(C1))}	(b) A: ${SKQ1} = ${skN(skQ1(C1))}, ${SKQ3} = ${skN(skQ3(C1))}, IQR = ${skN(skJak(C1))}
+(b) Dua sukatan memberi kesimpulan berbeza kerana julat bergantung pada nilai ekstrem.	(b) The two measures give different conclusions because the range depends on extreme values.
+Julat = ${S.J}, julat antara kuartil = ${S.Q}, sisihan piawai = ${S.s} (tidak berubah)	Range = ${S.J}, interquartile range = ${S.Q}, standard deviation = ${S.s} (unchanged)
+Data yang kurang terserak (lebih tertumpu) menunjukkan prestasi yang lebih konsisten.	Data that are less dispersed (more concentrated) show a more consistent performance.
+Bahagian sebelum median ada ${(n1 - 1) / 2} data → ${SKQ1} = nilai ke-${(n1 + 1) / 4}	The part before the median has ${(n1 - 1) / 2} data → ${SKQ1} = ${(n1 + 1) / 4}th value
+(b) Minimum ${s[0]}, ${SKQ1} ${s[2]}, median ${s[5]}, ${SKQ3} ${x}, maksimum ${s[10]}	(b) Minimum ${s[0]}, ${SKQ1} ${s[2]}, median ${s[5]}, ${SKQ3} ${x}, maximum ${s[10]}
+Plot batang-dan-daun di bawah menunjukkan ${nm} sekumpulan ${who}. Nyatakan ${what}.	The stem-and-leaf plot below shows the ${nm} of a group of ${who}. State ${what}.
+Sisihan piawai ${less} lebih kecil, maka data ${less} lebih tertumpu di sekitar min.	The standard deviation of ${less} is smaller, so the data of ${less} are more concentrated around the mean.
+n = ${n}, median = (${skN(s[n / 2 - 1])} + ${skN(s[n / 2])}) ÷ 2 = ${skN(skMed(s))}	n = ${n}, median = (${skN(s[n / 2 - 1])} + ${skN(s[n / 2])}) ÷ 2 = ${skN(skMed(s))}
+Min = ${nm}, julat = ${S.J}, julat antara kuartil = ${S.Q}, sisihan piawai = ${S.s}	Mean = ${nm}, range = ${S.J}, interquartile range = ${S.Q}, standard deviation = ${S.s}
+Plot batang-dan-daun di bawah mewakili data beberapa orang ${who}. Apakah ${what}?	The stem-and-leaf plot below represents the data of several ${who}. What is ${what}?
+Wakilkan data berikut dengan plot batang-dan-daun. Kemudian, hitung julat.<br>${L}	Represent the following data with a stem-and-leaf plot. Then, calculate the range.<br>${L}
+Julat bagi set data ${Lx} ialah ${J}. Diberi x ialah nilai terbesar, cari nilai x.	The range of the data set ${Lx} is ${J}. Given x is the largest value, find the value of x.
+B: ${SKQ1} = ${skN(skQ1(C2))}, ${SKQ3} = ${skN(skQ3(C2))}, JAK = ${skN(skJak(C2))}	B: ${SKQ1} = ${skN(skQ1(C2))}, ${SKQ3} = ${skN(skQ3(C2))}, IQR = ${skN(skJak(C2))}
+Minimum = ${v[0]}, maksimum = ${v[4]} → julat = ${v[4]} − ${v[0]} = ${v[4] - v[0]}	Minimum = ${v[0]}, maximum = ${v[4]} → range = ${v[4]} − ${v[0]} = ${v[4] - v[0]}
+Min hampir sama. Sisihan piawai ${less} lebih kecil, maka ${less} lebih konsisten.	The means are almost the same. The standard deviation of ${less} is smaller, so ${less} is more consistent.
+Nilai ${X} ditambah ke dalam set data ini. Sukatan manakah paling kurang terjejas?	The value ${X} is added to this data set. Which measure is the least affected?
+Julat = ${X} − ${Math.min(...d)} = ${X - Math.min(...d)} (terjejas oleh pencilan)	Range = ${X} − ${Math.min(...d)} = ${X - Math.min(...d)} (affected by the outlier)
+Nilai terbesar = ${skN(Math.max(...d))}, nilai terkecil = ${skN(Math.min(...d))}	Largest value = ${skN(Math.max(...d))}, smallest value = ${skN(Math.min(...d))}
+Diberi julat bagi ${Lx} ialah ${J} dan x ialah nilai terkecil, tentukan nilai x.	Given the range of ${Lx} is ${J} and x is the smallest value, determine the value of x.
+Kekunci: ${ksA[0]} | ${stA[ksA[0]][0]} bermaksud ${ksA[0] * 10 + stA[ksA[0]][0]}	Key: ${ksA[0]} | ${stA[ksA[0]][0]} means ${ksA[0] * 10 + stA[ksA[0]][0]}
+Plot kotak dibina menggunakan nilai minimum, Q1, median, Q3 dan nilai maksimum.	A box plot is constructed using the minimum value, Q1, the median, Q3 and the maximum value.
+Lukis plot batang-dan-daun bagi data ${L}. Sertakan kekunci dan nyatakan julat.	Draw a stem-and-leaf plot for the data ${L}. Include a key and state the range.
+Cari min, varians dan sisihan piawai bagi data dalam jadual kekerapan di bawah.	Find the mean, variance and standard deviation of the data in the frequency table below.
+Kotak yang lebih pendek (JAK kecil) bermakna 50% data di tengah lebih tertumpu.	A shorter box (small IQR) means the middle 50% of the data are more concentrated.
+Julat = nilai terbesar − nilai terkecil, bukan nilai terakhir − nilai pertama.	Range = largest value − smallest value, not the last value − the first value.
+Wakilkan data berikut dengan plot kotak di atas garis nombor berskala.<br>${L}	Represent the following data with a box plot above a scaled number line.<br>${L}
+${N} berkata sisihan piawai bagi data ${L} ialah ${wrong}. Adakah ${N} betul?	${N} says the standard deviation of the data ${L} is ${wrong}. Is ${N} correct?
+Berdasarkan dua plot kotak di bawah, bandingkan serakan data ${la} dan ${lb}.	Based on the two box plots below, compare the dispersion of the data of ${la} and ${lb}.
+JAK ${less} lebih kecil, maka 50% data di tengah bagi ${less} lebih tertumpu.	The IQR of ${less} is smaller, so the middle 50% of the data of ${less} are more concentrated.
+Q<sub>1</sub> ialah tepi kiri kotak dan Q<sub>3</sub> ialah tepi kanan kotak.	Q<sub>1</sub> is the left edge of the box and Q<sub>3</sub> is the right edge of the box.
+(a) Min = ${M1}, sisihan piawai = ${S1} (b) Σx² = ${n1 * (S1 * S1 + M1 * M1)}	(a) Mean = ${M1}, standard deviation = ${S1} (b) Σx² = ${n1 * (S1 * S1 + M1 * M1)}
+Dua set data yang mempunyai min yang sama mesti mempunyai serakan yang sama.	Two data sets that have the same mean must have the same dispersion.
+Min yang sama tidak bermakna serakan sama; julat atau taburan boleh berbeza.	The same mean does not mean the same dispersion; the range or distribution can be different.
+Tentukan kuartil ${Q === SKQ1 ? 'pertama' : 'ketiga'}, ${Q}, bagi data: ${L}	Determine the ${Q === SKQ1 ? 'first' : 'third'} quartile, ${Q}, of the data: ${L}
+${N} menambah ${SKQ1} dan ${SKQ3}. Julat antara kuartil = ${SKQ3} − ${SKQ1}.	${N} added ${SKQ1} and ${SKQ3}. Interquartile range = ${SKQ3} − ${SKQ1}.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari varians dan sisihan piawai.	The following data show ${ctx}.<br>${L}<br>Find the variance and the standard deviation.
+Tambah atau tolak pemalar hanya mengubah min; sukatan serakan tidak berubah.	Adding or subtracting a constant only changes the mean; the measures of dispersion do not change.
+Separuh data di tengah terletak antara ${mid[0]} dan ${mid[mid.length - 1]}.	The middle half of the data lies between ${mid[0]} and ${mid[mid.length - 1]}.
+${SKQ1} = ${skN(skQ1(A))}, ${SKQ3} = ${skN(skQ3(A))}, JAK = ${skN(skJak(A))}	${SKQ1} = ${skN(skQ1(A))}, ${SKQ3} = ${skN(skQ3(A))}, IQR = ${skN(skJak(A))}
+${SKQ1} = ${skN(skQ1(B))}, ${SKQ3} = ${skN(skQ3(B))}, JAK = ${skN(skJak(B))}	${SKQ1} = ${skN(skQ1(B))}, ${SKQ3} = ${skN(skQ3(B))}, IQR = ${skN(skJak(B))}
+Kekunci: ${lo} | ${st[lo][0]} bermaksud ${lo * 10 + st[lo][0]}${unit || ''}	Key: ${lo} | ${st[lo][0]} means ${lo * 10 + st[lo][0]}${unit || ''}
+Julat menggunakan nilai terbesar atau terkecil, iaitu pencilan itu sendiri.	The range uses the largest or smallest value, that is the outlier itself.
+Sebelum membina plot kotak bagi data ${L}, cari lima nilai yang diperlukan.	Before constructing a box plot for the data ${L}, find the five values needed.
+Julat antara kuartil = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}	Interquartile range = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}
+Julat = ${skN(Math.max(...d))} − ${skN(Math.min(...d))} = ${skN(skJul(d))}	Range = ${skN(Math.max(...d))} − ${skN(Math.min(...d))} = ${skN(skJul(d))}
+Serakan menunjukkan sejauh mana nilai-nilai dalam suatu set data tersebar.	Dispersion shows how far the values in a data set are spread out.
+Plot kotak di bawah menunjukkan ${nm} sekumpulan ${who}. Nyatakan ${what}.	The box plot below shows the ${nm} of a group of ${who}. State ${what}.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Bina plot kotak bagi data itu.	The following data show ${ctx}.<br>${L}<br>Construct a box plot for the data.
+Julat hanya menggunakan nilai terbesar dan nilai terkecil dalam set data.	The range only uses the largest value and the smallest value in a data set.
+Plot kotak di bawah mewakili data bagi beberapa ${who}. Tentukan ${what}.	The box plot below represents the data of several ${who}. Determine ${what}.
+Julat = ${v[4] - v[0]}${c.u}, julat antara kuartil = ${v[3] - v[1]}${c.u}	Range = ${v[4] - v[0]}${c.u}, interquartile range = ${v[3] - v[1]}${c.u}
+${SKQ1} = nilai ke-4 = ${skN(f[1])}, ${SKQ3} = nilai ke-12 = ${skN(f[3])}	${SKQ1} = 4th value = ${skN(f[1])}, ${SKQ3} = 12th value = ${skN(f[3])}
+Min = ${a * m + b}, sisihan piawai = ${a * s}, varians = ${a * a * s * s}	Mean = ${a * m + b}, standard deviation = ${a * s}, variance = ${a * a * s * s}
+Kekunci: ${sa[ka][0]} | ${ka} | bermaksud ${ka * 10 + sa[ka][0]} (${la})	Key: ${sa[ka][0]} | ${ka} | means ${ka * 10 + sa[ka][0]} (${la})
+${N} mendapati varians bagi data ${L} ialah ${wrong}. Adakah ${N} betul?	${N} finds that the variance of the data ${L} is ${wrong}. Is ${N} correct?
+Julat = ${skJul(d)}${c.u}, julat antara kuartil = ${skN(skJak(d))}${c.u}	Range = ${skJul(d)}${c.u}, interquartile range = ${skN(skJak(d))}${c.u}
+Varians = ${skN(sn)}² = ${skN(sn * sn)} (atau ${S.s * S.s} ${sym} ${k}²)	Variance = ${skN(sn)}² = ${skN(sn * sn)} (or ${S.s * S.s} ${sym} ${k}²)
+Wakilkan data berikut dengan plot titik, kemudian hitung julat.<br>${L}	Represent the following data with a dot plot, then calculate the range.<br>${L}
+Menambah satu nilai yang sama dengan min akan menambah sisihan piawai.	Adding one value that is equal to the mean increases the standard deviation.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari julat antara kuartil.	The following data show ${ctx}.<br>${L}<br>Find the interquartile range.
+(a) Julat P = ${skJul(P)}, julat Q = ${skJul(Q)} (b) ${need} buah buku	(a) Range of P = ${skJul(P)}, range of Q = ${skJul(Q)} (b) ${need} books
+Bahagian plot kotak yang lebih panjang mengandungi lebih banyak data.	A longer part of a box plot contains more data.
+${wrong} ialah varians. Sisihan piawai ialah punca kuasa dua varians.	${wrong} is the variance. The standard deviation is the square root of the variance.
+Berdasarkan plot kotak di bawah, cari julat dan julat antara kuartil.	Based on the box plot below, find the range and the interquartile range.
+Plot titik membantu kita melihat nilai yang jauh daripada data lain.	A dot plot helps us see values that are far from the other data.
+Sisihan piawai yang kecil menunjukkan data tertumpu berhampiran min.	A small standard deviation shows the data are concentrated close to the mean.
+Jika semua nilai dalam set data adalah sama, sisihan piawai ialah 0.	If all the values in a data set are the same, the standard deviation is 0.
+Julat = ${Math.max(...data)} − ${Math.min(...data)} = ${skJul(data)}	Range = ${Math.max(...data)} − ${Math.min(...data)} = ${skJul(data)}
+(a) Σx = ${SXa}, Σx² = ${SX2a} (b) Min = ${M2}, varians = ${skN(V2)}	(a) Σx = ${SXa}, Σx² = ${SX2a} (b) Mean = ${M2}, variance = ${skN(V2)}
+Data yang lebih terserak menunjukkan prestasi yang lebih konsisten.	Data that are more dispersed show a more consistent performance.
+JAK = ${skN(skQ3(data))} − ${skN(skQ1(data))} = ${skN(skJak(data))}	IQR = ${skN(skQ3(data))} − ${skN(skQ1(data))} = ${skN(skJak(data))}
+Σfx² = ${xs.map((t, i) => `${t}²(${fs[i]})`).join(' + ')} = ${sfx2}	Σfx² = ${xs.map((t, i) => `${t}²(${fs[i]})`).join(' + ')} = ${sfx2}
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari varians data itu.	The following data show ${ctx}.<br>${L}<br>Find the variance of the data.
+Bagi ${n} data, min = ${m} dan varians = ${v}. Tentukan nilai Σx².	For ${n} data, mean = ${m} and variance = ${v}. Determine the value of Σx².
+Nilai terbesar = ${s[n - 1]}${c.u}, nilai terkecil = ${s[0]}${c.u}	Largest value = ${s[n - 1]}${c.u}, smallest value = ${s[0]}${c.u}
+Setiap nilai beralih sejauh ${k}, jarak antara data tidak berubah.	Each value shifts by ${k}, the distances between the data do not change.
+Set data yang mempunyai julat lebih kecil adalah kurang terserak.	A data set that has a smaller range is less dispersed.
+Plot kotak boleh digunakan untuk membanding serakan dua set data.	Box plots can be used to compare the dispersion of two data sets.
+Julat ialah nilai terbesar tolak nilai terkecil, bukan kekerapan.	The range is the largest value minus the smallest value, not the frequency.
+Julat ${la} = ${Math.max(...A)} − ${Math.min(...A)} = ${skJul(A)}	Range of ${la} = ${Math.max(...A)} − ${Math.min(...A)} = ${skJul(A)}
+Julat ${lb} = ${Math.max(...B)} − ${Math.min(...B)} = ${skJul(B)}	Range of ${lb} = ${Math.max(...B)} − ${Math.min(...B)} = ${skJul(B)}
+(a) Julat P = ${Math.max(...P)} − ${Math.min(...P)} = ${skJul(P)}	(a) Range of P = ${Math.max(...P)} − ${Math.min(...P)} = ${skJul(P)}
+Jika setiap nilai ditolak 2, julat antara kuartil tidak berubah.	If each value is decreased by 2, the interquartile range does not change.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari julat data itu.	The following data show ${ctx}.<br>${L}<br>Find the range of the data.
+Varians suatu set data ialah ${s * s}. Apakah sisihan piawainya?	The variance of a data set is ${s * s}. What is its standard deviation?
+| ${kb} | ${sb[kb][0]} bermaksud ${kb * 10 + sb[kb][0]} (${lb})	| ${kb} | ${sb[kb][0]} means ${kb * 10 + sb[kb][0]} (${lb})
+Bandingkan panjang kotak (JAK) dan panjang keseluruhan (julat).	Compare the length of the boxes (IQR) and the overall length (range).
+Susun data ${L} mengikut tertib menaik, kemudian nyatakan ${Q}.	Arrange the data ${L} in ascending order, then state ${Q}.
+Lukis plot kotak bagi data ${L}. Nyatakan julat antara kuartil.	Draw a box plot for the data ${L}. State the interquartile range.
+Julat = ${Math.max(...d)} − ${Math.min(...d)} = ${skJul(d)}${u}	Range = ${Math.max(...d)} − ${Math.min(...d)} = ${skJul(d)}${u}
+Varians = ${skN(skVar(d))}, sisihan piawai = ${skSdT(skVar(d))}	Variance = ${skN(skVar(d))}, standard deviation = ${skSdT(skVar(d))}
+Sisihan piawai = ${a} × ${s1} = ${S1} (tambah ${b} tiada kesan)	Standard deviation = ${a} × ${s1} = ${S1} (adding ${b} has no effect)
+Jika setiap nilai ditambah 5, sisihan piawai juga bertambah 5.	If each value is increased by 5, the standard deviation also increases by 5.
+Cari ${SKQ1}, ${SKQ3} dan julat antara kuartil bagi data ${L}.	Find ${SKQ1}, ${SKQ3} and the interquartile range of the data ${L}.
+Markah tertinggi = ${J} + ${s[0]} = ${J + s[0]}, maka x = ${x}	Highest mark = ${J} + ${s[0]} = ${J + s[0]}, so x = ${x}
+(c) JAK = ${skN(f[3])} − ${skN(f[1])} = ${skN(f[3] - f[1])} kg	(c) IQR = ${skN(f[3])} − ${skN(f[1])} = ${skN(f[3] - f[1])} kg
+bilangan buku yang dibaca oleh ${n} orang murid dalam sebulan	the number of books read by ${n} pupils in a month
+n = ${n}, median = nilai ke-${(n + 1) / 2} = ${skN(skMed(s))}	n = ${n}, median = ${(n + 1) / 2}th value = ${skN(skMed(s))}
+Jika setiap nilai dibahagi 2, sisihan piawai juga dibahagi 2.	If each value is divided by 2, the standard deviation is also divided by 2.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Julat Q = ${Math.max(...Q)} − ${Math.min(...Q)} = ${skJul(Q)}	Range of Q = ${Math.max(...Q)} − ${Math.min(...Q)} = ${skJul(Q)}
+Min = ${m}, varians = ${skN(v)}, sisihan piawai = ${skSdT(v)}	Mean = ${m}, variance = ${skN(v)}, standard deviation = ${skSdT(v)}
+Nilai minimum = ${v[0]}${c.u}, nilai maksimum = ${v[4]}${c.u}	Minimum value = ${v[0]}${c.u}, maximum value = ${v[4]}${c.u}
+Berdasarkan plot batang-dan-daun di bawah, tentukan ${what}.	Based on the stem-and-leaf plot below, determine ${what}.
+Nilai terbesar: batang terakhir, daun terakhir = ${s[n - 1]}	Largest value: last stem, last leaf = ${s[n - 1]}
+Julat ${more} lebih besar, maka data ${more} lebih terserak.	The range of ${more} is larger, so the data of ${more} are more dispersed.
+Varians ialah purata kuasa dua, jadi tidak mungkin negatif.	The variance is a mean of squares, so it cannot be negative.
+${SKQ1} = nilai ke-2 = ${full[1]}, ${SKQ3} = nilai ke-6 = x	${SKQ1} = 2nd value = ${full[1]}, ${SKQ3} = 6th value = x
+Nilai minimum = ${skN(f[0])}, nilai maksimum = ${skN(f[4])}	Minimum value = ${skN(f[0])}, maximum value = ${skN(f[4])}
+Jika setiap nilai didarab 3, varians menjadi 9 kali ganda.	If each value is multiplied by 3, the variance becomes 9 times as large.
+Berdasarkan plot titik di bawah (${n} data), hitung julat.	Based on the dot plot below (${n} data), calculate the range.
+Bina plot titik bagi data ${L}. Huraikan serakan data itu.	Construct a dot plot for the data ${L}. Describe the dispersion of the data.
+Data berikut menunjukkan ${ctx}.<br>${L}<br>Tentukan ${Q}.	The following data show ${ctx}.<br>${L}<br>Determine ${Q}.
+Hitung julat antara kuartil bagi set data berikut.<br>${L}	Calculate the interquartile range of the following data set.<br>${L}
+JAK = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}	IQR = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}
+Julat antara kuartil = ${S.Q} ${sym} ${k} = ${skN(f(S.Q))}	Interquartile range = ${S.Q} ${sym} ${k} = ${skN(f(S.Q))}
+Varians = ${v}. Setiap nilai didarab ${k}. Varians baharu?	Variance = ${v}. Each value is multiplied by ${k}. New variance?
+Serakan mengukur sejauh mana data tersebar atau tertumpu.	Dispersion measures how far the data are spread out or concentrated.
+Nilai terkecil = ${s[0]}${c.u}, julat = ${skJul(d)}${c.u}	Smallest value = ${s[0]}${c.u}, range = ${skJul(d)}${c.u}
+(a) x = ${x} (b) plot batang-dan-daun seperti jalan kerja	(a) x = ${x} (b) stem-and-leaf plot as in the working
+Min ${opTxt}: ${skN(S.m)} ${add ? '+' : '−'} ${k} = ${nm}	Mean ${opTxt}: ${skN(S.m)} ${add ? '+' : '−'} ${k} = ${nm}
+Pencilan = ${X}${c.u}. Julat antara kuartil lebih sesuai.	Outlier = ${X}${c.u}. The interquartile range is more suitable.
+Nilai baharu = ${skJul(Q)} + ${Math.min(...P)} = ${need}	New value = ${skJul(Q)} + ${Math.min(...P)} = ${need}
+${SKQ1} = nilai ke-3 = ${s[2]}, ${SKQ3} = nilai ke-9 = x	${SKQ1} = 3rd value = ${s[2]}, ${SKQ3} = 9th value = x
+masa, dalam minit, ${n} orang murid berjalan ke sekolah	the time, in minutes, taken by ${n} pupils to walk to school
+Batang = digit puluh, daun = digit sa (disusun menaik):	Stem = tens digit, leaf = units digit (arranged in ascending order):
+Sisihan piawai menggunakan semua nilai dalam set data.	The standard deviation uses all the values in a data set.
+Nilai terkecil: batang pertama, daun pertama = ${s[0]}	Smallest value: first stem, first leaf = ${s[0]}
+Nilai yang terpencil jelas kelihatan pada plot titik.	An isolated value is clearly seen on a dot plot.
+Panjang kotak mewakili julat antara kuartil, Q3 − Q1.	The length of the box represents the interquartile range, Q3 − Q1.
+Median = ${v[2]}${c.u}, Q<sub>3</sub> = ${v[3]}${c.u}	Median = ${v[2]}${c.u}, Q<sub>3</sub> = ${v[3]}${c.u}
+mencatat nilai antara ${v[1]}${c.u} dan ${v[3]}${c.u}	recorded a value between ${v[1]}${c.u} and ${v[3]}${c.u}
+Daun dalam plot batang-dan-daun tidak perlu disusun.	The leaves in a stem-and-leaf plot do not need to be arranged.
+Garis median sentiasa berada di tengah-tengah kotak.	The median line is always in the middle of the box.
+Hitung sisihan piawai bagi set data berikut.<br>${L}	Calculate the standard deviation of the following data set.<br>${L}
+Lukis garis nombor berskala dari ${lo} hingga ${hi}.	Draw a scaled number line from ${lo} to ${hi}.
+Jika setiap nilai ditambah 4, varians bertambah 16.	If each value is increased by 4, the variance increases by 16.
+Darab ${a}: sisihan piawai = ${a} × ${s} = ${a * s}	Multiply by ${a}: standard deviation = ${a} × ${s} = ${a * s}
+${N} orang ${c.who}: berapa orang melebihi ${v[3]}?	${N} ${c.who}: how many exceed ${v[3]}?
+Dalam plot titik, setiap titik mewakili satu data.	In a dot plot, each dot represents one data value.
+Julat antara kuartil terjejas teruk oleh pencilan.	The interquartile range is badly affected by outliers.
+Baca titik paling kiri dan paling kanan pada plot.	Read the leftmost and rightmost dots on the plot.
+(b) Nilai baharu − ${Math.min(...P)} = ${skJul(Q)}	(b) New value − ${Math.min(...P)} = ${skJul(Q)}
+Julat = ${s0[5]} − ${full[0]} = ${s0[5] - full[0]}	Range = ${s0[5]} − ${full[0]} = ${s0[5] - full[0]}
+x − ${s[2]} = ${skN(f1[3] - f1[1])}, maka x = ${x}	x − ${s[2]} = ${skN(f1[3] - f1[1])}, so x = ${x}
+suhu, dalam °C, di sebuah bandar selama ${n} hari	the temperature, in °C, in a town for ${n} days
+Julat yang kecil menunjukkan data lebih tertumpu.	A small range shows the data are more concentrated.
+Sisihan piawai berubah mengikut nisbah yang sama.	The standard deviation changes by the same ratio.
+Jika setiap nilai didarab 2, julat tidak berubah.	If each value is multiplied by 2, the range does not change.
+Julat = ${s[n - 1]} − ${s[0]} = ${skJul(d)}${c.u}	Range = ${s[n - 1]} − ${s[0]} = ${skJul(d)}${c.u}
+Setiap nilai digunakan untuk mengira Σ(x − x̄)².	Every value is used to calculate Σ(x − x̄)².
+Berdasarkan plot kotak di bawah, apakah ${what}?	Based on the box plot below, what is ${what}?
+Sisihan piawai = ${S.s} ${sym} ${k} = ${skN(sn)}	Standard deviation = ${S.s} ${sym} ${k} = ${skN(sn)}
+Pencilan memberi kesan yang besar kepada julat.	An outlier has a big effect on the range.
+Bilangan data = ${n}, julat = ${skJul(d)}${c.u}	Number of data = ${n}, range = ${skJul(d)}${c.u}
+Berdasarkan plot batang-dan-daun, apakah julat?	Based on the stem-and-leaf plot, what is the range?
+bilangan pelanggan sebuah kedai dalam ${n} jam	the number of customers at a shop in ${n} hours
+Setiap ● ditanda di atas nilai bagi satu data.	Each ● is marked above the value of one data.
+Panjang kotak dalam plot kotak mewakili julat.	The length of the box in a box plot represents the range.
+x ialah nilai terbesar, nilai terkecil = ${mn}	x is the largest value, smallest value = ${mn}
+x ialah nilai terkecil, nilai terbesar = ${mx}	x is the smallest value, largest value = ${mx}
+Nilai minimum dan maksimum ialah hujung misai.	The minimum and maximum values are the ends of the whiskers.
+Antara ${SKQ1} dan ${SKQ3}: kira-kira 50% data	Between ${SKQ1} and ${SKQ3}: about 50% of the data
+(a) n = 15: median = nilai ke-8 = ${skN(f[2])}	(a) n = 15: median = 8th value = ${skN(f[2])}
+Plot batang-dan-daun berganda ${la} dan ${lb}	Back-to-back stem-and-leaf plot of ${la} and ${lb}
+Sebelum median: ${skHalfLine(skLow(d), SKQ1)}	Before the median: ${skHalfLine(skLow(d), SKQ1)}
+Sisihan piawai ialah punca kuasa dua varians.	The standard deviation is the square root of the variance.
+Tambah pemalar tidak mengubah sisihan piawai.	Adding a constant does not change the standard deviation.
+Hitung varians bagi set data berikut.<br>${L}	Calculate the variance of the following data set.<br>${L}
+Min baharu = ${a}(${m}) + ${b} = ${a * m + b}	New mean = ${a}(${m}) + ${b} = ${a * m + b}
+skor ${n} orang peserta pertandingan memanah	the scores of ${n} participants in an archery competition
+Selepas median: ${skHalfLine(skUp(d), SKQ3)}	After the median: ${skHalfLine(skUp(d), SKQ3)}
+${vcap(ctx)} ialah ${L}. Berapakah julatnya?	${vcap(ctx)} are ${L}. What is the range?
+n = ${n1}: median = nilai ke-${(n1 + 1) / 2}	n = ${n1}: median = ${(n1 + 1) / 2}th value
+Gabungan: N = ${N}, Σx = ${SX}, Σx² = ${SX2}	Combined: N = ${N}, Σx = ${SX}, Σx² = ${SX2}
+mencatat nilai kurang daripada ${v[2]}${c.u}	recorded a value of less than ${v[2]}${c.u}
+mencatat nilai kurang daripada ${v[1]}${c.u}	recorded a value of less than ${v[1]}${c.u}
+(c) JAK mengukur serakan 50% data di tengah.	(c) The IQR measures the dispersion of the middle 50% of the data.
+Tambah ${b}: tiada kesan pada sisihan piawai	Add ${b}: no effect on the standard deviation
+Kira-kira 50% data terletak di dalam kotak.	About 50% of the data lie inside the box.
+Median boleh lebih dekat dengan Q1 atau Q3.	The median can be closer to Q1 or Q3.
+Hitung julat bagi set data berikut.<br>${L}	Calculate the range of the following data set.<br>${L}
+Julat = ${s[n - 1]} − ${s[0]} = ${skJul(d)}	Range = ${s[n - 1]} − ${s[0]} = ${skJul(d)}
+mencatat nilai lebih daripada ${v[3]}${c.u}	recorded a value of more than ${v[3]}${c.u}
+mencatat nilai lebih daripada ${v[1]}${c.u}	recorded a value of more than ${v[1]}${c.u}
+Kurang daripada ${SKQ1}: kira-kira 25% data	Less than ${SKQ1}: about 25% of the data
+Julat = ${S.J} ${sym} ${k} = ${skN(f(S.J))}	Range = ${S.J} ${sym} ${k} = ${skN(f(S.J))}
+Daun perlu disusun mengikut tertib menaik.	The leaves need to be arranged in ascending order.
+Varians berubah dengan faktor k², bukan k.	The variance changes by a factor of k², not k.
+Lebih daripada ${SKQ3}: kira-kira 25% data	More than ${SKQ3}: about 25% of the data
+Kurang daripada median: kira-kira 50% data	Less than the median: about 50% of the data
+Lebih daripada ${SKQ1}: kira-kira 75% data	More than ${SKQ1}: about 75% of the data
+Apakah kuartil pertama, Q₁, bagi data ini?	What is the first quartile, Q₁, of this data?
+Apakah julat antara kuartil bagi data ini?	What is the interquartile range of this data?
+Beza setiap data dengan min adalah kecil.	The difference between each data and the mean is small.
+Setiap x − x̄ = 0, maka σ² = 0 dan σ = 0.	Every x − x̄ = 0, so σ² = 0 and σ = 0.
+Plot batang-dan-daun jisim 15 orang murid	Stem-and-leaf plot of the masses of 15 pupils
+(a) n = 11: median = nilai ke-6 = ${s[5]}	(a) n = 11: median = 6th value = ${s[5]}
+Apakah kuartil ketiga, Q₃, bagi data ini?	What is the third quartile, Q₃, of this data?
+Julat = nilai terbesar − nilai terkecil.	Range = largest value − smallest value.
+Cari ${Q} bagi set data berikut.<br>${L}	Find ${Q} for the following data set.<br>${L}
+Min = ${M}, sisihan piawai = ${skSdT(V)}	Mean = ${M}, standard deviation = ${skSdT(V)}
+Susun mengikut tertib menaik: ${skL(s)}	Arrange in ascending order: ${skL(s)}
+Kotak bermula di Q1 dan berakhir di Q3.	The box starts at Q1 and ends at Q3.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+n = 7, median = nilai ke-4 = ${full[3]}	n = 7, median = 4th value = ${full[3]}
+Maka julat antara kuartil lebih sesuai.	Thus the interquartile range is more suitable.
+Contohnya, kekunci 4 | 5 bermaksud 45.	For example, the key 4 | 5 means 45.
+Varians boleh mempunyai nilai negatif.	The variance can have a negative value.
+Plot kotak menggunakan lima nilai ini.	A box plot uses these five values.
+Tambah pemalar tidak mengubah varians.	Adding a constant does not change the variance.
+${SKQ3} = nilai ke-${3 * (n1 + 1) / 4}	${SKQ3} = ${3 * (n1 + 1) / 4}th value
+Kekerapan longgokan: ${cum.join(', ')}	Cumulative frequency: ${cum.join(', ')}
+Varians = ${a * s}² = ${a * a * s * s}	Variance = ${a * s}² = ${a * a * s * s}
+Tolak pemalar hanya mengalihkan data.	Subtracting a constant only shifts the data.
+x = ${x}, julat = ${s0[5] - full[0]}	x = ${x}, range = ${s0[5] - full[0]}
+(a) Min = ${a}(${m1}) + ${b} = ${M1}	(a) Mean = ${a}(${m1}) + ${b} = ${M1}
+setiap nilai ${add ? '+' : '−'} ${k}	each value ${add ? '+' : '−'} ${k}
+Unit varians sama dengan unit data.	The unit of variance is the same as the unit of the data.
+jisim, dalam kg, ${n} ekor kambing	the masses, in kg, of ${n} goats
+Median ialah garis di dalam kotak.	The median is the line inside the box.
+tinggi, dalam cm, ${n} pokok cili	the heights, in cm, of ${n} chilli plants
+nilai terbesar dan nilai terkecil	the largest value and the smallest value
+Markah tertinggi − ${s[0]} = ${J}	Highest mark − ${s[0]} = ${J}
+nilai minimum dan nilai maksimum	the minimum value and the maximum value
+(b) Min P < min Q dan σ P < σ Q.	(b) Mean of P < mean of Q and σ of P < σ of Q.
+Set data manakah lebih terserak?	Which data set is more dispersed?
+Plot titik ${c.x.toLowerCase()}	Dot plot of ${c.x.toLowerCase()}
+Apakah julat bagi set data ini?	What is the range of this data set?
+Plot batang-dan-daun (jawapan)	Stem-and-leaf plot (answer)
+Julat = ${skN(skJul(d))}${c.u}	Range = ${skN(skJul(d))}${c.u}
+kuartil pertama, Q<sub>1</sub>	the first quartile, Q<sub>1</sub>
+masa larian 100 m, dalam saat,	100 m running times, in seconds,
+kuartil ketiga, Q<sub>3</sub>	the third quartile, Q<sub>3</sub>
+Apakah varians bagi data ini?	What is the variance of this data?
+markah kuiz ${n} orang murid	the quiz marks of ${n} pupils
+Kira bilangan daun: n = ${n}	Count the number of leaves: n = ${n}
+Plot batang-dan-daun ${c.nm}	Stem-and-leaf plot of ${c.nm}
+Susun mengikut tertib menaik	Arrange in ascending order
+skor lontar peluru, dalam m,	shot put scores, in m,
+(c) Varians ${v} → ${skN(V)}	(c) Variance ${v} → ${skN(V)}
+Apakah julat antara kuartil?	What is the interquartile range?
+Lima nilai: ${v.join(', ')}	Five values: ${v.join(', ')}
+tinggi lompatan, dalam cm,	jump heights, in cm,
+Plot titik ${la} dan ${lb}	Dot plots of ${la} and ${lb}
+Varians = ${skN(skVar(d))}	Variance = ${skN(skVar(d))}
+Plot kotak ${la} dan ${lb}	Box plots of ${la} and ${lb}
+Selepas: ${skQWork(d2)[0]}	After: ${skQWork(d2)[0]}
+Julat = ${skJul(d)}${c.u}	Range = ${skJul(d)}${c.u}
+${p}% × ${N} = ${a} orang	${p}% × ${N} = ${a}
+Sebelum: ${skQWork(d)[0]}	Before: ${skQWork(d)[0]}
+nilai terkecil dan julat	the smallest value and the range
+jualan harian, dalam RM,	daily sales, in RM,
+jarak lontaran, dalam m,	throwing distances, in m,
+median dan Q<sub>3</sub>	the median and Q<sub>3</sub>
+Tidak, varians berkurang	No, the variance decreases
+Varians & sisihan piawai	Variance & standard deviation
+Bilangan ikan ditangkap	Number of fish caught
+Varians didarab 3² = 9.	The variance is multiplied by 3² = 9.
+Tidak, ${N} tidak betul	No, ${N} is not correct
+bilangan data dan julat	the number of data and the range
+Julat = ${skJul(d)}${u}	Range = ${skJul(d)}${u}
+Betul atau salah? ${s}	True or false? ${s}
+Tidak dapat ditentukan	Cannot be determined
+Julat juga didarab 2.	The range is also multiplied by 2.
+Bilangan adik-beradik	Number of siblings
+Ya, varians bertambah	Yes, the variance increases
+Plot batang-dan-daun	Stem-and-leaf plot
+Plot titik (jawapan)	Dot plot (answer)
+Bilangan buku dibaca	Number of books read
+Plot kotak (jawapan)	Box plot (answer)
+Kira-kira ${a} orang	About ${a}
+Julat antara kuartil	Interquartile range
+Jadual perbandingan	Comparison table
+Julat = ${skJul(d)}	Range = ${skJul(d)}
+setiap nilai × ${k}	each value × ${k}
+masa, dalam minit,	times, in minutes,
+Plot kotak ${c.nm}	Box plot of ${c.nm}
+masa, dalam saat,	times, in seconds,
+jisim, dalam kg,	masses, in kg,
+Jadual kekerapan	Frequency table
+Bilangan kereta	Number of cars
+Pasukan Harimau	Team Harimau
+Maklumat soalan	Question information
+Apakah varians?	What is the variance?
+Kesan perubahan	Effects of changes
+Pasukan Helang	Team Helang
+Ya, ${N} betul	Yes, ${N} is correct
+julat data itu	the range of the data
+Apakah median?	What is the median?
+Sisihan piawai	Standard deviation
+Bilangan buku	Number of books
+Kelas Bestari	Class Bestari
+ditambah ${k}	is increased by ${k}
+dibahagi ${k}	is divided by ${k}
+Sama terserak	Equally dispersed
+Kuartil & JAK	Quartiles & IQR
+Bilangan gol	Number of goals
+markah ujian	test marks
+Masa (minit)	Time (min)
+Umur (tahun)	Age (years)
+Kelas Amanah	Class Amanah
+ditolak ${k}	is decreased by ${k}
+didarab ${k}	is multiplied by ${k}
+Markah kuiz	Quiz marks
+masa larian	running times
+Tinggi (cm)	Height (cm)
+markah kuiz	quiz marks
+perlawanan	matches
+Saiz kasut	Shoe size
+pengunjung	visitors
+Jisim (kg)	Mass (kg)
+Plot titik	Dot plot
+Plot kotak	Box plot
+Kumpulan P	Group P
+Kumpulan Q	Group Q
+Kekerapan	Frequency
+Pasukan A	Team A
+Pasukan B	Team B
+keluarga	families
+Kilang P	Factory P
+Kilang Q	Factory Q
+Set data	Data set
+ditambah	increased
+nelayan	fishermen
+peserta	participants
+Kedai A	Shop A
+Kedai B	Shop B
+pertama	first
+Kelas A	Class A
+Kelas B	Class B
+ditolak	decreased
+Varians	Variance
+Serakan	Dispersion
+ minit	 min
+ tahun	 years
+pemain	players
+Markah	Marks
+tinggi	heights
+Batang	Stem
+ketiga	third
+median	the median
+ dan 	 and 
+murid	pupils
+atlet	athletes
+jisim	masses
+pokok	trees
+Betul	True
+Salah	False
+Set A	Set A
+Set B	Set B
+Julat	Range
+umur	ages
+skor	scores
+Daun	Leaf
+Skor	Score
