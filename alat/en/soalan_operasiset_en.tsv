@@ -1,0 +1,146 @@
+Dalam satu tinjauan terhadap ${sk.U} orang murid: ${sk.ab} orang bermain bola sepak (S) dan badminton (B), ${sk.bk} orang bermain badminton dan bola keranjang (K), ${sk.ak} orang bermain bola sepak dan bola keranjang, ${sk.all} orang bermain ketiga-tiganya, ${sk.s} orang bermain bola sepak sahaja, ${sk.b} orang bermain badminton sahaja, ${sk.k} orang bermain bola keranjang sahaja. Cari (a) bilangan murid yang tidak bermain mana-mana sukan itu, (b) <i>n</i>((S ∪ B) ∩ K′).	In a survey of ${sk.U} pupils: ${sk.ab} play football (S) and badminton (B), ${sk.bk} play badminton and basketball (K), ${sk.ak} play football and basketball, ${sk.all} play all three, ${sk.s} play football only, ${sk.b} play badminton only and ${sk.k} play basketball only. Find (a) the number of pupils who do not play any of the sports, (b) <i>n</i>((S ∪ B) ∩ K′).
+Seramai ${tj.U} orang pelancong ditinjau. ${tj.a} orang pernah melawat Langkawi (L), ${tj.b} orang pernah melawat Pulau Pinang (P) dan ${tj.c} orang pernah melawat kedua-duanya. Cari bilangan pelancong yang (a) pernah melawat sekurang-kurangnya satu tempat, (b) tidak pernah melawat mana-mana tempat itu, (c) melawat satu tempat sahaja.	A total of ${tj.U} tourists were surveyed. ${tj.a} have visited Langkawi (L), ${tj.b} have visited Pulau Pinang (P) and ${tj.c} have visited both. Find the number of tourists who (a) have visited at least one place, (b) have not visited either place, (c) visited one place only.
+Dalam sebuah kelas ${kel.U} orang murid, ${kel.a} orang menyertai Kelab Sains (S), ${kel.b} orang menyertai Kelab Matematik (M) dan ${kel.none} orang tidak menyertai mana-mana kelab itu. (a) Cari <i>n</i>(S ∩ M). (b) Berapakah murid yang menyertai Kelab Sains sahaja?	In a class of ${kel.U} pupils, ${kel.a} joined the Science Club (S), ${kel.b} joined the Mathematics Club (M) and ${kel.none} did not join either club. (a) Find <i>n</i>(S ∩ M). (b) How many pupils joined the Science Club only?
+Seramai ${u} orang pengunjung membeli sekurang-kurangnya satu jenis kuih. ${a} orang membeli kuih ${A === 'K' ? 'karipap' : 'apam'} dan ${b} orang membeli kuih ${A === 'K' ? 'lapis' : 'seri muka'}. Berapakah bilangan pengunjung yang membeli kedua-dua jenis kuih?	A total of ${u} visitors bought at least one type of kuih. ${a} people bought ${A === 'K' ? 'karipap' : 'apam'} and ${b} people bought ${A === 'K' ? 'kuih lapis' : 'seri muka'}. How many visitors bought both types of kuih?
+Gambar rajah Venn di bawah menunjukkan bilangan pelanggan yang membeli roti (R), susu (S) dan telur (T). Bilangan pelanggan yang membeli roti ialah ${cx.nR}. (a) Cari nilai <i>x</i>. (b) Berapakah pelanggan yang membeli susu atau telur tetapi tidak membeli roti?	The Venn diagram below shows the number of customers who bought bread (R), milk (S) and eggs (T). The number of customers who bought bread is ${cx.nR}. (a) Find the value of <i>x</i>. (b) How many customers bought milk or eggs but did not buy bread?
+Gambar rajah Venn di bawah menunjukkan bilangan murid yang mengambil subjek Fizik (F), Kimia (K) dan Biologi (B). Diberi <i>n</i>(ξ) = ${g.tot}. (a) Cari nilai <i>x</i>. (b) Cari <i>n</i>(${g.E}).	The Venn diagram below shows the number of pupils who take the subjects Physics (F), Chemistry (K) and Biology (B). Given <i>n</i>(ξ) = ${g.tot}. (a) Find the value of <i>x</i>. (b) Find <i>n</i>(${g.E}).
+Dalam sebuah kelas, ${a} murid suka sejarah (${A}), ${b} murid suka geografi (${B}) dan ${c} murid suka kedua-duanya. Berapakah bilangan murid yang suka sekurang-kurangnya satu subjek itu?	In a class, ${a} pupils like history (${A}), ${b} pupils like geography (${B}) and ${c} pupils like both. How many pupils like at least one of the subjects?
+Set B ialah subset bagi set A. Diberi <i>n</i>(ξ) = ${sb.U}, <i>n</i>(A) = ${sb.a} dan <i>n</i>(B) = ${sb.b}. Cari (a) <i>n</i>(A ∪ B), (b) <i>n</i>((A ∪ B)′), (c) <i>n</i>(A ∩ B′).	Set B is a subset of set A. Given <i>n</i>(ξ) = ${sb.U}, <i>n</i>(A) = ${sb.a} and <i>n</i>(B) = ${sb.b}. Find (a) <i>n</i>(A ∪ B), (b) <i>n</i>((A ∪ B)′), (c) <i>n</i>(A ∩ B′).
+Gambar rajah Venn di bawah menunjukkan bilangan unsur set ξ, P, Q dan R. Diberi <i>n</i>(P ∪ Q ∪ R) = ${u3.nUni}. (a) Cari nilai <i>x</i>. (b) Cari <i>n</i>((P ∪ Q)′).	The Venn diagram below shows the number of elements of the sets ξ, P, Q and R. Given <i>n</i>(P ∪ Q ∪ R) = ${u3.nUni}. (a) Find the value of <i>x</i>. (b) Find <i>n</i>((P ∪ Q)′).
+Diberi <i>n</i>(ξ) = ${ab.U}, <i>n</i>(A) = ${ab.a}, <i>n</i>(B) = ${ab.b} dan <i>n</i>(A′ ∩ B′) = ${ab.none}. Cari (a) <i>n</i>(A ∩ B), (b) <i>n</i>((A ∩ B)′).	Given <i>n</i>(ξ) = ${ab.U}, <i>n</i>(A) = ${ab.a}, <i>n</i>(B) = ${ab.b} and <i>n</i>(A′ ∩ B′) = ${ab.none}. Find (a) <i>n</i>(A ∩ B), (b) <i>n</i>((A ∩ B)′).
+Gambar rajah Venn di bawah menunjukkan bilangan unsur set ξ, A, B dan C. Diberi <i>n</i>(A ∩ B) = ${t3.nAB}. (a) Cari nilai <i>x</i>. (b) Cari <i>n</i>(A ∩ C).	The Venn diagram below shows the number of elements of the sets ξ, A, B and C. Given <i>n</i>(A ∩ B) = ${t3.nAB}. (a) Find the value of <i>x</i>. (b) Find <i>n</i>(A ∩ C).
+Diberi <i>n</i>(${A}) = ${a}, <i>n</i>(${B}) = ${b} dan <i>n</i>(${A} ∩ ${B}) = ${c}. ${N} berkata <i>n</i>(${A} ∪ ${B}) = ${a + b}. Adakah ${N} betul?	Given <i>n</i>(${A}) = ${a}, <i>n</i>(${B}) = ${b} and <i>n</i>(${A} ∩ ${B}) = ${c}. ${N} says <i>n</i>(${A} ∪ ${B}) = ${a + b}. Is ${N} correct?
+Seramai ${tot} orang murid ditinjau dan keputusannya ditunjukkan dalam gambar rajah Venn di bawah. Hitung (a) nilai <i>x</i>, (b) <i>n</i>(${E}).	A total of ${tot} pupils were surveyed and the results are shown in the Venn diagram below. Calculate (a) the value of <i>x</i>, (b) <i>n</i>(${E}).
+Gambar rajah Venn di bawah menunjukkan bilangan unsur dalam set ξ, dengan <i>n</i>(ξ) = ${tot}. Cari (a) nilai <i>x</i>, (b) <i>n</i>(${E}).	The Venn diagram below shows the number of elements in the set ξ, with <i>n</i>(ξ) = ${tot}. Find (a) the value of <i>x</i>, (b) <i>n</i>(${E}).
+S ∩ B sahaja = ${pab + all} − ${all} = ${pab}; B ∩ K sahaja = ${pbk + all} − ${all} = ${pbk}; S ∩ K sahaja = ${pak + all} − ${all} = ${pak}	S ∩ B only = ${pab + all} − ${all} = ${pab}; B ∩ K only = ${pbk + all} − ${all} = ${pbk}; S ∩ K only = ${pak + all} − ${all} = ${pak}
+Diberi <i>n</i>(A ∪ B) = ${rt.u}, <i>n</i>(A) = ${rt.a} dan <i>n</i>(B) = ${rt.b}. Cari (a) <i>n</i>(A ∩ B), (b) <i>n</i>(A′ ∩ B).	Given <i>n</i>(A ∪ B) = ${rt.u}, <i>n</i>(A) = ${rt.a} and <i>n</i>(B) = ${rt.b}. Find (a) <i>n</i>(A ∩ B), (b) <i>n</i>(A′ ∩ B).
+Gambar rajah Venn di bawah menunjukkan bilangan murid dalam setiap rantau. Jumlah murid ialah ${tot}. Berapakah <i>n</i>(${E})?	The Venn diagram below shows the number of pupils in each region. The total number of pupils is ${tot}. What is <i>n</i>(${E})?
+Diberi <i>n</i>(ξ) = ${tot}. Berdasarkan gambar rajah Venn di bawah, hitung nilai <i>x</i>. Seterusnya, cari <i>n</i>(${E}).	Given <i>n</i>(ξ) = ${tot}. Based on the Venn diagram below, calculate the value of <i>x</i>. Hence, find <i>n</i>(${E}).
+Gambar rajah Venn di bawah mewakili ${tot} orang peserta suatu pertandingan. Cari nilai <i>x</i>, seterusnya <i>n</i>(${E}).	The Venn diagram below represents ${tot} participants of a competition. Find the value of <i>x</i>, hence <i>n</i>(${E}).
+Lengkapkan: <i>n</i>(${A} ∪ ${B}) = <i>n</i>(${A}) + <i>n</i>(${B}) − <i>n</i>(${A} ∩ ${B}) = ${a} + ${b} − ${c} = ___	Complete: <i>n</i>(${A} ∪ ${B}) = <i>n</i>(${A}) + <i>n</i>(${B}) − <i>n</i>(${A} ∩ ${B}) = ${a} + ${b} − ${c} = ___
+Rantau berlorek dalam gambar rajah Venn di bawah mewakili satu set. Nyatakan set itu menggunakan simbol ∩, ∪ atau ′.	The shaded region in the Venn diagram below represents a set. State the set using the symbols ∩, ∪ or ′.
+Sebuah kelas mempunyai ${nU} orang murid. Bilangan murid dalam set ${E} ialah ${nE}. Berapakah <i>n</i>((${E})′)?	A class has ${nU} pupils. The number of pupils in the set ${E} is ${nE}. What is <i>n</i>((${E})′)?
+Diberi <i>n</i>(${A}) = ${a}, <i>n</i>(${B}) = ${b} dan <i>n</i>(${A} ∩ ${B}) = ${c}. Cari <i>n</i>(${A} ∪ ${B}).	Given <i>n</i>(${A}) = ${a}, <i>n</i>(${B}) = ${b} and <i>n</i>(${A} ∩ ${B}) = ${c}. Find <i>n</i>(${A} ∪ ${B}).
+Diberi <i>n</i>(${A}) = ${a}, <i>n</i>(${B}) = ${b} dan <i>n</i>(${A} ∪ ${B}) = ${u}. Cari <i>n</i>(${A} ∩ ${B}).	Given <i>n</i>(${A}) = ${a}, <i>n</i>(${B}) = ${b} and <i>n</i>(${A} ∪ ${B}) = ${u}. Find <i>n</i>(${A} ∩ ${B}).
+Diberi <i>n</i>(${A} ∪ ${B}) = ${u}, <i>n</i>(${A}) = ${a} dan <i>n</i>(${A} ∩ ${B}) = ${c}. Cari <i>n</i>(${B}).	Given <i>n</i>(${A} ∪ ${B}) = ${u}, <i>n</i>(${A}) = ${a} and <i>n</i>(${A} ∩ ${B}) = ${c}. Find <i>n</i>(${B}).
+Jumlah rantau dalam P, Q atau R: ${inner.map(a => lab[a].replace('x', '<i>x</i>')).join(' + ')} = ${nUni}	Sum of the regions in P, Q or R: ${inner.map(a => lab[a].replace('x', '<i>x</i>')).join(' + ')} = ${nUni}
+${N} berkata rantau berlorek dalam gambar rajah Venn di bawah mewakili ${claim}. Adakah ${N} betul?	${N} says the shaded region in the Venn diagram below represents ${claim}. Is ${N} correct?
+Berdasarkan gambar rajah Venn di bawah, ${N} berkata <i>n</i>(${E}) = ${claim}. Adakah ${N} betul?	Based on the Venn diagram below, ${N} says <i>n</i>(${E}) = ${claim}. Is ${N} correct?
+Gambar rajah Venn di bawah menunjukkan bilangan unsur dalam setiap rantau. Cari <i>n</i>(${E}).	The Venn diagram below shows the number of elements in each region. Find <i>n</i>(${E}).
+Rajah Venn di bawah menunjukkan set ξ dan subsetnya. Nyatakan set ${E} dan bilangan unsurnya.	The Venn diagram below shows the set ξ and its subsets. State the set ${E} and its number of elements.
+Diberi ${ls.xi}, ${ls.sets}. (a) Senaraikan unsur A ∩ B ∩ C. (b) Cari <i>n</i>((A ∩ B ∩ C)′).	Given ${ls.xi}, ${ls.sets}. (a) List the elements of A ∩ B ∩ C. (b) Find <i>n</i>((A ∩ B ∩ C)′).
+Gambar rajah Venn di bawah menunjukkan unsur-unsur set semesta ξ. Senaraikan unsur set ${E}.	The Venn diagram below shows the elements of the universal set ξ. List the elements of the set ${E}.
+(a) Tiada sukan = ${U} − (${all} + ${pab} + ${pbk} + ${pak} + ${s} + ${b} + ${k}) = ${none}	(a) No sport = ${U} − (${all} + ${pab} + ${pbk} + ${pak} + ${s} + ${b} + ${k}) = ${none}
+Berdasarkan gambar rajah Venn di bawah, ${N} menulis ${E} = ${claim}. Adakah ${N} betul?	Based on the Venn diagram below, ${N} writes ${E} = ${claim}. Is ${N} correct?
+Lengkapkan: ${u} = ${a} + ${b} − <i>n</i>(${A} ∩ ${B}), maka <i>n</i>(${A} ∩ ${B}) = ___	Complete: ${u} = ${a} + ${b} − <i>n</i>(${A} ∩ ${B}), so <i>n</i>(${A} ∩ ${B}) = ___
+Diberi ${ls.xi}, ${ls.sets}. (a) Senaraikan unsur ${ls.E}. (b) Cari <i>n</i>(${ls.E2}).	Given ${ls.xi}, ${ls.sets}. (a) List the elements of ${ls.E}. (b) Find <i>n</i>(${ls.E2}).
+<i>n</i>(A) = ${a}, <i>n</i>(B) = ${b}, <i>n</i>(A ∩ B) = ${c}. Cari <i>n</i>(A ∪ B).	<i>n</i>(A) = ${a}, <i>n</i>(B) = ${b}, <i>n</i>(A ∩ B) = ${c}. Find <i>n</i>(A ∪ B).
+Unsur sepunya terkira dua kali; rumus yang betul: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).	The common elements are counted twice; the correct formula: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).
+(b) (P ∪ Q)′ = rantau R sahaja dan di luar semua set: ${val[4]} + ${val[0]} = ${pqc}	(b) (P ∪ Q)′ = region R only and outside all the sets: ${val[4]} + ${val[0]} = ${pqc}
+A ∪ B ialah set semua unsur yang terdapat dalam set A atau set B atau kedua-duanya.	A ∪ B is the set of all the elements that are in set A or set B or both.
+Berdasarkan bilangan unsur dalam gambar rajah Venn di bawah, hitung <i>n</i>(${E}).	Based on the number of elements in the Venn diagram below, calculate <i>n</i>(${E}).
+Diberi <i>n</i>(ξ) = ${nU} dan <i>n</i>((${E})′) = ${nU - ns}. Cari <i>n</i>(${E}).	Given <i>n</i>(ξ) = ${nU} and <i>n</i>((${E})′) = ${nU - ns}. Find <i>n</i>(${E}).
+Lengkapkan: <i>n</i>((${E})′) = <i>n</i>(ξ) − <i>n</i>(${E}) = ${nU} − ${nE} = ___	Complete: <i>n</i>((${E})′) = <i>n</i>(ξ) − <i>n</i>(${E}) = ${nU} − ${nE} = ___
+Nyatakan set yang diwakili oleh rantau berlorek dalam gambar rajah Venn di bawah.	State the set represented by the shaded region in the Venn diagram below.
+Tulis ungkapan operasi set bagi rantau berlorek dalam gambar rajah Venn di bawah.	Write the set operation expression for the shaded region in the Venn diagram below.
+Itu ialah set ${alt}. Ingat: ∩ bermaksud unsur sepunya, ∪ bermaksud semua unsur.	That is the set ${alt}. Reminder: ∩ means common elements, ∪ means all elements.
+Gambar rajah Venn di bawah menunjukkan set ξ dan subsetnya. Lorek rantau ${E}.	The Venn diagram below shows the set ξ and its subsets. Shade the region ${E}.
+Diberi <i>n</i>(ξ) = ${nU} dan <i>n</i>(${E}) = ${nE}. Cari <i>n</i>((${E})′).	Given <i>n</i>(ξ) = ${nU} and <i>n</i>(${E}) = ${nE}. Find <i>n</i>((${E})′).
+Salin gambar rajah Venn di bawah, kemudian lorek rantau yang mewakili ${E}.	Copy the Venn diagram below, then shade the region that represents ${E}.
+${N} terlupa menolak <i>n</i>(${A} ∩ ${B}); unsur sepunya terkira dua kali.	${N} forgot to subtract <i>n</i>(${A} ∩ ${B}); the common elements are counted twice.
+Dengan menggunakan gambar rajah Venn di bawah, senaraikan unsur bagi ${E}.	By using the Venn diagram below, list the elements of ${E}.
+Kenal pasti rantau berlorek, kemudian bina ungkapan langkah demi langkah:	Identify the shaded region, then build the expression step by step:
+(A ∩ B)′ meliputi semua rantau kecuali rantau bertindih, iaitu A′ ∪ B′.	(A ∩ B)′ covers all the regions except the overlapping region, that is A′ ∪ B′.
+Diberi ${xi}, ${sets}. ${N} berkata ${E} = ${claim}. Adakah ${N} betul?	Given ${xi}, ${sets}. ${N} says ${E} = ${claim}. Is ${N} correct?
+ξ = {<i>x</i> : <i>x</i> ialah integer, ${d.lo} ≤ <i>x</i> ≤ ${d.hi}}	ξ = {<i>x</i> : <i>x</i> is an integer, ${d.lo} ≤ <i>x</i> ≤ ${d.hi}}
+A ∩ B ialah set unsur yang terdapat dalam set A dan juga dalam set B.	A ∩ B is the set of elements that are in set A and also in set B.
+Pada gambar rajah Venn di bawah, lorek rantau yang mewakili set ${E}.	On the Venn diagram below, shade the region that represents the set ${E}.
+Diberi ${sets}, dengan ${xi}. Nyatakan set ${E} dan <i>n</i>(${E}).	Given ${sets}, with ${xi}. State the set ${E} and <i>n</i>(${E}).
+Semua unsur B ada dalam A, jadi unsur sepunya ialah semua unsur B.	All the elements of B are in A, so the common elements are all the elements of B.
+Kedua-duanya ialah rantau di luar bulatan A dan di luar bulatan B.	Both are the region outside circle A and outside circle B.
+Diberi set semesta ${xi}. Jika ${sets}, senaraikan unsur set ${E}.	Given the universal set ${xi}. If ${sets}, list the elements of the set ${E}.
+Dengan ${xi} dan ${sets}, tulis set ${E} dalam tatatanda senarai.	With ${xi} and ${sets}, write the set ${E} in list notation.
+${s}: rantau yang sepunya bagi ${osStr(t.a)} dan ${osStr(t.b)}.	${s}: the region common to ${osStr(t.a)} and ${osStr(t.b)}.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Diberi ${xi}, ${sets}. Senaraikan semua unsur bagi set ${E}.	Given ${xi}, ${sets}. List all the elements of the set ${E}.
+Berdasarkan gambar rajah Venn di bawah, cari <i>n</i>(${E}).	Based on the Venn diagram below, find <i>n</i>(${E}).
+Rantau bagi ${E}: tambah nombor dalam rantau yang berkaitan.	Region of ${E}: add the numbers in the related regions.
+Pelengkap mengandungi semua unsur ξ yang bukan dalam A ∩ B.	The complement contains all the elements of ξ that are not in A ∩ B.
+(c) Satu tempat sahaja = ${tj.u} − ${tj.c} = ${tj.u - tj.c}	(c) One place only = ${tj.u} − ${tj.c} = ${tj.u - tj.c}
+${s}: semua rantau dalam ${osStr(t.a)} atau ${osStr(t.b)}.	${s}: all the regions in ${osStr(t.a)} or ${osStr(t.b)}.
+Jika A ∩ B = ∅, maka set A dan set B tiada unsur sepunya.	If A ∩ B = ∅, then set A and set B have no common elements.
+Gambar rajah Venn dengan bilangan unsur dalam sebutan x	Venn diagram with the number of elements in terms of x
+Setiap unsur ξ berada sama ada dalam A atau dalam A′.	Every element of ξ is either in A or in A′.
+Kenal pasti rantau bagi ${E} dalam gambar rajah Venn.	Identify the region of ${E} in the Venn diagram.
+Jika A = {1, 2, 3} dan B = {4, 5}, maka A ∩ B = {0}.	If A = {1, 2, 3} and B = {4, 5}, then A ∩ B = {0}.
+ξ = ${osFS(d.U)}, ${x} = ${osFS(d.S[x])}. Cari ${E}.	ξ = ${osFS(d.U)}, ${x} = ${osFS(d.S[x])}. Find ${E}.
+Diberi <i>n</i>(ξ) = ${X.tot}. Cari nilai <i>x</i>.	Given <i>n</i>(ξ) = ${X.tot}. Find the value of <i>x</i>.
+${s}: semua rantau dalam ξ di luar ${osStr(t.a)}.	${s}: all the regions in ξ outside ${osStr(t.a)}.
+n(A ∪ B) = n(A) + n(B) bagi sebarang set A dan B.	n(A ∪ B) = n(A) + n(B) for any sets A and B.
+${N} tidak mengambil kira semua rantau bagi ${E}.	${N} did not take into account all the regions of ${E}.
+A ∩ B ialah subset bagi A, maka n(A ∩ B) ≤ n(A).	A ∩ B is a subset of A, so n(A ∩ B) ≤ n(A).
+A ialah subset bagi A ∪ B, maka n(A ∪ B) ≥ n(A).	A is a subset of A ∪ B, so n(A ∪ B) ≥ n(A).
+${nm[2]} ⊂ ${nm[0]} dan ${nm[1]} ∩ ${nm[2]} = ∅.	${nm[2]} ⊂ ${nm[0]} and ${nm[1]} ∩ ${nm[2]} = ∅.
+${x} = {<i>x</i> : <i>x</i> ialah ${d.desc[x]}}	${x} = {<i>x</i> : <i>x</i> is ${d.desc[x]}}
+Persilangan = unsur sepunya bagi kedua-dua set.	Intersection = the common elements of both sets.
+Tiada unsur sepunya, maka A ∩ B = ∅, bukan {0}.	There are no common elements, so A ∩ B = ∅, not {0}.
+Unsur sepunya ditulis sekali sahaja: {1, 2, 3}.	Common elements are written only once: {1, 2, 3}.
+Lorek set ${E} pada gambar rajah Venn di bawah.	Shade the set ${E} on the Venn diagram below.
+∅ ialah set kosong, jadi tiada unsur sepunya.	∅ is an empty set, so there are no common elements.
+n(A ∩ B) sentiasa lebih besar daripada n(A).	n(A ∩ B) is always greater than n(A).
+Jika A ∩ B = ∅, maka n(A ∪ B) = n(A) + n(B).	If A ∩ B = ∅, then n(A ∪ B) = n(A) + n(B).
+Tiada unsur sepunya yang terkira dua kali.	No common elements are counted twice.
+Berdasarkan gambar rajah Venn, cari ${E}.	Based on the Venn diagram, find ${E}.
+Tertib set tidak mengubah unsur sepunya.	The order of the sets does not change the common elements.
+Simbol ′ (pelengkap) tidak diambil kira.	The symbol ′ (complement) was not taken into account.
+Gambar rajah Venn dengan rantau berlorek	Venn diagram with shaded region
+n(A ∪ B) sentiasa kurang daripada n(A).	n(A ∪ B) is always less than n(A).
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Gambar rajah Venn dengan bilangan unsur	Venn diagram with the number of elements
+B ⊂ A, maka A ∪ B = A dan A ∩ B = B.	B ⊂ A, so A ∪ B = A and A ∩ B = B.
+${oth} mewakili rantau yang berbeza.	${oth} represents a different region.
+Katakan <i>n</i>(S ∩ M) = <i>x</i>.	Let <i>n</i>(S ∩ M) = <i>x</i>.
+Isi dari tengah: S ∩ B ∩ K = ${all}	Fill in from the middle: S ∩ B ∩ K = ${all}
+Gambar rajah Venn: B subset bagi A	Venn diagram: B is a subset of A
+Jumlah semua rantau = <i>n</i>(ξ)	Sum of all the regions = <i>n</i>(ξ)
+Gambar rajah Venn dengan bilangan	Venn diagram with numbers
+Semua unsur B sudah ada dalam A.	All the elements of B are already in A.
+Gambar rajah Venn dengan unsur	Venn diagram with elements
+Rantau berlorek mewakili set…	The shaded region represents the set…
+${osSetsLine(d)}. Cari ${E}.	${osSetsLine(d)}. Find ${E}.
+Jika B ⊂ A, maka A ∩ B = B.	If B ⊂ A, then A ∩ B = B.
+Itulah takrif kesatuan set.	That is the definition of the union of sets.
+Jika B ⊂ A, maka A ∪ B = A.	If B ⊂ A, then A ∪ B = A.
+Gambar rajah Venn bagi ${E}	Venn diagram of ${E}
+${xi}, ${sets}. Cari ${E}.	${xi}, ${sets}. Find ${E}.
+${extra} bukan unsur ${E}.	${extra} is not an element of ${E}.
+nombor kuasa dua sempurna	a perfect square
+Gambar rajah Venn kosong	Blank Venn diagram
+Tidak, ${N} tidak betul	No, ${N} is not correct
+ ialah subset bagi set 	 is a subset of set 
+Betul atau salah? ${s}	True or false? ${s}
+Rantau ${E} berlorek	Shaded region ${E}
+Rujuk rajah jawapan.	Refer to the answer diagram.
+Cari <i>n</i>(${E}).	Find <i>n</i>(${E}).
+Gambar rajah Venn	Venn diagram
+Persilangan set	Intersection of sets
+Rantau berlorek	Shaded region
+nombor perdana	a prime number
+faktor bagi 12	a factor of 12
+faktor bagi 18	a factor of 18
+faktor bagi 20	a factor of 20
+faktor bagi 24	a factor of 24
+faktor bagi 30	a factor of 30
+Ya, ${N} betul	Yes, ${N} is correct
+Bilangan unsur	Number of elements
+nombor ganjil	an odd number
+Pelengkap set	Complement of sets
+nombor genap	an even number
+Kesatuan set	Union of sets
+gandaan 3	a multiple of 3
+gandaan 4	a multiple of 4
+gandaan 5	a multiple of 5
+ dan 	 and 
+Betul	True
+Salah	False
+Set 	Set 
