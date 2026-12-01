@@ -1,0 +1,456 @@
+Dalam sebuah kelas yang mempunyai ${v.t} orang murid, ${v.A} orang menyertai Kelab Sains, ${v.B} orang menyertai Kelab Matematik dan ${v.I} orang menyertai kedua-dua kelab. (a) Lukis gambar rajah Venn untuk mewakili maklumat ini. (b) Seorang murid dipilih secara rawak. Cari kebarangkalian murid itu menyertai Kelab Sains atau Kelab Matematik. (c) Cari kebarangkalian murid itu tidak menyertai mana-mana kelab.	In a class of ${v.t} pupils, ${v.A} pupils join the Science Club, ${v.B} pupils join the Mathematics Club and ${v.I} pupils join both clubs. (a) Draw a Venn diagram to represent this information. (b) A pupil is chosen randomly. Find the probability that the pupil joins the Science Club or the Mathematics Club. (c) Find the probability that the pupil does not join any club.
+Sebuah ${t.B.cx.bk} mengandungi ${t.B.desc}. Dua ${t.B.cx.cl} ${t.B.cx.o} diambil secara rawak satu demi satu tanpa pemulangan. (a) Lengkapkan gambar rajah pokok di bawah dengan menulis kebarangkalian pada setiap cabang. (b) Cari kebarangkalian kedua-dua ${t.B.cx.o} sama warna. (c) Cari kebarangkalian sekurang-kurangnya satu ${t.B.cx.o} berwarna ${t.c1}.	A ${t.B.cx.bk} contains ${t.B.desc}. Two ${t.B.cx.o}s are taken randomly one by one without replacement. (a) Complete the tree diagram below by writing the probability on each branch. (b) Find the probability that both ${t.B.cx.o}s are the same colour. (c) Find the probability that at least one ${t.B.cx.o} is ${t.c1}.
+${prCap(t.B.desc)} dimasukkan ke dalam sebuah ${t.B.cx.bk}. ${prCap(t.B.se)} ${t.B.cx.o} diambil, tidak dikembalikan, kemudian ${t.B.se} lagi diambil. (a) Lengkapkan gambar rajah pokok di bawah. (b) Hitung kebarangkalian kedua-dua ${t.B.cx.o} berlainan warna. (c) Hitung kebarangkalian sekurang-kurangnya satu ${t.B.cx.o} berwarna ${t.c1}.	${prCap(t.B.desc)} are put into a ${t.B.cx.bk}. One ${t.B.cx.o} is taken, not returned, then another one is taken. (a) Complete the tree diagram below. (b) Calculate the probability that both ${t.B.cx.o}s are different colours. (c) Calculate the probability that at least one ${t.B.cx.o} is ${t.c1}.
+Kebarangkalian hujan pada suatu hari ialah ${w.p}. Jika hujan, kebarangkalian ${w.A} lewat ke sekolah ialah ${w.q1}. Jika tidak hujan, kebarangkalian dia lewat ialah ${w.q2}. (a) Lengkapkan gambar rajah pokok di bawah. (b) Cari kebarangkalian ${w.A} lewat ke sekolah pada hari itu. (c) Cari kebarangkalian ${w.A} tidak lewat ke sekolah.	The probability that it rains on a certain day is ${w.p}. If it rains, the probability that ${w.A} is late for school is ${w.q1}. If it does not rain, the probability of being late is ${w.q2}. (a) Complete the tree diagram below. (b) Find the probability that ${w.A} is late for school on that day. (c) Find the probability that ${w.A} is not late for school.
+Empat keping kad bernombor ${prDan(dg.d.map(String))} dimasukkan ke dalam sebuah kotak. Dua keping kad dicabut satu demi satu tanpa pemulangan untuk membentuk nombor dua digit; kad pertama ialah digit puluh. (a) Nyatakan n(S). (b) Senaraikan semua nombor ${dg.ev}. (c) Cari kebarangkalian nombor yang dibentuk ialah nombor ${dg.ev}.	Four cards numbered ${prDan(dg.d.map(String))} are put into a box. Two cards are drawn one by one without replacement to form a two-digit number; the first card is the tens digit. (a) State n(S). (b) List all the ${dg.ev} numbers. (c) Find the probability that the number formed is ${dg.ev}.
+Sebuah ${b.B.cx.bk} mengandungi ${b.B.desc}. Dua ${b.B.cx.cl} ${b.B.cx.o} diambil secara rawak satu demi satu tanpa pemulangan. (a) Cari kebarangkalian kedua-dua ${b.B.cx.o} berwarna ${b.c1}. (b) Cari kebarangkalian kedua-dua ${b.B.cx.o} sama warna. (c) Cari kebarangkalian sekurang-kurangnya satu ${b.B.cx.o} berwarna ${b.c1}.	A ${b.B.cx.bk} contains ${b.B.desc}. Two ${b.B.cx.o}s are taken randomly one by one without replacement. (a) Find the probability that both ${b.B.cx.o}s are ${b.c1}. (b) Find the probability that both ${b.B.cx.o}s are the same colour. (c) Find the probability that at least one ${b.B.cx.o} is ${b.c1}.
+Sekeping kad dipilih secara rawak daripada kad bernombor ${c.lo} hingga ${c.hi}. A = peristiwa mendapat ${c.a}, B = peristiwa mendapat ${c.b} dan C = peristiwa mendapat ${c.c}. (a) Senaraikan A ∩ B. (b) Cari P(A ∪ B). (c) Adakah A dan C saling eksklusif? Seterusnya, cari P(A ∪ C).	A card is chosen randomly from cards numbered ${c.lo} to ${c.hi}. A = the event of getting ${c.a}, B = the event of getting ${c.b} and C = the event of getting ${c.c}. (a) List A ∩ B. (b) Find P(A ∪ B). (c) Are A and C mutually exclusive? Hence, find P(A ∪ C).
+Sebuah kantin menawarkan set sarapan yang terdiri daripada satu makanan, iaitu ${prAtau(fa.map(x => `${x[0]} (${x[1]})`))}, dan satu minuman, iaitu ${prAtau(da.map(x => `${x[0]} (${x[1]})`))}. Seorang murid memilih satu set secara rawak.	A canteen offers a breakfast set that consists of one food, namely ${prAtau(fa.map(x => `${x[0]} (${x[1]})`))}, and one drink, namely ${prAtau(da.map(x => `${x[0]} (${x[1]})`))}. A pupil chooses one set randomly.
+Sekeping syiling dilambung dan sebiji dadu adil dilambung. G mewakili gambar dan A mewakili angka. (a) Nyatakan n(S). (b) Senaraikan kesudahan bagi peristiwa mendapat ${cd.ev}. (c) Cari kebarangkalian peristiwa itu.	A coin is tossed and a fair dice is rolled. G represents the picture side and A represents the number side. (a) State n(S). (b) List the outcomes for the event of getting ${cd.ev}. (c) Find the probability of the event.
+Pemutar pertama berlabel ${prDan(prRange(1, n).map(String))}, manakala pemutar kedua berwarna ${L.length === 2 ? 'merah (M) dan biru (B)' : 'merah (M), biru (B) dan hijau (H)'}. Kedua-dua pemutar diputar sekali.	The first spinner is labelled ${prDan(prRange(1, n).map(String))}, whereas the second spinner is coloured ${L.length === 2 ? 'red (R) and blue (B)' : 'red (R), blue (B) and green (G)'}. Both spinners are spun once.
+Pemutar P dibahagikan kepada ${n1} sektor sama besar dengan ${k1} sektor berwarna merah. Pemutar Q dibahagikan kepada ${n2} sektor sama besar dengan ${k2} sektor berwarna merah. Kedua-dua pemutar diputar sekali.	Spinner P is divided into ${n1} equal sectors with ${k1} red sectors. Spinner Q is divided into ${n2} equal sectors with ${k2} red sectors. Both spinners are spun once.
+${N} mengambil ${B.se} ${B.cx.o} secara rawak dari sebuah ${B.cx.bk} yang mengandungi ${B.desc}, mencatat warnanya dan memasukkannya semula. Dia mengulangi langkah itu sekali lagi. Apakah kebarangkalian ${ev}?	${N} takes one ${B.cx.o} randomly from a ${B.cx.bk} that contains ${B.desc}, records its colour and puts it back. The step is repeated once more. What is the probability of ${ev}?
+${prCap(B.se)} ${B.cx.o} diambil secara rawak dari sebuah ${B.cx.bk} yang mengandungi ${B.desc}. ${prCap(B.cx.o)} itu tidak dikembalikan, kemudian ${B.se} ${B.cx.o} lagi diambil. Hitung kebarangkalian ${ev}.	One ${B.cx.o} is taken randomly from a ${B.cx.bk} that contains ${B.desc}. The ${B.cx.o} is not returned, then another ${B.cx.o} is taken. Calculate the probability of ${ev}.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. ${prCap(B.se)} ${B.cx.o} diambil secara rawak, warnanya dicatat dan ${B.cx.o} itu dikembalikan. Kemudian ${B.se} ${B.cx.o} diambil lagi. Cari kebarangkalian ${ev}.	A ${B.cx.bk} contains ${B.desc}. One ${B.cx.o} is taken randomly, its colour is recorded and the ${B.cx.o} is returned. Then one ${B.cx.o} is taken again. Find the probability of ${ev}.
+Tiga keping syiling dilambung serentak. G mewakili gambar dan A mewakili angka. (a) Nyatakan n(S). (b) Senaraikan kesudahan bagi peristiwa mendapat ${c3.ev}. (c) Cari kebarangkalian mendapat ${c3.ev}.	Three coins are tossed at the same time. G represents the picture side and A represents the number side. (a) State n(S). (b) List the outcomes for the event of getting ${c3.ev}. (c) Find the probability of getting ${c3.ev}.
+Sebuah kedai mempunyai dua mesin fotostat, P dan Q, yang berfungsi secara tak bersandar. Kebarangkalian mesin P berfungsi ialah ${prHs(p)} dan kebarangkalian mesin Q berfungsi ialah ${prHs(q)}.	A shop has two photocopy machines, P and Q, which function independently. The probability that machine P functions is ${prHs(p)} and the probability that machine Q functions is ${prHs(q)}.
+Sebuah kilang mempunyai tiga mesin, X, Y dan Z, yang beroperasi secara tak bersandar. Kebarangkalian mesin X, Y dan Z tidak rosak dalam sehari ialah ${prDan(v.map(prHs))}, masing-masing.	A factory has three machines, X, Y and Z, which operate independently. The probabilities that machines X, Y and Z do not break down in a day are ${prDan(v.map(prHs))} respectively.
+Kotak P mengandungi kad bernombor ${prDan(N.map(String))}. Kotak Q mengandungi kad huruf ${prDan(L)}. Sekeping kad dicabut secara rawak dari setiap kotak, bermula dengan kotak P.	Box P contains cards numbered ${prDan(N.map(String))}. Box Q contains letter cards ${prDan(L)}. A card is drawn randomly from each box, starting with box P.
+Kebarangkalian bas pertama tiba tepat pada masanya ialah ${prHs(p)} dan kebarangkalian bas kedua tiba tepat pada masanya ialah ${prHs(q)}. Ketibaan kedua-dua bas tidak bersandar.	The probability that the first bus arrives on time is ${prHs(p)} and the probability that the second bus arrives on time is ${prHs(q)}. The arrivals of the two buses are independent.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. Dua ${B.cx.cl} ${B.cx.o} diambil satu demi satu dengan pemulangan. ${N} berkata kebarangkalian ${ev} ialah ${wrong}. Adakah ${N} betul?	A ${B.cx.bk} contains ${B.desc}. Two ${B.cx.o}s are taken one by one with replacement. ${N} says the probability of ${ev} is ${wrong}. Is ${N} correct?
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. Dua ${B.cx.cl} ${B.cx.o} diambil satu demi satu tanpa pemulangan. ${N} berkata kebarangkalian ${ev} ialah ${wrong}. Adakah ${N} betul?	A ${B.cx.bk} contains ${B.desc}. Two ${B.cx.o}s are taken one by one without replacement. ${N} says the probability of ${ev} is ${wrong}. Is ${N} correct?
+(b) P(sama warna) = ${fr(a, t)} × ${fr(a - 1, t - 1)} + ${fr(b, t)} × ${fr(b - 1, t - 1)} = ${fr(a * (a - 1), t * (t - 1))} + ${fr(b * (b - 1), t * (t - 1))} = ${prF(same)}	(b) P(same colour) = ${fr(a, t)} × ${fr(a - 1, t - 1)} + ${fr(b, t)} × ${fr(b - 1, t - 1)} = ${fr(a * (a - 1), t * (t - 1))} + ${fr(b * (b - 1), t * (t - 1))} = ${prF(same)}
+Sebuah kantin menawarkan nasi lemak (N) atau mi goreng (M), dan minuman ${prAtau(D.map(d => `${d[0]} (${d[1]})`))}. Seorang murid memilih satu makanan dan satu minuman.	A canteen offers nasi lemak (N) or fried noodles (M), and the drinks ${prAtau(D.map(d => `${d[0]} (${d[1]})`))}. A pupil chooses one food and one drink.
+Kotak P mengandungi kad bernombor ${prDan(N.map(String))}. Kotak Q mengandungi kad huruf A, B, E dan K. Sekeping kad dicabut dari setiap kotak, bermula dengan kotak P.	Box P contains cards numbered ${prDan(N.map(String))}. Box Q contains letter cards A, B, E and K. A card is drawn from each box, starting with box P.
+${N} mengambil dua ${B.cx.cl} ${B.cx.o} secara rawak, satu demi satu tanpa pemulangan, dari sebuah ${B.cx.bk} yang mengandungi ${B.desc}. Hitung kebarangkalian ${ev}.	${N} takes two ${B.cx.o}s randomly, one by one without replacement, from a ${B.cx.bk} that contains ${B.desc}. Calculate the probability of ${ev}.
+Sekeping syiling dilambung dan sekeping kad dicabut secara rawak daripada ${n} keping kad bernombor ${a} hingga ${a + n - 1}. G mewakili gambar dan A mewakili angka.	A coin is tossed and a card is drawn randomly from ${n} cards numbered ${a} to ${a + n - 1}. G represents the picture side and A represents the number side.
+${prCap(B.desc)} dimasukkan ke dalam sebuah ${B.cx.bk}. Dua ${B.cx.cl} ${B.cx.o} diambil secara rawak satu demi satu dengan pemulangan. Hitung kebarangkalian ${ev}.	${prCap(B.desc)} are put into a ${B.cx.bk}. Two ${B.cx.o}s are taken randomly one by one with replacement. Calculate the probability of ${ev}.
+Sebuah beg mengandungi sebiji guli merah (M), sebiji guli biru (B) dan sebiji guli hijau (H). Sebiji guli diambil, dikembalikan, kemudian sebiji guli diambil lagi.	A bag contains a red marble (R), a blue marble (B) and a green marble (G). A marble is taken, returned, then a marble is taken again.
+Jadual di bawah menunjukkan ruang sampel apabila dua biji dadu dilambung; setiap sel ialah ${op} dua nombor. Hitung P(A), dengan A ialah peristiwa mendapat ${ev}.	The table below shows the sample space when two dice are rolled; each cell is the ${op} of the two numbers. Calculate P(A), where A is the event of getting ${ev}.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. Dua ${B.cx.cl} ${B.cx.o} diambil tanpa pemulangan. ${N} berkata kebarangkalian ${ev} ialah ${wrong}. Adakah ${N} betul?	A ${B.cx.bk} contains ${B.desc}. Two ${B.cx.o}s are taken without replacement. ${N} says the probability of ${ev} is ${wrong}. Is ${N} correct?
+Dua biji dadu dilambung. Jadual di bawah menunjukkan ${op} dua nombor. ${N} berkata kebarangkalian mendapat ${ev} ialah ${fr(nA, 36 - nA)}. Adakah ${N} betul?	Two dice are rolled. The table below shows the ${op} of the two numbers. ${N} says the probability of getting ${ev} is ${fr(nA, 36 - nA)}. Is ${N} correct?
+Kebarangkalian hujan pada hari Sabtu ialah ${prHs(p)} dan kebarangkalian hujan pada hari Ahad ialah ${prHs(q)}. Cuaca pada kedua-dua hari itu tidak bersandar.	The probability of rain on Saturday is ${prHs(p)} and the probability of rain on Sunday is ${prHs(q)}. The weather on the two days is independent.
+Seorang murid lelaki dipilih daripada ${prDan(Bn)}, dan seorang murid perempuan dipilih daripada ${prDan(Gn)} untuk mewakili kelas dalam pertandingan kuiz.	A boy is chosen from ${prDan(Bn)}, and a girl is chosen from ${prDan(Gn)} to represent the class in a quiz competition.
+${N} mengira seperti tanpa pemulangan. Dengan pemulangan, bilangan ${B.cx.o} tidak berubah, jadi kebarangkalian cabutan kedua sama dengan cabutan pertama.	${N} calculated as if without replacement. With replacement, the number of ${B.cx.o}s does not change, so the probability of the second draw is the same as the first draw.
+Sebuah kereta melalui tiga lampu isyarat. Kebarangkalian lampu isyarat pertama, kedua dan ketiga berwarna hijau ialah ${prDan(q.map(prF))}, masing-masing.	A car passes through three traffic lights. The probabilities that the first, second and third traffic lights are green are ${prDan(q.map(prF))} respectively.
+Kebarangkalian ${A} lulus ujian memandu ialah ${prHs(a)} dan kebarangkalian ${Bn} lulus ujian memandu ialah ${prHs(b)}. Keputusan mereka tidak bersandar.	The probability that ${A} passes the driving test is ${prHs(a)} and the probability that ${Bn} passes the driving test is ${prHs(b)}. Their results are independent.
+${N} mengambil dua ${B.cx.cl} ${B.cx.o} satu demi satu tanpa pemulangan dari sebuah ${B.cx.bk} yang mengandungi ${B.desc}. Apakah kebarangkalian ${ev}?	${N} takes two ${B.cx.o}s one by one without replacement from a ${B.cx.bk} that contains ${B.desc}. What is the probability of ${ev}?
+Kebarangkalian ${A} mengena sasaran ialah ${prHs(p)} dan kebarangkalian ${B} mengena sasaran ialah ${prHs(q)}. Mereka memanah sekali setiap seorang.	The probability that ${A} hits the target is ${prHs(p)} and the probability that ${B} hits the target is ${prHs(q)}. They each shoot once.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. Dua ${B.cx.cl} ${B.cx.o} diambil secara rawak satu demi satu tanpa pemulangan. Cari kebarangkalian ${ev}.	A ${B.cx.bk} contains ${B.desc}. Two ${B.cx.o}s are taken randomly one by one without replacement. Find the probability of ${ev}.
+Dalam satu permainan, seorang pemain menang jika mendapat ${ev} apabila dua biji dadu adil dilambung. Apakah kebarangkalian seorang pemain menang?	In a game, a player wins if ${ev} is obtained when two fair dice are rolled. What is the probability that a player wins?
+(a) Sains sahaja = ${A} − ${I} = ${A - I}, Matematik sahaja = ${B} − ${I} = ${B - I}, kedua-dua = ${I}, tiada kelab = ${t} − ${A + B - I} = ${o}	(a) Science only = ${A} − ${I} = ${A - I}, Mathematics only = ${B} − ${I} = ${B - I}, both = ${I}, no club = ${t} − ${A + B - I} = ${o}
+Bagi dua peristiwa A dan B, P(A) = ${pa}, P(B) = ${pb} dan P(A ∩ B) = ${pi}. Adakah A dan B peristiwa tak bersandar? Tunjukkan pengiraan anda.	For two events A and B, P(A) = ${pa}, P(B) = ${pb} and P(A ∩ B) = ${pi}. Are A and B independent events? Show your calculation.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. Dua ${B.cx.cl} ${B.cx.o} diambil tanpa pemulangan. Berapakah kebarangkalian kedua-duanya sama warna?	A ${B.cx.bk} contains ${B.desc}. Two ${B.cx.o}s are taken without replacement. What is the probability that both are the same colour?
+${desc} Gambar rajah pokok di bawah menunjukkan semua kesudahan yang mungkin. (a) Senaraikan ruang sampel, S. (b) Cari kebarangkalian ${ev}.	${desc} The tree diagram below shows all the possible outcomes. (a) List the sample space, S. (b) Find the probability of ${ev}.
+Bagi dua peristiwa A dan B, P(A) = ${pa}, P(B) = ${pb} dan P(A ∪ B) = ${pu}. Hitung P(A ∩ B) dan nyatakan sama ada A dan B saling eksklusif.	For two events A and B, P(A) = ${pa}, P(B) = ${pb} and P(A ∪ B) = ${pu}. Calculate P(A ∩ B) and state whether A and B are mutually exclusive.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. Dua ${B.cx.cl} ${B.cx.o} diambil satu demi satu tanpa pemulangan. Berapakah kebarangkalian ${D.ev}?	A ${B.cx.bk} contains ${B.desc}. Two ${B.cx.o}s are taken one by one without replacement. What is the probability of ${D.ev}?
+${x} A = peristiwa mendapat ${a}, B = peristiwa mendapat ${b}. Dengan menggunakan rumus P(A ∪ B) = P(A) + P(B) − P(A ∩ B), hitung P(A ∪ B).	${x} A = the event of getting ${a}, B = the event of getting ${b}. By using the formula P(A ∪ B) = P(A) + P(B) − P(A ∩ B), calculate P(A ∪ B).
+Kebarangkalian ${N} bangun lewat ialah ${prHs(a)} dan kebarangkalian bas sekolah rosak ialah ${prHs(b)}. Dua peristiwa ini tidak bersandar.	The probability that ${N} wakes up late is ${prHs(a)} and the probability that the school bus breaks down is ${prHs(b)}. These two events are independent.
+${x} A = peristiwa mendapat ${a}, B = peristiwa mendapat ${b}. Senaraikan A ∩ B. Seterusnya, nyatakan sama ada A dan B saling eksklusif.	${x} A = the event of getting ${a}, B = the event of getting ${b}. List A ∩ B. Hence, state whether A and B are mutually exclusive.
+${r.p(PRNAMA)} mempunyai ${a} helai baju dan ${b} helai seluar yang berlainan. Dia memilih sehelai baju dan sehelai seluar secara rawak.	${r.p(PRNAMA)} has ${a} different shirts and ${b} different pairs of trousers. A shirt and a pair of trousers are chosen randomly.
+Seorang murid memilih secara rawak satu makanan, nasi lemak (N) atau mi goreng (M), dan satu minuman, teh (T), kopi (K) atau jus (J).	A pupil randomly chooses one food, nasi lemak (N) or fried noodles (M), and one drink, tea (T), coffee (K) or juice (J).
+(a) Cabutan kedua: selepas ${L1}: ${lab(a - 1, t - 1)} dan ${lab(b, t - 1)}; selepas ${L2}: ${lab(a, t - 1)} dan ${lab(b - 1, t - 1)}	(a) Second draw: after ${L1}: ${lab(a - 1, t - 1)} and ${lab(b, t - 1)}; after ${L2}: ${lab(a, t - 1)} and ${lab(b - 1, t - 1)}
+(b) P(berlainan warna) = ${fr(a, t)} × ${fr(b, t - 1)} + ${fr(b, t)} × ${fr(a, t - 1)} = ${fr(2 * a * b, t * (t - 1))} = ${prF(diff)}	(b) P(different colours) = ${fr(a, t)} × ${fr(b, t - 1)} + ${fr(b, t)} × ${fr(a, t - 1)} = ${fr(2 * a * b, t * (t - 1))} = ${prF(diff)}
+(a) Cabang: H ${d(P)}, H′ ${d(Pn)}; selepas H: L ${d(Q1)}, L′ ${d(prOneMinus(Q1))}; selepas H′: L ${d(Q2)}, L′ ${d(prOneMinus(Q2))}	(a) Branches: H ${d(P)}, H′ ${d(Pn)}; after H: L ${d(Q1)}, L′ ${d(prOneMinus(Q1))}; after H′: L ${d(Q2)}, L′ ${d(prOneMinus(Q2))}
+Dalam satu perlawanan bola sepak, kebarangkalian pasukan sekolah menang ialah ${prHs(w)} dan kebarangkalian seri ialah ${prHs(s)}.	In a football match, the probability that the school team wins is ${prHs(w)} and the probability of a draw is ${prHs(s)}.
+Gambar rajah Venn di bawah menunjukkan bilangan murid dalam sebuah kelas. A = {murid yang ${V[0]}} dan B = {murid yang ${V[1]}}.	The Venn diagram below shows the number of pupils in a class. A = {pupils ${V[0]}} and B = {pupils ${V[1]}}.
+${desc} Dengan menggunakan gambar rajah pokok di bawah, senaraikan kesudahan bagi peristiwa ${ev} dan hitung kebarangkaliannya.	${desc} By using the tree diagram below, list the outcomes for the event of ${ev} and calculate its probability.
+${x} ${N} berkata peristiwa mendapat ${a} dan peristiwa mendapat ${b} ${ex ? 'tidak ' : ''}saling eksklusif. Adakah ${N} betul?	${x} ${N} says the event of getting ${a} and the event of getting ${b} are ${ex ? 'not ' : ''}mutually exclusive. Is ${N} correct?
+Dua biji dadu adil dilambung. Jadual di bawah menunjukkan ${op} dua nombor yang diperoleh. Cari kebarangkalian mendapat ${ev}.	Two fair dice are rolled. The table below shows the ${op} of the two numbers obtained. Find the probability of getting ${ev}.
+Setiap huruf daripada perkataan "${w}" ditulis pada sekeping kad. Sekeping kad dipilih secara rawak dan sebiji dadu dilambung.	Each letter of the word "${w}" is written on a card. A card is chosen randomly and a dice is rolled.
+Kesudahan ${miss} tertinggal. Setiap kesudahan eksperimen pertama mesti dipasangkan dengan setiap kesudahan eksperimen kedua.	The outcome ${miss} is missing. Each outcome of the first experiment must be paired with each outcome of the second experiment.
+Pemutar P mempunyai ${m} sektor sama besar dan pemutar Q mempunyai ${n} sektor sama besar. Kedua-dua pemutar diputar sekali.	Spinner P has ${m} equal sectors and spinner Q has ${n} equal sectors. Both spinners are spun once.
+Kebarangkalian ${A} lulus ujian Matematik ialah ${prHs(p)} dan kebarangkalian ${B} lulus ujian yang sama ialah ${prHs(q)}.	The probability that ${A} passes the Mathematics test is ${prHs(p)} and the probability that ${B} passes the same test is ${prHs(q)}.
+Diberi P(A) = ${pa}, P(B) = ${pb} dan P(A ∩ B) = ${pi}. Tentukan sama ada peristiwa A dan B bersandar atau tak bersandar.	Given P(A) = ${pa}, P(B) = ${pb} and P(A ∩ B) = ${pi}. Determine whether events A and B are dependent or independent.
+${x} A ialah peristiwa mendapat ${a} dan B ialah peristiwa mendapat ${b}. Tentukan sama ada A dan B saling eksklusif.	${x} A is the event of getting ${a} and B is the event of getting ${b}. Determine whether A and B are mutually exclusive.
+Sekeping syiling dilambung dan sebuah pemutar berlabel 1, 2, 3 dan 4 diputar. G mewakili gambar dan A mewakili angka.	A coin is tossed and a spinner labelled 1, 2, 3 and 4 is spun. G represents the picture side and A represents the number side.
+${N} menambah ${parts.join(' + ')}. Bilangan kesudahan peristiwa bergabung ialah hasil darab, ${parts.join(' × ')}.	${N} added ${parts.join(' + ')}. The number of outcomes of a combined event is the product, ${parts.join(' × ')}.
+Sekeping syiling dilambung dan sebuah pemutar berlabel ${prDan(L)} diputar. G mewakili gambar dan A mewakili angka.	A coin is tossed and a spinner labelled ${prDan(L)} is spun. G represents the picture side and A represents the number side.
+Sekeping kad dipilih secara rawak daripada ${n} keping kad bernombor 1 hingga ${n}, dan sekeping syiling dilambung.	A card is chosen randomly from ${n} cards numbered 1 to ${n}, and a coin is tossed.
+Berdasarkan jadual ${op} dua biji dadu di bawah, nyatakan n(A) dan P(A) bagi peristiwa A, iaitu mendapat ${ev}.	Based on the table of the ${op} of two dice below, state n(A) and P(A) for event A, that is getting ${ev}.
+${N} mendarab dua kebarangkalian. Untuk "atau" bagi peristiwa saling eksklusif, tambah: P(A ∪ B) = P(A) + P(B).	${N} multiplied the two probabilities. For "or" with mutually exclusive events, add: P(A ∪ B) = P(A) + P(B).
+(b) P(lewat) = ${d(P)} × ${d(Q1)} + ${d(Pn)} × ${d(Q2)} = ${d(prMul(P, Q1))} + ${d(prMul(Pn, Q2))} = ${d(late)}	(b) P(late) = ${d(P)} × ${d(Q1)} + ${d(Pn)} × ${d(Q2)} = ${d(prMul(P, Q1))} + ${d(prMul(Pn, Q2))} = ${d(late)}
+${N} tidak mengurangkan bilangan ${B.cx.o} selepas cabutan pertama. Tanpa pemulangan, peristiwa ini bersandar.	${N} did not reduce the number of ${B.cx.o}s after the first draw. Without replacement, these events are dependent.
+${x} ${N} berkata kebarangkalian ${ev} ialah ${wrong}. Adakah ${N} betul? Gunakan gambar rajah pokok di bawah.	${x} ${N} says the probability of ${ev} is ${wrong}. Is ${N} correct? Use the tree diagram below.
+(c) P(sekurang-kurangnya satu ${c1}) = 1 − P(${L2}, ${L2}) = 1 − ${fr(b * (b - 1), t * (t - 1))} = ${prF(atl)}	(c) P(at least one ${c1}) = 1 − P(${L2}, ${L2}) = 1 − ${fr(b * (b - 1), t * (t - 1))} = ${prF(atl)}
+${d.x} (a) Cari kebarangkalian ${d.both}. (b) Cari kebarangkalian ${d.one}. (c) Cari kebarangkalian ${d.atl}.	${d.x} (a) Find the probability of ${d.both}. (b) Find the probability of ${d.one}. (c) Find the probability of ${d.atl}.
+${x} A ialah peristiwa mendapat ${a} dan B ialah peristiwa mendapat ${b}. Senaraikan unsur A ∩ B dan A ∪ B.	${x} A is the event of getting ${a} and B is the event of getting ${b}. List the elements of A ∩ B and A ∪ B.
+Seorang ketua kelas dipilih, kemudian seorang penolong ketua kelas dipilih daripada murid yang tinggal.	A class monitor is chosen, then an assistant class monitor is chosen from the remaining pupils.
+Kebarangkalian ${prDan(N)} menjawab betul satu soalan kuiz masing-masing ialah ${prDan(v.map(prHs))}.	The probabilities that ${prDan(N)} answer a quiz question correctly are ${prDan(v.map(prHs))} respectively.
+Berdasarkan gambar rajah Venn bilangan murid, seorang murid dipilih secara rawak. Berapakah P(A ∪ B)?	Based on the Venn diagram of the number of pupils, a pupil is chosen randomly. What is P(A ∪ B)?
+P(A) = ${pa}, P(B) = ${pb} dan P(A ∩ B) = ${pi}. ${N} berkata A dan B bersandar. Adakah ${N} betul?	P(A) = ${pa}, P(B) = ${pb} and P(A ∩ B) = ${pi}. ${N} says A and B are dependent. Is ${N} correct?
+Sebiji dadu dilambung. Pasangan peristiwa manakah <b>${want ? '' : 'tidak '}saling eksklusif</b>?	A dice is rolled. Which pair of events is <b>${want ? '' : 'not '}mutually exclusive</b>?
+Sebiji dadu dilambung dan sebuah pemutar yang dibahagikan kepada ${k} sektor sama besar diputar.	A dice is rolled and a spinner divided into ${k} equal sectors is spun.
+${desc} Dengan melukis gambar rajah pokok atau jadual, senaraikan semua kesudahan yang mungkin.	${desc} By drawing a tree diagram or a table, list all the possible outcomes.
+${x} A = peristiwa mendapat ${a}, B = peristiwa mendapat ${b}. Nyatakan n(A ∩ B) dan n(A ∪ B).	${x} A = the event of getting ${a}, B = the event of getting ${b}. State n(A ∩ B) and n(A ∪ B).
+Cabutan pertama: ${fr(D.g[0][0], D.g[0][1])}. Tanpa pemulangan, tinggal ${B.t - 1} ${B.cx.o}.	First draw: ${fr(D.g[0][0], D.g[0][1])}. Without replacement, ${B.t - 1} ${B.cx.o}s remain.
+${x} Adakah peristiwa mendapat ${a} dan peristiwa mendapat ${b} saling eksklusif? Terangkan.	${x} Are the event of getting ${a} and the event of getting ${b} mutually exclusive? Explain.
+${mn.desc} (a) Senaraikan semua pilihan set yang mungkin. (b) Cari kebarangkalian ${mn.ev}.	${mn.desc} (a) List all the possible set choices. (b) Find the probability of ${mn.ev}.
+${x} ${N} berkata kebarangkalian mendapat ${a} atau ${b} ialah ${wrong}. Adakah ${N} betul?	${x} ${N} says the probability of getting ${a} or ${b} is ${wrong}. Is ${N} correct?
+${x} Dengan menganggap peristiwa-peristiwa ini tak bersandar, hitung kebarangkalian ${ev}.	${x} By assuming the events are independent, calculate the probability of ${ev}.
+Bilangan kesudahan peristiwa bergabung = hasil darab bilangan kesudahan setiap eksperimen.	The number of outcomes of a combined event = the product of the number of outcomes of each experiment.
+A dan B ialah dua peristiwa saling eksklusif dengan P(A) = ${prF(a)} dan P(B) = ${prF(b)}.	A and B are two mutually exclusive events with P(A) = ${prF(a)} and P(B) = ${prF(b)}.
+(b) n(Sains atau Matematik) = ${A} + ${B} − ${I} = ${A + B - I}, P = ${prEq(A + B - I, t)}	(b) n(Science or Mathematics) = ${A} + ${B} − ${I} = ${A + B - I}, P = ${prEq(A + B - I, t)}
+Sekeping kad dipilih secara rawak daripada ${hi} keping kad bernombor ${lo} hingga ${hi}.	A card is chosen randomly from ${hi} cards numbered ${lo} to ${hi}.
+(c) A ∩ C = ∅, maka P(A ∪ C) = ${fr(10, 20)} + ${fr(2, 20)} = ${fr(12, 20)} = ${fr(3, 5)}	(c) A ∩ C = ∅, so P(A ∪ C) = ${fr(10, 20)} + ${fr(2, 20)} = ${fr(12, 20)} = ${fr(3, 5)}
+${desc} ${N} menyenaraikan peristiwa mendapat ${ev} sebagai ${wrong}. Adakah ${N} betul?	${desc} ${N} lists the event of getting ${ev} as ${wrong}. Is ${N} correct?
+Penyebut mestilah n(S) = 36, bukan bilangan sel yang tidak memenuhi syarat (${36 - nA}).	The denominator must be n(S) = 36, not the number of cells that do not satisfy the condition (${36 - nA}).
+Nyatakan sama ada dua peristiwa dalam situasi berikut bersandar atau tak bersandar: ${s}	State whether the two events in the following situation are dependent or independent: ${s}
+${N} menambah dua kebarangkalian. Untuk peristiwa tak bersandar, P(A ∩ B) = P(A) × P(B).	${N} added the two probabilities. For independent events, P(A ∩ B) = P(A) × P(B).
+${N} hanya mengira satu laluan. Tambah kebarangkalian semua laluan yang memenuhi syarat.	${N} only counted one path. Add the probabilities of all the paths that satisfy the condition.
+Kelaskan situasi berikut sebagai peristiwa bersandar atau peristiwa tak bersandar. ${s}	Classify the following situation as dependent events or independent events. ${s}
+${N} mengira 1 − P(kedua-duanya berlaku). Sepatutnya 1 − P(kedua-duanya tidak berlaku).	${N} calculated 1 − P(both occur). It should be 1 − P(neither occurs).
+Pasangkan setiap kesudahan eksperimen pertama dengan setiap kesudahan eksperimen kedua.	Pair each outcome of the first experiment with each outcome of the second experiment.
+A dan B ialah dua peristiwa tak bersandar dengan P(A) = ${prF(a)} dan P(B) = ${prF(b)}.	A and B are two independent events with P(A) = ${prF(a)} and P(B) = ${prF(b)}.
+Sebuah ${B.cx.bk} mengandungi ${B.desc}. ${prCap(B.se)} ${B.cx.o} diambil secara rawak.	A ${B.cx.bk} contains ${B.desc}. One ${B.cx.o} is taken randomly.
+${N} hanya mengira satu laluan. "Tepat satu" mempunyai dua laluan yang mesti ditambah.	${N} only counted one path. "Exactly one" has two paths that must be added.
+Sekeping kad dicabut, dikembalikan ke dalam kotak, kemudian sekeping kad lagi dicabut.	A card is drawn, returned to the box, then another card is drawn.
+${N} melambung dua biji dadu adil serentak. Hitung kebarangkalian dia mendapat ${ev}.	${N} rolls two fair dice at the same time. Calculate the probability of getting ${ev}.
+Situasi manakah menunjukkan peristiwa <b>${want ? 'bersandar' : 'tak bersandar'}</b>?	Which situation shows <b>${want ? 'dependent' : 'independent'}</b> events?
+${x} Cari kebarangkalian mendapat ${a} atau ${b}, dengan menyenaraikan unsur A ∪ B.	${x} Find the probability of getting ${a} or ${b}, by listing the elements of A ∪ B.
+Sekeping syiling dan sebiji dadu dilambung. G mewakili gambar dan A mewakili angka.	A coin and a dice are tossed. G represents the picture side and A represents the number side.
+(c) A ∩ C = ∅, maka P(A ∪ C) = ${fr(nA, hi)} + ${fr(nC, hi)} = ${prEq(nA + nC, hi)}	(c) A ∩ C = ∅, so P(A ∪ C) = ${fr(nA, hi)} + ${fr(nC, hi)} = ${prEq(nA + nC, hi)}
+${x} Dengan menggunakan rumus P(A ∩ B) = P(A) × P(B), hitung kebarangkalian ${ev}.	${x} By using the formula P(A ∩ B) = P(A) × P(B), calculate the probability of ${ev}.
+${desc} Berapakah bilangan unsur dalam ruang sampel bagi peristiwa bergabung ini?	${desc} What is the number of elements in the sample space for this combined event?
+Murid yang sudah dipilih tidak boleh dipilih lagi, jadi bilangan pilihan berubah.	The pupil already chosen cannot be chosen again, so the number of choices changes.
+${x} Lengkapkan gambar rajah pokok di bawah, kemudian cari kebarangkalian ${ev}.	${x} Complete the tree diagram below, then find the probability of ${ev}.
+Kebarangkalian pelengkap: 1 − ${d(D.P)} = ${d(D.Pn)}, 1 − ${d(D.Q)} = ${d(D.Qn)}	Complementary probabilities: 1 − ${d(D.P)} = ${d(D.Pn)}, 1 − ${d(D.Q)} = ${d(D.Qn)}
+${desc} A ialah peristiwa mendapat ${ev}. Senaraikan unsur A dan nyatakan n(A).	${desc} A is the event of getting ${ev}. List the elements of A and state n(A).
+${x} Apakah kebarangkalian ${ev}? Anggap peristiwa-peristiwa itu tak bersandar.	${x} What is the probability of ${ev}? Assume the events are independent.
+Tiga keping syiling dilambung serentak. G mewakili gambar dan A mewakili angka.	Three coins are tossed at the same time. G represents the picture side and A represents the number side.
+${desc} ${N} melukis gambar rajah pokok di bawah. Apakah kebarangkalian ${ev}?	${desc} ${N} draws the tree diagram below. What is the probability of ${ev}?
+${x} Jika seorang murid dipilih secara rawak, apakah kebarangkalian dia ${ev}?	${x} If a pupil is chosen randomly, what is the probability that the pupil is ${ev}?
+Dua keping syiling dilambung serentak. G mewakili gambar dan A mewakili angka.	Two coins are tossed at the same time. G represents the picture side and A represents the number side.
+(c) 1 − P(kedua-dua ${c2}) = 1 − ${fr(b * (b - 1), t * (t - 1))} = ${prF(atl)}	(c) 1 − P(both ${c2}) = 1 − ${fr(b * (b - 1), t * (t - 1))} = ${prF(atl)}
+${desc} ${N} menulis ruang sampelnya sebagai S = ${wrong}. Adakah ${N} betul?	${desc} ${N} writes the sample space as S = ${wrong}. Is ${N} correct?
+${s} Adakah peristiwa-peristiwa ini bersandar atau tak bersandar? Beri sebab.	${s} Are these events dependent or independent? Give a reason.
+${x} Seorang murid dipilih secara rawak. Cari kebarangkalian murid itu ${ev}.	${x} A pupil is chosen randomly. Find the probability that the pupil is ${ev}.
+Amir mendapat nombor 6 pada dadunya dan Siti mendapat gambar pada syilingnya.	Amir gets the number 6 on his dice and Siti gets a picture side on her coin.
+${desc} Tulis ruang sampel bagi peristiwa bergabung ini dalam tatatanda set.	${desc} Write the sample space for this combined event in set notation.
+Sekeping syiling dilambung dua kali. G mewakili gambar dan A mewakili angka.	A coin is tossed twice. G represents the picture side and A represents the number side.
+Dua biji gula-gula diambil dari sebuah balang dan gula-gula pertama dimakan.	Two sweets are taken from a jar and the first sweet is eaten.
+${desc} Berdasarkan gambar rajah pokok di bawah, cari kebarangkalian ${ev}.	${desc} Based on the tree diagram below, find the probability of ${ev}.
+${x} ${N} mahu mendapat ${a} atau ${b}. Apakah kebarangkalian ${N} berjaya?	${x} ${N} wants to get ${a} or ${b}. What is the probability that ${N} succeeds?
+Guli pertama dikembalikan, jadi kebarangkalian cabutan kedua tidak berubah.	The first marble is returned, so the probability of the second draw does not change.
+${x} Berdasarkan gambar rajah pokok di bawah, hitung kebarangkalian ${ev}.	${x} Based on the tree diagram below, calculate the probability of ${ev}.
+${x} ${N} berkata kebarangkalian ${ev} ialah ${wrong}. Adakah ${N} betul?	${x} ${N} says the probability of ${ev} is ${wrong}. Is ${N} correct?
+Kedua-dua peristiwa mempunyai unsur sepunya, jadi boleh berlaku serentak.	Both events have common elements, so they can occur at the same time.
+${x} Hitung kebarangkalian seorang murid yang dipilih secara rawak ${ev}.	${x} Calculate the probability that a pupil chosen randomly is ${ev}.
+${x} Dengan menggunakan peristiwa pelengkap, hitung kebarangkalian ${ev}.	${x} By using the complementary event, calculate the probability of ${ev}.
+Kesudahan lambungan pertama tidak mempengaruhi kesudahan lambungan kedua.	The outcome of the first toss does not affect the outcome of the second toss.
+Tanya: adakah kesudahan peristiwa pertama mempengaruhi peristiwa kedua?	Ask: does the outcome of the first event affect the second event?
+P(A ∪ B) = ${pu}, P(A) = ${pa} dan P(B) = ${pb}. Apakah nilai P(A ∩ B)?	P(A ∪ B) = ${pu}, P(A) = ${pa} and P(B) = ${pb}. What is the value of P(A ∩ B)?
+Dua biji guli diambil satu demi satu dari sebuah beg dengan pemulangan.	Two marbles are taken one by one from a bag with replacement.
+Diberi P(A) = ${pa}, P(B) = ${pb} dan P(A ∪ B) = ${pu}. Cari P(A ∩ B).	Given P(A) = ${pa}, P(B) = ${pb} and P(A ∪ B) = ${pu}. Find P(A ∩ B).
+Dua biji guli diambil satu demi satu dari sebuah beg tanpa pemulangan.	Two marbles are taken one by one from a bag without replacement.
+Jumlah ${B.cx.o} = ${B.t}. Dengan pemulangan, peristiwa tak bersandar.	Total ${B.cx.o}s = ${B.t}. With replacement, the events are independent.
+Dua biji dadu adil dilambung. Berapakah kebarangkalian mendapat ${nm}?	Two fair dice are rolled. What is the probability of getting ${nm}?
+P(${B} tidak mendapat ${nm}) = 1 − ${prFr(n, 6)} = ${prFr(6 - n, 6)}	P(${B} does not get ${nm}) = 1 − ${prFr(n, 6)} = ${prFr(6 - n, 6)}
+${s} ${N} berkata peristiwa-peristiwa ini ${cl}. Adakah ${N} betul?	${s} ${N} says these events are ${cl}. Is ${N} correct?
+Dua orang murid dari kelas berlainan memutar pemutar masing-masing.	Two pupils from different classes spin their own spinners.
+A ∩ B = ${Is} (unsur sepunya), A ∪ B = ${Us} (semua unsur A atau B)	A ∩ B = ${Is} (common elements), A ∪ B = ${Us} (all the elements of A or B)
+hasil tambah lebih besar daripada ${s} atau kedua-dua nombor ganjil	a sum greater than ${s} or both numbers odd
+(a) Digit puluh: 4 pilihan, digit sa: 3 pilihan. n(S) = 4 × 3 = 12	(a) Tens digit: 4 choices, units digit: 3 choices. n(S) = 4 × 3 = 12
+Kad dikembalikan, jadi kebarangkalian cabutan kedua tidak berubah.	The card is returned, so the probability of the second draw does not change.
+${desc} Senaraikan semua kesudahan bagi peristiwa mendapat ${ev}.	${desc} List all the outcomes for the event of getting ${ev}.
+${N} tidak menolak P(A ∩ B). Unsur sepunya telah dikira dua kali.	${N} did not subtract P(A ∩ B). The common elements have been counted twice.
+${x} Dengan mendarab kebarangkalian, hitung kebarangkalian ${ev}.	${x} By multiplying the probabilities, calculate the probability of ${ev}.
+Dua biji dadu adil dilambung. Cari kebarangkalian mendapat ${ev}.	Two fair dice are rolled. Find the probability of getting ${ev}.
+murid itu memilih nasi lemak dengan minuman panas (teh atau kopi)	the pupil choosing nasi lemak with a hot drink (tea or coffee)
+Putaran seorang murid tidak mempengaruhi putaran murid yang lain.	One pupil's spin does not affect the other pupil's spin.
+Menang dan seri tidak boleh berlaku serentak: saling eksklusif.	Winning and drawing cannot occur at the same time: mutually exclusive.
+Gula-gula pertama tidak dikembalikan, jadi isi balang berubah.	The first sweet is not returned, so the contents of the jar change.
+nombor ${t} pada dadu pertama atau nombor ${t} pada dadu kedua	the number ${t} on the first dice or the number ${t} on the second dice
+Tepat satu: (${D.C.ya}, ${D.C.no}) atau (${D.C.no}, ${D.C.ya})	Exactly one: (${D.C.ya}, ${D.C.no}) or (${D.C.no}, ${D.C.ya})
+Semak setiap kesudahan dalam ruang sampel secara sistematik.	Check each outcome in the sample space systematically.
+(c) P(tidak lewat) = 1 − ${d(late)} = ${d(prOneMinus(late))}	(c) P(not late) = 1 − ${d(late)} = ${d(prOneMinus(late))}
+${desc} Tulis peristiwa mendapat ${ev} dalam tatatanda set.	${desc} Write the event of getting ${ev} in set notation.
+${desc} Senaraikan kesudahan bagi peristiwa mendapat ${ev}.	${desc} List the outcomes for the event of getting ${ev}.
+${N} bangun lewat dan bas sekolah rosak pada hari yang sama	${N} waking up late and the school bus breaking down on the same day
+sekurang-kurangnya satu nombor 6 atau kedua-dua nombor sama	at least one number 6 or both numbers the same
+Sebiji dadu merah dan sebiji dadu biru dilambung serentak.	A red dice and a blue dice are rolled at the same time.
+${desc} Tanpa menyenaraikan semua kesudahan, hitung n(S).	${desc} Without listing all the outcomes, calculate n(S).
+Hujan lebat pada waktu pagi dan jalan raya menjadi sesak.	Heavy rain in the morning and the roads becoming congested.
+Seorang murid tidak mengulang kaji dan gagal dalam ujian.	A pupil does not revise and fails a test.
+Kad pertama tidak dikembalikan sebelum kad kedua dipilih.	The first card is not returned before the second card is chosen.
+${o} pertama berwarna ${c1} dan ${o} kedua berwarna ${c2}	getting a ${c1} ${o} first and a ${c2} ${o} second
+${desc} ${N} berkata n(S) = ${wrong}. Adakah ${N} betul?	${desc} ${N} says n(S) = ${wrong}. Is ${N} correct?
+Bilangan guli dalam beg berubah selepas cabutan pertama.	The number of marbles in the bag changes after the first draw.
+Bersandar, kerana P(A) × P(B) = ${pp} ≠ P(A ∩ B) = ${pi}	Dependent, because P(A) × P(B) = ${pp} ≠ P(A ∩ B) = ${pi}
+${desc} Nyatakan bilangan kesudahan yang mungkin, n(S).	${desc} State the number of possible outcomes, n(S).
+mendapat ${n1} pada dadu merah dan ${n2} pada dadu biru	getting ${n1} on the red dice and ${n2} on the blue dice
+${A} dan ${B} masing-masing melambung sebiji dadu adil.	${A} and ${B} each roll a fair dice.
+Jadual ${op} dua dadu dengan sel peristiwa diserlahkan	Table of the ${op} of two dice with the event cells highlighted
+Tidak mengulang kaji mempengaruhi peluang lulus ujian.	Not revising affects the chance of passing the test.
+Dua keping kad dipilih serentak daripada satu set kad.	Two cards are chosen at the same time from a set of cards.
+Gambar rajah Venn ahli Kelab Sains dan Kelab Matematik	Venn diagram of the members of the Science Club and Mathematics Club
+${desc} Senaraikan ruang sampel, S dan nyatakan n(S).	${desc} List the sample space, S and state n(S).
+hasil darab lebih besar daripada ${r.p([15, 18, 20])}	a product greater than ${r.p([15, 18, 20])}
+Sekeping syiling dan sebiji dadu dilambung serentak.	A coin and a dice are tossed at the same time.
+Kesudahan dadu tidak mempengaruhi kesudahan pemutar.	The outcome of the dice does not affect the outcome of the spinner.
+Tak bersandar, kerana P(A) × P(B) = ${pp} = P(A ∩ B)	Independent, because P(A) × P(B) = ${pp} = P(A ∩ B)
+${A} mendapat ${nm} tetapi ${B} tidak mendapat ${nm}	${A} getting ${nm} but ${B} not getting ${nm}
+nombor lebih besar daripada ${N[1]} dan huruf vokal	a number greater than ${N[1]} and a vowel
+sekurang-kurangnya satu bas tiba tepat pada masanya	at least one bus arriving on time
+Berlainan warna: (${c1}, ${c2}) atau (${c2}, ${c1})	Different colours: (${c1}, ${c2}) or (${c2}, ${c1})
+(a) Lihat rajah jawapan (b) ${t.same} (c) ${t.atl}	(a) See the answer diagram (b) ${t.same} (c) ${t.atl}
+(a) Lihat rajah jawapan (b) ${t.diff} (c) ${t.atl}	(a) See the answer diagram (b) ${t.diff} (c) ${t.atl}
+Kedua-dua peristiwa tidak mempunyai unsur sepunya.	Both events have no common elements.
+Maka peristiwa-peristiwa itu ${ans.toLowerCase()}.	Thus the events are ${ans.toLowerCase()}.
+${x} Cari kebarangkalian mendapat ${a} atau ${b}.	${x} Find the probability of getting ${a} or ${b}.
+(a) Lihat rajah jawapan (b) ${w.late} (c) ${w.ok}	(a) See the answer diagram (b) ${w.late} (c) ${w.ok}
+Kesudahan yang memenuhi: ${As}, n = ${hiI.length}	Outcomes that satisfy: ${As}, n = ${hiI.length}
+Sebiji dadu dilambung dan sebuah pemutar diputar.	A dice is rolled and a spinner is spun.
+Lambungan Amir tidak mempengaruhi lambungan Siti.	Amir's roll does not affect Siti's toss.
+Gambar rajah pokok hujan dan lewat, tidak lengkap	Tree diagram of rain
+${x} Cari kebarangkalian mendapat ${a} dan ${b}.	${x} Find the probability of getting ${a} and ${b}.
+murid itu memilih ${fa[1][0]} dengan ${da[1][0]}	the pupil choosing ${fa[1][0]} with ${da[1][0]}
+Sekeping syiling dan sebiji dadu adil dilambung.	A coin and a fair dice are tossed.
+(a) Lihat rajah jawapan (b) ${v.pU} (c) ${v.pO}	(a) See the answer diagram (b) ${v.pU} (c) ${v.pO}
+Gambar rajah pokok dengan kesudahan diserlahkan	Tree diagram with outcomes highlighted
+Tidak saling eksklusif: n(kedua-duanya) = ${nI}	Not mutually exclusive: n(both) = ${nI}
+hasil tambah lebih besar daripada ${r.i(7, 9)}	a sum greater than ${r.i(7, 9)}
+Sama warna: (${c1}, ${c1}) atau (${c2}, ${c2})	Same colour: (${c1}, ${c1}) or (${c2}, ${c2})
+Hujan lebat mempengaruhi keadaan lalu lintas.	Heavy rain affects the traffic conditions.
+${pp} = P(A ∩ B), maka A dan B tak bersandar.	${pp} = P(A ∩ B), so A and B are independent.
+${D.C.x} Berapakah kebarangkalian ${D.C.atl}?	${D.C.x} What is the probability of ${D.C.atl}?
+${D.C.x} Berapakah kebarangkalian ${D.C.one}?	${D.C.x} What is the probability of ${D.C.one}?
+gambar dan nombor lebih besar daripada ${kk}	a picture side and a number greater than ${kk}
+Tidak saling eksklusif, kerana A ∩ B = ${Is}	Not mutually exclusive, because A ∩ B = ${Is}
+kedua-dua nombor sama atau hasil tambah ${s}	both numbers the same or a sum of ${s}
+kedua-dua bas tidak tiba tepat pada masanya	both buses not arriving on time
+Gambar rajah pokok hujan dan lewat, lengkap	Tree diagram of rain and lateness, complete
+${e.desc} Berapakah kebarangkalian ${e.ev}?	${e.desc} What is the probability of ${e.ev}?
+kedua-dua jarum berhenti pada sektor merah	both pointers stopping on red sectors
+Cabutan kedua: ${fr(D.g[1][0], D.g[1][1])}	Second draw: ${fr(D.g[1][0], D.g[1][1])}
+ketiga-tiga mesin tidak rosak dalam sehari	all three machines not breaking down in a day
+sekurang-kurangnya seorang mengena sasaran	at least one of them hitting the target
+hasil tambah ${s1} atau hasil tambah ${s2}	a sum of ${s1} or a sum of ${s2}
+hasil tambah kurang daripada ${r.i(5, 7)}	a sum less than ${r.i(5, 7)}
+hanya bas pertama tiba tepat pada masanya	only the first bus arriving on time
+Saling eksklusif: tiada kesudahan sepunya	Mutually exclusive: no common outcomes
+gambar dan nombor lebih besar daripada 3	a picture side and a number greater than 3
+ketiga-tiga lampu isyarat berwarna hijau	all three traffic lights being green
+${e.x} Berapakah kebarangkalian ${e.ev}?	${e.x} What is the probability of ${e.ev}?
+Tiga keping syiling dilambung serentak.	Three coins are tossed at the same time.
+mendapat sekurang-kurangnya satu gambar	getting at least one picture side
+Tiga biji dadu adil dilambung serentak.	Three fair dice are rolled at the same time.
+hujan pada sekurang-kurangnya satu hari	rain on at least one day
+sekurang-kurangnya satu mesin berfungsi	at least one machine functioning
+Gambar rajah Venn bagi ${la} dan ${lb}	Venn diagram of ${la} and ${lb}
+hasil tambah lebih besar daripada ${t}	a sum greater than ${t}
+Semak sama ada P(A) × P(B) = P(A ∩ B).	Check whether P(A) × P(B) = P(A ∩ B).
+Dua biji dadu adil dilambung serentak.	Two fair dice are rolled at the same time.
+mendapat ${c} pada ketiga-tiga syiling	getting ${c} on all three coins
+${pp} ≠ ${pi}, maka A dan B bersandar.	${pp} ≠ ${pi}, so A and B are dependent.
+kedua-dua mereka tidak mengena sasaran	both of them missing the target
+tepat satu bas tiba tepat pada masanya	exactly one bus arriving on time
+P(${A} mendapat ${nm}) = ${prEq(n, 6)}	P(${A} gets ${nm}) = ${prEq(n, 6)}
+mendapat dua permukaan yang berlainan	getting two different sides
+hasil darab nombor kuasa dua sempurna	a product that is a perfect square
+${pi}; A dan B tidak saling eksklusif	${pi}; A and B are not mutually exclusive
+kedua-dua bas tiba tepat pada masanya	both buses arriving on time
+Sekeping syiling dilambung dua kali.	A coin is tossed twice.
+mendapat ${nm} pada ketiga-tiga dadu	getting ${nm} on all three dice
+tepat seorang sahaja mengena sasaran	exactly one of them hitting the target
+${desc} Senaraikan ruang sampel, S.	${desc} List the sample space, S.
+murid itu tidak memilih ${da[0][0]}	the pupil not choosing ${da[0][0]}
+kedua-dua peristiwa A dan B berlaku	both events A and B occurring
+mendapat ${B.cx.o} ${c1} atau ${c2}	getting a ${c1} or ${c2} ${B.cx.o}
+F = berfungsi, F′ = tidak berfungsi	F = functions, F′ = does not function
+kedua-dua ${B.cx.o} berlainan warna	both ${B.cx.o}s being different colours
+Saling eksklusif, kerana A ∩ B = ∅	Mutually exclusive, because A ∩ B = ∅
+(c) P(tiada kelab) = ${prEq(o, t)}	(c) P(no club) = ${prEq(o, t)}
+hasil tambah kurang daripada ${t}	a sum less than ${t}
+nombor lebih besar daripada ${k1}	a number greater than ${k1}
+${x} Hitung kebarangkalian ${ev}.	${x} Calculate the probability of ${ev}.
+${x} Apakah kebarangkalian ${ev}?	${x} What is the probability of ${ev}?
+merah (M), biru (B) dan hijau (H)	red (R), blue (B) and green (G)
+Bilangan sel dengan ${nm} = ${nA}	Number of cells with ${nm} = ${nA}
+ketiga-tiga mereka menjawab betul	all three of them answering correctly
+mendapat ${d.A.nm} atau ${d.B.nm}	getting ${d.A.nm} or ${d.B.nm}
+hujan pada tepat satu hari sahaja	rain on exactly one day
+sekurang-kurangnya satu nombor 6	at least one number 6
+nombor ganjil dan huruf konsonan	an odd number and a consonant
+mendapat angka dan nombor ganjil	getting a number side and an odd number
+Gambar rajah pokok tidak lengkap	Incomplete tree diagram
+pasukan sekolah menang atau seri	the school team winning or drawing
+Gambar rajah Venn bilangan murid	Venn diagram of the number of pupils
+kedua-dua mereka mengena sasaran	both of them hitting the target
+sekurang-kurangnya seorang lulus	at least one of them passing
+${x} Cari kebarangkalian ${ev}.	${x} Find the probability of ${ev}.
+syiling pertama dan ketiga sama	the same side on the first and third coins
+K = mengena, K′ = tidak mengena	K = hit, K′ = miss
+tidak hujan pada kedua-dua hari	no rain on either day
+kedua-dua mesin tidak berfungsi	both machines not functioning
+T = tepat pada masa, T′ = lewat	T = on time, T′ = late
+hasil darab ${r.p([6, 12, 4])}	a product of ${r.p([6, 12, 4])}
+kedua-dua ${B.cx.o} sama warna	both ${B.cx.o}s being the same colour
+Kesudahan ${miss} tertinggal.	The outcome ${miss} is missing.
+Dua biji dadu adil dilambung.	Two fair dice are rolled.
+mendapat gambar atau nombor 1	getting a picture side or the number 1
+sekurang-kurangnya satu angka	at least one number side
+murid itu memilih ${fa[0][0]}	the pupil choosing ${fa[0][0]}
+nombor lebih besar daripada 4	a number greater than 4
+kedua-dua ${o} berwarna ${c1}	getting two ${c1} ${o}s
+kedua-dua ${o} berwarna ${c2}	getting two ${c2} ${o}s
+nombor kurang daripada ${k2}	a number less than ${k2}
+${As}, kebarangkalian = ${p}	${As}, probability = ${p}
+sekurang-kurangnya dua angka	at least two number sides
+nombor genap dan huruf vokal	an even number and a vowel
+mendapat gambar dan nombor 4	getting a picture side and the number 4
+murid itu tidak memilih kopi	the pupil not choosing coffee
+P(P merah) = ${prEq(k1, n1)}	P(P red) = ${prEq(k1, n1)}
+P(Q merah) = ${prEq(k2, n2)}	P(Q red) = ${prEq(k2, n2)}
+${V[0]} tetapi tidak ${V[1]}	${V[0]} but not ${V[1]}
+nombor gandaan 5 yang ganjil	an odd multiple of 5
+hujan pada hari Sabtu sahaja	rain on Saturday only
+Gambar rajah pokok: ${C.lab}	Tree diagram: ${C.lab}
+hasil tambah nombor perdana	a sum that is a prime number
+murid itu memilih mi goreng	the pupil choosing fried noodles
+lebih besar daripada ${thr}	greater than ${thr}
+Sebiji dadu adil dilambung.	A fair dice is rolled.
+0; A dan B saling eksklusif	0; A and B are mutually exclusive
+H = hujan, H′ = tidak hujan	H = rain, H′ = no rain
+Objek berwarna dalam bekas	Coloured objects in a container
+beza dua nombor ialah ${d}	a difference of ${d} between the two numbers
+Bilangan kesudahan = ${nA}	Number of outcomes = ${nA}
+hasil tambah ${r.i(4, 10)}	a sum of ${r.i(4, 10)}
+Gambar rajah pokok lengkap	Complete tree diagram
+hanya ${A} mengena sasaran	only ${A} hitting the target
+tepat satu mesin berfungsi	exactly one machine functioning
+tepat seorang sahaja lulus	exactly one of them passing
+hasil darab nombor ganjil	a product that is an odd number
+nombor kuasa dua sempurna	a perfect square
+kedua-dua guli sama warna	both marbles being the same colour
+hujan pada kedua-dua hari	rain on both days
+kedua-dua mesin berfungsi	both machines functioning
+sekurang-kurangnya satu 6	at least one 6
+${e.desc} Berapakah n(S)?	${e.desc} What is n(S)?
+Bersandar & tak bersandar	Dependent & independent
+angka dan nombor perdana	a number side and a prime number
+ketiga-tiga syiling sama	all three coins the same
+gambar atau nombor ${kk}	a picture side or the number ${kk}
+nombor kurang daripada 5	a number less than 5
+gambar dan nombor genap	a picture side and an even number
+angka dan nombor ganjil	a number side and an odd number
+angka dan faktor bagi 6	a number side and a factor of 6
+mendapat ${c} dan ${nm}	getting ${c} and ${nm}
+memiliki telefon pintar	with a smartphone
+hanya mesin P berfungsi	only machine P functioning
+ (H = hujan, L = lewat)	 (H = rain, L = late)
+${d.A.nm} dan ${d.B.nm}	${d.A.nm} and ${d.B.nm}
+hasil tambah gandaan 3	a sum that is a multiple of 3
+kedua-dua nombor genap	both numbers even
+Ya, ${N} betul. ${why}	Yes, ${N} is correct. ${why}
+Ya, ${N} betul. ${ans}	Yes, ${N} is correct. ${ans}
+merah (M) dan biru (B)	red (R) and blue (B)
+hasil tambah gandaan 4	a sum that is a multiple of 4
+kedua-dua mereka lulus	both of them passing
+kedua-dua mereka lulus	both of them passing
+kedua-dua mereka gagal	both of them failing
+kedua-dua nombor sama	both numbers the same
+hasil darab gandaan 5	a product that is a multiple of 5
+Jadual ${op} dua dadu	Table of the ${op} of two dice
+menyertai Kelab Sains	in the Science Club
+L = lulus, L′ = gagal	L = pass, L′ = fail
+gambar atau nombor 6	a picture side or the number 6
+menyertai Kelab Seni	in the Art Club
+${V[0]} atau ${V[1]}	${V[0]} or ${V[1]}
+Jadual ruang sampel	Sample space table
+meminati bola sepak	interested in football
+${V[0]} dan ${V[1]}	${V[0]} and ${V[1]}
+hasil tambah > ${s}	sum > ${s}
+Peristiwa bergabung	Combined events
+Gambar rajah pokok	Tree diagram
+guli pertama hijau	the first marble being green
+mendapat dua angka	getting two number sides
+meminati badminton	interested in badminton
+suka membaca novel	fond of reading novels
+suka membaca komik	fond of reading comics
+n(A sahaja) = ${a}	n(A only) = ${a}
+hasil tambah ${s1}	a sum of ${s1}
+hasil tambah ${s2}	a sum of ${s2}
+hasil tambah ${s}	a sum of ${s}
+tepat satu gambar	exactly one picture side
+dadu pertama ${t}	first dice ${t}
+hasil darab ${p}	a product of ${p}
+nombor gandaan 3	a multiple of 3
+nombor gandaan 4	a multiple of 4
+nombor gandaan 5	a multiple of 5
+nombor gandaan 6	a multiple of 6
+nombor gandaan 7	a multiple of 7
+tepat dua gambar	exactly two picture sides
+tiada guli merah	getting no red marble
+tepat satu angka	exactly one number side
+A atau B berlaku	A or B occurring
+memiliki basikal	with a bicycle
+hanya ${A} lulus	only ${A} passing
+kedua-dua ganjil	both odd
+Saling eksklusif	Mutually exclusive
+dadu kedua ${t}	second dice ${t}
+nombor perdana	a prime number
+faktor bagi 12	a factor of 12
+faktor bagi 18	a factor of 18
+faktor bagi 20	a factor of 20
+faktor bagi 24	a factor of 24
+nombor ganjil	an odd number
+tak bersandar	independent
+Tak bersandar	Independent
+faktor bagi 6	a factor of 6
+nombor genap	an even number
+hasil tambah	sum
+Lambungan 1	Toss 1
+Lambungan 2	Toss 2
+hasil darab	product
+nombor sama	the same numbers
+nasi lemak	nasi lemak
+roti canai	roti canai
+Bola sepak	Football
+Kesudahan	Outcome
+bersandar	dependent
+Bersandar	Dependent
+Cabutan 1	Draw 1
+Cabutan 2	Draw 2
+gandaan 3	a multiple of 3
+mi goreng	fried noodles
+Badminton	Badminton
+Matematik	Mathematics
+KOMPUTER	KOMPUTER
+nombor 6	the number 6
+Aplikasi	Applications
+SEKOLAH	SEKOLAH
+Syiling	Coin
+Pemutar	Spinner
+Makanan	Food
+Minuman	Drink
+Pertama	First
+Basikal	Bicycle
+Telefon	Phone
+Mesin P	Machine P
+Mesin Q	Machine Q
+ atau 	 or 
+tidak 	not 
+ganjil	odd
+gambar	a picture side
+ dan 	 and 
+BUKIT	BUKIT
+PINTU	PINTU
+TIMUR	TIMUR
+genap	even
+sirap	syrup
+angka	a number side
+Kedua	Second
+Sains	Science
+Novel	Novel
+Komik	Comic
+Sabtu	Saturday
+Bas 1	Bus 1
+Bas 2	Bus 2
+Cuaca	Weather
+kopi	coffee
+susu	milk
+Seni	Art
+Ahad	Sunday
+teh	tea
+jus	juice

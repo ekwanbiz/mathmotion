@@ -1,0 +1,10 @@
+(c) Ya, A ∩ C = ∅	(c) Yes, A ∩ C = ∅
+const PRCOL = { merah: 'rd', biru: 'tr', hijau: 'gr', kuning: 'am', ungu: 'pu', oren: 'pa' };	const PRCOL = { red: 'rd', blue: 'tr', green: 'gr', yellow: 'am', purple: 'pu', orange: 'pa' };
+const PRCN = ['merah', 'biru', 'hijau', 'kuning', 'ungu'];	const PRCN = ['red', 'blue', 'green', 'yellow', 'purple'];
+{ o: 'guli', cl: 'biji', bk: 'beg' }, { o: 'bola', cl: 'biji', bk: 'kotak' }, { o: 'kad', cl: 'keping', bk: 'kotak' },	{ o: 'marble', cl: '', bk: 'bag' }, { o: 'ball', cl: '', bk: 'box' }, { o: 'card', cl: '', bk: 'box' },
+{ o: 'pen', cl: 'batang', bk: 'bekas pensel' }, { o: 'manik', cl: 'biji', bk: 'balang' }	{ o: 'pen', cl: '', bk: 'pencil case' }, { o: 'bead', cl: '', bk: 'jar' }
+desc: prDan(parts.map(([c, k]) => `${k} ${cx.cl} ${cx.o} ${c}`)), se: `se${cx.cl}`	desc: prDan(parts.map(([c, k]) => `${k} ${c} ${cx.o}s`)), se: 'one'
+L = r.p([['M', 'B'], ['M', 'B', 'H']])	L = r.p([['R', 'B'], ['R', 'B', 'G']])
+const C = ['M', 'B', 'H']	const C = ['R', 'B', 'G']
+(a, b) => a !== 'M' && b !== 'M'	(a, b) => a !== 'R' && b !== 'R'
+a => a === 'H']	a => a === 'G']
