@@ -258,7 +258,7 @@ const vnama = () => vr(NAMA);
 const arahX = a => `${Math.abs(a)} unit ke ${a > 0 ? 'kanan' : 'kiri'}`;
 const arahY = b => `${Math.abs(b)} unit ke ${b > 0 ? 'atas' : 'bawah'}`;
 const PK = onX => (onX ? 'paksi-x' : 'paksi-y');
-const ARAH = cw => (cw ? 'ikut arah jam' : 'lawan arah jam');
+const ARAH = cw => ((typeof tmEN !== 'undefined' && tmEN) ? (cw ? 'clockwise' : 'anticlockwise') : (cw ? 'ikut arah jam' : 'lawan arah jam'));
 const KATAKERJA = { translasi: 'ditranslasikan', pantulan: 'dipantulkan pada satu garis', putaran: 'diputar pada satu titik' };
 const salah = (N, betul, sebab) => ({ ans: (typeof tmEN !== 'undefined' && tmEN) ? `Not correct. The correct answer: ${betul}` : `Tidak betul. Jawapan yang betul: ${betul}`, pre: [sebab] });
 
