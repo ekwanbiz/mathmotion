@@ -1,0 +1,256 @@
+Dalam sebuah dewan, baris pertama ada ${c1} buah kerusi dan setiap baris seterusnya ada ${d} buah kerusi lebih daripada baris sebelumnya. (a) Tulis Tₙ bagi bilangan kerusi dalam baris ke-n. (b) Berapakah kerusi dalam baris ke-${k}? (c) Baris keberapakah ada ${X} buah kerusi?	In a hall, the first row has ${c1} chairs and each following row has ${d} more chairs than the previous row. (a) Write Tₙ for the number of chairs in the nth row. (b) How many chairs are there in row ${k}? (c) Which row has ${X} chairs?
+Bayaran sewa sebuah basikal ialah RM${f} untuk jam pertama dan RM${h} bagi setiap jam tambahan. (a) Tulis Tₙ bagi bayaran untuk n jam. (b) Hitung bayaran untuk ${jam} jam. (c) Berapa jamkah basikal disewa jika bayarannya RM${B}?	The rental of a bicycle is RM${f} for the first hour and RM${h} for every additional hour. (a) Write Tₙ for the payment for n hours. (b) Calculate the payment for ${jam} hours. (c) For how many hours was the bicycle rented if the payment is RM${B}?
+Petak sebaris dibina dengan batang mancis mengikut pola Tₙ = 3n + 1 (n ialah bilangan petak). Sani ada ${M} batang mancis. Berapakah bilangan petak terbanyak yang dapat dibina dan berapa batang yang tinggal?	A row of squares is made of matchsticks following the pattern Tₙ = 3n + 1 (n is the number of squares). Sani has ${M} matchsticks. What is the largest number of squares that can be made and how many matchsticks are left?
+Sebiji bola dijatuhkan dari ketinggian ${H} cm. Selepas setiap lantunan, ketinggian bola menjadi separuh daripada ketinggian sebelumnya. Berapakah ketinggian bola selepas lantunan ke-${k}?	A ball is dropped from a height of ${H} cm. After each bounce, the height of the ball becomes half of the previous height. What is the height of the ball after bounce ${k}?
+Sebuah pola petak dibina daripada batang mancis: Rajah 1 ada ${c0} batang dan setiap rajah seterusnya memerlukan 3 batang lagi. Berapakah bilangan batang mancis dalam Rajah ${m2}?	A pattern of squares is made of matchsticks: Diagram 1 has ${c0} matchsticks and each following diagram needs 3 more matchsticks. How many matchsticks are there in Diagram ${m2}?
+Dua jujukan mempunyai sebutan ke-n Tₙ = ${plTnE(a, b)} dan Uₙ = ${plTnE(c, e)}. Pada sebutan keberapakah kedua-dua jujukan mempunyai nilai yang sama? Nyatakan nilai itu.	Two sequences have the nth terms Tₙ = ${plTnE(a, b)} and Uₙ = ${plTnE(c, e)}. At which term do both sequences have the same value? State the value.
+${N} menyimpan RM${s0} pada minggu pertama. Setiap minggu dia menambah simpanannya sebanyak RM${d2}. Pada minggu keberapakah jumlah simpanannya menjadi RM${X}?	${N} saves RM${s0} in the first week. Every week, he adds RM${d2} to his savings. In which week will his total savings be RM${X}?
+Jujukan ${a0}, ${b2}, x, ${c * r}, … mempunyai pola darab nombor sebelumnya dengan nombor yang sama. Cari nilai x dan sebutan seterusnya selepas ${c * r}.	The sequence ${a0}, ${b2}, x, ${c * r}, … has a pattern of multiplying the previous number by the same number. Find the value of x and the next term after ${c * r}.
+Satu pola bermula dengan ${a} dan ${b}. Setiap nombor seterusnya ialah hasil tambah dua nombor sebelumnya. Cari nombor ke-${m} dalam pola ini.	A pattern starts with ${a} and ${b}. Each following number is the sum of the two previous numbers. Find number ${m} in this pattern.
+Satu baris segi tiga Pascal ialah ${row}. Tulis dua baris seterusnya dan hitung hasil tambah nombor dalam baris yang terakhir.	A row of Pascal's Triangle is ${row}. Write the next two rows and calculate the sum of the numbers in the last row.
+Bina ungkapan algebra Tₙ bagi bilangan ${unit} dalam pola di bawah, kemudian cari bilangan ${unit} dalam Rajah ${m}.	Form the algebraic expression Tₙ for the number of ${unit} in the pattern below, then find the number of ${unit} in Diagram ${m}.
+Rajah di bawah menunjukkan ${nama}. Tulis jujukan bilangan ${unit} bagi empat rajah pertama dan huraikan polanya.	The diagram below shows ${nama}. Write the sequence for the number of ${unit} for the first four diagrams and describe its pattern.
+Nombor ${jenis} ${jenis === 'genap' ? 'berakhir dengan 0, 2, 4, 6 atau 8' : 'berakhir dengan 1, 3, 5, 7 atau 9'}.	${jenis === 'genap' ? 'Even' : 'Odd'} numbers ${jenis === 'genap' ? 'end with 0, 2, 4, 6 or 8' : 'end with 1, 3, 5, 7 or 9'}.
+Bilangan ${unit} dalam rajah di bawah membentuk satu jujukan. Tulis empat sebutan pertama dan huraikan polanya.	The number of ${unit} in the diagram below forms a sequence. Write the first four terms and describe its pattern.
+Bandingkan: ${plTnE(a, 0)} = ${[1, 2, 3, 4].map(n => fmt(a * n)).join(', ')}; Tₙ − (${plTnE(a, 0)}) = ${fmt(b)}	Compare: ${plTnE(a, 0)} = ${[1, 2, 3, 4].map(n => fmt(a * n)).join(', ')}; Tₙ − (${plTnE(a, 0)}) = ${fmt(b)}
+Berdasarkan ${nama} di bawah, bentukkan jujukan bilangan ${unit} (empat sebutan) dan nyatakan polanya.	Based on ${nama} below, form the sequence for the number of ${unit} (four terms) and state its pattern.
+Rajah 1, 2 dan 3 menunjukkan ${nama}. Jika pola ini diteruskan, berapakah ${unit} dalam Rajah ${m}?	Diagrams 1, 2 and 3 show ${nama}. If this pattern continues, how many ${unit} are there in Diagram ${m}?
+${N} berkata ${ls.replace(', …', '')} ${isSeq ? 'bukan' : 'ialah'} satu jujukan. Adakah ${N} betul?	${N} says ${ls.replace(', …', '')} ${isSeq ? 'is not' : 'is'} a sequence. Is ${N} correct?
+Rajah di bawah menunjukkan sebahagian daripada segi tiga Pascal. Cari nombor yang diwakili oleh ?.	The diagram below shows part of Pascal's Triangle. Find the number represented by ?.
+Rajah di bawah menunjukkan ${nama}. Cari ungkapan algebra Tₙ bagi bilangan ${unit} dalam Rajah n.	The diagram below shows ${nama}. Find the algebraic expression Tₙ for the number of ${unit} in Diagram n.
+${N} berkata dua sebutan seterusnya bagi jujukan ${ls} ialah ${d1} dan ${d2}. Adakah ${N} betul?	${N} says the next two terms for the sequence ${ls} are ${d1} and ${d2}. Is ${N} correct?
+Dari ${fmt(s[0])} ke ${fmt(s[2])} ada 2 langkah: (${fmt(s[2])} − ${par(s[0])}) ÷ 2 = ${fmt(d)}	From ${fmt(s[0])} to ${fmt(s[2])} there are 2 steps: (${fmt(s[2])} − ${par(s[0])}) ÷ 2 = ${fmt(d)}
+Batang digunakan = 3(${nmax}) + 1 = ${3 * nmax + 1}; baki = ${M} − ${3 * nmax + 1} = ${sisa}	Matchsticks used = 3(${nmax}) + 1 = ${3 * nmax + 1}; left = ${M} − ${3 * nmax + 1} = ${sisa}
+Sebutan-sebutan jujukan ${ls} berbeza dengan nombor yang sama. Cari nombor yang tertinggal.	The terms of the sequence ${ls} differ by the same number. Find the missing numbers.
+Satu baris segi tiga Pascal bermula dengan ${ls} Cari jumlah semua nombor dalam baris itu.	A row of Pascal's Triangle starts with ${ls} Find the sum of all the numbers in that row.
+Nombor yang berakhir dengan 5 tidak boleh dibahagi tepat dengan 2, maka ia nombor ganjil.	A number ending with 5 cannot be divided by 2 exactly, so it is an odd number.
+${N} berkata nombor ? dalam segi tiga Pascal di bawah ialah ${wrongV}. Adakah ${N} betul?	${N} says the number ? in Pascal's Triangle below is ${wrongV}. Is ${N} correct?
+${N} menghuraikan pola jujukan ${ls} sebagai "${wrong.toLowerCase()}". Adakah ${N} betul?	${N} describes the pattern of the sequence ${ls} as "${wrong.toLowerCase()}". Is ${N} correct?
+Jujukan ${ls} mempunyai pola tambah atau tolak nombor yang sama. Lengkapkan jujukan itu.	The sequence ${ls} has a pattern of adding or subtracting the same number. Complete the sequence.
+Hitung hasil tambah semua nombor dalam baris segi tiga Pascal yang bermula dengan ${ls}	Calculate the sum of all the numbers in the row of Pascal's Triangle that starts with ${ls}
+Hasil tambah empat nombor genap berturutan ialah ${E}. Cari nombor genap yang terbesar.	The sum of four consecutive even numbers is ${E}. Find the largest even number.
+Jujukan ${a}, p, q, ${b}, … mempunyai pola tambah nombor yang sama. Cari nilai p dan q.	The sequence ${a}, p, q, ${b}, … has a pattern of adding the same number. Find the values of p and q.
+Rajah di bawah menunjukkan pola ${nama}. Berapakah bilangan ${unit} dalam Rajah ${m}?	The diagram below shows a pattern of ${nama}. How many ${unit} are there in Diagram ${m}?
+Tulis semua nombor ${jenis} yang lebih besar daripada ${a} dan kurang daripada ${b}.	Write all the ${jenis} numbers greater than ${a} and less than ${b}.
+Perhatikan pola di bawah. Hitung bilangan ${unit} yang diperlukan untuk Rajah ${m}.	Observe the pattern below. Calculate the number of ${unit} needed for Diagram ${m}.
+Hasil tambah tiga nombor ganjil berturutan ialah ${S}. Cari ketiga-tiga nombor itu.	The sum of three consecutive odd numbers is ${S}. Find the three numbers.
+Jujukan ${ls} berterusan mengikut polanya. Nyatakan dua sebutan yang berikutnya.	The sequence ${ls} continues according to its pattern. State the next two terms.
+${N} berkata sebutan ke-n bagi jujukan ${ls} ialah ${wrongE}. Adakah ${N} betul?	${N} says the nth term for the sequence ${ls} is ${wrongE}. Is ${N} correct?
+Beza sepunya = ${fmt(s[1])} − ${par(s[0])} = ${fmt(a)}, maka ada ${plTnE(a, 0)}.	Common difference = ${fmt(s[1])} − ${par(s[0])} = ${fmt(a)}, so there is ${plTnE(a, 0)}.
+Hasil tambah nombor dalam setiap baris segi tiga Pascal ialah 1, 2, 4, 8, 16, …	The sums of the numbers in each row of Pascal's Triangle are 1, 2, 4, 8, 16, …
+${N} berkata pola bagi ${ls} ialah "${wrong.toLowerCase()}". Adakah ${N} betul?	${N} says the pattern for ${ls} is "${wrong.toLowerCase()}". Is ${N} correct?
+Berapakah jumlah nombor dalam baris segi tiga Pascal yang bermula dengan ${ls}?	What is the sum of the numbers in the row of Pascal's Triangle that starts with ${ls}?
+Set nombor ${ls.replace(', …', '')}. Adakah set nombor ini mengikut suatu pola?	The set of numbers ${ls.replace(', …', '')}. Does this set of numbers follow a pattern?
+${fmt(v)} ialah satu sebutan dalam jujukan ${ls} Sebutan keberapakah ${fmt(v)}?	${fmt(v)} is a term in the sequence ${ls} Which term is ${fmt(v)}?
+Dalam segi tiga Pascal, setiap nombor ialah hasil darab dua nombor di atasnya.	In Pascal's Triangle, every number is the product of the two numbers above it.
+Diberi ${e}. Adakah ${fmt(v)} satu sebutan dalam jujukan ini? Tunjukkan kerja.	Given ${e}. Is ${fmt(v)} a term in this sequence? Show your working.
+Jumlah semua nombor dalam baris segi tiga Pascal yang bermula 1, ${R}, … ialah	The sum of all the numbers in the row of Pascal's Triangle that starts 1, ${R}, … is
+Pola bagi jujukan 40, 36, 32, 28, … ialah tolak 4 daripada nombor sebelumnya.	The pattern for the sequence 40, 36, 32, 28, … is subtract 4 from the previous number.
+Berdasarkan pola di bawah, tentukan Tₙ, iaitu bilangan ${unit} dalam Rajah n.	Based on the pattern below, determine Tₙ, that is, the number of ${unit} in Diagram n.
+Pola nombor genap dan nombor ganjil ialah tambah 2 kepada nombor sebelumnya.	The pattern of even numbers and odd numbers is add 2 to the previous number.
+Berdasarkan pola segi tiga Pascal di bawah, apakah nombor yang tersembunyi?	Based on the pattern of Pascal's Triangle below, what is the hidden number?
+Perhatikan beza antara nombor dalam ${ls} Tulis dua nombor yang berikutnya.	Observe the differences between the numbers in ${ls} Write the next two numbers.
+Sebutan ke-n suatu jujukan ialah ${e}. Cari nilai n apabila Tₙ = ${fmt(v)}.	The nth term of a sequence is ${e}. Find the value of n when Tₙ = ${fmt(v)}.
+Pola bagi jujukan 3, 6, 12, 24, … ialah tambah 3 kepada nombor sebelumnya.	The pattern for the sequence 3, 6, 12, 24, … is add 3 to the previous number.
+Senarai berikut ialah nombor Fibonacci. Cari nombor yang tertinggal: ${ls}	The following list is Fibonacci Numbers. Find the missing number: ${ls}
+Tentukan sama ada ${ls.replace(', …', '')} ialah satu jujukan. Beri sebab.	Determine whether ${ls.replace(', …', '')} is a sequence. Give a reason.
+Beza: ${dif.slice(0, 2).join(', ')}, … (beza bertambah ${dif[1] - dif[0]})	Differences: ${dif.slice(0, 2).join(', ')}, … (the difference increases by ${dif[1] - dif[0]})
+0, 1, 1, 2, 3, 5, … : setiap nombor = hasil tambah dua nombor sebelumnya.	0, 1, 1, 2, 3, 5, … : every number = the sum of the two previous numbers.
+Ganti n dengan nombor kedudukan dalam ungkapan dan hitung dengan teliti.	Substitute n with the position number in the expression and calculate carefully.
+Lengkapkan baris seterusnya bagi segi tiga Pascal selepas baris ${row}.	Complete the next row of Pascal's Triangle after the row ${row}.
+Jujukan ${ls} mempunyai dua tempat kosong. Nyatakan nombor-nombor itu.	The sequence ${ls} has two blanks. State the numbers.
+Pola: ${b2} ÷ ${a0} = ${r}, iaitu darab nombor sebelumnya dengan ${r}.	Pattern: ${b2} ÷ ${a0} = ${r}, that is, multiply the previous number by ${r}.
+Beza: ${dif.slice(0, 4).join(', ')} → beza bertambah ${s} setiap kali.	Differences: ${dif.slice(0, 4).join(', ')} → the difference increases by ${s} each time.
+Jujukan ialah set nombor atau objek yang disusun mengikut suatu pola.	A sequence is a set of numbers or objects arranged according to a certain pattern.
+Pola di bawah berterusan. Nyatakan bilangan ${unit} dalam Rajah ${m}.	The pattern below continues. State the number of ${unit} in Diagram ${m}.
+Bentukkan empat sebutan pertama jujukan jika sebutan ke-n ialah ${e}.	Form the first four terms of the sequence if the nth term is ${e}.
+6 + 3 = 9, bukan 12. Polanya ialah darab nombor sebelumnya dengan 2.	6 + 3 = 9, not 12. The pattern is multiply the previous number by 2.
+Tentukan ungkapan algebra bagi sebutan ke-n, Tₙ, untuk jujukan ${ls}	Determine the algebraic expression for the nth term, Tₙ, for the sequence ${ls}
+Setiap baris segi tiga Pascal bermula dan berakhir dengan nombor 1.	Every row of Pascal's Triangle starts and ends with the number 1.
+Diberi ${e}. ${N} berkata ${plT(k)} = ${wrongV}. Adakah ${N} betul?	Given ${e}. ${N} says ${plT(k)} = ${wrongV}. Is ${N} correct?
+Nyatakan nombor ${jenis} yang terletak di antara ${a} dengan ${b}.	State the ${jenis} numbers between ${a} and ${b}.
+Adakah set nombor ${ls.replace(', …', '')} satu jujukan? Jelaskan.	Is the set of numbers ${ls.replace(', …', '')} a sequence? Explain.
+Nombor Fibonacci diperoleh dengan menambah dua nombor sebelumnya.	Fibonacci Numbers are obtained by adding the two previous numbers.
+Senarai nombor ${ls} mengikut satu pola. Cari nombor ke-${n + 1}.	The list of numbers ${ls} follows a pattern. Find number ${n + 1}.
+Satu baris segi tiga Pascal ialah ${row}. Tulis baris seterusnya.	A row of Pascal's Triangle is ${row}. Write the next row.
+Senarai nombor ${ls} mempunyai pola. Cari dua nombor seterusnya.	The list of numbers ${ls} has a pattern. Find the next two numbers.
+Dari ${a} ke ${b} ada 3 langkah: beza = (${b} − ${a}) ÷ 3 = ${d}	From ${a} to ${b} there are 3 steps: difference = (${b} − ${a}) ÷ 3 = ${d}
+Jujukan ${ls} Tulis nilai sebutan ke-${k1} dan sebutan ke-${k2}.	The sequence ${ls} Write the values of the ${k1}th term and the ${k2}th term.
+Perhatikan senarai nombor ${ls} Apakah pola senarai nombor ini?	Observe the list of numbers ${ls} What is the pattern of this list of numbers?
+Diberi baris segi tiga Pascal ${row}. Apakah baris di bawahnya?	Given the row of Pascal's Triangle ${row}. What is the row below it?
+Nombor ganjil berturutan berbeza 2. Nombor tengah = jumlah ÷ 3.	Consecutive odd numbers differ by 2. Middle number = sum ÷ 3.
+Setiap nombor = hasil tambah dua nombor di atasnya, hujung = 1.	Every number = the sum of the two numbers above it, the ends = 1.
+Sebutan ke-n suatu jujukan ialah ${e}. Hitung sebutan ke-${k}.	The nth term of a sequence is ${e}. Calculate the ${k}th term.
+Jika ${e}, tentukan kedudukan sebutan yang bernilai ${fmt(v)}.	If ${e}, determine the position of the term with the value ${fmt(v)}.
+Adakah ${fmt(v)} satu sebutan dalam jujukan ${ls}? Beri sebab.	Is ${fmt(v)} a term in the sequence ${ls}? Give a reason.
+Kira: Rajah 1 = ${c[0]}, Rajah 2 = ${c[1]}, Rajah 3 = ${c[2]}.	Count: Diagram 1 = ${c[0]}, Diagram 2 = ${c[1]}, Diagram 3 = ${c[2]}.
+Semua nombor yang berakhir dengan digit 5 ialah nombor genap.	All numbers ending with the digit 5 are even numbers.
+Semak hubungan antara setiap nombor dengan nombor sebelumnya.	Check the relationship between each number and the previous number.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Daripada jujukan ${ls} kenal pasti ${plT(k1)} dan ${plT(k2)}.	From the sequence ${ls} identify ${plT(k1)} and ${plT(k2)}.
+Diberi ${plTn(a, b)}. Sebutan keberapakah bernilai ${fmt(v)}?	Given ${plTn(a, b)}. Which term has the value ${fmt(v)}?
+Lengkapkan segi tiga Pascal di bawah dengan mencari nilai ?.	Complete Pascal's Triangle below by finding the value of ?.
+Tentukan sama ada ${fmt(v)} ialah sebutan bagi jujukan ${e}.	Determine whether ${fmt(v)} is a term of the sequence ${e}.
+1, 4, 7, 10, … dan 10, 7, 4, 1, … mempunyai pola yang sama.	1, 4, 7, 10, … and 10, 7, 4, 1, … have the same pattern.
+T₁ ialah sebutan pertama, T₂ sebutan kedua, dan seterusnya.	T₁ is the first term, T₂ the second term, and so on.
+Antara nombor berikut, yang manakah nombor ${jenis}? ${ls}	Which of the following numbers are ${jenis} numbers? ${ls}
+Nombor itu: ${o2} − 2 = ${o1}, ${o2} dan ${o2} + 2 = ${o3}	The numbers: ${o2} − 2 = ${o1}, ${o2} and ${o2} + 2 = ${o3}
+Nombor genap berturutan berbeza 2: x, x + 2, x + 4, x + 6.	Consecutive even numbers differ by 2: x, x + 2, x + 4, x + 6.
+Tulis pola jujukan ${ls} dalam bentuk ungkapan algebra Tₙ.	Write the pattern of the sequence ${ls} in the form of an algebraic expression Tₙ.
+Senaraikan semua nombor ${jenis} di antara ${a} dan ${b}.	List all the ${jenis} numbers between ${a} and ${b}.
+Beza = ${o.a}, maka Rajah 4 = ${c[2]} + ${o.a} = ${c[3]}.	Difference = ${o.a}, so Diagram 4 = ${c[2]} + ${o.a} = ${c[3]}.
+Terangkan pola bagi jujukan ${ls} menggunakan perkataan.	Explain the pattern for the sequence ${ls} using words.
+(a) ${plTn(d, c1 - d)} (b) ${ck} buah (c) Baris ke-${nX}	(a) ${plTn(d, c1 - d)} (b) ${ck} chairs (c) Row ${nX}
+Nombor di hujung setiap baris segi tiga Pascal ialah 1.	The number at the end of every row of Pascal's Triangle is 1.
+Setiap nombor ialah hasil TAMBAH dua nombor di atasnya.	Every number is the SUM of the two numbers above it.
+${N} mendarab dua nombor di atasnya. Sepatutnya tambah.	${N} multiplied the two numbers above it. They should be added.
+Tiada pola tambah, tolak, darab atau bahagi yang tetap.	There is no fixed pattern of addition, subtraction, multiplication or division.
+Beza antara nombor bertambah. Apakah nombor seterusnya?	The difference between the numbers increases. What is the next number?
+Bagi jujukan ${ls} nyatakan ${plT(k1)} dan ${plT(k2)}.	For the sequence ${ls} state ${plT(k1)} and ${plT(k2)}.
+Sebutan seterusnya bagi jujukan 81, 27, 9, … ialah 3.	The next term of the sequence 81, 27, 9, … is 3.
+Berdasarkan pola ${ls} apakah nombor yang berikutnya?	Based on the pattern ${ls} what is the next number?
+Tulis empat sebutan pertama bagi jujukan dengan ${e}.	Write the first four terms for the sequence with ${e}.
+Jujukan bayaran: ${plLs(plArit(f, h, 4))} → beza ${h}	Sequence of payments: ${plLs(plArit(f, h, 4))} → difference ${h}
+${plT(k1)} = sebutan ke-${k1} = ${fmt(d.seq[k1 - 1])}	${plT(k1)} = the ${k1}th term = ${fmt(d.seq[k1 - 1])}
+${plT(k2)} = sebutan ke-${k2} = ${fmt(d.seq[k2 - 1])}	${plT(k2)} = the ${k2}th term = ${fmt(d.seq[k2 - 1])}
+segi tiga sebaris yang dibina daripada batang mancis	a row of triangles made of matchsticks
+Setiap nombor dalam suatu jujukan dipanggil sebutan.	Every number in a sequence is called a term.
+Nombor: ${e1}, ${e2}, ${e3}, ${e4}. Terbesar = ${e4}	Numbers: ${e1}, ${e2}, ${e3}, ${e4}. Largest = ${e4}
+Bandingkan setiap sebutan dengan sebutan sebelumnya.	Compare each term with the previous term.
+Diberi ${e}. Sebutan keberapakah bernilai ${fmt(v)}?	Given ${e}. Which term has the value ${fmt(v)}?
+2, 4, 6, … dan 1, 3, 5, … kedua-duanya bertambah 2.	2, 4, 6, … and 1, 3, 5, … both increase by 2.
+Hasil tambah dua nombor ganjil ialah nombor ganjil.	The sum of two odd numbers is an odd number.
+Sebutan seterusnya = ${c * r} × ${r} = ${c * r * r}	Next term = ${c * r} × ${r} = ${c * r * r}
+Semak ungkapan dengan sebutan pertama: ganti n = 1.	Check the expression with the first term: substitute n = 1.
+Setiap nombor = hasil tambah dua nombor sebelumnya.	Every number = the sum of the two previous numbers.
+(Jumlah baris didarab 2 setiap kali: 1, 2, 4, 8, …)	(The sum of a row is multiplied by 2 each time: 1, 2, 4, 8, …)
+Contoh: −8, −5, −2, 1, … ialah jujukan (tambah 3).	Example: −8, −5, −2, 1, … is a sequence (add 3).
+Bilangan ${o.unit}: ${c.slice(0, 3).join(', ')}, …	Number of ${o.unit}: ${c.slice(0, 3).join(', ')}, …
+Nombor lain = hasil tambah dua nombor di atasnya: 	Other numbers = the sum of the two numbers above it: 
+${fmt(s[1])} dan ${fmt(s[3])}; ${op.toLowerCase()}	${fmt(s[1])} and ${fmt(s[3])}; ${op.toLowerCase()}
+Bezanya 3, 4, 2 – tidak mengikut pola yang tetap.	The differences are 3, 4, 2 – they do not follow a fixed pattern.
+Panjangkan jujukan ${ls} dengan dua sebutan lagi.	Extend the sequence ${ls} by two more terms.
+petak sebaris yang dibina daripada batang mancis	a row of squares made of matchsticks
+Jujukan pertama tambah 3, jujukan kedua tolak 3.	The first sequence is add 3, the second sequence is subtract 3.
+Huraikan pola bagi senarai nombor berikut: ${ls}	Describe the pattern for the following list of numbers: ${ls}
+Cari sebutan yang tertinggal dalam jujukan ${ls}	Find the missing terms in the sequence ${ls}
+Tulis pola jujukan ${ls} dalam bentuk perkataan.	Write the pattern of the sequence ${ls} in words.
+(a) ${plTn(h, f - h)} (b) RM${kos} (c) ${jB} jam	(a) ${plTn(h, f - h)} (b) RM${kos} (c) ${jB} hours
+Pola: tambah ${dif[0]} kepada nombor sebelumnya.	Pattern: add ${dif[0]} to the previous number.
+Semak: T₁ = ${plGanti(a, b, 1)} = ${fmt(s[0])} ✓	Check: T₁ = ${plGanti(a, b, 1)} = ${fmt(s[0])} ✓
+Jujukan tidak boleh mengandungi nombor negatif.	A sequence cannot contain negative numbers.
+Kenal pasti nombor ${jenis} dalam senarai ${ls}	Identify the ${jenis} numbers in the list ${ls}
+Tulis dua sebutan seterusnya bagi jujukan ${ls}	Write the next two terms for the sequence ${ls}
+Lengkapkan pola: ${ls.replace(', …', '')}, ___	Complete the pattern: ${ls.replace(', …', '')}, ___
+Nyatakan dua nombor seterusnya bagi pola ${ls}	State the next two numbers for the pattern ${ls}
+Lengkapkan jujukan ${ls} dan huraikan polanya.	Complete the sequence ${ls} and describe its pattern.
+Jujukan: ${plLs(plArit(c1, d, 4))} → beza ${d}	Sequence: ${plLs(plArit(c1, d, 4))} → difference ${d}
+Nombor ? = hasil tambah dua nombor di atasnya.	Number ? = the sum of the two numbers above it.
+Huraikan pola jujukan ${ls} dengan perkataan.	Describe the pattern of the sequence ${ls} in words.
+Beza: ${df.map(fmt).join(', ')} – tidak sama.	Differences: ${df.map(fmt).join(', ')} – not the same.
+Isi tempat kosong dalam pola Fibonacci ${ls}	Fill in the blank in the Fibonacci pattern ${ls}
+Pola: bahagi ketinggian sebelumnya dengan 2.	Pattern: divide the previous height by 2.
+Pola: tambah ${d2} kepada nombor sebelumnya.	Pattern: add ${d2} to the previous number.
+Ya, jujukan. Pola: ${K.d.desc.toLowerCase()}	Yes, a sequence. Pattern: ${K.d.desc.toLowerCase()}
+x = ${c}; sebutan seterusnya = ${c * r * r}	x = ${c}; next term = ${c * r * r}
+Bukan jujukan, kerana tiada pola yang tetap	Not a sequence, because there is no fixed pattern
+Nombor sebelum 8 ialah 5, maka 5 + 8 = 13.	The number before 8 is 5, so 5 + 8 = 13.
+Nyatakan nombor seterusnya bagi pola ${ls}	State the next number for the pattern ${ls}
+Lengkapkan nombor Fibonacci berikut: ${ls}	Complete the following Fibonacci Numbers: ${ls}
+Diberi ${e}. Senaraikan T₁, T₂, T₃ dan T₄.	Given ${e}. List T₁, T₂, T₃ and T₄.
+n bukan nombor bulat, maka bukan sebutan.	n is not a whole number, so it is not a term.
+Jujukan: ${c.join(', ')}, … → beza ${o.a}	Sequence: ${c.join(', ')}, … → difference ${o.a}
+Pola: tambah 3 kepada nombor sebelumnya.	Pattern: add 3 to the previous number.
+Jika ${e}, apakah nilai sebutan ke-${k}?	If ${e}, what is the value of the ${k}th term?
+Beza seterusnya: ${dif[4]} dan ${dif[5]}	Next differences: ${dif[4]} and ${dif[5]}
+; Rajah ${m}: ${o.a * m + o.b} ${o.unit}	; Diagram ${m}: ${o.a * m + o.b} ${o.unit}
+susunan titik berbentuk segi empat sama	a square arrangement of dots
+Nombor dalam jujukan dipanggil sebutan.	The numbers in a sequence are called terms.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Tidak betul. Jawapan yang betul: ${ans}	Not correct. The correct answer: ${ans}
+Pola: bahagi dengan 3, maka 9 ÷ 3 = 3.	Pattern: divide by 3, so 9 ÷ 3 = 3.
+Semua sebutan mengikut pola yang sama.	All the terms follow the same pattern.
+n ialah nombor bulat positif, maka ya.	n is a positive whole number, so yes.
+Tolak ${k} daripada nombor sebelumnya	Subtract ${k} from the previous number
+Contoh: 3 + 5 = 8 ialah nombor genap.	Example: 3 + 5 = 8 is an even number.
+Jumlah setiap baris didarab dengan 2.	The sum of each row is multiplied by 2.
+Bulatkan semua nombor ${jenis}: ${ls}	Circle all the ${jenis} numbers: ${ls}
+Tambah dua nombor sebelumnya: ${list}	Add the two previous numbers: ${list}
+Isi tempat kosong dalam jujukan ${ls}	Fill in the blanks in the sequence ${ls}
+Teruskan: ${c.slice(0, m).join(', ')}	Continue: ${c.slice(0, m).join(', ')}
+Pola: ${PLOP.add(o.a).toLowerCase()}.	Pattern: ${PLOP.add(o.a).toLowerCase()}.
+Diberi ${plTn(a, b)}. Cari ${plT(k)}.	Given ${plTn(a, b)}. Find ${plT(k)}.
+Apakah sebutan ke-n bagi jujukan ini?	What is the nth term for this sequence?
+Tambah ${k} kepada nombor sebelumnya	Add ${k} to the previous number
+Bahagi nombor sebelumnya dengan ${k}	Divide the previous number by ${k}
+Nombor Fibonacci selepas 8 ialah 13.	The Fibonacci Number after 8 is 13.
+Nyatakan peraturan pola nombor ${ls}	State the pattern rule for the numbers ${ls}
+Yang manakah nombor <b>${jenis}</b>?	Which number is <b>${jenis}</b>?
+Darab nombor sebelumnya dengan ${k}	Multiply the previous number by ${k}
+RM${X} dicapai pada minggu ke-${w}.	RM${X} is reached in week ${w}.
+Pola: tambah 2 → ${list.join(', ')}	Pattern: add 2 → ${list.join(', ')}
+Semak digit terakhir setiap nombor.	Check the last digit of each number.
+Jumlah = ${row.join(' + ')} = ${js}	Sum = ${row.join(' + ')} = ${js}
+${fmt(seq[b1])} dan ${fmt(seq[b2])}	${fmt(seq[b1])} and ${fmt(seq[b2])}
+Ya, ${fmt(v)} ialah sebutan ke-${n}	Yes, ${fmt(v)} is term ${n}
+Nombor Fibonacci seterusnya ialah …	The next Fibonacci Number is …
+Adakah set nombor ini satu jujukan?	Is this set of numbers a sequence?
+2, 5, 9, 11, … ialah satu jujukan.	2, 5, 9, 11, … is a sequence.
+${nmax} petak, baki ${sisa} batang	${nmax} squares, ${sisa} matchsticks left
+Bilangan petak terbanyak = ${nmax}	Largest number of squares = ${nmax}
+Rajah ${m} = ${c[m - 1]} ${o.unit}	Diagram ${m} = ${c[m - 1]} ${o.unit}
+Bukan, kerana n bukan nombor bulat	No, because n is not a whole number
+susunan titik berbentuk segi tiga	a triangular arrangement of dots
+Lengkapkan jujukan berikut: ${ls}	Complete the following sequence: ${ls}
+Selepas lantunan ke-${k}: ${v} cm	After bounce ${k}: ${v} cm
+Nombor ${jenis}: ${ok.join(', ')}	${jenis === 'genap' ? 'Even' : 'Odd'} numbers: ${ok.join(', ')}
+Segi tiga Pascal: apakah nombor ?	Pascal's Triangle: what is the number ?
+Cari nombor yang diwakili oleh ?.	Find the number represented by ?.
+Genap, ganjil, Pascal & Fibonacci	Even, odd, Pascal & Fibonacci
+Nombor tengah = ${S} ÷ 3 = ${o2}	Middle number = ${S} ÷ 3 = ${o2}
+Pola antara sebutan tidak tetap.	The pattern between the terms is not fixed.
+Jujukan jumlah simpanan: ${lst2}	Sequence of total savings: ${lst2}
+susunan titik berbentuk huruf L	an L-shaped arrangement of dots
+Apakah pola senarai nombor ini?	What is the pattern of this list of numbers?
+Ya, kerana semua nombor positif	Yes, because all the numbers are positive
+Sebutan ke-${n}, nilainya ${v}	Term ${n}, its value is ${v}
+Pola: ${d.desc.toLowerCase()}.	Pattern: ${d.desc.toLowerCase()}.
+${nx}; ${nx2}; jumlah = ${js}	${nx}; ${nx2}; sum = ${js}
+${fmt(d.next)} dan ${fmt(n2)}	${fmt(d.next)} and ${fmt(n2)}
+Bukan, kerana nombornya besar	No, because the numbers are large
+Rajah ${m2} = ${val2} batang	Diagram ${m2} = ${val2} matchsticks
+Diberi ${e}. Cari ${plT(k)}.	Given ${e}. Find ${plT(k)}.
+Baris itu: ${row.join(', ')}	The row: ${row.join(', ')}
+Cari Tₙ bagi jujukan ${ls}	Find Tₙ for the sequence ${ls}
+Pola: ${op.toLowerCase()}.	Pattern: ${op.toLowerCase()}.
+n = ${n} (sebutan ke-${n})	n = ${n} (term ${n})
+${seg[i1]} dan ${seg[i2]}	${seg[i1]} and ${seg[i2]}
+Apakah nombor seterusnya?	What is the next number?
+Baris berikutnya: ${nx2}	The following row: ${nx2}
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Nombor ke-${m} = ${val}	Number ${m} = ${val}
+Baris seterusnya: ${nx}	Next row: ${nx}
+Lengkapkan jujukan ini.	Complete this sequence.
+Bukan, tiada pola tetap	No, there is no fixed pattern
+Itulah maksud jujukan.	That is the meaning of sequence.
+Betul atau salah? ${s}	True or false? ${s}
+${o1}, ${o2} dan ${o3}	${o1}, ${o2} and ${o3}
+${L[5]} dan ${L[6]}	${L[5]} and ${L[6]}
+Ya, ada pola tetap	Yes, there is a fixed pattern
+Hujung baris = 1.	The ends of the row = 1.
+dua baris titik	two rows of dots
+Ganti n = ${k}.	Substitute n = ${k}.
+Rajah ${ns[i]}	Diagram ${ns[i]}
+Ya, ${N} betul	Yes, ${N} is correct
+Jumlah = ${js}	Sum = ${js}
+${val2} batang	${val2} matchsticks
+Minggu ke-${w}	Week ${w}
+batang mancis	matchsticks
+Sebutan ke-n	nth term
+Pola nombor	Number patterns
+Rajah ${m}	Diagram ${m}
+Jujukan	Sequences
+Adakah	correct?
+ dan 	 and 
+Betul	True
+Salah	False
