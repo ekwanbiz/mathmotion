@@ -1,0 +1,103 @@
+<text x="${X1}" y="${H - 8}" style="fill:var(--mu)" font-size="13" font-weight="700" font-family="Inter, sans-serif" text-anchor="end">${d.c.v} (${d.c.u})</text><text x="${X0 + 6}" y="${Y1 - 10}" style="fill:var(--mu)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Kekerapan longgokan</text>	<text x="${X1}" y="${H - 8}" style="fill:var(--mu)" font-size="13" font-weight="700" font-family="Inter, sans-serif" text-anchor="end">${d.c.v} (${d.c.u})</text><text x="${X0 + 6}" y="${Y1 - 10}" style="fill:var(--mu)" font-size="13" font-weight="700" font-family="Inter, sans-serif">Cumulative frequency</text>
+Ogif menunjukkan taburan ${d.a} ${d.n} ${d.o}. Berapakah bilangan ${d.o} yang ${d.a}nya kurang daripada ${d.x} ${d.u}? Berapakah pula yang lebih daripada ${d.x} ${d.u}?	The ogive shows the distribution of the ${d.a} of ${d.n} ${d.o}. How many ${d.o} have ${d.a} less than ${d.x} ${d.u}? How many have more than ${d.x} ${d.u}?
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Senaraikan titik-titik bagi poligon kekerapan, termasuk kelas berkekerapan sifar di kedua-dua hujung.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. List the points for the frequency polygon, including the classes with zero frequency at both ends.
+Tuliskan koordinat (titik tengah, kekerapan) yang perlu diplot untuk melukis poligon kekerapan bagi data dalam jadual.	Write the coordinates (midpoint, frequency) that need to be plotted to draw the frequency polygon for the data in the table.
+Tambah kelas sifar: titik tengah ${stN(d.mid[0])} − ${d.w} = ${stN(a)} dan ${stN(d.mid[d.K - 1])} + ${d.w} = ${stN(b)}	Add zero classes: midpoints ${stN(d.mid[0])} − ${d.w} = ${stN(a)} and ${stN(d.mid[d.K - 1])} + ${d.w} = ${stN(b)}
+Untuk melukis ogif bagi data dalam jadual, tuliskan koordinat (sempadan atas, kekerapan longgokan) yang perlu diplot.	To draw the ogive for the data in the table, write the coordinates (upper boundary, cumulative frequency) that need to be plotted.
+Aisyah mahu melukis ogif bagi data dalam jadual. Nyatakan titik-titik yang perlu diplotnya, termasuk titik permulaan.	Aisyah wants to draw the ogive for the data in the table. State the points that she needs to plot, including the starting point.
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Senaraikan semua titik yang perlu diplot untuk melukis ogif.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. List all the points that need to be plotted to draw the ogive.
+Ogif menunjukkan taburan ${d.a} ${d.n} ${d.o}. Cari kuartil pertama, kuartil ketiga dan julat antara kuartil.	The ogive shows the distribution of the ${d.a} of ${d.n} ${d.o}. Find the first quartile, the third quartile and the interquartile range.
+Kekerapan bagi kelas berturut-turut ialah ${d.f.join(', ')}. Kekerapan longgokan bagi kelas ke-${i + 1} ialah	The frequencies of consecutive classes are ${d.f.join(', ')}. The cumulative frequency of class ${i + 1} is
+Suatu jadual kekerapan mempunyai kelas ${d.kl}. Cari sempadan bawah, sempadan atas dan saiz selang kelasnya.	A frequency table has the class ${d.kl}. Find its lower boundary, upper boundary and size of the class interval.
+Ogif menunjukkan taburan ${d.a} ${d.n} ${d.o}. Cari persentil ke-${d.k}, P${d.ks}, dan tafsirkan nilai itu.	The ogive shows the distribution of the ${d.a} of ${d.n} ${d.o}. Find the ${d.k}${[11, 12, 13].includes(d.k % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][d.k % 10] || 'th'} percentile, P${d.ks}, and interpret the value.
+P${stSub(k)} = ${stN(d.ub[i])}; ${k}% ${d.c.o} mempunyai ${d.c.a} kurang daripada ${stN(d.ub[i])} ${d.c.u}	P${stSub(k)} = ${stN(d.ub[i])}; ${k}% of the ${d.c.o} have ${d.c.a} less than ${stN(d.ub[i])} ${d.c.u}
+Daripada ogif ${d.a} ${d.n} ${d.o}, hitung peratus ${d.o} yang ${d.a}nya kurang daripada ${d.x} ${d.u}.	From the ogive of the ${d.a} of ${d.n} ${d.o}, calculate the percentage of ${d.o} with ${d.a} less than ${d.x} ${d.u}.
+Titik permulaan ialah sempadan bawah kelas pertama dengan kekerapan longgokan 0: (${stN(d.lb[0])}, 0)	The starting point is the lower boundary of the first class with a cumulative frequency of 0: (${stN(d.lb[0])}, 0)
+Ravi mahu melukis poligon kekerapan bagi data dalam jadual. Nyatakan semua titik yang perlu diplot.	Ravi wants to draw the frequency polygon for the data in the table. State all the points that need to be plotted.
+Hitung varians bagi data terkumpul dalam jadual. Beri jawapan betul kepada dua tempat perpuluhan.	Calculate the variance of the grouped data in the table. Give the answer correct to two decimal places.
+Kelas terendah ialah ${d.lab[0]} dan kelas tertinggi ialah ${d.lab[d.K - 1]}. Julat data ialah	The lowest class is ${d.lab[0]} and the highest class is ${d.lab[d.K - 1]}. The range of the data is
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Cari kekerapan longgokan bagi kelas ${d.kl}.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. Find the cumulative frequency of the class ${d.kl}.
+Hitung min ${d.a} ${d.o} berdasarkan jadual. Beri jawapan betul kepada dua tempat perpuluhan.	Calculate the mean ${d.a} of the ${d.o} based on the table. Give the answer correct to two decimal places.
+sempadan bawah = ${stN(d.lb[i])}, sempadan atas = ${stN(d.ub[i])}, saiz selang kelas = ${d.w}	lower boundary = ${stN(d.lb[i])}, upper boundary = ${stN(d.ub[i])}, size of class interval = ${d.w}
+Cari sisihan piawai bagi data terkumpul dalam jadual, betul kepada dua tempat perpuluhan.	Find the standard deviation of the grouped data in the table, correct to two decimal places.
+Bagi selang kelas ${d.kl}, nyatakan sempadan bawah, sempadan atas dan saiz selang kelas.	For the class interval ${d.kl}, state the lower boundary, upper boundary and size of the class interval.
+Daripada ogif ${d.a} ${d.n} ${d.o}, cari persentil ke-${d.k} dan terangkan maksudnya.	From the ogive of the ${d.a} of ${d.n} ${d.o}, find the ${d.k}${[11, 12, 13].includes(d.k % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][d.k % 10] || 'th'} percentile and explain its meaning.
+Dengan menggunakan rumus σ² = ${fr('Σfx²', 'Σf')} − x̄², cari varians ${d.a} ${d.o}.	Using the formula σ² = ${fr('Σfx²', 'Σf')} − x̄², find the variance of the ${d.a} of the ${d.o}.
+Suatu data terkumpul mempunyai selang kelas ${d.kl}. Hitung titik tengah kelas itu.	A set of grouped data has a class interval of ${d.kl}. Calculate the midpoint of the class.
+Berapakah bilangan ${d.o} yang ${d.a}nya ${d.u0} hingga ${d.kh}? Gunakan jadual.	How many ${d.o} have ${d.a} from ${d.u0} to ${d.kh}? Use the table.
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Hitung sisihan piawai data itu.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. Calculate the standard deviation of the data.
+Daripada ogif, Q₁ = ${stN(q1)} dan Q₃ = ${stN(q3)}. Julat antara kuartil ialah	From the ogive, Q₁ = ${stN(q1)} and Q₃ = ${stN(q3)}. The interquartile range is
+Lengkapkan: kekerapan longgokan bagi kelas ${d.kl} ialah ___ (rujuk jadual).	Complete: the cumulative frequency of the class ${d.kl} is ___ (refer to the table).
+Berdasarkan ogif, cari bilangan ${d.o} dengan ${d.a} melebihi ${d.x} ${d.u}.	Based on the ogive, find the number of ${d.o} with ${d.a} more than ${d.x} ${d.u}.
+Gunakan ogif untuk mencari Q₁ dan Q₃. Seterusnya, cari julat antara kuartil.	Use the ogive to find Q₁ and Q₃. Hence, find the interquartile range.
+Dengan menggunakan titik tengah, cari min bagi data terkumpul dalam jadual.	Using the midpoints, find the mean of the grouped data in the table.
+Siti berkata julat data dalam jadual ialah ${d.wrong}. Adakah Siti betul?	Siti says the range of the data in the table is ${d.wrong}. Is Siti correct?
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Hitung varians data itu.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. Calculate the variance of the data.
+Q₁ = ${stN(q1)}, Q₃ = ${stN(q3)}, julat antara kuartil = ${stN(q3 - q1)}	Q₁ = ${stN(q1)}, Q₃ = ${stN(q3)}, interquartile range = ${stN(q3 - q1)}
+Berdasarkan jadual kekerapan, hitung kekerapan longgokan kelas ${d.kl}.	Based on the frequency table, calculate the cumulative frequency of the class ${d.kl}.
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Hitung julat data itu.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. Calculate the range of the data.
+Kekerapan longgokan = ${d.f.slice(0, i + 1).join(' + ')} = ${d.cum[i]}	Cumulative frequency = ${d.f.slice(0, i + 1).join(' + ')} = ${d.cum[i]}
+Kedudukan Q₃ = ${fr(3, 4)} × ${d.n} = ${3 * d.n / 4} → Q₃ = ${stN(q3)}	Position of Q₃ = ${fr(3, 4)} × ${d.n} = ${3 * d.n / 4} → Q₃ = ${stN(q3)}
+Daripada ogif, kekerapan longgokan ${c} sepadan dengan ${stN(d.ub[i])}	From the ogive, the cumulative frequency ${c} corresponds to ${stN(d.ub[i])}
+Jadual menunjukkan taburan ${d.a} ${d.n} ${d.o}. Hitung min data itu.	The table shows the distribution of the ${d.a} of ${d.n} ${d.o}. Calculate the mean of the data.
+Diberi Σf = ${n}, Σfx² = ${s2} dan min x̄ = ${m}. Varians data ialah	Given Σf = ${n}, Σfx² = ${s2} and mean x̄ = ${m}. The variance of the data is
+Berdasarkan ogif, tentukan nilai P${d.ks}. Apakah maksud nilai ini?	Based on the ogive, determine the value of P${d.ks}. What does this value mean?
+Daripada ogif ${d.a} ${d.n} ${d.o}, tentukan julat antara kuartil.	From the ogive of the ${d.a} of ${d.n} ${d.o}, determine the interquartile range.
+Peratus kurang daripada ${stN(x)} = ${fr(kc, d.n)} × 100% = ${pc}%	Percentage less than ${stN(x)} = ${fr(kc, d.n)} × 100% = ${pc}%
+Kedudukan Q₁ = ${fr(1, 4)} × ${d.n} = ${d.n / 4} → Q₁ = ${stN(q1)}	Position of Q₁ = ${fr(1, 4)} × ${d.n} = ${d.n / 4} → Q₁ = ${stN(q1)}
+Tentukan sempadan kelas dan saiz selang kelas bagi kelas ${d.kl}.	Determine the class boundaries and the size of the class interval of the class ${d.kl}.
+Berdasarkan ogif, hitung julat antara kuartil bagi ${d.a} ${d.o}.	Based on the ogive, calculate the interquartile range of the ${d.a} of the ${d.o}.
+Hitung sisihan piawai ${d.a} ${d.o} berdasarkan jadual kekerapan.	Calculate the standard deviation of the ${d.a} of the ${d.o} based on the frequency table.
+kurang daripada ${stN(x)}: ${kc}; lebih daripada ${stN(x)}: ${lb}	less than ${stN(x)}: ${kc}; more than ${stN(x)}: ${lb}
+Julat antara kuartil = ${stN(q3)} − ${stN(q1)} = ${stN(q3 - q1)}	Interquartile range = ${stN(q3)} − ${stN(q1)} = ${stN(q3 - q1)}
+Varians suatu data terkumpul ialah ${v}. Sisihan piawainya ialah	The variance of a set of grouped data is ${v}. Its standard deviation is
+Tentukan titik tengah kelas ${d.kl} dalam jadual ${d.a} ${d.o}.	Determine the midpoint of the class ${d.kl} in the table of the ${d.a} of the ${d.o}.
+Julat data terkumpul menggunakan titik tengah, bukan had kelas.	The range of grouped data uses the midpoints, not the class limits.
+Saiz selang kelas = ${stN(d.ub[i])} − ${stN(d.lb[i])} = ${d.w}	Size of class interval = ${stN(d.ub[i])} − ${stN(d.lb[i])} = ${d.w}
+Daripada ogif, kekerapan longgokan pada ${stN(x)} ialah ${kc}.	From the ogive, the cumulative frequency at ${stN(x)} is ${kc}.
+Julat = ${stN(d.mid[d.K - 1])} − ${stN(d.mid[0])} = ${stN(J)}	Range = ${stN(d.mid[d.K - 1])} − ${stN(d.mid[0])} = ${stN(J)}
+Berdasarkan jadual kekerapan, cari julat ${d.a} ${d.o}.	Based on the frequency table, find the range of the ${d.a} of the ${d.o}.
+Titik tengah kelas tertinggi = ${stN(d.mid[d.K - 1])}	Midpoint of the highest class = ${stN(d.mid[d.K - 1])}
+Sempadan bawah = ${d.lo[i]} − 0.5 = ${stN(d.lb[i])}	Lower boundary = ${d.lo[i]} − 0.5 = ${stN(d.lb[i])}
+Sempadan atas = ${d.hi[i]} + 0.5 = ${stN(d.ub[i])}	Upper boundary = ${d.hi[i]} + 0.5 = ${stN(d.ub[i])}
+Lebih daripada ${stN(x)} = ${d.n} − ${kc} = ${lb}	More than ${stN(x)} = ${d.n} − ${kc} = ${lb}
+Titik tengah kelas terendah = ${stN(d.mid[0])}	Midpoint of the lowest class = ${stN(d.mid[0])}
+Titik tengah, x: ${d.mid.map(stN).join(', ')}	Midpoints, x: ${d.mid.map(stN).join(', ')}
+Cari titik tengah bagi selang kelas ${d.kl}.	Find the midpoint of the class interval ${d.kl}.
+Cari julat bagi data terkumpul dalam jadual.	Find the range of the grouped data in the table.
+Berapakah titik tengah bagi kelas ${d.kl}?	What is the midpoint of the class ${d.kl}?
+Sempadan atas: ${d.ub.map(stN).join(', ')}	Upper boundaries: ${d.ub.map(stN).join(', ')}
+Titik tengah: ${d.mid.map(stN).join(', ')}	Midpoints: ${d.mid.map(stN).join(', ')}
+Titik tengah = (had bawah + had atas) ÷ 2	Midpoint = (lower limit + upper limit) ÷ 2
+Kedudukan = ${fr(k, 100)} × ${d.n} = ${c}	Position = ${fr(k, 100)} × ${d.n} = ${c}
+Kekerapan longgokan: ${d.cum.join(', ')}	Cumulative frequencies: ${d.cum.join(', ')}
+Sempadan atas kelas ${d.lab[i]} ialah	The upper boundary of the class ${d.lab[i]} is
+Titik tengah kelas ${d.lab[i]} ialah	The midpoint of the class ${d.lab[i]} is
+Tidak betul. Julat = ${d.ans}	Not correct. Range = ${d.ans}
+Julat antara kuartil	Interquartile range
+Kekerapan longgokan	Cumulative frequency
+Sempadan kelas	Class boundaries
+Sisihan piawai	Standard deviation
+K. longgokan	Cum. frequency
+Titik tengah	Midpoint
+anak pokok	seedlings
+kenderaan	vehicles
+Kekerapan	Frequency
+peserta	participants
+Panjang	Length
+panjang	length
+Varians	Variance
+Markah	Marks
+markah	marks
+Tinggi	Height
+tinggi	height
+Jisim	Mass
+murid	pupils
+jisim	mass
+minit	minutes
+Julat	Range
+Masa	Time
+masa	time
+Laju	Speed
+laju	speed
+ikan	fish
