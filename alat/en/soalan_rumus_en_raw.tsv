@@ -1,0 +1,5 @@
+const RUITEM = [['pensel', 'batang'], ['pemadam', 'biji'], ['buku latihan', 'buah'], ['pembaris', 'batang'], ['kotak pensel', 'buah'], ['roti', 'buku'], ['air kotak', 'kotak'], ['kuih', 'biji'], ['epal', 'biji'], ['pen', 'batang'], ['fail', 'buah'], ['donut', 'biji']];	const RUITEM = [['pencils', 'a pencil'], ['erasers', 'an eraser'], ['exercise books', 'an exercise book'], ['rulers', 'a ruler'], ['pencil cases', 'a pencil case'], ['buns', 'a bun'], ['packet drinks', 'a packet drink'], ['kuih', 'a kuih'], ['apples', 'an apple'], ['pens', 'a pen'], ['files', 'a file'], ['doughnuts', 'a doughnut']];
+what: 'luas'	what: 'area'
+aria-label="Kad rumus"	aria-label="Formula card"
+aria-label="Rajah bentuk"	aria-label="Shape diagram"
+aria-label="Taman dengan laluan"	aria-label="Garden with a path"

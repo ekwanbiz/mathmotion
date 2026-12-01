@@ -1,0 +1,271 @@
+Harga tiket dewasa ialah RM${a} dan harga tiket kanak-kanak ialah separuh harga tiket dewasa. Caj tempahan RM${c} dikenakan bagi setiap tempahan. (a) Tulis rumus bagi jumlah bayaran, RMJ, bagi ${x} tiket dewasa dan ${y} tiket kanak-kanak dalam satu tempahan. (b) Hitung J apabila ${x} = ${xv} dan ${y} = ${yv}.	The price of an adult ticket is RM${a} and the price of a child ticket is half the price of an adult ticket. A booking charge of RM${c} is charged for each booking. (a) Write a formula for the total payment, RMJ, for ${x} adult tickets and ${y} child tickets in one booking. (b) Calculate J when ${x} = ${xv} and ${y} = ${yv}.
+Sebuah pelan telefon mengenakan yuran bulanan RM${a} yang termasuk ${b} GB data. Setiap GB tambahan dikenakan RM${c}. (a) Tulis rumus bagi bayaran bulanan, RMB, bagi penggunaan g GB data dengan g > ${b}. (b) Hitung bayaran bulanan jika ${g} GB data digunakan.	A phone plan charges a monthly fee of RM${a} which includes ${b} GB of data. Each additional GB is charged RM${c}. (a) Write a formula for the monthly payment, RMB, for using g GB of data where g > ${b}. (b) Calculate the monthly payment if ${g} GB of data is used.
+Tambang sebuah teksi ialah RM${ruN(a)} bagi kilometer pertama dan RM${ruN(b)} bagi setiap kilometer berikutnya. (a) Tulis rumus bagi tambang, RMT, untuk perjalanan sejauh j km. (b) Jika tambang yang dibayar ialah RM${ruN(Tv)}, berapakah jarak perjalanan itu?	The fare of a taxi is RM${ruN(a)} for the first kilometre and RM${ruN(b)} for every following kilometre. (a) Write a formula for the fare, RMT, for a journey of j km. (b) If the fare paid is RM${ruN(Tv)}, what is the distance of the journey?
+Harga se${i1[1]} ${i1[0]} ialah RM${a} dan se${i2[1]} ${i2[0]} ialah RM${b}. ${N} menulis rumus jumlah harga, RM${S}, bagi ${x} ${i1[1]} ${i1[0]} dan ${y} ${i2[1]} ${i2[0]} sebagai ${S} = ${ruTerm(a, y)} + ${ruTerm(b, x)}. Adakah ${N} betul?	The price of ${i1[1]} is RM${a} and of ${i2[1]} is RM${b}. ${N} wrote the formula for the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]} as ${S} = ${ruTerm(a, y)} + ${ruTerm(b, x)}. Is ${N} correct?
+Sebuah taman berbentuk segi empat tepat berukuran p m × l m dikelilingi oleh laluan selebar 1 m seperti dalam rajah. (a) Tunjukkan bahawa luas laluan itu, L m², diberi oleh L = 2p + 2l + 4. (b) Hitung L apabila p = ${p} dan l = ${l}.	A rectangular garden measuring p m × l m is surrounded by a path 1 m wide as shown in the diagram. (a) Show that the area of the path, L m², is given by L = 2p + 2l + 4. (b) Calculate L when p = ${p} and l = ${l}.
+Se${i1[1]} ${i1[0]} berharga ${sen} sen dan se${i2[1]} ${i2[0]} berharga RM${b}. ${N} menulis jumlah harga, RM${S}, bagi ${x} ${i1[1]} ${i1[0]} dan ${y} ${i2[1]} ${i2[0]} sebagai ${S} = ${sen}${x} + ${b}${y}. Adakah ${N} betul?	${vcap(i1[1])} costs ${sen} sen and ${i2[1]} costs RM${b}. ${N} wrote the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]} as ${S} = ${sen}${x} + ${b}${y}. Is ${N} correct?
+Sebuah kedai menjual ${i1[0]} pada harga RM${a} se${i1[1]} dan ${i2[0]} pada harga RM${b} se${i2[1]}. Bentukkan rumus bagi jumlah jualan, RM${S}, apabila ${x} ${i1[1]} ${i1[0]} dan ${y} ${i2[1]} ${i2[0]} dijual.	A shop sells ${i1[0]} at RM${a} each and ${i2[0]} at RM${b} each. Form a formula for the total sales, RM${S}, when ${x} ${i1[0]} and ${y} ${i2[0]} are sold.
+Isi padu sebuah silinder diberi oleh V = πj²t, dengan j ialah jejari dan t ialah tinggi. (a) Jadikan t perkara rumus. (b) Hitung tinggi silinder itu jika V = ${V} cm³ dan j = ${j} cm. (Guna π = 22/7)	The volume of a cylinder is given by V = πj²t, where j is the radius and t is the height. (a) Make t the subject of formula. (b) Calculate the height of the cylinder if V = ${V} cm³ and j = ${j} cm. (Use π = 22/7)
+Bayaran sewa van ialah RM${a} ditambah RM${b} sekilometer, dikongsi sama rata oleh ${n} orang. ${N} menulis kos seorang, RM${S}, bagi ${j} km sebagai ${S} = ${a} + ${b}${j}/${n}. Adakah ${N} betul?	The rental of a van is RM${a} plus RM${b} per kilometre, shared equally by ${n} people. ${N} wrote the cost per person, RM${S}, for ${j} km as ${S} = ${a} + ${b}${j}/${n}. Is ${N} correct?
+Sebuah van disewa dengan bayaran asas RM${a} dan RM${b} bagi setiap km. Kos sewa dikongsi sama rata oleh ${n} orang. Tulis rumus bagi kos seorang, RM${S}, bagi perjalanan sejauh ${j} km.	A van is rented with a basic charge of RM${a} and RM${b} for every km. The rental cost is shared equally by ${n} people. Write a formula for the cost per person, RM${S}, for a journey of ${j} km.
+Harga se${i1[1]} ${i1[0]} ialah ${sen} sen dan harga se${i2[1]} ${i2[0]} ialah RM${b}. Tulis rumus bagi jumlah harga, RM${S}, bagi ${x} ${i1[1]} ${i1[0]} dan ${y} ${i2[1]} ${i2[0]}.	The price of ${i1[1]} is ${sen} sen and the price of ${i2[1]} is RM${b}. Write a formula for the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]}.
+Bayaran sewa sebuah bot ialah RM${a} ditambah RM${b} bagi setiap km. Sebanyak ${n} orang berkongsi bayaran itu sama rata. Ungkapkan bayaran seorang, RM${S}, bagi perjalanan ${j} km.	The rental of a boat is RM${a} plus RM${b} for every km. A total of ${n} people share the payment equally. Express the payment per person, RM${S}, for a journey of ${j} km.
+${nm} berumur ${x} tahun. Kakaknya ${a} tahun lebih tua daripadanya, manakala adiknya ${b} tahun lebih muda daripadanya. Bentukkan rumus bagi jumlah umur mereka bertiga, ${S} tahun.	${nm} is ${x} years old. His elder sister is ${a} years older than him, while his younger sibling is ${b} years younger than him. Form a formula for the total age of the three of them, ${S} years.
+${N} membeli ${x} ${i1[1]} ${i1[0]} berharga RM${a} se${i1[1]} dan ${y} ${i2[1]} ${i2[0]} berharga RM${b} se${i2[1]}. Ungkapkan jumlah bayaran, RM${S}, dalam sebutan ${x} dan ${y}.	${N} bought ${x} ${i1[0]} at RM${a} each and ${y} ${i2[0]} at RM${b} each. Express the total payment, RM${S}, in terms of ${x} and ${y}.
+Harga se${i1[1]} ${i1[0]} ialah RM${a} dan harga se${i2[1]} ${i2[0]} ialah RM${b}. Tulis rumus bagi jumlah harga, RM${S}, bagi ${x} ${i1[1]} ${i1[0]} dan ${y} ${i2[1]} ${i2[0]}.	The price of ${i1[1]} is RM${a} and the price of ${i2[1]} is RM${b}. Write a formula for the total price, RM${S}, of ${x} ${i1[0]} and ${y} ${i2[0]}.
+Rumus ${f} diberi. ${note}(a) Tukarkan perkara rumus kepada ${t}. (b) Gunakan rumus baharu itu untuk mencari ${t} apabila ${s} = ${ruN(y)}${two ? ` dan ${o} = ${ruN(w)}` : ''}.	The formula ${f} is given. ${note}(a) Change the subject of formula to ${t}. (b) Use the new formula to find ${t} when ${s} = ${ruN(y)}${two ? ` and ${o} = ${ruN(w)}` : ''}.
+${N} membeli ${x} ${i1[1]} ${i1[0]} pada harga ${sen} sen se${i1[1]} dan ${y} ${i2[1]} ${i2[0]} pada harga RM${b} se${i2[1]}. Bentukkan rumus bagi jumlah bayaran, RM${S}.	${N} bought ${x} ${i1[0]} at ${sen} sen each and ${y} ${i2[0]} at RM${b} each. Form a formula for the total payment, RM${S}.
+Umur ${nm} ialah ${x} tahun. Abangnya ${a} tahun lebih tua dan adiknya ${b} tahun lebih muda daripada ${nm}. Tulis rumus bagi jumlah umur tiga beradik itu, ${S} tahun.	${nm}'s age is ${x} years. His elder brother is ${a} years older and his younger brother is ${b} years younger than ${nm}. Write a formula for the total age of the three siblings, ${S} years.
+Luas sebuah segi empat sama ialah L cm² dan perimeternya ialah P cm. (a) Ungkapkan P dalam sebutan L. (b) Hitung perimeter segi empat sama itu jika luasnya ${Lv} cm².	The area of a square is L cm² and its perimeter is P cm. (a) Express P in terms of L. (b) Calculate the perimeter of the square if its area is ${Lv} cm².
+Harga sehelai baju ialah RM${h}. Semasa jualan murah, harga setiap helai diturunkan sebanyak RM${d}. Tulis rumus bagi jumlah bayaran, RM${S}, untuk ${n} helai baju.	The price of a shirt is RM${h}. During a sale, the price of each shirt is reduced by RM${d}. Write a formula for the total payment, RM${S}, for ${n} shirts.
+Sebuah kedai memberi potongan RM${d} bagi setiap helai baju yang berharga RM${h}. Bentukkan rumus bagi jumlah harga, RM${S}, bagi ${n} helai baju selepas potongan.	A shop gives a discount of RM${d} for each shirt priced at RM${h}. Form a formula for the total price, RM${S}, of ${n} shirts after the discount.
+Seorang pemain bola keranjang menjaringkan ${p}, ${q} dan ${r} mata dalam tiga perlawanan. Bentukkan rumus bagi purata jaringannya, ${S} mata, setiap perlawanan.	A basketball player scores ${p}, ${q} and ${r} points in three matches. Form a formula for his average score, ${S} points, per match.
+${N} ada RM${M} dan membeli ${n} ${it[1]} ${it[0]} berharga RM${a} se${it[1]}. Dia menulis rumus baki wangnya sebagai ${S} = ${a}${n} − ${M}. Adakah ${N} betul?	${N} has RM${M} and buys ${n} ${it[0]} at RM${a} each. He writes the formula for the balance of his money as ${S} = ${a}${n} − ${M}. Is ${N} correct?
+Jarak, d km, yang dilalui oleh sebuah kereta diberi oleh ${f}, dengan v ialah laju (km/j) dan t ialah masa (jam). Hitung jarak jika v = ${v} dan t = ${ruN(t)}.	The distance, d km, travelled by a car is given by ${f}, where v is the speed (km/h) and t is the time (hours). Calculate the distance if v = ${v} and t = ${ruN(t)}.
+Seorang murid membawa RM${M} ke kedai buku. Dia membeli ${n} ${it[1]} ${it[0]} pada harga RM${a} se${it[1]}. Bentukkan rumus bagi baki wang murid itu, RM${S}.	A pupil brings RM${M} to a bookshop. He buys ${n} ${it[0]} at RM${a} each. Form a formula for the pupil's balance of money, RM${S}.
+Sebuah tabung mengandungi RM${M}. Setiap hari RM${a} dimasukkan ke dalam tabung itu. Bentukkan rumus bagi jumlah wang dalam tabung, RM${S}, selepas ${n} hari.	A money box contains RM${M}. Every day RM${a} is put into the money box. Form a formula for the total money in the money box, RM${S}, after ${n} days.
+Harga sehelai baju RM${h} diturunkan sebanyak RM${d}. ${N} menulis jumlah bayaran, RM${S}, bagi ${n} helai sebagai ${S} = ${n}${h} − ${d}. Adakah ${N} betul?	The price of a shirt, RM${h}, is reduced by RM${d}. ${N} wrote the total payment, RM${S}, for ${n} shirts as ${S} = ${n}${h} − ${d}. Is ${N} correct?
+Diberi ${f}, dengan d ialah jarak (km), v ialah laju (km/j) dan t ialah masa (jam). Cari masa yang diambil untuk bergerak ${ruN(dd)} km pada laju ${v} km/j.	Given ${f}, where d is the distance (km), v is the speed (km/h) and t is the time (hours). Find the time taken to travel ${ruN(dd)} km at a speed of ${v} km/h.
+${note}(a) Ungkapkan ${t} dalam sebutan pemboleh ubah lain bagi ${f}. (b) Cari nilai ${t} jika ${s} = ${ruN(y)}${two ? ` dan ${o} = ${ruN(w)}` : ''}.	${note}(a) Express ${t} in terms of the other variables for ${f}. (b) Find the value of ${t} if ${s} = ${ruN(y)}${two ? ` and ${o} = ${ruN(w)}` : ''}.
+Diberi ${f}. ${note}(a) Jadikan ${t} perkara rumus. (b) Seterusnya, hitung nilai ${t} apabila ${s} = ${ruN(y)}${two ? ` dan ${o} = ${ruN(w)}` : ''}.	Given ${f}. ${note}(a) Make ${t} the subject of formula. (b) Hence, calculate the value of ${t} when ${s} = ${ruN(y)}${two ? ` and ${o} = ${ruN(w)}` : ''}.
+Panjang seutas tali ialah ${p} m. Sepotong tali sepanjang ${q} cm dipotong daripadanya. Tulis rumus bagi panjang tali yang tinggal, ${S} cm.	The length of a rope is ${p} m. A piece of rope ${q} cm long is cut from it. Write a formula for the length of the remaining rope, ${S} cm.
+Suhu dalam darjah Fahrenheit, F, diberi oleh ${f}, dengan C ialah suhu dalam darjah Celsius. Tukarkan ${ruN(C)} °C kepada darjah Fahrenheit.	The temperature in degrees Fahrenheit, F, is given by ${f}, where C is the temperature in degrees Celsius. Convert ${ruN(C)} °C to degrees Fahrenheit.
+${N} mempunyai simpanan RM${M}. Dia menyimpan RM${a} lagi setiap minggu. Tulis rumus bagi jumlah simpanannya, RM${S}, selepas ${n} minggu.	${N} has savings of RM${M}. He saves another RM${a} every week. Write a formula for his total savings, RM${S}, after ${n} weeks.
+Tinggi sepohon anak pokok ialah ${M} cm. Pokok itu tumbuh ${a} cm setiap bulan. Tulis rumus bagi tingginya, ${S} cm, selepas ${n} bulan.	The height of a young plant is ${M} cm. The plant grows ${a} cm every month. Write a formula for its height, ${S} cm, after ${n} months.
+Markah tiga ujian ialah ${p}, ${q} dan ${r}. ${N} menulis purata markah, ${S}, sebagai ${S} = ${p} + ${q} + ${r}/3. Adakah ${N} betul?	The marks of three tests are ${p}, ${q} and ${r}. ${N} wrote the average mark, ${S}, as ${S} = ${p} + ${q} + ${r}/3. Is ${N} correct?
+Ungkapkan jumlah umur, ${S} tahun, bagi ${nm} (${x} tahun), abangnya yang ${a} tahun lebih tua dan adiknya yang ${b} tahun lebih muda.	Express the total age, ${S} years, of ${nm} (${x} years), his elder brother who is ${a} years older and his younger brother who is ${b} years younger.
+Sebuah kereta bergerak sejauh ${ruN(dd)} km dengan laju ${v} km/j. Dengan menjadikan t perkara rumus bagi ${f}, cari masa perjalanan.	A car travels ${ruN(dd)} km at a speed of ${v} km/h. By making t the subject of formula for ${f}, find the time of the journey.
+${N} mempunyai RM${M}. Dia membeli ${n} ${it[1]} ${it[0]} yang berharga RM${a} se${it[1]}. Tulis rumus bagi baki wangnya, RM${S}.	${N} has RM${M}. He buys ${n} ${it[0]} which cost RM${a} each. Write a formula for the balance of his money, RM${S}.
+Diberi tambang teksi ${f} (RMT, j km). Seorang penumpang menaiki teksi sejauh ${j} km. Berapakah tambang yang perlu dibayarnya?	Given the taxi fare ${f} (RMT, j km). A passenger takes a taxi for ${j} km. How much fare does he need to pay?
+Upah mingguan seorang pekerja sambilan, RMG, bagi h jam kerja diberi oleh ${f}. Hitung upahnya jika dia bekerja ${h} jam.	The weekly wage of a part-time worker, RMG, for h hours of work is given by ${f}. Calculate his wage if he works ${h} hours.
+Tambang teksi, RMT, bagi perjalanan sejauh j km diberi oleh ${f}. Jika tambang ialah RM${ruN(T)}, cari jarak perjalanan.	The taxi fare, RMT, for a journey of j km is given by ${f}. If the fare is RM${ruN(T)}, find the distance of the journey.
+Rajah di bawah menunjukkan sebuah ${shape}. Tulis rumus bagi ${what}, ${S} ${unit}, ${shape} itu dalam sebutan ${vars}.	The diagram below shows a ${shape}. Write a formula for the ${what}, ${S} ${unit}, of the ${shape} in terms of ${vars}.
+Sebuah syarikat teksi menggunakan rumus ${f} untuk mengira tambang, RMT, bagi j km. Berapakah tambang untuk ${j} km?	A taxi company uses the formula ${f} to calculate the fare, RMT, for j km. What is the fare for ${j} km?
+Sebatang paip sepanjang ${p} m dipotong sepanjang ${q} cm. Bentukkan rumus bagi panjang paip yang tinggal, ${S} cm.	A pipe ${p} m long is cut by ${q} cm. Form a formula for the length of the remaining pipe, ${S} cm.
+Rumus tambang teksi ialah ${f} (RMT, j km). Seorang penumpang membayar RM${ruN(T)}. Berapakah jarak perjalanannya?	The formula for the taxi fare is ${f} (RMT, j km). A passenger pays RM${ruN(T)}. What is the distance of his journey?
+Tambang teksi, RMT, bagi perjalanan sejauh j km diberi oleh ${f}. Hitung tambang bagi perjalanan sejauh ${j} km.	The taxi fare, RMT, for a journey of j km is given by ${f}. Calculate the fare for a journey of ${j} km.
+Ungkapkan baki wang, RM${S}, selepas membeli ${n} ${it[1]} ${it[0]} berharga RM${a} se${it[1]} daripada RM${M}.	Express the balance of money, RM${S}, after buying ${n} ${it[0]} at RM${a} each from RM${M}.
+Upah, RMG, bagi h jam kerja diberi oleh ${f}. Jika seorang pekerja menerima RM${G}, berapa jamkah dia bekerja?	The wage, RMG, for h hours of work is given by ${f}. If a worker receives RM${G}, how many hours did he work?
+${vcap(i1[0])} RM${a} se${i1[1]}, ${i2[0]} RM${b} se${i2[1]}. Jumlah harga RMT bagi x ${i1[0]} dan y ${i2[0]}?	${vcap(i1[0])} RM${a} each, ${i2[0]} RM${b} each. Total price RMT for x ${i1[0]} and y ${i2[0]}?
+Sebuah bas bergerak dengan laju ${v} km/j selama ${ruN(t)} jam. Dengan rumus ${f}, cari jarak yang dilalui.	A bus travels at a speed of ${v} km/h for ${ruN(t)} hours. Using the formula ${f}, find the distance travelled.
+Ungkapkan panjang baki, ${S} cm, bagi sehelai reben sepanjang ${p} m selepas ${q} cm reben itu digunakan.	Express the remaining length, ${S} cm, of a ribbon ${p} m long after ${q} cm of the ribbon is used.
+√(${t}² + ${u}²) tidak sama dengan ${t} + ${u}. Kira ${t}² + ${u}² dahulu, kemudian cari punca kuasa dua.	√(${t}² + ${u}²) is not the same as ${t} + ${u}. Calculate ${t}² + ${u}² first, then find the square root.
+Seorang pekerja menerima upah RM${G} minggu ini. Upahnya dikira dengan ${f}. Berapa jamkah dia bekerja?	A worker receives a wage of RM${G} this week. His wage is calculated with ${f}. How many hours did he work?
+Diberi ${f}, dengan F ialah suhu dalam °F dan C dalam °C. Tukarkan ${ruN(F)} °F kepada darjah Celsius.	Given ${f}, where F is the temperature in °F and C in °C. Convert ${ruN(F)} °F to degrees Celsius.
+Umur Ali x tahun. Abangnya ${a} tahun lebih tua, adiknya ${b} tahun lebih muda. Jumlah umur mereka, J?	Ali is x years old. His elder brother is ${a} years older, his younger brother is ${b} years younger. Their total age, J?
+Potongan RM${d} diberi bagi setiap helai, jadi seluruh harga (${h} − ${d}) mesti didarab dengan ${n}.	The discount of RM${d} is given for each shirt, so the whole price (${h} − ${d}) must be multiplied by ${n}.
+${N} tersilap padankan harga. Harga ${i1[0]} (RM${a}) mesti didarab dengan bilangan ${i1[0]}, ${x}.	${N} matched the prices wrongly. The price of the ${i1[0]} (RM${a}) must be multiplied by the number of ${i1[0]}, ${x}.
+Markah tiga ujian seorang murid ialah ${p}, ${q} dan ${r}. Tulis rumus bagi purata markahnya, ${S}.	The marks of a pupil in three tests are ${p}, ${q} and ${r}. Write a formula for his average mark, ${S}.
+Diberi ${f}, dengan G ialah upah (RM) dan h ialah bilangan jam. Berapakah upah bagi ${h} jam kerja?	Given ${f}, where G is the wage (RM) and h is the number of hours. What is the wage for ${h} hours of work?
+Pensel ${sen} sen sebatang, buku RM${b} sebuah. Jumlah harga <b>RMT</b> bagi x pensel dan y buku?	Pencils ${sen} sen each, books RM${b} each. Total price <b>RMT</b> for x pencils and y books?
+Letakkan setiap nilai dalam kurungan semasa menggantikan, dan berhati-hati dengan tanda negatif.	Put each value in brackets when substituting, and be careful with negative signs.
+Diberi ${f}, dengan T ialah tambang (RM) dan j ialah jarak (km). Hitung j apabila T = ${ruN(T)}.	Given ${f}, where T is the fare (RM) and j is the distance (km). Calculate j when T = ${ruN(T)}.
+Diberi ${f}. Cari nilai <b>${d.t}</b> apabila ${given}.${T.pos ? ' (Semua nilai positif)' : ''}	Given ${f}. Find the value of <b>${d.t}</b> when ${given}.${T.pos ? ' (All values are positive)' : ''}
+${N} menulis rumus bagi ${what}, ${S}, ${shape} di bawah sebagai ${wrong}. Adakah ${N} betul?	${N} wrote the formula for the ${what}, ${S}, of the ${shape} below as ${wrong}. Is ${N} correct?
+Kuasa duakan kedua-dua belah: (${d.s}/${d.a})² = ${d.t}, iaitu ${d.t} = ${d.s}²/${d.a * d.a}	Square both sides: (${d.s}/${d.a})² = ${d.t}, that is ${d.t} = ${d.s}²/${d.a * d.a}
+Seorang pekerja dibayar mengikut rumus ${f} (RMG, h jam). Berapakah upahnya bagi ${h} jam?	A worker is paid according to the formula ${f} (RMG, h hours). What is his wage for ${h} hours?
+Sesuatu rumus boleh mempunyai lebih daripada satu pemboleh ubah di sebelah kanan tanda =.	A formula can have more than one variable on the right of the = sign.
+Seluruh jumlah bayaran (${a} + ${b}${j}) mesti dibahagi dengan ${n}, jadi perlu kurungan.	The whole payment (${a} + ${b}${j}) must be divided by ${n}, so brackets are needed.
+Suhu sebuah ketuhar ialah ${ruN(F)} °F. Dengan menggunakan ${f}, cari suhu itu dalam °C.	The temperature of an oven is ${ruN(F)} °F. Using ${f}, find the temperature in °C.
+(${d.a}${d.t})² = ${d.a * d.a}${d.t}², maka ${d.a * d.a}${d.t}² = ${d.b}${d.s} − ${d.c}	(${d.a}${d.t})² = ${d.a * d.a}${d.t}², so ${d.a * d.a}${d.t}² = ${d.b}${d.s} − ${d.c}
+Umur Ali sekarang ialah x tahun. Umurnya 5 tahun lagi, U tahun, diberi oleh U = x + 5.	Ali's age now is x years. His age in 5 years, U years, is given by U = x + 5.
+${N} menjadikan ${t} perkara rumus bagi ${f} dan mendapat ${wrong}. Adakah ${N} betul?	${N} made ${t} the subject of formula for ${f} and got ${wrong}. Is ${N} correct?
+Jadikan <b>${d.t}</b> perkara rumus bagi ${f}.${T.pos ? ' (Semua nilai positif)' : ''}	Make <b>${d.t}</b> the subject of formula for ${f}.${T.pos ? ' (All values are positive)' : ''}
+4s ialah ungkapan. Rumus mesti mempunyai tanda = dan perkara rumus, contohnya P = 4s.	4s is an expression. A formula must have an = sign and a subject of formula, for example P = 4s.
+Jika sebiji gula-gula berharga 20 sen, jumlah harga, RMJ, bagi g biji ialah J = 20g.	If a sweet costs 20 sen, the total price, RMJ, for g sweets is J = 20g.
+Diberi ${f}. Apabila ${given}, ${N} mendapat ${s} = ${wrongV}. Adakah ${N} betul?	Given ${f}. When ${given}, ${N} got ${s} = ${wrongV}. Is ${N} correct?
+√(${d.a * d.a}${d.t}²) = ${d.a}${d.t}, maka ${d.a}${d.t} = ${d.b}${d.s} − ${d.c}	√(${d.a * d.a}${d.t}²) = ${d.a}${d.t}, so ${d.a}${d.t} = ${d.b}${d.s} − ${d.c}
+Diberi ${f}. Suhu sebuah bilik ialah ${ruN(C)} °C. Berapakah suhu itu dalam °F?	Given ${f}. The temperature of a room is ${ruN(C)} °C. What is the temperature in °F?
+Ungkapkan ${what}, ${S} ${unit}, bagi ${shape} di bawah dalam sebutan ${vars}.	Express the ${what}, ${S} ${unit}, of the ${shape} below in terms of ${vars}.
+Tolak ${d.b}${d.o} pada kedua-dua belah: ${d.s} − ${d.b}${d.o} = ${d.a}${d.t}	Subtract ${d.b}${d.o} from both sides: ${d.s} − ${d.b}${d.o} = ${d.a}${d.t}
+Perkara rumus ialah pemboleh ubah yang bersendirian di sebelah kiri tanda =.	The subject of formula is the variable on its own on the left of the = sign.
+Diberi rumus ${f}. Susun semula rumus itu supaya ${t} menjadi perkara rumus.	Given the formula ${f}. Rearrange the formula so that ${t} becomes the subject of formula.
+P ditulis bersendirian di sebelah kiri tanda =, maka P ialah perkara rumus.	P is written on its own on the left of the = sign, so P is the subject of formula.
+Bahagi ${d.a} pada kedua-dua belah: (${d.s} − ${d.b}${d.o})/${d.a} = ${d.t}	Divide both sides by ${d.a}: (${d.s} − ${d.b}${d.o})/${d.a} = ${d.t}
+Diberi ${f}. ${N} berkata ${t} = ${wv} apabila ${given}. Adakah ${N} betul?	Given ${f}. ${N} says ${t} = ${wv} when ${given}. Is ${N} correct?
+${N} mencampurkan sen dengan RM. ${sen} sen = RM${(sen / 100).toFixed(2)}.	${N} mixed up sen and RM. ${sen} sen = RM${(sen / 100).toFixed(2)}.
+Gunakan ${f} untuk mencari d apabila v = ${v} km/j dan t = ${ruN(t)} jam.	Use ${f} to find d when v = ${v} km/h and t = ${ruN(t)} hours.
+Tambah ${d.a}${d.t} pada kedua-dua belah: ${d.s} + ${d.a}${d.t} = ${d.b}	Add ${d.a}${d.t} to both sides: ${d.s} + ${d.a}${d.t} = ${d.b}
+Bahagi ${d.b}${d.s} pada kedua-dua belah: ${d.t} = ${d.a}/(${d.b}${d.s})	Divide both sides by ${d.b}${d.s}: ${d.t} = ${d.a}/(${d.b}${d.s})
+Tambah ${d.b} pada kedua-dua belah: ${d.c}${d.s} + ${d.b} = ${d.a}${d.t}	Add ${d.b} to both sides: ${d.c}${d.s} + ${d.b} = ${d.a}${d.t}
+Tolak ${d.c} pada kedua-dua belah: ${d.s} − ${d.c} = ${d.a}${d.t}/${d.b}	Subtract ${d.c} from both sides: ${d.s} − ${d.c} = ${d.a}${d.t}/${d.b}
+Semak: gantikan ${t} = ${wv} ke dalam rumus; kedua-dua belah tidak sama.	Check: substitute ${t} = ${wv} into the formula; both sides are not equal.
+Darab ${d.c} pada kedua-dua belah: ${d.c}${d.s} = ${d.a}${d.t} − ${d.b}	Multiply both sides by ${d.c}: ${d.c}${d.s} = ${d.a}${d.t} − ${d.b}
+Berdasarkan rajah di bawah, bentukkan rumus bagi ${what}, ${S} ${unit}.	Based on the diagram below, form a formula for the ${what}, ${S} ${unit}.
+Jumlah ketiga-tiga markah mesti dibahagi dengan 3, jadi perlu kurungan.	The total of the three marks must be divided by 3, so brackets are needed.
+${N} berkata perkara rumus bagi ${F} ialah ${other}. Adakah ${N} betul?	${N} says the subject of formula for ${F} is ${other}. Is ${N} correct?
+Lakukan operasi songsang pada kedua-dua belah mengikut tertib terbalik.	Do the inverse operations on both sides in the reverse order.
+${p}${l} ialah luas. Perimeter ialah jumlah panjang keempat-empat sisi.	${p}${l} is the area. Perimeter is the total length of all four sides.
+Perkara rumus: pemboleh ubah yang bersendirian di sebelah kiri tanda =.	Subject of formula: the variable on its own on the left of the = sign.
+Bahagi ${d.a} pada kedua-dua belah: (${d.s} − ${d.b})/${d.a} = ${d.t}	Divide both sides by ${d.a}: (${d.s} − ${d.b})/${d.a} = ${d.t}
+Bahagi ${d.a} pada kedua-dua belah: (${d.s} + ${d.b})/${d.a} = ${d.t}	Divide both sides by ${d.a}: (${d.s} + ${d.b})/${d.a} = ${d.t}
+Bahagi ${d.q} pada kedua-dua belah: (${d.s} − ${d.o})/${d.q} = ${d.t}	Divide both sides by ${d.q}: (${d.s} − ${d.o})/${d.q} = ${d.t}
+Ungkapkan ${t} dalam sebutan pemboleh ubah yang lain bagi rumus ${f}.	Express ${t} in terms of the other variables for the formula ${f}.
+Ada RM${M}. Beli n buku berharga RM${a} sebuah. Rumus baki wang, RMB?	Have RM${M}. Buy n books at RM${a} each. Formula for the balance of money, RMB?
+Darab ${d.b}${d.t} pada kedua-dua belah: ${d.b}${d.s}${d.t} = ${d.a}	Multiply both sides by ${d.b}${d.t}: ${d.b}${d.s}${d.t} = ${d.a}
+Bahagi ${d.a} pada kedua-dua belah: ${d.s}/${d.a} = ${d.t} + ${d.b}	Divide both sides by ${d.a}: ${d.s}/${d.a} = ${d.t} + ${d.b}
+Darab ${d.a} pada kedua-dua belah: ${d.a}(${d.s} − ${d.b}) = ${d.t}	Multiply both sides by ${d.a}: ${d.a}(${d.s} − ${d.b}) = ${d.t}
+Bahagi ${d.a * d.a}: ${d.t}² = (${d.b}${d.s} − ${d.c})/${d.a * d.a}	Divide by ${d.a * d.a}: ${d.t}² = (${d.b}${d.s} − ${d.c})/${d.a * d.a}
+Kira kuasa dua dahulu (dengan kurungan), kemudian darab dan tambah.	Calculate the square first (with brackets), then multiply and add.
+Tambah ${d.b} pada kedua-dua belah: ${d.s} + ${d.b} = ${d.a}${d.t}	Add ${d.b} to both sides: ${d.s} + ${d.b} = ${d.a}${d.t}
+Tolak ${d.b} pada kedua-dua belah: ${d.s}/${d.a} − ${d.b} = ${d.t}	Subtract ${d.b} from both sides: ${d.s}/${d.a} − ${d.b} = ${d.t}
+Tolak ${d.b} pada kedua-dua belah: ${d.s} − ${d.b} = ${d.t}/${d.a}	Subtract ${d.b} from both sides: ${d.s} − ${d.b} = ${d.t}/${d.a}
+${s} ditulis bersendirian di sebelah kiri tanda = dengan pekali 1.	${s} is written on its own on the left of the = sign with coefficient 1.
+Tolak ${d.b} pada kedua-dua belah: ${d.s} − ${d.b} = ${d.a}${d.t}	Subtract ${d.b} from both sides: ${d.s} − ${d.b} = ${d.a}${d.t}
+Tolak ${d.s} pada kedua-dua belah: ${d.a}${d.t} = ${d.b} − ${d.s}	Subtract ${d.s} from both sides: ${d.a}${d.t} = ${d.b} − ${d.s}
+Darab ${d.b} pada kedua-dua belah: ${d.b}${d.s} = ${d.t} + ${d.a}	Multiply both sides by ${d.b}: ${d.b}${d.s} = ${d.t} + ${d.a}
+Tolak ${d.a} pada kedua-dua belah: ${d.b}${d.s} − ${d.a} = ${d.t}	Subtract ${d.a} from both sides: ${d.b}${d.s} − ${d.a} = ${d.t}
+Perimeter = ${s} + ${s} + ${s} = 3${s}, bukan ${s} × ${s} × ${s}.	Perimeter = ${s} + ${s} + ${s} = 3${s}, not ${s} × ${s} × ${s}.
+Pertambahan dalam ${nn} tempoh = ${a} × ${nn} = ${ruTerm(a, nn)}	Increase in ${nn} periods = ${a} × ${nn} = ${ruTerm(a, nn)}
+Gunakan rumus ${f} untuk mencari nilai F apabila C = ${ruN(C)}.	Use the formula ${f} to find the value of F when C = ${ruN(C)}.
+j − 1 = ${ruN(Tv - a)} ÷ ${ruN(b)} = ${jv - 1}, maka j = ${jv}	j − 1 = ${ruN(Tv - a)} ÷ ${ruN(b)} = ${jv - 1}, so j = ${jv}
+Bagi rumus ${f}, hitung t apabila d = ${ruN(dd)} dan v = ${v}.	For the formula ${f}, calculate t when d = ${ruN(dd)} and v = ${v}.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+Setiap sisi muncul dua kali dalam perimeter segi empat tepat.	Each side appears twice in the perimeter of a rectangle.
+Tukar sen kepada RM: ${sen} sen = RM${(sen / 100).toFixed(2)}	Change sen to RM: ${sen} sen = RM${(sen / 100).toFixed(2)}
+Tolak ${d.qt} pada kedua-dua belah: ${d.s} − ${d.qt} = ${d.o}	Subtract ${d.qt} from both sides: ${d.s} − ${d.qt} = ${d.o}
+Tambah ${d.a} pada kedua-dua belah: ${d.s} + ${d.a} = ${d.t}	Add ${d.a} to both sides: ${d.s} + ${d.a} = ${d.t}
+Tolak ${d.o} pada kedua-dua belah: ${d.s} − ${d.o} = ${d.qt}	Subtract ${d.o} from both sides: ${d.s} − ${d.o} = ${d.qt}
+Tambah ${d.t} pada kedua-dua belah: ${d.s} + ${d.t} = ${d.a}	Add ${d.t} to both sides: ${d.s} + ${d.t} = ${d.a}
+Tolak ${d.a} pada kedua-dua belah: ${d.s} − ${d.a} = ${d.t}²	Subtract ${d.a} from both sides: ${d.s} − ${d.a} = ${d.t}²
+Punca kuasa dua kedua-dua belah: √(${d.s} − ${d.a}) = ${d.t}	Square root both sides: √(${d.s} − ${d.a}) = ${d.t}
+Tolak ${d.a} pada kedua-dua belah: ${d.s}² − ${d.a} = ${d.t}	Subtract ${d.a} from both sides: ${d.s}² − ${d.a} = ${d.t}
+Bahagi ${d.o} pada kedua-dua belah: 2${d.s}/${d.o} = ${d.t}²	Divide both sides by ${d.o}: 2${d.s}/${d.o} = ${d.t}²
+Dalam rumus ${F}, pemboleh ubah manakah ialah perkara rumus?	In the formula ${F}, which variable is the subject of formula?
+Harga ${x} ${i1[1]} ${i1[0]} = ${a} × ${x} = ${ruTerm(a, x)}	Price of ${x} ${i1[0]} = ${a} × ${x} = ${ruTerm(a, x)}
+Harga ${y} ${i2[1]} ${i2[0]} = ${b} × ${y} = ${ruTerm(b, y)}	Price of ${y} ${i2[0]} = ${b} × ${y} = ${ruTerm(b, y)}
+Umur abang atau kakak = ${x} + ${a}, umur adik = ${x} − ${b}	Age of elder brother or sister = ${x} + ${a}, age of younger sibling = ${x} − ${b}
+Rumus luas, L, bagi segi empat sama bersisi s ialah L = 2s.	The formula for the area, L, of a square with sides s is L = 2s.
+Contohnya T = 2x + 5y mempunyai dua pemboleh ubah, x dan y.	For example, T = 2x + 5y has two variables, x and y.
+Tolak ${d.o} pada kedua-dua belah: ${d.s} − ${d.o} = ${d.t}	Subtract ${d.o} from both sides: ${d.s} − ${d.o} = ${d.t}
+Tolak ${d.s} pada kedua-dua belah: ${d.t} = ${d.a} − ${d.s}	Subtract ${d.s} from both sides: ${d.t} = ${d.a} − ${d.s}
+Bahagi ${d.a} pada kedua-dua belah: ${d.s}/${d.a} = ${d.t}²	Divide both sides by ${d.a}: ${d.s}/${d.a} = ${d.t}²
+Bahagi ${d.a} pada kedua-dua belah: ${d.s}/${d.a} = √${d.t}	Divide both sides by ${d.a}: ${d.s}/${d.a} = √${d.t}
+Diberi ${d.f}. Cari nilai <b>${d.s}</b> apabila ${d.given}.	Given ${d.f}. Find the value of <b>${d.s}</b> when ${d.given}.
+Bahagi ${d.a} pada kedua-dua belah: ${d.s}/${d.a} = ${d.t}	Divide both sides by ${d.a}: ${d.s}/${d.a} = ${d.t}
+Punca kuasa dua kedua-dua belah: √(${d.s}/${d.a}) = ${d.t}	Square root both sides: √(${d.s}/${d.a}) = ${d.t}
+Bahagi ${d.s} pada kedua-dua belah: ${d.t} = ${d.a}/${d.s}	Divide both sides by ${d.s}: ${d.t} = ${d.a}/${d.s}
+Baki = wang asal − jumlah harga, maka ${M} ditulis dahulu.	Balance = original money − total price, so ${M} is written first.
+Darab ${d.a} pada kedua-dua belah: ${d.a}${d.s}² = ${d.t}	Multiply both sides by ${d.a}: ${d.a}${d.s}² = ${d.t}
+Punca kuasa dua: ${d.t} = √(${d.b}${d.s} − ${d.c})/${d.a}	Square root: ${d.t} = √(${d.b}${d.s} − ${d.c})/${d.a}
+Gantikan ${given} ke dalam rumus ${f}. Apakah nilai ${s}?	Substitute ${given} into the formula ${f}. What is the value of ${s}?
+(b) Gantikan ${sub} ke dalam ${ans}: ${d.t} = ${ruN(v.x)}	(b) Substitute ${sub} into ${ans}: ${d.t} = ${ruN(v.x)}
+Darab ${d.a} pada kedua-dua belah: ${d.a}${d.s} = ${d.t}	Multiply both sides by ${d.a}: ${d.a}${d.s} = ${d.t}
+Darab ${d.t} pada kedua-dua belah: ${d.s}${d.t} = ${d.a}	Multiply both sides by ${d.t}: ${d.s}${d.t} = ${d.a}
+Rumus ${f} diberi. Tentukan nilai ${t} apabila ${given}.	The formula ${f} is given. Determine the value of ${t} when ${given}.
+${s}² ialah luas. Perimeter = ${s} + ${s} + ${s} + ${s}.	${s}² is the area. Perimeter = ${s} + ${s} + ${s} + ${s}.
+Kuasa duakan kedua-dua belah: ${d.s}² = ${d.t} + ${d.a}	Square both sides: ${d.s}² = ${d.t} + ${d.a}
+Bahagi ${d.a}: ${d.t} = (${d.c}${d.s} + ${d.b})/${d.a}	Divide by ${d.a}: ${d.t} = (${d.c}${d.s} + ${d.b})/${d.a}
+Bahagi ${d.a}: ${d.t} = (${d.b}${d.s} − ${d.c})/${d.a}	Divide by ${d.a}: ${d.t} = (${d.b}${d.s} − ${d.c})/${d.a}
+Bahagi ${d.a}: ${d.t} = ${d.b}(${d.s} − ${d.c})/${d.a}	Divide by ${d.a}: ${d.t} = ${d.b}(${d.s} − ${d.c})/${d.a}
+2${p} + 2${l} ialah perimeter. Luas = panjang × lebar.	2${p} + 2${l} is the perimeter. Area = length × width.
+${ans} (atau ${S} = (${sen}${x} + ${b * 100}${y})/100)	${ans} (or ${S} = (${sen}${x} + ${b * 100}${y})/100)
+π ialah pemalar (lebih kurang 3.142); nilainya tetap.	π is a constant (approximately 3.142); its value is fixed.
+Kuasa duakan kedua-dua belah: ${d.s}² = ${d.t}/${d.a}	Square both sides: ${d.s}² = ${d.t}/${d.a}
+Darab 2 pada kedua-dua belah: 2${d.s} = ${d.o}${d.t}²	Multiply both sides by 2: 2${d.s} = ${d.o}${d.t}²
+Punca kuasa dua kedua-dua belah: ${d.t} = √(${d.s}/π)	Square root both sides: ${d.t} = √(${d.s}/π)
+Luas segi tiga ialah separuh daripada tapak × tinggi.	The area of a triangle is half of base × height.
+Hitung nilai C bagi rumus ${f} apabila F = ${ruN(F)}.	Calculate the value of C for the formula ${f} when F = ${ruN(F)}.
+Darab ${d.b}: ${d.b}(${d.s} − ${d.c}) = ${d.a}${d.t}	Multiply by ${d.b}: ${d.b}(${d.s} − ${d.c}) = ${d.a}${d.t}
+Harga ${x} ${i1[1]} ${i1[0]} = ${ruN(sen / 100)}${x}	Price of ${x} ${i1[0]} = ${ruN(sen / 100)}${x}
+Diberi ${f} (RMG, h jam). Hitung h apabila G = ${G}.	Given ${f} (RMG, h hours). Calculate h when G = ${G}.
+Punca kuasa dua: √(${d.s}/${d.a}) = ${d.t} − ${d.b}	Square root: √(${d.s}/${d.a}) = ${d.t} − ${d.b}
+Pilih rumus yang betul bagi <b>${w}</b> bentuk ini.	Choose the correct formula for the <b>${w}</b> of this shape.
+Selepas 5 tahun, umur bertambah 5, maka U = x + 5.	After 5 years, the age increases by 5, so U = x + 5.
+Bahagi π pada kedua-dua belah: ${d.s}/π = ${d.t}²	Divide both sides by π: ${d.s}/π = ${d.t}²
+Bahagi ${d.a}: ${d.s}/${d.a} = (${d.t} − ${d.b})²	Divide by ${d.a}: ${d.s}/${d.a} = (${d.t} − ${d.b})²
+Tambah ${d.b}: ${d.t} = √(${d.s}/${d.a}) + ${d.b}	Add ${d.b}: ${d.t} = √(${d.s}/${d.a}) + ${d.b}
+Harga tiket kanak-kanak = RM${a} ÷ 2 = RM${a / 2}	Price of a child ticket = RM${a} ÷ 2 = RM${a / 2}
+Bagi rumus ${f}, hitung nilai ${t} jika ${given}.	For the formula ${f}, calculate the value of ${t} if ${given}.
+Pemalar tidak berubah, contohnya 4 dalam P = 4s.	A constant does not change, for example 4 in P = 4s.
+Bahagi ${d.a}: ${d.t} = (${d.b} − ${d.s})/${d.a}	Divide by ${d.a}: ${d.t} = (${d.b} − ${d.s})/${d.a}
+Senaraikan semua pemboleh ubah dalam rumus ${F}.	List all the variables in the formula ${F}.
+Diberi ${f}. Tukarkan perkara rumus kepada ${t}.	Given ${f}. Change the subject of formula to ${t}.
+Diberi ${f}. Hitung nilai ${s} apabila ${given}.	Given ${f}. Calculate the value of ${s} when ${given}.
+(a) Bahagi πj² pada kedua-dua belah: t = V/(πj²)	(a) Divide both sides by πj²: t = V/(πj²)
+Harga sehelai selepas potongan = RM(${h} − ${d})	Price of a shirt after the discount = RM(${h} − ${d})
+Kuasa duakan kedua-dua belah: ${d.s}² = ${d.t}	Square both sides: ${d.s}² = ${d.t}
+Cari nilai ${s} bagi rumus ${f} jika ${given}.	Find the value of ${s} for the formula ${f} if ${given}.
+Diberi ${f}. Cari nilai ${t} apabila ${given}.	Given ${f}. Find the value of ${t} when ${given}.
+Luas = ${s} × ${s} = ${s}², bukan ${s} + ${s}.	Area = ${s} × ${s} = ${s}², not ${s} + ${s}.
+Jumlah bagi ${n} helai = ${n} × (${h} − ${d})	Total for ${n} shirts = ${n} × (${h} − ${d})
+Diberi semua pemboleh ubah bernilai positif.	All the variables are given to be positive.
+Jarak selepas kilometer pertama = (j − 1) km	Distance after the first kilometre = (j − 1) km
+Jumlah harga = ${a} × ${n} = ${ruTerm(a, n)}	Total price = ${a} × ${n} = ${ruTerm(a, n)}
+Pemalar ialah kuantiti yang nilainya tetap.	A constant is a quantity where the value is fixed.
+Dalam rumus A = πj², π ialah pemboleh ubah.	In the formula A = πj², π is a variable.
+Punca kuasa dua: ${d.t} = √(2${d.s}/${d.o})	Square root: ${d.t} = √(2${d.s}/${d.o})
+Dalam rumus P = 4s, perkara rumus ialah P.	In the formula P = 4s, the subject of formula is P.
+Katakan sisi = s cm. L = s², maka s = √L.	Let the side = s cm. L = s², so s = √L.
+P = 2${p} + 2${l} atau P = 2(${p} + ${l})	P = 2${p} + 2${l} or P = 2(${p} + ${l})
+Pemboleh ubah dalam ${F}: ${ruDan(vars)}.	Variables in ${F}: ${ruDan(vars)}.
+Nyatakan perkara rumus bagi rumus ${F}.	State the subject of formula for the formula ${F}.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Jumlah bayaran = ${a} + ${ruTerm(b, j)}	Total payment = ${a} + ${ruTerm(b, j)}
+${t} = ${ruN(tv)} dan ${u} = ${ruN(uv)}	${t} = ${ruN(tv)} and ${u} = ${ruN(uv)}
+Gantikan ${given}: ${d.t} = ${ruN(v.x)}	Substitute ${given}: ${d.t} = ${ruN(v.x)}
+Baki = panjang asal − panjang dipotong	Balance = original length − length cut
+Jadikan ${t} perkara rumus bagi ${f}.	Make ${t} the subject of formula for ${f}.
+Ukuran luar = (p + 2) m × (l + 2) m	Outer measurements = (p + 2) m × (l + 2) m
+Luas segi tiga = ½ × tapak × tinggi	Area of triangle = ½ × base × height
+Kos seorang = jumlah bayaran ÷ ${n}	Cost per person = total payment ÷ ${n}
+Nyatakan pemalar dalam rumus ${F}.	State the constant in the formula ${F}.
+Nyatakan perkara rumus bagi ${F}.	State the subject of formula for ${F}.
+Jumlah = nilai awal + pertambahan	Total = initial value + increase
+Luas = sisi × sisi = ${s} × ${s}	Area = side × side = ${s} × ${s}
+20 sen = RM0.20, maka J = 0.2g.	20 sen = RM0.20, so J = 0.2g.
+Baki = wang asal − jumlah harga	Balance = original money − total price
+Pemalar (nilai tetap): ${kon}.	Constant (fixed value): ${kon}.
+Maka ${s} ialah perkara rumus.	Hence ${s} is the subject of formula.
+Purata tiga nombor p, q dan r?	The average of three numbers p, q and r?
+Data tambahan = (g − ${b}) GB	Additional data = (g − ${b}) GB
+Jumlah = ${p} + ${q} + ${rr}	Total = ${p} + ${q} + ${rr}
+${t} = ${p} dan ${u} = ${q}	${t} = ${p} and ${u} = ${q}
+Luas = s × s, maka L = s².	Area = s × s, so L = s².
+Purata = jumlah ÷ bilangan	Average = total ÷ number
+ dan ${d.o} = ${ruN(v.w)}	 and ${d.o} = ${ruN(v.w)}
+Diberi ${d.t} > ${d.b}.	Given ${d.t} > ${d.b}.
+Tidak, ${N} tidak betul	No, ${N} is not correct
+ ${note.trim()} Adakah 	 ${note.trim()} Is 
+4s ialah sebuah rumus.	4s is a formula.
+Betul atau salah? ${s}	True or false? ${s}
+Luas = panjang × lebar	Area = length × width
+Jumlah harga: ${ans}	Total price: ${ans}
+segi tiga sama sisi	equilateral triangle
+Cari pemboleh ubah	Finding the variable
+Jumlah harga, RMT	Total price, RMT
+Tukar unit dahulu	Change the unit first
+segi empat tepat	rectangle
+segi empat sama	square
+Ya, ${N} betul	Yes, ${N} is correct
+ perkara rumus	 the subject
+ ${nt} Adakah 	 ${nt} Is 
+Masalah harian	Daily problems
+${p} dan ${l}	${p} and ${l}
+${ruN(t)} jam	${ruN(t)} hours
+Perkara rumus	Subject of formula
+Gantian nilai	Substitution of values
+Menulis rumus	Writing formulae
+Rumus harian	Daily formulae
+9, 5 dan 32	9, 5 and 32
+Maka ${ans}	Hence ${ans}
+Jumlah umur	Total age
+100 dan 20	100 and 20
+laluan 1 m	1 m path
+4 dan 1.5	4 and 1.5
+segi tiga	triangle
+Baki wang	Balance of money
+50 dan 4	50 and 4
+12 dan 3	12 and 3
+Jadikan 	Make 
+ Adakah 	 Is 
+${h} jam	${h} hours
+3 dan 7	3 and 7
+2 dan 5	2 and 5
+2 dan π	2 and π
+Luas, L	Area, L
+Purata	Average
+ dan 	 and 
+Betul	True
+Salah	False
+Cari 	Find 

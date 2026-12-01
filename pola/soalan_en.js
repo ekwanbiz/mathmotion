@@ -88,7 +88,7 @@ function plPascalFig(R, o = {}) {
     s += `<circle cx="${+x.toFixed(1)}" cy="${y}" r="19" style="fill:${hid || hi ? `color-mix(in srgb,var(--${hid ? 'tr' : 'pu'}) 18%,transparent)` : 'var(--surf)'};stroke:var(--${hid ? 'tr' : hi ? 'pu' : k === 0 || k === r ? 'am' : 'bd'})" stroke-width="2"${hid ? ' stroke-dasharray="5 4"' : ''}/>`;
     s += plTx(x, y + 1, hid ? '?' : v, hid ? 'tr' : hi ? 'pu' : 'tx', v >= 100 ? 13 : v >= 10 ? 15 : 17);
   }));
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Segi tiga Pascal" font-family="Inter, sans-serif">${s}</svg>`;
+  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Pascal's Triangle" font-family="Inter, sans-serif">${s}</svg>`;
 }
 /* ---------- pola objek: batang mancis & titik ---------- */
 const PLOBJ = {

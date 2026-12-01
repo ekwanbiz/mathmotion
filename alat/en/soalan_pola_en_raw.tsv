@@ -1,3 +1,4 @@
 ? 'tambah' : 'tolak'} ${Math.abs(o.b)}	? 'add' : 'subtract'} ${Math.abs(o.b)}
 unit: 'titik'	unit: 'dots'
 x => `ke-${x}`	x => `term ${x}`
+aria-label="Segi tiga Pascal"	aria-label="Pascal's Triangle"
