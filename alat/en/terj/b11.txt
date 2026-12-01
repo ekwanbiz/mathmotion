@@ -1,0 +1,18 @@
+Transformasi Isometri	Isometric Transformations
+Gerak.	Move.
+Pantul.	Reflect.
+Putar!	Rotate!
+Semua soalan <b>pilih jawapan</b> daripada bank soalan bab ini.	All <b>multiple-choice</b> questions from this chapter's question bank.
+Selepas menjawab, jawapan betul ditunjukkan.	After answering, the correct answer is shown.
+Objek & imej, kekongruenan, maksud isometri	Object & image, congruence, meaning of isometry
+Vektor translasi, mencari imej dan objek	Translation vectors, finding the image and the object
+Paksi pantulan, sifat, pantulan pada paksi	Axis of reflection, properties, reflection in the axes
+Pusat, sudut & arah putaran, mencari pusat	Centre, angle & direction of rotation, finding the centre
+Membanding sifat ketiga-tiga transformasi	Comparing the properties of the three transformations
+Peringkat simetri putaran bagi bentuk	Order of rotational symmetry of shapes
+Transformasi	Transformations
+Translasi	Translation
+Pantulan	Reflection
+Putaran	Rotation
+Isometri	Isometry
+Simetri Putaran	Rotational Symmetry

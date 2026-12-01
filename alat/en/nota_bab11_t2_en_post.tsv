@@ -1,0 +1,1 @@
+(exec\(open\(os\.path\.join\(HERE, 'helpers\.py'\)\)\.read\(\)\))	\1\nfor _s, _n in zip(SUBS, ['Transformations', 'Translation', 'Reflection', 'Rotation', 'Translation, Reflection and Rotation as an Isometry', 'Rotational Symmetry']): _s['name'] = _n

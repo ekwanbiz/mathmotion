@@ -1,0 +1,162 @@
+pantulan:0	>Reflection Simulation · Chapter 11<
+pantulan:1	>Back<
+pantulan:2	>Chapter 11 · Simulation<
+pantulan:3	>Reflection<
+pantulan:4	>Reflect an object in a line of reflection<
+pantulan:5	>Shape<
+pantulan:6	>Triangle<
+pantulan:7	>Quadrilateral<
+pantulan:8	>Pentagon<
+pantulan:9	>Hexagon<
+pantulan:10	>Trapezium<
+pantulan:11	>Random<
+pantulan:12	>⚄ Generate New Shape<
+pantulan:13	>Line<
+pantulan:14	>✓ Set<
+pantulan:15	>Value a = 1<
+pantulan:16	>Click the grid or drag the blue shape — vertices snap to the grid<
+pantulan:17	>Step 0 / 9<
+pantulan:18	>Ready<
+pantulan:19	>▶ Play<
+pantulan:21	>Speed<
+pantulan:22	="Back to Simulations"
+pantulan:23	="Value a"
+pantulan:24	="Cartesian grid and reflection animation"
+pantulan:25	="Previous step"
+pantulan:26	="Next step"
+pantulan:28	'↻ Replay'
+pantulan:29	'▶ Play'
+pantulan:30	'vertical line'
+pantulan:31	'horizontal line'
+pantulan:32	'slanted line'
+pantulan:33	'Reflect in the line <strong>'
+pantulan:34	').<br>Green path: vertex to the line of reflection. Orange path: line to the image, at the same distance.'
+pantulan:35	'<strong>Vertex nearest to the line:</strong> '
+pantulan:36	'<br><strong>Coordinates:</strong> '
+pantulan:37	'<br><strong>Distance from '
+pantulan:38	' to the line:</strong> '
+pantulan:39	' units · <strong>Distance from the line to '
+pantulan:40	' units'
+pantulan:41	'<br><strong>Line of reflection:</strong> '
+pantulan:42	' is on the line of reflection, so its position does not change.'
+pantulan:43	'Value '
+pantulan:44	'Value a'
+pantulan:45	'Value b'
+pantulan:46	'Enter an integer from −5 to 5'
+pantulan:47	'The shape does not fit on the grid'
+pantulan:50	`Step ${index} / ${steps.length}`
+pantulan:51	'Ready'
+pantulan:52	'Done'
+pantulan:53	`Construct side ${L[s.index]}′–${L[(s.index+1)%pts.length]}′`
+pantulan:54	' → line'
+pantulan:55	'Enter an integer from −5 to 5'
+pantulan:57	'Not set yet'
+pantulan:58	'⚠ Outside the grid'
+putaran:0	>Rotation Simulation · Chapter 11<
+putaran:1	>Back<
+putaran:2	>Chapter 11 · Simulation<
+putaran:3	>Rotation<
+putaran:4	>Rotate an object about a centre of rotation<
+putaran:5	>Shape<
+putaran:6	>Triangle<
+putaran:7	>Quadrilateral<
+putaran:8	>Pentagon<
+putaran:9	>Hexagon<
+putaran:10	>Trapezium<
+putaran:11	>Random<
+putaran:12	>⚄ Generate New Shape<
+putaran:13	>Angle<
+putaran:14	>Direction of rotation<
+putaran:15	>Anticlockwise ↺<
+putaran:16	>Clockwise ↻<
+putaran:17	>Centre P<
+putaran:18	>✓ Set<
+putaran:20	>90° anticlockwise<
+putaran:22	>Drag the blue shape or the centre of rotation P on the grid<
+putaran:23	>Click an empty space to move the shape. All vertices stay on the grid intersection points.<
+putaran:24	>Step 0 / 2<
+putaran:25	>Ready<
+putaran:26	>▶ Play<
+putaran:28	>Speed<
+putaran:29	="Back to Simulations"
+putaran:30	="x-coordinate of the centre of rotation"
+putaran:31	="y-coordinate of the centre of rotation"
+putaran:32	="Interactive Cartesian grid for rotation"
+putaran:33	="Previous step"
+putaran:34	="Next step"
+putaran:38	'Step '
+putaran:39	'Done'
+putaran:40	'Image after rotation'
+putaran:41	'Ready'
+putaran:42	'Join P to '
+putaran:43	'Draw the orange arc'
+putaran:44	'Angle '
+putaran:45	'Rotating the shape'
+putaran:47	'↻ Replay'
+putaran:48	'▶ Play'
+putaran:49	'<strong>Vertex nearest to P:</strong> '
+putaran:50	'<br><strong>Coordinates:</strong> '
+putaran:51	')<br><strong>Centre:</strong> P('
+putaran:52	') · <strong>Angle:</strong> '
+putaran:53	'° · <strong>Direction:</strong> '
+putaran:54	'anticlockwise'
+putaran:55	'clockwise'
+putaran:56	'Rotate <strong>'
+putaran:57	'</strong> at centre <strong>P('
+putaran:58	')</strong>.<br>The orange path shows the movement of the vertex nearest to P.'
+putaran:59	'⚠ The image does not fit in the grid'
+putaran:60	'⚠ Whole numbers only: x −8 to 8, y −6 to 6'
+putaran:61	'⚠ The image is outside the grid – move the shape'
+putaran:63	'⚠ Outside the grid'
+putaran:64	'⚠ The centre or image is outside the grid'
+translasi:0	>Translation Simulation · Chapter 11<
+translasi:1	>Back<
+translasi:2	>Chapter 11 · Simulation<
+translasi:3	>Translation<
+translasi:4	>Move an object according to a translation vector<
+translasi:5	>Shape<
+translasi:6	>Triangle<
+translasi:7	>Quadrilateral<
+translasi:8	>Pentagon<
+translasi:9	>Hexagon<
+translasi:10	>Trapezium<
+translasi:11	>Random<
+translasi:12	>⚄ Generate New Shape<
+translasi:13	>Vector<
+translasi:14	>✓ Set<
+translasi:16	>4 units to the right<
+translasi:18	>2 units up<
+translasi:19	>Click the grid or drag the blue shape — vertices snap to the grid<
+translasi:20	>Step 0 / 2<
+translasi:21	>Ready<
+translasi:22	>▶ Play<
+translasi:24	>Speed<
+translasi:25	="Back to Simulations"
+translasi:26	="Value x"
+translasi:27	="Value y"
+translasi:28	="Previous step"
+translasi:29	="Next step"
+translasi:32	'0 units'
+translasi:33	' units '
+translasi:34	'Vector (0, 0): the shape does not move.'
+translasi:35	'The shape moves '
+translasi:36	' and '
+translasi:37	'⚠ The image does not fit in the grid'
+translasi:40	'Step '
+translasi:41	'Not enough space'
+translasi:42	'Ready'
+translasi:43	'Done'
+translasi:44	'Change direction • Blink 3×'
+translasi:45	'Move A → A′'
+translasi:46	'Draw the whole image'
+translasi:48	'↻ Replay'
+translasi:49	'▶ Play'
+translasi:50	'<strong>Vertex shown:</strong> A<br><strong>Coordinates:</strong> A('
+translasi:51	')<br><strong>Vector:</strong> ('
+translasi:52	'⚠ Whole numbers only: x −8 to 8, y −6 to 6'
+translasi:54	'⚠ Outside the grid'
+translasi:+1	(v?(n>0?'atas':'bawah'):(n>0?'kanan':'kiri'))	(v?(n>0?'up':'down'):(n>0?'to the right':'to the left'))
+putaran:+1	>Putar <strong>	>Rotate <strong>
+putaran:+2	</strong> pada pusat <strong>P(0, 0)	</strong> at centre <strong>P(0, 0)
+translasi:+2	>Bentuk bergerak <strong>	>The shape moves <strong>
+translasi:+3	</strong> dan <strong>	</strong> and <strong>

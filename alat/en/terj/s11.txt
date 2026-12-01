@@ -1,0 +1,666 @@
+1	Object
+2	Image
+3	Object and image
+4	Pair of shapes
+5	Labelled object and image
+6	In a transformation, the original shape before the transformation is called the ____.
+7	Axis
+8	Vector
+9	Before the transformation, the original shape is called the <b>object</b>.
+10	After the transformation, the shape is called the image.
+11	The shape produced after a transformation is called the ____.
+12	Centre
+13	Angle
+14	The original shape is the object.
+15	The shape produced after a transformation is called the <b>image</b>.
+16	Two objects are congruent if both have ____.
+17	the same shape and size
+18	the same shape, different size
+19	the same size, different shape
+20	the same orientation only
+21	Congruent means having <b>the same shape and the same size</b>.
+22	Orientation is not taken into account.
+23	What is meant by orientation?
+24	The direction of an object
+25	The size of an object
+26	The area of an object
+27	The number of vertices of an object
+28	Orientation is the <b>direction</b> of something.
+29	For example, clockwise, anticlockwise, left and right.
+30	The direction of an object, for example clockwise, anticlockwise, left or right
+31	A transformation involves the ____ of points on a plane.
+32	A transformation involves the <b>transfer</b> of points on a plane.
+33	Every point of the object follows the same pattern of movement.
+34	Every point on the object is mapped to exactly one point on the image. What is this mapping called?
+35	One-to-one mapping
+36	One-to-many mapping
+37	Many-to-one mapping
+38	Many-to-many mapping
+39	One point of the object corresponds to <b>one</b> point of the image only.
+40	So the mapping is a one-to-one mapping.
+41	A 10 sen coin and a 20 sen coin are both round. Are the two coins congruent?
+42	No, their sizes are different
+43	Yes, their shapes are the same
+44	Yes, both are round
+45	No, their shapes are different
+46	Both coins are round, so their shapes are the same.
+47	But the 20 sen coin is bigger.
+48	Same shape but different size → <b>not congruent</b> (only similar).
+49	Two 10 sen coins are placed on a table. Are the two coins congruent?
+50	Yes, their shape and size are the same
+51	No, their positions are different
+52	No, their orientations are different
+53	Yes, because their colours are the same
+54	All 10 sen coins have the same shape and size.
+55	Position is not taken into account.
+56	So both are <b>congruent</b>.
+57	Akmal walks from his house to the bus stop. What changes about Akmal?
+58	His position
+59	His size
+60	His shape
+61	His size and shape
+62	Akmal moves from one place to another.
+63	His shape and size do not change.
+64	Only his <b>position</b> changes.
+65	The blades of a ceiling fan spin. Do the shape and size of the fan blades change?
+66	They do not change
+67	The shape changes
+68	The size changes
+69	The shape and size change
+70	The fan blades only spin about one point.
+71	Their position and orientation change.
+72	Their shape and size <b>do not change</b>.
+73	They do not change; only the position and orientation change
+74	A transformation, the shape does not change
+75	Not a transformation, the shape changes
+76	A transformation, the shape changes
+77	Not a transformation, the position changes
+78	Compare the shapes of the object and the image.
+79	The shape of the image is <b>the same</b> as the object; only the position or orientation changes.
+80	So this is a transformation.
+81	The shape of the image <b>changes</b> (the angles and sides are not the same).
+82	So this is not a transformation.
+83	Does the diagram below show a transformation? Give a reason.
+84	The object (blue) is mapped to the image (orange). Is this a transformation? Why?
+85	The diagram below shows an object and an image. Is this a transformation? Give a reason.
+86	Is the image (orange) produced by a transformation of the object (blue)? Explain.
+87	The object (blue) and the image (orange) are shown below. Is this a transformation? Why?
+88	Congruent, the shape and size are the same
+89	Not congruent, the size is not the same
+90	Not congruent, the shape is not the same
+91	Not congruent, the orientation is different
+92	Compare the shape and size of both diagrams.
+93	The shape and size are <b>the same</b>; only the position or orientation is different.
+94	So both are congruent.
+95	The shapes of both diagrams are the same.
+96	But their sizes are <b>not the same</b>.
+97	So they are not congruent.
+98	Compare the angles and sides of both diagrams.
+99	The shapes are <b>not the same</b>.
+100	Are the two diagrams below congruent? State why.
+101	Identify whether the pair of diagrams below is congruent and state why.
+102	Is the pair of diagrams below congruent? State why.
+103	Which of the following diagrams does <b>not</b> show a transformation?
+104	Check the shape of the object and the image in each diagram.
+105	(a), (b) and (d): the shape does not change.
+106	(c): the shape changes, so it is <b>not a transformation</b>.
+107	(a): the shape changes, so it is <b>not a transformation</b>.
+108	(b), (c) and (d): the shape does not change.
+109	Which of the following pairs of diagrams is congruent?
+110	Congruent means the same shape and the same size.
+111	(a) and (c): the sizes are not the same. (b): the shapes are not the same.
+112	(d): the shape and size are the same, so they are <b>congruent</b>.
+113	(b): the shape and size are the same although the orientation is different, so they are <b>congruent</b>.
+114	(a) and (d): the sizes are not the same. (c): the shapes are not the same.
+115	Find the vertex of the image that is in the same position as vertex ${s} on the object.
+116	The image of point ${s} is <b>${a}</b>.
+117	Point ${s} on the image corresponds to one vertex of the object.
+118	The object of point ${s} is <b>${a}</b>.
+119	The image of ${s[0]} is ${I(s[0])} and the image of ${s[1]} is ${I(s[1])}.
+120	So the image of side ${s} is <b>${a}</b>.
+121	Match each vertex: ${s[0]} → ${I(s[0])}, ${s[1]} → ${I(s[1])}, ${s[2]} → ${I(s[2])}.
+122	So the image of ∠${s} is <b>${a}</b>.
+123	Pentagon ABCDE (blue) is mapped to a pentagon (orange) under a transformation. State the image of point C.
+124	Pentagon ABCDE is mapped to the orange pentagon under a transformation. State the image of side AB.
+125	Pentagon ABCDE is mapped to the orange pentagon under a transformation. State the image of ∠BCD.
+126	The orange pentagon is the image of pentagon ABCDE. State the object of point Q.
+127	The diagram below shows ABCDEF is the object and the orange shape is the image. State the image of point D.
+128	ABCDEF is the object and the orange shape is the image. State the image of line EF.
+129	ABCDEF is the object and the orange shape is the image. State the object of point L.
+130	Quadrilateral ABCD is mapped to the orange quadrilateral under a transformation. Identify the image of vertex B.
+131	Quadrilateral ABCD is mapped to the orange quadrilateral. Identify the image of ∠DAB.
+132	Quadrilateral ABCD is mapped to the orange quadrilateral. Identify the image of length CD.
+133	Triangle PQR and triangle ABC below are congruent. Which side of triangle ABC corresponds to side PQ?
+134	The side of triangle ABC with a length of 4 cm is <b>BC</b>.
+135	Triangle PQR and triangle ABC below are congruent. Which angle corresponds to ∠PQR?
+136	P corresponds to B, Q corresponds to C, R corresponds to A.
+137	So ∠PQR corresponds to <b>∠BCA</b>.
+138	Triangle PQR and triangle ABC below are congruent. Which side of triangle PQR corresponds to side AB?
+139	The side of triangle PQR with a length of 3 cm is <b>RP</b>.
+140	Triangle KLM and triangle XYZ are congruent (the diagram is not drawn to scale). Complete: the side that corresponds to LM is ____ and the angle that corresponds to ∠KLM is ____.
+145	LM = 8 cm, so the corresponding side is ZY (8 cm).
+146	So ∠KLM corresponds to <b>∠XZY</b>.
+148	Triangle KLM and triangle XYZ are congruent (the diagram is not drawn to scale). Given ∠LKM = 38°. Which angle in triangle XYZ is 38°?
+149	K corresponds to X because the sides of 11 cm and 5 cm meet at K and at X.
+150	Corresponding angles are equal.
+151	So <b>∠ZXY</b> = 38°.
+152	Triangle KLM and triangle XYZ are congruent (the diagram is not drawn to scale). Calculate the perimeter of triangle XYZ.
+153	Congruent triangles have sides of equal length.
+154	Perimeter of XYZ = 11 + 8 + 5 = <b>24 cm</b>.
+155	Triangle ABC is congruent to triangle PQR, with A corresponding to P, B corresponding to Q and C corresponding to R. Given ∠A = 48° and ∠B = 75°. Calculate ∠R.
+156	C corresponds to R, so ∠R = ∠C = <b>57°</b>.
+157	Quadrilateral ABCD is congruent to quadrilateral PQRS. Given AB = 7 cm, BC = 5 cm, CD = 6 cm and DA = 4 cm. Calculate the perimeter of quadrilateral PQRS.
+158	Congruent shapes have corresponding sides of equal length.
+159	Perimeter of PQRS = perimeter of ABCD = 7 + 5 + 6 + 4 = <b>22 cm</b>.
+160	Triangle KLM is congruent to triangle XYZ, with K ↔ X, L ↔ Y and M ↔ Z. Given KL = 9 cm, LM = 12 cm and ∠KLM = 90°. Calculate the area of triangle XYZ.
+161	XY = KL = 9 cm, YZ = LM = 12 cm and ∠XYZ = 90°.
+162	Area = 
+163	Two rectangles are congruent. One of them measures 8 cm × 5 cm. Calculate the area of the other rectangle.
+164	Congruent shapes have the same size.
+165	So its measurements are also 8 cm × 5 cm.
+166	Area = 8 × 5 = <b>40 cm²</b>.
+167	Triangle DEF is congruent to triangle RST, with D ↔ R, E ↔ S and F ↔ T. Given ∠D = 2x°, ∠S = 70° and ∠T = 50°. Find the value of x.
+168	D corresponds to R, so 2x = 60.
+169	Diagram on a grid
+170	To the right → positive
+171	To the left → negative
+172	No horizontal movement → 0
+173	Up → positive
+174	Down → negative
+175	No vertical movement → 0
+176	Translation vector = ${V(a, b)}.
+177	Translation is the transfer of all points on a plane in the same ____ and through the same distance.
+178	In a translation, all points move in the same <b>direction</b> and through the same distance.
+179	Under a translation, the object and the image have the same shape, size and ____.
+180	axis of symmetry
+181	A translation only changes the position.
+182	The shape, size and <b>orientation</b> of the image are the same as the object.
+183	In the translation vector ${V('a', 'b')}, a positive value of a means the object moves to the ____.
+184	a represents the movement parallel to the x-axis.
+185	a positive → moves to the <b>right</b>; a negative → to the left.
+186	In the translation vector ${V('a', 'b')}, a negative value of b means the object moves ____.
+187	b represents the movement parallel to the y-axis.
+188	b positive → up; b negative → <b>down</b>.
+189	A translation, the orientation is the same
+190	Not a translation, the orientation changes
+191	Does the diagram below show a translation? Justify.
+192	Not a translation, the size changes
+193	A translation, the orientation changes
+194	Compare the shape, size and orientation of the object and the image.
+195	All three are <b>the same</b>; only the position changes.
+196	So this is a translation.
+197	Compare the orientation of the object and the image.
+198	The orientation of the image <b>changes</b> (flipped or turned).
+199	So this is not a translation.
+200	${Math.abs(a)} ${Math.abs(a) === 1 ? 'unit' : 'units'} to the ${a > 0 ? 'right' : 'left'}
+201	${Math.abs(b)} ${Math.abs(b) === 1 ? 'unit' : 'units'} ${b > 0 ? 'up' : 'down'}
+202	 and 
+203	An object moves ${t}. Write the translation in the form of a vector.
+204	The diagram below shows point P and its image P′ under a translation. Determine the translation vector.
+205	Determine the coordinates of the image of object ${P(x, y)} under the translation ${V(a, b)}.
+206	Point Q${P(x, y)} is translated by ${V(a, b)}. Find the coordinates of image Q′.
+207	Image = ${V(x, y)} + ${V(a, b)}.
+208	Coordinates of the image = <b>${P(X, Y)}</b>.
+209	Determine the coordinates of the object of image ${P(X, Y)} under the translation ${V(a, b)}.
+210	A′${P(X, Y)} is the image of point A under the translation ${V(a, b)}. Find the coordinates of A.
+211	To find the object, subtract the translation vector from the image.
+212	Coordinates of the object = <b>${P(x, y)}</b>.
+213	State the translation vector that maps ${L}${P(x, y)} to ${L}′${P(X, Y)}.
+214	Translation vector = ${V("x′ − x", "y′ − y")}.
+215	The diagram below shows an object (blue) and its image (orange) under a translation. Determine the translation vector.
+216	Choose one vertex of the object and the corresponding vertex of the image.
+217	Horizontal movement = ${fmt(a)}, vertical movement = ${fmt(b)}.
+218	Translation vector = <b>${V(a, b)}</b>.
+219	Triangle ABC with A${P(...T[0])}, B${P(...T[1])} and C${P(...T[2])} is translated by ${V(a, b)}. State the coordinates of ${L}′.
+220	Point K${P(2, 3)} is mapped to K′${P(-1, 5)} under a translation. Find the image of point A${P(4, -1)} under the same translation.
+221	Translation vector = ${V('−1 − 2', '5 − 3')} = ${V(-3, 2)}.
+222	Point K${P(2, 3)} is mapped to K′${P(-1, 5)} under a translation. Find the object of point S′${P(0, 2)} under the same translation.
+223	Translation vector = ${V(-3, 2)}.
+224	Object = image − vector = (0 − (−3), 2 − 2) = <b>${P(3, 0)}</b>.
+225	Under a translation, M${P(-4, 1)} is mapped to M′${P(1, -2)}. Point J${P(-3, -2)} and its image J′ are translated by the same translation. Find the coordinates of J′.
+226	Translation vector = ${V('1 − (−4)', '−2 − 1')} = ${V(5, -3)}.
+227	Positions of checker pieces A, B and C
+228	The diagram shows the positions of checker pieces A, B and C on a board. A checker piece is moved from A to B. State the movement in the form of a translation vector.
+229	From A to B: 4 squares to the right and 2 squares down.
+230	Translation vector = <b>${V(4, -2)}</b>.
+231	The diagram shows the positions of checker pieces A, B and C on a board. The checker piece is then moved from B to C. State the movement in the form of a translation vector.
+232	From B to C: 3 squares to the left and 2 squares down.
+233	Translation vector = <b>${V(-3, -2)}</b>.
+234	Point P${P(1, 1)} is translated by ${V(2, -1)}, then its image is translated by ${V(-5, 3)}. State the coordinates of the final image.
+235	First image = (1 + 2, 1 + (−1)) = ${P(3, 0)}.
+236	Final image = (3 + (−5), 0 + 3) = <b>${P(-2, 3)}</b>.
+237	A toy car moves from ${P(-2, 1)} to ${P(3, -2)}. The car then moves once more with the same translation. State the final position of the car.
+238	Translation vector = ${V('3 − (−2)', '−2 − 1')} = ${V(5, -3)}.
+239	Final position = (3 + 5, −2 + (−3)) = <b>${P(8, -5)}</b>.
+240	An object is translated by ${V(2, -1)} and then by ${V(-5, 3)}. State a single translation that gives the same effect.
+241	Add both vectors.
+242	Under a reflection, the object and the image are on the ____ sides of the axis of reflection.
+243	The object and the image are on the <b>opposite</b> sides of the axis of reflection.
+244	Under a reflection, the perpendicular distance of the object from the axis of reflection is ____ the perpendicular distance of the image from the axis.
+245	equal to
+246	twice
+247	greater than
+248	The object and the image have the <b>same</b> perpendicular distance from the axis of reflection.
+249	Under a reflection, the shape and size of the image are the same as the object but the orientation is ____.
+250	larger
+251	unchanged
+252	The shape and size do not change.
+253	The orientation of the image is <b>reversed</b>, like an image in a mirror.
+254	The image of a point on the axis of reflection is ____.
+255	the point itself
+256	the origin
+257	no image
+258	a point on the y-axis
+259	A point on the axis of reflection does not change its position.
+260	Its image is <b>the point itself</b>.
+261	What is the name of the line that is the perpendicular bisector of the line connecting an object and its image in a reflection?
+262	Axis of reflection
+263	x-axis
+264	Line of translation
+265	Centre of rotation
+266	The line divides the object and the image into two congruent parts.
+267	The line is the <b>axis of reflection</b>.
+268	A reflection, the orientation is reversed
+269	Not a reflection, the orientation is the same
+270	Not a reflection, the image is turned
+271	Does the diagram below show a reflection? Give a reason.
+272	A reflection, the size changes
+273	The image is like a mirror image of the object.
+274	The orientation is <b>reversed</b>, the shape and size are the same.
+275	So this is a reflection.
+276	The orientation of the image is the same as the object.
+277	The image only shifts its position (translation).
+278	So this is <b>not a reflection</b>.
+279	The image is turned compared to the object.
+280	This is a rotation, not a mirror image.
+281	State the coordinates of the image of point ${P(x, y)} under a reflection in the x-axis.
+282	Reflection in the x-axis: (x, y) → (x, −y).
+283	The x-coordinate stays the same, the y-coordinate changes sign.
+284	Image = <b>${P(x, -y)}</b>.
+285	State the coordinates of the image of point ${P(x, y)} under a reflection in the y-axis.
+286	Reflection in the y-axis: (x, y) → (−x, y).
+287	The y-coordinate stays the same, the x-coordinate changes sign.
+288	Image = <b>${P(-x, y)}</b>.
+289	Reflection in the x-axis
+290	Reflection in the y-axis
+291	Reflection in the line x = 1
+292	In the diagram below, M′ (orange) is the image of M (blue) under a reflection. Describe the reflection.
+293	Reflection in the line y = 1
+294	Find the line that is midway between the object and the image.
+295	The distance of each vertex of the object and of the image from the line is the same.
+296	So this is a <b>${a.toLowerCase()}</b>.
+297	Determine the coordinates of the image of point ${P(x, y)} under a reflection in the line x = ${fmt(h)}.
+298	The horizontal distance of the point from the line x = ${fmt(h)} is ${Math.abs(x - h)} units.
+299	The image is ${Math.abs(x - h)} units on the opposite side: x′ = ${fmt(X)}.
+300	Image = <b>${P(X, y)}</b>.
+301	Determine the coordinates of the image of point ${P(x, y)} under a reflection in the line y = ${fmt(k)}.
+302	The vertical distance of the point from the line y = ${fmt(k)} is ${Math.abs(y - k)} units.
+303	The image is ${Math.abs(y - k)} units on the opposite side: y′ = ${fmt(Y)}.
+304	Image = <b>${P(x, Y)}</b>.
+305	line x = 4
+306	line y = 2
+307	line x = −2
+308	line x = 3
+309	line y = 5
+310	line x = −4
+311	line x
+312	line y = ${fmt(p[1])}
+313	line x = ${fmt((p[0] + q[0]) / 2 + 1)}
+314	line x = ${fmt(p[0])}
+315	line y = ${fmt((p[1] + q[1]) / 2 + 1)}
+316	Point A${PP(p)} is mapped to A′${PP(q)} under a reflection. Identify the axis of reflection.
+317	The x-coordinates are the same, so the axis of reflection is a horizontal line.
+318	The y-coordinates are the same, so the axis of reflection is a vertical line.
+319	Midpoint: y = (${fmt(p[1])} + ${par(q[1])}) ÷ 2 = ${fmt((p[1] + q[1]) / 2)}.
+320	Midpoint: x = (${fmt(p[0])} + ${par(q[0])}) ÷ 2 = ${fmt((p[0] + q[0]) / 2)}.
+321	Axis of reflection: <b>${a}</b>.
+322	Point ${P(x, y)} is reflected in the line y = x. State the coordinates of its image.
+323	The line y = x is inclined at 45°.
+324	A reflection in the line y = x swaps the x-coordinate and the y-coordinate.
+325	Image = <b>${P(y, x)}</b>.
+326	Point L${P(2, -1)} is mapped to L′${P(2, 5)} under a reflection. State the axis of reflection.
+327	Line y = 2
+328	Line x = 2
+329	Line y = 3
+330	The x-coordinates are the same, so the axis is a horizontal line.
+331	Midpoint: y = (−1 + 5) ÷ 2 = 2.
+332	Axis of reflection: <b>y = 2</b>.
+333	Point L${P(2, -1)} is mapped to L′${P(2, 5)} under a reflection. Find the coordinates of the image of point ${P(-4, 0)} under the same reflection.
+334	The axis of reflection is y = 2.
+335	Point (−4, 0) is 2 units below the axis, so the image is 2 units above the axis.
+336	Image = <b>${P(-4, 4)}</b>.
+337	Point L${P(2, -1)} is mapped to L′${P(2, 5)} under a reflection. Find the coordinates of the object of image ${P(6, -3)} under the same reflection.
+338	Image (6, −3) is 5 units below the axis, so the object is 5 units above the axis.
+339	Object = <b>${P(6, 7)}</b>.
+340	In the diagram, M′ is the image of M under a reflection. Determine the coordinates of the image of point P under the same reflection.
+341	The axis of reflection is midway between M and M′, that is the line x = −1.
+342	P(3, −2) is 4 units to the right of the line x = −1.
+343	Image = (−1 − 4, −2) = <b>${P(-5, -2)}</b>.
+344	P′(−5, −2); axis of reflection x = −1
+345	Point P is 3 units from the axis of reflection. What is the distance between P and its image, P′?
+346	6 units
+347	3 units
+348	9 units
+349	1.5 units
+350	The distance of P′ from the axis is also 3 units, on the opposite side.
+351	Distance PP′ = 3 + 3 = <b>6 units</b>.
+352	Point A${P(5, 2)} is reflected in the line x = h and produces the image A′${P(-1, 2)}. Find the value of h.
+353	The axis of reflection is at the midpoint of the x-coordinates.
+354	Point B${P(-3, 4)} is reflected in the x-axis and then its image is reflected in the y-axis. State the coordinates of the final image.
+355	Reflection in the x-axis: (−3, 4) → (−3, −4).
+356	Reflection in the y-axis: (−3, −4) → <b>(3, −4)</b>.
+357	Point C${P(1, 3)} is mapped to C′${P(5, 3)} under a reflection. Point D${P(-2, 6)} is also reflected in the same axis. Find the coordinates of D′.
+358	Axis of reflection: x = (1 + 5) ÷ 2 = 3.
+359	D is 5 units to the left of the line x = 3, so D′ is 5 units to the right.
+360	When describing a rotation, we need to state the centre, angle and ____ of rotation.
+361	A rotation is described by the <b>centre</b>, <b>angle</b> and <b>direction</b> of rotation.
+362	Under a rotation, which point does not change its position?
+363	All vertices of the object
+364	The origin only
+365	A point on the x-axis
+366	The centre of rotation is a stationary point.
+367	Its position does not change.
+368	Under a rotation, the distance of every point of the image to the centre of rotation is ____ the distance of the object point to the centre of rotation.
+369	less than
+370	The distance of all points of the image to the centre of rotation is <b>the same</b> as the distance of the object points to the centre of rotation.
+371	The image produced by a 180° clockwise rotation is the same as the image produced by a rotation of ____.
+372	180° anticlockwise
+373	90° anticlockwise
+374	90° clockwise
+375	360° clockwise
+376	A 180° rotation is half a turn.
+377	Clockwise or anticlockwise gives the same image.
+378	A 90° clockwise rotation gives the same image as a rotation of ____.
+379	270° anticlockwise
+380	270° clockwise
+381	90° clockwise + 270° anticlockwise = one full turn from opposite directions.
+382	So both give the same image.
+383	A rotation, the shape turns about a point
+384	Not a rotation
+385	Is the image (orange) produced by a rotation of the object (blue)?
+386	Not a rotation, this is a translation
+387	Not a rotation, this is a reflection
+388	Not a rotation, the size changes
+389	The image is turned compared to the object but not flipped.
+390	The shape and size are the same.
+391	So this is a rotation.
+392	The image only shifts its position.
+393	So this is a translation, <b>not a rotation</b>.
+394	The image is flipped like a mirror image.
+395	So this is a reflection, <b>not a rotation</b>.
+396	30° clockwise
+397	60° clockwise
+398	120° clockwise
+399	120° anticlockwise
+400	150° clockwise
+401	The minute hand of a clock rotates about the centre of the clock from the number ${a} to the number ${b} in the direction of the clock hands. State the angle and direction of the rotation.
+402	One full turn = 360°, every 3 numbers = 90°.
+403	From ${a} to ${b} in the direction of the clock hands → <b>${ans}</b>.
+404	Determine the coordinates of the image of point ${P(x, y)} under a rotation of 180° at the origin O.
+405	Rotation of 180° at the origin: (x, y) → (−x, −y).
+406	Image = <b>${P(-x, -y)}</b>.
+407	Determine the coordinates of the image of point ${P(x, y)} under a clockwise rotation of 90° at the origin O.
+408	Clockwise rotation of 90° at the origin: (x, y) → (y, −x).
+409	Image = <b>${P(y, -x)}</b>.
+410	Determine the coordinates of the image of point ${P(x, y)} under an anticlockwise rotation of 90° at the origin O.
+411	Anticlockwise rotation of 90° at the origin: (x, y) → (−y, x).
+412	Image = <b>${P(-y, x)}</b>.
+413	Point A${P(x, y)} is rotated ${TN[t]} at the centre ${P(cx, cy)}. Find the coordinates of image A′.
+414	Draw a line from the centre ${P(cx, cy)} to A.
+415	Rotate the line ${TN[t]} with the same length.
+416	Image A′ = <b>${P(X, Y)}</b>.
+417	 at centre C
+418	In the diagram, the image (orange) is the result of a rotation of the object (blue). Point C is the centre of rotation. Describe the rotation.
+419	Reflection in a line through C
+420	Join one vertex of the object and the corresponding vertex of the image to the centre C.
+421	The angle between the two lines is ${t === 180 ? 180 : 90}°${t === 180 ? '' : t === 90 ? ', anticlockwise' : ', clockwise'}.
+422	So the rotation is <b>${a}</b>.
+423	${L}′${P(X, Y)} is the image of point ${L} under a rotation of ${TN[t]} at the centre ${P(cx, cy)}. Determine the coordinates of ${L}.
+424	To find the object, rotate the image in the <b>opposite</b> direction.
+425	Rotate ${L}′ ${TN[inv]} at ${P(cx, cy)}.
+426	Point A${P(2, 1)} is mapped to A′${P(4, 5)} under a rotation of 180°. Determine the coordinates of the centre of rotation.
+427	Under a rotation of 180°, the centre of rotation is the midpoint of AA′.
+428	Centre = ((2 + 4) ÷ 2, (1 + 5) ÷ 2) = <b>${P(3, 3)}</b>.
+429	Point B${P(-4, 2)} is mapped to B′${P(0, -6)} under a rotation of 180°. Determine the coordinates of the centre of rotation.
+430	The centre of a 180° rotation is the midpoint of BB′.
+431	Centre = ((−4 + 0) ÷ 2, (2 + (−6)) ÷ 2) = <b>${P(-2, -2)}</b>.
+432	Point ${P(5, 2)} is rotated 90° clockwise at the origin, then its image is rotated 180° at the origin. State the coordinates of the final image.
+433	90° clockwise: (5, 2) → (2, −5).
+434	This is the same as an anticlockwise rotation of 90°.
+435	Point ${P(-3, 4)} is rotated 90° anticlockwise at point ${P(2, 1)}. State the coordinates of its image.
+436	From the centre (2, 1) to the point: 5 units to the left, 3 units up.
+437	Rotate 90° anticlockwise: it becomes 3 units to the left, 5 units down.
+438	Image = (2 − 3, 1 − 5) = <b>${P(-1, -4)}</b>.
+439	An isometry is a transformation that preserves the ____ between any two points on the object.
+440	An isometry preserves the <b>distance</b> between any two points.
+441	So the shape and size of the object are preserved.
+442	Under an isometry, the object and the image are ____.
+443	similar but of different sizes
+444	of different shapes
+445	An isometry preserves the shape and size.
+446	So the object and the image are <b>congruent</b>.
+447	Which of the following is <b>not</b> an isometry?
+448	A transformation that doubles the size
+449	Translation
+450	Reflection
+451	Rotation
+452	Translation, reflection and rotation preserve the shape and size → isometries.
+453	A transformation that changes the size is <b>not</b> an isometry.
+454	Which of the following are isometries?
+455	Translation, reflection and rotation
+456	Translation only
+457	Reflection only
+458	Rotation only
+459	All three transformations preserve the shape and size.
+460	So <b>translation, reflection and rotation</b> are isometries.
+461	An isometry is a transformation where the image is ____ with the object.
+462	not congruent
+463	of a different size
+464	An isometry is a transformation where the image is <b>congruent</b> with the object.
+465	If an object is mapped to a larger image, the transformation is ____.
+466	not an isometry
+467	The size of the image changes, so the distance between points is not preserved.
+468	The transformation is <b>not an isometry</b>.
+469	An isometry, the shape and size are the same
+470	Not an isometry, the size changes
+471	Not an isometry, the shape changes
+472	Determine whether the transformation that maps the object (blue) to the image (orange) is an isometry.
+473	An isometry, the orientation is the same
+474	Compare the shape and size.
+475	The shape and size are <b>the same</b>.
+476	So the transformation is an isometry.
+477	The shape is the same but the size <b>changes</b>.
+478	So it is not an isometry.
+479	The shape <b>changes</b>.
+480	∠PQR = 64°
+481	rotation of 90°
+482	rotation of 180°
+483	∠ABC = 110°
+484	perimeter of the rectangle = 26 cm
+485	the perimeter of the image
+486	area of the triangle = 18 cm²
+487	the area of the image
+488	An object is mapped to its image under a ${tf}. Given ${g}. State ${ask}.
+489	${vcap(tf)} is an isometry.
+490	An isometry preserves the lengths of sides, the sizes of angles, the perimeter and the area.
+491	So ${ask} = <b>${a}</b>.
+492	A reflection followed by a reflection.
+493	Isometry
+494	A translation.
+495	Successive rotations.
+496	A transformation that doubles the length of each side.
+497	Not an isometry
+498	A rotation followed by a translation.
+499	Determine whether the following transformation is an isometry: ${s}
+500	An isometry only if the object is a triangle
+501	Cannot be determined
+502	Every translation, reflection and rotation preserves the shape and size.
+503	Their combination also preserves the shape and size.
+504	So it is an <b>isometry</b>.
+505	The lengths of the sides change.
+506	The size is not preserved, so it is <b>not an isometry</b>.
+507	The object (blue) is mapped to the image (orange) under an isometry. State the type of isometry.
+508	All points move in the same direction.
+509	So the isometry is a <b>translation</b>.
+510	The orientation is reversed.
+511	So the isometry is a <b>reflection</b>.
+512	So the isometry is a <b>rotation</b>.
+513	Which of the following pairs of diagrams shows an isometric image of the object?
+514	An isometric image must be congruent with the object.
+515	Only ${a} has the same shape and size.
+516	Quadrilateral ABCD and quadrilateral SRQP are congruent (the letters are written according to the corresponding vertices). Which side corresponds to BC?
+517	So BC corresponds to <b>RQ</b>.
+518	Triangle KLM and triangle ZYX are congruent (the letters are written according to the corresponding vertices). Which angle corresponds to ∠KLM?
+519	So ∠KLM corresponds to <b>∠ZYX</b>.
+520	Pentagon ABCDE is congruent to pentagon VWXYZ (the letters are written according to the corresponding vertices). Given DE = 6 cm. State the side that has the same length as DE.
+521	D ↔ Y and E ↔ Z.
+522	So DE = <b>YZ</b> = 6 cm.
+523	The distance between points A and B is 7 units. After a rotation, A and B are mapped to A′ and B′. What is the distance A′B′?
+524	7 units
+525	14 units
+526	3.5 units
+527	0 units
+528	A rotation is an isometry.
+529	An isometry preserves the distance between two points.
+530	A′B′ = <b>7 units</b>.
+531	Points A${P(1, 2)} and B${P(4, 6)} are translated by ${vec(-3, 2)}. Calculate the distance A′B′.
+532	5 units
+533	4 units
+534	A translation is an isometry, so A′B′ = AB.
+535	 = <b>5 units</b>.
+536	Triangle ABC is the image of triangle DEF under an isometry, with A ↔ D, B ↔ E and C ↔ F. Given ∠D = 40° and ∠E = 65°. Calculate ∠C.
+537	Isosceles triangle PQR has PQ = PR and ∠QPR = 50°. Triangle XYZ is the image of triangle PQR under a reflection (P ↔ X, Q ↔ Y, R ↔ Z). Calculate ∠XYZ.
+538	∠PQR = (180° − 50°) ÷ 2 = 65°.
+539	A reflection is an isometry, so ∠XYZ = ∠PQR = <b>65°</b>.
+540	ABCD is the image of PQRS under an isometry, with A ↔ P, B ↔ Q, C ↔ R and D ↔ S. Given ∠P = 90°, ∠Q = 90° and ∠R = 65°. Calculate ∠D.
+541	The sum of the angles of a quadrilateral = 360°.
+542	Trapezium ABCD is the image of trapezium PQRS under an isometry. Given PQ = 9 cm, QR = 5 cm, RS = 4 cm and SP = 5 cm. Calculate the perimeter of ABCD.
+543	An isometry preserves the lengths of the sides.
+544	Perimeter of ABCD = 9 + 5 + 4 + 5 = <b>23 cm</b>.
+545	Rectangle EFGH is the image of rectangle JKLM under a rotation. Given JK = 12 cm and KL = 5 cm. Calculate the area of EFGH.
+546	A rotation is an isometry, so EFGH is congruent with JKLM.
+547	Area = 12 × 5 = <b>60 cm²</b>.
+548	Triangle KLM is the image of triangle RST under an isometry (R ↔ K, S ↔ L, T ↔ M). Given ∠R = 3y°, ∠S = 2y° and ∠M = 80°. Find the value of y.
+549	Points P${P(-2, 1)} and Q${P(4, 9)} are reflected in the y-axis. Calculate the distance P′Q′.
+550	10 units
+551	8 units
+552	A reflection is an isometry, so P′Q′ = PQ.
+553	 = <b>10 units</b>.
+554	Two congruent triangles are joined to form a parallelogram. Each triangle has an area of 21 cm². Calculate the area of the parallelogram.
+555	Congruent triangles have the same area.
+556	Area = 21 + 21 = <b>42 cm²</b>.
+557	Points A${P(0, 0)} and B${P(5, 12)} are rotated 90° clockwise at the origin. Calculate the length of A′B′.
+558	13 units
+559	17 units
+560	12 units
+561	A rotation is an isometry, so A′B′ = AB.
+562	 = <b>13 units</b>.
+563	Order 1
+564	Order 2
+565	Order 3
+566	Order 4
+567	Order 5
+568	Order 6
+569	Order 8
+570	Order 
+571	A shape has rotational symmetry if the shape does not change after being rotated ____ than one complete rotation.
+572	A shape has rotational symmetry if it looks the same after a rotation of <b>less</b> than 360°.
+573	The order of rotational symmetry is the number of times a shape ____ itself in one complete rotation.
+574	Order of rotational symmetry = the number of times the shape <b>fits onto</b> itself in one 360° rotation.
+575	A shape that only fits onto itself after a complete rotation of 360° has rotational symmetry of order ____.
+576	The shape fits onto itself only once in one complete rotation.
+577	Its order is <b>1</b>, that is no rotational symmetry.
+578	One complete rotation is equal to ____.
+579	One complete rotation = <b>360°</b>.
+580	The fixed point that is the centre of the rotational symmetry of a shape is called the ____.
+581	centre of rotation
+582	axis of reflection
+583	The shape is rotated about a fixed point, that is the <b>centre of rotation</b>.
+584	Yes, it has rotational symmetry
+585	No, it has no rotational symmetry
+586	Does the shape below have rotational symmetry?
+587	Yes, but only after 360°
+588	Yes, after a rotation of 180°
+589	Rotate the shape about its centre.
+590	The shape looks the same before completing one full turn.
+591	So the shape <b>has rotational symmetry</b>.
+592	The shape only looks the same after a complete 360°.
+593	So there is <b>no rotational symmetry</b> (order 1).
+594	equilateral triangle
+595	square
+596	regular pentagon
+597	regular hexagon
+598	regular octagon
+599	rectangle
+600	letter H
+601	letter N
+602	plus sign
+603	six-pointed star
+604	letter E
+605	pinwheel
+606	Determine the order of rotational symmetry of the ${nm} below.
+607	Rotate the ${nm} one complete rotation about its centre.
+608	Count the number of times the shape fits onto itself: ${n} times.
+609	Order of rotational symmetry = <b>${n}</b>.
+610	A shape has rotational symmetry of order ${n}. What is the smallest angle of rotation for the shape to fit onto itself?
+611	Smallest angle = 360° ÷ order.
+612	A shape fits onto itself for the first time after being rotated ${d}°. Determine the order of rotational symmetry of the shape.
+613	Order = 360° ÷ smallest angle.
+614	four-pointed star
+615	five-bladed fan
+616	letter Z
+617	eight-pointed star
+618	six-bladed windmill
+619	State the order of rotational symmetry of the ${nm} below.
+620	Mark one vertex and rotate the shape about its centre.
+621	The shape fits onto itself ${n} times in one complete rotation.
+622	Order = <b>${n}</b>.
+623	Which of the following shapes has rotational symmetry?
+624	(a), (b) and (d) only fit onto themselves after 360°.
+625	(c) fits onto itself after 180°, so it <b>has rotational symmetry</b>.
+626	Which of the following shapes does <b>not</b> have rotational symmetry?
+627	(a), (c) and (d) fit onto themselves before 360°.
+628	(b) only fits onto itself after 360°, so it has <b>no rotational symmetry</b>.
+629	Which of the following shapes has the highest order of rotational symmetry?
+630	(a) order 2, (b) order 3, (c) order 4.
+631	(d) order 6, so <b>(d)</b> is the highest.
+632	Regular pentagon ABCDE is rotated clockwise about its centre. Determine the order of rotational symmetry when the position of A is at position D.
+633	Third order
+634	Second order
+635	Fourth order
+636	Fifth order
+637	A passes through 3 positions.
+638	So it is the <b>third order</b>.
+639	Regular pentagon ABCDE is rotated clockwise about its centre. What is the angle of rotation when the position of A is at position C?
+640	Each step = 360° ÷ 5 = 72°.
+641	A → B → C is 2 steps.
+642	Angle = 2 × 72° = <b>144°</b>.
+643	A regular hexagon is rotated about its centre through 240°. How many times has the hexagon fitted onto itself during the rotation?
+644	4 times
+645	2 times
+646	3 times
+647	6 times
+648	Smallest angle = 360° ÷ 6 = 60°.
+649	240° ÷ 60° = <b>4 times</b>.
+650	A square has its centre at point ${P(3, 3)}. Vertex A is at ${P(5, 5)}. The square is rotated 90° anticlockwise about its centre. State the new position of A.
+651	From the centre (3, 3) to A: 2 units to the right, 2 units up.
+652	Rotation of 90° anticlockwise: 2 units to the left, 2 units up.
+653	New position = <b>${P(1, 5)}</b>, that is the position of another vertex.
+654	A compass has eight equally spaced directions (North, Northeast, East, Southeast, South, Southwest, West, Northwest). What is the order of rotational symmetry of the compass?
+655	Order 16
+656	Eight equally spaced directions.
+657	The compass fits onto itself every 360° ÷ 8 = 45°.
+658	Order = <b>8</b>.
+659	On a compass with eight equally spaced directions, the needle is rotated clockwise from Southeast to Southwest, then to Northwest. What is the total angle of rotation?
+660	Each adjacent direction = 45°.
+661	Southeast → South → Southwest → West → Northwest = 4 steps.
+662	A logo has rotational symmetry of order 3. The logo is rotated 600° about its centre. How many times does the logo fit onto itself?
+663	5 times
+664	Smallest angle = 360° ÷ 3 = 120°.
+665	600° ÷ 120° = <b>5 times</b>.
+666	A star has rotational symmetry of order 5. The star is rotated 72° clockwise, then another 144° clockwise. Does the star look the same as the original? What is the total angle of rotation?
+667	No, 216°
+668	No, 144°
+669	Smallest angle = 360° ÷ 5 = 72°.
+670	Total = 72° + 144° = 216° = 3 × 72°.
+671	A multiple of 72°, so <b>yes, the star looks the same</b>.
