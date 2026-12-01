@@ -1,0 +1,56 @@
+jarak-dua-titik:0	>Distance between Two Points · Chapter 7<
+jarak-dua-titik:3	>📏 Distance<
+jarak-dua-titik:6	="Cartesian plane with the points P and Q"
+jarak-dua-titik:11	' units</b> <small style="color:var(--mu)">(2 d.p.)</small>'
+jarak-dua-titik:12	' units</b>'
+jarak-dua-titik:13	`<div class="tip"><b class="c3">Horizontal</b> line: distance = difference of the x-coordinates = ${Math.abs(dx)} units.</div>`
+jarak-dua-titik:14	`<div class="tip"><b class="c1">Vertical</b> line: distance = difference of the y-coordinates = ${Math.abs(dy)} units.</div>`
+jarak-dua-titik:15	`<div class="tip">Pythagoras theorem: PQ² = <span class="c3">${dx*dx}</span> + <span class="c1">${dy*dy}</span> = ${dx*dx+dy*dy}. Drag P or Q.</div>`
+jarak-dua-titik:16	`<b class="t">Distance PQ</b>`
+jarak-dua-titik:17	`<b class="t">Drag Q so that PQ = ${CH.d} units <span class="score">⭐ ${CH.score}/${CH.tot}</span></b><div class="f">Horizontal = <span class="c3">${Math.abs(dx)}</span>, vertical = <span class="c1">${Math.abs(dy)}</span></div><div class="f">PQ = √(<span class="c3">${Math.abs(dx)}²</span> + <span class="c1">${Math.abs(dy)}²</span>) = ?</div><div class="tip">Calculate first, then press Check.</div>`
+jarak-dua-titik:18	'<span class="ok">Correct! 🎉</span>'
+jarak-dua-titik:19	'<span class="no">Not exact yet</span>'
+jarak-dua-titik:20	'Excellent! Press New Question.'
+jarak-dua-titik:21	`Target ${CH.d} units, that is PQ² = ${CH.d*CH.d}. Try again.`
+jarak-dua-titik:22	`<button class="chip${sq?' on':''}" id="bSq">□ Squares</button><button class="big alt" id="bRand">🎲 Random Points</button>`
+jarak-dua-titik:25	`<button class="big" id="bChk"${CH.done?' disabled style="opacity:.45"':''}>✔ Check</button><button class="big alt" id="bNew">🔄 New Question</button>`
+peta-harta:0	>Treasure Map · Chapter 7<
+peta-harta:3	>🗺️ Find the Treasure<
+peta-harta:4	>📐 Measure the Map<
+peta-harta:7	="Grid treasure map"
+peta-harta:9	'Coconut Tree'
+peta-harta:10	'Big Rock'
+peta-harta:11	'Well'
+peta-harta:12	'Jetty'
+peta-harta:13	'Hut'
+peta-harta:14	'Ship'
+peta-harta:17	`The treasure is buried at the <b>midpoint</b> between the Coconut Tree (${a.x}, ${a.y}) and the Big Rock (${b.x}, ${b.y}).`
+peta-harta:18	`The Hut (${m.x}, ${m.y}) is <b>exactly in the middle</b> between the Jetty (${j.x}, ${j.y}) and the treasure. Where is the treasure?`
+peta-harta:19	`The treasure lies on the line <b>y = ${h.y}</b>, to the <b>${sx>0?'right':'left'}</b> of the Well (${w.x}, ${w.y}), and <b>${tr[2]} km</b> from the well. (1 unit = 1 km)`
+peta-harta:20	`Vertical = ${Math.abs(h.y-w.y)}, so horizontal = √(${tr[2]}² − ${Math.abs(h.y-w.y)}²) = ${tr[0]}`
+peta-harta:21	`x = ${w.x} ${sx>0?'+':'−'} ${tr[0]} = ${h.x}, so the treasure is at (${h.x}, ${h.y})`
+peta-harta:22	`<b class="t">Clue ${H.tot+(H.found||H.shown?0:1)} <span class="score">💰 ${H.score}/${H.tot}</span></b><div class="f" style="font-weight:600">${H.clue}</div>`
+peta-harta:23	`<div class="f">${H.found?'<span class="ok">Found! 🎉</span>':'<span class="no">The treasure is here:</span>'} (${H.tgt.x}, ${H.tgt.y}) · ${H.work.join(' · ')}</div><div class="tip">Distance from the ship to the treasure = √(${dx*dx} + ${dy*dy}) = ${sqrtTxt(q)[0]==='√'?sqrtTxt(q)+' ≈ '+dec(q):sqrtTxt(q)} km</div>`
+peta-harta:24	'to the right'
+peta-harta:25	'to the left'
+peta-harta:26	'upwards'
+peta-harta:27	'downwards'
+peta-harta:28	`<div class="tip"><span class="no">No treasure at (${D.x}, ${D.y}).</span> The treasure is further ${hint.join(' and ')}. Attempt ${H.tries}/3.</div>`
+peta-harta:29	`<div class="tip">The orange marker is at <b>(${H.pin.x}, ${H.pin.y})</b>. Drag it to a grid point, then press Dig.</div>`
+peta-harta:31	`<button class="big" id="bDig"${H.found||H.shown?' disabled style="opacity:.45"':''}>⛏️ Dig</button><button class="big alt" id="bNew">🔄 New Clue</button>`
+peta-harta:34	`<button class="big alt" id="bRand">🎲 Random Position</button>`
+titik-tengah:0	>Midpoint · Chapter 7<
+titik-tengah:3	>⚖️ Midpoint<
+titik-tengah:4	>🔍 Find the End<
+titik-tengah:7	="Cartesian plane with the points A, B and the midpoint M"
+titik-tengah:12	`<b class="t">Midpoint of AB</b><div class="f">M = ((x₁ + x₂)/2, (y₁ + y₂)/2)</div><div class="f">= ((${N(A.x)} + ${PN(B.x)})/2, (${N(A.y)} + ${PN(B.y)})/2)</div><div class="f">= (${N(sx)}/2, ${N(sy)}/2) = <b class="c1">(${N(sx/2)}, ${N(sy/2)})</b></div><div class="tip">The x-coordinate of M = the average of the x-coordinates of A and B. The small marks ∥ show that AM = MB.</div>`
+titik-tengah:14	`<b class="t">M is the midpoint of AB. Drag B to the correct position. <span class="score">⭐ ${CH.score}/${CH.tot}</span></b><div class="f">A(${N(CH.A.x)}, ${N(CH.A.y)}), M(${N(CH.M.x)}, ${N(CH.M.y)}), B = ?</div><div class="tip">Tips: (x₁ + x)/2 = the x-coordinate of M. Press Check when ready.</div>`
+titik-tengah:15	'<span class="ok">Correct! 🎉</span>'
+titik-tengah:16	'<span class="no">Not exact yet</span>'
+titik-tengah:17	'Excellent! Press New Question.'
+titik-tengah:18	'The dashed circle shows the correct position of B.'
+titik-tengah:19	`<button class="chip${proj?' on':''}" id="bPr">┆ Axis Projections</button><button class="big alt" id="bRand">🎲 Random Points</button>`
+titik-tengah:22	`<button class="big alt" id="bRand">🎲 Random Points</button>`
+titik-tengah:23	`<button class="big" id="bChk"${CH.done?' disabled style="opacity:.45"':''}>✔ Check</button><button class="big alt" id="bNew">🔄 New Question</button>`
+peta-harta:30	`<b class="t">Measure the map (1 unit = 1 km)</b><div class="f">AB = √(<span class="c3">${PN(dx)}²</span> + <span style="color:${BL}">${PN(dy)}²</span>) = √${q} = <b style="color:${AM}">${r[0]==='√'?dec(q)+' km':r+' km'}</b></div><div class="f">Midpoint M = ((${a.x} + ${b.x})/2, (${a.y} + ${b.y})/2) = <b class="cg">(${N((a.x+b.x)/2)}, ${N((a.y+b.y)/2)})</b></div><div class="tip">Drag the flags A and B. Distance from A to M = ${r[0]==='√'?(Math.round(Math.sqrt(q)/2*100)/100).toFixed(2):N(Math.sqrt(q)/2)} km (half of AB).</div>`
+titik-tengah:13	`<b class="t">Find the end B</b><div class="f">(${N(HA.x)} + x)/2 = ${N(HM.x)} → x = 2(${N(HM.x)}) − ${PN(HA.x)} = <b class="c1">${N(bx)}</b></div><div class="f">(${N(HA.y)} + y)/2 = ${N(HM.y)} → y = 2(${N(HM.y)}) − ${PN(HA.y)} = <b class="c1">${N(by)}</b></div><div class="f">B = <b style="color:${BL}">(${N(bx)}, ${N(by)})</b></div><div class="tip">${inG?'Step from A to M = step from M to B ('+(HM.x-HA.x>=0?'+':'')+N(HM.x-HA.x)+', '+(HM.y-HA.y>=0?'+':'')+N(HM.y-HA.y)+'). Drag A or M.':'<span class="no">B is outside the grid.</span> Drag M closer to A.'}</div>`

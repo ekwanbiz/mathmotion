@@ -1,0 +1,15 @@
+KOOR	COOR
+DINAT	DINATES
+Koordinat	Coordinates
+Ukur.	Measure.
+Jelajah!	Explore!
+Ada soalan <b>pilih jawapan</b> tentang jarak dua titik, titik tengah, titik hujung dan bentuk pada satah Cartes.	There are <b>multiple-choice</b> questions on the distance between two points, midpoints, end points and shapes on a Cartesian plane.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Jarak mengufuk, mencancang dan rumus jarak (Teorem Pythagoras)	Horizontal and vertical distances and the distance formula (Pythagoras theorem)
+Rumus titik tengah dan mencari titik hujung	The midpoint formula and finding end points
+Penyelesaian masalah: perimeter, bentuk geometri dan peta	Solving problems: perimeters, geometric shapes and maps
+Jarak	Distance
+Titik Tengah	Midpoint
+Penyelesaian Masalah	Solving Problems
+Jarak Dua Titik	Distance between Two Points
+Peta Harta Karun	Treasure Map

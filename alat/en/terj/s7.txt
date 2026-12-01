@@ -1,0 +1,285 @@
+1	School
+2	Mosque
+3	Market
+4	Clinic
+5	Park
+6	Hospital
+7	Fire station
+8	Library
+9	Bus station
+10	Hall
+21	The distance between two points is always positive.
+22	Distance is a length, so its value is always positive.
+23	The distance between A(1, 2) and B(1, 7) is 5 units.
+24	The x-coordinates are the same, so AB = 7 − 2 = 5 units.
+25	The formula for the distance between two points is derived from the Pythagoras theorem.
+26	The distance is the hypotenuse of a right-angled triangle with sides (x₂ − x₁) and (y₂ − y₁).
+27	The distance between the points (0, 0) and (6, 8) is 10 units.
+28	√(6² + 8²) = √100 = 10 units.
+29	The distance between P(−3, 4) and Q(5, 4) is 2 units.
+30	PQ = 5 − (−3) = 8 units.
+31	The distance AB is different from the distance BA.
+32	Distance AB = distance BA.
+33	The distance between (0, 0) and (3, 4) is 7 units.
+34	Distance = √(3² + 4²) = √25 = 5 units, not 3 + 4.
+35	The midpoint divides a straight line into two parts of equal length.
+36	If M is the midpoint of AB, then AM = MB.
+37	The midpoint of (2, 6) and (8, 6) is (5, 6).
+38	(2 + 8) ÷ 2 = 5 and the y-coordinate stays 6.
+39	The x-coordinate of the midpoint is the average of the x-coordinates of the two end points.
+40	The midpoint of (1, 3) and (1, 9) lies on the line x = 1.
+41	Midpoint = (1, 6), and the x-coordinate is 1.
+42	The midpoint of (−4, 1) and (6, 5) is (5, 2).
+43	Midpoint = ((−4 + 6) ÷ 2, (1 + 5) ÷ 2) = (1, 3).
+44	The midpoint of (0, 0) and (6, 10) is (6, 10).
+45	Midpoint = (6 ÷ 2, 10 ÷ 2) = (3, 5).
+46	The midpoint formula uses the difference of the coordinates.
+47	The midpoint formula uses the sum of the coordinates divided by 2.
+48	The midpoint of the line AB always lies outside the line AB.
+49	The midpoint lies on the line AB, in the middle of it.
+50	The diagonals of a parallelogram bisect each other.
+51	The midpoints of both diagonals are the same.
+52	The centre of a circle is the midpoint of its diameter.
+53	The diameter passes through the centre, and the centre divides the diameter into two radii of equal length.
+54	To prove an isosceles triangle, show that two of its sides are equal in length.
+55	An isosceles triangle has two sides of equal length.
+56	The perimeter of a triangle is the sum of the lengths of its three sides.
+57	Perimeter = total length of all the sides.
+58	A rectangle with vertices (0, 0), (4, 0), (4, 3) and (0, 3) has a perimeter of 12 units.
+59	Perimeter = 2(4 + 3) = 14 units.
+60	The triangle with vertices (0, 0), (6, 0) and (3, 4) is an equilateral triangle.
+61	Its sides are 6, 5 and 5 units, so it is an isosceles triangle.
+62	The area of the rectangle with vertices (1, 1), (5, 1), (5, 3) and (1, 3) is 12 unit².
+63	Area = 4 × 2 = 8 unit².
+64	The straight-line distance between two places on a map is not longer than the distance along a winding road.
+65	A straight line is the shortest path between two points.
+66	Cartesian plane
+67	Straight line ${A}${B}
+68	Midpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2)
+69	Let ${L}(x, y). Midpoint = ((${koN(x1)} + x)/2, (${koN(y1)} + y)/2) = ${koP(mx, my)}
+70	${koN(x1)} + x = 2 × ${koPr(mx)} = ${koN(2 * mx)}, so x = ${koN(2 * mx - x1)}
+71	${koN(y1)} + y = 2 × ${koPr(my)} = ${koN(2 * my)}, so y = ${koN(2 * my - y1)}
+72	Calculate the distance between the point ${A}${P(x1, y1)} and the point ${B}${P(x2, y2)}.
+73	The points ${A}${P(x1, y1)} and ${B}${P(x2, y2)} lie on a ${dir} line. Find the length of ${A}${B}.
+74	An ant crawls straight from the point ${A}${P(x1, y1)} to the point ${B}${P(x2, y2)} on a Cartesian plane. Each unit represents 1 cm. What is the distance travelled by the ant?
+75	Distance travelled = ${d} × 1 cm = ${d} cm
+76	The diagram below shows the straight line ${A}${B} on a Cartesian plane. Find the distance ${A}${B}.
+77	${N} says the distance between ${A}${P(x1, y1)} and ${B}${P(x2, y2)} is ${claim} units. Is ${N} correct?
+78	${N} ignored the negative sign. Distance = difference of the ${ax}-coordinates = larger value − smaller value.
+79	Find the length of the straight line ${A}${B}, where ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+80	On a grid map, Lim's house is at ${A}${P(x1, y1)} and the playground is at ${B}${P(x2, y2)}. Each unit represents 1 km. What is the straight-line distance between Lim's house and the playground?
+81	Actual distance = ${d} × 1 km = ${d} km
+82	${N} calculated the distance between ${A}${P(x1, y1)} and ${B}${P(x2, y2)} as ${adx} + ${ady} = ${adx + ady} units. Is ${N} correct?
+83	${N} added the horizontal distance and the vertical distance directly. Use the distance formula (Pythagoras theorem).
+84	Complete: √((${fmt(x2)} − ${par(x1)})² + (${fmt(y2)} − ${par(y1)})²) = ___
+85	The diagram below shows the point ${A} and the point ${B} on a Cartesian plane. Calculate the distance ${A}${B}.
+86	Based on the diagram below, state the coordinates of ${A} and ${B}, then find the distance ${A}${B}.
+87	${A}${P(x1, y1)}, ${B}${P(x2, y2)}; ${A}${B} = ${d} units
+88	A drone flies straight from the point ${A} to the point ${B} as shown in the diagram below. Each unit represents 1 m. What is the flying distance of the drone?
+89	Flying distance = ${d} × 1 m = ${d} m
+90	Count the boxes in the diagram below. State the horizontal distance and the vertical distance from ${A} to ${B}, then calculate the distance ${A}${B}.
+91	Horizontal ${adx} units, vertical ${ady} units; ${A}${B} = ${d} units
+92	Calculate the distance between ${A}${P(x1, y1)} and ${B}${P(x2, y2)}, correct to two decimal places.
+93	Find the length of the straight line ${A}${B} with ${A}${P(x1, y1)} and ${B}${P(x2, y2)}. Give the answer correct to two decimal places.
+94	A robot moves straight from ${A}${P(x1, y1)} to ${B}${P(x2, y2)} on a grid floor. Each unit represents 1 m. What is the distance moved by the robot, correct to two decimal places?
+95	Distance moved ≈ ${v} m
+96	State the distance between ${A}${P(x1, y1)} and ${B}${P(x2, y2)} in the form √n, then give its value correct to two decimal places.
+97	√${s} ≈ ${v} units
+98	Given ${desc}, where AB = ${D} units and ${cond}. Find the value of ${v}.
+99	The distance between the points ${desc} is ${D} units. If ${cond}, calculate the value of ${v}.
+100	The points ${desc} are ${D} units apart, where ${cond}. Determine the value of ${v}.
+101	Between the points ${X}${px} and ${Y}${qx}, which point is nearer to the point ${C}${cx}?
+102	${n1} is at ${X}${px} and ${n2} is at ${Y}${qx} on a grid map. A library is located at ${C}${cx}. Who is nearer to the library?
+103	${nw} (${n1}: ${dP} units, ${n2}: ${dQ} units)
+104	Given ${X}${px}, ${Y}${qx} and ${C}${cx}. Calculate ${X}${C} and ${Y}${C}, then state which point is further from ${C}.
+105	${X}${C} = ${dP} units, ${Y}${C} = ${dQ} units; ${far} is further
+106	State whether the following statement is true or false: "${s}"
+107	True
+108	False
+109	True or false? ${s}
+110	${N} says, "${s}" Is ${N} correct?
+111	Yes, ${N} is correct
+112	No, ${N} is not correct
+113	The distance between A(${fmt(t.x1)}, k) and B${P(t.x2, t.y2)} is ${t.c} units. Find the possible values of k.
+114	k = ${fmt(Math.min(t.k1, t.k2))} or k = ${fmt(Math.max(t.k1, t.k2))}
+115	${fmt(t.y2)} − k = ${t.b} or ${fmt(t.y2)} − k = −${t.b}
+116	k = ${fmt(t.k1)} or k = ${fmt(t.k2)}
+117	Given P${P(g.P[0], g.P[1])}, Q${P(g.Q[0], g.Q[1])} and R${P(g.R[0], g.R[1])}. Using the converse of the Pythagoras theorem, show that the triangle PQR is a right-angled triangle.
+118	PQ² + QR² = ${g.pq} + ${g.qr} = ${g.pr} = PR², so ∠PQR = 90°
+119	PQ² + QR² = ${g.pq + g.qr} = PR², so the triangle PQR is right-angled at Q.
+120	On a grid map, 1 unit represents ${m.s} km. Encik Ravi drives from A${P(m.A[0], m.A[1])} to B${P(m.B[0], m.B[1])}, then to C${P(m.C[0], m.C[1])} along straight roads. (a) Calculate the total distance of his journey. (b) What distance can be saved if he drives directly from A to C?
+121	AB = ${m.a} units = ${m.a * m.s} km, BC = ${m.b} units = ${m.b * m.s} km
+122	(a) Total = ${m.a * m.s} + ${m.b * m.s} = ${m.tot} km
+123	AC = √(${m.a}² + ${m.b}²) = ${m.c} units = ${m.ac} km
+124	(b) Saved = ${m.tot} − ${m.ac} = ${m.tot - m.ac} km
+125	Find the coordinates of the midpoint of the straight line joining ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+126	The ${dir} line ${A}${B} joins ${A}${P(x1, y1)} and ${B}${P(x2, y2)}. State the coordinates of the midpoint of ${A}${B}.
+127	Two lamp posts are at ${P(x1, y1)} and ${P(x2, y2)} on a grid plan. A dustbin will be placed exactly in the middle between the two posts. Find the coordinates of the dustbin.
+128	${N} says the midpoint of ${A}${P(x1, y1)} and ${B}${P(x2, y2)} is ${claim}. Is ${N} correct?
+129	${N} forgot to divide the sum of the coordinates by 2.
+130	Find the midpoint of the straight line connecting ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+131	M is the midpoint of ${A}${B}, where ${A}${P(x1, y1)} and ${B}${P(x2, y2)}. Find the coordinates of M.
+132	Two friends live at ${P(x1, y1)} and ${P(x2, y2)} on a grid map. They agree to meet exactly in the middle between their houses. State the coordinates of the meeting place.
+133	${N} calculated the midpoint of ${A}${P(x1, y1)} and ${B}${P(x2, y2)} as ${claim}. Is ${N} correct?
+134	${N} subtracted the coordinates. The midpoint formula uses the sum of the coordinates divided by 2.
+135	Complete: Midpoint = ((${fmt(x1)} + ${par(x2)})/2, (${fmt(y1)} + ${par(y2)})/2) = ___
+136	The diagram below shows the straight line ${A}${B} on a Cartesian plane. Find the coordinates of the midpoint of ${A}${B}.
+137	Based on the diagram below, state the coordinates of ${A} and ${B}, then find the midpoint of ${A}${B}.
+138	${A}${P(x1, y1)}, ${B}${P(x2, y2)}; midpoint = ${ans}
+139	A straight pipe is installed from ${A} to ${B} as shown in the diagram below. A valve will be installed exactly in the middle of the pipe. Find the coordinates of the valve.
+140	Find the coordinates of the midpoint of ${A}${P(x1, y1)} and ${B}${P(x2, y2)}. Give the answer in decimal form.
+141	Calculate the coordinates of the midpoint of the straight line joining ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+142	A straight bridge connects ${P(x1, y1)} and ${P(x2, y2)} on a grid plan. Where is the midpoint of the bridge?
+143	M${koP(mx, my)} is the midpoint of the straight line AB. Given A${P(x1, y1)}, find the coordinates of B.
+144	The midpoint of the straight line AB is ${koP(mx, my)}. If A${P(x1, y1)}, find the coordinates of the point B.
+145	A rope is stretched from post A${P(x1, y1)} to post B. The midpoint of the rope is at ${koP(mx, my)}. Find the position of post B.
+146	M${koP(mx, my)} is the midpoint of AB and A${P(x1, y1)}. ${N} says B is ${koP((x1 + mx) / 2, (y1 + my) / 2)}. Is ${N} correct?
+147	${N} found the midpoint of AM. B is the other end, that is B = (2 × xM − x₁, 2 × yM − y₁).
+148	The midpoint of A(h, ${fmt(yA)}) and B(${fmt(xB)}, k) is M${koP(mx, my)}. Find the value of h and the value of k.
+149	Given M${koP(mx, my)} is the midpoint of the straight line joining P(h, ${fmt(yA)}) and Q(${fmt(xB)}, k). Calculate the values of h and k.
+150	Complete: (h + ${par(xB)})/2 = ${koN(mx)} and (${fmt(yA)} + k)/2 = ${koN(my)}, so h = ___ and k = ___.
+151	AB is the diameter of a circle, where A${P(c.A[0], c.A[1])} and B${P(c.B[0], c.B[1])}. Find (a) the coordinates of the centre of the circle, (b) the radius of the circle.
+152	(a) ${koP(c.M[0], c.M[1])} (b) ${c.r} units
+153	(a) Centre = midpoint of AB = ((${fmt(c.A[0])} + ${par(c.B[0])})/2, (${fmt(c.A[1])} + ${par(c.B[1])})/2) = ${koP(c.M[0], c.M[1])}
+154	(b) AB = √(${koPr(c.B[0] - c.A[0])}² + ${koPr(c.B[1] - c.A[1])}²) = √${c.d * c.d} = ${c.d} units
+155	Radius = ${c.d} ÷ 2 = ${c.r} units
+156	Given P${P(m.P[0], m.P[1])}, Q${P(m.Q[0], m.Q[1])} and R${P(m.R[0], m.R[1])}. M is the midpoint of PQ. Calculate (a) the coordinates of M, (b) the distance MR.
+157	(a) M${koP(m.M[0], m.M[1])} (b) ${m.d} units
+158	= √(${koPr(m.R[0] - m.M[0])}² + ${koPr(m.R[1] - m.M[1])}²) = √${m.d * m.d} = ${m.d} units
+159	The midpoint of A(${fmt(x.x1)}, k) and B${P(x.x2, x.y2)} lies on the x-axis. Find (a) the value of k, (b) the coordinates of the midpoint of AB.
+160	A point on the x-axis has a y-coordinate = 0.
+161	(a) (k + ${par(x.y2)})/2 = 0, so k = ${fmt(x.k)}
+162	(b) x = (${fmt(x.x1)} + ${par(x.x2)})/2 = ${koN(x.mx)}, so the midpoint = ${koP(x.mx, 0)}
+163	The points P, M and Q divide the straight line AB into four parts of equal length, in the order A, P, M, Q, B. Given A${P(e.A[0], e.A[1])} and B${P(e.B[0], e.B[1])}, find the coordinates of P, M and Q.
+164	M is the midpoint of AB: M = ${koP(e.M[0], e.M[1])}
+165	P is the midpoint of AM: P = ((${fmt(e.A[0])} + ${koPr(e.M[0])})/2, (${fmt(e.A[1])} + ${koPr(e.M[1])})/2) = ${koP(e.P[0], e.P[1])}
+166	Q is the midpoint of MB: Q = ((${koN(e.M[0])} + ${par(e.B[0])})/2, (${koN(e.M[1])} + ${par(e.B[1])})/2) = ${koP(e.Q[0], e.Q[1])}
+167	The vertices of a rectangle ${L} are ${pts}. Calculate the perimeter of the rectangle.
+168	${per} units
+169	The diagram below shows the rectangle ${L} on a Cartesian plane. Find the perimeter and the area of ${L}.
+170	Perimeter = ${per} units, area = ${luas} unit²
+171	A rectangular garden has vertices at ${pts} on a grid plan. Each unit represents 10 m. What is the length of fence needed to surround the garden?
+172	Length of fence = ${per} × 10 m = ${per * 10} m
+173	On a Cartesian plane, the rectangle ${L} has vertices ${pts}. Calculate the area of ${L}.
+174	${luas} unit²
+175	The diagram below is a grid map. The ${n1.toLowerCase()} is at ${p1} and the ${n2.toLowerCase()} is at ${p2}. If 1 unit represents ${s} km, calculate the straight-line distance between the two places.
+176	A helicopter flies straight from the ${n1.toLowerCase()} to the ${n2.toLowerCase()} as shown in the map below. Each unit represents ${s} km. What is the flying distance of the helicopter?
+177	On the map below, each unit represents ${s} km. What is the shortest distance (straight line) from the ${n1.toLowerCase()} to the ${n2.toLowerCase()}?
+178	Based on the map below (1 unit = ${s} km), ${N} says the straight-line distance from the ${n1.toLowerCase()} to the ${n2.toLowerCase()} is ${(adx + ady) * s} km. Is ${N} correct?
+179	${N} added the horizontal and vertical distances. The straight-line distance is calculated with the distance formula.
+180	The ${n1.toLowerCase()} is at ${p1} and the ${n2.toLowerCase()} is at ${p2} on a grid map. A bus stop will be built exactly in the middle between the two places. Find the coordinates of the bus stop.
+181	Two scout troops camp at ${p1} and ${p2}. They agree to meet at the midpoint between the two camps. State the coordinates of the meeting point.
+182	Based on the map below, find the coordinates of the midpoint of the straight road from the ${n1.toLowerCase()} to the ${n2.toLowerCase()}.
+183	The vertices of the triangle ABC are ${pts}. Calculate the perimeter of the triangle ABC.
+184	The diagram below shows the triangle ABC on a Cartesian plane. Find the perimeter and the area of the triangle.
+185	A triangular garden has vertices at ${pts} on a grid plan. Each unit represents 1 m. What is the length of fence needed to fence the garden?
+186	Length of fence = ${per} × 1 m = ${per} m
+187	Show that the triangle PQR with ${pts} is an isosceles triangle.
+188	PR = QR = ${c} units, so PQR is an isosceles triangle
+189	The triangle PQR has vertices ${pts}. Determine the type of triangle (equilateral, isosceles or scalene) and calculate its perimeter.
+190	Isosceles; perimeter = ${per} units
+191	A triangular signboard has vertices ${pts} on a grid plan. Is the signboard in the shape of an isosceles triangle? Prove it.
+192	Yes, because PR = QR = ${c} units
+193	ABCD is a parallelogram with ${pts}. Using the midpoints of the diagonals, find the coordinates of D.
+194	Three vertices of a parallelogram ABCD are ${pts}. Find the coordinates of the fourth vertex, D.
+195	The diagonals of the parallelogram ABCD intersect at the point M. Given ${pts}, find the coordinates of M and D.
+196	AB is the diameter of a circle with A${A} and B${B}. Find the coordinates of the centre and the radius of the circle.
+197	A circle has a diameter PQ with P${A} and Q${B}. State the coordinates of the centre of the circle and calculate its radius.
+198	A circular pond is drawn on a grid plan. The ends of one of its diameters are ${A} and ${B}. Each unit represents 1 m. Find the position of the centre of the pond and its radius.
+199	Centre ${M}, radius ${r} m
+200	Radius of pond = ${r} × 1 m = ${r} m
+201	ABCD is a rhombus with A${P(h.A[0], h.A[1])}, B${P(h.B[0], h.B[1])}, C${P(h.C[0], h.C[1])} and D${P(h.D[0], h.D[1])}. (a) Show that the diagonals AC and BD bisect each other. (b) Calculate the perimeter of the rhombus.
+202	(a) Midpoint of AC = midpoint of BD = ${P(h.M[0], h.M[1])} (b) ${4 * h.c} units
+203	(a) Midpoint of AC = ((${fmt(h.A[0])} + ${par(h.C[0])})/2, (${fmt(h.A[1])} + ${par(h.C[1])})/2) = ${P(h.M[0], h.M[1])}
+204	Midpoint of BD = ((${fmt(h.B[0])} + ${par(h.D[0])})/2, (${fmt(h.B[1])} + ${par(h.D[1])})/2) = ${P(h.M[0], h.M[1])}
+205	The midpoints are the same, so the diagonals bisect each other.
+206	(b) AB = √(${h.a}² + ${h.b}²) = ${h.c} units
+207	Perimeter = 4 × ${h.c} = ${4 * h.c} units
+208	The triangle ABC is an isosceles triangle with AC = BC. Given A${P(s.A[0], s.A[1])}, B${P(s.B[0], s.B[1])}, C(${fmt(s.x0)}, k) and AC = ${s.c} units, where k > ${fmt(s.y0)}. Find (a) the value of k, (b) the perimeter of the triangle ABC.
+209	(a) k = ${fmt(s.k)} (b) ${2 * s.c + 2 * s.a} units
+210	${s.a * s.a} + (k − ${par(s.y0)})² = ${s.c * s.c}, so (k − ${par(s.y0)})² = ${s.b * s.b}
+211	k − ${par(s.y0)} = ${s.b} (because k > ${fmt(s.y0)}), so k = ${fmt(s.k)}
+212	(b) AB = ${fmt(s.B[0])} − ${par(s.A[0])} = ${2 * s.a} units
+213	Perimeter = ${s.c} + ${s.c} + ${2 * s.a} = ${2 * s.c + 2 * s.a} units
+214	On a grid map, 1 unit represents ${j.s} km. Hafiz cycles from his house at R${P(j.R[0], j.R[1])} directly to the school at S${P(j.S[0], j.S[1])}, then to the shop at T${P(j.T[0], j.T[1])}. (a) Calculate the total distance of Hafiz's journey. (b) A stall is located in the middle of the straight road RS. State the coordinates of the stall.
+215	RS = √(${j.a}² + ${j.b}²) = ${j.c} units = ${j.c * j.s} km
+216	ST = ${j.e} units = ${j.e * j.s} km (${j.dir} line)
+217	(a) Total = ${j.c * j.s} + ${j.e * j.s} = ${j.tot} km
+218	(b) Stall = ((${fmt(j.R[0])} + ${par(j.S[0])})/2, (${fmt(j.R[1])} + ${par(j.S[1])})/2) = ${koP(j.M[0], j.M[1])}
+219	The centre of a circle is C${P(o.C[0], o.C[1])}. AB is the diameter of the circle with A${P(o.A[0], o.A[1])}. Find (a) the coordinates of B, (b) the radius of the circle.
+220	(a) B${P(o.B[0], o.B[1])} (b) ${o.r} units
+221	(a) C is the midpoint of AB: ((${fmt(o.A[0])} + x)/2, (${fmt(o.A[1])} + y)/2) = ${P(o.C[0], o.C[1])}
+222	(b) Radius = AC = √(${koPr(o.C[0] - o.A[0])}² + ${koPr(o.C[1] - o.A[1])}²) = √${o.r * o.r} = ${o.r} units
+223	 and 
+224	${d} units
+225	The y-coordinates are the same (${fmt(c0)}), so ${A}${B} is a horizontal line.
+226	The x-coordinates are the same (${fmt(c0)}), so ${A}${B} is a vertical line.
+227	${A}${B} = ${fmt(hi)} − ${par(lo)} = ${d} units
+229	${t.d} units
+231	From the diagram, ${A}${P(t.x1, t.y1)} and ${B}${P(t.x2, t.y2)}.
+234	${v} units
+235	A(h, ${fmt(c0)}) and B(${fmt(b)}, ${fmt(c0)})
+236	A(${fmt(c0)}, h) and B(${fmt(c0)}, ${fmt(b)})
+237	A and B have the same ${hor ? 'y' : 'x'}-coordinate, so AB = difference of the ${hor ? 'x' : 'y'}-coordinates.
+239	A(${fmt(x1)}, k) and B${P(x2, y2)}
+240	${fmt(y2)} − k = ±${b}, so k = ${fmt(Math.min(kk, k2))} or k = ${fmt(Math.max(kk, k2))}
+241	Since ${cond}, k = ${fmt(kk)}
+242	√${Math.min(sP, sQ)} < √${Math.max(sP, sQ)}, so ${near} is nearer to ${Cl}.
+243	Point ${near} (${X}${Cl} = ${dP} units, ${Y}${Cl} = ${dQ} units)
+244	The y-coordinates are the same (${fmt(c0)}), so the midpoint also has y = ${fmt(c0)}.
+245	The x-coordinates are the same (${fmt(c0)}), so the midpoint also has x = ${fmt(c0)}.
+246	Midpoint = ${ans}
+252	${L[0]}${L[1]} = ${fmt(x1 + w)} − ${par(x1)} = ${w} units
+253	${L[1]}${L[2]} = ${fmt(y1 + h)} − ${par(y1)} = ${h} units
+254	Perimeter = 2(${w} + ${h}) = ${per} units
+255	Area = ${w} × ${h} = ${luas} unit²
+256	Rectangle ${L}
+257	Grid map: ${t1[0]} and ${t2[0]}
+258	Actual distance = ${t.d} × ${s} = ${D} km
+261	AB = ${a} units (horizontal), BC = ${b} units (vertical)
+262	AC = √(${a}² + ${b}²) = √${c * c} = ${c} units
+263	Perimeter = ${a} + ${b} + ${c} = ${per} units
+264	Area = ½ × ${a} × ${b} = ${luas} unit²
+266	Triangle ABC
+267	PQ = ${2 * a} units
+268	PR = QR, so PQR is an isosceles triangle. Perimeter = ${c} + ${c} + ${2 * a} = ${per} units
+270	Midpoint of AC = ((${fmt(A[0])} + ${par(Cv[0])})/2, (${fmt(A[1])} + ${par(Cv[1])})/2) = ${koP(...M)}
+271	The diagonals of a parallelogram bisect each other, so this point is also the midpoint of BD.
+272	Let D(x, y): ${work[2]}
+274	Three vertices of the parallelogram ABCD
+275	Parallelogram ABCD
+276	Centre = midpoint of the diameter = ((x₁ + x₂)/2, (y₁ + y₂)/2)
+277	Length of diameter = √(${koPr(a)}² + ${koPr(b)}²) = √${d * d} = ${d} units
+278	Radius = ${d} ÷ 2 = ${rr} units
+280	Centre ${koP(...M)}, radius ${rr} units
+282	What is the distance between A${P(x1, y1)} and B${P(x2, y2)}?
+283	0 units
+284	Find the distance between A${P(t.x1, t.y1)} and B${P(t.x2, t.y2)}.
+285	The distance between P${P(x1, y1)} and Q${P(x2, y2)}, correct to two decimal places, is
+286	The distance between A(${fmt(t.x1)}, k) and B${P(t.x2, t.y2)} is ${t.d} units and k ${up ? '<' : '>'} ${fmt(t.y2)}. Find the value of k.
+287	What is the midpoint of A${P(x1, y1)} and B${P(x2, y2)}?
+288	Based on the diagram, what are the coordinates of the midpoint of AB?
+289	Find the midpoint of P${P(t.x1, t.y1)} and Q${P(t.x2, t.y2)}.
+290	M${P(mx, my)} is the midpoint of AB and A${P(x1, y1)}. Find the coordinates of B.
+291	The midpoint of A(h, ${fmt(yA)}) and B(${fmt(xB)}, k) is ${P(mx, my)}. Find h and k.
+292	ABCD is a parallelogram with A${P(...A)}, B${P(...Bv)} and C${P(...Cv)}. Find the coordinates of D.
+293	What is the ${per ? 'perimeter' : 'area'} of the rectangle ABCD?
+294	Rectangle ABCD
+295	${w * h} unit²
+296	${2 * (w + h)} unit²
+297	${w + h} unit²
+298	${(w + 1) * (h + 1)} unit²
+299	${w * h + koKs(k)} unit²
+300	What is the perimeter of the triangle ABC?
+301	Centre ${koP(...M)}, radius ${d / 2}
+302	AB is the diameter of a circle, where A${P(...A)} and B${P(...Bv)}. State its centre and radius.
+303	Centre ${koP(...M)}, radius ${d}
+304	Centre ${koP(a / 2, b / 2)}, radius ${d / 2}
+305	Centre ${koP(A[0] + Bv[0], A[1] + Bv[1])}, radius ${d}
+306	Centre ${koP(M[0] + koKs(k), M[1])}, radius ${d / 2}
+307	The triangle PQR with P${P(...Pp)}, Q${P(...Qp)} and R${P(...Rp)}. What is the length of PR?
+308	Triangle PQR
+309	Distance between two points
+310	Midpoint
+311	End point
+312	Shapes & maps
