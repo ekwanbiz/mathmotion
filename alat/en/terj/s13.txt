@@ -1,0 +1,582 @@
+1	 and 
+12	January
+13	February
+14	March
+15	April
+16	May
+17	June
+18	July
+19	August
+20	September
+21	October
+22	November
+23	December
+24	Monday
+25	Tuesday
+26	Wednesday
+27	Thursday
+28	Friday
+29	Saturday
+30	Sunday
+31	an even number
+32	an odd number
+33	a prime number
+34	a number that is not a prime number
+35	a multiple of 3
+36	a number that is not a multiple of 3
+37	a multiple of 4
+38	a number that is not a multiple of 4
+39	a multiple of 5
+40	a number that is not a multiple of 5
+41	a factor of 12
+42	a number that is not a factor of 12
+43	a factor of 18
+44	a number that is not a factor of 18
+45	a factor of 20
+46	a number that is not a factor of 20
+47	a perfect square
+48	a number that is not a perfect square
+49	a number greater than ${k1}
+50	a number less than or equal to ${k1}
+51	a number less than ${k2}
+52	a number greater than or equal to ${k2}
+53	Dice
+54	Heads
+55	Tails
+56	Two faces of a coin: heads and tails
+57	Cards
+58	Spinner
+59	Marbles in a jar
+60	Table
+61	Venn diagram of S and A
+62	${desc} List the sample space, S for this experiment.
+63	${desc} Write all the possible outcomes in set notation.
+64	${desc} State the sample space, S and the number of possible outcomes, n(S).
+65	${N} carries out an experiment. ${desc} What is the sample space of ${N}'s experiment?
+66	${desc} ${N} writes the sample space as S = ${wrong}. Is ${N} correct?
+67	The outcome ${miss} is left out. The sample space must contain all the possible outcomes.
+68	${c} and ${e}. Calculate the experimental probability of ${en}.
+69	In an experiment, ${pbLc(c)}. It is found that ${e}. Find the experimental probability of ${en}.
+70	${c}. As a result, ${e}. What is the experimental probability of ${en}? Give the answer as a fraction in its simplest form.
+71	${c} and ${e}. ${N} says the experimental probability of ${en} is ${pbFr(f, n - f)}. Is ${N} correct?
+72	${N} divided by the number of times the event did not happen (${n - f}). It should be divided by the total number of trials, which is ${n}.
+73	Complete: Experimental probability = frequency of the event ÷ number of trials = ${f} ÷ ${n} = ___
+74	${c} and ${e}. State the experimental probability of ${en} as a percentage.
+75	Experimental probability = frequency of the event ÷ number of trials
+76	The table below shows the results of ${x}. Calculate the experimental probability of ${ev}.
+77	Based on the frequency table below, find the experimental probability of ${ev}.
+78	${N} records the results of ${x} in the table below. What is the experimental probability of ${ev}?
+79	The table below shows the results of ${x}. (a) What is the total number of trials? (b) Find the experimental probability of ${ev}.
+80	The experimental probability of ${en} is ${p}. If ${tr}, ${ask}?
+81	${c} and ${e}. If ${tr}, ${ask}?
+82	Experimental probability = ${pbEq(f, n)}
+83	Expected frequency = probability × number of trials
+84	Based on past records, the probability of ${en} is ${p}. Next, ${tr}. ${vcap(ask)}?
+85	The experimental probability of ${en} is ${p}. If ${tr}, ${ask}? ${N} answers ${wrong}. Is ${N} correct?
+86	${N} calculated the number of times the event does not happen.
+87	${A} ${x} ${n1} times, ${ev} ${f1} times. ${B} ${x} ${n2} times, ${ev} ${f2} times. (a) Calculate the experimental probability of ${ev} for each pupil. (b) Whose result is closer to the theoretical probability, ${th}? Give a reason.
+88	(a) ${A}: ${p1}, ${B}: ${p2} (b) ${B}, because the number of trials is larger
+89	Two pupils ${x} several times. ${A} makes ${n1} trials, ${ev} ${f1} times, while ${B} makes ${n2} trials, ${ev} ${f2} times. Whose experimental probability is closer to the theoretical probability, ${th}? Explain.
+90	${B}, because the larger the number of trials, the closer the experimental probability is to the theoretical probability
+91	${A} ${x} ${n1} times, ${ev} ${f1} times, while ${B} ${x} ${n2} times, ${ev} ${f2} times. ${A} says the number of trials does not affect the experimental probability. Is ${A} correct? Use the results of both pupils to support your answer.
+92	Not correct. The experimental probability of ${B} (${p2}) is closer to ${th} than ${A} (${p1}) because the number of trials is larger
+93	State whether the following statement is true or false: "${s}"
+94	True
+95	False
+96	True or false? ${s}
+97	${N} says, "${s}" Is ${N} correct?
+98	Yes, ${N} is correct
+99	No, ${N} is not correct
+100	A four-colour spinner is spun several times and the results are recorded in the table below. (a) Calculate the experimental probability that the pointer stops at the colour ${sp.c}. (b) If the spinner is spun ${sp.N} more times, estimate the number of times the pointer stops at the colour ${sp.c}.
+101	(a) ${sp.p} (b) ${sp.E} times
+102	Total trials = ${sp.f.join(' + ')} = ${sp.n}
+103	(a) Experimental probability = ${pbEq(sp.k, sp.n)}
+104	(b) Expected frequency = ${sp.p} × ${sp.N} = ${sp.E}
+105	${dd.A} throws a dice ${dd.n} times and records the results in the table below. (a) Calculate the experimental probability of getting a prime number. (b) The theoretical probability of getting a prime number is ${fr(1, 2)}. What should ${dd.A} do so that the experimental probability is closer to ${fr(1, 2)}?
+106	(a) ${dd.p} (b) Increase the number of trials, that is throw the dice more times
+107	Prime numbers: 2, 3 and 5. Frequency = ${dd.f[1]} + ${dd.f[2]} + ${dd.f[4]} = ${dd.k}
+108	(a) Experimental probability = ${pbEq(dd.k, dd.n)}
+109	(b) The larger the number of trials, the closer the experimental probability is to the theoretical probability.
+110	A factory tests ${mt.s} light bulbs chosen at random and finds ${mt.d} defective. (a) Calculate the experimental probability that a light bulb is defective. (b) The factory produces ${mt.B} light bulbs a month. Estimate the number of light bulbs that are not defective.
+111	(a) ${mt.p} (b) ${mt.ok}
+112	(a) Experimental probability = ${pbEq(mt.d, mt.s)}
+113	(b) Estimated defective bulbs = ${mt.p} × ${mt.B} = ${mt.bad}
+114	Bulbs not defective = ${mt.B} − ${mt.bad} = ${mt.ok}
+115	Based on past training, the experimental probability of ${ar.A} hitting the target in archery is ${ar.pd}. In a competition, ${ar.A} shoots ${ar.N} times. (a) Estimate the number of times the shot hits the target. (b) Estimate the number of times the shot misses.
+116	(a) ${ar.hit} times (b) ${ar.miss} times
+117	A number is chosen at random from S = ${Ss}. A is the event of getting ${ev}. List all the elements of A and state n(A).
+118	Given the sample space S = ${Ss}. Write the event A, that is getting ${ev}, in set notation.
+119	A card is chosen at random from cards numbered ${a} to ${b}. Event A is getting ${ev}. List the elements of A.
+120	S = ${Ss} and A is the event of getting ${ev}. ${N} writes A = ${wrong}. Is ${N} correct?
+121	A fair dice is thrown. Find the probability of getting ${ev}.
+122	A dice is thrown once. Calculate P(A), where A is the event of getting ${ev}.
+123	${N} throws a fair dice. What is the probability of getting ${ev}?
+124	A dice is thrown. ${N} says the probability of getting ${ev} is ${pbFr(nA, 6 - nA)}. Is ${N} correct?
+125	The denominator must be the number of all outcomes, n(S) = 6, not ${6 - nA}.
+126	A box contains ${L} cards numbered ${a} to ${b}. A card is chosen at random. Find the probability that the card chosen is ${ev}.
+127	Cards numbered ${a}, ${a + 1}, ${a + 2}, …, ${b} are put into a box. A card is drawn at random. Calculate the probability of getting ${ev}.
+128	A number is chosen at random from S = ${Ss}. Find P(A) if A is the event of getting ${ev}.
+129	${N} chooses a number at random from ${a} to ${b}. What is the probability that the number chosen is ${ev}?
+130	Each letter of the word "${w}" is written on a card. The cards are put into a box and a card is chosen at random. Find the probability of getting ${ev}.
+131	The diagram below shows ${n} letter cards. A card is chosen at random. Calculate the probability that the card is ${ev}.
+132	${N} arranges the letter cards that form the word "${w}". A card is taken at random. What is the probability of getting ${ev}?
+133	The letter cards of the word "${w}" are put into a box. A card is chosen at random. ${N} says the probability of getting ${ev} is ${claim}. Is ${N} correct?
+134	Every card is counted, including repeated letters. So n(S) = ${n}.
+135	${x} State the probability of ${ev}. Is the event impossible, certain or possible?
+136	${x} Determine whether the event of ${ev} is impossible, certain or possible, and state its probability.
+137	${x} ${N} says the probability of ${ev} is ${claim}. Is ${N} correct?
+138	Probability = n(A) ÷ n(S).
+139	The diagram below shows a spinner divided into ${n} equal sectors. The spinner is spun once. Find the probability that the pointer stops at ${ev}.
+140	The spinner in the diagram below is spun once. Calculate the probability that the pointer points to ${ev}.
+141	${N} spins the spinner in the diagram below once. What is the probability that the pointer stops at ${ev}?
+142	${x} Predict the ${ask}.
+143	${x} ${N} predicts the ${ask} is ${wrong}. Is ${N} correct?
+144	Expected frequency = P(A) × number of trials.
+145	${x} Calculate the expected frequency of the event ${evd}.
+146	Complete: Expected frequency = P(A) × number of trials = ${p} × ${N} = ___
+147	Two coins are tossed at the same time. H represents heads and T represents tails. (a) List the sample space, S. (b) Find the probability of getting ${c2.ev}.
+148	(b) Outcomes that fulfil the condition: ${c2.L}, n = ${c2.k}
+149	A coin and a dice are tossed at the same time. H represents heads and T represents tails. (a) State the number of possible outcomes, n(S). (b) List the outcomes of the event of getting ${cd.ev}. (c) Find the probability of getting ${cd.ev}.
+151	(a) A = ${kd.As} (b) ${kd.p} (c) ${kd.E} times
+152	A fair dice is thrown. A is the event of getting ${dd.e1} and B is the event of getting ${dd.e2}. (a) Find P(A) and P(B). (b) Which event is more likely to happen?
+153	(a) P(A) = ${dd.p1}, P(B) = ${dd.p2} (b) Event ${dd.W}
+154	Compare: ${fr(dd.k1, 6)} and ${fr(dd.k2, 6)}. Event ${dd.W} has the greater probability.
+155	Given P(A) = ${pa}. Find P(A′).
+156	The probability that ${ev} is ${pa}. Calculate the probability that ${evc}.
+157	A is the event that ${ev}, where P(A) = ${pa}. State P(A′).
+158	Given P(A) = ${pa}. ${N} says P(A′) = ${ans}. Is ${N} correct?
+159	Given P(A) = ${pa}. ${N} says P(A′) is also ${pa} because A′ is the complement of A. Is ${N} correct?
+160	P(A′) = 1 − P(A), not the same as P(A).
+161	Complete: P(A′) = 1 − P(A) = 1 − ${pa} = ___
+162	The chance that ${ev} is ${pa}. What is the chance that ${evc}?
+163	The Venn diagram below shows the sample space S and the event A. List all the elements of the complement of the event, A′.
+164	Given the sample space S = ${Ss} and the event A = ${As}. Write A′ in set notation.
+165	Based on the Venn diagram below, state A′ and n(A′).
+166	Given S = ${Ss} and A = ${As}. ${N} writes A′ = ${wrong}. Is ${N} correct?
+167	${miss} is not an element of A, so ${miss} is an element of A′.
+168	${x} A is the event of getting ${ev}. Describe the complement of the event, A′ in words and list its elements.
+169	${x} Event A is getting ${ev}. State the event A′ in words and in set notation.
+170	${x} If A is the event of getting ${ev}, what is the event A′?
+171	${x} ${pk} Find the probability that ${en}.
+172	${x} ${pk} By using the concept of the complement of an event, calculate the probability that ${en}.
+173	${x} ${pk} A is the event that ${ev}. Find P(A) and P(A′).
+174	${x} ${pk} ${N} says the probability that ${en} is ${pA}. Is ${N} correct?
+175	${pA} is the probability that ${ev}. The probability that ${en} = 1 − ${pA}.
+176	The Venn diagram below shows the sample space S and the event A. An element is chosen at random from S. Find P(A′).
+177	Based on the Venn diagram below, calculate P(A) and P(A′). Then, show that P(A) + P(A′) = 1.
+178	The shaded region in the Venn diagram below represents the event A′. An element is chosen at random from S. Find the probability that the element is in the shaded region.
+179	In ${c.S(t)}, the probability that ${c.not} is ${pc}. Calculate the ${c.ask}.
+180	The probability that ${c.not} is ${pc}. If there are ${t} ${c.noun} altogether, what is the ${c.ask}?
+181	Given n(S) = ${t} and P(A′) = ${pc}. Find n(A).
+182	In ${c.S(t)}, the probability that ${c.not} is ${pc}. ${N} says the ${c.ask} is ${wrong}. Is ${N} correct?
+183	${wrong} is the number that are not ${c.yes}.
+184	Given the sample space S = ${v.Ss} and A is the event of getting ${v.ev}. (a) List the elements of A′. (b) State n(A′). (c) Find P(A′).
+185	The probability that a pupil chosen at random from a school is not a prefect is ${pw.pc}. The school has ${pw.k} prefects. (a) Find the total number of pupils in the school. (b) How many pupils are not prefects?
+186	(a) ${pw.t} pupils (b) ${pw.t - pw.k} pupils
+187	P(prefect) = 1 − ${pw.pc} = ${pw.pa}
+188	(a) Total pupils = ${pw.k} ÷ ${pw.pa} = ${pw.t}
+189	A bag contains only red marbles and blue marbles. The probability of taking a marble that is not red is ${bg.pc}. If there are ${bg.r} red marbles, find the number of blue marbles.
+190	${bg.b}
+191	P(not red) = P(blue) = ${bg.pc}, so P(red) = 1 − ${bg.pc} = ${bg.pa}
+192	Total marbles = ${bg.r} ÷ ${bg.pa} = ${bg.t}
+193	Blue marbles = ${bg.t} − ${bg.r} = ${bg.b}
+194	In a survey of ${tj.t} people, the probability that a person chosen at random does not like football is ${tj.pd}. (a) How many people like football? (b) Then, ${tj.add} more people who like football join the survey. Find the new probability that a person chosen at random does not like football.
+195	(a) ${tj.yes} people (b) ${tj.pn}
+196	Do not like = ${tj.pd} × ${tj.t} = ${tj.no}
+197	(a) Like = ${tj.t} − ${tj.no} = ${tj.yes}
+198	(b) New total = ${tj.t} + ${tj.add} = ${tj.t + tj.add}
+199	P(do not like) = ${pbEq(tj.no, tj.t + tj.add)}
+200	A bag contains ${desc}. A marble is taken at random from the bag. Find the probability that the marble is ${c}.
+201	The diagram below shows the marbles in a jar. A marble is chosen at random. Calculate the probability of getting a ${c} marble.
+202	${N} takes a marble at random from a box containing ${desc}. What is the probability that she gets a ${c} marble?
+203	A bag contains ${desc}. A marble is taken at random. ${N} says the probability of getting a ${c} marble is ${pbFr(nc, t - nc)}. Is ${N} correct?
+204	The denominator must be the total number of marbles, which is ${t}.
+205	In a Sports Day lucky draw, ${T} tickets were sold. ${N} bought ${k} tickets. One ticket is drawn at random for the main prize. Find the probability that ${N} wins the main prize.
+206	A total of ${T} lucky draw tickets were sold during Canteen Day. ${N} bought ${k} tickets. If one ticket is drawn, what is the probability that ${N} wins?
+207	In a lucky draw, ${k} of the ${T} tickets belong to ${N}. Calculate the probability that the ticket drawn does not belong to ${N}.
+208	P(belongs to ${N}) = ${pbEq(k, T)}
+209	P(does not belong to ${N}) = 1 − ${pbFr(k, T)} = ${pbFr(T - k, T)}
+210	The names of ${T} quiz participants are put into a box for a prize draw. ${k} of them are Form 2 pupils. One name is drawn at random. Find the probability that the name drawn is a Form 2 pupil.
+211	Find the probability of ${ev}.
+212	What is the probability of ${ev}? Give the answer as a fraction in its simplest form.
+213	Calculate P(A), where A is the event of ${ev}.
+214	A bag contains ${r} red marbles and some blue marbles. The probability of taking a red marble at random is ${p}. Find the number of blue marbles in the bag.
+215	${b}
+216	P(red) = number of red marbles ÷ total marbles
+217	Total marbles = ${r} ÷ ${p} = ${t}
+218	Blue marbles = ${t} − ${r} = ${b}
+219	A box contains ${r} red pens and a number of blue pens. If the probability of choosing a red pen at random is ${p}, how many blue pens are there?
+220	${b}
+221	P(red) = number of red pens ÷ total pens
+222	Total pens = ${r} ÷ ${p} = ${t}
+223	Blue pens = ${t} − ${r} = ${b}
+224	In a jar, there are ${r} orange-flavoured sweets and the rest are grape-flavoured. The probability of taking an orange-flavoured sweet at random is ${p}. Calculate the total number of sweets in the jar.
+225	${t}
+226	Probability = number of orange sweets ÷ total sweets
+227	Total = ${r} ÷ ${p} = ${t}
+228	${N} has ${r} green cards and some yellow cards. The probability of drawing a green card at random is ${p}. How many yellow cards does ${N} have?
+229	${b}
+230	P(green) = number of green cards ÷ total cards
+231	Total cards = ${r} ÷ ${p} = ${t}
+232	Yellow cards = ${t} − ${r} = ${b}
+233	A bag contains ${r} red marbles and ${b} blue marbles. ${k} more red marbles are put into the bag. Find the probability of taking a red marble now.
+234	Red marbles = ${r} + ${k} = ${r + k}
+235	Total marbles = ${r} + ${b} + ${k} = ${r + b + k}
+236	P(red) = ${pbEq(r + k, r + b + k)}
+237	A box contains ${r} red balls and ${b} blue balls. ${N} removes ${k2} blue balls from the box. A ball is then chosen at random. Calculate the probability that the ball is blue.
+238	Blue balls = ${b} − ${k2} = ${b - k2}
+239	Total balls = ${r} + ${b} − ${k2} = ${r + b - k2}
+240	P(blue) = ${pbEq(b - k2, r + b - k2)}
+241	A bag contains ${r} red marbles and ${b} blue marbles. How many blue marbles need to be added so that the probability of taking a red marble becomes ${pt}?
+242	${a}
+243	New total marbles = ${r} ÷ ${pt} = ${r + b + a}
+244	Blue marbles to be added = ${r + b + a} − ${r} − ${b} = ${a}
+245	The table below shows the number of members of two clubs. A member of the ${K1} is chosen at random. Find the probability that the member is a ${g}.
+246	Total members of the ${K1} = ${row1}
+247	${vcap(g)}s in the ${K1} = ${a1}
+248	Based on the table below, a pupil is chosen at random from all the members of both clubs. Calculate the probability that the pupil is a ${g}.
+249	Total of all members = ${tot}
+250	${vcap(g)}s = ${colW} = ${col}
+251	A pupil is chosen at random from all the members in the table below. What is the probability that the pupil is a member of the ${K2}?
+252	Members of the ${K2} = ${row2}
+253	A box contains ${kk.t} cards that are red and yellow only. The probability of drawing a red card at random is ${kk.p}. (a) Find the number of yellow cards. (b) ${kk.x} red cards are removed from the box. Find the probability of drawing a yellow card now.
+254	(a) ${kk.y} (b) ${pbFr(kk.y, kk.t - kk.x)}
+255	Red cards = ${kk.p} × ${kk.t} = ${kk.m}
+256	(a) Yellow cards = ${kk.t} − ${kk.m} = ${kk.y}
+257	(b) Total cards now = ${kk.t} − ${kk.x} = ${kk.t - kk.x}
+258	P(yellow) = ${pbEq(kk.y, kk.t - kk.x)}
+259	A bag contains red, blue and green marbles. The probability of taking a red marble is ${t3.pr} and the probability of taking a blue marble is ${t3.pb}. If there are ${t3.g} green marbles, find the total number of marbles in the bag.
+260	${t3.t}
+261	P(green) = 1 − ${t3.pr} − ${t3.pb} = ${t3.pg}
+262	Total marbles = ${t3.g} ÷ ${t3.pg} = ${t3.t}
+263	A jar contains ${tb.r} red marbles and ${tb.b} blue marbles. Some red marbles are added to the jar so that the probability of taking a red marble becomes ${tb.pt}. How many red marbles are added?
+264	${tb.x}
+265	Let x red marbles be added: (${tb.r} + x) ÷ (${tb.r + tb.b} + x) = ${tb.pt}
+266	${tb.q - tb.p}x = ${tb.p * (tb.r + tb.b) - tb.q * tb.r}, so x = ${tb.x}
+267	In a game, a player wins if he gets ${dg.ev} when a fair dice is thrown. ${dg.A} plays ${dg.N} times. (a) Find the probability that ${dg.A} wins in one game. (b) Estimate the number of times ${dg.A} loses.
+268	(a) ${dg.p} (b) ${dg.lose} times
+269	A = ${dg.As}, P(win) = ${pbEq(dg.k, 6)}
+270	P(lose) = 1 − ${dg.p} = ${dg.pl}
+271	(b) Number of times losing = ${dg.pl} × ${dg.N} = ${dg.lose}
+272	A coin is tossed once.
+273	A fair dice is thrown once.
+274	A spinner is divided into ${n} equal sectors labelled ${pbDan(L)}. The spinner is spun once.
+275	Each letter of the word "${w}" is written on a card. A card is chosen at random.
+276	Letter cards ${w}
+277	A box contains cards numbered ${a} to ${b}. A card is drawn at random.
+278	Number cards
+279	A bag contains ${pbDan(cs)} marbles. A marble is taken at random and its colour is recorded.
+280	A vowel is chosen at random from the alphabet.
+281	A day of the week is chosen at random.
+283	A sample space is a set of all possible outcomes of an experiment.
+284	A dice is thrown ${n} times
+285	the number 6 is obtained ${f} times
+286	getting the number 6
+287	the dice is thrown ${N} times
+288	how many times is the number 6 expected to be obtained
+289	A coin is tossed ${n} times
+290	heads is obtained ${f} times
+291	getting heads
+292	the coin is tossed ${N} times
+293	how many times are heads expected to be obtained
+294	A basketball player makes ${n} throws
+295	${f} throws go into the net
+296	a throw going into the net
+297	the player makes ${N} throws
+298	how many throws are expected to go into the net
+299	A total of ${n} mung bean seeds are planted
+300	${f} seeds germinate
+301	a seed germinating
+302	${N} of the same seeds are planted
+303	how many seeds are expected to germinate
+304	A spinner is spun ${n} times
+305	the pointer stops at the red sector ${f} times
+306	the pointer stopping at the red sector
+307	the spinner is spun ${N} times
+308	how many times is the pointer expected to stop at the red sector
+309	A total of ${n} light bulbs are tested in a factory
+310	${f} light bulbs are found to be defective
+311	a light bulb being defective
+312	${N} light bulbs from the same factory are tested
+313	how many light bulbs are expected to be defective
+314	A football player takes ${n} penalty kicks
+315	${f} kicks score goals
+316	a penalty kick scoring a goal
+317	the player takes ${N} penalty kicks
+318	how many kicks are expected to score goals
+319	A card is drawn at random from a box and returned, ${n} times
+320	a card with an even number is drawn ${f} times
+321	drawing a card with an even number
+322	the draw is repeated ${N} times
+323	how many times is a card with an even number expected to be drawn
+325	getting the number 
+326	getting an even number
+327	getting a number greater than 4
+328	getting a prime number
+329	the experiment of throwing a dice
+330	Number
+331	Frequency
+332	Red
+333	Blue
+334	Green
+335	Yellow
+336	the experiment of spinning a four-colour spinner
+337	Colour
+338	the pointer not stopping at the colour ${L[i].toLowerCase()}
+339	the pointer stopping at the colour ${L[i].toLowerCase()}
+340	White
+341	Black
+342	Grey
+343	a survey of the colours of cars passing a junction
+344	Car colour
+345	Number
+346	a car passing the junction being ${L[i].toLowerCase()}
+347	Total trials = ${J.f.join(' + ')} = ${n}
+348	Frequency (${J.lab.join(', ')}) = ${J.idx.map(i => J.f[i]).join(' + ')} = ${kk}
+349	Frequency (${J.lab[0]}) = ${kk}
+350	Experimental probability = ${pbEq(kk, n)}
+351	Frequency table
+352	tossed a coin
+353	threw a dice
+354	Theoretical probability = ${th} ≈ ${pbNum(t)}. Difference: ${A} ≈ ${pbNum(d1)}, ${B} ≈ ${pbNum(d2)}.
+355	${B} made more trials, so the experimental probability is closer to the theoretical probability.
+356	An outcome is a possible result of an experiment.
+357	Example: the outcomes of throwing a dice are 1, 2, 3, 4, 5 or 6.
+358	A sample space is a set that contains all the possible outcomes of an experiment.
+359	The sample space is written as S in set notation.
+360	Experimental probability = number of trials ÷ frequency of the event occurring.
+361	Experimental probability = frequency of the event occurring ÷ number of trials.
+362	The larger the number of trials, the closer the experimental probability is to the theoretical probability.
+363	A large number of trials gives a more accurate estimate.
+364	The sample space for tossing a coin is {Heads}.
+365	S = {Heads, Tails}, because there are two possible outcomes.
+366	If the same experiment is repeated, the experimental probability obtained is always the same.
+367	The results of an experiment vary each time it is repeated.
+368	Throwing a dice is an example of an experiment.
+369	An experiment is a process that produces outcomes, such as throwing a dice.
+370	Experimental probability can have a value greater than 1.
+371	The frequency of an event cannot exceed the number of trials, so its value is between 0 and 1.
+372	four colours
+373	a dice
+374	${x} is also ${e.nm}, so ${x} must be included in A.
+375	${x} is not ${e.nm}, so ${x} is not an element of A.
+376	Choose the elements of S that are ${e.nm}.
+377	the number ${v}
+378	a number that is not ${v}
+380	Six faces of a dice
+382	the letter ${c}
+383	a vowel
+384	a consonant
+385	a vowel (A, E, I, O, U)
+387	n(S) = ${n} cards
+388	Number of cards with ${which} = ${nA}
+389	A dice is thrown.
+390	getting the number 7
+391	getting a number less than 7
+392	getting the number 0
+393	A bag contains only 6 red marbles. A marble is taken at random.
+394	getting a red marble
+395	getting a blue marble
+396	A number is chosen at random from S = {2, 4, 6, 8, 10}.
+397	getting an odd number
+398	A coin is tossed.
+399	A card is chosen at random from the letter cards that form the word "BALL".
+400	getting the letter Z
+401	getting the letter B
+402	A month is chosen at random from the 12 months in a year.
+403	getting a month that has 32 days
+404	getting a month that has at least 28 days
+405	A number is chosen at random from S = {3, 6, 9, 12}.
+406	getting a multiple of 3
+407	A number is chosen at random from S = {1, 3, 5, 7, 9}.
+408	getting a whole number
+409	P = 0; the event is impossible
+410	P = 1; the event is certain
+411	P = ${P}; the event is possible
+412	No outcome fulfils this event, n(A) = 0.
+413	P = 0 ÷ ${b} = 0, so the event is impossible.
+414	All the outcomes fulfil this event, n(A) = n(S).
+415	P = ${b} ÷ ${b} = 1, so the event is certain.
+416	P = ${pbEq(a, b)}, which is between 0 and 1, so the event is possible.
+417	The probability of an event is from 0 to 1, including 0 and 1.
+418	 is possible for an event A.
+419	 > 1, whereas 0 ≤ P(A) ≤ 1.
+420	The probability of an event that will certainly happen is 1.
+421	n(A) = n(S), so P(A) = 1.
+422	The probability of an event that is impossible is 1.
+423	An event that is impossible has a probability of 0.
+424	P(A) = n(A) ÷ n(S), provided that all the outcomes are equally likely.
+425	This is the formula for theoretical probability.
+426	The probability of getting heads when a fair coin is tossed is 
+427	S = {Heads, Tails}, so P(heads) = 
+428	The probability of getting the number 3 when a fair dice is thrown is 
+429	Only one of the six outcomes, so P = 
+430	The probability of an event can be negative if the event rarely happens.
+431	Probability is never negative; its value is between 0 and 1.
+433	Spinner with ${n} numbered sectors
+434	the ${cs[i]} or ${cs[j]} sector
+435	the ${cs[i]} sector
+436	n(S) = ${n} sectors
+437	Number of ${ev} = ${two ? `${cnt[i]} + ${cnt[j]} = ` : ''}${kk}
+438	Spinner with ${n} sectors: ${cs.map((c, m) => `${cnt[m]} ${c}`).join(', ')}
+439	A spinner with ${n} equal sectors is shown in the diagram below. The spinner is spun ${N} times.
+440	number of times the pointer stops at the ${sp.cs[i]} sector
+441	the pointer stopping at the ${sp.cs[i]} sector
+442	A fair dice is thrown ${N} times.
+443	number of times getting ${e.nm}
+444	getting ${e.nm}
+445	A bag contains ${pbDan(parts.map(([c, m]) => `${m} ${c} marbles`))}. A marble is taken at random, its colour is recorded and the marble is put back. This process is repeated ${N} times.
+446	number of times a ${cs[i]} marble is taken
+447	taking a ${cs[i]} marble
+448	A fair coin is tossed ${N} times.
+449	number of times getting ${side}
+450	getting ${side}
+451	${ans} times
+452	Expected frequency = P(A) × number of trials
+453	at least one head
+454	two tails
+455	one head and one tail
+456	two identical faces
+457	heads and an even number
+458	tails and a prime number
+459	heads and a number greater than 4
+460	tails and the number 6
+461	heads and a multiple of 3
+462	tails and an odd number
+463	it rains tomorrow
+464	it does not rain tomorrow
+465	Amir passes the driving test
+466	Amir does not pass the driving test
+467	the school netball team wins the final
+468	the team does not win the final
+469	the school bus arrives late on a certain day
+470	the school bus does not arrive late on that day
+471	a pupil chosen at random wears spectacles
+472	the pupil does not wear spectacles
+473	an egg chosen at random is cracked
+474	the egg is not cracked
+475	the traffic light is red when a car arrives at the junction
+476	the traffic light is not red when the car arrives
+477	Siti answers the quiz question correctly
+478	Siti does not answer the quiz question correctly
+479	a letter from the word "${w}"
+480	A′ is the set of all the elements of S that are not elements of A.
+481	A′ is the event of getting ${e.cn}; A′ = ${Cs}
+482	A number is chosen at random from S = ${Ss}.
+484	A′ = elements of S that are not elements of A = ${Cs}
+485	In words: A′ is the event of getting ${e.cn}.
+486	A and A′ together cover all the outcomes in S.
+487	If P(A) = 0.3, then P(A′) = 0.3.
+488	A′ contains all the elements in S that are not elements of A.
+489	That is the definition of the complement of an event.
+490	If A is the event of getting an even number when a dice is thrown, then A′ is the event of getting an odd number.
+491	A = {2, 4, 6}, so A′ = {1, 3, 5}, which are odd numbers.
+492	Every element of S is either in A or in A′.
+493	The complement of the event ‘it rains’ is ‘hot weather’.
+494	The complement of ‘it rains’ is ‘it does not rain’.
+495	P(A′) can have a value greater than 1.
+496	P(A′) = 1 − P(A) and 0 ≤ P(A) ≤ 1, so 0 ≤ P(A′) ≤ 1.
+497	If P(A) = 1, then P(A′) = 0.
+498	A bag contains ${pbDan(parts.map(([c, m]) => `${m} ${c} marbles`))}.
+499	A marble is chosen at random.
+500	the marble chosen is ${cs[i]}
+501	the marble chosen is not ${cs[i]}
+502	A class has ${t} pupils. ${b} of them wear spectacles.
+503	A pupil is chosen at random.
+504	the pupil wears spectacles
+505	A pencil case contains ${a} blue pens, ${b} black pens and ${c} red pens.
+506	A pen is taken at random.
+507	the pen is black
+508	the pen is not black
+509	A basket contains ${a} apples, ${b} oranges and ${c} pears.
+510	A fruit is taken at random.
+511	the fruit is an orange
+512	the fruit is not an orange
+513	A tray contains ${t} eggs. ${k} of them are cracked.
+514	An egg is chosen at random.
+515	the egg is cracked
+517	A is the event that ${c.ev}.
+518	a class that has ${t} pupils
+519	a pupil chosen at random is not a member of the Scouts Club
+520	number of members of the Scouts Club in the class
+521	pupils
+522	members of the Scouts Club
+523	a tray containing ${t} eggs
+524	an egg chosen at random is not cracked
+525	number of cracked eggs
+526	eggs
+527	cracked eggs
+528	a tin containing ${t} biscuits
+529	a biscuit chosen at random is not chocolate-flavoured
+530	number of chocolate-flavoured biscuits
+531	biscuits
+532	chocolate-flavoured biscuits
+533	a reading corner that has ${t} books
+534	a book chosen at random is not a storybook
+535	number of storybooks
+536	books
+537	storybooks
+539	${m} ${c} marbles
+540	${B.parts[i][0]} or ${B.parts[j][0]}
+541	Total marbles, n(S) = ${B.parts.map(p => p[1]).join(' + ')} = ${B.t}
+542	Number of ${c} marbles = ${two ? `${B.parts[i][1]} + ${B.parts[j][1]} = ` : ''}${nc}
+543	A class has ${t} pupils. ${b} of them are boys.
+544	A pupil is chosen at random to be the class monitor.
+545	a girl being chosen
+546	Girls = ${t} − ${b} = ${t - b}
+547	getting a month that has 31 days
+548	getting a month that starts with the letter J
+549	getting a month that starts with the letter M
+550	getting a month whose name ends with the letter "y"
+551	getting a month that starts with the letter A
+552	getting a day that starts with the letter S
+553	getting a day that starts with the letter T
+554	getting a day whose name has six letters
+555	getting a day that starts with the letter W
+556	A purse contains ${a} 10 sen coins, ${b} 20 sen coins and ${c} 50 sen coins.
+557	A coin is taken out at random.
+558	getting a coin worth more than 10 sen
+559	getting a 20 sen coin
+560	20 sen and 50 sen coins = ${b} + ${c} = ${b + c}
+561	20 sen coins = ${b}
+562	In a refrigerator there are ${a} cans of orange drink, ${b} cans of soda and ${c} boxes of milk.
+563	A drink container is taken at random.
+564	getting a canned drink
+565	Canned drinks = ${a} + ${b} = ${a + b}
+566	In a school bus there are ${t} pupils. ${k} of them are Form 2 pupils.
+567	the pupil chosen not being a Form 2 pupil
+568	Not Form 2 pupils = ${t} − ${k} = ${t - k}
+570	Science Club
+571	Mathematics Club
+572	Chess Club
+573	Robotics Club
+574	Art Club
+575	Music Club
+576	Language Club
+577	Computer Club
+578	Boys
+579	Girls
+580	Table of the number of club members
+581	a number greater than 4
+582	the number 6
+583	a factor of 6
+587	${v} times
+588	${d.c} and ${d.e}. What is the experimental probability of ${d.en}?
+589	${e.desc} What is the sample space, S?
+590	The experimental probability of ${d.en} is ${pbFr(d.f, d.n)}. If ${d.X[3](N)}, ${d.X[4]}?
+591	A fair dice is thrown. What is the probability of getting ${e.nm}?
+592	A spinner with ${n} equal sectors is spun once. What is the probability that the pointer stops at the ${sp.cs[i]} sector?
+593	Which of the following is <b>NOT</b> a probability value?
+594	${x} What is the probability that ${ev}?
+595	Given P(A) = ${fr(p, q)}. What is P(A′)?
+596	The probability that ${ev} is ${f(h)}. What is the probability that ${evc}?
+597	Based on the Venn diagram, what is A′?
+598	A marble is taken at random from this jar. What is the probability of getting a ${B.parts[i][0]} marble?
+599	${T} lucky draw tickets are sold. ${N} buys ${k} tickets. What is the probability that ${N} wins the main prize?
+600	A bag contains ${r0} red marbles and some blue marbles. P(red) = ${fr(p, q)}. How many blue marbles are there?
+601	${v}
+602	Experimental probability
+603	Theoretical probability
+604	Complement of an event
+605	Problem solving
+150	A box contains ${kd.L} cards numbered ${kd.a} to ${kd.b}. A card is drawn at random. A is the event of getting ${kd.ev}. (a) List the elements of A. (b) Find P(A). (c) If the draw is carried out ${kd.N} times and the card is returned each time, predict the number of times event A happens.

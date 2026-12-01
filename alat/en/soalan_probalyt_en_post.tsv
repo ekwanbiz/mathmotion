@@ -1,0 +1,8 @@
+'merah'	'red'
+'biru'	'blue'
+'hijau'	'green'
+'kuning'	'yellow'
+'ungu'	'purple'
+'oren'	'orange'
+(\['heads and [^']*', )'G'	\1'H'
+(\['tails and [^']*', )'A'	\1'T'

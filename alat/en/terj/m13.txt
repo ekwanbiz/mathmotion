@@ -1,0 +1,39 @@
+beg-guli:0	>Bag of Marbles · Chapter 13<
+beg-guli:3	>🎯 Draw 1 marble<
+beg-guli:5	="Bag of marbles"
+beg-guli:6	="Reset"
+beg-guli:8	'Red'
+beg-guli:9	'Blue'
+beg-guli:10	'Yellow'
+beg-guli:11	'Green'
+beg-guli:13	'Empty bag — add marbles'
+beg-guli:14	`<div class="f2">n(S) = total marbles = <b>${N}</b> · A = <b style="color:${C[sel][1]}">${nm.toLowerCase()}</b> marble, n(A) = <b>${a}</b></div><div class="f">P(${nm.toLowerCase()}) = n(A) ÷ n(S) = ${a} ÷ ${N||'?'} = <b>${N?frac(a,N):'?'}</b></div>${draws?`<div class="f2">Draws: ${hits} ${nm.toLowerCase()} out of ${draws} → experimental ≈ <b>${(hits/draws).toFixed(2)}</b> (theoretical ≈ ${N?(a/N).toFixed(2):'-'})</div>`:'<div class="tip">Tap a colour to choose event A. The marble is drawn and then put back.</div>'}`
+lambung-gulung:0	>Toss & Roll · Chapter 13<
+lambung-gulung:3	>Tap a bar to choose event A.<
+lambung-gulung:5	="Experiment"
+lambung-gulung:6	="Reset"
+lambung-gulung:8	'🪙 Coin'
+lambung-gulung:9	'Heads'
+lambung-gulung:10	'Tails'
+lambung-gulung:11	'🎲 Dice'
+lambung-gulung:12	'🎡 Wheel'
+lambung-gulung:13	'Red'
+lambung-gulung:14	'Blue'
+lambung-gulung:15	'Yellow'
+lambung-gulung:16	'Green'
+lambung-gulung:17	'Result: '
+lambung-gulung:18	'theoretical '
+lambung-gulung:20	`<div class="f2">A = getting <b class="c2">${o.o[sel]}</b> · Number of trials, n = <b>${n}</b></div><div class="f">Experimental P(A) = ${f} ÷ ${n||'n'} = <b>${n?frac(f,n):'?'}</b>${n?` <small>(≈ ${pe.toFixed(2)})</small>`:''}</div><div class="f2">Theoretical P(A) = <b class="c2">${frac(1,k)}</b> <small>(≈ ${(1/k).toFixed(2)})</small></div><div class="tip">${n<30?'Do more trials…':diff<.03?'✓ Many trials → the experimental value is close to the theoretical value!':'Keep going — the more trials, the closer to the theoretical value.'}</div>`
+pelengkap:0	>Complement · Chapter 13<
+pelengkap:3	>Set S<
+pelengkap:4	>Tap a number to add it to or remove it from A.<
+pelengkap:6	="Number set"
+pelengkap:8	'Even'
+pelengkap:9	'Multiple of 3'
+pelengkap:10	'Prime'
+pelengkap:11	'More than 7'
+pelengkap:13	'less likely'
+pelengkap:14	'equally likely'
+pelengkap:15	'more likely'
+pelengkap:16	`<div class="f2"><span class="c1">A = ${lst(A)}</span> · n(A) = ${a}</div><div class="f2"><span class="c2">A′ = ${lst(Ac)}</span> · n(A′) = ${N-a}</div><div class="f">P(A′) = 1 − P(A) = 1 − ${frac(a,N)} = <b>${frac(N-a,N)}</b></div><div class="tip">P(A) + P(A′) = 1 · A is ${lvl(a/N)} to happen.</div>`
+pelengkap:+1	p===0?'mustahil':p===1?'pasti'	p===0?'impossible':p===1?'certain'

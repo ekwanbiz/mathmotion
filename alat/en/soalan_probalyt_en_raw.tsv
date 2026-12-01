@@ -1,0 +1,19 @@
+  r => { const E = r.p([['mendapat bulan yang mempunyai 31 hari', ['Januari', 'Mac', 'Mei', 'Julai', 'Ogos', 'Oktober', 'Disember']], ['mendapat bulan yang bermula dengan huruf J', ['Januari', 'Jun', 'Julai']], ['mendapat bulan yang bermula dengan huruf M', ['Mac', 'Mei']], ['mendapat bulan yang namanya berakhir dengan huruf "i"', ['Januari', 'Februari', 'Mei', 'Julai']], ['mendapat bulan yang bermula dengan huruf O', ['Ogos', 'Oktober']]]); return { x: 'Satu bulan dipilih secara rawak daripada 12 bulan dalam setahun.', pk: '', ev: E[0], nA: E[1].length, t: 12, w0: `A = ${pbSet(E[1])}` }; },	  r => { const E = r.p([['getting a month that has 31 days', ['January', 'March', 'May', 'July', 'August', 'October', 'December']], ['getting a month that starts with the letter J', ['January', 'June', 'July']], ['getting a month that starts with the letter M', ['March', 'May']], ['getting a month whose name ends with the letter "y"', ['January', 'February', 'May', 'July']], ['getting a month that starts with the letter A', ['April', 'August']]]); return { x: 'A month is chosen at random from the 12 months in a year.', pk: '', ev: E[0], nA: E[1].length, t: 12, w0: `A = ${pbSet(E[1])}` }; },
+  r => { const E = r.p([['mendapat hari yang bermula dengan huruf S', ['Selasa', 'Sabtu']], ['mendapat hari yang namanya mempunyai empat huruf', ['Rabu', 'Ahad']], ['mendapat hari yang namanya mempunyai enam huruf', ['Selasa', 'Khamis', 'Jumaat']], ['mendapat hari yang bermula dengan huruf J', ['Jumaat']]]); return { x: 'Satu hari dalam seminggu dipilih secara rawak.', pk: '', ev: E[0], nA: E[1].length, t: 7, w0: `A = ${pbSet(E[1])}` }; },	  r => { const E = r.p([['getting a day that starts with the letter S', ['Saturday', 'Sunday']], ['getting a day that starts with the letter T', ['Tuesday', 'Thursday']], ['getting a day whose name has six letters', ['Monday', 'Friday', 'Sunday']], ['getting a day that starts with the letter W', ['Wednesday']]]); return { x: 'A day of the week is chosen at random.', pk: '', ev: E[0], nA: E[1].length, t: 7, w0: `A = ${pbSet(E[1])}` }; },
+const PBCOL = { merah: 'rd', biru: 'tr', hijau: 'gr', kuning: 'am', ungu: 'pu', oren: 'pa' };	const PBCOL = { red: 'rd', blue: 'tr', green: 'gr', yellow: 'am', purple: 'pu', orange: 'pa' };
+const PBWRD = ['MATEMATIK', 'MALAYSIA', 'PUTRAJAYA', 'KELANTAN', 'TERENGGANU', 'PAHANG', 'MERDEKA', 'SARAWAK', 'JOHOR', 'MELAKA', 'SABAH', 'KEBARANGKALIAN'];	const PBWRD = ['MATHEMATICS', 'MALAYSIA', 'PUTRAJAYA', 'KELANTAN', 'TERENGGANU', 'PAHANG', 'MERDEKA', 'SARAWAK', 'JOHOR', 'MELAKA', 'SABAH', 'PROBABILITY'];
+const PBWDU = ['BUKIT', 'KOMPUTER', 'PINTU', 'TIMUR', 'PUTIH', 'TELUK', 'BIRU']	const PBWDU = ['COMPUTER', 'WHITE', 'BLUE', 'NORTH', 'TIGER', 'PENCIL', 'BRUNEI']
+side = r.p(['gambar', 'angka'])	side = r.p(['heads', 'tails'])
+g = ['lelaki', 'perempuan'][gi]	g = ['boy', 'girl'][gi]
+o.q.includes('berlorek')	o.q.includes('shaded')
+o.q.includes('tunjukkan')	o.q.includes('show that')
+u: 'orang' }	u: 'pupils' }
+u: 'biji' }	u: 'eggs' }
+u: 'keping' }	u: 'biscuits' }
+u: 'buah' }	u: 'books' }
+S = {(G, G), (G, A), (A, G), (A, A)}	S = {(H, H), (H, T), (T, H), (T, T)}
+S = {(G, 1), (G, 2), …, (G, 6), (A, 1), …, (A, 6)}	S = {(H, 1), (H, 2), …, (H, 6), (T, 1), …, (T, 6)}
+['(G, G)', '(G, A)', '(A, G)']	['(H, H)', '(H, T)', '(T, H)']
+['(A, A)']]	['(T, T)']]
+['(G, A)', '(A, G)']	['(H, T)', '(T, H)']
+['(G, G)', '(A, A)']	['(H, H)', '(T, T)']

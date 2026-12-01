@@ -1,0 +1,17 @@
+Kebarangkalian Mudah	Simple Probability
+Lambung.	Toss.
+Cabut.	Draw.
+Ramal!	Predict!
+Ada soalan <b>pilih jawapan</b> tentang kebarangkalian eksperimen, ruang sampel, P(A) = n(A) ÷ n(S) dan peristiwa pelengkap.	There are <b>multiple-choice</b> questions on experimental probability, sample spaces, P(A) = n(A) ÷ n(S) and the complement of an event.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Eksperimen, kesudahan, ruang sampel dan kebarangkalian eksperimen	Experiments, outcomes, sample spaces and experimental probability
+Kesudahan sama boleh jadi, P(A) = n(A) ÷ n(S), julat 0 hingga 1 dan ramalan	Equally likely outcomes, P(A) = n(A) ÷ n(S), the range 0 to 1 and predictions
+Peristiwa pelengkap A′ dan P(A′) = 1 − P(A)	The complement of an event A′ and P(A′) = 1 − P(A)
+Masalah harian: dadu, syiling, kad, guli dan cabutan bertuah	Daily problems: dice, coins, cards, marbles and lucky draws
+Eksperimen	Experiments
+Kebarangkalian Teori	Theoretical Probability
+Pelengkap	Complement
+Penyelesaian Masalah	Problem Solving
+Lambung & Putar	Toss & Spin
+Beg Guli	Bag of Marbles
+Peristiwa Pelengkap	Complement of an Event

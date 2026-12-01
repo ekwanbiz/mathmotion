@@ -1,0 +1,579 @@
+Dalam satu tinjauan terhadap ${tj.t} orang, kebarangkalian seorang yang dipilih secara rawak tidak meminati bola sepak ialah ${tj.pd}. (a) Berapakah bilangan orang yang meminati bola sepak? (b) Kemudian, ${tj.add} orang lagi yang meminati bola sepak menyertai tinjauan itu. Cari kebarangkalian baharu seorang yang dipilih secara rawak tidak meminati bola sepak.	In a survey of ${tj.t} people, the probability that a person chosen at random does not like football is ${tj.pd}. (a) How many people like football? (b) Then, ${tj.add} more people who like football join the survey. Find the new probability that a person chosen at random does not like football.
+${dd.A} melambung sebiji dadu sebanyak ${dd.n} kali dan merekodkan keputusannya dalam jadual di bawah. (a) Hitung kebarangkalian eksperimen mendapat nombor perdana. (b) Kebarangkalian teori mendapat nombor perdana ialah ${fr(1, 2)}. Apakah yang perlu ${dd.A} lakukan supaya kebarangkalian eksperimennya lebih hampir kepada ${fr(1, 2)}?	${dd.A} throws a dice ${dd.n} times and records the results in the table below. (a) Calculate the experimental probability of getting a prime number. (b) The theoretical probability of getting a prime number is ${fr(1, 2)}. What should ${dd.A} do so that the experimental probability is closer to ${fr(1, 2)}?
+Sebuah kotak mengandungi ${kd.L} keping kad bernombor ${kd.a} hingga ${kd.b}. Sekeping kad dicabut secara rawak. A ialah peristiwa mendapat ${kd.ev}. (a) Senaraikan unsur A. (b) Cari P(A). (c) Jika cabutan dilakukan sebanyak ${kd.N} kali dan kad dikembalikan setiap kali, ramalkan bilangan kali peristiwa A berlaku.	A box contains ${kd.L} cards numbered ${kd.a} to ${kd.b}. A card is drawn at random. A is the event of getting ${kd.ev}. (a) List the elements of A. (b) Find P(A). (c) If the draw is carried out ${kd.N} times and the card is returned each time, predict the number of times event A happens.
+Sebuah kotak mengandungi ${kk.t} keping kad merah dan kuning sahaja. Kebarangkalian mencabut sekeping kad merah secara rawak ialah ${kk.p}. (a) Cari bilangan kad kuning. (b) ${kk.x} keping kad merah dikeluarkan daripada kotak itu. Cari kebarangkalian mencabut sekeping kad kuning sekarang.	A box contains ${kk.t} cards that are red and yellow only. The probability of drawing a red card at random is ${kk.p}. (a) Find the number of yellow cards. (b) ${kk.x} red cards are removed from the box. Find the probability of drawing a yellow card now.
+Sebuah pemutar empat warna diputar beberapa kali dan keputusannya direkodkan dalam jadual di bawah. (a) Hitung kebarangkalian eksperimen jarum berhenti pada warna ${sp.c}. (b) Jika pemutar itu diputar ${sp.N} kali lagi, anggarkan bilangan kali jarum berhenti pada warna ${sp.c}.	A four-colour spinner is spun several times and the results are recorded in the table below. (a) Calculate the experimental probability that the pointer stops at the colour ${sp.c}. (b) If the spinner is spun ${sp.N} more times, estimate the number of times the pointer stops at the colour ${sp.c}.
+Berdasarkan latihan lepas, kebarangkalian eksperimen ${ar.A} memanah tepat pada sasaran ialah ${ar.pd}. Dalam satu pertandingan, ${ar.A} memanah sebanyak ${ar.N} kali. (a) Anggarkan bilangan kali panahannya tepat pada sasaran. (b) Anggarkan bilangan kali panahannya tersasar.	Based on past training, the experimental probability of ${ar.A} hitting the target in archery is ${ar.pd}. In a competition, ${ar.A} shoots ${ar.N} times. (a) Estimate the number of times the shot hits the target. (b) Estimate the number of times the shot misses.
+${A} ${x} ${n1} kali dan ${ev} sebanyak ${f1} kali, manakala ${B} ${x} ${n2} kali dan ${ev} sebanyak ${f2} kali. ${A} berkata bilangan cubaan tidak mempengaruhi kebarangkalian eksperimen. Adakah ${A} betul? Gunakan keputusan kedua-dua murid untuk menyokong jawapan anda.	${A} ${x} ${n1} times, ${ev} ${f1} times, while ${B} ${x} ${n2} times, ${ev} ${f2} times. ${A} says the number of trials does not affect the experimental probability. Is ${A} correct? Use the results of both pupils to support your answer.
+Dua orang murid menjalankan eksperimen ${x}. ${A} membuat ${n1} cubaan dan ${ev} sebanyak ${f1} kali, manakala ${B} membuat ${n2} cubaan dan ${ev} sebanyak ${f2} kali. Kebarangkalian eksperimen siapakah lebih hampir kepada kebarangkalian teori, ${th}? Terangkan.	Two pupils ${x} several times. ${A} makes ${n1} trials, ${ev} ${f1} times, while ${B} makes ${n2} trials, ${ev} ${f2} times. Whose experimental probability is closer to the theoretical probability, ${th}? Explain.
+Sebuah kilang menguji ${mt.s} biji mentol yang dipilih secara rawak dan mendapati ${mt.d} biji rosak. (a) Hitung kebarangkalian eksperimen sebiji mentol rosak. (b) Kilang itu menghasilkan ${mt.B} biji mentol sebulan. Anggarkan bilangan mentol yang tidak rosak.	A factory tests ${mt.s} light bulbs chosen at random and finds ${mt.d} defective. (a) Calculate the experimental probability that a light bulb is defective. (b) The factory produces ${mt.B} light bulbs a month. Estimate the number of light bulbs that are not defective.
+${A} ${x} ${n1} kali dan ${ev} sebanyak ${f1} kali. ${B} ${x} ${n2} kali dan ${ev} sebanyak ${f2} kali. (a) Hitung kebarangkalian eksperimen ${ev} bagi setiap murid. (b) Keputusan siapakah lebih hampir kepada kebarangkalian teori, ${th}? Beri sebab.	${A} ${x} ${n1} times, ${ev} ${f1} times. ${B} ${x} ${n2} times, ${ev} ${f2} times. (a) Calculate the experimental probability of ${ev} for each pupil. (b) Whose result is closer to the theoretical probability, ${th}? Give a reason.
+Sekeping syiling dan sebiji dadu dilambung serentak. G mewakili gambar dan A mewakili angka. (a) Nyatakan bilangan kesudahan yang mungkin, n(S). (b) Senaraikan kesudahan bagi peristiwa mendapat ${cd.ev}. (c) Cari kebarangkalian mendapat ${cd.ev}.	A coin and a dice are tossed at the same time. H represents heads and T represents tails. (a) State the number of possible outcomes, n(S). (b) List the outcomes of the event of getting ${cd.ev}. (c) Find the probability of getting ${cd.ev}.
+Dalam satu permainan, seorang pemain menang jika mendapat ${dg.ev} apabila sebiji dadu adil dilambung. ${dg.A} bermain sebanyak ${dg.N} kali. (a) Cari kebarangkalian ${dg.A} menang dalam satu permainan. (b) Anggarkan bilangan kali ${dg.A} kalah.	In a game, a player wins if he gets ${dg.ev} when a fair dice is thrown. ${dg.A} plays ${dg.N} times. (a) Find the probability that ${dg.A} wins in one game. (b) Estimate the number of times ${dg.A} loses.
+Sebuah beg mengandungi guli merah, biru dan hijau. Kebarangkalian mengambil sebiji guli merah ialah ${t3.pr} dan kebarangkalian mengambil sebiji guli biru ialah ${t3.pb}. Jika terdapat ${t3.g} biji guli hijau, cari jumlah guli di dalam beg itu.	A bag contains red, blue and green marbles. The probability of taking a red marble is ${t3.pr} and the probability of taking a blue marble is ${t3.pb}. If there are ${t3.g} green marbles, find the total number of marbles in the bag.
+Sebuah balang mengandungi ${tb.r} biji guli merah dan ${tb.b} biji guli biru. Beberapa biji guli merah ditambah ke dalam balang itu supaya kebarangkalian mengambil sebiji guli merah menjadi ${tb.pt}. Berapakah bilangan guli merah yang ditambah?	A jar contains ${tb.r} red marbles and ${tb.b} blue marbles. Some red marbles are added to the jar so that the probability of taking a red marble becomes ${tb.pt}. How many red marbles are added?
+Kebarangkalian seorang murid yang dipilih secara rawak daripada sebuah sekolah bukan pengawas ialah ${pw.pc}. Sekolah itu mempunyai ${pw.k} orang pengawas. (a) Cari jumlah murid di sekolah itu. (b) Berapakah bilangan murid yang bukan pengawas?	The probability that a pupil chosen at random from a school is not a prefect is ${pw.pc}. The school has ${pw.k} prefects. (a) Find the total number of pupils in the school. (b) How many pupils are not prefects?
+Nama ${T} orang peserta kuiz dimasukkan ke dalam sebuah kotak untuk cabutan hadiah. ${k} orang daripadanya ialah murid Tingkatan 2. Satu nama dicabut secara rawak. Cari kebarangkalian nama yang dicabut ialah murid Tingkatan 2.	The names of ${T} quiz participants are put into a box for a prize draw. ${k} of them are Form 2 pupils. One name is drawn at random. Find the probability that the name drawn is a Form 2 pupil.
+Sebuah kotak mengandungi ${r} biji bola merah dan ${b} biji bola biru. ${N} mengeluarkan ${k2} biji bola biru daripada kotak itu. Sebiji bola kemudian dipilih secara rawak. Hitung kebarangkalian bola itu berwarna biru.	A box contains ${r} red balls and ${b} blue balls. ${N} removes ${k2} blue balls from the box. A ball is then chosen at random. Calculate the probability that the ball is blue.
+Dalam sebuah balang, terdapat ${r} biji gula-gula perisa oren dan selebihnya perisa anggur. Kebarangkalian mengambil sebiji gula-gula perisa oren secara rawak ialah ${p}. Hitung jumlah gula-gula di dalam balang itu.	In a jar, there are ${r} orange-flavoured sweets and the rest are grape-flavoured. The probability of taking an orange-flavoured sweet at random is ${p}. Calculate the total number of sweets in the jar.
+Dalam cabutan bertuah Hari Sukan, ${T} keping tiket telah dijual. ${N} membeli ${k} keping tiket. Satu tiket dicabut secara rawak untuk hadiah utama. Cari kebarangkalian ${N} memenangi hadiah utama.	In a Sports Day lucky draw, ${T} tickets were sold. ${N} bought ${k} tickets. One ticket is drawn at random for the main prize. Find the probability that ${N} wins the main prize.
+Sebuah beg mengandungi ${pbDan(parts.map(([c, m]) => `${m} biji guli ${c}`))}. Sebiji guli diambil secara rawak, warnanya dicatat dan guli itu dimasukkan semula. Proses ini diulang ${N} kali.	A bag contains ${pbDan(parts.map(([c, m]) => `${m} ${c} marbles`))}. A marble is taken at random, its colour is recorded and the marble is put back. This process is repeated ${N} times.
+Sebuah beg mengandungi guli merah dan guli biru sahaja. Kebarangkalian mengambil sebiji guli yang bukan merah ialah ${bg.pc}. Jika terdapat ${bg.r} biji guli merah, cari bilangan guli biru.	A bag contains only red marbles and blue marbles. The probability of taking a marble that is not red is ${bg.pc}. If there are ${bg.r} red marbles, find the number of blue marbles.
+Setiap huruf daripada perkataan "${w}" ditulis pada sekeping kad. Kad-kad itu dimasukkan ke dalam sebuah kotak dan sekeping kad dipilih secara rawak. Cari kebarangkalian mendapat ${ev}.	Each letter of the word "${w}" is written on a card. The cards are put into a box and a card is chosen at random. Find the probability of getting ${ev}.
+${N} mempunyai ${r} keping kad hijau dan beberapa keping kad kuning. Kebarangkalian dia mencabut sekeping kad hijau secara rawak ialah ${p}. Berapakah bilangan kad kuning yang dia ada?	${N} has ${r} green cards and some yellow cards. The probability of drawing a green card at random is ${p}. How many yellow cards does ${N} have?
+Sebuah beg mengandungi ${r} biji guli merah dan ${b} biji guli biru. Berapakah bilangan guli biru yang perlu ditambah supaya kebarangkalian mengambil sebiji guli merah menjadi ${pt}?	A bag contains ${r} red marbles and ${b} blue marbles. How many blue marbles need to be added so that the probability of taking a red marble becomes ${pt}?
+Sebuah beg mengandungi ${r} biji guli merah dan ${b} biji guli biru. ${k} biji guli merah lagi dimasukkan ke dalam beg itu. Cari kebarangkalian mengambil sebiji guli merah sekarang.	A bag contains ${r} red marbles and ${b} blue marbles. ${k} more red marbles are put into the bag. Find the probability of taking a red marble now.
+Sebiji dadu adil dilambung. A ialah peristiwa mendapat ${dd.e1} dan B ialah peristiwa mendapat ${dd.e2}. (a) Cari P(A) dan P(B). (b) Peristiwa manakah lebih berkemungkinan berlaku?	A fair dice is thrown. A is the event of getting ${dd.e1} and B is the event of getting ${dd.e2}. (a) Find P(A) and P(B). (b) Which event is more likely to happen?
+Sebuah beg mengandungi ${r} biji guli merah dan beberapa biji guli biru. Kebarangkalian mengambil sebiji guli merah secara rawak ialah ${p}. Cari bilangan guli biru dalam beg itu.	A bag contains ${r} red marbles and some blue marbles. The probability of taking a red marble at random is ${p}. Find the number of blue marbles in the bag.
+Kad huruf bagi perkataan "${w}" dimasukkan ke dalam sebuah kotak. Sekeping kad dipilih secara rawak. ${N} berkata kebarangkalian mendapat ${ev} ialah ${claim}. Adakah ${N} betul?	The letter cards of the word "${w}" are put into a box. A card is chosen at random. ${N} says the probability of getting ${ev} is ${claim}. Is ${N} correct?
+Kawasan berlorek dalam gambar rajah Venn di bawah mewakili peristiwa A′. Satu unsur dipilih secara rawak daripada S. Cari kebarangkalian unsur itu berada dalam kawasan berlorek.	The shaded region in the Venn diagram below represents the event A′. An element is chosen at random from S. Find the probability that the element is in the shaded region.
+Sebuah kotak mengandungi ${r} batang pen merah dan sejumlah pen biru. Jika kebarangkalian memilih sebatang pen merah secara rawak ialah ${p}, berapakah bilangan pen biru?	A box contains ${r} red pens and a number of blue pens. If the probability of choosing a red pen at random is ${p}, how many blue pens are there?
+Rajah di bawah menunjukkan sebuah pemutar yang dibahagikan kepada ${n} sektor sama besar. Pemutar itu diputar sekali. Cari kebarangkalian jarum berhenti pada ${ev}.	The diagram below shows a spinner divided into ${n} equal sectors. The spinner is spun once. Find the probability that the pointer stops at ${ev}.
+Sebanyak ${T} keping tiket cabutan bertuah dijual semasa Hari Kantin. ${N} membeli ${k} keping tiket. Jika satu tiket dicabut, apakah kebarangkalian ${N} menang?	A total of ${T} lucky draw tickets were sold during Canteen Day. ${N} bought ${k} tickets. If one ticket is drawn, what is the probability that ${N} wins?
+Sebuah beg mengandungi ${desc}. Sebiji guli diambil secara rawak. ${N} berkata kebarangkalian mendapat guli ${c} ialah ${pbFr(nc, t - nc)}. Adakah ${N} betul?	A bag contains ${desc}. A marble is taken at random. ${N} says the probability of getting a ${c} marble is ${pbFr(nc, t - nc)}. Is ${N} correct?
+Kad bernombor ${a}, ${a + 1}, ${a + 2}, …, ${b} dimasukkan ke dalam sebuah kotak. Sekeping kad dicabut secara rawak. Hitung kebarangkalian mendapat ${ev}.	Cards numbered ${a}, ${a + 1}, ${a + 2}, …, ${b} are put into a box. A card is drawn at random. Calculate the probability of getting ${ev}.
+Sebuah kotak mengandungi ${L} keping kad bernombor ${a} hingga ${b}. Sekeping kad dipilih secara rawak. Cari kebarangkalian kad yang dipilih ialah ${ev}.	A box contains ${L} cards numbered ${a} to ${b}. A card is chosen at random. Find the probability that the card chosen is ${ev}.
+Dua keping syiling dilambung serentak. G mewakili gambar dan A mewakili angka. (a) Senaraikan ruang sampel, S. (b) Cari kebarangkalian mendapat ${c2.ev}.	Two coins are tossed at the same time. H represents heads and T represents tails. (a) List the sample space, S. (b) Find the probability of getting ${c2.ev}.
+Berdasarkan jadual di bawah, seorang murid dipilih secara rawak daripada semua ahli kedua-dua kelab. Hitung kebarangkalian murid itu ialah murid ${g}.	Based on the table below, a pupil is chosen at random from all the members of both clubs. Calculate the probability that the pupil is a ${g}.
+Jadual di bawah menunjukkan bilangan ahli dua buah kelab. Seorang ahli ${K1} dipilih secara rawak. Cari kebarangkalian ahli itu ialah murid ${g}.	The table below shows the number of members of two clubs. A member of the ${K1} is chosen at random. Find the probability that the member is a ${g}.
+Tidak betul. Kebarangkalian eksperimen ${B} (${p2}) lebih hampir kepada ${th} berbanding ${A} (${p1}) kerana bilangan cubaannya lebih besar	Not correct. The experimental probability of ${B} (${p2}) is closer to ${th} than ${A} (${p1}) because the number of trials is larger
+Dalam satu cabutan bertuah, ${k} daripada ${T} keping tiket ialah milik ${N}. Hitung kebarangkalian tiket yang dicabut bukan milik ${N}.	In a lucky draw, ${k} of the ${T} tickets belong to ${N}. Calculate the probability that the ticket drawn does not belong to ${N}.
+${N} mengambil sebiji guli secara rawak daripada sebuah kotak yang mengandungi ${desc}. Apakah kebarangkalian dia mendapat guli ${c}?	${N} takes a marble at random from a box containing ${desc}. What is the probability that she gets a ${c} marble?
+Diberi ruang sampel S = ${v.Ss} dan A ialah peristiwa mendapat ${v.ev}. (a) Senaraikan unsur A′. (b) Nyatakan n(A′). (c) Cari P(A′).	Given the sample space S = ${v.Ss} and A is the event of getting ${v.ev}. (a) List the elements of A′. (b) State n(A′). (c) Find P(A′).
+Rajah di bawah menunjukkan guli di dalam sebuah balang. Sebiji guli dipilih secara rawak. Hitung kebarangkalian mendapat guli ${c}.	The diagram below shows the marbles in a jar. A marble is chosen at random. Calculate the probability of getting a ${c} marble.
+${N} membahagikan dengan bilangan kali peristiwa itu tidak berlaku (${n - f}). Sepatutnya bahagi dengan jumlah cubaan, iaitu ${n}.	${N} divided by the number of times the event did not happen (${n - f}). It should be divided by the total number of trials, which is ${n}.
+Satu nombor dipilih secara rawak daripada S = ${Ss}. A ialah peristiwa mendapat ${ev}. Senaraikan semua unsur A dan nyatakan n(A).	A number is chosen at random from S = ${Ss}. A is the event of getting ${ev}. List all the elements of A and state n(A).
+${N} menyusun kad huruf yang membentuk perkataan "${w}". Sekeping kad diambil secara rawak. Apakah kebarangkalian mendapat ${ev}?	${N} arranges the letter cards that form the word "${w}". A card is taken at random. What is the probability of getting ${ev}?
+Sekeping kad dipilih secara rawak daripada kad bernombor ${a} hingga ${b}. Peristiwa A ialah mendapat ${ev}. Senaraikan unsur A.	A card is chosen at random from cards numbered ${a} to ${b}. Event A is getting ${ev}. List the elements of A.
+Rajah di bawah menunjukkan ${n} keping kad huruf. Sekeping kad dipilih secara rawak. Hitung kebarangkalian kad itu ialah ${ev}.	The diagram below shows ${n} letter cards. A card is chosen at random. Calculate the probability that the card is ${ev}.
+Seorang murid dipilih secara rawak daripada semua ahli dalam jadual di bawah. Apakah kebarangkalian murid itu ialah ahli ${K2}?	A pupil is chosen at random from all the members in the table below. What is the probability that the pupil is a member of the ${K2}?
+Sebuah beg mengandungi ${r0} biji guli merah dan beberapa biji guli biru. P(merah) = ${fr(p, q)}. Berapakah bilangan guli biru?	A bag contains ${r0} red marbles and some blue marbles. P(red) = ${fr(p, q)}. How many blue marbles are there?
+Gambar rajah Venn di bawah menunjukkan ruang sampel S dan peristiwa A. Satu unsur dipilih secara rawak daripada S. Cari P(A′).	The Venn diagram below shows the sample space S and the event A. An element is chosen at random from S. Find P(A′).
+Jika A ialah peristiwa mendapat nombor genap apabila sebiji dadu dilambung, maka A′ ialah peristiwa mendapat nombor ganjil.	If A is the event of getting an even number when a dice is thrown, then A′ is the event of getting an odd number.
+Gambar rajah Venn di bawah menunjukkan ruang sampel S dan peristiwa A. Senaraikan semua unsur bagi peristiwa pelengkap A′.	The Venn diagram below shows the sample space S and the event A. List all the elements of the complement of the event, A′.
+Sebuah beg mengandungi ${desc}. Sebiji guli diambil secara rawak dari beg itu. Cari kebarangkalian guli itu berwarna ${c}.	A bag contains ${desc}. A marble is taken at random from the bag. Find the probability that the marble is ${c}.
+${T} keping tiket cabutan bertuah dijual. ${N} membeli ${k} keping. Berapakah kebarangkalian ${N} memenangi hadiah utama?	${T} lucky draw tickets are sold. ${N} buys ${k} tickets. What is the probability that ${N} wins the main prize?
+${N} memilih satu nombor secara rawak daripada ${a} hingga ${b}. Apakah kebarangkalian nombor yang dipilih ialah ${ev}?	${N} chooses a number at random from ${a} to ${b}. What is the probability that the number chosen is ${ev}?
+Pemutar dengan ${n} sektor sama besar diputar sekali. Berapakah kebarangkalian jarum berhenti pada sektor ${sp.cs[i]}?	A spinner with ${n} equal sectors is spun once. What is the probability that the pointer stops at the ${sp.cs[i]} sector?
+Jadual di bawah menunjukkan keputusan ${x}. (a) Berapakah jumlah cubaan? (b) Cari kebarangkalian eksperimen ${ev}.	The table below shows the results of ${x}. (a) What is the total number of trials? (b) Find the experimental probability of ${ev}.
+${B}, kerana semakin besar bilangan cubaan, semakin hampir kebarangkalian eksperimen kepada kebarangkalian teori	${B}, because the larger the number of trials, the closer the experimental probability is to the theoretical probability
+${x} A ialah peristiwa mendapat ${ev}. Huraikan peristiwa pelengkap, A′ dalam perkataan dan senaraikan unsurnya.	${x} A is the event of getting ${ev}. Describe the complement of the event, A′ in words and list its elements.
+Sebuah dompet mengandungi ${a} keping syiling 10 sen, ${b} keping syiling 20 sen dan ${c} keping syiling 50 sen.	A purse contains ${a} 10 sen coins, ${b} 20 sen coins and ${c} 50 sen coins.
+Sebiji dadu dilambung. ${N} berkata kebarangkalian mendapat ${ev} ialah ${pbFr(nA, 6 - nA)}. Adakah ${N} betul?	A dice is thrown. ${N} says the probability of getting ${ev} is ${pbFr(nA, 6 - nA)}. Is ${N} correct?
+Dalam ${c.S(t)}, kebarangkalian ${c.not} ialah ${pc}. ${N} berkata ${c.ask} ialah ${wrong}. Adakah ${N} betul?	In ${c.S(t)}, the probability that ${c.not} is ${pc}. ${N} says the ${c.ask} is ${wrong}. Is ${N} correct?
+Berdasarkan gambar rajah Venn di bawah, hitung P(A) dan P(A′). Seterusnya, tunjukkan bahawa P(A) + P(A′) = 1.	Based on the Venn diagram below, calculate P(A) and P(A′). Then, show that P(A) + P(A′) = 1.
+${B} membuat lebih banyak cubaan, maka kebarangkalian eksperimennya lebih hampir kepada kebarangkalian teori.	${B} made more trials, so the experimental probability is closer to the theoretical probability.
+Sebuah pemutar dengan ${n} sektor sama besar ditunjukkan dalam rajah di bawah. Pemutar itu diputar ${N} kali.	A spinner with ${n} equal sectors is shown in the diagram below. The spinner is spun ${N} times.
+${x} Tentukan sama ada peristiwa ${ev} mustahil, pasti atau mungkin berlaku, dan nyatakan kebarangkaliannya.	${x} Determine whether the event of ${ev} is impossible, certain or possible, and state its probability.
+Kebarangkalian eksperimen ${en} ialah ${p}. Jika ${tr}, ${ask}? ${N} menjawab ${wrong}. Adakah ${N} betul?	The experimental probability of ${en} is ${p}. If ${tr}, ${ask}? ${N} answers ${wrong}. Is ${N} correct?
+Sebuah pemutar dibahagikan kepada ${n} sektor sama besar berlabel ${pbDan(L)}. Pemutar itu diputar sekali.	A spinner is divided into ${n} equal sectors labelled ${pbDan(L)}. The spinner is spun once.
+Sebiji guli diambil secara rawak dari balang ini. Berapakah kebarangkalian mendapat guli ${B.parts[i][0]}?	A marble is taken at random from this jar. What is the probability of getting a ${B.parts[i][0]} marble?
+Sebuah beg mengandungi guli berwarna ${pbDan(cs)}. Sebiji guli diambil secara rawak dan warnanya dicatat.	A bag contains ${pbDan(cs)} marbles. A marble is taken at random and its colour is recorded.
+(b) Semakin besar bilangan cubaan, semakin hampir kebarangkalian eksperimen kepada kebarangkalian teori.	(b) The larger the number of trials, the closer the experimental probability is to the theoretical probability.
+Bandingkan: ${fr(dd.k1, 6)} dan ${fr(dd.k2, 6)}. Peristiwa ${dd.W} mempunyai kebarangkalian lebih besar.	Compare: ${fr(dd.k1, 6)} and ${fr(dd.k2, 6)}. Event ${dd.W} has the greater probability.
+${c} dan ${e}. ${N} berkata kebarangkalian eksperimen ${en} ialah ${pbFr(f, n - f)}. Adakah ${N} betul?	${c} and ${e}. ${N} says the experimental probability of ${en} is ${pbFr(f, n - f)}. Is ${N} correct?
+${c}. Keputusannya, ${e}. Apakah kebarangkalian eksperimen ${en}? Beri jawapan dalam pecahan termudah.	${c}. As a result, ${e}. What is the experimental probability of ${en}? Give the answer as a fraction in its simplest form.
+Sebuah kotak pensel mengandungi ${a} batang pen biru, ${b} batang pen hitam dan ${c} batang pen merah.	A pencil case contains ${a} blue pens, ${b} black pens and ${c} red pens.
+Satu nombor dipilih secara rawak daripada S = ${Ss}. Cari P(A) jika A ialah peristiwa mendapat ${ev}.	A number is chosen at random from S = ${Ss}. Find P(A) if A is the event of getting ${ev}.
+${x} Peristiwa A ialah mendapat ${ev}. Nyatakan peristiwa A′ dalam perkataan dan dalam tatatanda set.	${x} Event A is getting ${ev}. State the event A′ in words and in set notation.
+Setiap huruf daripada perkataan "${w}" ditulis pada sekeping kad. Sekeping kad dipilih secara rawak.	Each letter of the word "${w}" is written on a card. A card is chosen at random.
+Semakin besar bilangan cubaan, semakin hampir kebarangkalian eksperimen kepada kebarangkalian teori.	The larger the number of trials, the closer the experimental probability is to the theoretical probability.
+Sekeping kad dicabut secara rawak daripada sebuah kotak dan dikembalikan semula, sebanyak ${n} kali	A card is drawn at random from a box and returned, ${n} times
+Dalam sebuah bas sekolah terdapat ${t} orang murid. ${k} orang daripadanya ialah murid Tingkatan 2.	In a school bus there are ${t} pupils. ${k} of them are Form 2 pupils.
+${N} memutar pemutar dalam rajah di bawah sekali. Apakah kebarangkalian jarum berhenti pada ${ev}?	${N} spins the spinner in the diagram below once. What is the probability that the pointer stops at ${ev}?
+Diberi P(A) = ${pa}. ${N} berkata P(A′) juga ${pa} kerana A′ ialah pelengkap A. Adakah ${N} betul?	Given P(A) = ${pa}. ${N} says P(A′) is also ${pa} because A′ is the complement of A. Is ${N} correct?
+Dalam sebuah peti sejuk terdapat ${a} tin minuman oren, ${b} tin minuman soda dan ${c} kotak susu.	In a refrigerator there are ${a} cans of orange drink, ${b} cans of soda and ${c} boxes of milk.
+Lengkapkan: Kebarangkalian eksperimen = kekerapan peristiwa ÷ bilangan cubaan = ${f} ÷ ${n} = ___	Complete: Experimental probability = frequency of the event ÷ number of trials = ${f} ÷ ${n} = ___
+Kebarangkalian ${c.not} ialah ${pc}. Jika terdapat ${t} ${c.noun} kesemuanya, berapakah ${c.ask}?	The probability that ${c.not} is ${pc}. If there are ${t} ${c.noun} altogether, what is the ${c.ask}?
+${x} Nyatakan kebarangkalian ${ev}. Adakah peristiwa itu mustahil, pasti atau mungkin berlaku?	${x} State the probability of ${ev}. Is the event impossible, certain or possible?
+${N} merekodkan keputusan ${x} dalam jadual di bawah. Apakah kebarangkalian eksperimen ${ev}?	${N} records the results of ${x} in the table below. What is the experimental probability of ${ev}?
+S = ${Ss} dan A ialah peristiwa mendapat ${ev}. ${N} menulis A = ${wrong}. Adakah ${N} betul?	S = ${Ss} and A is the event of getting ${ev}. ${N} writes A = ${wrong}. Is ${N} correct?
+Diberi ruang sampel S = ${Ss}. Tulis peristiwa A, iaitu mendapat ${ev}, dalam tatatanda set.	Given the sample space S = ${Ss}. Write the event A, that is getting ${ev}, in set notation.
+Pemutar dalam rajah di bawah diputar sekali. Hitung kebarangkalian jarum menunjuk ke ${ev}.	The spinner in the diagram below is spun once. Calculate the probability that the pointer points to ${ev}.
+Sebuah kotak mengandungi kad bernombor ${a} hingga ${b}. Sekeping kad dicabut secara rawak.	A box contains cards numbered ${a} to ${b}. A card is drawn at random.
+Kebarangkalian teori = ${th} ≈ ${pbNum(t)}. Beza: ${A} ≈ ${pbNum(d1)}, ${B} ≈ ${pbNum(d2)}.	Theoretical probability = ${th} ≈ ${pbNum(t)}. Difference: ${A} ≈ ${pbNum(d1)}, ${B} ≈ ${pbNum(d2)}.
+Ruang sampel ialah set yang mengandungi semua kesudahan yang mungkin bagi suatu eksperimen.	A sample space is a set that contains all the possible outcomes of an experiment.
+Kesudahan ${miss} tertinggal. Ruang sampel mesti mengandungi semua kesudahan yang mungkin.	The outcome ${miss} is left out. The sample space must contain all the possible outcomes.
+Berdasarkan rekod lepas, kebarangkalian ${en} ialah ${p}. Seterusnya, ${tr}. ${vcap(ask)}?	Based on past records, the probability of ${en} is ${p}. Next, ${tr}. ${vcap(ask)}?
+Jika eksperimen yang sama diulang, kebarangkalian eksperimen yang diperoleh sentiasa sama.	If the same experiment is repeated, the experimental probability obtained is always the same.
+Kebarangkalian sesuatu peristiwa boleh bernilai negatif jika peristiwa itu jarang berlaku.	The probability of an event can be negative if the event rarely happens.
+Kebarangkalian eksperimen ${d.en} ialah ${pbFr(d.f, d.n)}. Jika ${d.X[3](N)}, ${d.X[4]}?	The experimental probability of ${d.en} is ${pbFr(d.f, d.n)}. If ${d.X[3](N)}, ${d.X[4]}?
+Dalam satu eksperimen, ${pbLc(c)}. Didapati ${e}. Cari kebarangkalian eksperimen ${en}.	In an experiment, ${pbLc(c)}. It is found that ${e}. Find the experimental probability of ${en}.
+Kekerapan peristiwa tidak boleh melebihi bilangan cubaan, maka nilainya antara 0 dan 1.	The frequency of an event cannot exceed the number of trials, so its value is between 0 and 1.
+Nombor perdana: 2, 3 dan 5. Kekerapan = ${dd.f[1]} + ${dd.f[2]} + ${dd.f[4]} = ${dd.k}	Prime numbers: 2, 3 and 5. Frequency = ${dd.f[1]} + ${dd.f[2]} + ${dd.f[4]} = ${dd.k}
+${x} ${pk} Dengan menggunakan konsep peristiwa pelengkap, hitung kebarangkalian ${en}.	${x} ${pk} By using the concept of the complement of an event, calculate the probability that ${en}.
+Sekeping kad dipilih secara rawak daripada kad huruf yang membentuk perkataan "BOLA".	A card is chosen at random from the letter cards that form the word "BALL".
+Diberi ruang sampel S = ${Ss} dan peristiwa A = ${As}. Tulis A′ dalam tatatanda set.	Given the sample space S = ${Ss} and the event A = ${As}. Write A′ in set notation.
+Sebuah kelas mempunyai ${t} orang murid. ${b} orang daripadanya memakai cermin mata.	A class has ${t} pupils. ${b} of them wear spectacles.
+${N} menjalankan satu eksperimen. ${desc} Apakah ruang sampel bagi eksperimen ${N}?	${N} carries out an experiment. ${desc} What is the sample space of ${N}'s experiment?
+Jadual di bawah menunjukkan keputusan ${x}. Hitung kebarangkalian eksperimen ${ev}.	The table below shows the results of ${x}. Calculate the experimental probability of ${ev}.
+(a) ${dd.p} (b) Tambahkan bilangan cubaan, iaitu lambung dadu itu lebih banyak kali	(a) ${dd.p} (b) Increase the number of trials, that is throw the dice more times
+Sebiji dadu dilambung sekali. Hitung P(A), dengan A ialah peristiwa mendapat ${ev}.	A dice is thrown once. Calculate P(A), where A is the event of getting ${ev}.
+Katakan x biji guli merah ditambah: (${tb.r} + x) ÷ (${tb.r + tb.b} + x) = ${tb.pt}	Let x red marbles be added: (${tb.r} + x) ÷ (${tb.r + tb.b} + x) = ${tb.pt}
+Sebuah kelas mempunyai ${t} orang murid. ${b} orang daripadanya ialah murid lelaki.	A class has ${t} pupils. ${b} of them are boys.
+Sebuah beg mengandungi 6 biji guli merah sahaja. Sebiji guli diambil secara rawak.	A bag contains only 6 red marbles. A marble is taken at random.
+Bilangan guli ${c} = ${two ? `${B.parts[i][1]} + ${B.parts[j][1]} = ` : ''}${nc}	Number of ${c} marbles = ${two ? `${B.parts[i][1]} + ${B.parts[j][1]} = ` : ''}${nc}
+Kekerapan (${J.lab.join(', ')}) = ${J.idx.map(i => J.f[i]).join(' + ')} = ${kk}	Frequency (${J.lab.join(', ')}) = ${J.idx.map(i => J.f[i]).join(' + ')} = ${kk}
+Nilai kebarangkalian sesuatu peristiwa ialah dari 0 hingga 1, termasuk 0 dan 1.	The probability of an event is from 0 to 1, including 0 and 1.
+Diberi S = ${Ss} dan A = ${As}. ${N} menulis A′ = ${wrong}. Adakah ${N} betul?	Given S = ${Ss} and A = ${As}. ${N} writes A′ = ${wrong}. Is ${N} correct?
+Sebuah beg mengandungi ${pbDan(parts.map(([c, m]) => `${m} biji guli ${c}`))}.	A bag contains ${pbDan(parts.map(([c, m]) => `${m} ${c} marbles`))}.
+${desc} ${N} menulis ruang sampelnya sebagai S = ${wrong}. Adakah ${N} betul?	${desc} ${N} writes the sample space as S = ${wrong}. Is ${N} correct?
+${c} dan ${e}. Nyatakan kebarangkalian eksperimen ${en} dalam bentuk peratus.	${c} and ${e}. State the experimental probability of ${en} as a percentage.
+Kebarangkalian mendapat gambar apabila sekeping syiling adil dilambung ialah 	The probability of getting heads when a fair coin is tossed is 
+Berdasarkan jadual kekerapan di bawah, cari kebarangkalian eksperimen ${ev}.	Based on the frequency table below, find the experimental probability of ${ev}.
+(a) ${A}: ${p1}, ${B}: ${p2} (b) ${B}, kerana bilangan cubaannya lebih besar	(a) ${A}: ${p1}, ${B}: ${p2} (b) ${B}, because the number of trials is larger
+${x} ${pk} ${N} berkata kebarangkalian ${en} ialah ${pA}. Adakah ${N} betul?	${x} ${pk} ${N} says the probability that ${en} is ${pA}. Is ${N} correct?
+P(bukan merah) = P(biru) = ${bg.pc}, maka P(merah) = 1 − ${bg.pc} = ${bg.pa}	P(not red) = P(blue) = ${bg.pc}, so P(red) = 1 − ${bg.pc} = ${bg.pa}
+Eksperimen ialah proses yang menghasilkan kesudahan, seperti melambung dadu.	An experiment is a process that produces outcomes, such as throwing a dice.
+P = ${pbEq(a, b)}, iaitu antara 0 dan 1, maka peristiwa itu mungkin berlaku.	P = ${pbEq(a, b)}, which is between 0 and 1, so the event is possible.
+${desc} Nyatakan ruang sampel, S dan bilangan kesudahan yang mungkin, n(S).	${desc} State the sample space, S and the number of possible outcomes, n(S).
+Lengkapkan: Kekerapan dijangka = P(A) × bilangan cubaan = ${p} × ${N} = ___	Complete: Expected frequency = P(A) × number of trials = ${p} × ${N} = ___
+Sebuah bakul mengandungi ${a} biji epal, ${b} biji oren dan ${c} biji pear.	A basket contains ${a} apples, ${b} oranges and ${c} pears.
+${N} melambung sebiji dadu adil. Apakah kebarangkalian dia mendapat ${ev}?	${N} throws a fair dice. What is the probability of getting ${ev}?
+Ruang sampel ialah set semua kesudahan yang mungkin bagi suatu eksperimen.	A sample space is a set of all possible outcomes of an experiment.
+Kebarangkalian eksperimen = bilangan cubaan ÷ kekerapan peristiwa berlaku.	Experimental probability = number of trials ÷ frequency of the event occurring.
+Kebarangkalian eksperimen = kekerapan peristiwa berlaku ÷ bilangan cubaan.	Experimental probability = frequency of the event occurring ÷ number of trials.
+Kebarangkalian mendapat nombor 3 apabila sebiji dadu adil dilambung ialah 	The probability of getting the number 3 when a fair dice is thrown is 
+${x} ${N} berkata kebarangkalian ${ev} ialah ${claim}. Adakah ${N} betul?	${x} ${N} says the probability of ${ev} is ${claim}. Is ${N} correct?
+${tb.q - tb.p}x = ${tb.p * (tb.r + tb.b) - tb.q * tb.r}, maka x = ${tb.x}	${tb.q - tb.p}x = ${tb.p * (tb.r + tb.b) - tb.q * tb.r}, so x = ${tb.x}
+Sebuah dulang mengandungi ${t} biji telur. ${k} biji daripadanya retak.	A tray contains ${t} eggs. ${k} of them are cracked.
+Penyebut mestilah bilangan semua kesudahan, n(S) = 6, bukan ${6 - nA}.	The denominator must be the number of all outcomes, n(S) = 6, not ${6 - nA}.
+Dalam ${c.S(t)}, kebarangkalian ${c.not} ialah ${pc}. Hitung ${c.ask}.	In ${c.S(t)}, the probability that ${c.not} is ${pc}. Calculate the ${c.ask}.
+Sebiji dadu adil dilambung. Berapakah kebarangkalian mendapat ${e.nm}?	A fair dice is thrown. What is the probability of getting ${e.nm}?
+sebuah kereta yang melalui simpang itu berwarna ${L[i].toLowerCase()}	a car passing the junction being ${L[i].toLowerCase()}
+Pemutar ${n} sektor: ${cs.map((c, m) => `${cnt[m]} ${c}`).join(', ')}	Spinner with ${n} sectors: ${cs.map((c, m) => `${cnt[m]} ${c}`).join(', ')}
+Diberi P(A) = ${pa}. ${N} berkata P(A′) = ${ans}. Adakah ${N} betul?	Given P(A) = ${pa}. ${N} says P(A′) = ${ans}. Is ${N} correct?
+Kebarangkalian ${ev} ialah ${f(h)}. Berapakah kebarangkalian ${evc}?	The probability that ${ev} is ${f(h)}. What is the probability that ${evc}?
+${pA} ialah kebarangkalian ${ev}. Kebarangkalian ${en} = 1 − ${pA}.	${pA} is the probability that ${ev}. The probability that ${en} = 1 − ${pA}.
+Setiap kad dikira, termasuk huruf yang berulang. Maka n(S) = ${n}.	Every card is counted, including repeated letters. So n(S) = ${n}.
+P(A) = n(A) ÷ n(S), dengan syarat semua kesudahan sama boleh jadi.	P(A) = n(A) ÷ n(S), provided that all the outcomes are equally likely.
+lampu isyarat berwarna merah apabila sebuah kereta tiba di simpang	the traffic light is red when a car arrives at the junction
+Jumlah guli, n(S) = ${B.parts.map(p => p[1]).join(' + ')} = ${B.t}	Total marbles, n(S) = ${B.parts.map(p => p[1]).join(' + ')} = ${B.t}
+Kebarangkalian eksperimen = kekerapan peristiwa ÷ bilangan cubaan	Experimental probability = frequency of the event ÷ number of trials
+Apakah kebarangkalian ${ev}? Beri jawapan dalam pecahan termudah.	What is the probability of ${ev}? Give the answer as a fraction in its simplest form.
+Guli biru yang perlu ditambah = ${r + b + a} − ${r} − ${b} = ${a}	Blue marbles to be added = ${r + b + a} − ${r} − ${b} = ${a}
+seorang murid yang dipilih secara rawak bukan ahli Kelab Pengakap	a pupil chosen at random is not a member of the Scouts Club
+${x} Jika A ialah peristiwa mendapat ${ev}, apakah peristiwa A′?	${x} If A is the event of getting ${ev}, what is the event A′?
+S = {Gambar, Angka}, kerana terdapat dua kesudahan yang mungkin.	S = {Heads, Tails}, because there are two possible outcomes.
+Satu bulan dipilih secara rawak daripada 12 bulan dalam setahun.	A month is chosen at random from the 12 months in a year.
+sekeping biskut yang dipilih secara rawak bukan berperisa coklat	a biscuit chosen at random is not chocolate-flavoured
+${desc} Tulis semua kesudahan yang mungkin dalam tatatanda set.	${desc} Write all the possible outcomes in set notation.
+Kebarangkalian eksperimen ${en} ialah ${p}. Jika ${tr}, ${ask}?	The experimental probability of ${en} is ${p}. If ${tr}, ${ask}?
+Sebiji dadu adil dilambung. Cari kebarangkalian mendapat ${ev}.	A fair dice is thrown. Find the probability of getting ${ev}.
+Kebarangkalian ${ev} ialah ${pa}. Hitung kebarangkalian ${evc}.	The probability that ${ev} is ${pa}. Calculate the probability that ${evc}.
+Satu nombor dipilih secara rawak daripada S = {2, 4, 6, 8, 10}.	A number is chosen at random from S = {2, 4, 6, 8, 10}.
+${d.c} dan ${d.e}. Berapakah kebarangkalian eksperimen ${d.en}?	${d.c} and ${d.e}. What is the experimental probability of ${d.en}?
+Antara berikut, yang manakah <b>BUKAN</b> nilai kebarangkalian?	Which of the following is <b>NOT</b> a probability value?
+${x} ${N} meramalkan ${ask} ialah ${wrong}. Adakah ${N} betul?	${x} ${N} predicts the ${ask} is ${wrong}. Is ${N} correct?
+Berdasarkan gambar rajah Venn di bawah, nyatakan A′ dan n(A′).	Based on the Venn diagram below, state A′ and n(A′).
+Satu nombor dipilih secara rawak daripada S = {1, 3, 5, 7, 9}.	A number is chosen at random from S = {1, 3, 5, 7, 9}.
+Bilangan ${ev} = ${two ? `${cnt[i]} + ${cnt[j]} = ` : ''}${kk}	Number of ${ev} = ${two ? `${cnt[i]} + ${cnt[j]} = ` : ''}${kk}
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+A ialah peristiwa ${ev}, dengan P(A) = ${pa}. Nyatakan P(A′).	A is the event that ${ev}, where P(A) = ${pa}. State P(A′).
+Bilangan cubaan yang besar memberi anggaran yang lebih tepat.	A large number of trials gives a more accurate estimate.
+Kebarangkalian suatu peristiwa yang mustahil berlaku ialah 1.	The probability of an event that is impossible is 1.
+Kebarangkalian tidak pernah negatif; nilainya antara 0 dan 1.	Probability is never negative; its value is between 0 and 1.
+Seorang murid dipilih secara rawak untuk menjadi ketua kelas.	A pupil is chosen at random to be the class monitor.
+(b) Jumlah kad sekarang = ${kk.t} − ${kk.x} = ${kk.t - kk.x}	(b) Total cards now = ${kk.t} − ${kk.x} = ${kk.t - kk.x}
+Contoh: kesudahan melambung dadu ialah 1, 2, 3, 4, 5 atau 6.	Example: the outcomes of throwing a dice are 1, 2, 3, 4, 5 or 6.
+Ruang sampel bagi melambung sekeping syiling ialah {Gambar}.	The sample space for tossing a coin is {Heads}.
+Satu nombor dipilih secara rawak daripada S = {3, 6, 9, 12}.	A number is chosen at random from S = {3, 6, 9, 12}.
+P(bukan milik ${N}) = 1 − ${pbFr(k, T)} = ${pbFr(T - k, T)}	P(does not belong to ${N}) = 1 − ${pbFr(k, T)} = ${pbFr(T - k, T)}
+Kebarangkalian = bilangan gula-gula oren ÷ jumlah gula-gula	Probability = number of orange sweets ÷ total sweets
+Peristiwa yang mustahil berlaku mempunyai kebarangkalian 0.	An event that is impossible has a probability of 0.
+seorang murid yang dipilih secara rawak memakai cermin mata	a pupil chosen at random wears spectacles
+Peristiwa pelengkap bagi ‘hujan turun’ ialah ‘cuaca panas’.	The complement of the event ‘it rains’ is ‘hot weather’.
+(a) P(A) = ${dd.p1}, P(B) = ${dd.p2} (b) Peristiwa ${dd.W}	(a) P(A) = ${dd.p1}, P(B) = ${dd.p2} (b) Event ${dd.W}
+(b) Jumlah baharu = ${tj.t} + ${tj.add} = ${tj.t + tj.add}	(b) New total = ${tj.t} + ${tj.add} = ${tj.t + tj.add}
+Satu huruf vokal dipilih secara rawak daripada abjad Rumi.	A vowel is chosen at random from the alphabet.
+Kebarangkalian eksperimen boleh bernilai lebih daripada 1.	Experimental probability can have a value greater than 1.
+Kebarangkalian suatu peristiwa yang pasti berlaku ialah 1.	The probability of an event that will certainly happen is 1.
+lampu isyarat tidak berwarna merah apabila kereta itu tiba	the traffic light is not red when the car arrives
+(b) Anggaran mentol rosak = ${mt.p} × ${mt.B} = ${mt.bad}	(b) Estimated defective bulbs = ${mt.p} × ${mt.B} = ${mt.bad}
+(b) Bilangan kali kalah = ${dg.pl} × ${dg.N} = ${dg.lose}	(b) Number of times losing = ${dg.pl} × ${dg.N} = ${dg.lose}
+Kesudahan ialah hasil yang mungkin bagi suatu eksperimen.	An outcome is a possible result of an experiment.
+A dan A′ bersama-sama merangkumi semua kesudahan dalam S.	A and A′ together cover all the outcomes in S.
+${x} ${pk} A ialah peristiwa ${ev}. Cari P(A) dan P(A′).	${x} ${pk} A is the event that ${ev}. Find P(A) and P(A′).
+berapa kalikah jarum dijangka berhenti pada sektor merah	how many times is the pointer expected to stop at the red sector
+mendapat bulan yang mempunyai sekurang-kurangnya 28 hari	getting a month that has at least 28 days
+A = {2, 4, 6}, maka A′ = {1, 3, 5}, iaitu nombor ganjil.	A = {2, 4, 6}, so A′ = {1, 3, 5}, which are odd numbers.
+nombor yang lebih besar daripada atau sama dengan ${k2}	a number greater than or equal to ${k2}
+${desc} Senaraikan ruang sampel, S bagi eksperimen ini.	${desc} List the sample space, S for this experiment.
+${N} mengira bilangan kali peristiwa itu tidak berlaku.	${N} calculated the number of times the event does not happen.
+Pelengkap bagi ‘hujan turun’ ialah ‘hujan tidak turun’.	The complement of ‘it rains’ is ‘it does not rain’.
+sebuah buku yang dipilih secara rawak bukan buku cerita	a book chosen at random is not a storybook
+${c} dan ${e}. Hitung kebarangkalian eksperimen ${en}.	${c} and ${e}. Calculate the experimental probability of ${en}.
+jarumnya berhenti pada sektor merah sebanyak ${f} kali	the pointer stops at the red sector ${f} times
+Seorang pemain bola sepak membuat ${n} sepakan penalti	A football player takes ${n} penalty kicks
+Keputusan eksperimen berubah-ubah setiap kali diulang.	The results of an experiment vary each time it is repeated.
+${x} juga ${e.nm}, maka ${x} mesti dimasukkan dalam A.	${x} is also ${e.nm}, so ${x} must be included in A.
+Tiada kesudahan yang memenuhi peristiwa ini, n(A) = 0.	No outcome fulfils this event, n(A) = 0.
+P = 0 ÷ ${b} = 0, maka peristiwa itu mustahil berlaku.	P = 0 ÷ ${b} = 0, so the event is impossible.
+P = ${b} ÷ ${b} = 1, maka peristiwa itu pasti berlaku.	P = ${b} ÷ ${b} = 1, so the event is certain.
+pasukan bola jaring sekolah memenangi perlawanan akhir	the school netball team wins the final
+A′ mengandungi semua unsur dalam S yang bukan unsur A.	A′ contains all the elements in S that are not elements of A.
+P(A′) = 1 − P(A) dan 0 ≤ P(A) ≤ 1, maka 0 ≤ P(A′) ≤ 1.	P(A′) = 1 − P(A) and 0 ≤ P(A) ≤ 1, so 0 ≤ P(A′) ≤ 1.
+Kekerapan dijangka = kebarangkalian × bilangan cubaan	Expected frequency = probability × number of trials
+${x} Hitung kekerapan dijangka bagi peristiwa ${evd}.	${x} Calculate the expected frequency of the event ${evd}.
+jarum tidak berhenti pada warna ${L[i].toLowerCase()}	the pointer not stopping at the colour ${L[i].toLowerCase()}
+Dalam perkataan: A′ ialah peristiwa mendapat ${e.cn}.	In words: A′ is the event of getting ${e.cn}.
+Setiap unsur S berada sama ada dalam A atau dalam A′.	Every element of S is either in A or in A′.
+mendapat bulan yang namanya berakhir dengan huruf "i"	getting a month whose name ends with the letter "y"
+(b) Kekerapan dijangka = ${sp.p} × ${sp.N} = ${sp.E}	(b) Expected frequency = ${sp.p} × ${sp.N} = ${sp.E}
+berapa kalikah kad bernombor genap dijangka tercabut	how many times is a card with an even number expected to be drawn
+Semua kesudahan memenuhi peristiwa ini, n(A) = n(S).	All the outcomes fulfil this event, n(A) = n(S).
+bilangan kali jarum berhenti pada sektor ${sp.cs[i]}	number of times the pointer stops at the ${sp.cs[i]} sector
+Satu nombor dipilih secara rawak daripada S = ${Ss}.	A number is chosen at random from S = ${Ss}.
+mendapat syiling yang bernilai lebih daripada 10 sen	getting a coin worth more than 10 sen
+(a) Kebarangkalian eksperimen = ${pbEq(sp.k, sp.n)}	(a) Experimental probability = ${pbEq(sp.k, sp.n)}
+(a) Kebarangkalian eksperimen = ${pbEq(dd.k, dd.n)}	(a) Experimental probability = ${pbEq(dd.k, dd.n)}
+(a) Kebarangkalian eksperimen = ${pbEq(mt.d, mt.s)}	(a) Experimental probability = ${pbEq(mt.d, mt.s)}
+Mentol tidak rosak = ${mt.B} − ${mt.bad} = ${mt.ok}	Bulbs not defective = ${mt.B} − ${mt.bad} = ${mt.ok}
+${miss} bukan unsur A, maka ${miss} ialah unsur A′.	${miss} is not an element of A, so ${miss} is an element of A′.
+Seorang pemain bola keranjang membuat ${n} balingan	A basketball player makes ${n} throws
+Ruang sampel ditulis sebagai S dalam tatatanda set.	The sample space is written as S in set notation.
+Melambung sebiji dadu ialah satu contoh eksperimen.	Throwing a dice is an example of an experiment.
+nombor yang kurang daripada atau sama dengan ${k1}	a number less than or equal to ${k1}
+sebiji telur yang dipilih secara rawak tidak retak	an egg chosen at random is not cracked
+Syiling 20 sen dan 50 sen = ${b} + ${c} = ${b + c}	20 sen and 50 sen coins = ${b} + ${c} = ${b + c}
+(b) Kesudahan yang memenuhi: ${c2.L}, n = ${c2.k}	(b) Outcomes that fulfil the condition: ${c2.L}, n = ${c2.k}
+Peluang ${ev} ialah ${pa}. Apakah peluang ${evc}?	The chance that ${ev} is ${pa}. What is the chance that ${evc}?
+P(tidak meminati) = ${pbEq(tj.no, tj.t + tj.add)}	P(do not like) = ${pbEq(tj.no, tj.t + tj.add)}
+Jumlah bola = ${r} + ${b} − ${k2} = ${r + b - k2}	Total balls = ${r} + ${b} − ${k2} = ${r + b - k2}
+(a) ${kk.y} keping (b) ${pbFr(kk.y, kk.t - kk.x)}	(a) ${kk.y} (b) ${pbFr(kk.y, kk.t - kk.x)}
+tinjauan warna kereta yang melalui sebuah simpang	a survey of the colours of cars passing a junction
+sebuah sudut bacaan yang mempunyai ${t} buah buku	a reading corner that has ${t} books
+Diberi n(S) = ${t} dan P(A′) = ${pc}. Cari n(A).	Given n(S) = ${t} and P(A′) = ${pc}. Find n(A).
+Penyebut mestilah jumlah semua guli, iaitu ${t}.	The denominator must be the total number of marbles, which is ${t}.
+Jumlah guli baharu = ${r} ÷ ${pt} = ${r + b + a}	New total marbles = ${r} ÷ ${pt} = ${r + b + a}
+Sebanyak ${n} biji mentol diuji di sebuah kilang	A total of ${n} light bulbs are tested in a factory
+${N} biji mentol daripada kilang yang sama diuji	${N} light bulbs from the same factory are tested
+Siti tidak menjawab soalan kuiz itu dengan betul	Siti does not answer the quiz question correctly
+mendapat hari yang namanya mempunyai empat huruf	getting a day that starts with the letter T
+Bukan murid Tingkatan 2 = ${t} − ${k} = ${t - k}	Not Form 2 pupils = ${t} − ${k} = ${t - k}
+(a) Jumlah murid = ${pw.k} ÷ ${pw.pa} = ${pw.t}	(a) Total pupils = ${pw.k} ÷ ${pw.pa} = ${pw.t}
+Jumlah guli = ${r} + ${b} + ${k} = ${r + b + k}	Total marbles = ${r} + ${b} + ${k} = ${r + b + k}
+kad bernombor genap tercabut sebanyak ${f} kali	a card with an even number is drawn ${f} times
+jarum berhenti pada warna ${L[i].toLowerCase()}	the pointer stopping at the colour ${L[i].toLowerCase()}
+A′ ialah peristiwa mendapat ${e.cn}; A′ = ${Cs}	A′ is the event of getting ${e.cn}; A′ = ${Cs}
+mendapat hari yang namanya mempunyai enam huruf	getting a day whose name has six letters
+Lengkapkan: P(A′) = 1 − P(A) = 1 − ${pa} = ___	Complete: P(A′) = 1 − P(A) = 1 − ${pa} = ___
+Tidak meminati = ${tj.pd} × ${tj.t} = ${tj.no}	Do not like = ${tj.pd} × ${tj.t} = ${tj.no}
+Satu hari dalam seminggu dipilih secara rawak.	A day of the week is chosen at random.
+berapa balingan dijangka masuk ke dalam jaring	how many throws are expected to go into the net
+A′ ialah set semua unsur S yang bukan unsur A.	A′ is the set of all the elements of S that are not elements of A.
+sebuah dulang yang mengandungi ${t} biji telur	a tray containing ${t} eggs
+sebuah tin yang mengandungi ${t} keping biskut	a tin containing ${t} biscuits
+Jumlah cubaan = ${sp.f.join(' + ')} = ${sp.n}	Total trials = ${sp.f.join(' + ')} = ${sp.n}
+(a) A = ${kd.As} (b) ${kd.p} (c) ${kd.E} kali	(a) A = ${kd.As} (b) ${kd.p} (c) ${kd.E} times
+(a) Meminati = ${tj.t} − ${tj.no} = ${tj.yes}	(a) Like = ${tj.t} − ${tj.no} = ${tj.yes}
+P(hijau) = 1 − ${t3.pr} − ${t3.pb} = ${t3.pg}	P(green) = 1 − ${t3.pr} − ${t3.pb} = ${t3.pg}
+Sebanyak ${n} biji benih kacang hijau ditanam	A total of ${n} mung bean seeds are planted
+eksperimen memutar sebuah pemutar empat warna	the experiment of spinning a four-colour spinner
+Hanya satu daripada enam kesudahan, maka P = 	Only one of the six outcomes, so P = 
+Kekerapan dijangka = P(A) × bilangan cubaan.	Expected frequency = P(A) × number of trials.
+${wrong} ialah bilangan yang bukan ${c.yes}.	${wrong} is the number that are not ${c.yes}.
+Hitung P(A), dengan A ialah peristiwa ${ev}.	Calculate P(A), where A is the event of ${ev}.
+P(merah) = bilangan guli merah ÷ jumlah guli	P(red) = number of red marbles ÷ total marbles
+(a) Kad kuning = ${kk.t} − ${kk.m} = ${kk.y}	(a) Yellow cards = ${kk.t} − ${kk.m} = ${kk.y}
+${x} bukan ${e.nm}, maka ${x} bukan unsur A.	${x} is not ${e.nm}, so ${x} is not an element of A.
+pasukan itu tidak memenangi perlawanan akhir	the team does not win the final
+sebiji telur yang dipilih secara rawak retak	an egg chosen at random is cracked
+sebuah kelas yang mempunyai ${t} orang murid	a class that has ${t} pupils
+bilangan ahli Kelab Pengakap dalam kelas itu	number of members of the Scouts Club in the class
+Kekerapan dijangka = P(A) × bilangan cubaan	Expected frequency = P(A) × number of trials
+Diberi P(A) = ${fr(p, q)}. Berapakah P(A′)?	Given P(A) = ${fr(p, q)}. What is P(A′)?
+(a) ${pw.t} orang (b) ${pw.t - pw.k} orang	(a) ${pw.t} pupils (b) ${pw.t - pw.k} pupils
+Jumlah guli = ${bg.r} ÷ ${bg.pa} = ${bg.t}	Total marbles = ${bg.r} ÷ ${bg.pa} = ${bg.t}
+P(merah) = bilangan pen merah ÷ jumlah pen	P(red) = number of red pens ÷ total pens
+P(hijau) = bilangan kad hijau ÷ jumlah kad	P(green) = number of green cards ÷ total cards
+Jumlah guli = ${t3.g} ÷ ${t3.pg} = ${t3.t}	Total marbles = ${t3.g} ÷ ${t3.pg} = ${t3.t}
+A = ${dg.As}, P(menang) = ${pbEq(dg.k, 6)}	A = ${dg.As}, P(win) = ${pbEq(dg.k, 6)}
+berapa kalikah nombor 6 dijangka diperoleh	how many times is the number 6 expected to be obtained
+Kebarangkalian eksperimen = ${pbEq(kk, n)}	Experimental probability = ${pbEq(kk, n)}
+Sekeping syiling adil dilambung ${N} kali.	A fair coin is tossed ${N} times.
+bas sekolah tidak tiba lewat pada hari itu	the school bus does not arrive late on that day
+mendapat bulan yang bermula dengan huruf J	getting a month that starts with the letter J
+mendapat bulan yang bermula dengan huruf M	getting a month that starts with the letter M
+mendapat bulan yang bermula dengan huruf O	getting a month that starts with the letter A
+Sekeping syiling dikeluarkan secara rawak.	A coin is taken out at random.
+Minuman dalam tin = ${a} + ${b} = ${a + b}	Canned drinks = ${a} + ${b} = ${a + b}
+murid yang dipilih bukan murid Tingkatan 2	the pupil chosen not being a Form 2 pupil
+Kebarangkalian eksperimen = ${pbEq(f, n)}	Experimental probability = ${pbEq(f, n)}
+P(A′) = 1 − P(A), bukan sama dengan P(A).	P(A′) = 1 − P(A), not the same as P(A).
+Jumlah cubaan = ${J.f.join(' + ')} = ${n}	Total trials = ${J.f.join(' + ')} = ${n}
+guli yang dipilih bukan berwarna ${cs[i]}	the marble chosen is not ${cs[i]}
+mendapat hari yang bermula dengan huruf S	getting a day that starts with the letter S
+mendapat hari yang bermula dengan huruf J	getting a day that starts with the letter W
+Berdasarkan gambar rajah Venn, apakah A′?	Based on the Venn diagram, what is A′?
+berapa kalikah gambar dijangka diperoleh	how many times are heads expected to be obtained
+berapa sepakan dijangka menjaringkan gol	how many kicks are expected to score goals
+gambar dan nombor lebih besar daripada 4	heads and a number greater than 4
+Murid perempuan = ${t} − ${b} = ${t - b}	Girls = ${t} − ${b} = ${t - b}
+Satu bekas minuman diambil secara rawak.	A drink container is taken at random.
+Dua permukaan syiling: gambar dan angka	Two faces of a coin: heads and tails
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Guli biru = ${bg.t} − ${bg.r} = ${bg.b}	Blue marbles = ${bg.t} − ${bg.r} = ${bg.b}
+Kad merah = ${kk.p} × ${kk.t} = ${kk.m}	Red cards = ${kk.p} × ${kk.t} = ${kk.m}
+pemain itu membuat ${N} sepakan penalti	the player takes ${N} penalty kicks
+ adalah mungkin bagi suatu peristiwa A.	 is possible for an event A.
+A′ = unsur S yang bukan unsur A = ${Cs}	A′ = elements of S that are not elements of A = ${Cs}
+(a) ${ar.hit} kali (b) ${ar.miss} kali	(a) ${ar.hit} times (b) ${ar.miss} times
+P(kuning) = ${pbEq(kk.y, kk.t - kk.x)}	P(yellow) = ${pbEq(kk.y, kk.t - kk.x)}
+mendapat nombor lebih besar daripada 4	getting a number greater than 4
+S = {Gambar, Angka}, maka P(gambar) = 	S = {Heads, Tails}, so P(heads) = 
+jarum berhenti pada sektor ${sp.cs[i]}	the pointer stopping at the ${sp.cs[i]} sector
+bas sekolah tiba lewat pada suatu hari	the school bus arrives late on a certain day
+Siti menjawab soalan kuiz dengan betul	Siti answers the quiz question correctly
+P(A′) boleh bernilai lebih daripada 1.	P(A′) can have a value greater than 1.
+${B.parts[i][0]} atau ${B.parts[j][0]}	${B.parts[i][0]} or ${B.parts[j][0]}
+${x} ${pk} Cari kebarangkalian ${en}.	${x} ${pk} Find the probability that ${en}.
+P(pengawas) = 1 − ${pw.pc} = ${pw.pa}	P(prefect) = 1 − ${pw.pc} = ${pw.pa}
+P(biru) = ${pbEq(b - k2, r + b - k2)}	P(blue) = ${pbEq(b - k2, r + b - k2)}
+nombor 6 diperoleh sebanyak ${f} kali	the number 6 is obtained ${f} times
+Pilih unsur S yang merupakan ${e.nm}.	Choose the elements of S that are ${e.nm}.
+mendapat bulan yang mempunyai 32 hari	getting a month that has 32 days
+Ini ialah rumus kebarangkalian teori.	This is the formula for theoretical probability.
+Sebiji dadu adil dilambung ${N} kali.	A fair dice is thrown ${N} times.
+mendapat bulan yang mempunyai 31 hari	getting a month that has 31 days
+nombor yang bukan kuasa dua sempurna	a number that is not a perfect square
+P(merah) = ${pbEq(r + k, r + b + k)}	P(red) = ${pbEq(r + k, r + b + k)}
+Bola biru = ${b} − ${k2} = ${b - k2}	Blue balls = ${b} − ${k2} = ${b - k2}
+Sekeping syiling dilambung ${n} kali	A coin is tossed ${n} times
+berapa biji benih dijangka bercambah	how many seeds are expected to germinate
+${x} Berapakah kebarangkalian ${ev}?	${x} What is the probability that ${ev}?
+Guli merah = ${r} + ${k} = ${r + k}	Red marbles = ${r} + ${k} = ${r + k}
+gambar diperoleh sebanyak ${f} kali	heads is obtained ${f} times
+${f} balingan masuk ke dalam jaring	${f} throws go into the net
+P = ${P}; peristiwa mungkin berlaku	P = ${P}; the event is possible
+bilangan kali guli ${cs[i]} diambil	number of times a ${cs[i]} marble is taken
+murid itu tidak memakai cermin mata	the pupil does not wear spectacles
+guli yang dipilih berwarna ${cs[i]}	the marble chosen is ${cs[i]}
+Seorang murid dipilih secara rawak.	A pupil is chosen at random.
+${c} dan ${e}. Jika ${tr}, ${ask}?	${c} and ${e}. If ${tr}, ${ask}?
+Sekeping syiling dilambung sekali.	A coin is tossed once.
+Sebiji dadu adil dilambung sekali.	A fair dice is thrown once.
+Jika P(A) = 0.3, maka P(A′) = 0.3.	If P(A) = 0.3, then P(A′) = 0.3.
+Itulah takrif peristiwa pelengkap.	That is the definition of the complement of an event.
+Sebatang pen diambil secara rawak.	A pen is taken at random.
+Sebiji telur dipilih secara rawak.	An egg is chosen at random.
+nombor lebih besar daripada ${k1}	a number greater than ${k1}
+P(kalah) = 1 − ${dg.p} = ${dg.pl}	P(lose) = 1 − ${dg.p} = ${dg.pl}
+${N} biji benih yang sama ditanam	${N} of the same seeds are planted
+berapa biji mentol dijangka rosak	how many light bulbs are expected to be defective
+mendapat nombor kurang daripada 7	getting a number less than 7
+P = 0; peristiwa mustahil berlaku	P = 0; the event is impossible
+Sebiji guli dipilih secara rawak.	A marble is chosen at random.
+Sebiji buah diambil secara rawak.	A fruit is taken at random.
+${e.desc} Apakah ruang sampel, S?	${e.desc} What is the sample space, S?
+nombor yang bukan nombor perdana	a number that is not a prime number
+nombor yang bukan faktor bagi 12	a number that is not a factor of 12
+nombor yang bukan faktor bagi 18	a number that is not a factor of 18
+nombor yang bukan faktor bagi 20	a number that is not a factor of 20
+Diberi P(A) = ${pa}. Cari P(A′).	Given P(A) = ${pa}. Find P(A′).
+(a) ${tj.yes} orang (b) ${tj.pn}	(a) ${tj.yes} people (b) ${tj.pn}
+Jumlah guli = ${r} ÷ ${p} = ${t}	Total marbles = ${r} ÷ ${p} = ${t}
+pemain itu membuat ${N} balingan	the player makes ${N} throws
+Sebuah pemutar diputar ${n} kali	A spinner is spun ${n} times
+jarum berhenti pada sektor merah	the pointer stopping at the red sector
+sepakan penalti menjaringkan gol	a penalty kick scoring a goal
+eksperimen melambung sebiji dadu	the experiment of throwing a dice
+bilangan biskut berperisa coklat	number of chocolate-flavoured biscuits
+Jumlah pen = ${r} ÷ ${p} = ${t}	Total pens = ${r} ÷ ${p} = ${t}
+Jumlah kad = ${r} ÷ ${p} = ${t}	Total cards = ${r} ÷ ${p} = ${t}
+Kad kuning = ${t} − ${r} = ${b}	Yellow cards = ${t} − ${r} = ${b}
+(a) ${dg.p} (b) ${dg.lose} kali	(a) ${dg.p} (b) ${dg.lose} times
+Sebiji dadu dilambung ${n} kali	A dice is thrown ${n} times
+syiling itu dilambung ${N} kali	the coin is tossed ${N} times
+${f} biji mentol didapati rosak	${f} light bulbs are found to be defective
+Kekerapan (${J.lab[0]}) = ${kk}	Frequency (${J.lab[0]}) = ${kk}
+huruf daripada perkataan "${w}"	a letter from the word "${w}"
+Gambar rajah Venn bagi S dan A	Venn diagram of S and A
+Guli biru = ${t} − ${r} = ${b}	Blue marbles = ${t} − ${r} = ${b}
+Murid ${g} dalam ${K1} = ${a1}	${vcap(g)}s in the ${K1} = ${a1}
+balingan masuk ke dalam jaring	a throw going into the net
+P = 1; peristiwa pasti berlaku	P = 1; the event is certain
+bilangan kali mendapat ${e.nm}	number of times getting ${e.nm}
+bilangan kali mendapat ${side}	number of times getting ${side}
+sekurang-kurangnya satu gambar	at least one head
+Amir tidak lulus ujian memandu	Amir does not pass the driving test
+Jika P(A) = 1, maka P(A′) = 0.	If P(A) = 1, then P(A′) = 0.
+(a) ${mt.p} (b) ${mt.ok} biji	(a) ${mt.p} (b) ${mt.ok}
+Kebarangkalian = n(A) ÷ n(S).	Probability = n(A) ÷ n(S).
+P(milik ${N}) = ${pbEq(k, T)}	P(belongs to ${N}) = ${pbEq(k, T)}
+Pen biru = ${t} − ${r} = ${b}	Blue pens = ${t} − ${r} = ${b}
+Murid ${g} = ${colW} = ${col}	${vcap(g)}s = ${colW} = ${col}
+pemutar itu diputar ${N} kali	the spinner is spun ${N} times
+${f} sepakan menjaringkan gol	${f} kicks score goals
+cabutan itu diulang ${N} kali	the draw is repeated ${N} times
+Bilangan kad ${which} = ${nA}	Number of cards with ${which} = ${nA}
+ > 1, sedangkan 0 ≤ P(A) ≤ 1.	 > 1, whereas 0 ≤ P(A) ≤ 1.
+Pemutar ${n} sektor bernombor	Spinner with ${n} numbered sectors
+sektor ${cs[i]} atau ${cs[j]}	the ${cs[i]} or ${cs[j]} sector
+murid itu memakai cermin mata	the pupil wears spectacles
+nombor lebih besar daripada 4	a number greater than 4
+nombor kurang daripada ${k2}	a number less than ${k2}
+(a) ${sp.p} (b) ${sp.E} kali	(a) ${sp.p} (b) ${sp.E} times
+dadu itu dilambung ${N} kali	the dice is thrown ${N} times
+mencabut kad bernombor genap	drawing a card with an even number
+pen itu bukan berwarna hitam	the pen is not black
+nombor yang bukan gandaan 3	a number that is not a multiple of 3
+nombor yang bukan gandaan 4	a number that is not a multiple of 4
+nombor yang bukan gandaan 5	a number that is not a multiple of 5
+Jumlah = ${r} ÷ ${p} = ${t}	Total = ${r} ÷ ${p} = ${t}
+Jumlah ahli ${K1} = ${row1}	Total members of the ${K1} = ${row1}
+huruf vokal (A, E, I, O, U)	a vowel (A, E, I, O, U)
+Sekeping syiling dilambung.	A coin is tossed.
+n(A) = n(S), maka P(A) = 1.	n(A) = n(S), so P(A) = 1.
+gambar dan nombor gandaan 3	heads and a multiple of 3
+Cari kebarangkalian ${ev}.	Find the probability of ${ev}.
+Jumlah semua ahli = ${tot}	Total of all members = ${tot}
+melambung sekeping syiling	tossed a coin
+satu gambar dan satu angka	one head and one tail
+A ialah peristiwa ${c.ev}.	A is the event that ${c.ev}.
+mendapat minuman dalam tin	getting a canned drink
+Jadual bilangan ahli kelab	Table of the number of club members
+nombor kuasa dua sempurna	a perfect square
+${f} biji benih bercambah	${f} seeds germinate
+mendapat nombor gandaan 3	getting a multiple of 3
+bilangan telur yang retak	number of cracked eggs
+Kebarangkalian eksperimen	Experimental probability
+angka dan nombor perdana	tails and a prime number
+Amir lulus ujian memandu	Amir passes the driving test
+Tidak, ${N} tidak betul	No, ${N} is not correct
+mendapat nombor perdana	getting a prime number
+mengambil guli ${cs[i]}	taking a ${cs[i]} marble
+dua permukaan yang sama	two identical faces
+gambar dan nombor genap	heads and an even number
+angka dan nombor ganjil	tails and an odd number
+biskut berperisa coklat	chocolate-flavoured biscuits
+murid perempuan dipilih	a girl being chosen
+mendapat syiling 20 sen	getting a 20 sen coin
+Betul atau salah? ${s}	True or false? ${s}
+sebiji benih bercambah	a seed germinating
+nombor yang bukan ${v}	a number that is not ${v}
+n(S) = ${n} keping kad	n(S) = ${n} cards
+Sebiji dadu dilambung.	A dice is thrown.
+mendapat nombor ganjil	getting an odd number
+hujan tidak turun esok	it does not rain tomorrow
+pen itu berwarna hitam	the pen is black
+${x} Ramalkan ${ask}.	${x} Predict the ${ask}.
+mendapat nombor genap	getting an even number
+melambung sebiji dadu	threw a dice
+mendapat nombor bulat	getting a whole number
+telur itu tidak retak	the egg is not cracked
+Syiling 20 sen = ${b}	20 sen coins = ${b}
+Ahli ${K2} = ${row2}	Members of the ${K2} = ${row2}
+bilangan buku cerita	number of storybooks
+Kebarangkalian teori	Theoretical probability
+Penyelesaian masalah	Problem solving
+sebiji mentol rosak	a light bulb being defective
+Enam permukaan dadu	Six faces of a dice
+mendapat guli merah	getting a red marble
+buah itu ialah oren	the fruit is an orange
+buah itu bukan oren	the fruit is not an orange
+ahli Kelab Pengakap	members of the Scouts Club
+${m} biji guli ${c}	${m} ${c} marbles
+Peristiwa pelengkap	Complement of an event
+mendapat guli biru	getting a blue marble
+n(S) = ${n} sektor	n(S) = ${n} sectors
+angka dan nombor 6	tails and the number 6
+Guli dalam balang	Marbles in a jar
+mendapat nombor 6	getting the number 6
+mendapat nombor 7	getting the number 7
+mendapat nombor 0	getting the number 0
+nombor gandaan 3	a multiple of 3
+nombor gandaan 4	a multiple of 4
+nombor gandaan 5	a multiple of 5
+mendapat nombor 	getting the number 
+Jadual kekerapan	Frequency table
+mendapat huruf Z	getting the letter Z
+mendapat huruf B	getting the letter B
+mendapat ${e.nm}	getting ${e.nm}
+mendapat ${side}	getting ${side}
+hujan turun esok	it rains tomorrow
+telur yang retak	cracked eggs
+mendapat gambar	getting heads
+sektor ${cs[i]}	the ${cs[i]} sector
+telur itu retak	the egg is cracked
+Kelab Matematik	Mathematics Club
+nombor perdana	a prime number
+faktor bagi 12	a factor of 12
+faktor bagi 18	a factor of 18
+faktor bagi 20	a factor of 20
+Ya, ${N} betul	Yes, ${N} is correct
+Kad huruf ${w}	Letter cards ${w}
+huruf konsonan	a consonant
+Kelab Komputer	Computer Club
+nombor ganjil	an odd number
+keping biskut	biscuits
+Kelab Robotik	Robotics Club
+faktor bagi 6	a factor of 6
+nombor genap	an even number
+${bg.b} biji	${bg.b}
+${t3.t} biji	${t3.t}
+${tb.x} biji	${tb.x}
+Warna kereta	Car colour
+Kelab Bahasa	Language Club
+${b} batang	${b}
+${b} keping	${b}
+empat warna	four colours
+sebiji dadu	a dice
+nombor ${v}	the number ${v}
+huruf vokal	a vowel
+${ans} kali	${ans} times
+orang murid	pupils
+buku cerita	storybooks
+Kelab Sains	Science Club
+Kelab Catur	Chess Club
+Kelab Muzik	Music Club
+Kad nombor	Number cards
+huruf ${c}	the letter ${c}
+biji telur	eggs
+Kelab Seni	Art Club
+${b} biji	${b}
+${t} biji	${t}
+${a} biji	${a}
+Kekerapan	Frequency
+dua angka	two tails
+buah buku	books
+Perempuan	Girls
+${v} kali	${v} times
+${v} biji	${v}
+Februari	February
+Disember	December
+Bilangan	Number
+nombor 6	the number 6
+Januari	January
+Oktober	October
+Pemutar	Spinner
+Selasa	Tuesday
+Khamis	Thursday
+Jumaat	Friday
+Gambar	Heads
+Jadual	Table
+Nombor	Number
+Kuning	Yellow
+Kelabu	Grey
+Lelaki	Boys
+ dan 	 and 
+Julai	July
+Isnin	Monday
+Sabtu	Saturday
+Angka	Tails
+Betul	True
+Salah	False
+Merah	Red
+Hijau	Green
+Warna	Colour
+Putih	White
+Hitam	Black
+Ogos	August
+Rabu	Wednesday
+Ahad	Sunday
+Dadu	Dice
+Biru	Blue
+Mac	March
+Mei	May
+Jun	June
+Kad	Cards
