@@ -1,0 +1,246 @@
+Polisi perubatan ${nama}: deduktibel ${isRM(m1.d)} setahun dan ko-insurans ${m1.a}/${100 - m1.a}. Dalam setahun, dia menjalani dua rawatan: ${isRM(m1.kos)} dan kemudian ${isRM(extra)}. Deduktibel hanya dikenakan sekali setahun. Hitung jumlah yang ditanggung sendiri oleh ${nama} bagi tahun itu.	${nama}'s medical policy: deductible ${isRM(m1.d)} per year and co-insurance ${m1.a}/${100 - m1.a}. In one year, ${nama} undergoes two treatments: ${isRM(m1.kos)} and then ${isRM(extra)}. The deductible is charged only once a year. Calculate the total amount borne by ${nama} for that year.
+${h[0]} milik ${nama} bernilai ${isRM(v)} diinsuranskan sebanyak ${isRM(beli)}. Polisi mempunyai fasal ko-insurans ${p}% dan deduktibel ${isRM(d)}. ${h[2]} musnah sepenuhnya dalam kebakaran (kerugian ${isRM(v)}). Hitung pampasan yang diterima dan kerugian yang ditanggung sendiri oleh ${nama}.	${h[0]} owned by ${nama}, worth ${isRM(v)}, is insured for ${isRM(beli)}. The policy has a co-insurance provision of ${p}% and a deductible of ${isRM(d)}. ${h[2]} is completely destroyed in a fire (loss ${isRM(v)}). Calculate the compensation received and the loss borne by ${nama}.
+Kereta ${A} yang diinsuranskan dengan polisi ${ISPOL[pi]} terlibat dalam kemalangan. Kerosakan pada kereta ${A} ialah ${isRM(x)} dan kerosakan pada kereta pihak ketiga ialah ${isRM(y)}. Hitung jumlah yang dibayar oleh syarikat insurans ${A} dan jumlah yang ditanggung sendiri oleh ${A}.	${A}'s car, insured under a ${ISPOL[pi]} policy, is involved in an accident. The damage to ${A}'s car is ${isRM(x)} and the damage to the third party's car is ${isRM(y)}. Calculate the amount paid by ${A}'s insurance company and the amount borne by ${A}.
+Kadar premium tahunan insurans hayat bagi ${nama} ialah ${isRM2(k1)} per RM1 000 jika dia bukan perokok dan ${isRM2(k2)} per RM1 000 jika dia perokok. Hitung jumlah premium tambahan yang perlu dibayar dalam tempoh ${n} tahun bagi nilai muka ${isRM(nm)} jika dia merokok.	The annual life insurance premium rate for ${nama} is ${isRM2(k1)} per RM1 000 as a non-smoker and ${isRM2(k2)} per RM1 000 as a smoker. Calculate the total additional premium to be paid over ${n} years for a face value of ${isRM(nm)} if ${nama} smokes.
+${h[0]} milik ${nama} bernilai ${isRM(o.v)} diinsuranskan di bawah polisi dengan fasal ko-insurans ${o.p}% dan deduktibel ${isRM(o.d)}. Bagi kerugian ${isRM(o.L)}, syarikat insurans membayar pampasan ${isRM(o.pay)}. Hitung jumlah insurans yang telah dibeli oleh ${nama}.	${h[0]} owned by ${nama}, worth ${isRM(o.v)}, is insured under a policy with a co-insurance provision of ${o.p}% and a deductible of ${isRM(o.d)}. For a loss of ${isRM(o.L)}, the insurance company pays compensation of ${isRM(o.pay)}. Calculate the amount of insurance bought by ${nama}.
+Kereta ${d.nama} berkapasiti ${isN(d.cc)} cc di Semenanjung Malaysia diinsuranskan ${isRM(d.nilai)}. Dia membeli polisi ${d.pol} dan layak mendapat NCD ${d.r}%. Berdasarkan jadual di bawah, hitung premium yang perlu dibayar.	${d.nama}'s car with an engine capacity of ${isN(d.cc)} cc in Peninsular Malaysia is insured for ${isRM(d.nilai)}. The owner buys a ${d.pol} policy and is entitled to an NCD of ${d.r}%. Based on the table below, calculate the premium to be paid.
+${d.H} bernilai boleh diinsuranskan ${isRM(d.v)}. Polisi: ko-insurans ${d.p}%, deduktibel ${isRM(d.d)}. ${d.harta2} diinsuranskan ${isRM(d.beli)}. Berlaku kebakaran dengan kerugian ${isRM(d.L)}. Hitung bayaran pampasan.	${d.H} with an insurable value of ${isRM(d.v)}. Policy: co-insurance ${d.p}%, deductible ${isRM(d.d)}. ${d.harta2} is insured for ${isRM(d.beli)}. A fire occurs with a loss of ${isRM(d.L)}. Calculate the compensation paid.
+${nama} mampu membayar premium insurans hayat sebanyak ${isRM(bln)} sebulan. Kadar premium tahunan ialah ${isRM2(k)} per RM1 000 nilai muka. Hitung nilai muka maksimum (dalam gandaan RM1 000) yang boleh dibelinya.	${nama} can afford to pay a life insurance premium of ${isRM(bln)} a month. The annual premium rate is ${isRM2(k)} per RM1 000 of face value. Calculate the maximum face value (in multiples of RM1 000) that can be bought.
+${d.nama}, ${d.jen}, berumur ${d.u} tahun, ingin membeli polisi insurans hayat bernilai muka ${isRM(d.nm)}. Berdasarkan jadual di bawah, hitung premium tahunan dan premium bulanan (premium tahunan ÷ 12).	${d.nama}, a ${d.jen} aged ${d.u}, wants to buy a life insurance policy with a face value of ${isRM(d.nm)}. Based on the table below, calculate the annual premium and the monthly premium (annual premium ÷ 12).
+${d.nama} menginsuranskan ${d.harta} bernilai ${isRM(d.v)} sebanyak ${isRM(d.beli)}. Polisi mempunyai fasal ko-insurans ${d.p}% dan deduktibel ${isRM(d.d)}. Cari pampasan bagi kerugian ${isRM(d.L)}.	${d.nama} insures a ${d.harta} worth ${isRM(d.v)} for ${isRM(d.beli)}. The policy has a co-insurance provision of ${d.p}% and a deductible of ${isRM(d.d)}. Find the compensation for a loss of ${isRM(d.L)}.
+Polisi perubatan ${d.nama}: deduktibel ${isRM(d.d)}, ko-insurans ${d.a}/${100 - d.a}. Kos rawatannya ialah ${isRM(d.kos)}. Hitung bayaran syarikat insurans dan jumlah kos yang ditanggung ${d.nama}.	${d.nama}'s medical policy: deductible ${isRM(d.d)}, co-insurance ${d.a}/${100 - d.a}. The treatment cost is ${isRM(d.kos)}. Calculate the payment by the insurance company and the total cost borne by ${d.nama}.
+${A} membeli polisi insurans motor bagi ${x} daripada ${sy}. Semasa memandu, ${A} melanggar kereta milik ${B}. Kenal pasti ${kenal[0]} dalam situasi ini, dan nyatakan siapa yang membayar premium.	${A} bought a motor insurance policy for ${x} from ${sy}. While driving, ${A} hit a car belonging to ${B}. Identify the ${kenal[0]} in this situation, and state who pays the premium.
+${d.nama} dimasukkan ke hospital dan kosnya ${isRM(d.kos)}. Polisinya: deduktibel ${isRM(d.d)}, ko-insurans ${d.a}/${100 - d.a}. Berapakah yang dibayar oleh syarikat dan oleh ${d.nama}?	${d.nama} is admitted to hospital and the cost is ${isRM(d.kos)}. The policy: deductible ${isRM(d.d)}, co-insurance ${d.a}/${100 - d.a}. How much is paid by the company and by ${d.nama}?
+Kos rawatan ${isRM(d.kos)} dituntut di bawah polisi dengan deduktibel ${isRM(d.d)} dan ko-insurans ${d.a}/${100 - d.a}. Cari bahagian syarikat insurans dan bahagian pemegang polisi.	A treatment cost of ${isRM(d.kos)} is claimed under a policy with a deductible of ${isRM(d.d)} and co-insurance of ${d.a}/${100 - d.a}. Find the insurance company's share and the policyholder's share.
+Polisi perubatan ${d.nama} mempunyai deduktibel ${isRM(d.d)} dan fasal ko-insurans ${d.a}/${100 - d.a}. Kos rawatan ialah ${isRM(d.kos)}. Hitung bayaran oleh syarikat insurans.	${d.nama}'s medical policy has a deductible of ${isRM(d.d)} and a ${d.a}/${100 - d.a} co-insurance provision. The treatment cost is ${isRM(d.kos)}. Calculate the payment by the insurance company.
+Kereta ${d.nama} (${isN(d.cc)} cc, Semenanjung Malaysia) diinsuranskan dengan polisi komprehensif bernilai ${isRM(d.nilai)}. Berdasarkan jadual di bawah, hitung premium asas.	${d.nama}'s car (${isN(d.cc)} cc, Peninsular Malaysia) is insured under a comprehensive policy for ${isRM(d.nilai)}. Based on the table below, calculate the basic premium.
+Gunakan jadual di bawah. Cari premium tahunan dan premium bulanan (tahunan ÷ 12) bagi ${d.jen} berumur ${d.u} tahun yang membeli polisi hayat bernilai muka ${isRM(d.nm)}.	Use the table below. Find the annual premium and the monthly premium (annual ÷ 12) for a ${d.jen} aged ${d.u} who buys a life policy with a face value of ${isRM(d.nm)}.
+Berapakah pampasan bagi kerugian ${isRM(d.L)} jika ${d.harta} bernilai ${isRM(d.v)} diinsuranskan ${isRM(d.beli)}, dengan ko-insurans ${d.p}% dan deduktibel ${isRM(d.d)}?	What is the compensation for a loss of ${isRM(d.L)} if a ${d.harta} worth ${isRM(d.v)} is insured for ${isRM(d.beli)}, with ${d.p}% co-insurance and a deductible of ${isRM(d.d)}?
+Polisi hayat bernilai muka ${isRM(d.nm)} mempunyai kadar premium ${isRM2(d.k)} per RM1 000. ${N} berkata premium tahunannya ialah ${isRM2(d.wrong)}. Adakah ${N} betul?	A life policy with a face value of ${isRM(d.nm)} has a premium rate of ${isRM2(d.k)} per RM1 000. ${N} says the annual premium is ${isRM2(d.wrong)}. Is ${N} correct?
+Kos rawatan hospital ialah ${isRM(d.kos)}. Polisi: deduktibel ${isRM(d.d)}, ko-insurans ${d.a}/${100 - d.a} (syarikat/pemegang polisi). Cari bayaran syarikat insurans.	The hospital treatment cost is ${isRM(d.kos)}. Policy: deductible ${isRM(d.d)}, co-insurance ${d.a}/${100 - d.a} (company/policyholder). Find the payment by the insurance company.
+Berapakah premium tahunan dan premium bulanan (tahunan ÷ 12) yang dibayar oleh ${d.jen} berumur ${d.u} tahun untuk nilai muka ${isRM(d.nm)}? Rujuk jadual di bawah.	What are the annual premium and the monthly premium (annual ÷ 12) paid by a ${d.jen} aged ${d.u} for a face value of ${isRM(d.nm)}? Refer to the table below.
+Berapakah premium asas polisi komprehensif bagi kereta berkapasiti ${isN(d.cc)} cc dengan jumlah diinsuranskan ${isRM(d.nilai)}? Rujuk jadual di bawah.	What is the basic premium of a comprehensive policy for a car with an engine capacity of ${isN(d.cc)} cc and a sum insured of ${isRM(d.nilai)}? Refer to the table below.
+Berapakah yang dibayar oleh syarikat insurans bagi kos perubatan ${isRM(d.kos)} jika deduktibel ialah ${isRM(d.d)} dan ko-insurans ${d.a}/${100 - d.a}?	How much does the insurance company pay for medical costs of ${isRM(d.kos)} if the deductible is ${isRM(d.d)} and the co-insurance is ${d.a}/${100 - d.a}?
+${d.nama} membeli polisi insurans hayat bernilai muka ${isRM(d.nm)}. Kadar premium tahunan ialah ${isRM2(d.k)} per RM1 000. Hitung premium tahunannya.	${d.nama} buys a life insurance policy with a face value of ${isRM(d.nm)}. The annual premium rate is ${isRM2(d.k)} per RM1 000. Calculate the annual premium.
+${d.nama} membuat tuntutan bagi kerugian ${isRM(d.L)}. Polisinya mempunyai deduktibel ${isRM(d.d)}. Hitung bayaran pampasan oleh syarikat insurans.	${d.nama} makes a claim for a loss of ${isRM(d.L)}. The policy has a deductible of ${isRM(d.d)}. Calculate the compensation paid by the insurance company.
+Nilai boleh diinsuranskan bagi ${d.harta} ialah ${isRM(d.v)}. Polisi mempunyai fasal ko-insurans ${d.p}%. Hitung jumlah insurans yang perlu dibeli.	The insurable value of the ${d.harta} is ${isRM(d.v)}. The policy has a co-insurance provision of ${d.p}%. Calculate the amount of insurance to be bought.
+Polisi ${ISPOL[pi]} hanya melindungi pihak ketiga dalam kemalangan${pi === 1 ? ' (kebakaran dan kecurian sahaja untuk kenderaan sendiri)' : ''}.	The ${ISPOL[pi]} policy only covers the third party in an accident${pi === 1 ? ' (fire and theft only for own vehicle)' : ''}.
+Kadar premium sebuah polisi hayat ialah ${isRM2(d.k)} per RM1 000 nilai muka setahun. Cari premium tahunan bagi nilai muka ${isRM(d.nm)}.	The premium rate of a life policy is ${isRM2(d.k)} per RM1 000 of face value per year. Find the annual premium for a face value of ${isRM(d.nm)}.
+Gunakan jadual di bawah. Cari premium polisi ${d.pol} bagi kereta ${isN(d.cc)} cc yang diinsuranskan ${isRM(d.nilai)} dengan NCD ${d.r}%.	Use the table below. Find the premium of a ${d.pol} policy for a ${isN(d.cc)} cc car insured for ${isRM(d.nilai)} with an NCD of ${d.r}%.
+Berapakah premium polisi ${d.pol} bagi kereta ${isN(d.cc)} cc bernilai ${isRM(d.nilai)} jika NCD ialah ${d.r}%? Rujuk jadual di bawah.	What is the premium of a ${d.pol} policy for a ${isN(d.cc)} cc car worth ${isRM(d.nilai)} if the NCD is ${d.r}%? Refer to the table below.
+Polisi insurans motor ${d.nama} ialah polisi ${d.pol}. Berlaku kejadian berikut: ${d.kej}. Adakah kerugian ini dilindungi? Terangkan.	${d.nama}'s motor insurance policy is a ${d.pol} policy. The following event occurs: ${d.kej}. Is this loss covered? Explain.
+Gunakan jadual tarif di bawah. Cari premium asas polisi komprehensif bagi kereta ${isN(d.cc)} cc yang diinsuranskan ${isRM(d.nilai)}.	Use the tariff table below. Find the basic premium of a comprehensive policy for a ${isN(d.cc)} cc car insured for ${isRM(d.nilai)}.
+Seorang pemegang polisi mendapat diskaun tanpa tuntutan (NCD) ${d.r}% ke atas premium asas ${isRM2(d.b)}. Cari premium selepas NCD.	A policyholder gets a No Claim Discount (NCD) of ${d.r}% on a basic premium of ${isRM2(d.b)}. Find the premium after NCD.
+Kerugian ialah ${isRM(d.L)} dan deduktibel ialah ${isRM(d.d)}. ${N} berkata pampasan ialah ${isRM(d.L + d.d)}. Adakah ${N} betul?	The loss is ${isRM(d.L)} and the deductible is ${isRM(d.d)}. ${N} says the compensation is ${isRM(d.L + d.d)}. Is ${N} correct?
+Nilai ${isRM(o.v)}, ko-insurans ${o.p}%, dibeli ${isRM(o.beli)}, deduktibel ${isRM(o.d)}, kerugian ${isRM(o.L)}. Pampasan ialah	Value ${isRM(o.v)}, co-insurance ${o.p}%, bought ${isRM(o.beli)}, deductible ${isRM(o.d)}, loss ${isRM(o.L)}. The compensation is
+Pemegang polisi = ${isN(m.d)} + ${100 - m.a}% × ${isN(m.kos - m.d)} = ${isN(m.d)} + ${isN(m.kos - m.d - m.s)} = ${isRM(m.own)}	Policyholder = ${isN(m.d)} + ${100 - m.a}% × ${isN(m.kos - m.d)} = ${isN(m.d)} + ${isN(m.kos - m.d - m.s)} = ${isRM(m.own)}
+Premium asas insurans motor ${d.nama} ialah ${isRM2(d.b)}. Dia layak mendapat NCD ${d.r}%. Hitung premium yang perlu dibayar.	The basic premium of ${d.nama}'s motor insurance is ${isRM2(d.b)}. The policyholder is entitled to an NCD of ${d.r}%. Calculate the premium to be paid.
+Fasal ko-insurans ${d.p}% dikenakan ke atas ${d.harta} bernilai ${isRM(d.v)}. Cari jumlah insurans minimum yang perlu dibeli.	A co-insurance provision of ${d.p}% is applied to a ${d.harta} worth ${isRM(d.v)}. Find the minimum amount of insurance to be bought.
+Berapakah premium tahunan bagi polisi hayat bernilai muka ${isRM(d.nm)} jika kadar premium ialah ${isRM2(d.k)} per RM1 000?	What is the annual premium for a life policy with a face value of ${isRM(d.nm)} if the premium rate is ${isRM2(d.k)} per RM1 000?
+Polisi insurans dengan deduktibel ${isRM(d.d)}. Kerugian yang berlaku ialah ${isRM(d.L)}. Berapakah pampasan yang diterima?	An insurance policy has a deductible of ${isRM(d.d)}. The loss incurred is ${isRM(d.L)}. What is the compensation received?
+Polisi insurans yang digunakan untuk ${d.sit} ialah insurans jenis apa? Adakah ia tergolong dalam insurans hayat atau am?	What type of insurance policy is used to ${d.sit}? Is it life insurance or general insurance?
+Rawatan 2 (tiada deduktibel): syarikat = ${m1.a}% × ${isN(extra)} = ${isRM(s2)}; ${nama} = ${isRM(extra - s2)}	Treatment 2 (no deductible): company = ${m1.a}% × ${isN(extra)} = ${isRM(s2)}; ${nama} = ${isRM(extra - s2)}
+melindungi keluarga daripada kehilangan pendapatan jika pemegang polisi meninggal dunia dalam tempoh tertentu	protect the family from loss of income if the policyholder dies within a certain period
+Berapakah jumlah insurans yang perlu dibeli bagi ${d.harta} bernilai ${isRM(d.v)} dengan ko-insurans ${d.p}%?	What is the amount of insurance to be bought for a ${d.harta} worth ${isRM(d.v)} with ${d.p}% co-insurance?
+Premium tahunan = (${isN(nm)} ÷ 1 000) × ${k.toFixed(2)} = ${isN(nm / 1000)} × ${k.toFixed(2)} = ${isRM2(t)}	Annual premium = (${isN(nm)} ÷ 1 000) × ${k.toFixed(2)} = ${isN(nm / 1000)} × ${k.toFixed(2)} = ${isRM2(t)}
+${d.nama} ingin ${d.sit}. Apakah jenis insurans yang sesuai, dan adakah ia insurans hayat atau insurans am?	${d.nama} wants to ${d.sit}. What type of insurance is suitable, and is it life insurance or general insurance?
+Rawatan 1: syarikat = ${m1.a}% × (${isN(m1.kos)} − ${isN(m1.d)}) = ${isRM(m1.s)}; ${nama} = ${isRM(m1.own)}	Treatment 1: company = ${m1.a}% × (${isN(m1.kos)} − ${isN(m1.d)}) = ${isRM(m1.s)}; ${nama} = ${isRM(m1.own)}
+Kos rawatan ${isRM(m.kos)}, deduktibel ${isRM(m.d)}, ko-insurans ${m.a}/${100 - m.a}. Syarikat membayar	Treatment cost ${isRM(m.kos)}, deductible ${isRM(m.d)}, co-insurance ${m.a}/${100 - m.a}. The company pays
+jumlah kerugian yang perlu ditanggung sendiri oleh pemegang polisi sebelum syarikat insurans membayar	amount of loss that the policyholder must bear before the insurance company pays
+Nyatakan jenis insurans yang sesuai untuk ${d.sit}. Kelaskan sebagai insurans hayat atau insurans am.	State the suitable type of insurance to ${d.sit}. Classify it as life insurance or general insurance.
+${d.nama} memegang polisi motor ${d.pol}. Adakah syarikat insurans membayar pampasan bagi ${d.kej}?	${d.nama} holds a ${d.pol} motor policy. Does the insurance company pay compensation for ${d.kej}?
+orang yang dinamakan untuk menerima bayaran insurans hayat apabila pemegang polisi meninggal dunia	person named to receive the life insurance payment when the policyholder dies
+Berapakah premium motor yang dibayar jika premium asas ialah ${isRM2(d.b)} dan NCD ialah ${d.r}%?	What is the motor premium paid if the basic premium is ${isRM2(d.b)} and the NCD is ${d.r}%?
+Premium asas komprehensif kereta ${isN(cc)} cc diinsuranskan ${isRM(nilai)} ialah (rujuk jadual)	The basic comprehensive premium of a ${isN(cc)} cc car insured for ${isRM(nilai)} is (refer to the table)
+RM1 000 pertama (${b[0] ? isN(b[0]) + ' – ' + isN(b[1]) : '≤ ' + isN(b[1])} cc): ${isRM2(b[2])}	First RM1 000 (${b[0] ? isN(b[0]) + ' – ' + isN(b[1]) : '≤ ' + isN(b[1])} cc): ${isRM2(b[2])}
+bayaran oleh syarikat insurans kepada pemegang polisi apabila berlaku kerugian yang dilindungi	payment by the insurance company to the policyholder when a covered loss occurs
+bayaran yang dibuat oleh pemegang polisi kepada syarikat insurans untuk mendapat perlindungan	payment made by the policyholder to the insurance company to obtain protection
+Cari bayaran pampasan bagi kerugian ${isRM(d.L)} jika deduktibel polisi ialah ${isRM(d.d)}.	Find the compensation for a loss of ${isRM(d.L)} if the deductible of the policy is ${isRM(d.d)}.
+menyimpan wang dan mendapat perlindungan hayat dengan pulangan pada akhir tempoh tertentu	save money and get life protection with a return at the end of a certain period
+Bilangan unit RM1 000 = ${isN(tahun)} ÷ ${k.toFixed(2)} = ${(tahun / k).toFixed(2)}	Number of RM1 000 units = ${isN(tahun)} ÷ ${k.toFixed(2)} = ${(tahun / k).toFixed(2)}
+permohonan rasmi pemegang polisi kepada syarikat insurans untuk mendapat pampasan	formal request by the policyholder to the insurance company for compensation
+memberi pampasan jika pemegang polisi cedera atau hilang upaya akibat kemalangan	give compensation if the policyholder is injured or disabled due to an accident
+Harta bernilai ${isRM(v)}, ko-insurans ${p}%. Jumlah insurans perlu dibeli ialah	Property worth ${isRM(v)}, co-insurance ${p}%. The amount of insurance to be bought is
+Pampasan = (${isN(beli)} ÷ ${isN(need)}) × ${isN(v)} − ${isN(d)} = ${isRM(raw)}	Compensation = (${isN(beli)} ÷ ${isN(need)}) × ${isN(v)} − ${isN(d)} = ${isRM(raw)}
+Polisi komprehensif melindungi kerosakan pihak ketiga dan kenderaan sendiri.	A comprehensive policy covers damage to the third party and to one's own vehicle.
+Nilai muka ${isRM(nm)}, kadar ${isRM2(k)} per RM1 000. Premium tahunan ialah	Face value ${isRM(nm)}, rate ${isRM2(k)} per RM1 000. The annual premium is
+Bukan perokok: ${isN(nm / 1000)} × ${k1.toFixed(2)} = ${isRM2(p1)} setahun	Non-smoker: ${isN(nm / 1000)} × ${k1.toFixed(2)} = ${isRM2(p1)} per year
+melindungi kehilangan bagasi dan pembatalan penerbangan semasa melancong	protect against lost baggage and flight cancellation while travelling
+Polisi motor manakah yang paling murah tetapi masih melindungi ${d.kej}?	Which motor policy is the cheapest but still covers ${d.kej}?
+Pampasan = (${isN(o.beli)} ÷ ${isN(o.need)}) × ${isN(o.L)} − ${isN(o.d)}	Compensation = (${isN(o.beli)} ÷ ${isN(o.need)}) × ${isN(o.L)} − ${isN(o.d)}
+Polisi ${ISPOL[pi]} ${ok ? 'meliputi' : 'tidak meliputi'} kejadian ini.	The ${ISPOL[pi]} policy ${ok ? 'covers' : 'does not cover'} this event.
+Selepas deduktibel = ${isN(m.kos)} − ${isN(m.d)} = ${isRM(m.kos - m.d)}	After deductible = ${isN(m.kos)} − ${isN(m.d)} = ${isRM(m.kos - m.d)}
+menanggung kerosakan kenderaan orang lain akibat kemalangan jalan raya	cover damage to other people's vehicles due to road accidents
+Premium setahun yang mampu dibayar = ${isN(bln)} × 12 = ${isRM(tahun)}	Annual premium affordable = ${isN(bln)} × 12 = ${isRM(tahun)}
+Jumlah ditanggung = ${isN(m1.own)} + ${isN(extra - s2)} = ${isRM(own)}	Total borne = ${isN(m1.own)} + ${isN(extra - s2)} = ${isRM(own)}
+Premium asas = ${isN(b[2])} + ${isN(t)} = ${isRM2(isAsas(cc, nilai))}	Basic premium = ${isN(b[2])} + ${isN(t)} = ${isRM2(isAsas(cc, nilai))}
+Pihak ketiga, kebakaran dan kecurian = 75% × ${isN(b)} = ${isRM2(b2)}	Third party, fire and theft = 75% × ${isN(b)} = ${isRM2(b2)}
+Perokok: ${isN(nm / 1000)} × ${k2.toFixed(2)} = ${isRM2(p2)} setahun	Smoker: ${isN(nm / 1000)} × ${k2.toFixed(2)} = ${isRM2(p2)} per year
+Dalam ${n} tahun = ${isN(p2 - p1)} × ${n} = ${isRM2((p2 - p1) * n)}	In ${n} years = ${isN(p2 - p1)} × ${n} = ${isRM2((p2 - p1) * n)}
+Pampasan tidak boleh melebihi jumlah insurans dibeli, ${isRM(beli)}	Compensation cannot exceed the amount of insurance bought, ${isRM(beli)}
+Kejadian ini memerlukan sekurang-kurangnya polisi ${ISPOL[k[1]]}.	This event requires at least a ${ISPOL[k[1]]} policy.
+kontrak bertulis antara pemegang polisi dengan syarikat insurans	written contract between the policyholder and the insurance company
+jumlah perlindungan yang dinyatakan dalam polisi insurans hayat	amount of protection stated in a life insurance policy
+${N} tidak membahagikan nilai muka dengan RM1 000 dengan betul.	${N} did not divide the face value by RM1 000 correctly.
+Ditanggung ${nama} = ${isN(v)} − ${isN(pay)} = ${isRM(v - pay)}	Borne by ${nama} = ${isN(v)} − ${isN(pay)} = ${isRM(v - pay)}
+syarikat insurans yang menanggung risiko dan membayar pampasan	insurance company that bears the risk and pays compensation
+Bilangan unit RM1 000 = ${isN(nm)} ÷ 1 000 = ${isN(nm / 1000)}	Number of RM1 000 units = ${isN(nm)} ÷ 1 000 = ${isN(nm / 1000)}
+${isRM(o.beli)} < ${isRM(o.need)} → insurans tidak mencukupi	${isRM(o.beli)} < ${isRM(o.need)} → under-insured
+kecederaan pejalan kaki yang dilanggar oleh pemegang polisi	injury to a pedestrian hit by the policyholder
+Syarikat insurans: ${isRM(pay)}; ${A}: ${isRM(x + y - pay)}	Insurance company: ${isRM(pay)}; ${A}: ${isRM(x + y - pay)}
+Syarikat bayar ${m.a}% × ${isN(m.kos - m.d)} = ${isRM(m.s)}	Company pays ${m.a}% × ${isN(m.kos - m.d)} = ${isRM(m.s)}
+Premium asas ${isRM2(b)}, NCD ${rr}%. Premium dibayar ialah	Basic premium ${isRM2(b)}, NCD ${rr}%. The premium paid is
+Kerugian ${isRM(Lx)}, deduktibel ${isRM(d)}. Pampasan ialah	Loss ${isRM(Lx)}, deductible ${isRM(d)}. The compensation is
+Beza setahun = ${isN(p2)} − ${isN(p1)} = ${isRM2(p2 - p1)}	Difference per year = ${isN(p2)} − ${isN(p1)} = ${isRM2(p2 - p1)}
+Pampasan ${isRM(pay)}; ditanggung sendiri ${isRM(v - pay)}	Compensation ${isRM(pay)}; borne by owner ${isRM(v - pay)}
+kereta pemegang polisi yang rosak kerana terbabas sendiri	damage to the policyholder's car when it skidded on its own
+${vcap(kenal[0])}: ${kenal[1]}; premium dibayar oleh ${A}	${vcap(kenal[0])}: ${kenal[1]}; premium paid by ${A}
+${N} menambah deduktibel; deduktibel sepatutnya ditolak.	${N} added the deductible; the deductible should be subtracted.
+ (kebakaran dan kecurian sahaja untuk kenderaan sendiri)	 (fire and theft only for own vehicle)
+Insurans mencukupi: ${isN(v)} − ${isN(d)} = ${isRM(raw)}	Insurance is adequate: ${isN(v)} − ${isN(d)} = ${isRM(raw)}
+Insurans am melindungi harta, kesihatan atau liabiliti.	General insurance protects property, health or liability.
+Kadar bagi ${jen}, ${u} tahun = ${isRM2(k)} per RM1 000	Rate for ${jen}, ${u} years old = ${isRM2(k)} per RM1 000
+Polisi motor paling murah yang melindungi ${k[0]} ialah	The cheapest motor policy that covers ${k[0]} is
+${A} tanggung kerosakan keretanya sendiri = ${isRM(x)}	${A} bears the damage to their own car = ${isRM(x)}
+Perlu dibeli = ${o.p}% × ${isN(o.v)} = ${isRM(o.need)}	Required = ${o.p}% × ${isN(o.v)} = ${isRM(o.need)}
+${isRM(o.beli)} ≥ ${isRM(o.need)} → insurans mencukupi	${isRM(o.beli)} ≥ ${isRM(o.need)} → insurance is adequate
+individu atau organisasi yang membeli polisi insurans	individual or organisation that buys an insurance policy
+kereta orang lain yang dilanggar oleh pemegang polisi	another person's car hit by the policyholder
+Baki ${isRM(nilai - 1000)}: ${n} × RM26 = ${isRM2(t)}	Balance ${isRM(nilai - 1000)}: ${n} × RM26 = ${isRM2(t)}
+Syarikat bayar = ${isN(x)} + ${isN(y)} = ${isRM(pay)}	Company pays = ${isN(x)} + ${isN(y)} = ${isRM(pay)}
+Nilai muka maksimum = ${unit} × RM1 000 = ${isRM(nm)}	Maximum face value = ${unit} × RM1 000 = ${isRM(nm)}
+Pampasan = ${isN(o.L)} − ${isN(o.d)} = ${isRM(o.pay)}	Compensation = ${isN(o.L)} − ${isN(o.d)} = ${isRM(o.pay)}
+Syarikat ${isRM(m.s)}; pemegang polisi ${isRM(m.own)}	Company ${isRM(m.s)}; policyholder ${isRM(m.own)}
+melindungi rumah daripada kerugian akibat kebakaran	protect a house from losses due to fire
+kerosakan kereta pemegang polisi akibat kemalangan	damage to the policyholder's car in an accident
+Syarikat bayar kerosakan pihak ketiga = ${isRM(y)}	Company pays the third party's damage = ${isRM(y)}
+Setiap RM1 000 berikutnya (komprehensif): RM26.00	Every subsequent RM1 000 (comprehensive): RM26.00
+Adakah polisi motor ${d.pol} melindungi ${d.kej}?	Does a ${d.pol} motor policy cover ${d.kej}?
+Insurans hayat melindungi nyawa pemegang polisi.	Life insurance protects the life of the policyholder.
+Jumlah insurans perlu dibeli = ${p}% × ${isN(v)}	Amount of insurance to be bought = ${p}% × ${isN(v)}
+Perlu dibeli = ${p}% × ${isN(v)} = ${isRM(need)}	Required = ${p}% × ${isN(v)} = ${isRM(need)}
+melindungi kenderaan sendiri daripada kecurian	protect one's own vehicle against theft
+Pihak ketiga = orang lain yang terlibat (${B})	Third party = other person involved (${B})
+Premium bulanan = ${isN(t)} ÷ 12 = ${isRM2(b)}	Monthly premium = ${isN(t)} ÷ 12 = ${isRM2(b)}
+Syarikat insurans tidak membayar pampasan: RM0	The insurance company does not pay compensation: RM0
+Dalam insurans, ${d.mk} dikenali sebagai apa?	In insurance, what is ${d.mk} known as?
+Premium dibayar oleh pemegang polisi, ${A}.	The premium is paid by the policyholder, ${A}.
+Kerugian ${isRM(L)} ≤ deduktibel ${isRM(d)}	Loss ${isRM(L)} ≤ deductible ${isRM(d)}
+Terangkan maksud ${d.ist} dalam insurans.	Explain the meaning of ${d.ist} in insurance.
+NCD = ${rr}% × ${isN(b)} = ${isRM2(dis)}	NCD = ${rr}% × ${isN(b)} = ${isRM2(dis)}
+${isRM2(t)} setahun; ${isRM2(b)} sebulan	${isRM2(t)} per year; ${isRM2(b)} per month
+Deduktibel (pemegang polisi): ${isRM(d)}	Deductible (policyholder): ${isRM(d)}
+Insurans yang sesuai untuk ${j[0]} ialah	The suitable insurance to ${j[0]} is
+Apakah istilah insurans bagi “${d.mk}”?	What is the insurance term for “${d.mk}”?
+Pihak kedua = syarikat insurans (${sy})	Second party = insurance company (${sy})
+Kadar premium tahunan per RM1 000 (RM)	Annual premium rate per RM1 000 (RM)
+Nyatakan istilah yang sesuai: ${d.mk}.	State the suitable term: ${d.mk}.
+Pihak pertama = pemegang polisi (${A})	First party = policyholder (${A})
+pihak ketiga, kebakaran dan kecurian	third party, fire and theft
+kereta pemegang polisi yang terbakar	the policyholder's car catching fire
+menanggung kos rawatan di hospital	cover the cost of treatment in hospital
+kereta pemegang polisi yang dicuri	the policyholder's car being stolen
+Tarif motor (Semenanjung Malaysia)	Motor tariff (Peninsular Malaysia)
+insurans perubatan dan kesihatan	medical and health insurance
+Bundarkan ke bawah: ${unit} unit	Round down: ${unit} units
+Pampasan = kerugian − deduktibel	Compensation = loss − deductible
+${vcap(j[1])}; insurans ${j[2]}	${vcap(j[1])}; ${j[2] === 'hayat' ? 'life' : 'general'} insurance
+${100 - m.a}% pemegang polisi	${100 - m.a}% policyholder
+peluang berlakunya kerugian	chance of a loss occurring
+Tujuan: ${j[0]} → ${j[1]}.	Purpose: to ${j[0]} → ${j[1]}.
+Kos rawatan ${isRM(m.kos)}	Treatment cost ${isRM(m.kos)}
+insurans hayat (endowmen)	life insurance (endowment)
+Syarikat Insurans Bestari	Bestari Insurance Company
+Syarikat Insurans Cempaka	Cempaka Insurance Company
+${m.a}% syarikat insurans	${m.a}% insurance company
+insurans hayat sementara	term life insurance
+insurans kemalangan diri	personal accident insurance
+Syarikat Insurans Amanah	Amanah Insurance Company
+Syarikat Insurans Delima	Delima Insurance Company
+Deduktibel: ${isRM(m.d)}	Deductible: ${isRM(m.d)}
+perempuan bukan perokok	female non-smoker
+${vcap(t[1])} dipanggil	${vcap(t[1])} is called
+Polisi ${ISPOL[d.min]}	${vcap(ISPOL[d.min])} policy
+Pampasan (syarikat): ?	Compensation (company): ?
+lelaki bukan perokok	male non-smoker
+penanggung insurans	insurer
+insurans perjalanan	travel insurance
+Kerugian ${isRM(L)}	Loss ${isRM(L)}
+Insurans perjalanan	Travel insurance
+insurans kebakaran	fire insurance
+perempuan perokok	female smoker
+(RM1 000 pertama)	(first RM1 000)
+${A} tanggung RM0	${A} bears RM0
+L, bukan perokok	M, non-smoker
+P, bukan perokok	F, non-smoker
+Tidak dilindungi	Not covered
+Bangunan pejabat	Office building
+bangunan pejabat	office building
+Istilah insurans	Insurance terms
+pemegang polisi	policyholder
+van syarikatnya	a company van
+insurans motor	motor insurance
+lelaki perokok	male smoker
+Kapasiti enjin	Engine capacity
+Ya, dilindungi	Yes, covered
+tidak meliputi	does not cover
+Jenis insurans	Types of insurance
+pihak pertama	first party
+Premium hayat	Life premium
+Premium motor	Motor premium
+Cik Mei Ling	Ms Mei Ling
+Encik Daniel	Mr Daniel
+Encik Ah Kow	Mr Ah Kow
+pihak ketiga	third party
+komprehensif	comprehensive
+Komprehensif	Comprehensive
+Pihak ketiga	Third party
+motosikalnya	a motorcycle
+Bangunan itu	The building
+Encik Kamal	Mr Kamal
+Puan Aisyah	Mrs Aisyah
+Puan Rosnah	Mrs Rosnah
+Encik Jason	Mr Jason
+benefisiari	beneficiary
+Kenal pasti	Identify
+pihak kedua	second party
+Ko-insurans	Co-insurance
+Encik Ravi	Mr Ravi
+Encik Faiz	Mr Faiz
+nilai muka	face value
+deduktibel	deductible
+L, perokok	M, smoker
+P, perokok	F, smoker
+Kilang itu	The factory
+Gudang itu	The warehouse
+Deduktibel	Deductible
+Puan Lina	Mrs Lina
+Cik Nurul	Ms Nurul
+Puan Devi	Mrs Devi
+Perempuan	Female
+Berapakah	What is
+keretanya	a car
+Rumah itu	The house
+Kedai itu	The shop
+tuntutan	claim
+pampasan	compensation
+Nyatakan	State
+Tentukan	Determine
+meliputi	covers
+ setahun	 per year
+polisi	policy
+risiko	risk
+Lelaki	Male
+ tahun	 years
+Hitung	Calculate
+Kilang	Factory
+kilang	factory
+Gudang	Warehouse
+gudang	warehouse
+Encik	Mr
+Rumah	House
+rumah	house
+Kedai	Shop
+kedai	shop
+Umur	Age
+Cari	Find

@@ -1,0 +1,5 @@
+aria-label="Jadual kadar premium insurans hayat"	aria-label="Life insurance premium rate table"
+aria-label="Jadual tarif insurans motor"	aria-label="Motor insurance tariff table"
+? 'l' : 'p') === jen[0]	? 'm' : 'f') === jen[0]
+l.split(', ')[0] === 'L'	l.split(', ')[0] === 'M'
+'hayat', 'deduktibel', 'koins']	'hayat', 'dedukt' + 'ibel', 'koins']

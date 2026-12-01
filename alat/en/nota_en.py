@@ -36,7 +36,7 @@ def kick2(m):
     return "'" + KICK[w] + n + (' (continued)' if c else '') + "'" if w in KICK else m.group(0)
 s = re.sub(r"'([A-Z][A-Z\- ]*?)( \d+)?( \(sambungan\))?'", kick2, s)
 s = s.replace("exec(open(os.path.join(HERE, 'umum.py')).read())\n", "exec(open(os.path.join(HERE, 'umum.py')).read())\n\n\ndef pen(s, items, label=True):\n    return (p('<b>Solution:</b>') if label else '') + steps(s, items)\n\n\ndef note(html, lb='Reminder:'):\n    return f'<div class=\"sl-note\"><b>{lb}</b> {html}</div>'\n", 1)
-L = {"'Peringatan:'": "'Reminder:'", "'Tip:'": "'Tips:'", "'Imbas kembali:'": "'Flashback:'", "'Imbas Kembali:'": "'Flashback:'", "'Buletin:'": "'Bulletin:'", "'Kuiz:'": "'Quiz:'", "'Ingat:'": "'Reminder:'", "'Nota:'": "'Note:'", "'Sudut diskusi:'": "'Discussion corner:'", "'Bijak minda:'": "'Smart mind:'", "'Petua:'": "'Tips:'"}
+L = {"'Peringatan:'": "'Reminder:'", "'Tip:'": "'Tips:'", "'Imbas kembali:'": "'Flashback:'", "'Imbas Kembali:'": "'Flashback:'", "'Buletin:'": "'Bulletin:'", "'Kuiz:'": "'Quiz:'", "'Ingat:'": "'Reminder:'", "'Nota:'": "'Note:'", "'Sudut diskusi:'": "'Discussion corner:'", "'Bijak minda:'": "'Smart mind:'", "'Petua:'": "'Tips:'", "'Ya'": "'Yes'", "'Tidak'": "'No'"}
 for a, b in L.items(): s = s.replace(a, b)
 s = s.replace("'slides.js')", "'slides_en.js')")
 open(out_p, 'w').write(s); print('tulis', out_p, len(used), 'literal')
