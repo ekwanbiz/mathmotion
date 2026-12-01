@@ -1,0 +1,260 @@
+Sebuah bengkel kraf menghasilkan x bakul anyaman dan y tikar mengkuang seminggu. Jumlah hasil seminggu tidak melebihi ${d.n} unit. Bilangan bakul sekurang-kurangnya ${d.kw}bilangan tikar. Sekurang-kurangnya ${d.b} helai tikar dihasilkan seminggu. (a) Tulis sistem ketaksamaan linear bagi situasi ini. (b) Adakah ${d.ta} bakul dan ${d.tb} tikar memenuhi semua syarat? (c) Jika ${d.y0} helai tikar dihasilkan, nyatakan julat bilangan bakul yang boleh dihasilkan.	A craft workshop produces x woven baskets and y mengkuang mats a week. The total weekly output does not exceed ${d.n} units. The number of baskets is at least ${d.kw}the number of mats. At least ${d.b} mats are produced a week. (a) Write the system of linear inequalities for this situation. (b) Do ${d.ta} baskets and ${d.tb} mats satisfy all the conditions? (c) If ${d.y0} mats are produced, state the range of the number of baskets that can be produced.
+Sebuah kedai bakeri menghasilkan x biji kek dan y biji pai sehari. Jumlah kek dan pai yang dihasilkan selebih-lebihnya ${d.n} biji. Bilangan kek sekurang-kurangnya ${d.kw}bilangan pai. Sekurang-kurangnya ${d.b} biji pai dihasilkan sehari. (a) Tulis sistem ketaksamaan linear yang mewakili syarat-syarat ini. (b) Bolehkah kedai itu menghasilkan ${d.ta} biji kek dan ${d.tb} biji pai sehari? (c) Berapakah bilangan maksimum kek yang boleh dihasilkan sehari?	A bakery produces x cakes and y pies a day. The total number of cakes and pies produced is at most ${d.n}. The number of cakes is at least ${d.kw}the number of pies. At least ${d.b} pies are produced a day. (a) Write the system of linear inequalities that represents these conditions. (b) Can the shop produce ${d.ta} cakes and ${d.tb} pies a day? (c) What is the maximum number of cakes that can be produced a day?
+Sebuah kelab sukan ingin membeli x biji bola sepak dan y biji bola jaring. Jumlah bola yang dibeli tidak melebihi ${d.n}. Bilangan bola sepak sekurang-kurangnya ${d.kw}bilangan bola jaring. Sekurang-kurangnya ${d.b} biji bola jaring perlu dibeli. (a) Tulis tiga ketaksamaan yang mewakili syarat-syarat ini. (b) Bolehkah kelab itu membeli ${d.ta} biji bola sepak dan ${d.tb} biji bola jaring? (c) Berapakah bilangan maksimum bola jaring yang boleh dibeli?	A sports club wants to buy x footballs and y netballs. The total number of balls bought does not exceed ${d.n}. The number of footballs is at least ${d.kw}the number of netballs. At least ${d.b} netballs need to be bought. (a) Write three inequalities that represent these conditions. (b) Can the club buy ${d.ta} footballs and ${d.tb} netballs? (c) What is the maximum number of netballs that can be bought?
+Dalam satu ujian, ${vnama()} memperuntukkan ${p} minit bagi setiap soalan objektif dan ${q} minit bagi setiap soalan subjektif. Masa ujian tidak melebihi ${n} minit. Dia menjawab x soalan objektif dan y soalan subjektif. (a) Bentukkan satu ketaksamaan linear. (b) Bolehkah dia menjawab ${a} soalan objektif dan ${b} soalan subjektif? (c) Jika dia menjawab ${x0} soalan objektif, berapakah bilangan maksimum soalan subjektif yang boleh dijawab?	In a test, ${vnama()} allocates ${p} minutes for each objective question and ${q} minutes for each subjective question. The test time does not exceed ${n} minutes. x objective questions and y subjective questions are answered. (a) Form a linear inequality. (b) Can ${a} objective questions and ${b} subjective questions be answered? (c) If ${x0} objective questions are answered, what is the maximum number of subjective questions that can be answered?
+Harga tiket dewasa ialah RM${p} dan harga tiket kanak-kanak ialah RM${q}. Penganjur menjual x tiket dewasa dan y tiket kanak-kanak. Kutipan mestilah sekurang-kurangnya RM${n} untuk menampung kos. (a) Bentukkan satu ketaksamaan linear. (b) Adakah jualan ${a} tiket dewasa dan ${b} tiket kanak-kanak mencukupi? (c) Jika ${x0} tiket dewasa dijual, berapakah bilangan minimum tiket kanak-kanak yang perlu dijual?	The price of an adult ticket is RM${p} and the price of a child ticket is RM${q}. The organiser sells x adult tickets and y child tickets. The collection must be at least RM${n} to cover the costs. (a) Form a linear inequality. (b) Is the sale of ${a} adult tickets and ${b} child tickets sufficient? (c) If ${x0} adult tickets are sold, what is the minimum number of child tickets that need to be sold?
+Sebuah lif boleh membawa muatan selebih-lebihnya ${n * 10} kg. Jisim sebuah kotak A ialah ${p * 10} kg dan jisim sebuah kotak B ialah ${q * 10} kg. Lif itu membawa x kotak A dan y kotak B. (a) Bentukkan satu ketaksamaan linear dan permudahkannya. (b) Bolehkah lif itu membawa ${a} kotak A dan ${b} kotak B serentak? (c) Jika lif itu membawa ${x0} kotak A, berapakah bilangan maksimum kotak B?	A lift can carry a load of at most ${n * 10} kg. The mass of a box A is ${p * 10} kg and the mass of a box B is ${q * 10} kg. The lift carries x boxes A and y boxes B. (a) Form a linear inequality and simplify it. (b) Can the lift carry ${a} boxes A and ${b} boxes B at the same time? (c) If the lift carries ${x0} boxes A, what is the maximum number of boxes B?
+Harga sebuah buku latihan ialah RM${p} dan harga sebatang pen ialah RM${q}. ${vnama()} membeli x buah buku latihan dan y batang pen dengan wang tidak melebihi RM${n}. (a) Bentukkan satu ketaksamaan linear. (b) Bolehkah dia membeli ${a} buah buku latihan dan ${b} batang pen? (c) Jika dia membeli ${x0} buah buku latihan, berapakah bilangan maksimum pen yang boleh dibeli?	The price of an exercise book is RM${p} and the price of a pen is RM${q}. ${vnama()} buys x exercise books and y pens with money not exceeding RM${n}. (a) Form a linear inequality. (b) Can ${a} exercise books and ${b} pens be bought? (c) If ${x0} exercise books are bought, what is the maximum number of pens that can be bought?
+Dalam satu kuiz, setiap jawapan betul diberi ${p} markah dan setiap soalan bonus diberi ${q} markah. Sebuah pasukan menjawab x soalan dengan betul dan y soalan bonus.	In a quiz, each correct answer is given ${p} marks and each bonus question is given ${q} marks. A team answers x questions correctly and y bonus questions.
+${vnama()} mengambil ${p} minit untuk menjawab satu soalan objektif dan ${q} minit untuk satu soalan struktur. Dia menjawab x soalan objektif dan y soalan struktur.	${vnama()} takes ${p} minutes to answer an objective question and ${q} minutes for a structured question. x objective questions and y structured questions are answered.
+Harga sekeping tiket dewasa ialah RM${p} dan harga sekeping tiket kanak-kanak ialah RM${q}. Sebanyak x keping tiket dewasa dan y keping tiket kanak-kanak dijual.	The price of an adult ticket is RM${p} and the price of a child ticket is RM${q}. A total of x adult tickets and y child tickets are sold.
+Gantikan x = ${fmt(hx)} dan y = k: k ${KTOP[op]} ${ktSub(ktH(m, 0, 0, op), hx, 0).replace(/ = .*$/, '')}${c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : ''}	Substitute x = ${fmt(hx)} and y = k: k ${KTOP[op]} ${ktSub(ktH(m, 0, 0, op), hx, 0).replace(/ = .*$/, '')}${c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : ''}
+Bagi ketaksamaan ${t}, nyatakan sama ada garis ${eq} dilukis sebagai garis padu atau garis putus-putus, dan sama ada rantaunya ${pair} garis itu.	For the inequality ${t}, state whether the line ${eq} is drawn as a solid line or a dashed line, and whether the region is ${pair} the line.
+Uji titik ${tpT}: ${fmt(tp[1])} ${KTOP[h.op]} ${ktRhs(-h.A, h.C).replace('x', `(${fmt(tp[0])})`)} = ${fmt(h.C - h.A * tp[0])} ${ktBenar(inT)}.	Test the point ${tpT}: ${fmt(tp[1])} ${KTOP[h.op]} ${ktRhs(-h.A, h.C).replace('x', `(${fmt(tp[0])})`)} = ${fmt(h.C - h.A * tp[0])} ${ktBenar(inT)}.
+(c) y = ${d.y0}: x ≥ ${ktx === '' ? '' : ktx + '('}${d.y0}${ktx === '' ? '' : ')'} = ${kv * d.y0} dan x + ${d.y0} ≤ ${d.n} → x ≤ ${d.n - d.y0}	(c) y = ${d.y0}: x ≥ ${ktx === '' ? '' : ktx + '('}${d.y0}${ktx === '' ? '' : ')'} = ${kv * d.y0} and x + ${d.y0} ≤ ${d.n} → x ≤ ${d.n - d.y0}
+Rajah di bawah menunjukkan rantau berlorek yang dibatasi oleh garis ${eqs}. Tulis ${n} ketaksamaan yang mentakrifkan rantau berlorek itu.	The diagram below shows a shaded region bounded by the lines ${eqs}. Write ${n} inequalities that define the shaded region.
+Sebiji kek cawan berharga RM${p} dan sebuku roti berharga RM${q}. Sebuah gerai menjual x biji kek cawan dan y buku roti dalam sehari.	A cupcake costs RM${p} and a loaf of bread costs RM${q}. A stall sells x cupcakes and y loaves of bread in a day.
+Rajah di bawah menunjukkan rantau berlorek yang dibatasi oleh garis ${eq}. Tulis ketaksamaan yang mentakrifkan rantau berlorek itu.	The diagram below shows a shaded region bounded by the line ${eq}. Write the inequality that defines the shaded region.
+Simbol ${t.includes('≤') || t.includes('≥') ? '≤ atau ≥ memerlukan garis padu' : '&lt; atau &gt; memerlukan garis putus-putus'}.	The symbol ${t.includes('≤') || t.includes('≥') ? '≤ or ≥ requires a solid line' : '&lt; or &gt; requires a dashed line'}.
+Harga sebatang pen ialah RM${p} dan harga sebuah buku nota ialah RM${q}. ${vnama()} membeli x batang pen dan y buah buku nota.	The price of a pen is RM${p} and the price of a notebook is RM${q}. ${vnama()} buys x pens and y notebooks.
+Simbol ${KTOP[h.op]} → ${garis}${ktIsStrict(h.op) ? ' (titik pada garis tidak termasuk)' : ' (titik pada garis termasuk)'}.	Symbol ${KTOP[h.op]} → ${garis}${ktIsStrict(h.op) ? ' (points on the line are not included)' : ' (points on the line are included)'}.
+Rantau ${ktSideTxt(ktSide(h))} → ${ktIsBig(h.op) ? (ktIsStrict(h.op) ? '&gt;' : '≥') : (ktIsStrict(h.op) ? '&lt;' : '≤')}.	Region ${ktSideTxt(ktSide(h))} → ${ktIsBig(h.op) ? (ktIsStrict(h.op) ? '&gt;' : '≥') : (ktIsStrict(h.op) ? '&lt;' : '≤')}.
+Uji titik ${tpT}: ${ktSub(h, tp[0], tp[1])}, ${fmt(h.A * tp[0] + h.B * tp[1])} ${KTOP[h.op]} ${fmt(h.C)} ${ktBenar(inT)}.	Test the point ${tpT}: ${ktSub(h, tp[0], tp[1])}, ${fmt(h.A * tp[0] + h.B * tp[1])} ${KTOP[h.op]} ${fmt(h.C)} ${ktBenar(inT)}.
+Garis ${eq} dilukis pada satah Cartes di bawah. Tulis ketaksamaan yang dipenuhi oleh semua titik dalam rantau berlorek.	The line ${eq} is drawn on the Cartesian plane below. Write the inequality satisfied by all the points in the shaded region.
+Jisim sebuah kotak A ialah ${p} kg dan jisim sebuah kotak B ialah ${q} kg. Sebuah lif membawa x kotak A dan y kotak B.	The mass of a box A is ${p} kg and the mass of a box B is ${q} kg. A lift carries x boxes A and y boxes B.
+Tulis ketaksamaan ${t} dalam bentuk y … mx + c. Seterusnya, nyatakan sama ada rantaunya di atas atau di bawah garis.	Write the inequality ${t} in the form y … mx + c. Hence, state whether its region is above or below the line.
+${intro} Syarat-syaratnya ialah: (i) ${r1} (ii) ${r2} Bentukkan sistem ketaksamaan linear bagi syarat-syarat itu.	${intro} The conditions are: (i) ${r1} (ii) ${r2} Form a system of linear inequalities for the conditions.
+Rantau yang mewakili ${t} hendak dilorek pada satah Cartes. Nyatakan jenis garis ${eq} dan kedudukan rantau itu.	The region that represents ${t} is to be shaded on a Cartesian plane. State the type of the line ${eq} and the position of the region.
+Ungkapkan ketaksamaan ${t} dengan y sebagai perkara rumus, kemudian tentukan kedudukan rantau yang memuaskannya.	Express the inequality ${t} with y as the subject of the formula, then determine the position of the region that satisfies it.
+Dengan menggunakan titik ujian ${tp}, lorek rantau yang memuaskan ketaksamaan ${t} pada satah Cartes di bawah.	By using the test point ${tp}, shade the region that satisfies the inequality ${t} on the Cartesian plane below.
+Garis dalam rajah ialah ${ktGaris(h.op)}, maka simbolnya ${ktIsStrict(h.op) ? '&lt; atau &gt;' : '≤ atau ≥'}.	The line in the diagram is a ${ktGaris(h.op)}, so the symbol is ${ktIsStrict(h.op) ? '&lt; or &gt;' : '≤ or ≥'}.
+Rantau berlorek dalam rajah di bawah memuaskan ${n} ketaksamaan linear. Tulis ketaksamaan-ketaksamaan itu.	The shaded region in the diagram below satisfies ${n} linear inequalities. Write the inequalities.
+(a) Jumlah tidak melebihi ${d.n}: x + y ≤ ${d.n}; x sekurang-kurangnya ${d.kw}y: x ≥ ${ktx}y; y ≥ ${d.b}	(a) The total does not exceed ${d.n}: x + y ≤ ${d.n}; x is at least ${d.kw}y: x ≥ ${ktx}y; y ≥ ${d.b}
+(c) Bucu teratas rantau: x = ${ktx}y dan x + y = ${d.n} → ${kv + 1}y = ${d.n}, y = ${ktFrS(d.n, kv + 1)}	(c) Top vertex of the region: x = ${ktx}y and x + y = ${d.n} → ${kv + 1}y = ${d.n}, y = ${ktFrS(d.n, kv + 1)}
+Diberi sistem ketaksamaan linear ${list}. Semak sama ada ${pt} ialah satu penyelesaian bagi sistem itu.	Given the system of linear inequalities ${list}. Check whether ${pt} is a solution of the system.
+Bahagi kedua-dua belah dengan ${fmt(B)}${B < 0 ? ' dan terbalikkan simbol' : ''}: y ${KTOP[yop]} ${rhs}	Divide both sides by ${fmt(B)}${B < 0 ? ' and reverse the symbol' : ''}: y ${KTOP[yop]} ${rhs}
+${N} berkata titik ${pt} ${cl ? 'memuaskan' : 'tidak memuaskan'} ketaksamaan ${t}. Adakah ${N} betul?	${N} says the point ${pt} ${cl ? 'satisfies' : 'does not satisfy'} the inequality ${t}. Is ${N} correct?
+${N} menukar ketaksamaan ${t} kepada ${wrongT} dan melorek rantau ${wrongS} garis. Adakah ${N} betul?	${N} changes the inequality ${t} to ${wrongT} and shades the region ${wrongS} the line. Is ${N} correct?
+${N} melukis ${eq} sebagai ${cg} dan melorek rantau ${cs} bagi ketaksamaan ${t}. Adakah ${N} betul?	${N} draws ${eq} as a ${cg} and shades the region ${cs} for the inequality ${t}. Is ${N} correct?
+${N} berkata rantau berlorek dalam rajah di bawah mewakili ketaksamaan ${wrong}. Adakah ${N} betul?	${N} says the shaded region in the diagram below represents the inequality ${wrong}. Is ${N} correct?
+Pada satah Cartes di bawah, lukis garis-garis yang sesuai dan lorek rantau yang memuaskan ${list}.	On the Cartesian plane below, draw the suitable lines and shade the region that satisfies ${list}.
+Titik (${x0}, y) terletak dalam rantau sepunya bagi ${list}. Cari nilai integer terkecil bagi y.	The point (${x0}, y) lies in the common region of ${list}. Find the smallest integer value of y.
+Pada satah Cartes di bawah, lukis garis ${eq} dan lorek rantau yang memuaskan ketaksamaan ${t}.	On the Cartesian plane below, draw the line ${eq} and shade the region that satisfies the inequality ${t}.
+Apabila kedua-dua belah dibahagi dengan nombor negatif, simbol ketaksamaan mesti diterbalikkan.	When both sides are divided by a negative number, the inequality symbol must be reversed.
+x ${ktIsBig(h.op) ? 'lebih' : 'kurang'} daripada ${fmt(h.C)} → rantau ${ktSideTxt(side)} ${eq}.	x is ${ktIsBig(h.op) ? 'greater' : 'less'} than ${fmt(h.C)} → region ${ktSideTxt(side)} ${eq}.
+y ${ktIsBig(h.op) ? 'lebih' : 'kurang'} daripada nilai pada garis → rantau ${ktSideTxt(side)}.	y is ${ktIsBig(h.op) ? 'greater' : 'less'} than the value on the line → region ${ktSideTxt(side)}.
+Sekurang-kurangnya satu ketaksamaan tidak dipenuhi, maka titik itu bukan dalam rantau sepunya.	At least one inequality is not satisfied, so the point is not in the common region.
+${N} berkata titik ${pt} tidak terletak dalam rantau sepunya bagi ${list}. Adakah ${N} betul?	${N} says the point ${pt} does not lie in the common region of ${list}. Is ${N} correct?
+Simbol manakah melengkapkan ketaksamaan bagi rantau berlorek: <b>y ? ${ktRhs(-h.A, h.C)}</b>	Which symbol completes the inequality for the shaded region: <b>y ? ${ktRhs(-h.A, h.C)}</b>
+Nyatakan sistem ketaksamaan linear yang mentakrifkan rantau berlorek dalam rajah di bawah.	State the system of linear inequalities that defines the shaded region in the diagram below.
+Gantikan x = k dan y = ${fmt(y0)}: ${fmt(y0)} ${KTOP[op]} ${ktRhs(m, c).replace('x', 'k')}	Substitute x = k and y = ${fmt(y0)}: ${fmt(y0)} ${KTOP[op]} ${ktRhs(m, c).replace('x', 'k')}
+Bahagi dengan ${fmt(m)}${m < 0 ? ' dan terbalikkan simbol' : ''}: k ${KTOP[kop]} ${fmt(v)}	Divide by ${fmt(m)}${m < 0 ? ' and reverse the symbol' : ''}: k ${KTOP[kop]} ${fmt(v)}
+(b) ${sb}; ${sum} ≥ ${n} ${ktBenar(okGE)}, maka ${okGE ? 'mencukupi' : 'tidak mencukupi'}.	(b) ${sb}; ${sum} ≥ ${n} is ${ktBenar(okGE)}, so ${okGE ? 'it is sufficient' : 'it is not sufficient'}.
+y = ${fmt(y)}, maka ${fmt(y)} ${KTOP[h.op]} ${fmt(-h.A * x + h.C)} adalah ${ktBenar(ok)}.	y = ${fmt(y)}, so ${fmt(y)} ${KTOP[h.op]} ${fmt(-h.A * x + h.C)} is ${ktBenar(ok)}.
+Titik (${fmt(hx)}, k) terletak dalam rantau <b>${ktYf(m, c, op)}</b>. Julat nilai k ialah	The point (${fmt(hx)}, k) lies in the region <b>${ktYf(m, c, op)}</b>. The range of values of k is
+x + ${d.b} ≤ ${d.n} → x ≤ ${d.n - d.b}; semak x ≥ ${ktx}y: ${d.n - d.b} ≥ ${kv * d.b} ✓	x + ${d.b} ≤ ${d.n} → x ≤ ${d.n - d.b}; check x ≥ ${ktx}y: ${d.n - d.b} ≥ ${kv * d.b} ✓
+Titik ${pt} terletak dalam rantau yang memuaskan ketaksamaan ${t}. Cari julat nilai k.	The point ${pt} lies in the region that satisfies the inequality ${t}. Find the range of values of k.
+Diberi sistem ketaksamaan ${list}. Jika x = ${x0}, cari nilai integer maksimum bagi y.	Given the system of inequalities ${list}. If x = ${x0}, find the maximum integer value of y.
+Lengkapkan: Bagi ketaksamaan ${t}, garis ${eq} ialah ___ dan rantaunya terletak ___.	Complete: For the inequality ${t}, the line ${eq} is a ___ and its region is ___.
+Nyatakan ketaksamaan linear yang diwakili oleh rantau berlorek dalam rajah di bawah.	State the linear inequality represented by the shaded region in the diagram below.
+${vcap(ktGaris(h.op))} → simbol ${ktIsStrict(h.op) ? '&lt; atau &gt;' : '≤ atau ≥'}.	${vcap(ktGaris(h.op))} → symbol ${ktIsStrict(h.op) ? '&lt; or &gt;' : '≤ or ≥'}.
+Ya, ${N} betul. Titik ${pt} ${ok ? 'memuaskan' : 'tidak memuaskan'} ketaksamaan itu	Yes, ${N} is correct. The point ${pt} ${ok ? 'satisfies' : 'does not satisfy'} the inequality
+(b) ${sb}; ${sum} ≤ ${n} ${ktBenar(okLE)}, maka ${okLE ? 'boleh' : 'tidak boleh'}.	(b) ${sb}; ${sum} ≤ ${n} is ${ktBenar(okLE)}, so the answer is ${okLE ? 'yes' : 'no'}.
+Bagi x = ${x0}, tentukan julat nilai y yang memuaskan sistem ketaksamaan ${list}.	For x = ${x0}, determine the range of values of y that satisfies the system of inequalities ${list}.
+Berdasarkan maklumat berikut, bentukkan satu ketaksamaan linear. ${intro} ${rel}	Based on the following information, form a linear inequality. ${intro} ${rel}
+Lorek rantau sepunya bagi sistem ketaksamaan ${list} pada satah Cartes di bawah.	Shade the common region of the system of inequalities ${list} on the Cartesian plane below.
+${h.t}: lukis ${h.eq} sebagai ${ktGaris(h.op)}, rantau ${ktSideTxt(ktSide(h))}.	${h.t}: draw ${h.eq} as a ${ktGaris(h.op)}, region ${ktSideTxt(ktSide(h))}.
+Sebuah bas rombongan membawa x orang murid lelaki dan y orang murid perempuan.	A tour bus carries x boys and y girls.
+Bentukkan sistem ketaksamaan linear bagi situasi berikut. ${intro} ${r1} ${r2}	Form a system of linear inequalities for the following situation. ${intro} ${r1} ${r2}
+Titik manakah memuaskan semua ketaksamaan <b>${ktDan(S.hs.map(h => h.t))}</b>?	Which point satisfies all the inequalities <b>${ktDan(S.hs.map(h => h.t))}</b>?
+${fr('x', 'y')} ≥ ${fr(a, b)}, darab silang: ${b}x ≥ ${ktTerm(a, 'y', true)}.	${fr('x', 'y')} ≥ ${fr(a, b)}, cross-multiply: ${b}x ≥ ${ktTerm(a, 'y', true)}.
+${fr('x', 'y')} ≤ ${fr(a, b)}, darab silang: ${b}x ≤ ${ktTerm(a, 'y', true)}.	${fr('x', 'y')} ≤ ${fr(a, b)}, cross-multiply: ${b}x ≤ ${ktTerm(a, 'y', true)}.
+Darab kedua-dua belah dengan −1 dan terbalikkan simbol: y ${KTOP[yop]} ${rhs}	Multiply both sides by −1 and reverse the symbol: y ${KTOP[yop]} ${rhs}
+Semak sama ada (x, y) = ${pt} ialah satu penyelesaian bagi ketaksamaan ${t}.	Check whether (x, y) = ${pt} is a solution of the inequality ${t}.
+Lengkapkan: ${t} → ${mid} → y ___ ${rhs}. Nyatakan juga kedudukan rantaunya.	Complete: ${t} → ${mid} → y ___ ${rhs}. Also state the position of its region.
+${intro} ${r1} ${r2} Tulis dua ketaksamaan linear yang mewakili situasi ini.	${intro} ${r1} ${r2} Write two linear inequalities that represent this situation.
+Lukis dan lorek rantau R yang memuaskan semua ketaksamaan berikut: ${list}.	Draw and shade the region R that satisfies all the following inequalities: ${list}.
+"Melebihi" bermaksud lebih daripada, iaitu simbol &gt;, maka y &gt; ${k}x.	"Exceeds" means more than, that is the symbol &gt;, so y &gt; ${k}x.
+${intro} ${N} menulis syarat "${rel}" sebagai ${wrong}. Adakah ${N} betul?	${intro} ${N} writes the condition "${rel}" as ${wrong}. Is ${N} correct?
+Adakah titik ${pt} terletak dalam rantau sepunya bagi ketaksamaan ${list}?	Does the point ${pt} lie in the common region of the inequalities ${list}?
+${fmt(h.A * x + h.B * y)} ${KTOP[h.op]} ${fmt(h.C)} adalah ${ktBenar(ok)}.	${fmt(h.A * x + h.B * y)} ${KTOP[h.op]} ${fmt(h.C)} is ${ktBenar(ok)}.
+Lorek rantau yang tidak mengandungi ${tpT}, iaitu ${ktSideTxt(ktSide(h))}.	Shade the region that does not contain ${tpT}, that is ${ktSideTxt(ktSide(h))}.
+Sebuah kedai perabot menjual x buah kerusi dan y buah meja dalam sebulan.	A furniture shop sells x chairs and y tables in a month.
+Nisbah bilangan ${X} kepada bilangan ${Y} sekurang-kurangnya ${a} : ${b}.	The ratio of the number of ${X} to the number of ${Y} is at least ${a} : ${b}.
+Titik ${pt} terletak dalam rantau ${t}. Cari nilai integer ${ext} bagi k.	The point ${pt} lies in the region ${t}. Find the ${ext} integer value of k.
+Pusat sumber sekolah membeli x buah buku cerita dan y buah buku rujukan.	The school resource centre buys x storybooks and y reference books.
+Adakah titik ${pt} terletak dalam rantau yang mewakili ketaksamaan ${t}?	Does the point ${pt} lie in the region that represents the inequality ${t}?
+(a) ${p * 10}x + ${q * 10}y ≤ ${n * 10}; bahagi dengan 10: ${lhs} ≤ ${n}	(a) ${p * 10}x + ${q * 10}y ≤ ${n * 10}; divide by 10: ${lhs} ≤ ${n}
+Beza x − y mestilah sekurang-kurangnya ${k + 2}, maka x − y ≥ ${k + 2}.	The difference x − y must be at least ${k + 2}, so x − y ≥ ${k + 2}.
+Nisbah bilangan ${X} kepada bilangan ${Y} selebih-lebihnya ${a} : ${b}.	The ratio of the number of ${X} to the number of ${Y} is at most ${a} : ${b}.
+Wakilkan situasi berikut dalam bentuk ketaksamaan linear. ${ctx} ${tot}	Represent the following situation in the form of a linear inequality. ${ctx} ${tot}
+Lorek rantau yang mewakili ketaksamaan ${t} pada satah Cartes di bawah.	Shade the region that represents the inequality ${t} on the Cartesian plane below.
+${intro} ${rel} Tulis satu ketaksamaan linear yang mewakili syarat ini.	${intro} ${rel} Write a linear inequality that represents this condition.
+Sebuah kelab mempunyai x orang ahli lelaki dan y orang ahli perempuan.	A club has x male members and y female members.
+Diberi titik ${pt} memuaskan ketaksamaan ${t}, tentukan julat nilai k.	Given the point ${pt} satisfies the inequality ${t}, determine the range of values of k.
+${intro} Ungkapkan syarat berikut sebagai ketaksamaan linear: "${rel}"	${intro} Express the following condition as a linear inequality: "${rel}"
+Lukis garis ${eq} melalui ${ic.map(p => P(p[0], p[1])).join(' dan ')}.	Draw the line ${eq} through ${ic.map(p => P(p[0], p[1])).join(' and ')}.
+Nilai integer maksimum y = ${d.hi}, nilai integer minimum y = ${d.lo}	Maximum integer value y = ${d.hi}, minimum integer value y = ${d.lo}
+Sebuah kelab sukan membeli x biji bola sepak dan y biji bola jaring.	A sports club buys x footballs and y netballs.
+Gantikan x = ${fmt(x)}: ${ktRhs(-h.A, h.C)} = ${fmt(-h.A * x + h.C)}	Substitute x = ${fmt(x)}: ${ktRhs(-h.A, h.C)} = ${fmt(-h.A * x + h.C)}
+Garis melalui (0, ${fmt(h.C)}) dengan kecerunan ${fmt(-h.A)}: ${eq}.	The line passes through (0, ${fmt(h.C)}) with gradient ${fmt(-h.A)}: ${eq}.
+Lorek rantau yang mengandungi ${tpT}, iaitu ${ktSideTxt(ktSide(h))}.	Shade the region that contains ${tpT}, that is ${ktSideTxt(ktSide(h))}.
+Sebuah kedai bakeri menghasilkan x biji kek dan y buku roti sehari.	A bakery produces x cakes and y loaves of bread a day.
+Kelab Rakan Alam menanam x pasu pokok bunga dan y pasu pokok sayur.	The Nature Club plants x pots of flower plants and y pots of vegetable plants.
+${ctx} ${tot} ${N} menulis ketaksamaan ${wrong}. Adakah ${N} betul?	${ctx} ${tot} ${N} writes the inequality ${wrong}. Is ${N} correct?
+"${frasa}" diwakili oleh simbol ${ans.split(' ').slice(-2, -1)[0]}.	"${frasa}" is represented by the symbol ${ans.split(' ').slice(-2, -1)[0]}.
+titik ${pt} ${ok ? 'memuaskan' : 'tidak memuaskan'} ketaksamaan itu	the point ${pt} ${ok ? 'satisfies' : 'does not satisfy'} the inequality
+Terjemahkan setiap frasa mengikut susunan pemboleh ubah dalam ayat.	Translate each phrase following the order of the variables in the sentence.
+Tentukan sama ada titik ${pt} memuaskan sistem ketaksamaan ${list}.	Determine whether the point ${pt} satisfies the system of inequalities ${list}.
+Membahagi dengan nombor positif tidak mengubah simbol ketaksamaan.	Dividing by a positive number does not change the inequality symbol.
+Ya, ${N} betul. Sekurang-kurangnya satu ketaksamaan tidak dipenuhi	Yes, ${N} is correct. At least one inequality is not satisfied
+${h.eq}: ${ktGaris(h.op)}, rantau ${ktSideTxt(ktSide(h))} → ${h.t}	${h.eq}: ${ktGaris(h.op)}, region ${ktSideTxt(ktSide(h))} → ${h.t}
+Bilangan ${X} melebihi bilangan ${Y} sekurang-kurangnya ${k + 2}.	The number of ${X} exceeds the number of ${Y} by at least ${k + 2}.
+${ctx} ${tot} Tulis ketaksamaan linear yang mewakili situasi ini.	${ctx} ${tot} Write the linear inequality that represents this situation.
+Semua ketaksamaan dipenuhi, maka titik itu dalam rantau sepunya.	All the inequalities are satisfied, so the point is in the common region.
+Maka ${d.bb} ${KTOP[KTFLIP[d.lowOp]]} y ${KTOP[d.hiOp]} ${d.hiR}	Thus ${d.bb} ${KTOP[KTFLIP[d.lowOp]]} y ${KTOP[d.hiOp]} ${d.hiR}
+Bilangan ${X} melebihi bilangan ${Y} selebih-lebihnya ${k + 2}.	The number of ${X} exceeds the number of ${Y} by at most ${k + 2}.
+Rantau ${ktSideTxt(ktSide(h))} ${eq} (${ktGaris(h.op)}) dilorek	The region ${ktSideTxt(ktSide(h))} ${eq} (${ktGaris(h.op)}) is shaded
+${ctx} ${tot} Bentukkan satu ketaksamaan linear dalam x dan y.	${ctx} ${tot} Form a linear inequality in x and y.
+"${X} sekurang-kurangnya ${k} kali ${Y}" bermaksud x ≥ ${k}y.	"${X} is at least ${k} times ${Y}" means x ≥ ${k}y.
+"${Y} kurang daripada ${k} kali ${X}" bermaksud y &lt; ${k}x.	"${Y} is less than ${k} times ${X}" means y &lt; ${k}x.
+Titik itu terletak pada garis ${ktEq(h)} (${ktGaris(h.op)}).	The point lies on the line ${ktEq(h)} (${ktGaris(h.op)}).
+Titik manakah terletak dalam <b>rantau sepunya</b> berlorek?	Which point lies in the shaded <b>common region</b>?
+"${X} selebih-lebihnya ${k} kali ${Y}" bermaksud x ≤ ${k}y.	"${X} is at most ${k} times ${Y}" means x ≤ ${k}y.
+Gantikan x = ${fmt(x)} dan y = ${fmt(y)}: ${ktSub(h, x, y)}	Substitute x = ${fmt(x)} and y = ${fmt(y)}: ${ktSub(h, x, y)}
+"Sekurang-kurangnya" bermaksud ≥ (boleh sama dengan ${n}).	"At least" means ≥ (can be equal to ${n}).
+Seorang penternak memelihara x ekor ayam dan y ekor itik.	A farmer rears x chickens and y ducks.
+Bilangan ${X} sekurang-kurangnya ${k} kali bilangan ${Y}.	The number of ${X} is at least ${k} times the number of ${Y}.
+Tentukan sama ada titik ${pt} memuaskan ketaksamaan ${t}.	Determine whether the point ${pt} satisfies the inequality ${t}.
+"Kurang daripada" tidak termasuk ${n}, maka x &lt; ${n}.	"Less than" does not include ${n}, so x &lt; ${n}.
+Sistem ketaksamaan manakah mentakrifkan rantau berlorek?	Which system of inequalities defines the shaded region?
+Bilangan ${X} selebih-lebihnya ${k} kali bilangan ${Y}.	The number of ${X} is at most ${k} times the number of ${Y}.
+"Tidak kurang daripada" bermaksud ≥, maka y ≥ ${k + 3}.	"Not less than" means ≥, so y ≥ ${k + 3}.
+(a) ${p * 10}x + ${q * 10}y ≤ ${n * 10}, iaitu ${lhs} ≤	(a) ${p * 10}x + ${q * 10}y ≤ ${n * 10}, that is ${lhs} ≤
+Bilangan ${Y} kurang daripada ${k} kali bilangan ${X}.	The number of ${Y} is less than ${k} times the number of ${X}.
+"Selebih-lebihnya" bermaksud ≤, maka x − y ≤ ${k + 2}.	"At most" means ≤, so x − y ≤ ${k + 2}.
+"Tidak melebihi" bermaksud ≤ (boleh sama dengan ${n}).	"Does not exceed" means ≤ (can be equal to ${n}).
+Gantikan nilai x dan y ke dalam ketaksamaan dan semak.	Substitute the values of x and y into the inequality and check.
+${ctx} ${tot} Lengkapkan ketaksamaan: ${lhs} ___ ${n}	${ctx} ${tot} Complete the inequality: ${lhs} ___ ${n}
+(c) x paling besar apabila y paling kecil: y = ${d.b}	(c) x is largest when y is smallest: y = ${d.b}
+Jumlah = ${p === 1 ? '' : p}x + ${q === 1 ? '' : q}y	Total = ${p === 1 ? '' : p}x + ${q === 1 ? '' : q}y
+Titik manakah <b>memuaskan</b> ketaksamaan ${h.t}?	Which point <b>satisfies</b> the inequality ${h.t}?
+Maka titik ${pt} tidak memuaskan ketaksamaan itu.	Thus the point ${pt} does not satisfy the inequality.
+Rantau berlorek terletak ${ktSideTxt(ktSide(h))}.	The shaded region lies ${ktSideTxt(ktSide(h))}.
+Titik manakah <b>tidak</b> memuaskan ${ktStd(h)}?	Which point does <b>not</b> satisfy ${ktStd(h)}?
+Bilangan ${Y} melebihi ${k} kali bilangan ${X}.	The number of ${Y} exceeds ${k} times the number of ${X}.
+${vcap(garis)}; rantau ${ktSideTxt(side)} ${eq}	${vcap(garis)}; region ${ktSideTxt(side)} ${eq}
+Lorek kawasan yang bertindih bagi semua rantau.	Shade the area that overlaps for all the regions.
+Ketaksamaan <b>${ktStd(h)}</b> bersamaan dengan	The inequality <b>${ktStd(h)}</b> is equivalent to
+Jumlah ${X} dan ${Y} sekurang-kurangnya ${n}.	The total of ${X} and ${Y} is at least ${n}.
+Bilangan ${Y} tidak kurang daripada ${k + 3}.	The number of ${Y} is not less than ${k + 3}.
+Ketaksamaan manakah mewakili rantau berlorek?	Which inequality represents the shaded region?
+Rantau sepunya dilorek (lihat rajah jawapan)	The common region is shaded (see the answer diagram)
+&lt; atau &gt; memerlukan garis putus-putus	&lt; or &gt; requires a dashed line
+Maka titik ${pt} memuaskan ketaksamaan itu.	Thus the point ${pt} satisfies the inequality.
+Jumlah wang yang dibelanjakan ${f} RM${n}.	The total amount of money spent ${f} RM${n}.
+Bagaimanakah rantau <b>${h.t}</b> dilukis?	How is the region <b>${h.t}</b> drawn?
+Jumlah masa yang diambil ${f} ${n} minit.	The total time taken ${f} ${n} minutes.
+Jumlah ${X} dan ${Y} tidak melebihi ${n}.	The total of ${X} and ${Y} does not exceed ${n}.
+Rantau berlorek dibatasi oleh garis ${eq}	The shaded region is bounded by the line ${eq}
+Jumlah kutipan jualan tiket ${f} RM${n}.	The total collection from ticket sales ${f} RM${n}.
+Simbol ${KTOP[h.op]} → ${ktGaris(h.op)}.	Symbol ${KTOP[h.op]} → ${ktGaris(h.op)}.
+Titik itu memuaskan setiap ketaksamaan.	The point satisfies every inequality.
+Jumlah markah pasukan itu ${f} ${n}.	The team's total marks ${f} ${n}.
+Nilai integer ${ext}: k = ${fmt(ev)}	${ext} integer value: k = ${fmt(ev)}
+Rantau berlorek dibatasi oleh ${eqs}	The shaded region is bounded by ${eqs}
+Nilai integer maksimum y = ${d.ymax}	Maximum integer value y = ${d.ymax}
+Bilangan ${X} kurang daripada ${n}.	The number of ${X} is less than ${n}.
+${pt} terletak dalam rantau sepunya	${pt} lies in the common region
+Jumlah ahli kelab ${f} ${n} orang.	The total number of club members ${f} ${n}.
+ (titik pada garis tidak termasuk)	 (points on the line are not included)
+Nilai integer maksimum y = ${ymax}	Maximum integer value y = ${ymax}
+Garis putus-putus, rantau di bawah	Dashed line, region below
+Garis putus-putus, rantau di kanan	Dashed line, region on the right
+Jumlah jualan sehari ${f} RM${n}.	The total sales in a day ${f} RM${n}.
+Nilai integer minimum y = ${ymin}	Minimum integer value y = ${ymin}
+Bilangan maksimum kek = ${d.xmax}	Maximum number of cakes = ${d.xmax}
+Garis putus-putus, rantau di atas	Dashed line, region above
+Garis putus-putus, rantau di kiri	Dashed line, region on the left
+Jumlah jisim kotak ${f} ${n} kg.	The total mass of the boxes ${f} ${n} kg.
+≤ atau ≥ memerlukan garis padu	≤ or ≥ requires a solid line
+Rantau sepunya dan empat titik	Common region and four points
+Rantau sepunya dua ketaksamaan	Common region of two inequalities
+Kedudukan rantau tidak tepat.	The position of the region is not accurate.
+ (titik pada garis termasuk)	 (points on the line are included)
+Garis sempadan ialah ${eq}.	The boundary line is ${eq}.
+Rantau sepunya bagi ${list}	Common region of ${list}
+tidak semua syarat dipenuhi	not all the conditions are satisfied
+Garis padu, rantau di bawah	Solid line, region below
+Garis padu, rantau di kanan	Solid line, region on the right
+di sebelah kiri atau kanan	to the left or right of
+Garis padu, rantau di atas	Solid line, region above
+Garis padu, rantau di kiri	Solid line, region on the left
+ dan terbalikkan simbol	 and reverse the symbol
+Sistem: ${t1} dan ${t2}	System: ${t1} and ${t2}
+Rantau ${h.t} berlorek	Region ${h.t} shaded
+tidak kurang daripada	is not less than
+${sym} (iaitu ${ans})	${sym} (that is ${ans})
+di atas atau di bawah	above or below
+Gantikan x = ${d.x0}:	Substitute x = ${d.x0}:
+semua syarat dipenuhi	all the conditions are satisfied
+Garis sempadan sistem	Boundary lines of the system
+Satah Cartes kosong	Blank Cartesian plane
+sekurang-kurangnya	is at least
+garis putus-putus	dashed line
+Garis putus-putus	Dashed line
+selebih-lebihnya	is at most
+kurang daripada	is less than
+murid perempuan	girls
+tidak memuaskan	does not satisfy
+Tidak memuaskan	It does not satisfy
+Tidak mencukupi	It is not sufficient
+tidak mencukupi	it is not sufficient
+Titik memuaskan	Points that satisfy
+tidak melebihi	does not exceed
+lebih daripada	is more than
+&lt; atau &gt;	&lt; or &gt;
+Julat: ${d.xr}	Range: ${d.xr}
+Garis & rantau	Lines & regions
+Rantau sepunya	Common region
+paling banyak	is a maximum of
+Ya, memuaskan	Yes, it satisfies
+Rantau ${h.t}	Region ${h.t}
+Ya, mencukupi	Yes, it is sufficient
+Satah Cartes	Cartesian plane
+murid lelaki	boys
+buku rujukan	reference books
+Maka ${h.t}.	Thus ${h.t}.
+bola jaring	netballs
+buku cerita	storybooks
+pokok bunga	flower plants
+pokok sayur	vegetable plants
+Maka ${ans}	Thus ${ans}
+tidak boleh	no
+garis padu	solid line
+bola sepak	footballs
+tiga kali 	three times 
+Garis padu	Solid line
+memuaskan	satisfies
+mencukupi	it is sufficient
+dua kali 	twice 
+Baca graf	Reading graphs
+melebihi	exceeds
+≤ atau ≥	≤ or ≥
+terkecil	smallest
+terbesar	largest
+kerusi	chairs
+kurang	less
+ dan 	 and 
+benar	true
+palsu	false
+lebih	greater
+Tidak	No
+boleh	yes
+meja	tables
+roti	loaves of bread
+ayam	chickens
+itik	ducks
+tiga	three
+kek	cakes
+dua	two

@@ -1,0 +1,6 @@
+'Ya'	'Yes'
+const ktSideTxt = s => (s === 'atas' || s === 'bawah' ? `di ${s} garis` : `di sebelah ${s} garis`);	const ktSideTxt = s => ({ atas: 'above the line', bawah: 'below the line', kanan: 'to the right of the line', kiri: 'to the left of the line' })[s];
+wrongS = `di ${side === 'atas' ? 'bawah' : 'atas'}`	wrongS = side === 'atas' ? 'below' : 'above'
+`Simbol ${KTOP[yop]} → rantau di ${side} garis y = ${rhs}.`	`Symbol ${KTOP[yop]} → region ${side === 'atas' ? 'above' : 'below'} the line y = ${rhs}.`
+`y ${KTOP[yop]} ${rhs}; rantau di ${side} garis`	`y ${KTOP[yop]} ${rhs}; region ${side === 'atas' ? 'above' : 'below'} the line`
+lab = `${ktIsStrict(h.op) ? 'Garis putus-putus' : 'Garis padu'}, rantau di ${s}`	lab = `${ktIsStrict(h.op) ? 'Dashed line' : 'Solid line'}, region ${({ atas: 'above', bawah: 'below', kanan: 'on the right', kiri: 'on the left' })[s]}`
