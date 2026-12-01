@@ -1,0 +1,43 @@
+"""English (DLP) simulasi Bab 8 T5 Pemodelan (Mathematical Modeling). Jalankan dari akar repo."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sim_en import jalankan
+T = {
+ 'kitaran-pemodelan': [('<title>Kitaran Pemodelan · Bab 8</title>', '<title>Modeling Cycle · Chapter 8</title>'), ('<h1>Kitaran Pemodelan</h1>', '<h1>Modeling Cycle</h1>'),
+   ('aria-label="Kitaran enam langkah pemodelan matematik"', 'aria-label="Six-step cycle of mathematical modeling"'), ('>Pilih masalah<', '>Choose a problem<'),
+   ('>◀ Sebelum<', '>◀ Previous<'),
+   ("const LS=['Kenal pasti masalah','Andaian & pemboleh ubah','Aplikasi matematik','Tentusahkan & tafsir','Murnikan model','Laporkan dapatan'];",
+    "const LS=['Identify the problem','Assumptions & variables','Apply mathematics','Verify & interpret','Refine the model','Report the findings'];"),
+   ("const LS2=[['Kenal pasti','masalah'],['Andaian &','pemboleh ubah'],['Aplikasi','matematik'],['Tentusahkan','& tafsir'],['Murnikan','model'],['Laporkan','dapatan']];",
+    "const LS2=[['Identify the','problem'],['Assumptions &','variables'],['Apply','mathematics'],['Verify','& interpret'],['Refine the','model'],['Report the','findings']];"),
+   ("'Langkah '+(S.s+1)", "'Step '+(S.s+1)"),
+   ("{n:'Sewa basikal',pl:'Wang Aina (RM)'", "{n:'Bicycle rental',pl:'Aina\\'s money (RM)'"),
+   ('`Aina ada RM${B}. Sewa basikal: caj asas RM5 + RM3 sejam. Berapa jam maksimum dia boleh menyewa?`', '`Aina has RM${B}. Bicycle rental: basic charge RM5 + RM3 per hour. What is the maximum number of hours she can rent?`'),
+   ('`Andaian: kadar tetap, tiada caj lain, sewa ikut jam penuh.<br>Pemboleh ubah: <b>t</b> = masa (jam), <b>C</b> = kos (RM).`', '`Assumption: fixed rate, no other charges, rental by full hours.<br>Variables: <b>t</b> = time (hours), <b>C</b> = cost (RM).`'),
+   ('`Model linear: <b>C = 3t + 5</b>', '`Linear model: <b>C = 3t + 5</b>'),
+   ('`t mesti nombor bulat → t = ${t}.<br>Semak: ', '`t must be a whole number → t = ${t}.<br>Check: '), ('${r?`(baki RM${r})`', '${r?`(balance RM${r})`'),
+   ('`Jika ada caj insurans RM2, model diperhalusi: C = 3t + 7 → t = ${Math.max(0,Math.floor((B-7)/3))} jam.`', '`If there is an insurance charge of RM2, the model is refined: C = 3t + 7 → t = ${Math.max(0,Math.floor((B-7)/3))} hours.`'),
+   ('`Laporan: Aina boleh menyewa basikal selama <b>${t} jam</b>.`', '`Report: Aina can rent a bicycle for <b>${t} hours</b>.`'),
+   ("{n:'Lawatan bas',pl:'Bilangan peserta'", "{n:'Bus trip',pl:'Number of participants'"),
+   ('`${n} orang akan menyertai lawatan. Setiap bas memuatkan 44 orang. Berapa bas perlu disewa?`', '`${n} people will join a trip. Each bus holds 44 people. How many buses need to be rented?`'),
+   ('`Andaian: semua bas sama saiz; setiap tempat duduk digunakan.<br>Pemboleh ubah: <b>b</b> = bilangan bas.`', '`Assumption: all buses are the same size; every seat is used.<br>Variable: <b>b</b> = number of buses.`'),
+   ('`Bilangan bas mesti nombor bulat → b = ${b}. Semak: ', '`The number of buses must be a whole number → b = ${b}. Check: '),
+   ('`Jika 2 guru pengiring setiap bas: ', '`If there are 2 accompanying teachers on each bus: '), ('`Laporan: sewa <b>${b} buah bas</b>.`', '`Report: rent <b>${b} buses</b>.`'),
+   ("{n:'Bakteria',pl:'Masa t (jam)'", "{n:'Bacteria',pl:'Time t (hours)'"),
+   ('`Terdapat 200 bakteria. Bilangannya berganda dua setiap jam. Berapakah bilangan bakteria selepas ${t} jam?`', '`There are 200 bacteria. The number doubles every hour. What is the number of bacteria after ${t} hours?`'),
+   ('`Andaian: makanan & ruang mencukupi; tiada bakteria mati.<br>Pemboleh ubah: <b>t</b> = masa (jam), <b>N</b> = bilangan bakteria.`', '`Assumption: enough food & space; no bacteria die.<br>Variables: <b>t</b> = time (hours), <b>N</b> = number of bacteria.`'),
+   ('`Model eksponen: <b>N = 200(2ᵗ)</b>', '`Exponential model: <b>N = 200(2ᵗ)</b>'),
+   ('`Nisbah berturutan tetap = 2 ✓. Nilai positif dan bertambah – munasabah.`', '`Constant consecutive ratio = 2 ✓. The values are positive and increasing – reasonable.`'),
+   ('`Ruang terhad: untuk t besar, pertumbuhan perlahan. Model perlu diperhalusi (contoh: had maksimum).`', '`Limited space: for large t, growth slows down. The model needs to be refined (example: a maximum limit).`'),
+   ('`Laporan: selepas ${t} jam terdapat <b>${nf(N)}</b> bakteria.`', '`Report: after ${t} hours there are <b>${nf(N)}</b> bacteria.`')],
+ 'padankan-model': [('<title>Padankan Model · Bab 8</title>', '<title>Match the Model · Chapter 8</title>'), ('<h1>Padankan Model</h1>', '<h1>Match the Model</h1>'),
+   ('aria-label="Graf data dan model"', 'aria-label="Graph of data and model"'),
+   ("[['Sewa dewan',", "[['Hall rental',"), ("['Lontaran',", "['Throw',"), ("['Bakteria',", "['Bacteria',"),
+   ("n:'Kuadratik'", "n:'Quadratic'"), ("n:'Eksponen'", "n:'Exponential'"),
+   ("'Titik biru = data · garis oren = model · garis merah = ralat'", "'Blue points = data · orange line = model · red lines = error'"),
+   ('`Purata ralat = ', '`Mean error = '), ("'<b style=\"color:#34D399\">Padanan sangat baik!</b>'", "'<b style=\"color:#34D399\">Very good fit!</b>'"),
+   ("'Hampir – laraskan lagi.'", "'Close – adjust further.'"), ("'Belum sepadan.'", "'Not a match yet.'"),
+   ("'Tentusahkan: model ini boleh digunakan untuk meramal.'", "'Verify: this model can be used to predict.'"),
+   ("'Petua: semak beza pertama (linear), beza kedua (kuadratik) atau nisbah (eksponen).'", "'Tip: check the first differences (linear), second differences (quadratic) or ratios (exponential).'")],
+}
+jalankan('pemodelan', T)

@@ -1,0 +1,3 @@
+aria-label="Jadual nilai ${X} dan ${Y}"	aria-label="Table of values of ${X} and ${Y}"
+pmOpts('Model ' + kind,	pmOpts({linear: 'Linear model', kuadratik: 'Quadratic model', eksponen: 'Exponential model'}[kind],
+c.ctx.startsWith('isi padu')	c.ctx.startsWith('volume')

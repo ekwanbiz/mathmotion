@@ -1,0 +1,189 @@
+Gunakan proses pemodelan matematik: Pelan telefon P mengenakan RM${A} sebulan dan RM${a} bagi setiap GB data. Pelan Q mengenakan RM${B} sebulan dan RM${b} bagi setiap GB. Bagi berapa GB data kedua-dua pelan sama kos, dan pelan manakah lebih jimat jika menggunakan ${x + 2} GB?	Use the mathematical modeling process: Phone plan P charges RM${A} a month and RM${a} for every GB of data. Plan Q charges RM${B} a month and RM${b} for every GB. For how many GB of data do both plans cost the same, and which plan is cheaper when using ${x + 2} GB?
+Gunakan pemodelan matematik untuk menyelesaikan: Keuntungan harian sebuah gerai, U (RM), apabila harga sebiji burger ialah RM x dimodelkan oleh U = −${pmN(a)}x² + ${b}x. Cari harga burger yang memberi keuntungan maksimum dan keuntungan itu.	Use mathematical modeling to solve: The daily profit of a stall, U (RM), when the price of a burger is RM x is modelled by U = −${pmN(a)}x² + ${b}x. Find the price of the burger that gives the maximum profit and that profit.
+Gunakan pemodelan matematik untuk menyelesaikan: Sebuah tangki mengandungi ${L} liter air. Air dialirkan keluar dengan kadar tetap ${q} liter seminit. Bina model isi padu air, V, selepas t minit dan cari masa tangki menjadi kosong.	Use mathematical modeling to solve: A tank contains ${L} litres of water. Water flows out at a constant rate of ${q} litres per minute. Construct a model of the volume of water, V, after t minutes and find the time the tank becomes empty.
+Gunakan pemodelan matematik untuk menyelesaikan: Harga sebuah kereta baharu ialah RM${pmN(P)}. Nilainya menyusut 20% setiap tahun. Bina model nilai kereta, V, selepas t tahun dan cari nilainya selepas ${t} tahun.	Use mathematical modeling to solve: The price of a new car is RM${pmN(P)}. Its value depreciates by 20% every year. Construct a model of the value of the car, V, after t years and find its value after ${t} years.
+Gunakan proses pemodelan matematik: Sebuah kolam mempunyai ${a} helai daun teratai. Bilangan daun berganda dua setiap minggu. Ramalkan bilangan daun selepas ${t} minggu dan nyatakan satu batasan model ini.	Use the mathematical modeling process: A pond has ${a} lotus leaves. The number of leaves doubles every week. Predict the number of leaves after ${t} weeks and state one limitation of this model.
+Model ${d.model} digunakan untuk meramal ${d.ap}. Data sebenar menunjukkan ${d.ap} = ${d.obs} apabila ${d.cond}. Hitung nilai daripada model dan nyatakan sama ada model boleh diterima (beza ≤ ${d.tol}).	The model ${d.model} is used to predict the ${d.ap}. Actual data shows that the ${d.ap} = ${d.obs} when ${d.cond}. Calculate the value from the model and state whether the model is acceptable (difference ≤ ${d.tol}).
+Sebiji bola dilontar ke atas. Tingginya ialah ${d.model}, dengan h dalam meter dan t dalam saat. Bilakah bola mencapai tinggi maksimum, berapakah tinggi itu, dan bilakah ia jatuh ke tanah?	A ball is thrown upwards. Its height is ${d.model}, with h in metres and t in seconds. When does the ball reach its maximum height, what is that height, and when does it fall to the ground?
+Gunakan proses pemodelan matematik: ${n} orang murid dan ${p} orang guru akan menyertai lawatan. Setiap bas boleh membawa ${k} orang. Berapakah bilangan bas minimum yang perlu disewa?	Use the mathematical modeling process: ${n} pupils and ${p} teachers will join a trip. Each bus can carry ${k} people. What is the minimum number of buses that need to be rented?
+Seorang murid baru sahaja ${d.arah === 'selepas' ? 'selesai' : 'akan memulakan'} langkah “${d.L}”. Apakah langkah ${d.arah === 'selepas' ? 'seterusnya' : 'sebelumnya'}?	A pupil ${d.arah === 'selepas' ? 'has just completed' : 'is about to start'} the step “${d.L}”. What is the ${d.arah === 'selepas' ? 'next' : 'previous'} step?
+Jadual di bawah menunjukkan nilai ${d.Y} bagi beberapa nilai ${d.X}. Tentukan jenis model (linear, kuadratik atau eksponen) yang paling sesuai. Beri sebab.	The table below shows the values of ${d.Y} for several values of ${d.X}. Determine the most suitable type of model (linear, quadratic or exponential). Give a reason.
+Tentusahkan model ${d.model}: apabila ${d.cond}, nilai sebenar ialah ${d.obs}. Adakah model ini boleh diterima jika beza yang dibenarkan ialah ${d.tol}?	Verify the model ${d.model}: when ${d.cond}, the actual value is ${d.obs}. Is this model acceptable if the allowed difference is ${d.tol}?
+Sekumpulan murid membina model ${d.model}. Data yang dikumpul: ${d.cond}, ${d.ap} = ${d.obs}. Dengan had beza ${d.tol}, perlukah model ini diperhalusi?	A group of pupils constructed the model ${d.model}. Data collected: ${d.cond}, ${d.ap} = ${d.obs}. With a difference limit of ${d.tol}, does this model need to be refined?
+Tinggi, h m, sebiji bola selepas t saat dimodelkan oleh ${d.model}. Cari (a) tinggi maksimum bola, (b) masa bola mencecah tanah.	The height, h m, of a ball after t seconds is modelled by ${d.model}. Find (a) the maximum height of the ball, (b) the time the ball hits the ground.
+Model ${d.model} menerangkan gerakan sebiji bola (h dalam m, t dalam s). Tentukan tinggi maksimum dan masa bola berada di udara.	The model ${d.model} describes the motion of a ball (h in m, t in s). Determine the maximum height and the time the ball is in the air.
+Berdasarkan jadual di bawah (${d.ctx}), bina model matematik yang sesuai. Seterusnya, ramalkan ${d.Y} apabila ${d.X} = ${d.xp}.	Based on the table below (${d.ctx}), construct a suitable mathematical model. Hence, predict ${d.Y} when ${d.X} = ${d.xp}.
+Berdasarkan data dalam jadual, adakah hubungan antara ${d.X} dan ${d.Y} linear, kuadratik atau eksponen? Tunjukkan ujian anda.	Based on the data in the table, is the relationship between ${d.X} and ${d.Y} linear, quadratic or exponential? Show your test.
+Jadual di bawah menunjukkan data ${d.ctx}. Kenal pasti jenis model dan bina model matematik bagi ${d.Y} dalam sebutan ${d.X}.	The table below shows data on the ${d.ctx}. Identify the type of model and construct a mathematical model for ${d.Y} in terms of ${d.X}.
+${d.s} (a) Bina model matematik bagi ${d.y} (RM) dalam sebutan ${d.x} (${d.xu}). (b) Cari ${d.ask} jika ${d.y} = RM${d.Y}.	${d.s} (a) Construct a mathematical model for ${d.y} (RM) in terms of ${d.x} (${d.xu}). (b) Find the ${d.ask} if ${d.y} = RM${d.Y}.
+Dalam satu projek pemodelan matematik, ${d.act.toLowerCase()}. Nyatakan langkah proses pemodelan matematik yang terlibat.	In a mathematical modeling project, ${d.act.toLowerCase()}. State the step of the mathematical modeling process involved.
+${d.s} Nyatakan satu andaian, bina model ${d.y} dalam sebutan ${d.x}, kemudian hitung ${d.x} apabila ${d.y} = ${d.Y}.	${d.s} State one assumption, construct a model of ${d.y} in terms of ${d.x}, then calculate ${d.x} when ${d.y} = ${d.Y}.
+Seorang murid mengumpul data seperti jadual di bawah. Pilih model matematik yang sesuai untuk data ini dan terangkan.	A pupil collected data as in the table below. Choose a suitable mathematical model for this data and explain.
+Nilai model = ${pmN(val)}; beza = ${pmN(diff)}; ${ok ? 'model boleh diterima' : 'model perlu diperhalusi'}	Model value = ${pmN(val)}; difference = ${pmN(diff)}; ${ok ? 'the model is acceptable' : 'the model needs to be refined'}
+Langkah “membuat andaian dan mengenal pasti pemboleh ubah”: ${d.sit} Nyatakan pemboleh ubah ${d.jenis}.	Step “making assumptions and identifying the variables”: ${d.sit} State the ${d.jenis} variable.
+${d.s} Seorang pelanggan membayar RM${d.Y}. Dengan membina model matematik, tentukan ${d.ask} (${d.x}).	${d.s} A customer pays RM${d.Y}. By constructing a mathematical model, determine the ${d.ask} (${d.x}).
+Andaian: semua bas sama saiz; setiap tempat duduk boleh digunakan. Pemboleh ubah: b = bilangan bas.	Assumption: all buses are the same size; every seat can be used. Variable: b = number of buses.
+Ahli kumpulan berbincang tentang apa yang perlu dicari, iaitu kos minimum untuk lawatan sekolah	Group members discuss what needs to be found, that is the minimum cost for a school trip
+Bilangan pengikut sebuah akaun media sosial ialah {a} dan menjadi tiga kali ganda setiap bulan.	The number of followers of a social media account is {a} and triples every month.
+Sebuah syarikat mencetak baju dengan caj reka bentuk RM{a} dan RM{b} bagi setiap helai baju.	A company prints T-shirts with a design charge of RM{a} and RM{b} for every T-shirt.
+Data y bagi x = 0, 1, 2, 3, 4: ${S.ys.map(pmN).join(', ')}. Model yang paling sesuai ialah	Data y for x = 0, 1, 2, 3, 4: ${S.ys.map(pmN).join(', ')}. The most suitable model is
+Murid mengenal pasti maklumat yang diberi dan maklumat yang tidak diketahui dalam masalah	Pupils identify the given information and the unknown information in the problem
+Model tidak sepadan dengan data, jadi murid menambah caj perkhidmatan ke dalam persamaan	The model does not match the data, so pupils add a service charge into the equation
+${pmN(N)} helai; batasan: kolam terhad, pertumbuhan tidak boleh berganda selama-lamanya	${pmN(N)} leaves; limitation: the pond is limited, growth cannot double forever
+Murid menukar model linear kepada model eksponen kerana data bertambah secara berganda	Pupils change the linear model to an exponential model because the data increases by multiples
+Tentusahkan: kolam ada saiz terhad, jadi model perlu diperhalusi untuk tempoh panjang.	Verify: the pond has a limited size, so the model needs to be refined for a long period.
+Diberi model eksponen ${d.model}, dengan ${d.t0}. Hitung ${d.ap} apabila t = ${d.t}.	Given the exponential model ${d.model}, with ${d.t0}. Calculate the ${d.ap} when t = ${d.t}.
+${d.sit} Apakah pemboleh ubah ${d.jenis} yang sesuai untuk membina model matematik?	${d.sit} What is the suitable ${d.jenis} variable for constructing a mathematical model?
+Data ${d.ctx} diberikan dalam jadual. Tulis model matematik yang mewakili data itu.	Data on the ${d.ctx} is given in the table. Write a mathematical model that represents the data.
+“${d.act}.” Aktiviti ini ialah langkah yang mana dalam proses pemodelan matematik?	“${d.act}.” Which step of the mathematical modeling process is this activity?
+Dalam proses pemodelan matematik, apakah langkah yang ${d.arah} langkah “${d.L}”?	In the mathematical modeling process, what is the step ${d.arah === 'selepas' ? 'after' : 'before'} the step “${d.L}”?
+Sebuah kedai menyewakan basikal dengan caj asas RM{a} dan RM{b} bagi setiap jam.	A shop rents out bicycles with a basic charge of RM{a} and RM{b} for every hour.
+Kenal pasti langkah proses pemodelan matematik bagi aktiviti berikut: ${d.act}.	Identify the step of the mathematical modeling process for the following activity: ${d.act}.
+Gunakan model ${d.model} untuk meramal ${d.y} apabila ${d.x} = ${d.X}. (${d.s})	Use the model ${d.model} to predict ${d.y} when ${d.x} = ${d.X}. (${d.s})
+Langkah ${i + 1} ${after ? 'diikuti oleh' : 'didahului oleh'} langkah ${j + 1}.	Step ${i + 1} ${after ? 'is followed by' : 'is preceded by'} step ${j + 1}.
+Tinggi maksimum ${pmN(hm)} m (t = ${pmN(tm)} s); mencecah tanah pada t = ${T} s	Maximum height ${pmN(hm)} m (t = ${pmN(tm)} s); hits the ground at t = ${T} s
+Tambang teksi ialah RM{a} bagi caj permulaan dan RM{b} bagi setiap kilometer.	The taxi fare is RM{a} for the initial charge and RM{b} for every kilometre.
+${d.s} Ramalkan ${d.ap} selepas ${d.t} ${d.tu} menggunakan model ${d.model}.	${d.s} Predict the ${d.ap} after ${d.t} ${d.tu} using the model ${d.model}.
+Bil elektrik bulanan bergantung pada bilangan unit elektrik yang digunakan.	The monthly electricity bill depends on the number of units of electricity used.
+Murid membandingkan nilai daripada model dengan data sebenar yang dikumpul	Pupils compare the values from the model with the actual data collected
+Murid mengubah andaian “tiada diskaun” kerana keadaan sebenar ada diskaun	Pupils change the assumption of “no discount” because in the actual situation there is a discount
+Andaian: kadar tetap, tiada caj tersembunyi. Pemboleh ubah: g GB, kos RM.	Assumption: fixed rates, no hidden charges. Variables: g GB, cost RM.
+${pmN(diff)} > ${pmN(tol)} → model tidak tepat; perhalusi andaian/model.	${pmN(diff)} > ${pmN(tol)} → the model is not accurate; refine the assumptions/model.
+Murid menulis laporan yang menerangkan model, jawapan dan batasan model	Pupils write a report explaining the model, the answer and the limitations of the model
+Pemboleh ubah tidak bersandar: ${xi} (nilai yang berubah dengan bebas).	Independent variable: ${xi} (a value that changes freely).
+Bilangan sel yeast ialah {a} dan bertambah empat kali ganda setiap jam.	The number of yeast cells is {a} and quadruples every hour.
+Kos menyewa dewan ialah RM{a} untuk deposit dan RM{b} bagi setiap jam.	The cost of renting a hall is RM{a} for the deposit and RM{b} for every hour.
+${d.s} Dengan model ${d.model}, berapakah ${d.y} jika ${d.x} = ${d.X}?	${d.s} With the model ${d.model}, what is ${d.y} if ${d.x} = ${d.X}?
+Murid menulis soalan utama: “Berapakah bilangan bas yang diperlukan?”	Pupils write the main question: “How many buses are needed?”
+Yuran gim ialah RM{a} untuk pendaftaran dan RM{b} bagi setiap bulan.	The gym fee is RM{a} for registration and RM{b} for every month.
+Nyatakan langkah proses pemodelan matematik yang ${d.arah} “${d.L}”.	State the step of the mathematical modeling process ${d.arah === 'selepas' ? 'after' : 'before'} “${d.L}”.
+Jisim {a} mg sejenis bahan radioaktif berkurang separuh setiap hari.	The mass of {a} mg of a radioactive substance halves every day.
+Murid menyampaikan dapatan menggunakan jadual dan graf kepada kelas	Pupils present the findings to the class using tables and graphs
+Kos mencetak baju kelab bergantung pada bilangan baju yang dicetak.	The cost of printing club T-shirts depends on the number of T-shirts printed.
+Murid membentangkan penyelesaian dan cadangan kepada pihak sekolah	Pupils present the solution and recommendations to the school
+Andaian: kadar pertumbuhan tetap (ganda dua) dan ruang mencukupi.	Assumption: the growth rate is constant (doubling) and there is enough space.
+Populasi bakteria bermula dengan {a} dan berganda dua setiap jam.	A bacteria population starts with {a} and doubles every hour.
+${L.s} Model ${L.model}. Cari ${L.c.y} apabila ${L.c.x} = ${L.X}.	${L.s} Model ${L.model}. Find ${L.c.y} when ${L.c.x} = ${L.X}.
+${d.sit} Kenal pasti pemboleh ubah ${d.jenis} dalam situasi ini.	${d.sit} Identify the ${d.jenis} variable in this situation.
+${d.s} Model: ${d.model}. Hitung ${d.y} apabila ${d.x} = ${d.X}.	${d.s} Model: ${d.model}. Calculate ${d.y} when ${d.x} = ${d.X}.
+Beza kedua: ${d2.map(pmN).join(', ')} (tetap) → model kuadratik.	Second differences: ${d2.map(pmN).join(', ')} (constant) → quadratic model.
+Murid menganggap harga petrol tidak berubah sepanjang bulan itu	Pupils assume that the price of petrol does not change throughout the month
+Jumlah bayaran tambang teksi bergantung pada jarak perjalanan.	The total taxi fare depends on the distance travelled.
+${d.s} Model: ${d.model}. Cari ${d.ap} selepas ${d.t} ${d.tu}.	${d.s} Model: ${d.model}. Find the ${d.ap} after ${d.t} ${d.tu}.
+Nisbah berturutan: ${rat.join(', ')} (tetap) → model eksponen.	Consecutive ratios: ${rat.join(', ')} (constant) → exponential model.
+Menentusahkan dan menafsir penyelesaian dalam konteks masalah	Verifying and interpreting solutions in the context of the problem
+Murid menggantikan t = 5 ke dalam N = 300(2ᵗ) untuk mengira N	Pupils substitute t = 5 into N = 300(2ᵗ) to calculate N
+Murid menyemak bahawa masa yang diperoleh bukan nilai negatif	Pupils check that the time obtained is not a negative value
+Murid menetapkan t sebagai masa (jam) dan C sebagai kos (RM)	Pupils set t as time (hours) and C as cost (RM)
+Lapor: pelan P lebih jimat jika penggunaan melebihi ${x} GB.	Report: plan P is cheaper if the usage exceeds ${x} GB.
+Nisbah berturutan tetap = ${S.b} → model eksponen y = a(bˣ).	Constant consecutive ratio = ${S.b} → exponential model y = a(bˣ).
+Murid menyemak sama ada jawapan 2.5 orang pekerja munasabah	Pupils check whether the answer of 2.5 workers is reasonable
+Bilangan bakteria dalam satu bekas bertambah mengikut masa.	The number of bacteria in a container increases with time.
+Beza pertama tetap = ${pmN(S.m)} → model linear y = mx + c.	Constant first difference = ${pmN(S.m)} → linear model y = mx + c.
+Tafsir: bilangan bas mesti nombor bulat, maka b = ${bus}.	Interpret: the number of buses must be a whole number, so b = ${bus}.
+Tafsir: harga RM${pmN(xm)} munasabah untuk sebiji burger.	Interpret: a price of RM${pmN(xm)} is reasonable for a burger.
+Murid membina persamaan C = 4t + 10 dan menyelesaikannya	Pupils construct the equation C = 4t + 10 and solve it
+Aktiviti ini sepadan dengan langkah ${i + 1}: ${PML[i]}.	This activity corresponds to step ${i + 1}: ${PML[i]}.
+Tinggi sebiji bola yang dilontar berubah mengikut masa.	The height of a thrown ball changes with time.
+Isi padu air dalam tangki berkurang semasa paip dibuka.	The volume of water in a tank decreases while the tap is open.
+Pemboleh ubah bersandar: ${yi} (bergantung pada ${xi}).	Dependent variable: ${yi} (depends on ${xi}).
+Model kuadratik dengan a < 0 → graf ada titik maksimum.	A quadratic model with a < 0 → the graph has a maximum point.
+Murid mengabaikan rintangan udara semasa bola dilontar	Pupils ignore air resistance when the ball is thrown
+Murid melukis graf dan mencari titik maksimum parabola	Pupils draw the graph and find the maximum point of the parabola
+isi padu air (liter) dalam tangki melawan masa (minit)	volume of water (litres) in a tank against time (minutes)
+Setiap tahun nilai tinggal 80% = 0.8 → model eksponen.	Each year 80% = 0.8 of the value remains → exponential model.
+Mengaplikasikan matematik untuk menyelesaikan masalah	Applying mathematics to solve problems
+c = nilai y apabila x = 0 = ${S.c}; m = ${pmN(S.m)}.	c = value of y when x = 0 = ${S.c}; m = ${pmN(S.m)}.
+Harga RM${pmN(xm)}; keuntungan maksimum RM${pmN(hm)}	Price RM${pmN(xm)}; maximum profit RM${pmN(hm)}
+${pmN(diff)} ≤ ${pmN(tol)} → model boleh diterima.	${pmN(diff)} ≤ ${pmN(tol)} → the model is acceptable.
+Beza = |${pmN(obs)} − ${pmN(val)}| = ${pmN(diff)}	Difference = |${pmN(obs)} − ${pmN(val)}| = ${pmN(diff)}
+Model: ${k}b ≥ ${n + p} → b ≥ ${pmN((n + p) / k)}	Model: ${k}b ≥ ${n + p} → b ≥ ${pmN((n + p) / k)}
+Membuat andaian dan mengenal pasti pemboleh ubah	Making assumptions and identifying the variables
+Gunakan pemodelan matematik untuk menyelesaikan:	Use mathematical modeling to solve:
+Paksi simetri: t = −${v} ÷ (2 × −5) = ${pmN(tm)}	Axis of symmetry: t = −${v} ÷ (2 × −5) = ${pmN(tm)}
+Tentusahkan: ${L.b}(${L.X}) + ${L.a} = ${L.Y} ✓	Verify: ${L.b}(${L.X}) + ${L.a} = ${L.Y} ✓
+a = nilai y apabila x = 0 = ${S.a}; b = ${S.b}.	a = value of y when x = 0 = ${S.a}; b = ${S.b}.
+Model N = ${a}(${b}ᵗ). Cari N apabila t = ${t}.	Model N = ${a}(${b}ᵗ). Find N when t = ${t}.
+Jumlah simpanan Aiman bertambah setiap minggu.	Aiman's total savings increase every week.
+Dengan menggunakan langkah pemodelan matematik	Using the steps of mathematical modeling
+Andaian: kadar RM${L.b} tetap; tiada caj lain.	Assumption: the rate of RM${L.b} is fixed; there are no other charges.
+h = 0: −5t(t − ${T}) = 0 → t = 0 atau t = ${T}	h = 0: −5t(t − ${T}) = 0 → t = 0 or t = ${T}
+jumlah bayaran sewa (RM) melawan bilangan hari	total rental payment (RM) against number of days
+Pemboleh ubah: ${c.x} (${c.xu}), ${c.y} (RM).	Variables: ${c.x} (${c.xu}), ${c.y} (RM).
+${x} GB; pelan P lebih jimat bagi ${x + 2} GB	${x} GB; plan P is cheaper for ${x + 2} GB
+Andaian: kadar aliran tetap; tiada air masuk.	Assumption: the flow rate is constant; no water flows in.
+; apabila ${d.X} = ${d.xp}, ${d.Y} = ${d.yp}	; when ${d.X} = ${d.xp}, ${d.Y} = ${d.yp}
+Nilai sebuah kereta menyusut setiap tahun.	The value of a car depreciates every year.
+Memurnikan (memperhalusi) model matematik	Refining the mathematical model
+${d.Y} = ${d.yp} apabila ${d.X} = ${d.xp}	${d.Y} = ${d.yp} when ${d.X} = ${d.xp}
+Tentusahkan: ${L} − ${q}(${pmN(t)}) = 0 ✓	Verify: ${L} − ${q}(${pmN(t)}) = 0 ✓
+bilangan pengguna aplikasi melawan bulan	number of app users against months
+“${act}.” Langkah pemodelan manakah ini?	“${act}.” Which modeling step is this?
+Selesaikan melalui pemodelan matematik:	Solve through mathematical modeling:
+Beza pertama: ${d1.map(pmN).join(', ')}	First differences: ${d1.map(pmN).join(', ')}
+Andaian: kadar susut tetap 20% setahun.	Assumption: a constant depreciation rate of 20% per year.
+Pemboleh ubah: t minggu, N helai daun.	Variables: t weeks, N leaves.
+Tafsir: bola mendarat pada t = ${T} s.	Interpret: the ball lands at t = ${T} s.
+Selesaikan secara pemodelan matematik	Solve through mathematical modeling
+tidak bersandar (pemboleh ubah bebas)	independent
+bilangan bakteria melawan masa (jam)	number of bacteria against time (hours)
+Kenal pasti dan definisikan masalah	Identifying and defining the problem
+Masalah: cari bilangan bas minimum.	Problem: find the minimum number of buses.
+Andaian: rintangan udara diabaikan.	Assumption: air resistance is ignored.
+Gunakan proses pemodelan matematik	Use the mathematical modeling process
+Beza pertama tetap → model linear.	Constant first differences → linear model.
+Gunakan pemodelan matematik untuk	Use mathematical modeling to
+V = ${L} − ${q}t; ${pmN(t)} minit	V = ${L} − ${q}t; ${pmN(t)} minutes
+Lapor: nilai kereta ${pmRM(v)}.	Report: the value of the car is ${pmRM(v)}.
+Model linear: V = ${L} − ${q}t	Linear model: V = ${L} − ${q}t
+Lapor: sewa ${bus} buah bas.	Report: rent ${bus} buses.
+Langkah ${i + 1}: ${PML[i]}	Step ${i + 1}: ${PML[i]}
+${c.v} = ${a} apabila t = 0	${c.v} = ${a} when t = 0
+Model ${c.kind}: ${S.model}	${{linear: 'Linear', kuadratik: 'Quadratic', eksponen: 'Exponential'}[c.kind]} model: ${S.model}
+Bina model matematik untuk	Build a mathematical model to
+Andaian & pemboleh ubah	Assumptions & variables
+model perlu diperhalusi	the model needs to be refined
+jumlah bayaran tambang	total taxi fare
+bilangan unit elektrik	number of units of electricity
+Tentusahkan & tafsir	Verify & interpret
+model boleh diterima	the model is acceptable
+Kenal pasti masalah	Identify the problem
+Melaporkan dapatan	Reporting the findings
+Aplikasi matematik	Apply mathematics
+bilangan bakteria	number of bacteria
+bilangan pengikut	number of followers
+Langkah pemodelan	Modeling steps
+Laporkan dapatan	Report the findings
+jarak perjalanan	distance travelled
+masa paip dibuka	time the tap is open
+bilangan minggu	number of weeks
+jumlah simpanan	total savings
+${bus} buah bas	${bus} buses
+Model kuadratik	Quadratic model
+Murnikan model	Refine the model
+bilangan tahun	number of years
+bilangan bulan	number of months
+Enam langkah: 	Six steps: 
+Model eksponen	Exponential model
+bilangan baju	number of T-shirts
+Model ${kind}	${{linear: 'Linear', kuadratik: 'Quadratic', eksponen: 'Exponential'}[kind]} model
+bil elektrik	electricity bill
+nilai kereta	value of the car
+kos mencetak	printing cost
+isi padu air	volume of water
+bilangan sel	number of cells
+Model linear	Linear model
+tinggi bola	height of the ball
+tempoh sewa	rental period
+jisim bahan	mass of the substance
+Tiada model	No model
+Jenis model	Types of model
+Guna model	Using models
+masa sewa	rental time
+bersandar	dependent
+Urutan: 	Order: 
+helai	pieces
+bulan	months
+masa	time
+hari	days
+jam	hours
