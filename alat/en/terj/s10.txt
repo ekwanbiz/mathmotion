@@ -1,0 +1,247 @@
+2	undefined
+4	Positive
+5	inclined to the right
+6	The straight line is inclined to the right, so its gradient is positive.
+7	Inclined to the right
+8	Negative
+9	inclined to the left
+10	The straight line is inclined to the left, so its gradient is negative.
+11	Inclined to the left
+12	Zero
+13	horizontal (parallel to the x-axis)
+14	The straight line is horizontal (parallel to the x-axis): vertical distance = 0, so gradient = 0.
+15	Horizontal
+16	Undefined
+17	vertical (parallel to the y-axis)
+18	The straight line is vertical (parallel to the y-axis): horizontal distance = 0, so the gradient is undefined.
+19	Vertical
+20	The gradient of a slope is the ratio of the vertical distance to the horizontal distance.
+21	Gradient = vertical distance ÷ horizontal distance.
+22	Gradient = horizontal distance ÷ vertical distance.
+23	The correct formula: gradient = vertical distance ÷ horizontal distance.
+24	The greater the gradient value, the steeper the slope.
+25	A greater gradient value means a higher rise for the same horizontal distance.
+26	Two slopes with the same vertical distance are always equally steep.
+27	Steepness depends on the ratio of the vertical distance to the horizontal distance, not the vertical distance only.
+28	The length of the slope surface is used as the denominator in the gradient formula.
+29	The denominator is the horizontal distance, not the length of the slope surface.
+30	If the vertical distance is 3 m and the horizontal distance is 6 m, then the gradient is 1/2.
+31	Gradient = 3 ÷ 6 = 1/2.
+32	A slope with a gradient of 1/4 is steeper than a slope with a gradient of 1/2.
+33	1/4 is smaller than 1/2, so the slope with gradient 1/2 is steeper.
+34	The vertical distance is measured upright, while the horizontal distance is measured across.
+35	Vertical = upright (up–down); horizontal = across (left–right).
+36	A horizontal straight line has a gradient of zero.
+37	Vertical distance = 0, so gradient = 0.
+38	A vertical straight line has an undefined gradient.
+39	Horizontal distance = 0 and division by zero is undefined.
+40	A straight line that is inclined to the right has a positive gradient.
+41	Positive gradient: the line is inclined to the right.
+42	A straight line with a gradient of −3 is steeper than a straight line with a gradient of 2.
+43	Ignoring the sign, 3 > 2, so the line with gradient −3 is steeper.
+44	The gradient of the x-axis is zero.
+45	The x-axis is a horizontal line, so its gradient is zero.
+46	A straight line that is inclined to the left has a positive gradient.
+47	A line that is inclined to the left has a negative gradient.
+48	The gradient of the y-axis is zero.
+49	The y-axis is a vertical line, so its gradient is undefined.
+50	A straight line with a gradient of 1/2 is steeper than a straight line with a gradient of 2.
+51	2 is greater than 1/2, so the line with gradient 2 is steeper.
+52	A straight line with a negative gradient is always less steep than a straight line with a positive gradient.
+53	The sign only shows the direction. Steepness is compared without taking the sign into account.
+56	Slope triangle
+57	Cartesian plane
+58	Straight line ${A}${B}
+59	m = −(y-intercept) / (x-intercept)
+60	The diagram below shows a slope ${slope} that forms a right-angled triangle ${tri}. Name the side that represents the ${what} distance.
+61	Based on the diagram below, which side is the ${what} distance of slope ${slope}?
+62	In the diagram below, ${slope} is a ramp. State the side that represents the ${what} distance of the ramp.
+63	${N} says side ${other} in the diagram below is the ${what} distance of slope ${slope}. Is ${N} correct?
+64	${other} is the ${otherWhat} distance.
+65	The vertical distance of a slope is ${v} m and its horizontal distance is ${h} m. Calculate the gradient of the slope.
+66	A plank leans against a wall. The top end of the plank is ${v} m from the ground and the bottom end is ${h} m from the wall. Find the gradient of the plank.
+67	A road rises ${v} m over a horizontal distance of ${h} m. What is the gradient of the road?
+68	The roof of a hut rises ${v} m vertically for every ${h} m horizontally. Determine the gradient of the roof.
+69	A slide has a vertical distance of ${v} m and a horizontal distance of ${h} m. ${N} says its gradient is ${gdFr(h, v)}. Is ${N} correct?
+70	${N} divided the horizontal distance by the vertical distance. It should be vertical distance ÷ horizontal distance.
+71	Complete: Gradient = vertical distance ÷ horizontal distance = ${v} ÷ ${h} = ___
+72	The diagram below shows a slope ${slope}. Calculate the gradient of ${slope}.
+73	Based on the measurements in the diagram below, find the gradient of line ${slope}.
+74	The diagram below shows a slope ${slope}. ${N} calculated its gradient as ${gdFr(v, c)} by dividing the vertical distance by the length of the slope. Is ${N} correct?
+75	The denominator must be the horizontal distance, not the length of slope ${slope}.
+76	The diagram below shows a wheelchair ramp ${slope}. What is the gradient of the ramp?
+77	The gradient of a slope is ${m}. If its horizontal distance is ${h} m, find its vertical distance.
+78	A road has a gradient of ${m}. A cyclist travels ${h} m horizontally along the road. What height does he climb?
+79	The roof of a hut has a gradient of ${m} and a horizontal distance of ${h} m. Calculate the height of the roof.
+80	The gradient of a slope is ${m} and its horizontal distance is ${h} m. ${N} says its vertical distance is ${gdFr(h * q, p)} m. Is ${N} correct?
+81	${N} divided the horizontal distance by the gradient. It should be vertical distance = gradient × horizontal distance.
+82	The gradient of a slope is ${m} and its vertical distance is ${v} m. Find the horizontal distance of the slope.
+83	A hill road has a gradient of ${m}. The road rises ${v} m. What is the horizontal distance of the road?
+84	A ramp ${v} m high has a gradient of ${m}. What is the horizontal distance of the ramp?
+85	Complete: Horizontal distance = vertical distance ÷ gradient = ${v} ÷ ${m} = ___ m
+86	Slope ${X} has a vertical distance of ${v1} m and a horizontal distance of ${h1} m. Slope ${Y} has a vertical distance of ${v2} m and a horizontal distance of ${h2} m. Which slope is steeper?
+87	Slope ${S}, because its gradient (${mS}) is greater than ${mW}
+88	Two roads, ${X} and ${Y}, go up a hill. Road ${X} rises ${v1} m over a horizontal distance of ${h1} m, while road ${Y} rises ${v2} m over a horizontal distance of ${h2} m. Which road is steeper? Give a reason.
+89	Road ${S}, because its gradient (${mS}) is greater than ${mW}
+90	Slide ${X} is ${v1} m high with a horizontal distance of ${h1} m, while slide ${Y} is ${v2} m high with a horizontal distance of ${h2} m. ${N} says slide ${W} is steeper. Is ${N} correct?
+91	Not correct. Slide ${S} is steeper because ${mS} > ${mW}
+92	Between ramp ${X} (height ${v1} m, horizontal distance ${h1} m) and ramp ${Y} (height ${v2} m, horizontal distance ${h2} m), which is steeper?
+93	Ramp ${S}, because its gradient (${mS}) is greater than ${mW}
+94	State whether the following statement is true or false: "${s}"
+95	True
+96	False
+97	True or false? ${s}
+98	${N} says, "${s}" Is ${N} correct?
+99	Yes, ${N} is correct
+100	No, ${N} is not correct
+101	A ladder ${tc} m long leans against a vertical wall on a horizontal floor. The foot of the ladder is ${tb} m from the wall. Calculate the gradient of the ladder.
+102	The ladder, the wall and the floor form a right-angled triangle.
+103	Vertical distance = √(${tc}² − ${tb}²) = √${tc * tc - tb * tb} = ${ta} m
+104	Gradient = ${ta} ÷ ${tb} = ${gdFr(ta, tb)}
+105	A road rises ${vc} cm for every ${hm} m of horizontal distance. Find the gradient of the road.
+106	Convert to the same unit: ${hm} m = ${hm * 100} cm.
+107	Gradient = ${vc} ÷ ${hm * 100}
+109	(a) Vertical distance = ${bm} × ${x} = ${hk} m
+110	(b) Total horizontal distance to the top = ${H} ÷ ${bm} = ${Dt} m
+111	Remaining = ${Dt} − ${x} = ${rem} m
+112	The roof of a house is in the shape of an isosceles triangle. The width of the roof is ${W} m and its top is ${Tb} m above the horizontal beam. Calculate the gradient of one side of the roof.
+113	The top is in the middle, so the horizontal distance of one side of the roof = ${W} ÷ 2 = ${W / 2} m.
+114	Gradient = ${Tb} ÷ ${W / 2} = ${gdFr(Tb, W / 2)}
+115	The maximum gradient of a wheelchair ramp is 1/12. The floor at the entrance of a hall is ${vr} cm higher than the ground. What is the minimum horizontal distance of the ramp? Give the answer in metres.
+116	Gradient = vertical distance ÷ horizontal distance
+117	1/12 = ${vr} ÷ horizontal distance
+118	Horizontal distance = ${vr} × 12 = ${12 * vr} cm = ${gdNum(12 * vr / 100)} m
+119	Calculate the gradient of the straight line that passes through point ${A}${P(x1, y1)} and point ${B}${P(x2, y2)}.
+120	Find the gradient of the straight line ${A}${B}, where ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+121	Points ${A}${P(x1, y1)} and ${B}${P(x2, y2)} lie on a straight line. What is the gradient of the line?
+122	${N} calculated the gradient of the straight line that passes through ${A}${P(x1, y1)} and ${B}${P(x2, y2)} as (${fmt(y2)} − ${par(y1)}) / (${fmt(x1)} − ${par(x2)}) = ${gdFr(y2 - y1, x1 - x2)}. Is ${N} correct?
+123	${N} subtracted the x-coordinates in a different order. The order of the points must be the same in the numerator and the denominator.
+124	Complete: m = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ___
+125	On a grid map, the school is at ${P(x1, y1)} and the library is at ${P(x2, y2)}. Find the gradient of the straight road that connects the two places.
+126	The diagram below shows the straight line ${A}${B} on a Cartesian plane. Find the gradient of ${A}${B}.
+127	Based on the diagram below, state the coordinates of points ${A} and ${B}, then calculate the gradient of the straight line ${A}${B}.
+128	Two points, ${A} and ${B}, are marked on the Cartesian plane below. What is the gradient of the straight line that passes through both points?
+129	A drone flies straight from point ${A} to point ${B} as in the diagram below. Find the gradient of the drone's path.
+130	The gradient of the straight line that passes through ${A}${P(x1, y1)} and ${B}(${fmt(x2)}, k) is ${m}. Find the value of k.
+131	The straight line ${A}${B} has a gradient of ${m}. Given ${A}${P(x1, y1)} and ${B}(${fmt(x2)}, k), calculate the value of k.
+132	Complete: (k − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${m}, so k = ___
+133	An ant crawls along a straight line with gradient ${m} from point ${P(x1, y1)} to point (${fmt(x2)}, k). Find the value of k.
+134	The gradient of the straight line that passes through ${A}${P(x1, y1)} and ${B}(h, ${fmt(y2)}) is ${m}. Find the value of h.
+135	The straight line ${A}${B} has a gradient of ${m}. Given ${A}${P(x1, y1)} and ${B}(h, ${fmt(y2)}), calculate the value of h.
+136	Complete: (${fmt(y2)} − ${par(y1)}) / (h − ${par(x1)}) = ${m}, so h = ___
+137	A remote-controlled car moves straight from ${A}${P(x1, y1)} to ${B}(h, ${fmt(y2)}) on a grid floor. The gradient of its path is ${m}. Find the value of h.
+138	Points A${P(s.x1, s.y1)}, B${P(s.x2, s.y2)} and C(${fmt(s.x3)}, k) lie on the same straight line. Find the value of k.
+139	A, B and C are collinear, so m<sub>BC</sub> = m<sub>AB</sub>.
+140	The straight line that passes through points A(h, ${fmt(g.a)}) and B(${fmt(g.b)}, h) has a gradient of ${fmt(g.m)}. Find the value of h.
+141	Given A${P(c.x1, c.y1)}, B${P(c.x2, c.y2)} and C${P(c.x3, c.y3)}. Determine whether point C lies on the straight line AB. Show your calculation.
+142	Yes, because m<sub>AB</sub> = m<sub>AC</sub> = ${c.m}
+143	No, because m<sub>AB</sub> = ${c.m} but m<sub>AC</sub> = ${c.mAC}
+144	The gradients are the same and share point A, so C lies on line AB.
+145	The gradients are different, so C does not lie on line AB.
+147	(b) Rise = ${kc.m} × ${kc.d} = ${kc.rise} m
+148	Height = ${kc.y0} + ${kc.rise} = ${kc.y0 + kc.rise} m
+149	State whether the gradient of the straight line ${L} in the diagram below is positive, negative, zero or undefined.
+150	The diagram below shows the straight line ${L} on a Cartesian plane. What is the type of gradient of ${L}?
+151	Observe the direction of inclination of the straight line ${L} in the diagram below. Is its gradient positive, negative, zero or undefined?
+152	${N} says the gradient of the straight line ${L} in the diagram below is ${claim.toLowerCase()}. Is ${N} correct?
+153	A ${claim.toLowerCase()} gradient belongs to a straight line that is ${claimDesc}.
+154	Determine the type of gradient (positive, negative, zero or undefined) of the straight line that passes through ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+155	The straight line ${A}${B} passes through ${A}${P(x1, y1)} and ${B}${P(x2, y2)}. Is the gradient of ${A}${B} positive, negative, zero or undefined?
+156	Without drawing, state whether the straight line that connects ${A}${P(x1, y1)} and ${B}${P(x2, y2)} is inclined to the right, inclined to the left, horizontal or vertical. Then state its type of gradient.
+157	${dir}; the gradient is ${ans[0].toLowerCase() + ans.slice(1)}
+158	A paper plane glides straight from point ${P(x1, y1)} to point ${P(x2, y2)} on a Cartesian plane. What is the type of gradient of its path?
+159	A straight line has an x-intercept of ${fmt(a)} and a y-intercept of ${fmt(b)}. Calculate the gradient of the straight line.
+160	The straight line ${L} cuts the x-axis at ${P(a, 0)} and the y-axis at ${P(0, b)}. Find the gradient of ${L}.
+161	The diagram below shows a straight line. By using the x-intercept and the y-intercept, calculate its gradient.
+162	A straight line has an x-intercept of ${fmt(a)} and a y-intercept of ${fmt(b)}. ${N} says its gradient is ${gdFr(b, a)}. Is ${N} correct?
+163	${N} forgot the negative sign in the formula m = −(y-intercept)/(x-intercept).
+164	Complete: m = −(y-intercept) / (x-intercept) = ${gdNeg(b)} / ${par(a)} = ___
+165	The gradients of the straight lines ${gdDan(n)} are ${gdDan(ms)} respectively. Which straight line is the steepest?
+166	Three straight roads, ${gdDan(n)}, have gradients of ${gdDan(ms)} respectively. Which road is the steepest?
+167	Road ${S}
+168	The straight lines ${gdDan(n)} have gradients of ${gdDan(ms)} respectively. ${N} says line ${claim} is the steepest${big ? ' because its gradient value is the greatest' : ''}. Is ${N} correct?
+169	Line ${S}
+170	The positive or negative sign only shows the direction; steepness depends on the gradient value without its sign.
+171	Arrange the straight lines ${gdDan(n.map((x, i) => `${x} (m = ${ms[i]})`))} in order of steepness, starting with the steepest.
+172	A straight line has a gradient of ${m} and an x-intercept of ${fmt(a)}. Find the y-intercept of the straight line.
+173	The straight line ${L} with gradient ${m} cuts the x-axis at point ${P(a, 0)}. State the coordinates of the point where ${L} cuts the y-axis.
+174	Complete: ${m} = −(y-intercept) / ${par(a)}, so y-intercept = ___
+175	The gradient of a straight line is ${m} and the x-intercept is ${fmt(a)}. ${N} found the y-intercept to be ${fmt(-b)}. Is ${N} correct?
+176	A straight line has a gradient of ${m} and a y-intercept of ${fmt(b)}. Find the x-intercept of the straight line.
+177	The straight line ${L} with gradient ${m} cuts the y-axis at point ${P(0, b)}. State the coordinates of the point where ${L} cuts the x-axis.
+178	Complete: ${m} = −(${fmt(b)}) / (x-intercept), so x-intercept = ___
+179	A straight pipe is drawn on a Cartesian plane with a gradient of ${m}. The pipe cuts the y-axis at ${fmt(b)}. At what value of x does the pipe cut the x-axis?
+180	The diagram below shows the straight line ${L}. State the x-intercept and the y-intercept, then calculate the gradient of ${L}.
+181	Based on the diagram below, find the gradient of the straight line by using its intercepts.
+182	The straight line in the diagram below cuts the x-axis and the y-axis. Determine its gradient and state whether the line is inclined to the right or to the left.
+183	m = ${m}; the line is inclined to the ${m[0] === '−' ? 'left' : 'right'}
+184	The straight line graph of the volume of water, V litres, in a tank against time, t minutes, cuts the V-axis at ${tk.V0} and the t-axis at ${tk.T}. (a) Calculate the gradient of the graph. (b) Interpret the meaning of the gradient.
+185	(a) −${tk.rate} (b) The volume of water in the tank decreases by ${tk.rate} litres every minute
+186	A negative gradient means the volume of water is decreasing, that is ${tk.rate} litres every minute.
+187	The straight line ${tp.L} passes through point ${P(tp.x1, tp.y1)} and has a y-intercept of ${fmt(tp.c)}. Find (a) the gradient of ${tp.L}, (b) the x-intercept of ${tp.L}.
+188	A y-intercept of ${fmt(tp.c)} means the line passes through ${P(0, tp.c)}.
+189	(b) x-intercept = −(y-intercept) ÷ m = −(${fmt(tp.c)}) ÷ ${gdPm(tp.m)} = ${fmt(tp.a)}
+190	The y-intercept of a straight line is ${kk.K} times the x-intercept, and both intercepts are positive. The straight line passes through point ${P(kk.x1, kk.y1)}. Find (a) the gradient of the straight line, (b) the x-intercept and the y-intercept.
+191	(a) −${kk.K} (b) x-intercept = ${kk.h}, y-intercept = ${kk.K * kk.h}
+192	Let the x-intercept = h, then the y-intercept = ${kk.K}h.
+193	(b) Use the points (h, 0) and ${P(kk.x1, kk.y1)}: (${fmt(kk.y1)} − 0) / (${fmt(kk.x1)} − h) = −${kk.K}
+194	${fmt(kk.y1)} = −${kk.K}(${fmt(kk.x1)} − h), so h = ${kk.h}
+195	x-intercept = ${kk.h}, y-intercept = ${kk.K} × ${kk.h} = ${kk.K * kk.h}
+196	The straight line AB passes through A${P(dg.a[0], dg.a[1])} and B${P(dg.b[0], dg.b[1])}, while the straight line CD passes through C${P(dg.c[0], dg.c[1])} and D${P(dg.d[0], dg.d[1])}. (a) State the type of gradient of each line. (b) Which line is steeper?
+197	m<sub>AB</sub> = (${fmt(dg.b[1])} − ${par(dg.a[1])}) / (${fmt(dg.b[0])} − ${par(dg.a[0])}) = ${dg.m1}, that is ${dg.t1.toLowerCase()}.
+198	m<sub>CD</sub> = (${fmt(dg.d[1])} − ${par(dg.c[1])}) / (${fmt(dg.d[0])} − ${par(dg.c[0])}) = ${dg.m2}, that is ${dg.t2.toLowerCase()}.
+199	Compare without the sign: ${dg.u1} and ${dg.u2}. So ${dg.S} is steeper.
+200	The vertical distance is the upright distance (up–down).
+201	The horizontal distance is the distance across (left–right).
+202	So the ${what} distance of slope ${slope} is ${ans}.
+206	Vertical distance = ${L[1]}${L[2]} = ${v} m, horizontal distance = ${L[0]}${L[1]} = ${h} m.
+207	The length of slope ${slope} = ${c} m is not used.
+208	Gradient = ${v} ÷ ${h} = ${ans}
+209	${m} = vertical distance ÷ ${h}
+210	Vertical distance = ${m} × ${h} = ${v} m
+211	${m} = ${v} ÷ horizontal distance
+212	Horizontal distance = ${v} ÷ ${m} = ${h} m
+213	Gradient of ${X} = ${v1} ÷ ${h1} = ${m1}
+214	Gradient of ${Y} = ${v2} ÷ ${h2} = ${m2}
+215	Make the denominators equal: ${m1} = ${v1 * h2}/${h1 * h2} and ${m2} = ${v2 * h1}/${h1 * h2}
+216	${mS} > ${mW}, so ${S} is steeper.
+219	From the diagram: ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+221	Division by zero is undefined.
+223	Straight line with an x-intercept and a y-intercept
+224	Three straight lines through the origin
+225	Steepness is compared using the gradient values without the sign (positive or negative).
+226	Without the sign: ${n.map((x, i) => `${x} → ${gdFr(Math.abs(vals[i][0]), vals[i][1])}`).join(', ')}
+227	The greatest value is for ${S}, so line ${S} is the steepest.
+229	${m} = −(y-intercept) / ${par(a)}
+230	y-intercept = −${gdPm(m)} × ${par(a)} = ${fmt(b)}
+232	${m} = −(${fmt(b)}) / (x-intercept)
+233	x-intercept = −(${fmt(b)}) ÷ ${gdPm(m)} = ${fmt(a)}
+234	Straight line ${L}
+236	x-intercept = ${fmt(a)}, y-intercept = ${fmt(b)}, m = ${m}
+237	The line cuts the x-axis at ${fmt(a)} and the y-axis at ${fmt(b)}.
+238	volume of water
+239	V (litres)
+240	t (minutes)
+244	Vertical distance = ${v} m, horizontal distance = ${h} m. What is the gradient of this slope?
+245	Gradient of the slope = ${m} and horizontal distance = ${h} m. What is the vertical distance?
+246	Gradient of the slope = ${m} and vertical distance = ${v} m. What is the horizontal distance?
+247	Which side is the <b>${v ? 'vertical' : 'horizontal'}</b> distance of slope ${slope}?
+248	rises ${p * k[i]} m, horizontal ${q * k[i]} m
+249	Which slope is the <b>steepest</b>?
+250	Find the gradient of the line that passes through A${P(x1, y1)} and B${P(x2, y2)}.
+251	Find the gradient of the straight line AB, where A${P(x1, y1)} and B${P(x2, y2)}.
+252	Based on the diagram, what is the gradient of the straight line AB?
+253	The gradient of the line that passes through ${P(d.x1, d.y1)} and (${fmt(d.x2)}, k) is ${d.m}. Find the value of k.
+254	What is the type of gradient of this straight line?
+255	A straight line passes through ${P(x1, y1)} and ${P(x2, y2)}. What is its type of gradient?
+256	The straight line with which gradient is the <b>steepest</b>?
+257	x-intercept = ${fmt(a)} and y-intercept = ${fmt(b)}. What is the gradient of the straight line?
+258	Gradient = ${m} and x-intercept = ${fmt(a)}. What is the y-intercept?
+259	Gradient = ${m} and y-intercept = ${fmt(b)}. What is the x-intercept?
+260	Based on the intercepts in the diagram, what is the gradient of this straight line?
+261	Distance & gradient
+262	Two-point formula
+263	Direction of gradient
+264	Intercepts
+108	A hill has a straight slope with a gradient of ${bm}. The top of the hill is ${H} m higher than its foot. A hiker has walked ${x} m horizontally from the foot of the hill. (a) What is the hiker's height now? (b) What is the remaining horizontal distance to the top?
+146	A cable car moves along a straight cable from the lower station S(0, ${kc.y0}) to the upper station T(${kc.X}, ${kc.YT}). All measurements are in metres. (a) Calculate the gradient of the cable. (b) What is the height of the cable car when its horizontal distance is ${kc.d} m from the lower station?

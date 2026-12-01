@@ -1,0 +1,51 @@
+arah-kecondongan:0	>Direction of Inclination · Chapter 10<
+arah-kecondongan:2	>&#8592; Back<
+arah-kecondongan:3	>🔄 Rotate Line<
+arah-kecondongan:5	="Cartesian plane"
+arah-kecondongan:8	'Positive'
+arah-kecondongan:9	'Line <b>inclined</b> to the right ↗'
+arah-kecondongan:10	'Negative'
+arah-kecondongan:11	'Line <b>inclined</b> to the left ↘'
+arah-kecondongan:12	'Zero'
+arah-kecondongan:13	'<b>Horizontal</b> line (flat) →'
+arah-kecondongan:14	'Undefined'
+arah-kecondongan:15	'<b>Vertical</b> line (upright) ↑'
+arah-kecondongan:16	`<b class="t" style="color:${COL[k]}">${txt[0]}</b><div class="f">m = <span class="c2">${N(b)}</span> ÷ <span class="c3">${N(a)}</span> = <b>${a===0?'undefined':frac(b,a)}</b></div><div class="tip">${txt[1]}. Drag the point ● to rotate the line.</div>`
+arah-kecondongan:17	'Which line is the <b>steepest</b>?'
+arah-kecondongan:18	'Which line is the <b>gentlest</b>?'
+arah-kecondongan:19	'Which line has a <b>positive</b> gradient?'
+arah-kecondongan:20	'Which line has a <b>negative</b> gradient?'
+arah-kecondongan:21	`<b class="t">${q}</b><div class="tip">Score: ${score}/${tot}</div>`
+arah-kecondongan:22	`<b class="t">${ok?'<span class="ok">✓ Correct!</span>':'<span class="no">✗ Answer: '+'ABC'[C.ans]+'</span>'}</b><div class="tip">Greater absolute value of gradient → steeper. Positive is inclined to the right, negative is inclined to the left. Score: ${score}/${tot}</div><button class="nextb" id="nx">Next ▶</button>`
+arah-kecondongan:23	'↗ Positive'
+arah-kecondongan:24	'↘ Negative'
+arah-kecondongan:25	'→ Zero'
+arah-kecondongan:26	'↑ Undefined'
+cerun-harian:0	>Everyday Slopes · Chapter 10<
+cerun-harian:2	>&#8592; Back<
+cerun-harian:3	>▶ Roll the ball<
+cerun-harian:4	>↺ Reset<
+cerun-harian:6	="Slope diagram"
+cerun-harian:8	'🦽 Ramp'
+cerun-harian:9	'🪜 Stairs'
+cerun-harian:11	'horizontal '
+cerun-harian:12	'Flat — no steepness'
+cerun-harian:13	'Gentle'
+cerun-harian:14	'Moderately steep'
+cerun-harian:15	'Very steep'
+cerun-harian:16	`<div class="f">Gradient = <span class="c1">vertical</span> ÷ <span class="c2">horizontal</span> = <span class="c1">${JC}</span> ÷ <span class="c2">${JM}</span> = <b>${frac(JC,JM)}</b>${JC%JM&&JC?` <small>(≈ ${(Math.round(m*100)/100)})</small>`:''}</div><div class="tip"><b>${lvl}</b> · Drag the point ● to change the slope. A larger gradient value = steeper.</div>`
+cerun-harian:17	'<b>Flat</b> — gradient 0, the ball does not roll.'
+cerun-harian:18	`Time to roll down ≈ <b>${(T0/1000).toFixed(1)} s</b>. Try a steeper slope — the ball is faster!`
+cerun-harian:+1	'mencancang','#4FD1FF'	'vertical','#4FD1FF'
+dua-titik:0	>Two Points · Chapter 10<
+dua-titik:2	>&#8592; Back<
+dua-titik:3	>📍 Two Points<
+dua-titik:4	>✂️ Intercepts<
+dua-titik:5	>Drag points P and Q on the grid.<
+dua-titik:7	="Cartesian plane"
+dua-titik:10	'x-intercept = '
+dua-titik:11	'y-intercept = '
+dua-titik:12	`<div class="f">m = (${N(Q.y)} − ${PN(P.y)}) ÷ (${N(Q.x)} − ${PN(P.x)}) = ${N(dy)} ÷ 0</div><div class="tip"><b class="no">Undefined</b> — vertical line (x₂ − x₁ = 0).</div>`
+dua-titik:13	`<div class="f">m = − <span class="c2">y-intercept</span> ÷ <span class="c3">x-intercept</span></div><div class="f">= − <span class="c2">${PN(YI)}</span> ÷ <span class="c3">${PN(XI)}</span> = <b>${frac(-YI,XI)}</b></div>`
+dua-titik:15	'Drag points P and Q on the grid.'
+dua-titik:16	'Drag the points on the x-axis and y-axis (intercepts).'

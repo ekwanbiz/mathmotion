@@ -1,0 +1,7 @@
+const what = (k == null ? r.f() < .5 : k % 2 === 0) ? 'mencancang' : 'mengufuk', otherWhat = what === 'mencancang' ? 'mengufuk' : 'mencancang';	const what = (k == null ? r.f() < .5 : k % 2 === 0) ? 'vertical' : 'horizontal', otherWhat = what === 'vertical' ? 'horizontal' : 'vertical';
+const ans = what === 'mencancang' ? vert : hor, other = what === 'mencancang' ? hor : vert;	const ans = what === 'vertical' ? vert : hor, other = what === 'vertical' ? hor : vert;
+vl: 'mencancang', hl: 'mengufuk'	vl: 'vertical', hl: 'horizontal'
+if (d === 0) return 'tidak tertakrif';	if (d === 0) return 'undefined';
+' dan ' + a[a.length - 1]	' and ' + a[a.length - 1]
+t1: sgn[0] > 0 ? 'Positif' : 'Negatif', t2: sgn[1] > 0 ? 'Positif' : 'Negatif'	t1: sgn[0] > 0 ? 'Positive' : 'Negative', t2: sgn[1] > 0 ? 'Positive' : 'Negative'
+aria-label="Graf garis lurus"	aria-label="Straight line graph"

@@ -1,0 +1,247 @@
+Sebuah bukit mempunyai cerun lurus dengan kecerunan ${bm}. Puncak bukit itu ${H} m lebih tinggi daripada kakinya. Seorang pendaki telah berjalan sejauh ${x} m secara mengufuk dari kaki bukit. (a) Berapakah ketinggian pendaki itu sekarang? (b) Berapakah lagi jarak mengufuk ke puncak?	A hill has a straight slope with a gradient of ${bm}. The top of the hill is ${H} m higher than its foot. A hiker has walked ${x} m horizontally from the foot of the hill. (a) What is the hiker's height now? (b) What is the remaining horizontal distance to the top?
+Sebuah kereta kabel bergerak di sepanjang kabel lurus dari stesen bawah S(0, ${kc.y0}) ke stesen atas T(${kc.X}, ${kc.YT}). Semua ukuran dalam meter. (a) Hitung kecerunan kabel itu. (b) Berapakah ketinggian kereta kabel apabila jarak mengufuknya ${kc.d} m dari stesen bawah?	A cable car moves along a straight cable from the lower station S(0, ${kc.y0}) to the upper station T(${kc.X}, ${kc.YT}). All measurements are in metres. (a) Calculate the gradient of the cable. (b) What is the height of the cable car when its horizontal distance is ${kc.d} m from the lower station?
+Garis lurus AB melalui A${P(dg.a[0], dg.a[1])} dan B${P(dg.b[0], dg.b[1])}, manakala garis lurus CD melalui C${P(dg.c[0], dg.c[1])} dan D${P(dg.d[0], dg.d[1])}. (a) Nyatakan jenis kecerunan setiap garis. (b) Garis manakah lebih curam?	The straight line AB passes through A${P(dg.a[0], dg.a[1])} and B${P(dg.b[0], dg.b[1])}, while the straight line CD passes through C${P(dg.c[0], dg.c[1])} and D${P(dg.d[0], dg.d[1])}. (a) State the type of gradient of each line. (b) Which line is steeper?
+Kecerunan maksimum bagi sebuah tanjakan kerusi roda ialah 1/12. Lantai pintu masuk sebuah dewan berada ${vr} cm lebih tinggi daripada tanah. Berapakah jarak mengufuk minimum bagi tanjakan itu? Beri jawapan dalam meter.	The maximum gradient of a wheelchair ramp is 1/12. The floor at the entrance of a hall is ${vr} cm higher than the ground. What is the minimum horizontal distance of the ramp? Give the answer in metres.
+Tanpa melukis, nyatakan sama ada garis lurus yang menyambungkan ${A}${P(x1, y1)} dan ${B}${P(x2, y2)} naik dari kiri ke kanan, turun dari kiri ke kanan, mengufuk atau mencancang. Seterusnya nyatakan jenis kecerunannya.	Without drawing, state whether the straight line that connects ${A}${P(x1, y1)} and ${B}${P(x2, y2)} is inclined to the right, inclined to the left, horizontal or vertical. Then state its type of gradient.
+Graf garis lurus bagi isi padu air, V liter, dalam sebuah tangki melawan masa, t minit, memotong paksi-V pada ${tk.V0} dan paksi-t pada ${tk.T}. (a) Hitung kecerunan graf itu. (b) Tafsirkan maksud kecerunan tersebut.	The straight line graph of the volume of water, V litres, in a tank against time, t minutes, cuts the V-axis at ${tk.V0} and the t-axis at ${tk.T}. (a) Calculate the gradient of the graph. (b) Interpret the meaning of the gradient.
+Pintasan-y sebuah garis lurus ialah ${kk.K} kali pintasan-x, dan kedua-dua pintasan itu positif. Garis lurus itu melalui titik ${P(kk.x1, kk.y1)}. Cari (a) kecerunan garis lurus itu, (b) pintasan-x dan pintasan-y.	The y-intercept of a straight line is ${kk.K} times the x-intercept, and both intercepts are positive. The straight line passes through point ${P(kk.x1, kk.y1)}. Find (a) the gradient of the straight line, (b) the x-intercept and the y-intercept.
+Dua batang jalan, ${X} dan ${Y}, menaik ke sebuah bukit. Jalan ${X} naik ${v1} m bagi jarak mengufuk ${h1} m, manakala jalan ${Y} naik ${v2} m bagi jarak mengufuk ${h2} m. Jalan manakah lebih curam? Beri sebab.	Two roads, ${X} and ${Y}, go up a hill. Road ${X} rises ${v1} m over a horizontal distance of ${h1} m, while road ${Y} rises ${v2} m over a horizontal distance of ${h2} m. Which road is steeper? Give a reason.
+${N} mengira kecerunan garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}${P(x2, y2)} sebagai (${fmt(y2)} − ${par(y1)}) / (${fmt(x1)} − ${par(x2)}) = ${gdFr(y2 - y1, x1 - x2)}. Adakah ${N} betul?	${N} calculated the gradient of the straight line that passes through ${A}${P(x1, y1)} and ${B}${P(x2, y2)} as (${fmt(y2)} − ${par(y1)}) / (${fmt(x1)} − ${par(x2)}) = ${gdFr(y2 - y1, x1 - x2)}. Is ${N} correct?
+Gelongsor ${X} setinggi ${v1} m dengan jarak mengufuk ${h1} m, manakala gelongsor ${Y} setinggi ${v2} m dengan jarak mengufuk ${h2} m. ${N} berkata gelongsor ${W} lebih curam. Adakah ${N} betul?	Slide ${X} is ${v1} m high with a horizontal distance of ${h1} m, while slide ${Y} is ${v2} m high with a horizontal distance of ${h2} m. ${N} says slide ${W} is steeper. Is ${N} correct?
+Garis lurus ${gdDan(n)} masing-masing mempunyai kecerunan ${gdDan(ms)}. ${N} berkata garis ${claim} paling curam${big ? ' kerana nilai kecerunannya paling besar' : ''}. Adakah ${N} betul?	The straight lines ${gdDan(n)} have gradients of ${gdDan(ms)} respectively. ${N} says line ${claim} is the steepest${big ? ' because its gradient value is the greatest' : ''}. Is ${N} correct?
+Rajah di bawah menunjukkan sebuah cerun ${slope}. ${N} mengira kecerunannya sebagai ${gdFr(v, c)} dengan membahagikan jarak mencancang dengan panjang cerun. Adakah ${N} betul?	The diagram below shows a slope ${slope}. ${N} calculated its gradient as ${gdFr(v, c)} by dividing the vertical distance by the length of the slope. Is ${N} correct?
+Cerun ${X} mempunyai jarak mencancang ${v1} m dan jarak mengufuk ${h1} m. Cerun ${Y} mempunyai jarak mencancang ${v2} m dan jarak mengufuk ${h2} m. Cerun manakah lebih curam?	Slope ${X} has a vertical distance of ${v1} m and a horizontal distance of ${h1} m. Slope ${Y} has a vertical distance of ${v2} m and a horizontal distance of ${h2} m. Which slope is steeper?
+Sebatang jalan mempunyai kecerunan ${m}. Seorang penunggang basikal bergerak sejauh ${h} m secara mengufuk di sepanjang jalan itu. Berapakah ketinggian yang dinaikinya?	A road has a gradient of ${m}. A cyclist travels ${h} m horizontally along the road. What height does he climb?
+Sekeping papan disandarkan pada sebuah tembok. Hujung atas papan berada ${v} m dari tanah dan hujung bawahnya berada ${h} m dari tembok. Cari kecerunan papan itu.	A plank leans against a wall. The top end of the plank is ${v} m from the ground and the bottom end is ${h} m from the wall. Find the gradient of the plank.
+Bumbung sebuah rumah berbentuk segi tiga sama kaki. Lebar bumbung ialah ${W} m dan puncaknya ${Tb} m di atas alang mengufuk. Hitung kecerunan sebelah bumbung itu.	The roof of a house is in the shape of an isosceles triangle. The width of the roof is ${W} m and its top is ${Tb} m above the horizontal beam. Calculate the gradient of one side of the roof.
+Pada sebuah peta bergrid, sekolah terletak di ${P(x1, y1)} dan perpustakaan di ${P(x2, y2)}. Cari kecerunan jalan lurus yang menghubungkan kedua-dua tempat itu.	On a grid map, the school is at ${P(x1, y1)} and the library is at ${P(x2, y2)}. Find the gradient of the straight road that connects the two places.
+Sebatang paip lurus dilukis pada satah Cartes dengan kecerunan ${m}. Paip itu memotong paksi-y pada ${fmt(b)}. Pada nilai x berapakah paip itu memotong paksi-x?	A straight pipe is drawn on a Cartesian plane with a gradient of ${m}. The pipe cuts the y-axis at ${fmt(b)}. At what value of x does the pipe cut the x-axis?
+Sebatang tangga sepanjang ${tc} m disandarkan pada dinding tegak di atas lantai mengufuk. Kaki tangga berada ${tb} m dari dinding. Hitung kecerunan tangga itu.	A ladder ${tc} m long leans against a vertical wall on a horizontal floor. The foot of the ladder is ${tb} m from the wall. Calculate the gradient of the ladder.
+Sebuah kereta kawalan jauh bergerak lurus dari ${A}${P(x1, y1)} ke ${B}(h, ${fmt(y2)}) di atas lantai bergrid. Kecerunan laluannya ialah ${m}. Cari nilai h.	A remote-controlled car moves straight from ${A}${P(x1, y1)} to ${B}(h, ${fmt(y2)}) on a grid floor. The gradient of its path is ${m}. Find the value of h.
+Garis lurus dalam rajah di bawah memotong paksi-x dan paksi-y. Tentukan kecerunannya dan nyatakan sama ada garis itu naik atau turun dari kiri ke kanan.	The straight line in the diagram below cuts the x-axis and the y-axis. Determine its gradient and state whether the line is inclined to the right or to the left.
+Sebuah papan gelongsor mempunyai jarak mencancang ${v} m dan jarak mengufuk ${h} m. ${N} berkata kecerunannya ialah ${gdFr(h, v)}. Adakah ${N} betul?	A slide has a vertical distance of ${v} m and a horizontal distance of ${h} m. ${N} says its gradient is ${gdFr(h, v)}. Is ${N} correct?
+Diberi A${P(c.x1, c.y1)}, B${P(c.x2, c.y2)} dan C${P(c.x3, c.y3)}. Tentukan sama ada titik C terletak pada garis lurus AB. Tunjukkan pengiraan anda.	Given A${P(c.x1, c.y1)}, B${P(c.x2, c.y2)} and C${P(c.x3, c.y3)}. Determine whether point C lies on the straight line AB. Show your calculation.
+Antara tanjakan ${X} (tinggi ${v1} m, jarak mengufuk ${h1} m) dan tanjakan ${Y} (tinggi ${v2} m, jarak mengufuk ${h2} m), yang manakah lebih curam?	Between ramp ${X} (height ${v1} m, horizontal distance ${h1} m) and ramp ${Y} (height ${v2} m, horizontal distance ${h2} m), which is steeper?
+Garis lurus ${tp.L} melalui titik ${P(tp.x1, tp.y1)} dan mempunyai pintasan-y ${fmt(tp.c)}. Cari (a) kecerunan ${tp.L}, (b) pintasan-x ${tp.L}.	The straight line ${tp.L} passes through point ${P(tp.x1, tp.y1)} and has a y-intercept of ${fmt(tp.c)}. Find (a) the gradient of ${tp.L}, (b) the x-intercept of ${tp.L}.
+Kecerunan sebuah cerun ialah ${m} dan jarak mengufuknya ${h} m. ${N} berkata jarak mencancangnya ialah ${gdFr(h * q, p)} m. Adakah ${N} betul?	The gradient of a slope is ${m} and its horizontal distance is ${h} m. ${N} says its vertical distance is ${gdFr(h * q, p)} m. Is ${N} correct?
+Sebuah kapal terbang kertas meluncur lurus dari titik ${P(x1, y1)} ke titik ${P(x2, y2)} pada satah Cartes. Apakah jenis kecerunan laluannya?	A paper plane glides straight from point ${P(x1, y1)} to point ${P(x2, y2)} on a Cartesian plane. What is the type of gradient of its path?
+Sebuah garis lurus mempunyai pintasan-x ${fmt(a)} dan pintasan-y ${fmt(b)}. ${N} berkata kecerunannya ialah ${gdFr(b, a)}. Adakah ${N} betul?	A straight line has an x-intercept of ${fmt(a)} and a y-intercept of ${fmt(b)}. ${N} says its gradient is ${gdFr(b, a)}. Is ${N} correct?
+Tentukan jenis kecerunan (positif, negatif, sifar atau tidak tertakrif) bagi garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}.	Determine the type of gradient (positive, negative, zero or undefined) of the straight line that passes through ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+Garis lurus ${A}${B} melalui ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}. Adakah kecerunan ${A}${B} positif, negatif, sifar atau tidak tertakrif?	The straight line ${A}${B} passes through ${A}${P(x1, y1)} and ${B}${P(x2, y2)}. Is the gradient of ${A}${B} positive, negative, zero or undefined?
+Rajah di bawah menunjukkan sebuah cerun ${slope} yang membentuk segi tiga bersudut tegak ${tri}. Namakan sisi yang mewakili jarak ${what}.	The diagram below shows a slope ${slope} that forms a right-angled triangle ${tri}. Name the side that represents the ${what} distance.
+Kecerunan sebuah garis lurus ialah ${m} dan pintasan-x ialah ${fmt(a)}. ${N} mendapati pintasan-y ialah ${fmt(-b)}. Adakah ${N} betul?	The gradient of a straight line is ${m} and the x-intercept is ${fmt(a)}. ${N} found the y-intercept to be ${fmt(-b)}. Is ${N} correct?
+Seekor semut merayap di sepanjang satu garis lurus berkecerunan ${m} dari titik ${P(x1, y1)} ke titik (${fmt(x2)}, k). Cari nilai k.	An ant crawls along a straight line with gradient ${m} from point ${P(x1, y1)} to point (${fmt(x2)}, k). Find the value of k.
+Perhatikan arah kecondongan garis lurus ${L} dalam rajah di bawah. Adakah kecerunannya positif, negatif, sifar atau tidak tertakrif?	Observe the direction of inclination of the straight line ${L} in the diagram below. Is its gradient positive, negative, zero or undefined?
+m<sub>AB</sub> = (${fmt(dg.b[1])} − ${par(dg.a[1])}) / (${fmt(dg.b[0])} − ${par(dg.a[0])}) = ${dg.m1}, iaitu ${dg.t1.toLowerCase()}.	m<sub>AB</sub> = (${fmt(dg.b[1])} − ${par(dg.a[1])}) / (${fmt(dg.b[0])} − ${par(dg.a[0])}) = ${dg.m1}, that is ${dg.t1.toLowerCase()}.
+m<sub>CD</sub> = (${fmt(dg.d[1])} − ${par(dg.c[1])}) / (${fmt(dg.d[0])} − ${par(dg.c[0])}) = ${dg.m2}, iaitu ${dg.t2.toLowerCase()}.	m<sub>CD</sub> = (${fmt(dg.d[1])} − ${par(dg.c[1])}) / (${fmt(dg.d[0])} − ${par(dg.c[0])}) = ${dg.m2}, that is ${dg.t2.toLowerCase()}.
+Dua titik, ${A} dan ${B}, ditandakan pada satah Cartes di bawah. Apakah kecerunan garis lurus yang melalui kedua-dua titik itu?	Two points, ${A} and ${B}, are marked on the Cartesian plane below. What is the gradient of the straight line that passes through both points?
+Susun garis lurus ${gdDan(n.map((x, i) => `${x} (m = ${ms[i]})`))} mengikut tertib kecuraman, bermula dengan yang paling curam.	Arrange the straight lines ${gdDan(n.map((x, i) => `${x} (m = ${ms[i]})`))} in order of steepness, starting with the steepest.
+Garis lurus ${L} berkecerunan ${m} memotong paksi-x pada titik ${P(a, 0)}. Nyatakan koordinat titik ${L} memotong paksi-y.	The straight line ${L} with gradient ${m} cuts the x-axis at point ${P(a, 0)}. State the coordinates of the point where ${L} cuts the y-axis.
+Garis lurus ${L} berkecerunan ${m} memotong paksi-y pada titik ${P(0, b)}. Nyatakan koordinat titik ${L} memotong paksi-x.	The straight line ${L} with gradient ${m} cuts the y-axis at point ${P(0, b)}. State the coordinates of the point where ${L} cuts the x-axis.
+Bumbung sebuah pondok naik ${v} m secara mencancang bagi setiap ${h} m secara mengufuk. Tentukan kecerunan bumbung itu.	The roof of a hut rises ${v} m vertically for every ${h} m horizontally. Determine the gradient of the roof.
+Nyatakan sama ada kecerunan garis lurus ${L} dalam rajah di bawah adalah positif, negatif, sifar atau tidak tertakrif.	State whether the gradient of the straight line ${L} in the diagram below is positive, negative, zero or undefined.
+Berdasarkan rajah di bawah, nyatakan koordinat titik ${A} dan ${B}, seterusnya hitung kecerunan garis lurus ${A}${B}.	Based on the diagram below, state the coordinates of points ${A} and ${B}, then calculate the gradient of the straight line ${A}${B}.
+Sebuah dron terbang lurus dari titik ${A} ke titik ${B} seperti dalam rajah di bawah. Cari kecerunan laluan dron itu.	A drone flies straight from point ${A} to point ${B} as in the diagram below. Find the gradient of the drone's path.
+Garis lurus yang melalui titik A(h, ${fmt(g.a)}) dan B(${fmt(g.b)}, h) mempunyai kecerunan ${fmt(g.m)}. Cari nilai h.	The straight line that passes through points A(h, ${fmt(g.a)}) and B(${fmt(g.b)}, h) has a gradient of ${fmt(g.m)}. Find the value of h.
+Titik A${P(s.x1, s.y1)}, B${P(s.x2, s.y2)} dan C(${fmt(s.x3)}, k) terletak pada garis lurus yang sama. Cari nilai k.	Points A${P(s.x1, s.y1)}, B${P(s.x2, s.y2)} and C(${fmt(s.x3)}, k) lie on the same straight line. Find the value of k.
+Sebatang jalan bukit mempunyai kecerunan ${m}. Jalan itu naik setinggi ${v} m. Berapakah jarak mengufuk jalan itu?	A hill road has a gradient of ${m}. The road rises ${v} m. What is the horizontal distance of the road?
+Rajah di bawah menunjukkan sebuah garis lurus. Dengan menggunakan pintasan-x dan pintasan-y, hitung kecerunannya.	The diagram below shows a straight line. By using the x-intercept and the y-intercept, calculate its gradient.
+Tiga batang jalan lurus, ${gdDan(n)}, masing-masing mempunyai kecerunan ${gdDan(ms)}. Jalan manakah paling curam?	Three straight roads, ${gdDan(n)}, have gradients of ${gdDan(ms)} respectively. Which road is the steepest?
+Rajah di bawah menunjukkan garis lurus ${L}. Nyatakan pintasan-x dan pintasan-y, kemudian hitung kecerunan ${L}.	The diagram below shows the straight line ${L}. State the x-intercept and the y-intercept, then calculate the gradient of ${L}.
+Garis lurus ${A}${B} mempunyai kecerunan ${m}. Diberi ${A}${P(x1, y1)} dan ${B}(${fmt(x2)}, k), hitung nilai k.	The straight line ${A}${B} has a gradient of ${m}. Given ${A}${P(x1, y1)} and ${B}(${fmt(x2)}, k), calculate the value of k.
+Dalam rajah di bawah, ${slope} ialah sebuah tanjakan. Nyatakan sisi yang mewakili jarak ${what} tanjakan itu.	In the diagram below, ${slope} is a ramp. State the side that represents the ${what} distance of the ramp.
+${N} menolak koordinat-x mengikut susunan yang berbeza. Susunan titik mesti sama pada pengangka dan penyebut.	${N} subtracted the x-coordinates in a different order. The order of the points must be the same in the numerator and the denominator.
+${N} berkata kecerunan garis lurus ${L} dalam rajah di bawah ialah ${claim.toLowerCase()}. Adakah ${N} betul?	${N} says the gradient of the straight line ${L} in the diagram below is ${claim.toLowerCase()}. Is ${N} correct?
+Sebuah garis lurus mempunyai pintasan-x ${fmt(a)} dan pintasan-y ${fmt(b)}. Hitung kecerunan garis lurus itu.	A straight line has an x-intercept of ${fmt(a)} and a y-intercept of ${fmt(b)}. Calculate the gradient of the straight line.
+${N} membahagikan jarak mengufuk dengan kecerunan. Sepatutnya jarak mencancang = kecerunan × jarak mengufuk.	${N} divided the horizontal distance by the gradient. It should be vertical distance = gradient × horizontal distance.
+Garis lurus ${L} memotong paksi-x pada ${P(a, 0)} dan memotong paksi-y pada ${P(0, b)}. Cari kecerunan ${L}.	The straight line ${L} cuts the x-axis at ${P(a, 0)} and the y-axis at ${P(0, b)}. Find the gradient of ${L}.
+${N} berkata sisi ${other} dalam rajah di bawah ialah jarak ${what} bagi cerun ${slope}. Adakah ${N} betul?	${N} says side ${other} in the diagram below is the ${what} distance of slope ${slope}. Is ${N} correct?
+Jarak mencancang sebuah cerun ialah ${v} m dan jarak mengufuknya ialah ${h} m. Hitung kecerunan cerun itu.	The vertical distance of a slope is ${v} m and its horizontal distance is ${h} m. Calculate the gradient of the slope.
+Garis lurus dengan kecerunan negatif sentiasa kurang curam daripada garis lurus dengan kecerunan positif.	A straight line with a negative gradient is always less steep than a straight line with a positive gradient.
+Tanda positif atau negatif hanya menunjukkan arah; kecuraman bergantung pada nilai kecerunan tanpa tanda.	The positive or negative sign only shows the direction; steepness depends on the gradient value without its sign.
+Garis lurus ${A}${B} berkecerunan ${m}. Diberi ${A}${P(x1, y1)} dan ${B}(h, ${fmt(y2)}), hitung nilai h.	The straight line ${A}${B} has a gradient of ${m}. Given ${A}${P(x1, y1)} and ${B}(h, ${fmt(y2)}), calculate the value of h.
+Garis lurus itu mencancang (selari dengan paksi-y): jarak mengufuk = 0, maka kecerunan tidak tertakrif.	The straight line is vertical (parallel to the y-axis): horizontal distance = 0, so the gradient is undefined.
+Kecuraman bergantung pada nisbah jarak mencancang kepada jarak mengufuk, bukan jarak mencancang sahaja.	Steepness depends on the ratio of the vertical distance to the horizontal distance, not the vertical distance only.
+Sebatang jalan menaik setinggi ${v} m bagi jarak mengufuk sejauh ${h} m. Berapakah kecerunan jalan itu?	A road rises ${v} m over a horizontal distance of ${h} m. What is the gradient of the road?
+${N} membahagikan jarak mengufuk dengan jarak mencancang. Sepatutnya jarak mencancang ÷ jarak mengufuk.	${N} divided the horizontal distance by the vertical distance. It should be vertical distance ÷ horizontal distance.
+Titik ${A}${P(x1, y1)} dan ${B}${P(x2, y2)} terletak pada satu garis lurus. Apakah kecerunan garis itu?	Points ${A}${P(x1, y1)} and ${B}${P(x2, y2)} lie on a straight line. What is the gradient of the line?
+Kecerunan sebuah cerun ialah ${m} dan jarak mencancangnya ialah ${v} m. Cari jarak mengufuk cerun itu.	The gradient of a slope is ${m} and its vertical distance is ${v} m. Find the horizontal distance of the slope.
+Sebuah garis lurus mempunyai kecerunan ${m} dan pintasan-x ${fmt(a)}. Cari pintasan-y garis lurus itu.	A straight line has a gradient of ${m} and an x-intercept of ${fmt(a)}. Find the y-intercept of the straight line.
+Sebuah garis lurus mempunyai kecerunan ${m} dan pintasan-y ${fmt(b)}. Cari pintasan-x garis lurus itu.	A straight line has a gradient of ${m} and a y-intercept of ${fmt(b)}. Find the x-intercept of the straight line.
+Kecerunan garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}(${fmt(x2)}, k) ialah ${m}. Cari nilai k.	The gradient of the straight line that passes through ${A}${P(x1, y1)} and ${B}(${fmt(x2)}, k) is ${m}. Find the value of k.
+Kecerunan garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}(h, ${fmt(y2)}) ialah ${m}. Cari nilai h.	The gradient of the straight line that passes through ${A}${P(x1, y1)} and ${B}(h, ${fmt(y2)}) is ${m}. Find the value of h.
+Kecerunan garis lurus ${gdDan(n)} masing-masing ialah ${gdDan(ms)}. Garis lurus manakah paling curam?	The gradients of the straight lines ${gdDan(n)} are ${gdDan(ms)} respectively. Which straight line is the steepest?
+Kecerunan negatif bermaksud isi padu air semakin berkurang, iaitu ${tk.rate} liter bagi setiap minit.	A negative gradient means the volume of water is decreasing, that is ${tk.rate} litres every minute.
+Nilai kecerunan yang lebih besar bermaksud kenaikan yang lebih tinggi bagi jarak mengufuk yang sama.	A greater gradient value means a higher rise for the same horizontal distance.
+Bumbung sebuah pondok mempunyai kecerunan ${m} dan jarak mengufuk ${h} m. Hitung tinggi bumbung itu.	The roof of a hut has a gradient of ${m} and a horizontal distance of ${h} m. Calculate the height of the roof.
+Rajah di bawah menunjukkan sebuah tanjakan kerusi roda ${slope}. Berapakah kecerunan tanjakan itu?	The diagram below shows a wheelchair ramp ${slope}. What is the gradient of the ramp?
+(b) Guna titik (h, 0) dan ${P(kk.x1, kk.y1)}: (${fmt(kk.y1)} − 0) / (${fmt(kk.x1)} − h) = −${kk.K}	(b) Use the points (h, 0) and ${P(kk.x1, kk.y1)}: (${fmt(kk.y1)} − 0) / (${fmt(kk.x1)} − h) = −${kk.K}
+Sebuah tanjakan setinggi ${v} m mempunyai kecerunan ${m}. Berapakah jarak mengufuk tanjakan itu?	A ramp ${v} m high has a gradient of ${m}. What is the horizontal distance of the ramp?
+Kecerunan garis yang melalui ${P(d.x1, d.y1)} dan (${fmt(d.x2)}, k) ialah ${d.m}. Cari nilai k.	The gradient of the line that passes through ${P(d.x1, d.y1)} and (${fmt(d.x2)}, k) is ${d.m}. Find the value of k.
+Tanpa tanda: ${n.map((x, i) => `${x} → ${gdFr(Math.abs(vals[i][0]), vals[i][1])}`).join(', ')}	Without the sign: ${n.map((x, i) => `${x} → ${gdFr(Math.abs(vals[i][0]), vals[i][1])}`).join(', ')}
+Sebatang jalan menaik ${vc} cm bagi setiap ${hm} m jarak mengufuk. Cari kecerunan jalan itu.	A road rises ${vc} cm for every ${hm} m of horizontal distance. Find the gradient of the road.
+Puncak berada di tengah-tengah, jadi jarak mengufuk sebelah bumbung = ${W} ÷ 2 = ${W / 2} m.	The top is in the middle, so the horizontal distance of one side of the roof = ${W} ÷ 2 = ${W / 2} m.
+Hitung kecerunan garis lurus yang melalui titik ${A}${P(x1, y1)} dan titik ${B}${P(x2, y2)}.	Calculate the gradient of the straight line that passes through point ${A}${P(x1, y1)} and point ${B}${P(x2, y2)}.
+Garis lurus itu mengufuk (selari dengan paksi-x): jarak mencancang = 0, maka kecerunan = 0.	The straight line is horizontal (parallel to the x-axis): vertical distance = 0, so gradient = 0.
+Kecerunan sebuah cerun ialah ${m}. Jika jarak mengufuknya ${h} m, cari jarak mencancangnya.	The gradient of a slope is ${m}. If its horizontal distance is ${h} m, find its vertical distance.
+Rajah di bawah menunjukkan garis lurus ${A}${B} pada satah Cartes. Cari kecerunan ${A}${B}.	The diagram below shows the straight line ${A}${B} on a Cartesian plane. Find the gradient of ${A}${B}.
+Rajah di bawah menunjukkan garis lurus ${L} pada satah Cartes. Apakah jenis kecerunan ${L}?	The diagram below shows the straight line ${L} on a Cartesian plane. What is the type of gradient of ${L}?
+Jika jarak mencancang ialah 3 m dan jarak mengufuk ialah 6 m, maka kecerunannya ialah 1/2.	If the vertical distance is 3 m and the horizontal distance is 6 m, then the gradient is 1/2.
+Berdasarkan rajah di bawah, cari kecerunan garis lurus itu dengan menggunakan pintasannya.	Based on the diagram below, find the gradient of the straight line by using its intercepts.
+Pintasan-x = ${fmt(a)} dan pintasan-y = ${fmt(b)}. Berapakah kecerunan garis lurus itu?	x-intercept = ${fmt(a)} and y-intercept = ${fmt(b)}. What is the gradient of the straight line?
+Jarak mencancang diukur secara tegak, manakala jarak mengufuk diukur secara melintang.	The vertical distance is measured upright, while the horizontal distance is measured across.
+Kecuraman dibandingkan menggunakan nilai kecerunan tanpa tanda (positif atau negatif).	Steepness is compared using the gradient values without the sign (positive or negative).
+Garis lurus dengan kecerunan 1/2 lebih curam daripada garis lurus dengan kecerunan 2.	A straight line with a gradient of 1/2 is steeper than a straight line with a gradient of 2.
+(a) −${tk.rate} (b) Isi padu air dalam tangki berkurang ${tk.rate} liter setiap minit	(a) −${tk.rate} (b) The volume of water in the tank decreases by ${tk.rate} litres every minute
+Jarak mencancang = ${L[1]}${L[2]} = ${v} m, jarak mengufuk = ${L[0]}${L[1]} = ${h} m.	Vertical distance = ${L[1]}${L[2]} = ${v} m, horizontal distance = ${L[0]}${L[1]} = ${h} m.
+Sisi manakah ialah jarak <b>${v ? 'mencancang' : 'mengufuk'}</b> bagi cerun ${slope}?	Which side is the <b>${v ? 'vertical' : 'horizontal'}</b> distance of slope ${slope}?
+Garis lurus dengan kecerunan −3 lebih curam daripada garis lurus dengan kecerunan 2.	A straight line with a gradient of −3 is steeper than a straight line with a gradient of 2.
+(b) pintasan-x = −(pintasan-y) ÷ m = −(${fmt(tp.c)}) ÷ ${gdPm(tp.m)} = ${fmt(tp.a)}	(b) x-intercept = −(y-intercept) ÷ m = −(${fmt(tp.c)}) ÷ ${gdPm(tp.m)} = ${fmt(tp.a)}
+Cari kecerunan garis lurus ${A}${B}, dengan ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}.	Find the gradient of the straight line ${A}${B}, where ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+Jarak mencancang = ${v} m, jarak mengufuk = ${h} m. Berapakah kecerunan cerun ini?	Vertical distance = ${v} m, horizontal distance = ${h} m. What is the gradient of this slope?
+Berdasarkan rajah di bawah, sisi manakah ialah jarak ${what} bagi cerun ${slope}?	Based on the diagram below, which side is the ${what} distance of slope ${slope}?
+Samakan penyebut: ${m1} = ${v1 * h2}/${h1 * h2} dan ${m2} = ${v2 * h1}/${h1 * h2}	Make the denominators equal: ${m1} = ${v1 * h2}/${h1 * h2} and ${m2} = ${v2 * h1}/${h1 * h2}
+Tanda hanya menunjukkan arah. Kecuraman dibandingkan tanpa mengambil kira tanda.	The sign only shows the direction. Steepness is compared without taking the sign into account.
+Lengkapkan: Jarak mengufuk = jarak mencancang ÷ kecerunan = ${v} ÷ ${m} = ___ m	Complete: Horizontal distance = vertical distance ÷ gradient = ${v} ÷ ${m} = ___ m
+Kecerunan cerun = ${m} dan jarak mengufuk = ${h} m. Berapakah jarak mencancang?	Gradient of the slope = ${m} and horizontal distance = ${h} m. What is the vertical distance?
+Kecerunan cerun = ${m} dan jarak mencancang = ${v} m. Berapakah jarak mengufuk?	Gradient of the slope = ${m} and vertical distance = ${v} m. What is the horizontal distance?
+Lengkapkan: Kecerunan = jarak mencancang ÷ jarak mengufuk = ${v} ÷ ${h} = ___	Complete: Gradient = vertical distance ÷ horizontal distance = ${v} ÷ ${h} = ___
+Lengkapkan: (k − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${m}, maka k = ___	Complete: (k − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${m}, so k = ___
+Lengkapkan: (${fmt(y2)} − ${par(y1)}) / (h − ${par(x1)}) = ${m}, maka h = ___	Complete: (${fmt(y2)} − ${par(y1)}) / (h − ${par(x1)}) = ${m}, so h = ___
+Garis lurus melalui ${P(x1, y1)} dan ${P(x2, y2)}. Apakah jenis kecerunannya?	A straight line passes through ${P(x1, y1)} and ${P(x2, y2)}. What is its type of gradient?
+Rajah di bawah menunjukkan sebuah cerun ${slope}. Hitung kecerunan ${slope}.	The diagram below shows a slope ${slope}. Calculate the gradient of ${slope}.
+Lengkapkan: m = −(pintasan-y) / (pintasan-x) = ${gdNeg(b)} / ${par(a)} = ___	Complete: m = −(y-intercept) / (x-intercept) = ${gdNeg(b)} / ${par(a)} = ___
+Kecerunan sebuah cerun ialah nisbah jarak mencancang kepada jarak mengufuk.	The gradient of a slope is the ratio of the vertical distance to the horizontal distance.
+Cerun dengan kecerunan 1/4 lebih curam daripada cerun dengan kecerunan 1/2.	A slope with a gradient of 1/4 is steeper than a slope with a gradient of 1/2.
+Lengkapkan: m = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ___	Complete: m = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ___
+Kecerunan ${claim.toLowerCase()} adalah bagi garis lurus yang ${claimDesc}.	A ${claim.toLowerCase()} gradient belongs to a straight line that is ${claimDesc}.
+Tanpa mengambil kira tanda, 3 > 2, maka garis berkecerunan −3 lebih curam.	Ignoring the sign, 3 > 2, so the line with gradient −3 is steeper.
+Panjang permukaan cerun digunakan sebagai penyebut dalam rumus kecerunan.	The length of the slope surface is used as the denominator in the gradient formula.
+Dua cerun yang mempunyai jarak mencancang yang sama sentiasa sama curam.	Two slopes with the same vertical distance are always equally steep.
+Bandingkan tanpa tanda: ${dg.u1} dan ${dg.u2}. Maka ${dg.S} lebih curam.	Compare without the sign: ${dg.u1} and ${dg.u2}. So ${dg.S} is steeper.
+Berdasarkan ukuran dalam rajah di bawah, cari kecerunan garis ${slope}.	Based on the measurements in the diagram below, find the gradient of line ${slope}.
+Jarak mencancang = √(${tc}² − ${tb}²) = √${tc * tc - tb * tb} = ${ta} m	Vertical distance = √(${tc}² − ${tb}²) = √${tc * tc - tb * tb} = ${ta} m
+Jarak mengufuk = ${vr} × 12 = ${12 * vr} cm = ${gdNum(12 * vr / 100)} m	Horizontal distance = ${vr} × 12 = ${12 * vr} cm = ${gdNum(12 * vr / 100)} m
+1/4 lebih kecil daripada 1/2, jadi cerun berkecerunan 1/2 lebih curam.	1/4 is smaller than 1/2, so the slope with gradient 1/2 is steeper.
+Garis lurus yang turun dari kiri ke kanan mempunyai kecerunan positif.	A straight line that is inclined to the left has a positive gradient.
+Tidak, kerana m<sub>AB</sub> = ${c.m} tetapi m<sub>AC</sub> = ${c.mAC}	No, because m<sub>AB</sub> = ${c.m} but m<sub>AC</sub> = ${c.mAC}
+${N} terlupa tanda negatif dalam rumus m = −(pintasan-y)/(pintasan-x).	${N} forgot the negative sign in the formula m = −(y-intercept)/(x-intercept).
+Cari kecerunan garis lurus AB, dengan A${P(x1, y1)} dan B${P(x2, y2)}.	Find the gradient of the straight line AB, where A${P(x1, y1)} and B${P(x2, y2)}.
+Berdasarkan pintasan dalam rajah, berapakah kecerunan garis lurus ini?	Based on the intercepts in the diagram, what is the gradient of this straight line?
+Garis lurus yang naik dari kiri ke kanan mempunyai kecerunan positif.	A straight line that is inclined to the right has a positive gradient.
+Tanjakan ${S}, kerana kecerunannya (${mS}) lebih besar daripada ${mW}	Ramp ${S}, because its gradient (${mS}) is greater than ${mW}
+Lengkapkan: ${m} = −(${fmt(b)}) / (pintasan-x), maka pintasan-x = ___	Complete: ${m} = −(${fmt(b)}) / (x-intercept), so x-intercept = ___
+m = ${m}; garis ${m[0] === '−' ? 'turun' : 'naik'} dari kiri ke kanan	m = ${m}; the line is inclined to the ${m[0] === '−' ? 'left' : 'right'}
+Pintasan-x = ${kk.h}, pintasan-y = ${kk.K} × ${kk.h} = ${kk.K * kk.h}	x-intercept = ${kk.h}, y-intercept = ${kk.K} × ${kk.h} = ${kk.K * kk.h}
+Garis lurus itu turun dari kiri ke kanan, maka kecerunannya negatif.	The straight line is inclined to the left, so its gradient is negative.
+Kecerunan sama dan berkongsi titik A, maka C terletak pada garis AB.	The gradients are the same and share point A, so C lies on line AB.
+Garis lurus itu naik dari kiri ke kanan, maka kecerunannya positif.	The straight line is inclined to the right, so its gradient is positive.
+Mencancang = tegak (atas–bawah); mengufuk = melintang (kiri–kanan).	Vertical = upright (up–down); horizontal = across (left–right).
+Lengkapkan: ${m} = −(pintasan-y) / ${par(a)}, maka pintasan-y = ___	Complete: ${m} = −(y-intercept) / ${par(a)}, so y-intercept = ___
+Paksi-y ialah garis mencancang, maka kecerunannya tidak tertakrif.	The y-axis is a vertical line, so its gradient is undefined.
+2 lebih besar daripada 1/2, maka garis berkecerunan 2 lebih curam.	2 is greater than 1/2, so the line with gradient 2 is steeper.
+Cerun ${S}, kerana kecerunannya (${mS}) lebih besar daripada ${mW}	Slope ${S}, because its gradient (${mS}) is greater than ${mW}
+Jalan ${S}, kerana kecerunannya (${mS}) lebih besar daripada ${mW}	Road ${S}, because its gradient (${mS}) is greater than ${mW}
+(a) −${kk.K} (b) pintasan-x = ${kk.h}, pintasan-y = ${kk.K * kk.h}	(a) −${kk.K} (b) x-intercept = ${kk.h}, y-intercept = ${kk.K * kk.h}
+Cari kecerunan garis yang melalui A${P(x1, y1)} dan B${P(x2, y2)}.	Find the gradient of the line that passes through A${P(x1, y1)} and B${P(x2, y2)}.
+Kecerunan = ${m} dan pintasan-x = ${fmt(a)}. Berapakah pintasan-y?	Gradient = ${m} and x-intercept = ${fmt(a)}. What is the y-intercept?
+Kecerunan = ${m} dan pintasan-y = ${fmt(b)}. Berapakah pintasan-x?	Gradient = ${m} and y-intercept = ${fmt(b)}. What is the x-intercept?
+Garis memotong paksi-x pada ${fmt(a)} dan paksi-y pada ${fmt(b)}.	The line cuts the x-axis at ${fmt(a)} and the y-axis at ${fmt(b)}.
+Rumus yang betul: kecerunan = jarak mencancang ÷ jarak mengufuk.	The correct formula: gradient = vertical distance ÷ horizontal distance.
+Garis lurus yang mencancang mempunyai kecerunan tidak tertakrif.	A vertical straight line has an undefined gradient.
+Jarak mengufuk = 0 dan pembahagian dengan sifar tidak tertakrif.	Horizontal distance = 0 and division by zero is undefined.
+Garis yang turun dari kiri ke kanan mempunyai kecerunan negatif.	A line that is inclined to the left has a negative gradient.
+Penyebut mestilah jarak mengufuk, bukan panjang cerun ${slope}.	The denominator must be the horizontal distance, not the length of slope ${slope}.
+Tangga, dinding dan lantai membentuk segi tiga bersudut tegak.	The ladder, the wall and the floor form a right-angled triangle.
+Pintasan-y ${fmt(tp.c)} bermaksud garis melalui ${P(0, tp.c)}.	A y-intercept of ${fmt(tp.c)} means the line passes through ${P(0, tp.c)}.
+Penyebut ialah jarak mengufuk, bukan panjang permukaan cerun.	The denominator is the horizontal distance, not the length of the slope surface.
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+${fmt(kk.y1)} = −${kk.K}(${fmt(kk.x1)} − h), maka h = ${kk.h}	${fmt(kk.y1)} = −${kk.K}(${fmt(kk.x1)} − h), so h = ${kk.h}
+Nilai terbesar ialah bagi ${S}, maka garis ${S} paling curam.	The greatest value is for ${S}, so line ${S} is the steepest.
+Tidak betul. Gelongsor ${S} lebih curam kerana ${mS} > ${mW}	Not correct. Slide ${S} is steeper because ${mS} > ${mW}
+(b) Jumlah jarak mengufuk ke puncak = ${H} ÷ ${bm} = ${Dt} m	(b) Total horizontal distance to the top = ${H} ÷ ${bm} = ${Dt} m
+Semakin besar nilai kecerunan, semakin curam sesuatu cerun.	The greater the gradient value, the steeper the slope.
+A, B dan C segaris, maka m<sub>BC</sub> = m<sub>AB</sub>.	A, B and C are collinear, so m<sub>BC</sub> = m<sub>AB</sub>.
+Ketinggian = ${kc.y0} + ${kc.rise} = ${kc.y0 + kc.rise} m	Height = ${kc.y0} + ${kc.rise} = ${kc.y0 + kc.rise} m
+Garis lurus dengan kecerunan manakah <b>paling curam</b>?	The straight line with which gradient is the <b>steepest</b>?
+${dir}; kecerunan ${ans[0].toLowerCase() + ans.slice(1)}	${dir}; the gradient is ${ans[0].toLowerCase() + ans.slice(1)}
+Pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}, m = ${m}	x-intercept = ${fmt(a)}, y-intercept = ${fmt(b)}, m = ${m}
+Kecerunan berbeza, maka C tidak terletak pada garis AB.	The gradients are different, so C does not lie on line AB.
+Paksi-x ialah garis mengufuk, maka kecerunannya sifar.	The x-axis is a horizontal line, so its gradient is zero.
+Tukar kepada unit yang sama: ${hm} m = ${hm * 100} cm.	Convert to the same unit: ${hm} m = ${hm * 100} cm.
+Berdasarkan rajah, berapakah kecerunan garis lurus AB?	Based on the diagram, what is the gradient of the straight line AB?
+Garis lurus yang mengufuk mempunyai kecerunan sifar.	A horizontal straight line has a gradient of zero.
+Maka jarak ${what} bagi cerun ${slope} ialah ${ans}.	So the ${what} distance of slope ${slope} is ${ans}.
+Ya, kerana m<sub>AB</sub> = m<sub>AC</sub> = ${c.m}	Yes, because m<sub>AB</sub> = m<sub>AC</sub> = ${c.m}
+Katakan pintasan-x = h, maka pintasan-y = ${kk.K}h.	Let the x-intercept = h, then the y-intercept = ${kk.K}h.
+Jarak mengufuk ialah jarak melintang (kiri–kanan).	The horizontal distance is the distance across (left–right).
+Dari rajah: ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}.	From the diagram: ${A}${P(x1, y1)} and ${B}${P(x2, y2)}.
+pintasan-x = −(${fmt(b)}) ÷ ${gdPm(m)} = ${fmt(a)}	x-intercept = −(${fmt(b)}) ÷ ${gdPm(m)} = ${fmt(a)}
+Kecerunan positif: garis naik dari kiri ke kanan.	Positive gradient: the line is inclined to the right.
+Kecerunan = ${Tb} ÷ ${W / 2} = ${gdFr(Tb, W / 2)}	Gradient = ${Tb} ÷ ${W / 2} = ${gdFr(Tb, W / 2)}
+Jarak mencancang ialah jarak tegak (atas–bawah).	The vertical distance is the upright distance (up–down).
+Panjang cerun ${slope} = ${c} m tidak digunakan.	The length of slope ${slope} = ${c} m is not used.
+pintasan-y = −${gdPm(m)} × ${par(a)} = ${fmt(b)}	y-intercept = −${gdPm(m)} × ${par(a)} = ${fmt(b)}
+(b) Kenaikan = ${kc.m} × ${kc.d} = ${kc.rise} m	(b) Rise = ${kc.m} × ${kc.d} = ${kc.rise} m
+Kecerunan = jarak mencancang ÷ jarak mengufuk.	Gradient = vertical distance ÷ horizontal distance.
+Kecerunan = jarak mengufuk ÷ jarak mencancang.	Gradient = horizontal distance ÷ vertical distance.
+(a) Jarak mencancang = ${bm} × ${x} = ${hk} m	(a) Vertical distance = ${bm} × ${x} = ${hk} m
+Kecerunan = jarak mencancang ÷ jarak mengufuk	Gradient = vertical distance ÷ horizontal distance
+Garis lurus dengan pintasan-x dan pintasan-y	Straight line with an x-intercept and a y-intercept
+Kecerunan = ${ta} ÷ ${tb} = ${gdFr(ta, tb)}	Gradient = ${ta} ÷ ${tb} = ${gdFr(ta, tb)}
+naik ${p * k[i]} m, mengufuk ${q * k[i]} m	rises ${p * k[i]} m, horizontal ${q * k[i]} m
+Jarak mencancang = 0, maka kecerunan = 0.	Vertical distance = 0, so gradient = 0.
+Pembahagian dengan sifar tidak tertakrif.	Division by zero is undefined.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Jarak mencancang = ${m} × ${h} = ${v} m	Vertical distance = ${m} × ${h} = ${v} m
+Apakah jenis kecerunan garis lurus ini?	What is the type of gradient of this straight line?
+Kecerunan ${X} = ${v1} ÷ ${h1} = ${m1}	Gradient of ${X} = ${v1} ÷ ${h1} = ${m1}
+Kecerunan ${Y} = ${v2} ÷ ${h2} = ${m2}	Gradient of ${Y} = ${v2} ÷ ${h2} = ${m2}
+Jarak mengufuk = ${v} ÷ ${m} = ${h} m	Horizontal distance = ${v} ÷ ${m} = ${h} m
+${mS} > ${mW}, maka ${S} lebih curam.	${mS} > ${mW}, so ${S} is steeper.
+mencancang (selari dengan paksi-y)	vertical (parallel to the y-axis)
+${other} ialah jarak ${otherWhat}.	${other} is the ${otherWhat} distance.
+${m} = −(${fmt(b)}) / (pintasan-x)	${m} = −(${fmt(b)}) / (x-intercept)
+Cerun manakah <b>paling curam</b>?	Which slope is the <b>steepest</b>?
+mengufuk (selari dengan paksi-x)	horizontal (parallel to the x-axis)
+m = −(pintasan-y) / (pintasan-x)	m = −(y-intercept) / (x-intercept)
+Kecerunan = ${v} ÷ ${h} = ${ans}	Gradient = ${v} ÷ ${h} = ${ans}
+${m} = −(pintasan-y) / ${par(a)}	${m} = −(y-intercept) / ${par(a)}
+Kecerunan = ${vc} ÷ ${hm * 100}	Gradient = ${vc} ÷ ${hm * 100}
+Tiga garis lurus melalui asalan	Three straight lines through the origin
+Kecerunan paksi-x ialah sifar.	The gradient of the x-axis is zero.
+Kecerunan paksi-y ialah sifar.	The gradient of the y-axis is zero.
+Baki = ${Dt} − ${x} = ${rem} m	Remaining = ${Dt} − ${x} = ${rem} m
+${m} = jarak mencancang ÷ ${h}	${m} = vertical distance ÷ ${h}
+1/12 = ${vr} ÷ jarak mengufuk	1/12 = ${vr} ÷ horizontal distance
+${m} = ${v} ÷ jarak mengufuk	${m} = ${v} ÷ horizontal distance
+turun dari kiri ke kanan	inclined to the left
+Turun dari kiri ke kanan	Inclined to the left
+Kecerunan = 3 ÷ 6 = 1/2.	Gradient = 3 ÷ 6 = 1/2.
+naik dari kiri ke kanan	inclined to the right
+Naik dari kiri ke kanan	Inclined to the right
+Tidak, ${N} tidak betul	No, ${N} is not correct
+Betul atau salah? ${s}	True or false? ${s}
+Garis lurus ${A}${B}	Straight line ${A}${B}
+Jarak & kecerunan	Distance & gradient
+Garis lurus ${L}	Straight line ${L}
+tidak tertakrif	undefined
+Tidak tertakrif	Undefined
+Segi tiga cerun	Slope triangle
+Rumus dua titik	Two-point formula
+Ya, ${N} betul	Yes, ${N} is correct
+Arah kecerunan	Direction of gradient
+Satah Cartes	Cartesian plane
+isi padu air	volume of water
+Mencancang	Vertical
+Jalan ${S}	Road ${S}
+Garis ${S}	Line ${S}
+V (liter)	V (litres)
+t (minit)	t (minutes)
+Mengufuk	Horizontal
+Pintasan	Intercepts
+Positif	Positive
+Negatif	Negative
+Sifar	Zero
+Betul	True
+Salah	False

@@ -1,0 +1,15 @@
+Kecerunan Garis Lurus	Gradient of a Straight Line
+Condong.	Incline.
+Kira.	Calculate.
+Banding!	Compare!
+Ada soalan <b>pilih jawapan</b> tentang jarak mencancang dan mengufuk, rumus dua titik, arah kecondongan dan pintasan.	There are <b>multiple-choice</b> questions on vertical and horizontal distances, the two-point formula, direction of inclination and intercepts.
+Selepas menjawab, lihat jawapan yang betul diserlahkan.	After answering, see the correct answer highlighted.
+Jarak mencancang ÷ jarak mengufuk, cerun dalam kehidupan dan kecuraman	Vertical distance ÷ horizontal distance, slopes in daily life and steepness
+Rumus m = (y₂ − y₁) ÷ (x₂ − x₁) pada satah Cartes	The formula m = (y₂ − y₁) ÷ (x₂ − x₁) on the Cartesian plane
+Kecerunan positif, negatif, sifar, tidak tertakrif dan pintasan	Positive, negative, zero and undefined gradients, and intercepts
+Kecerunan & Jarak	Gradient & Distance
+Rumus Dua Titik	Two-Point Formula
+Arah & Pintasan	Direction & Intercepts
+Cerun Harian	Everyday Slopes
+Dua Titik	Two Points
+Arah Kecondongan	Direction of Inclination
