@@ -1,0 +1,678 @@
+Diberi x ialah integer dengan 1 ≤ x ≤ 12, <i>p</i>: x > ${a} dan <i>q</i>: x ialah gandaan ${m}.<br>(a) Senaraikan semua nilai x yang menjadikan "<i>p</i> dan <i>q</i>" benar.<br>(b) Senaraikan semua nilai x yang menjadikan "<i>p</i> atau <i>q</i>" palsu.	Given x is an integer with 1 ≤ x ≤ 12, <i>p</i>: x > ${a} and <i>q</i>: x is a multiple of ${m}.<br>(a) List all the values of x that make "<i>p</i> and <i>q</i>" true.<br>(b) List all the values of x that make "<i>p</i> or <i>q</i>" false.
+Premis 1: Hasil tambah sudut pedalaman sebuah poligon <i>n</i> sisi ialah (<i>n</i> − 2) × 180°.<br>Premis 2: Hasil tambah sudut pedalaman poligon P ialah ${S}°.<br>Buat kesimpulan secara deduktif tentang bilangan sisi poligon P.	Premise 1: The sum of the interior angles of an <i>n</i>-sided polygon is (<i>n</i> − 2) × 180°.<br>Premise 2: The sum of the interior angles of polygon P is ${S}°.<br>Make a conclusion deductively about the number of sides of polygon P.
+Diberi ayat "x ialah faktor bagi ${fx}".<br>(a) Adakah ayat ini suatu pernyataan? Beri sebab.<br>(b) Gantikan x dengan satu nilai supaya ayat itu menjadi pernyataan benar, dan satu nilai lain supaya menjadi pernyataan palsu.	Given the sentence "x is a factor of ${fx}".<br>(a) Is this sentence a statement? Give a reason.<br>(b) Replace x with a value so that the sentence becomes a true statement, and another value so that it becomes a false statement.
+${base}<br>(a) Buat kesimpulan umum secara induktif bagi simpanan Aina pada minggu ke-n.<br>(b) Hitung simpanannya pada minggu ke-${W}.<br>(c) Pada minggu ke berapakah simpanannya mula mencapai sekurang-kurangnya RM${N}?	${base}<br>(a) Make a general conclusion inductively for Aina's savings in the nth week.<br>(b) Calculate her savings in week ${W}.<br>(c) In which week do her savings first reach at least RM${N}?
+${base}<br>(a) Buat kesimpulan umum bagi bilangan batang mancis untuk n ${sh}. (b) Berapakah batang mancis yang diperlukan untuk ${Wn} ${sh}? (c) Berapakah ${sh} yang dapat dibentuk dengan ${M} batang mancis?	${base}<br>(a) Make a general conclusion for the number of matchsticks for n ${sh}. (b) How many matchsticks are needed for ${Wn} ${sh}? (c) How many ${sh} can be formed with ${M} matchsticks?
+${base}<br>(a) Buat kesimpulan umum secara induktif bagi bilangan bakteria pada jam ke-n. (b) Ramalkan bilangan bakteria pada jam ke-${N}. (c) Pada jam ke berapakah bilangan bakteria mula melebihi 1000?	${base}<br>(a) Make a general conclusion inductively for the number of bacteria in the nth hour. (b) Predict the number of bacteria in hour ${N}. (c) In which hour does the number of bacteria first exceed 1000?
+Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}.<br>Tentukan nilai kebenaran bagi (a) <i>p</i> dan <i>q</i> (b) <i>p</i> atau <i>q</i> (c) ~<i>p</i> atau <i>q</i> (d) <i>p</i> dan ~<i>q</i>.	Given <i>p</i>: ${A.s} and <i>q</i>: ${B.s}.<br>Determine the truth value of (a) <i>p</i> and <i>q</i> (b) <i>p</i> or <i>q</i> (c) ~<i>p</i> or <i>q</i> (d) <i>p</i> and ~<i>q</i>.
+Diberi premis 1: ${b.p1}<br>(a) Tulis premis 2 dan kesimpulan supaya terbentuk hujah ${LGBN[f]} yang sah.<br>(b) Nyatakan bentuk hujah yang tidak sah jika premis 2 ialah "${lgCap(b.q)}".	Given premise 1: ${b.p1}<br>(a) Write premise 2 and the conclusion to form a valid ${LGBN[f]} argument.<br>(b) State why the argument is not valid if premise 2 is "${lgCap(b.q)}".
+${base} Corak ini berterusan.<br>(a) Tulis rumus umum simpanan pada minggu ke-n. (b) Berapakah simpanan pada minggu ke-${W}? (c) Bilakah simpanan pertama kali mencapai RM${N} atau lebih?	${base} This pattern continues.<br>(a) Write a general formula for the savings in the nth week. (b) What are the savings in week ${W}? (c) When do the savings first reach RM${N} or more?
+Gabungkan dua implikasi berikut menjadi satu pernyataan dalam bentuk "<i>p</i> jika dan hanya jika <i>q</i>".<br>Implikasi 1: Jika ${p}, maka ${q}.<br>Implikasi 2: Jika ${q}, maka ${p}.	Combine the following two implications into one statement in the form "<i>p</i> if and only if <i>q</i>".<br>Implication 1: If ${p}, then ${q}.<br>Implication 2: If ${q}, then ${p}.
+Bagi implikasi "Jika ${I.p}, maka ${I.q}":<br>(a) Bina akas, songsangan dan kontrapositifnya.<br>(b) Tentukan nilai kebenaran setiap satu. Beri contoh penyangkal bagi yang palsu.	For the implication "If ${I.p}, then ${I.q}":<br>(a) Construct its converse, inverse and contrapositive.<br>(b) Determine the truth value of each one. Give a counter-example for those that are false.
+${base}<br>Dengan menggunakan hujah induktif, (a) tentukan rumus simpanan minggu ke-n, (b) ramalkan simpanan minggu ke-${W}, (c) tentukan minggu pertama simpanan mencapai RM${N}.	${base}<br>Using inductive reasoning, (a) determine the formula for the savings in the nth week, (b) predict the savings in week ${W}, (c) determine the first week the savings reach RM${N}.
+Antara ayat berikut, kenal pasti ayat yang merupakan pernyataan dan nyatakan nilai kebenarannya.<br>${L.map((x, i) => `(${['i', 'ii', 'iii', 'iv'][i]}) ${x.a}`).join('<br>')}	From the following sentences, identify the sentences that are statements and state their truth values.<br>${L.map((x, i) => `(${['i', 'ii', 'iii', 'iv'][i]}) ${x.a}`).join('<br>')}
+${base}<br>Gunakan hujah induktif untuk (a) menulis rumus umum, (b) mengira batang mancis bagi ${Wn} ${sh}, (c) menentukan bilangan ${sh} yang menggunakan ${M} batang mancis.	${base}<br>Use inductive reasoning to (a) write a general formula, (b) calculate the matchsticks for ${Wn} ${sh}, (c) determine the number of ${sh} that use ${M} matchsticks.
+${N} menulis penafian bagi "${s}" sebagai "${s.replace('Semua ', 'Semua ').replace(' ialah ', ' bukan ').replace(' mempunyai ', ' tidak mempunyai ')}". Adakah ${N} betul?	${N} writes the negation of "${s}" as "${s.replace('All ', 'All ').replace(' are ', ' are not ').replace(' have ', ' do not have ')}". Is ${N} correct?
+Lengkapkan premis yang tertinggal dalam hujah berikut.<br>Premis 1: ${which === 1 ? '______' : a.P1}<br>Premis 2: ${which === 2 ? '______' : a.P2}<br>Kesimpulan: ${a.K}	Complete the missing premise in the following argument.<br>Premise 1: ${which === 1 ? '______' : a.P1}<br>Premise 2: ${which === 2 ? '______' : a.P2}<br>Conclusion: ${a.K}
+Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}.<br>(a) Nyatakan nilai kebenaran <i>p</i> dan <i>q</i>.<br>(b) Tulis ~<i>p</i> dan ~<i>q</i>, serta nilai kebenarannya.	Given <i>p</i>: ${A.s} and <i>q</i>: ${B.s}.<br>(a) State the truth values of <i>p</i> and <i>q</i>.<br>(b) Write ~<i>p</i> and ~<i>q</i>, and their truth values.
+Gabungkan dua pernyataan berikut dengan perkataan "${c}", kemudian tentukan sama ada pernyataan majmuk itu benar atau palsu.<br><i>p</i>: ${A.s}<br><i>q</i>: ${B.s}	Combine the following two statements with the word "${c}", then determine whether the compound statement is true or false.<br><i>p</i>: ${A.s}<br><i>q</i>: ${B.s}
+Dalam 200 kali lambungan, syiling itu menunjukkan angka kira-kira separuh daripada lambungan. Maka kebarangkalian mendapat angka bagi syiling itu ialah kira-kira 	In 200 tosses, the coin showed heads in about half of the tosses. Hence the probability of getting heads for the coin is about 
+Diberi implikasi: Jika ${I.p}, maka ${I.q}.<br>Tulis (a) akas, (b) songsangan, (c) kontrapositif bagi implikasi itu, dan nyatakan nilai kebenaran setiap satu.	Given the implication: If ${I.p}, then ${I.q}.<br>Write (a) the converse, (b) the inverse, (c) the contrapositive of the implication, and state the truth value of each one.
+${base} Pola ini berterusan.<br>(a) Bentuk kesimpulan umum. (b) Cari bilangan bakteria pada jam ke-${N}. (c) Tentukan jam pertama bilangannya melebihi 1000.	${base} This pattern continues.<br>(a) Form a general conclusion. (b) Find the number of bacteria in hour ${N}. (c) Determine the first hour the number exceeds 1000.
+${base}<br>(a) Tulis rumus umum bilangan bakteria. (b) Hitung bilangan bakteria pada jam ke-${N}. (c) Bilakah bilangan bakteria pertama kali melebihi 1000?	${base}<br>(a) Write a general formula for the number of bacteria. (b) Calculate the number of bacteria in hour ${N}. (c) When does the number of bacteria first exceed 1000?
+Kenal pasti dua pernyataan, <i>p</i> dan <i>q</i>, dalam pernyataan majmuk berikut. Seterusnya, tentukan nilai kebenaran pernyataan majmuk itu.<br>${txt}.	Identify two statements, <i>p</i> and <i>q</i>, in the following compound statement. Hence, determine the truth value of the compound statement.<br>${txt}.
+Premis 1: ${m.P1}<br>Premis 2: ${m.P2}<br>Kesimpulan: ${m.K}<br>(a) Adakah hujah ini sah? (b) Adakah hujah ini munasabah? Beri sebab bagi setiap jawapan.	Premise 1: ${m.P1}<br>Premise 2: ${m.P2}<br>Conclusion: ${m.K}<br>(a) Is this argument valid? (b) Is this argument sound? Give a reason for each answer.
+Setiap kali Siti menanam benih kacang di dalam gelap selama 20 kali percubaan, benih itu bercambah. Maka benih kacang boleh bercambah di dalam gelap.	Every time Siti planted bean seeds in the dark in 20 trials, the seeds germinated. Hence bean seeds can germinate in the dark.
+Setiap minggu dalam tahun lalu, kedai Pak Ali menjual lebih daripada 100 buku. Maka minggu depan kedai Pak Ali akan menjual lebih daripada 100 buku.	Every week last year, Pak Ali's shop sold more than 100 books. Hence next week Pak Ali's shop will sell more than 100 books.
+${base}<br>(a) Tulis rumus umum. (b) Cari bilangan batang mancis bagi ${Wn} ${sh}. (c) Jika ${M} batang mancis digunakan, berapakah bilangan ${sh}?	${base}<br>(a) Write a general formula. (b) Find the number of matchsticks for ${Wn} ${sh}. (c) If ${M} matchsticks are used, how many ${sh} are there?
+Setiap tahun sejak tahun 2000, salji turun di Kuala Lumpur pada bulan Julai. Maka salji akan turun di Kuala Lumpur pada bulan Julai tahun hadapan.	Every year since 2000, snow has fallen in Kuala Lumpur in July. Hence snow will fall in Kuala Lumpur in July next year.
+Sejak 10 tahun lalu, hujan lebat turun di Kelantan setiap bulan Disember. Maka hujan lebat akan turun di Kelantan pada bulan Disember tahun ini.	For the past 10 years, heavy rain has fallen in Kelantan every December. Hence heavy rain will fall in Kelantan in December this year.
+Implikasi: Jika ${I.p}, maka ${I.q}.<br>(a) Adakah implikasi ini benar? (b) Tulis akas dan kontrapositifnya serta nilai kebenaran masing-masing.	Implication: If ${I.p}, then ${I.q}.<br>(a) Is this implication true? (b) Write its converse and contrapositive and their respective truth values.
+Setiap murid dalam 12 kelas yang ditinjau mempunyai sekurang-kurangnya seorang adik-beradik. Maka setiap murid di Malaysia ialah anak tunggal.	Every pupil in the 12 classes surveyed has at least one sibling. Hence every pupil in Malaysia is an only child.
+Ayat ini ${why.startsWith('nilai') ? 'tidak mempunyai nilai kebenaran yang tetap kerana ' + why : 'ialah ' + why}, maka ia bukan pernyataan.	This sentence ${why.startsWith('its truth value') ? 'does not have a fixed truth value because ' + why : 'is ' + why}, so it is not a statement.
+Jika premis benar, kesimpulan berkemungkinan besar benar (hujah kuat). Tetapi premis palsu kerana ikan jerung bernafas menggunakan insang.	If the premises were true, the conclusion would very likely be true (strong argument). But the premise is false because sharks breathe using gills.
+Bulan berbentuk bulan penuh setiap kira-kira 29 hari sejak rekod dibuat. Maka bulan penuh seterusnya akan berlaku kira-kira 29 hari lagi.	The moon has been a full moon about every 29 days since records were made. Hence the next full moon will occur in about 29 days.
+Setiap ekor daripada 100 ekor ikan jerung yang dikaji bernafas menggunakan peparu. Maka semua ikan jerung bernafas menggunakan peparu.	Every one of the 100 sharks studied breathes using lungs. Hence all sharks breathe using lungs.
+Hasil tambah sudut pedalaman 50 buah segi tiga yang diukur ialah 180°. Maka hasil tambah sudut pedalaman semua segi tiga ialah 180°.	The sums of the interior angles of 50 triangles measured are 180°. Hence the sum of the interior angles of all triangles is 180°.
+Dua orang pemain bola keranjang sekolah itu lebih tinggi daripada 180 cm. Maka semua murid sekolah itu lebih tinggi daripada 180 cm.	Two basketball players of the school are taller than 180 cm. Hence all the pupils in the school are taller than 180 cm.
+(a) ${lgBP(I.v[0])} (b) Akas: ${lgImpTxt(I, 1)} (${lgLow(lgBP(I.v[1]))}); Kontrapositif: ${lgImpTxt(I, 3)} (${lgLow(lgBP(I.v[3]))})	(a) ${lgBP(I.v[0])} (b) Converse: ${lgImpTxt(I, 1)} (${lgLow(lgBP(I.v[1]))}); Contrapositive: ${lgImpTxt(I, 3)} (${lgLow(lgBP(I.v[3]))})
+Batang mancis disusun untuk membentuk ${sh} bersambung. Bilangan batang mancis bagi 1, 2, 3 dan 4 ${sh} ialah ${vals.join(', ')}.	Matchsticks are arranged to form connected ${sh}. The numbers of matchsticks for 1, 2, 3 and 4 ${sh} are ${vals.join(', ')}.
+Bentuk penafian bagi pernyataan "${s}" dengan menggunakan perkataan "bukan" atau "tidak". Nyatakan nilai kebenaran penafian itu.	Form the negation of the statement "${s}" using the word "not" or "no". State the truth value of the negation.
+Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}. Bina pernyataan majmuk menggunakan perkataan "${c}". Nyatakan nilai kebenarannya.	Given <i>p</i>: ${A.s} and <i>q</i>: ${B.s}. Construct a compound statement using the word "${c}". State its truth value.
+(a) Premis 2: ${lgCap(b.nq)}. Kesimpulan: ${lgCap(b.np)}. (b) Mengesahkan akibat; kesimpulan "${lgCap(b.p)}" tidak pasti benar	(a) Premise 2: ${lgCap(b.nq)}. Conclusion: ${lgCap(b.np)}. (b) It confirms the consequent; the conclusion "${lgCap(b.p)}" is not necessarily true
+Tentukan sama ada hujah berikut sah atau tidak sah. Jelaskan.<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ${a.K}	Determine whether the following argument is valid or not valid. Explain.<br>Premise 1: ${a.P1}<br>Premise 2: ${a.P2}<br>Conclusion: ${a.K}
+Lengkapkan hujah deduktif berikut dengan kesimpulan yang sesuai.<br>Premis 1: ${p1}<br>Premis 2: ${p2}<br>Kesimpulan: ______	Complete the following deductive argument with a suitable conclusion.<br>Premise 1: ${p1}<br>Premise 2: ${p2}<br>Conclusion: ______
+(a) Premis 2: ${lgCap(b.p)}. Kesimpulan: ${lgCap(b.q)}. (b) Mengesahkan akibat; kesimpulan "${lgCap(b.p)}" tidak pasti benar	(a) Premise 2: ${lgCap(b.p)}. Conclusion: ${lgCap(b.q)}. (b) It confirms the consequent; the conclusion "${lgCap(b.p)}" is not necessarily true
+${[1, 2, 3].map(n => lgRow(o, n)).join(', ')}. Maka senarai nombor itu boleh ditulis sebagai ${lgExpr(o)}, n = 1, 2, 3, ...	${[1, 2, 3].map(n => lgRow(o, n)).join(', ')}. Hence the list of numbers can be written as ${lgExpr(o)}, n = 1, 2, 3, ...
+Matahari terbit dari arah timur setiap hari yang direkodkan dalam sejarah. Maka matahari akan terbit dari arah timur esok.	The sun has risen in the east every day recorded in history. Hence the sun will rise in the east tomorrow.
+Buat satu kesimpulan umum secara induktif bagi senarai nombor yang mengikut pola berikut:<br>${rows.join(', &nbsp;')}, ...	Make a general conclusion inductively for the list of numbers that follows the pattern below:<br>${rows.join(', &nbsp;')}, ...
+Bandingkan dengan n²: 1, 4, 9, 16, ...${o.k > 1 ? ` dan ${o.k}n²: ${[1, 2, 3, 4].map(n => o.k * n * n).join(', ')}` : ''}	Compare with n²: 1, 4, 9, 16, ...${o.k > 1 ? ` and ${o.k}n²: ${[1, 2, 3, 4].map(n => o.k * n * n).join(', ')}` : ''}
+Tentukan nilai kebenaran "${s}". Jika palsu, tulis semula dengan pengkuantiti yang sesuai supaya pernyataan itu benar.	Determine the truth value of "${s}". If false, rewrite it with a suitable quantifier so that the statement is true.
+Implikasi "Jika ${p}, maka ${q}" dan akasnya kedua-duanya benar. Tulis kedua-duanya sebagai satu pernyataan dwisyarat.	The implication "If ${p}, then ${q}" and its converse are both true. Write both as one biconditional statement.
+Dua orang murid Tingkatan 4 Bestari suka bermain bola sepak. Maka semua murid di sekolah itu suka bermain bola sepak.	Two pupils of Form 4 Bestari like playing football. Hence all the pupils in the school like playing football.
+Corak yang berulang setiap tahun menjadikan hujah kuat, tetapi premis palsu kerana salji tidak turun di Kuala Lumpur.	The pattern repeating every year makes the argument strong, but the premise is false because snow does not fall in Kuala Lumpur.
+Pernyataan <i>p</i>: ${A.s}. Pernyataan <i>q</i>: ${B.s}. Tulis pernyataan "${form}" dan nyatakan nilai kebenarannya.	Statement <i>p</i>: ${A.s}. Statement <i>q</i>: ${B.s}. Write the statement "${form}" and state its truth value.
+Adakah hujah berikut sah? Adakah hujah itu munasabah?<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ${a.K}	Is the following argument valid? Is the argument sound?<br>Premise 1: ${a.P1}<br>Premise 2: ${a.P2}<br>Conclusion: ${a.K}
+${N} berkata hujah berikut ialah hujah induktif yang ${ans === 'Kuat' ? 'lemah' : 'kuat'}. Adakah ${N} betul?<br>${t}	${N} says the following argument is a ${ans === 'Strong' ? 'weak' : 'strong'} inductive argument. Is ${N} correct?<br>${t}
+Pernyataan "${s}" adalah palsu. Tukar pengkuantiti "semua" kepada "sebilangan" supaya pernyataan itu menjadi benar.	The statement "${s}" is false. Change the quantifier "all" to "some" so that the statement becomes true.
+Premis 2 menyatakan C mempunyai sifat B, bukan "C ialah A". Ini bukan Bentuk I, maka kesimpulan tidak pasti benar.	Premise 2 states that C has property B, not "C is A". This is not Form I, so the conclusion is not necessarily true.
+${N} berkata hujah berikut ialah hujah ${ans === 'Deduktif' ? 'induktif' : 'deduktif'}. Adakah ${N} betul?<br>${t}	${N} says the following argument is ${ans === 'Deductive' ? 'an inductive' : 'a deductive'} argument. Is ${N} correct?<br>${t}
+Gabungkan dua pernyataan berikut dalam bentuk "jika <i>p</i>, maka <i>q</i>".<br><i>p</i>: ${p}<br><i>q</i>: ${q}	Combine the following two statements in the form "if <i>p</i>, then <i>q</i>".<br><i>p</i>: ${p}<br><i>q</i>: ${q}
+Pilih "dan" atau "atau" untuk membentuk pernyataan majmuk yang ${want}.<br><i>p</i>: ${A.s}<br><i>q</i>: ${B.s}	Choose "and" or "or" to form a compound statement that is ${want}.<br><i>p</i>: ${A.s}<br><i>q</i>: ${B.s}
+Lima ekor ikan paus yang dikaji bernafas menggunakan peparu. Maka semua ikan paus bernafas menggunakan insang.	Five whales studied breathe using lungs. Hence all whales breathe using gills.
+Pola ${seq.join(', ')}, ... dalam rajah di bawah mengikut satu rumus umum. Cari rumus itu dan sebutan ke-${N}.	The pattern ${seq.join(', ')}, ... in the diagram below follows a general formula. Find the formula and the ${N}th term.
+Tunjukkan bahawa pernyataan "${st.replace(/\.$/, '')}" adalah palsu dengan memberikan satu contoh penyangkal.	Show that the statement "${st.replace(/\.$/, '')}" is false by giving one counter-example.
+Nyatakan sama ada pernyataan berikut benar atau palsu. Tunjukkan nilai kebenaran setiap komponen.<br>${txt}.	State whether the following statement is true or false. Show the truth value of each component.<br>${txt}.
+Senarai nombor ${seq.join(', ')}, ... mengikut pola ${rows.join('; ')}. Tulis kesimpulan umum bagi pola itu.	The list of numbers ${seq.join(', ')}, ... follows the pattern ${rows.join('; ')}. Write a general conclusion for the pattern.
+Adakah hujah berikut meyakinkan? Jelaskan dengan merujuk kepada kekuatan hujah dan kebenaran premis.<br>${t}	Is the following argument cogent? Explain by referring to the strength of the argument and the truth of the premises.<br>${t}
+${N} berkata antejadian bagi implikasi "${imp}" ialah bahagian selepas perkataan "maka". Adakah ${N} betul?	${N} says the antecedent of the implication "${imp}" is the part after the word "then". Is ${N} correct?
+Buat satu kesimpulan secara deduktif daripada dua premis berikut.<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}	Make a conclusion deductively from the following two premises.<br>Premise 1: ${a.P1}<br>Premise 2: ${a.P2}
+Premis 2 mengesahkan akibat q, bukan antejadian p. Ini bukan Bentuk II, maka kesimpulan tidak pasti benar.	Premise 2 confirms the consequent q, not the antecedent p. This is not Form II, so the conclusion is not necessarily true.
+Gandaan ${m} dalam 1 hingga 12: ${[...Array(12)].map((_, i) => i + 1).filter(x => x % m === 0).join(', ')}	Multiples of ${m} from 1 to 12: ${[...Array(12)].map((_, i) => i + 1).filter(x => x % m === 0).join(', ')}
+${N} berkata hujah dalam rajah di bawah ${ans.startsWith('Sah') ? 'tidak sah' : 'sah'}. Adakah ${N} betul?	${N} says the argument in the diagram below is ${ans.startsWith('Valid') ? 'not valid' : 'valid'}. Is ${N} correct?
+Rajah di bawah menunjukkan sebutan pertama hingga keempat suatu pola. Tulis kesimpulan umum bagi pola itu.	The diagram below shows the first to fourth terms of a pattern. Write a general conclusion for the pattern.
+Premis 2 menafikan antejadian p, bukan akibat q. Ini bukan Bentuk III, maka kesimpulan tidak pasti benar.	Premise 2 denies the antecedent p, not the consequent q. This is not Form III, so the conclusion is not necessarily true.
+Setiap sebutan ${o.c >= 0 ? 'lebih' : 'kurang'} ${Math.abs(o.c)} daripada ${o.k > 1 ? o.k + 'n²' : 'n²'}.	Each term is ${Math.abs(o.c)} ${o.c >= 0 ? 'more' : 'less'} than ${o.k > 1 ? o.k + 'n²' : 'n²'}.
+Pernyataan "${lgCap(p)} jika dan hanya jika ${q}" terdiri daripada dua implikasi. Tuliskan kedua-duanya.	The statement "${lgCap(p)} if and only if ${q}" consists of two implications. Write both of them.
+Tulis satu pernyataan "jika dan hanya jika" daripada: "Jika ${p}, maka ${q}" dan "Jika ${q}, maka ${p}".	Write one "if and only if" statement from: "If ${p}, then ${q}" and "If ${q}, then ${p}".
+Hujah berikut mengikut bentuk yang mana?<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ${a.K}	Which form does the following argument follow?<br>Premise 1: ${a.P1}<br>Premise 2: ${a.P2}<br>Conclusion: ${a.K}
+Tulis "<i>p</i> ${c} <i>q</i>" bagi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}. Adakah pernyataan itu benar?	Write "<i>p</i> ${c} <i>q</i>" for <i>p</i>: ${A.s} and <i>q</i>: ${B.s}. Is the statement true?
+Diberi ${rows.join(', ')}, ...<br>(a) Buat kesimpulan umum secara induktif. (b) Hitung sebutan ke-${N}.	Given ${rows.join(', ')}, ...<br>(a) Make a general conclusion inductively. (b) Calculate the ${N}th term.
+p: ${n} ialah ${a[0]} (${lgB1(va)}); q: ${n} ialah ${b[0]} (${lgB1(vb)}); pernyataan majmuk: ${lgBP(v)}	p: ${n} is ${a[0]} (${lgB1(va)}); q: ${n} is ${b[0]} (${lgB1(vb)}); compound statement: ${lgBP(v)}
+Premis 1 berbentuk "Semua A ialah B" dan premis 2 "C ialah A", maka kesimpulan "C ialah B" (Bentuk I).	Premise 1 is of the form "All A are B" and premise 2 is "C is A", so the conclusion is "C is B" (Form I).
+Pernyataan <i>p</i>: ${s}. Nyatakan nilai kebenaran <i>p</i> dan ~<i>p</i>, kemudian tulis ~<i>p</i>.	Statement <i>p</i>: ${s}. State the truth values of <i>p</i> and ~<i>p</i>, then write ~<i>p</i>.
+Lajur manakah ialah nilai kebenaran "<b>${n}</b>" bagi baris (p, q) = (B, B), (B, P), (P, B), (P, P)?	Which column is the truth value of "<b>${n}</b>" for the rows (p, q) = (T, T), (T, F), (F, T), (F, F)?
+Lengkapkan dengan "dan" atau "atau" supaya pernyataan majmuk berikut ${want}:<br>${A.s} ___ ${B.s}.	Complete with "and" or "or" so that the following compound statement is ${want}:<br>${A.s} ___ ${B.s}.
+Perkataan penghubung manakah, "dan" atau "atau", menjadikan pernyataan "${A.s} ___ ${B.s}" ${want}?	Which connective, "and" or "or", makes the statement "${A.s} ___ ${B.s}" ${want}?
+Perhatikan pola ini: ${rows.join(', ')}. Apakah kesimpulan umum yang boleh dibuat secara induktif?	Observe this pattern: ${rows.join(', ')}. What general conclusion can be made inductively?
+Dua implikasi "jika p, maka q" dan "jika q, maka p" digabungkan sebagai "p jika dan hanya jika q".	The two implications "if p, then q" and "if q, then p" are combined as "p if and only if q".
+${N} berkata pernyataan "${txt}" ialah ${ans === 'Benar' ? 'palsu' : 'benar'}. Adakah ${N} betul?	${N} says the statement "${txt}" is ${ans === 'True' ? 'false' : 'true'}. Is ${N} correct?
+Jika sebuah sisi empat ialah segi empat sama, maka sisi empat itu mempunyai empat paksi simetri.	If a quadrilateral is a square, then the quadrilateral has four axes of symmetry.
+Premis 1 palsu (segi empat tepat 2 cm × 5 cm bukan segi empat sama), maka hujah tidak munasabah.	Premise 1 is false (a 2 cm × 5 cm rectangle is not a square), so the argument is not sound.
+Pecahkan pernyataan majmuk "${txt}" kepada dua pernyataan mudah dan tentukan nilai kebenarannya.	Break the compound statement "${txt}" into two simple statements and determine its truth value.
+Senarai nombor ${seq.join(', ')}, ... boleh ditulis dalam bentuk umum. Tentukan bentuk umum itu.	The list of numbers ${seq.join(', ')}, ... can be written in a general form. Determine the general form.
+Bilangan bakteria dalam satu kultur pada jam ke-1, ke-2, ke-3 dan ke-4 ialah ${vals.join(', ')}.	The numbers of bacteria in a culture in the 1st, 2nd, 3rd and 4th hours are ${vals.join(', ')}.
+Tulis penafian bagi pernyataan <i>p</i>: ${s}. Nyatakan nilai kebenaran <i>p</i> dan ~<i>p</i>.	Write the negation of the statement <i>p</i>: ${s}. State the truth values of <i>p</i> and ~<i>p</i>.
+Premis 1 berbentuk "Jika p, maka q" dan premis 2 mengesahkan p, maka kesimpulan q (Bentuk II).	Premise 1 is of the form "If p, then q" and premise 2 confirms p, so the conclusion is q (Form II).
+Premis 1 berbentuk "Jika p, maka q" dan premis 2 menafikan q, maka kesimpulan ~p (Bentuk III).	Premise 1 is of the form "If p, then q" and premise 2 denies q, so the conclusion is ~p (Form III).
+${N} berkata ayat "${a}" ${isSt ? 'bukan pernyataan' : 'ialah pernyataan'}. Adakah ${N} betul?	${N} says the sentence "${a}" ${isSt ? 'is not a statement' : 'is a statement'}. Is ${N} correct?
+Tulis penafian bagi pernyataan <i>p</i>: ${s}. Seterusnya, nyatakan nilai kebenaran ~<i>p</i>.	Write the negation of the statement <i>p</i>: ${s}. Hence, state the truth value of ~<i>p</i>.
+(b) "atau" palsu jika kedua-dua palsu: x ≤ ${a} dan x bukan gandaan ${m}: ${sAtauP.join(', ')}	(b) "or" is false if both are false: x ≤ ${a} and x is not a multiple of ${m}: ${sAtauP.join(', ')}
+Tentukan sama ada hujah induktif berikut kuat atau lemah, dan sama ada ia meyakinkan.<br>${t}	Determine whether the following inductive argument is strong or weak, and whether it is cogent.<br>${t}
+${k}² = ${k * k} dan ${k + 1}² = ${(k + 1) * (k + 1)}, tiada integer yang kuasa duanya ${n}.	${k}² = ${k * k} and ${k + 1}² = ${(k + 1) * (k + 1)}, there is no integer whose square is ${n}.
+Tulis dua implikasi berdasarkan pernyataan berikut:<br>${lgCap(p)} jika dan hanya jika ${q}.	Write two implications based on the following statement:<br>${lgCap(p)} if and only if ${q}.
+Kesimpulan umum bagi suatu pola nombor ialah ${ex}, n = 1, 2, 3, ... Hitung sebutan ke-${N}.	The general conclusion of a number pattern is ${ex}, n = 1, 2, 3, ... Calculate the ${N}th term.
+rombus bersudut 60° dan 120° mempunyai empat sisi sama panjang tetapi bukan segi empat sama	a rhombus with angles of 60° and 120° has four sides of equal length but is not a square
+Premis 1 benar dan premis 2 benar (${C} = ${a * m} × ${C / (a * m)}), maka hujah munasabah.	Premise 1 is true and premise 2 is true (${C} = ${a * m} × ${C / (a * m)}), so the argument is sound.
+Diberi <i>p</i>: ${s}. Tuliskan ~<i>p</i> dan tentukan sama ada ~<i>p</i> benar atau palsu.	Given <i>p</i>: ${s}. Write ~<i>p</i> and determine whether ~<i>p</i> is true or false.
+${N} berkata implikasi "${imp}" ${ans === 'Benar' ? 'palsu' : 'benar'}. Adakah ${N} betul?	${N} says the implication "${imp}" is ${ans === 'True' ? 'false' : 'true'}. Is ${N} correct?
+${a * (m + 1)} ÷ ${a * m} bukan nombor bulat, maka ${a * (m + 1)} bukan gandaan ${a * m}.	${a * (m + 1)} ÷ ${a * m} is not a whole number, so ${a * (m + 1)} is not a multiple of ${a * m}.
+Premis 1 benar dan premis 2 benar (${C} ÷ ${a} bukan nombor bulat), maka hujah munasabah.	Premise 1 is true and premise 2 is true (${C} ÷ ${a} is not a whole number), so the argument is sound.
+Lengkapkan hujah berikut.<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ______	Complete the following argument.<br>Premise 1: ${a.P1}<br>Premise 2: ${a.P2}<br>Conclusion: ______
+Rajah di bawah menunjukkan satu hujah yang sah. Nyatakan premis ${which} yang tertinggal.	The diagram below shows a valid argument. State the missing premise ${which}.
+Bas sekolah tiba lewat pada hari Isnin dan Selasa. Maka bas sekolah sentiasa tiba lewat.	The school bus arrived late on Monday and Tuesday. Hence the school bus always arrives late.
+Diberi <i>p</i>: ${p} dan <i>q</i>: ${q}. Bina implikasi "jika <i>p</i>, maka <i>q</i>".	Given <i>p</i>: ${p} and <i>q</i>: ${q}. Construct the implication "if <i>p</i>, then <i>q</i>".
+Implikasi asal ${lgLow(lgBP(I.v[0]))}${I.v[0] ? '' : '; contoh penyangkal: ' + I.ce[0]}.	The original implication is ${lgLow(lgBP(I.v[0]))}${I.v[0] ? '' : '; counter-example: ' + I.ce[0]}.
+Kereta Daniel rosak sekali pada tahun 2020. Maka kereta Daniel akan rosak setiap tahun.	Daniel's car broke down once in 2020. Hence Daniel's car will break down every year.
+Pemerhatian berulang selama 10 tahun menjadikan kesimpulan berkemungkinan besar benar.	Repeated observations over 10 years make the conclusion very likely to be true.
+Seekor kucing yang dilihat oleh Ravi berwarna hitam. Maka semua kucing berwarna hitam.	A cat seen by Ravi is black. Hence all cats are black.
+Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}. Tentukan nilai kebenaran bagi "${form}".	Given <i>p</i>: ${A.s} and <i>q</i>: ${B.s}. Determine the truth value of "${form}".
+Hasil tambah sudut pedalaman sebuah poligon <i>n</i> sisi ialah (<i>n</i> − 2) × 180°.	The sum of the interior angles of an <i>n</i>-sided polygon is (<i>n</i> − 2) × 180°.
+Implikasi dan kontrapositif sentiasa sama nilai; akas dan songsangan juga sama nilai.	An implication and its contrapositive always have the same value; the converse and the inverse also have the same value.
+rombus bersudut 60° dan 120° bukan segi empat sama tetapi empat sisinya sama panjang	a rhombus with angles of 60° and 120° is not a square but its four sides are equal in length
+3 ialah nombor ganjil dan perdana, tetapi 9 ialah nombor ganjil yang bukan perdana.	3 is an odd number and a prime number, but 9 is an odd number that is not prime.
+Gunakan pengkuantiti "sebilangan" untuk membetulkan pernyataan palsu berikut: ${s}.	Use the quantifier "some" to correct the following false statement: ${s}.
+Nilaikan hujah di bawah: kuat atau lemah? Meyakinkan atau tidak meyakinkan?<br>${t}	Evaluate the argument below: strong or weak? Cogent or not cogent?<br>${t}
+Jika sebuah poligon ialah ${nm}, maka hasil tambah sudut pedalamannya ialah ${S}°.	If a polygon is ${/^[aeiou]/.test(nm) ? 'an' : 'a'} ${nm}, then the sum of its interior angles is ${S}°.
+Pada garis nombor, ${fmt(a)} berada di sebelah ${v ? 'kanan' : 'kiri'} ${fmt(b)}.	On the number line, ${fmt(a)} is on the ${v ? 'right' : 'left'} of ${fmt(b)}.
+${N} berkata pernyataan "${s}" ialah ${v ? 'palsu' : 'benar'}. Adakah ${N} betul?	${N} says the statement "${s}" is ${v ? 'false' : 'true'}. Is ${N} correct?
+Tulis dua pernyataan yang membentuk "${txt}". Adakah pernyataan majmuk itu benar?	Write the two statements that form "${txt}". Is the compound statement true?
+Tentukan sama ada hujah berikut ialah hujah deduktif atau hujah induktif.<br>${t}	Determine whether the following argument is a deductive argument or an inductive argument.<br>${t}
+Simpanan Aina pada minggu ke-1, ke-2, ke-3 dan ke-4 ialah RM${vals.join(', RM')}.	Aina's savings in the 1st, 2nd, 3rd and 4th weeks are RM${vals.join(', RM')}.
+Premis 2 palsu (${C} ÷ ${a * m} bukan nombor bulat), maka hujah tidak munasabah.	Premise 2 is false (${C} ÷ ${a * m} is not a whole number), so the argument is not sound.
+"dan" benar hanya jika kedua-dua benar; "atau" palsu hanya jika kedua-dua palsu.	"and" is true only if both are true; "or" is false only if both are false.
+Harga petrol naik pada bulan Januari. Maka harga petrol akan naik setiap bulan.	The price of petrol rose in January. Hence the price of petrol will rise every month.
+${fx} ÷ ${bad} bukan nombor bulat, maka "${bad} ialah faktor bagi ${fx}" palsu.	${fx} ÷ ${bad} is not a whole number, so "${bad} is a factor of ${fx}" is false.
+Antejadian ialah bahagian selepas "jika"; akibat ialah bahagian selepas "maka".	The antecedent is the part after "if"; the consequent is the part after "then".
+Tulis kesimpulan bagi hujah dalam rajah di bawah dan nyatakan bentuk hujah itu.	Write the conclusion for the argument in the diagram below and state the form of the argument.
+Buat kesimpulan umum secara induktif bagi senarai nombor ${seq.join(', ')}, ...	Make a general conclusion inductively for the list of numbers ${seq.join(', ')}, ...
+Ayat itu boleh ditentukan sama ada benar atau palsu, maka ia ialah pernyataan.	The sentence can be determined as true or false, so it is a statement.
+(b) ${fx} ÷ ${okv} = ${fx / okv}, maka "${okv} ialah faktor bagi ${fx}" benar.	(b) ${fx} ÷ ${okv} = ${fx / okv}, so "${okv} is a factor of ${fx}" is true.
+Jika <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}, adakah "${form}" benar atau palsu?	If <i>p</i>: ${A.s} and <i>q</i>: ${B.s}, is "${form}" true or false?
+Tulis ${nm} bagi implikasi berikut dan nyatakan nilai kebenarannya.<br>${imp}.	Write the ${nm} of the following implication and state its truth value.<br>${imp}.
+Itu bukan ${nm}. Semak sama ada perlu tukar tempat, nafikan atau kedua-duanya.	That is not the ${nm}. Check whether you need to swap, negate or both.
+Kenal pasti sama ada hujah di bawah ialah Bentuk I, Bentuk II atau Bentuk III.	Identify whether the argument below is Form I, Form II or Form III.
+Ayat ini boleh ditentukan sama ada benar atau palsu, maka ia ialah pernyataan.	This sentence can be determined as true or false, so it is a statement.
+Segi empat tepat 3 cm × 3 cm ialah segi empat sama, tetapi 2 cm × 5 cm bukan.	A 3 cm × 3 cm rectangle is a square, but a 2 cm × 5 cm rectangle is not.
+Jika suatu nombor ialah gandaan ${a * m}, maka nombor itu ialah gandaan ${a}.	If a number is a multiple of ${a * m}, then the number is a multiple of ${a}.
+Tentukan sama ada ayat berikut ialah pernyataan atau bukan pernyataan: "${a}"	Determine whether the following sentence is a statement or not a statement: "${a}"
+Implikasi 1: Jika ${I.p}, maka ${I.q}. Implikasi 2: Jika ${I.q}, maka ${I.p}.	Implication 1: If ${I.p}, then ${I.q}. Implication 2: If ${I.q}, then ${I.p}.
+Integer terkecil: n = ${w} (RM${N2}); n = ${w - 1} memberi RM${N2 - k} sahaja	Smallest integer: n = ${w} (RM${N2}); n = ${w - 1} gives only RM${N2 - k}
+Kesimpulan umum bagi ${[1, 2, 3].map(n => lgRow(o, n)).join(', ')}, ... ialah	The general conclusion for ${[1, 2, 3].map(n => lgRow(o, n)).join(', ')}, ... is
+Nyatakan bentuk hujah deduktif dalam rajah di bawah (Bentuk I, II atau III).	State the form of the deductive argument in the diagram below (Form I, II or III).
+Nilaikan hujah di bawah: sah atau tidak sah, munasabah atau tidak munasabah.	Evaluate the argument below: valid or not valid, sound or not sound.
+Lengkapkan jadual kebenaran bagi "${f1}" dan "${f2}" dalam jadual di bawah.	Complete the truth table for "${f1}" and "${f2}" in the truth table below.
+Tulis premis yang tertinggal supaya hujah dalam rajah di bawah menjadi sah.	Write the missing premise so that the argument in the diagram below is valid.
+Tentukan sama ada hujah dalam rajah di bawah sah dan munasabah. Beri sebab.	Determine whether the argument in the diagram below is valid and sound. Give a reason.
+Hujah bermula dengan premis umum dan membuat kesimpulan tentang kes khusus.	The argument starts with a general premise and makes a conclusion about a specific case.
+Premis 1 palsu (2 ialah perdana tetapi genap), maka hujah tidak munasabah.	Premise 1 is false (2 is prime but even), so the argument is not sound.
+Adakah ayat "${a}" suatu pernyataan? Jika ya, nyatakan nilai kebenarannya.	Is the sentence "${a}" a statement? If yes, state its truth value.
+Nilai setiap pernyataan dahulu, kemudian guna peraturan "dan" atau "atau".	Evaluate each statement first, then use the rule of "and" or "or".
+Nyatakan implikasi 1 dan implikasi 2 bagi "${p} jika dan hanya jika ${q}".	State implication 1 and implication 2 for "${p} if and only if ${q}".
+Pernyataan berikut adalah palsu. Nyatakan satu contoh penyangkal.<br>${st}	The following statement is false. State one counter-example.<br>${st}
+Gunakan penaakulan deduktif untuk menulis kesimpulan bagi:<br>${p1} ${p2}	Use deductive reasoning to write the conclusion for:<br>${p1} ${p2}
+Sudut peluaran sebuah poligon sekata <i>n</i> sisi ialah 360° ÷ <i>n</i>.	The exterior angle of a regular <i>n</i>-sided polygon is 360° ÷ <i>n</i>.
+Kesimpulan umum suatu pola ialah ${lgExpr(o)}. Berapakah sebutan ke-${N}?	The general conclusion of a pattern is ${lgExpr(o)}. What is the ${N}th term?
+Diberi <i>p</i>: ${s}. Bentuk ~<i>p</i> dan tentukan nilai kebenarannya.	Given <i>p</i>: ${s}. Form ~<i>p</i> and determine its truth value.
+Beza antara sebutan berturutan ialah ${o.k}, maka bentuknya ${o.k}n + c.	The difference between consecutive terms is ${o.k}, so the form is ${o.k}n + c.
+Dua pepenjuru dan dua garis tengah ialah paksi simetri segi empat sama.	The two diagonals and the two midlines are the axes of symmetry of a square.
+Nyatakan sama ada ayat di bawah ialah pernyataan. Beri sebab.<br>"${a}"	State whether the sentence below is a statement. Give a reason.<br>"${a}"
+(a) Bukan pernyataan (b) Contoh: x = ${okv} (benar), x = ${bad} (palsu)	(a) Not a statement (b) Example: x = ${okv} (true), x = ${bad} (false)
+${N} menulis ${nm} bagi "${imp}" sebagai "${wrong}". Adakah ${N} betul?	${N} writes the ${nm} of "${imp}" as "${wrong}". Is ${N} correct?
+Buat kesimpulan secara deduktif.<br>Premis 1: ${p1}<br>Premis 2: ${p2}	Make a conclusion deductively.<br>Premise 1: ${p1}<br>Premise 2: ${p2}
+Penafian menterbalikkan nilai kebenaran, maka ~p ${lgLow(lgBP(!o.v))}.	Negation reverses the truth value, so ~p is ${lgLow(lgBP(!o.v))}.
+"Sebilangan" benar jika sekurang-kurangnya satu objek memenuhi syarat.	"Some" is true if at least one object satisfies the condition.
+${n} = ${d} × ${n / d}, jadi ${n} mempunyai faktor selain 1 dan ${n}.	${n} = ${d} × ${n / d}, so ${n} has factors other than 1 and ${n}.
+Setiap pentagon mempunyai lima sisi; tiada pentagon dengan enam sisi.	Every pentagon has five sides; there is no pentagon with six sides.
+Tentukan nilai kebenaran "${form}" bagi setiap baris jadual di bawah.	Determine the truth value of "${form}" for each row of the table below.
+Hujah kuat: kesimpulan berkemungkinan besar benar berdasarkan premis.	Strong argument: the conclusion is very likely to be true based on the premises.
+Satu benar dan satu palsu: "atau" memberi benar, "dan" memberi palsu.	One is true and one is false: "or" gives true, "and" gives false.
+Kenal pasti bahagian yang berubah (1, 2, 3, 4) dan gantikan dengan n.	Identify the part that changes (1, 2, 3, 4) and replace it with n.
+Jika Aisyah lulus ujian memandu, maka Aisyah mendapat lesen memandu.	If Aisyah passes the driving test, then Aisyah gets a driving licence.
+(a) "dan" benar jika x > ${a} DAN x gandaan ${m}: ${sDan.join(', ')}	(a) "and" is true if x > ${a} AND x is a multiple of ${m}: ${sDan.join(', ')}
+Kenal pasti antejadian dan akibat bagi implikasi berikut:<br>${imp}.	Identify the antecedent and the consequent of the following implication:<br>${imp}.
+${a * (m + 1)} = ${a} × ${m + 1}, maka ${a * (m + 1)} gandaan ${a}.	${a * (m + 1)} = ${a} × ${m + 1}, so ${a * (m + 1)} is a multiple of ${a}.
+Penafian bagi "semua" ialah "bukan semua", bukan "semua ... bukan".	The negation of "all" is "not all", not "all ... are not".
+Berdasarkan premis dalam rajah di bawah, tulis kesimpulan yang sah.	Based on the premises in the diagram below, write a valid conclusion.
+"p jika dan hanya jika q" = (jika p, maka q) dan (jika q, maka p).	"p if and only if q" = (if p, then q) and (if q, then p).
+Implikasi benar kerana bukan kes "antejadian benar, akibat palsu".	The implication is true because it is not the case "antecedent true, consequent false".
+(c) ${lgSub(o, h - 1)} ≤ 1000, ${lgSub(o, h)} > 1000 → jam ke-${h}	(c) ${lgSub(o, h - 1)} ≤ 1000, ${lgSub(o, h)} > 1000 → hour ${h}
+Silinder mempunyai dua muka rata (dan satu permukaan melengkung).	A cylinder has two flat faces (and one curved surface).
+Sudut refleks lebih besar daripada 180° dan kurang daripada 360°.	A reflex angle is greater than 180° and less than 360°.
+Semua segi empat tepat mempunyai dua pepenjuru yang sama panjang.	All rectangles have two diagonals of equal length.
+Tentukan nilai kebenaran pernyataan berikut. Beri sebab.<br>${s}.	Determine the truth value of the following statement. Give a reason.<br>${s}.
+Diberi implikasi "${imp}". Bina ${nm}nya. Adakah ${nm} itu benar?	Given the implication "${imp}". Construct its ${nm}. Is the ${nm} true?
+Bentuk ${nm} bagi "${imp}", kemudian tentukan nilai kebenarannya.	Form the ${nm} of "${imp}", then determine its truth value.
+Adakah hujah di bawah deduktif atau induktif? Beri sebab.<br>${t}	Is the argument below deductive or inductive? Give a reason.<br>${t}
+Premis 2 yang mengesahkan q tidak memastikan p benar (tidak sah).	Premise 2 that confirms q does not ensure p is true (not valid).
+Tentukan sama ada hujah induktif berikut kuat atau lemah.<br>${t}	Determine whether the following inductive argument is strong or weak.<br>${t}
+y = ${k * M}: faktor bagi ${k * M} tetapi bukan faktor bagi ${M}	y = ${k * M}: a factor of ${k * M} but not a factor of ${M}
+y = ${k * M}: bukan faktor bagi ${M} tetapi faktor bagi ${k * M}	y = ${k * M}: not a factor of ${M} but a factor of ${k * M}
+Tulis satu implikasi dengan antejadian "${p}" dan akibat "${q}".	Write an implication with the antecedent "${p}" and the consequent "${q}".
+Implikasi palsu hanya apabila antejadian benar dan akibat palsu.	An implication is false only when the antecedent is true and the consequent is false.
+Berikan satu contoh penyangkal bagi pernyataan berikut:<br>${st}	Give one counter-example for the following statement:<br>${st}
+Nyatakan sama ada pernyataan berikut benar atau palsu.<br>${s}.	State whether the following statement is true or false.<br>${s}.
+Yang manakah <b>contoh penyangkal</b> bagi pernyataan di bawah?	Which is a <b>counter-example</b> for the statement below?
+Jawapan lain yang diterima: sebarang x dengan ${b} < x ≤ ${a}.	Other accepted answers: any x with ${b} < x ≤ ${a}.
+Tentukan nilai kebenaran pernyataan majmuk berikut:<br>${txt}.	Determine the truth value of the following compound statement:<br>${txt}.
+Kesimpulan umum dibuat berdasarkan pemerhatian kes-kes khusus.	A general conclusion is made based on observations of specific cases.
+Apakah <b>${LGIMN[j]}</b> bagi "Jika <i>p</i>, maka <i>q</i>"?	What is the <b>${LGIMN[j]}</b> of "If <i>p</i>, then <i>q</i>"?
+Pernyataan majmuk manakah <b>${want ? 'benar' : 'palsu'}</b>?	Which compound statement is <b>${want ? 'true' : 'false'}</b>?
+9 ialah nombor ganjil tetapi 9 = 3 × 3 bukan nombor perdana.	9 is an odd number but 9 = 3 × 3 is not a prime number.
+Hanya dua kes daripada ratusan murid; bukti terlalu sedikit.	Only two cases out of hundreds of pupils; the evidence is too little.
+Pernyataan mesti boleh ditentukan sama ada benar atau palsu.	A statement must be able to be determined as true or false.
+Dalam implikasi "${imp}", nyatakan antejadian dan akibatnya.	In the implication "${imp}", state the antecedent and the consequent.
+${a * (m + 1)} (gandaan ${a} tetapi bukan gandaan ${a * m})	${a * (m + 1)} (a multiple of ${a} but not a multiple of ${a * m})
+Lengkapkan lajur "${form}" dalam jadual kebenaran di bawah.	Complete the column "${form}" in the truth table below.
+Tulis ~p dan ~q dahulu dengan menterbalikkan nilai p dan q.	Write ~p and ~q first by reversing the values of p and q.
+Bentuk II: premis 2 mengesahkan antejadian p, kesimpulan q.	Form II: premise 2 confirms the antecedent p, conclusion q.
+Antejadian benar tetapi akibat palsu, maka implikasi palsu.	The antecedent is true but the consequent is false, so the implication is false.
+Semua murid Tingkatan 4 Cerdik mengambil subjek Matematik.	All pupils of Form 4 Cerdik take the subject Mathematics.
+Hasil tambah sudut pedalaman ${nm} ialah ${(n - 2) * 180}°	The sum of the interior angles of a ${nm} is ${(n - 2) * 180}°
+(a) RM(${lgExpr(o)}) (b) RM${k * W + c} (c) Minggu ke-${w}	(a) RM(${lgExpr(o)}) (b) RM${k * W + c} (c) Week ${w}
+(a) ${lgExpr(o)} (b) ${k * Math.pow(b, N)} (c) Jam ke-${h}	(a) ${lgExpr(o)} (b) ${k * Math.pow(b, N)} (c) Hour ${h}
+<i>p</i>: ${o.s}. Apakah ~<i>p</i> dan nilai kebenarannya?	<i>p</i>: ${o.s}. What is ~<i>p</i> and its truth value?
+Jawapan lain yang diterima: ${a}, ${a * (2 * m + 1)}, ...	Other accepted answers: ${a}, ${a * (2 * m + 1)}, ...
+Segi empat tepat 2 cm × 5 cm mempunyai empat sudut tegak.	A 2 cm × 5 cm rectangle has four right angles.
+Sampel yang besar memberi anggaran yang boleh dipercayai.	A large sample gives a reliable estimate.
+Tambah perkataan "bukan" atau "tidak" untuk membentuk ~p.	Add the word "not" or "no" to form ~p.
+Tulis ${extra.join(' dan ')} dengan menterbalikkan nilai.	Write ${extra.join(' and ')} by reversing the values.
+Segi tiga ABC mempunyai tapak ${b} cm dan tinggi ${h} cm.	Triangle ABC has a base of ${b} cm and a height of ${h} cm.
+Jika air dipanaskan hingga 100°C, maka air itu mendidih.	If water is heated to 100°C, then the water boils.
+${lgCap(LGIMN[j])} palsu; contoh penyangkal: ${I.ce[j]}.	The ${LGIMN[j]} is false; counter-example: ${I.ce[j]}.
+Hasil tambah tiga sudut pedalaman segi tiga ialah 180°.	The sum of the three interior angles of a triangle is 180°.
+Faktor bagi 6 (1, 2, 3, 6) semuanya membahagi tepat 12.	The factors of 6 (1, 2, 3, 6) all divide 12 exactly.
+Sisinya tidak sama panjang, maka bukan segi empat sama.	Its sides are not equal in length, so it is not a square.
+Semua segi tiga sama sisi mempunyai tiga paksi simetri.	All equilateral triangles have three axes of symmetry.
+Adakah implikasi "${imp}" benar atau palsu? Beri sebab.	Is the implication "${imp}" true or false? Give a reason.
+Bentuk III: premis 2 menafikan akibat q, kesimpulan ~p.	Form III: premise 2 denies the consequent q, conclusion ~p.
+Kesimpulan umum dibuat berdasarkan beberapa kes khusus.	A general conclusion is made based on several specific cases.
+${k * M} > ${M}, maka ${k * M} bukan faktor bagi ${M}.	${k * M} > ${M}, so ${k * M} is not a factor of ${M}.
+Semua ahli kelab robotik menyertai pertandingan sains.	All members of the robotics club join the science competition.
+Tentukan nilai kebenaran implikasi berikut:<br>${imp}.	Determine the truth value of the following implication:<br>${imp}.
+"Semua" benar hanya jika setiap objek memenuhi syarat.	"All" is true only if every object satisfies the condition.
+${lgCap(nm)} ini palsu. Contoh penyangkal: ${I.ce[j]}.	This ${nm} is false. Counter-example: ${I.ce[j]}.
+Kesimpulan umum bagi ${lgSeq(o).join(', ')}, ... ialah	The general conclusion for ${lgSeq(o).join(', ')}, ... is
+Dua pemain bola keranjang tidak mewakili semua murid.	Two basketball players do not represent all the pupils.
+Salin dan lengkapkan jadual kebenaran bagi "${form}".	Copy and complete the truth table for "${form}".
+Adakah hujah ini kuat atau lemah? Beri sebab.<br>${t}	Is this argument strong or weak? Give a reason.<br>${t}
+Kontrapositif: tukar tempat dan nafikan kedua-duanya.	Contrapositive: swap and negate both.
+Ayat yang benar atau palsu, tetapi bukan kedua-duanya	A sentence that is true or false, but not both
+x = ${b + 1}: ${b + 1} > ${b} tetapi ${b + 1} ≤ ${a}	x = ${b + 1}: ${b + 1} > ${b} but ${b + 1} ≤ ${a}
+x = ${b + 1}: ${b + 1} ≤ ${a} tetapi ${b + 1} > ${b}	x = ${b + 1}: ${b + 1} ≤ ${a} but ${b + 1} > ${b}
+Semua segi empat sama mempunyai empat paksi simetri.	All squares have four axes of symmetry.
+Adakah pernyataan "${s}" benar atau palsu? Jelaskan.	Is the statement "${s}" true or false? Explain.
+${N} berkata, "${s}." Adakah ${N} betul? Beri sebab.	${N} says, "${s}." Is ${N} correct? Give a reason.
+Semak sama ada hujah mengikut Bentuk I, II atau III.	Check whether the argument follows Form I, II or III.
+"atau" palsu hanya jika kedua-dua palsu → ${lgBP(v)}	"or" is false only if both are false → ${lgBP(v)}
+Sebuah kotak berbentuk kubus mempunyai sisi ${s} cm.	A cube-shaped box has sides of ${s} cm.
+Kesimpulan berkemungkinan tidak benar → hujah lemah.	The conclusion is likely not to be true → weak argument.
+Segi empat sama tidak mempunyai empat paksi simetri	A square does not have four axes of symmetry
+Setiap segi empat sama mempunyai empat sudut tegak.	Every square has four right angles.
+Segi empat tepat 2 cm × 5 cm bukan segi empat sama.	A 2 cm × 5 cm rectangle is not a square.
+Adakah pernyataan majmuk "${txt}" benar atau palsu?	Is the compound statement "${txt}" true or false?
+"dan" benar hanya jika kedua-dua benar → ${lgBP(v)}	"and" is true only if both are true → ${lgBP(v)}
+Bentuk implikasi: Jika (antejadian), maka (akibat).	Form of implication: If (antecedent), then (consequent).
+Kesimpulan berkemungkinan besar benar → hujah kuat.	The conclusion is very likely to be true → strong argument.
+Hujah meyakinkan = hujah kuat + semua premis benar.	Cogent argument = strong argument + all premises are true.
+Hasil tambah sudut pedalaman sisi empat ialah 360°	The sum of the interior angles of a quadrilateral is 360°
+Hasil tambah sudut pedalaman sisi empat bukan 360°	The sum of the interior angles of a quadrilateral is not 360°
+${n} hanya mempunyai dua faktor, iaitu 1 dan ${n}.	${n} has only two factors, namely 1 and ${n}.
+10 = 2 × 5, maka setiap gandaan 10 juga gandaan 5.	10 = 2 × 5, so every multiple of 10 is also a multiple of 5.
+4 ialah faktor bagi 12 tetapi bukan faktor bagi 6.	4 is a factor of 12 but not a factor of 6.
+2 ialah nombor perdana (faktornya 1 dan 2 sahaja).	2 is a prime number (its factors are 1 and 2 only).
+Semua faktor bagi ${k * M} ialah faktor bagi ${M}.	All factors of ${k * M} are factors of ${M}.
+Jika n ialah nombor genap, maka n ialah gandaan 4.	If n is an even number, then n is a multiple of 4.
+Tentukan nilai kebenaran pernyataan berikut: ${s}.	Determine the truth value of the following statement: ${s}.
+Adakah hujah dalam rajah di bawah sah? Beri sebab.	Is the argument in the diagram below valid? Give a reason.
+Luas segi tiga ialah ${fr(1, 2)} × tapak × tinggi.	The area of a triangle is ${fr(1, 2)} × base × height.
+Bentuk II: antejadian disahkan, maka akibat benar.	Form II: the antecedent is confirmed, so the consequent is true.
+Lajur manakah ialah nilai kebenaran "<b>${n}</b>"?	Which column is the truth value of "<b>${n}</b>"?
+Apakah <b>${LGIMN[j]}</b> bagi implikasi di bawah?	What is the <b>${LGIMN[j]}</b> of the implication below?
+Hasil tambah sudut pedalaman segi tiga ialah 180°	The sum of the interior angles of a triangle is 180°
+Hasil tambah sudut pedalaman segi tiga bukan 180°	The sum of the interior angles of a triangle is not 180°
+Sebilangan segi empat tepat ialah segi empat sama	Some rectangles are squares
+ABCD tidak mempunyai empat sisi yang sama panjang	ABCD does not have four sides of equal length
+Deduktif: umum → khusus. Induktif: khusus → umum.	Deductive: general → specific. Inductive: specific → general.
+${o.why} Maka pernyataan ini ${lgLow(lgBP(o.v))}.	${o.why} Hence this statement is ${lgLow(lgBP(o.v))}.
+Sudut peluaran ${nm} sekata itu ialah ${360 / n}°	The exterior angle of the regular ${nm} is ${360 / n}°
+${b} ÷ ${a} = ${Math.floor(b / a)} baki ${b % a}	${b} ÷ ${a} = ${Math.floor(b / a)} remainder ${b % a}
+Sebilangan kuasa dua sempurna ialah nombor genap	Some perfect squares are even numbers
+n = ${a}: gandaan ${a} tetapi bukan gandaan ${A}	n = ${a}: a multiple of ${a} but not a multiple of ${A}
+n = ${a}: bukan gandaan ${A} tetapi gandaan ${a}	n = ${a}: not a multiple of ${A} but a multiple of ${a}
+Jika x = ${a}, maka ${b}x + ${c} = ${a * b + c}.	If x = ${a}, then ${b}x + ${c} = ${a * b + c}.
+Dua hari sahaja ialah sampel yang terlalu kecil.	Two days alone is too small a sample.
+Isi padu kubus bersisi <i>s</i> ialah <i>s</i>³.	The volume of a cube with side <i>s</i> is <i>s</i>³.
+Sebilangan segi tiga mempunyai satu sudut tegak	Some triangles have a right angle
+Jika hari ini hujan, maka padang sekolah basah.	If it rains today, then the school field is wet.
+Antara berikut, yang manakah <b>pernyataan</b>?	Which of the following is a <b>statement</b>?
+Apakah kesimpulan yang sah bagi hujah di bawah?	What is the valid conclusion for the argument below?
+${fmt(a)} tidak lebih besar daripada ${fmt(b)}	${fmt(a)} is not greater than ${fmt(b)}
+9 = 3² ialah kuasa dua sempurna tetapi ganjil.	9 = 3² is a perfect square but it is odd.
+Jika ${I[LGIMK[j][0]]}, maka ${I[LGIMK[j][1]]}	If ${I[LGIMK[j][0]]}, then ${I[LGIMK[j][1]]}
+Segi empat sama mempunyai empat paksi simetri	A square has four axes of symmetry
+Sebilangan nombor ganjil ialah nombor perdana	Some odd numbers are prime numbers
+Segi tiga sama sisi mempunyai tiga sudut 60°.	An equilateral triangle has three 60° angles.
+Sebilangan faktor bagi 12 ialah faktor bagi 6	Some factors of 12 are factors of 6
+Semua segi empat tepat ialah segi empat sama.	All rectangles are squares.
+hasil tambah sudut pedalaman ${o} ialah ${S}°	the sum of the interior angles of ${o} is ${S}°
+hasil tambah sudut pedalaman ${o} bukan ${S}°	the sum of the interior angles of ${o} is not ${S}°
+air dalam cerek tidak dipanaskan hingga 100°C	the water in the kettle is not heated to 100°C
+Kedua-dua premis benar, maka hujah munasabah.	Both premises are true, so the argument is sound.
+Pemerhatian yang sangat banyak dan konsisten.	Very many and consistent observations.
+(a) Simpanan = ${lgExpr(o)}, n = 1, 2, 3, ...	(a) Savings = ${lgExpr(o)}, n = 1, 2, 3, ...
+Sudut refleks tidak lebih kecil daripada 90°	A reflex angle is not smaller than 90°
+Adakah segi empat sama mempunyai empat sisi?	Does a square have four sides?
+Semua segi empat sama ialah segi empat tepat	All squares are rectangles
+Semua segi empat tepat ialah segi empat sama	All rectangles are squares
+6 ialah nombor genap tetapi bukan gandaan 4.	6 is an even number but not a multiple of 4.
+6 ialah nombor genap, maka antejadian benar.	6 is an even number, so the antecedent is true.
+Maka akibat palsu walaupun antejadian benar.	Hence the consequent is false even though the antecedent is true.
+(a) Nilai kebenaran bergantung pada nilai x.	(a) The truth value depends on the value of x.
+Antejadian: ${A.s} → ${lgBP(A.v)} (${A.why})	Antecedent: ${A.s} → ${lgBP(A.v)} (${A.why})
+Setiap segi tiga mempunyai tepat tiga sisi.	Every triangle has exactly three sides.
+Kubus mempunyai enam muka (dan lapan bucu).	A cube has six faces (and eight vertices).
+Heksagon mempunyai enam sisi dan enam bucu.	A hexagon has six sides and six vertices.
+15 ialah gandaan 5 tetapi bukan gandaan 10.	15 is a multiple of 5 but not a multiple of 10.
+Semua kuasa dua sempurna ialah nombor genap	All perfect squares are even numbers
+ABCD mempunyai empat sisi yang sama panjang	ABCD has four sides of equal length
+(−${k})² = ${k * k}, maka antejadian benar.	(−${k})² = ${k * k}, so the antecedent is true.
+Jawapan lain yang diterima: 15, 21, 25, ...	Other accepted answers: 15, 21, 25, ...
+1² = 1, dan 1 tidak lebih besar daripada 1.	1² = 1, and 1 is not greater than 1.
+Kesimpulan umum: ${ex}, n = 1, 2, 3, 4, ...	General conclusion: ${ex}, n = 1, 2, 3, 4, ...
+${ex}; sebutan ke-${N} = ${fmt(lgTv(o, N))}	${ex}; the ${N}th term = ${fmt(lgTv(o, N))}
+nilai kebenarannya bergantung pada nilai x	its truth value depends on the value of x
+nilai kebenarannya bergantung pada nilai y	its truth value depends on the value of y
+nilai kebenarannya bergantung pada nilai k	its truth value depends on the value of k
+nilai kebenarannya bergantung pada nilai m	its truth value depends on the value of m
+nilai kebenarannya bergantung pada nilai p	its truth value depends on the value of p
+Semua segi tiga mempunyai satu sudut tegak	All triangles have a right angle
+bukan setiap sudut pedalaman PQR ialah 60°	not every interior angle of PQR is 60°
+Semua gandaan ${a} ialah gandaan ${a * m}.	All multiples of ${a} are multiples of ${a * m}.
+Jawapan lain yang diterima: 2, 10, 14, ...	Other accepted answers: 2, 10, 14, ...
+Semua gandaan ${a * m} ialah gandaan ${a}.	All multiples of ${a * m} are multiples of ${a}.
+Hujah mengikut Bentuk III, maka hujah sah.	The argument follows Form III, so the argument is valid.
+Hujah yang tidak sah juga tidak munasabah.	An argument that is not valid is also not sound.
+Banyak kes diperiksa dan semuanya sepadan.	Many cases were checked and all of them match.
+Satu bulan sahaja tidak menunjukkan corak.	One month alone does not show a pattern.
+Adakah pernyataan "${s}" benar atau palsu?	Is the statement "${s}" true or false?
+Tukar "Semua" kepada "Sebilangan": ${fix}.	Change "All" to "Some": ${fix}.
+Penafian bagi "semua" ialah "bukan semua".	The negation of "all" is "not all".
+Lajur ${form}: ${col.map(lgB1).join(', ')}	Column ${form}: ${col.map(lgB1).join(', ')}
+Songsangan: nafikan antejadian dan akibat.	Inverse: negate the antecedent and the consequent.
+${k} × ${k} = ${n}, maka ${rt(n)} = ${k}.	${k} × ${k} = ${n}, so ${rt(n)} = ${k}.
+n = 2: nombor perdana tetapi bukan ganjil	n = 2: a prime number but not odd
+Semua nombor perdana ialah nombor ganjil.	All prime numbers are odd numbers.
+6 ÷ 4 = 1 baki 2, maka 6 bukan gandaan 4.	6 ÷ 4 = 1 remainder 2, so 6 is not a multiple of 4.
+Semua nombor ganjil ialah nombor perdana.	All odd numbers are prime numbers.
+${o} tidak mempunyai empat paksi simetri.	${o} does not have four axes of symmetry.
+Hujah mengikut Bentuk II, maka hujah sah.	The argument follows Form II, so the argument is valid.
+Antejadian ialah bahagian selepas "jika".	The antecedent is the part after "if".
+${lgCap(I.p)} jika dan hanya jika ${I.q}.	${lgCap(I.p)} if and only if ${I.q}.
+Akas: tukar tempat antejadian dan akibat.	Converse: swap the antecedent and the consequent.
+Luas segi tiga ABC ialah ${b * h / 2} cm²	The area of triangle ABC is ${b * h / 2} cm²
+Isi padu kotak itu ialah ${s * s * s} cm³	The volume of the box is ${s * s * s} cm³
+${fmt(a)} lebih besar daripada ${fmt(b)}	${fmt(a)} is greater than ${fmt(b)}
+Semua nombor perdana ialah nombor ganjil	All prime numbers are odd numbers
+Semua nombor ganjil ialah nombor perdana	All odd numbers are prime numbers
+Semua faktor bagi 6 ialah faktor bagi 12	All factors of 6 are factors of 12
+Semua faktor bagi 12 ialah faktor bagi 6	All factors of 12 are factors of 6
+x = −${k}: x² = ${k * k} tetapi x ≠ ${k}	x = −${k}: x² = ${k * k} but x ≠ ${k}
+x = −${k}: x ≠ ${k} tetapi x² = ${k * k}	x = −${k}: x ≠ ${k} but x² = ${k * k}
+${o} tidak mempunyai tiga paksi simetri.	${o} does not have three axes of symmetry.
+${N} tidak menyertai pertandingan sains.	${N} does not join the science competition.
+${o} tidak mempunyai empat paksi simetri	${o} does not have four axes of symmetry
+Hujah mengikut Bentuk I, maka hujah sah.	The argument follows Form I, so the argument is valid.
+Satu pemerhatian sahaja tidak mencukupi.	One observation alone is not enough.
+20 percubaan dengan keputusan yang sama.	20 trials with the same result.
+Penafian menterbalikkan nilai kebenaran.	Negation reverses the truth value.
+Maka guna ${wantB ? '"atau"' : '"dan"'}.	So use ${wantB ? '"or"' : '"and"'}.
+Akibat: ${B.s} → ${lgBP(B.v)} (${B.why})	Consequent: ${B.s} → ${lgBP(B.v)} (${B.why})
+Sebuah ${nm} sekata mempunyai ${n} sisi.	A regular ${nm} has ${n} sides.
+Jika x = ${a}, maka y = ${b}x${lgPm(c)}.	If x = ${a}, then y = ${b}x${lgPm(c)}.
+Kesimpulan umum: ${ex}, n = 1, 2, 3, ...	General conclusion: ${ex}, n = 1, 2, 3, ...
+Silinder tidak mempunyai tiga muka rata	A cylinder does not have three flat faces
+Sebilangan nombor genap ialah gandaan 4	Some even numbers are multiples of 4
+Sebilangan pentagon mempunyai enam sisi	Some pentagons have six sides
+Tetapi −${k} ≠ ${k}, maka akibat palsu.	But −${k} ≠ ${k}, so the consequent is false.
+${b + 1} > ${b}, maka antejadian benar.	${b + 1} > ${b}, so the antecedent is true.
+9 = 3 × 3, maka 9 bukan nombor perdana.	9 = 3 × 3, so 9 is not a prime number.
+Jika x ialah nombor bulat, maka x² > x.	If x is a whole number, then x² > x.
+air dalam cerek dipanaskan hingga 100°C	the water in the kettle is heated to 100°C
+Rekod yang sangat banyak dan konsisten.	Very many and consistent records.
+p: ${lgBP(A.v)}, maka ~p: ${lgBP(!A.v)}	p: ${lgBP(A.v)}, so ~p: ${lgBP(!A.v)}
+q: ${lgBP(B.v)}, maka ~q: ${lgBP(!B.v)}	q: ${lgBP(B.v)}, so ~q: ${lgBP(!B.v)}
+Sudut refleks lebih kecil daripada 90°	A reflex angle is smaller than 90°
+${n} ÷ 2 = ${Math.floor(n / 2)} baki 1	${n} ÷ 2 = ${Math.floor(n / 2)} remainder 1
+${N} tidak mengambil subjek Matematik.	${N} does not take the subject Mathematics.
+Jika ${lgLow(A.s)}, maka ${lgLow(B.s)}	If ${lgLow(A.s)}, then ${lgLow(B.s)}
+Sebilangan gandaan 5 ialah gandaan 10	Some multiples of 5 are multiples of 10
+poligon itu tidak mempunyai enam sisi	the polygon does not have six sides
+Semak fakta matematik pernyataan itu.	Check the mathematical facts of the statement.
+Akibat ialah bahagian selepas "maka".	The consequent is the part after "then".
+${n} ialah nombor kuasa dua sempurna	${n} is a perfect square
+${n} bukan nombor kuasa dua sempurna	${n} is not a perfect square
+2 ialah nombor perdana tetapi genap.	2 is a prime number but it is even.
+setiap sudut pedalaman PQR ialah 60°	each interior angle of PQR is 60°
+${k * M} ialah faktor bagi ${k * M}.	${k * M} is a factor of ${k * M}.
+${N} ialah murid Tingkatan 4 Cerdik.	${N} is a pupil of Form 4 Cerdik.
+${N} bukan murid Tingkatan 4 Cerdik.	${N} is not a pupil of Form 4 Cerdik.
+Kesimpulan bercanggah dengan premis.	The conclusion contradicts the premises.
+Segi tiga tidak mempunyai tiga sisi	A triangle does not have three sides
+2 ialah nombor genap, bukan ganjil.	2 is an even number, not odd.
+${b + 1} ≤ ${a}, maka akibat palsu.	${b + 1} ≤ ${a}, so the consequent is false.
+${o} mempunyai empat paksi simetri.	${o} has four axes of symmetry.
+Aisyah tidak mendapat lesen memandu	Aisyah does not get a driving licence
+Semua pentagon mempunyai lima sisi.	All pentagons have five sides.
+p: ${n} ialah ${a[0]} → ${lgBP(va)}	p: ${n} is ${a[0]} → ${lgBP(va)}
+q: ${n} ialah ${b[0]} → ${lgBP(vb)}	q: ${n} is ${b[0]} → ${lgBP(vb)}
+Antejadian p: ${p}; akibat q: ${q}.	Antecedent p: ${p}; consequent q: ${q}.
+Maka premis ${which} ialah: ${miss}	Hence premise ${which} is: ${miss}
+Pentagon tidak mempunyai enam sisi	A pentagon does not have six sides
+Heksagon tidak mempunyai enam bucu	A hexagon does not have six vertices
+Oktagon tidak mempunyai lapan sisi	An octagon does not have eight sides
+Semua nombor genap ialah gandaan 4	All even numbers are multiples of 4
+Semua heksagon mempunyai enam sisi	All hexagons have six sides
+n = 9: ganjil tetapi bukan perdana	n = 9: odd but not prime
+n = 9: bukan perdana tetapi ganjil	n = 9: not prime but odd
+n = 2: bukan ganjil tetapi perdana	n = 2: not odd but prime
+Jika x² = ${k * k}, maka x = ${k}.	If x² = ${k * k}, then x = ${k}.
+Pepenjuru ${o} tidak sama panjang.	The diagonals of ${o} are not equal in length.
+${o} mempunyai tiga paksi simetri.	${o} has three axes of symmetry.
+${N} menyertai pertandingan sains.	${N} joins the science competition.
+${o} mempunyai empat paksi simetri	${o} has four axes of symmetry
+Jika m = ${k}, maka m² = ${k * k}.	If m = ${k}, then m² = ${k * k}.
+Antejadian: ${I.p}; akibat: ${I.q}	Antecedent: ${I.p}; consequent: ${I.q}
+${a.P1} ${a.P2} Maka ${lgLow(a.K)}	${a.P1} ${a.P2} Hence ${lgLow(a.K)}
+Oktagon ialah poligon lapan sisi.	An octagon is an eight-sided polygon.
+Silinder mempunyai tiga muka rata	A cylinder has three flat faces
+Lukis sebuah segi tiga sama sisi.	Draw an equilateral triangle.
+8 ialah gandaan 4 tetapi 6 bukan.	8 is a multiple of 4 but 6 is not.
+Heksagon ialah poligon enam sisi.	A hexagon is a six-sided polygon.
+Corak konsisten selama 52 minggu.	A consistent pattern for 52 weeks.
+Nilai kebenaran pernyataan majmuk	Truth value of the compound statement
+"atau": P hanya jika kedua-dua P.	"or": F only if both are F.
+Sebuah ${nm} mempunyai ${n} sisi.	A ${nm} has ${n} sides.
+Gantikan n = ${N}: ${lgSub(o, N)}	Substitute n = ${N}: ${lgSub(o, N)}
+Kubus tidak mempunyai lapan muka	A cube does not have eight faces
+Senaraikan semua faktor bagi 12.	List all the factors of 12.
+Semua gandaan 10 ialah gandaan 5	All multiples of 10 are multiples of 5
+Semua gandaan 5 ialah gandaan 10	All multiples of 5 are multiples of 10
+Semua ${nm} mempunyai ${n} sisi.	All ${nm}s have ${n} sides.
+${N} mengambil subjek Matematik.	${N} takes the subject Mathematics.
+Aisyah tidak lulus ujian memandu	Aisyah does not pass the driving test
+Pernyataan (${lgLow(lgBP(o.v))})	A statement (${lgLow(lgBP(o.v))})
+Jadual kebenaran ${form} lengkap	Complete truth table of ${form}
+"dan": B hanya jika kedua-dua B.	"and": T only if both are T.
+Bahagian yang tetap kekal: ${ex}	The fixed part remains: ${ex}
+Kon mempunyai satu bucu sahaja.	A cone has only one vertex.
+Kira luas segi empat tepat itu.	Calculate the area of the rectangle.
+poligon itu mempunyai enam sisi	the polygon has six sides
+${o} tidak mempunyai ${n} sisi.	${o} does not have ${n} sides.
+${o} ialah segi tiga sama sisi.	${o} is an equilateral triangle.
+${o} bukan segi tiga sama sisi.	${o} is not an equilateral triangle.
+${n} ialah ${a[0]} ${c} ${b[0]}	${n} is ${a[0]} ${c} ${b[0]}
+Jadual kebenaran dan serta atau	Truth table of and and or
+${N} ialah ahli kelab robotik.	${N} is a member of the robotics club.
+${N} bukan ahli kelab robotik.	${N} is not a member of the robotics club.
+air dalam cerek tidak mendidih	the water in the kettle does not boil
+Pernyataan ${lgLow(lgBP(o.v))}	A ${lgLow(lgBP(o.v))} statement
+Umum → khusus: hujah deduktif.	General → specific: deductive argument.
+Khusus → umum: hujah induktif.	Specific → general: inductive argument.
+Segi tiga mempunyai tiga sisi	A triangle has three sides
+Pentagon mempunyai lima sisi.	A pentagon has five sides.
+Alangkah sukarnya soalan ini!	How difficult this question is!
+PQR ialah segi tiga sama sisi	PQR is an equilateral triangle
+PQR bukan segi tiga sama sisi	PQR is not an equilateral triangle
+sebuah poligon ialah heksagon	a polygon is a hexagon
+sebuah poligon bukan heksagon	a polygon is not a hexagon
+Jika x > ${b}, maka x > ${a}.	If x > ${b}, then x > ${a}.
+Aisyah mendapat lesen memandu	Aisyah gets a driving licence
+Poligon P mempunyai ${n} sisi	Polygon P has ${n} sides
+Pernyataan asal palsu: ${why}	The original statement is false: ${why}
+Tidak sah dan tidak munasabah	Not valid and not sound
+Pentagon mempunyai enam sisi	A pentagon has six sides
+Heksagon mempunyai enam bucu	A hexagon has six vertices
+Sudut tegak ialah sudut 90°.	A right angle is a 90° angle.
+Kon tidak mempunyai dua bucu	A cone does not have two vertices
+Oktagon mempunyai lapan sisi	An octagon has eight sides
+y ialah faktor bagi ${k * M}	y is a factor of ${k * M}
+y bukan faktor bagi ${k * M}	y is not a factor of ${k * M}
+segi empat tepat 2 cm × 5 cm	a 2 cm × 5 cm rectangle
+${C} ialah gandaan ${a * m}.	${C} is a multiple of ${a * m}.
+${C} bukan gandaan ${a * m}.	${C} is not a multiple of ${a * m}.
+${o} ialah segi empat tepat.	${o} is a rectangle.
+Pepenjuru ${o} sama panjang.	The diagonals of ${o} are equal in length.
+${o} bukan segi empat tepat.	${o} is not a rectangle.
+PQRS ialah segi empat tepat.	PQRS is a rectangle.
+Hujah: premis dan kesimpulan	Argument: premises and conclusion
+Pernyataan p dan penafiannya	Statement p and its negation
+Kuat tetapi tidak meyakinkan	Strong but not cogent
+Apakah penafian bagi "${s}"?	What is the negation of "${s}"?
+${a} ialah faktor bagi ${b}	${a} is a factor of ${b}
+${a} bukan faktor bagi ${b}	${a} is not a factor of ${b}
+${o} ialah segi empat sama.	${o} is a square.
+${o} bukan segi empat sama.	${o} is not a square.
+${C} ialah gandaan ${a * m}	${C} is a multiple of ${a * m}
+${C} bukan gandaan ${a * m}	${C} is not a multiple of ${a * m}
+PQRS ialah segi empat sama.	PQRS is a square.
+Apakah kesimpulan yang sah?	What is the valid conclusion?
+Kubus mempunyai lapan muka	A cube has eight faces
+2y lebih besar daripada 10	2y is greater than 10
+ABCD ialah segi empat sama	ABCD is a square
+ABCD bukan segi empat sama	ABCD is not a square
+Maka pernyataan itu palsu.	Hence the statement is false.
+padang sekolah tidak basah	the school field is not wet
+Aisyah lulus ujian memandu	Aisyah passes the driving test
+${o} ialah segi empat sama	${o} is a square
+${o} bukan segi empat sama	${o} is not a square
+ABCDE mempunyai lima sisi.	ABCDE has five sides.
+Kesimpulan: ${a.K} (${bn})	Conclusion: ${a.K} (${bn})
+Sah tetapi tidak munasabah	Valid but not sound
+Lemah dan tidak meyakinkan	Weak and not cogent
+${n} ialah nombor perdana	${n} is a prime number
+${n} bukan nombor perdana	${n} is not a prime number
+Wah, cantiknya corak itu!	Wow, what a beautiful pattern!
+Tolong tutup tingkap itu.	Please close the window.
+${o} mempunyai ${n} sisi.	${o} has ${n} sides.
+Tidak, ${N} tidak betul. 	No, ${N} is not correct. 
+nombor kuasa dua sempurna	a perfect square
+Nilai kebenaran implikasi	Truth value of the implication
+Contoh penyangkal: ${ans}	Counter-example: ${ans}
+Adakah 15 nombor ganjil?	Is 15 an odd number?
+y ialah faktor bagi ${M}	y is a factor of ${M}
+y bukan faktor bagi ${M}	y is not a factor of ${M}
+${C} ialah gandaan ${a}.	${C} is a multiple of ${a}.
+${C} bukan gandaan ${a}.	${C} is not a multiple of ${a}.
+air dalam cerek mendidih	the water in the kettle boils
+${why}, bukan pernyataan	${why}, not a statement
+Jadual kebenaran ${form}	Truth table of ${form}
+Jadual kebenaran lengkap	Complete truth table
+Jika ${I.p}, maka ${I.q}	If ${I.p}, then ${I.q}
+Premis ${which}: ${miss}	Premise ${which}: ${miss}
+Hujah di bawah ialah ...	The argument below is ...
+${n} ialah nombor genap	${n} is an even number
+${n} bukan nombor genap	${n} is not an even number
+${b} ialah gandaan ${a}	${b} is a multiple of ${a}
+${b} bukan gandaan ${a}	${b} is not a multiple of ${a}
+${C} ialah gandaan ${a}	${C} is a multiple of ${a}
+${C} bukan gandaan ${a}	${C} is not a multiple of ${a}
+2 ialah nombor perdana.	2 is a prime number.
+Nilai kebenaran p dan q	Truth values of p and q
+${lgCap(nm)} ini benar.	This ${nm} is true.
+p jika dan hanya jika q	p if and only if q
+Kon mempunyai dua bucu	A cone has two vertices
+Selesaikan 2x + 3 = 9.	Solve 2x + 3 = 9.
+k ialah nombor perdana	k is a prime number
+n ialah nombor perdana	n is a prime number
+n bukan nombor perdana	n is not a prime number
+9 ialah nombor ganjil.	9 is an odd number.
+2 ialah nombor ganjil.	2 is an odd number.
+Kesimpulan umum: ${ex}	General conclusion: ${ex}
+Bilangan batang mancis	Number of matchsticks
+Sudut tegak ialah 90°	A right angle is 90°
+Sudut tegak bukan 90°	A right angle is not 90°
+p² ialah nombor genap	p² is an even number
+n ialah nombor ganjil	n is an odd number
+n bukan nombor ganjil	n is not an odd number
+ABCDE ialah pentagon.	ABCDE is a pentagon.
+Satu kejadian sahaja.	Only one occurrence.
+ (dari atas ke bawah)	 (from top to bottom)
+Jika ${p}, maka ${q}.	If ${p}, then ${q}.
+Antejadian dan akibat	Antecedent and consequent
+; contoh penyangkal: 	; counter-example: 
+Pernyataan & penafian	Statements & negation
+n ialah gandaan ${A}	n is a multiple of ${A}
+n bukan gandaan ${A}	n is not a multiple of ${A}
+n ialah gandaan ${a}	n is a multiple of ${a}
+n bukan gandaan ${a}	n is not a multiple of ${a}
+padang sekolah basah	the school field is wet
+hari ini tidak hujan	it does not rain today
+(a) Adakah implikasi	(a) Is this implication
+Berapakah nilai 3²?	What is the value of 3²?
+Kuat dan meyakinkan	Strong and cogent
+x = 1 (atau x = 0)	x = 1 (or x = 0)
+Kesimpulan: ${a.K}	Conclusion: ${a.K}
+${o} ialah ${nm}.	${o} is ${/^[aeiou]/.test(nm) ? 'an' : 'a'} ${nm}.
+${o} bukan ${nm}.	${o} is not ${/^[aeiou]/.test(nm) ? 'an' : 'a'} ${nm}.
+(c) Kontrapositif	(c) Contrapositive
+Sah dan munasabah	Valid and sound
+Simpanan mingguan	Weekly savings
+Bilangan bakteria	Number of bacteria
+Takrif pernyataan	Definition of a statement
+Pernyataan majmuk	Compound statements
+${o} ialah ${nm}	${o} is ${/^[aeiou]/.test(nm) ? 'an' : 'a'} ${nm}
+${o} bukan ${nm}	${o} is not ${/^[aeiou]/.test(nm) ? 'an' : 'a'} ${nm}
+Jadual kebenaran	Truth table
+bukan pernyataan	is not a statement
+ialah pernyataan	is a statement
+Ya, ${N} betul. 	Yes, ${N} is correct. 
+Bukan pernyataan	Not a statement
+Sah (${LGBN[f]})	Valid (${LGBN[f]})
+Pernyataan semua	"All" statement
+Jika ~p, maka ~q	If ~p, then ~q
+Jika ~q, maka ~p	If ~q, then ~p
+Tidak munasabah	Not sound
+segi empat sama	squares
+hari ini hujan	it rains today
+Kad pernyataan	Statement cards
+nombor perdana	a prime number
+faktor bagi 36	a factor of 36
+faktor bagi 48	a factor of 48
+p · ANTEJADIAN	p · ANTECEDENT
+Jika p, maka q	If p, then q
+(b) Songsangan	(b) Inverse
+Jika q, maka p	If q, then p
+Hujah deduktif	Deductive arguments
+Hujah induktif	Inductive arguments
+nombor ganjil	an odd number
+Bukan semua 	Not all 
+nombor genap	an even number
+Pola sebutan	Pattern of terms
+Pernyataan p	Statement p
+Sebilangan 	Some 
+Bentuk III	Form III
+Carta pola	Pattern chart
+KESIMPULAN	CONCLUSION
+~p atau ~q	~p or ~q
+q · AKIBAT	q · CONSEQUENT
+PERNYATAAN	STATEMENT
+Bentuk II	Form II
+tidak sah	not valid
+Tidak sah	Not valid
+Munasabah	Sound
+gandaan 3	a multiple of 3
+gandaan 4	a multiple of 4
+gandaan 5	a multiple of 5
+p atau ~q	p or ~q
+~p dan ~q	~p and ~q
+~p atau q	~p or q
+dodekagon	dodecagon
+segi tiga	triangles
+IMPLIKASI	IMPLICATION
+Implikasi	Implication
+pentagon	pentagon
+heksagon	hexagon
+heptagon	heptagon
+Bentuk I	Form I
+PREMIS 1	PREMISE 1
+PREMIS 2	PREMISE 2
+Deduktif	Deductive
+~p dan q	~p and q
+p dan ~q	p and ~q
+(a) Akas	(a) Converse
+Induktif	Inductive
+p atau q	p or q
+oktagon	octagon
+nonagon	nonagon
+dekagon	decagon
+p dan q	p and q
+soalan	a question
+arahan	an instruction
+seruan	an exclamation
+Semua 	All 
+"atau"	"or"
+Tiada 	No 
+Benar	True
+Palsu	False
+ dan 	 and 
+palsu	false
+benar	true
+"dan"	"and"
+Lemah	Weak
+Semua	All
+Kuat	Strong
+atau	or
+Pola	Pattern
+Sah	Valid
+dan	and

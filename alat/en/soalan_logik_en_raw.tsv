@@ -1,0 +1,11 @@
+st.match(/x > (\d+), maka x > (\d+)/)	st.match(/x > (\d+), then x > (\d+)/)
+const lgB1 = v => (v ? 'B' : 'P');	const lgB1 = v => (v ? 'T' : 'F');
+v === true ? 'B' : v === false ? 'P' : v	v === true ? 'T' : v === false ? 'F' : v
+s.slice(6)	s.replace(/^All /, '')
+rest.replace(' ialah ', ' bukan ').replace(' mempunyai ', ' tidak mempunyai ')	rest.replace(' are ', ' are not ').replace(' have ', ' do not have ')
+includes('genap')	includes('even')
+includes('ganjil')	includes('odd')
+form.includes('dan')	form.includes('and')
+v.q.includes('dalam jadual')	v.q.includes('in the truth table')
+v.q.includes('(a) Adakah implikasi')	v.q.includes('(a) Is this implication')
+const LGIMN = ['implikasi', 'akas', 'songsangan', 'kontrapositif'];	const LGIMN = ['implication', 'converse', 'inverse', 'contrapositive'];
