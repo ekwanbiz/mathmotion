@@ -1,0 +1,236 @@
+Sebuah kilang membungkus ${Bq.n} batang pen. Setiap kotak kecil berisi 8 batang pen, setiap kotak besar berisi 8 kotak kecil dan setiap peti berisi 8 kotak besar.<br>(a) Tulis ${Bq.n} dalam asas lapan dan nyatakan bilangan peti, kotak besar, kotak kecil dan pen berbaki.<br>(b) Kilang itu menerima ${anN(Bq.m, 8)} batang pen lagi. Hitung jumlah pen dalam asas lapan.<br>(c) Nyatakan jumlah itu dalam asas sepuluh.	A factory packs ${Bq.n} pens. Each small box holds 8 pens, each large box holds 8 small boxes and each crate holds 8 large boxes.<br>(a) Write ${Bq.n} in base eight and state the numbers of crates, large boxes, small boxes and remaining pens.<br>(b) The factory receives ${anN(Bq.m, 8)} more pens. Calculate the total number of pens in base eight.<br>(c) State the total in base ten.
+Rajah di bawah menunjukkan sebuah abakus ${anAs(Bq.b)}.<br>(a) Tulis nombor yang diwakili oleh abakus itu.<br>(b) Nyatakan nilai digit bagi manik pada tiang ${Bq.b}${ANSUP[Bq.p]}.<br>(c) ${Bq.add} manik lagi dimasukkan pada tiang ${Bq.b}⁰. Tulis nombor baharu yang diwakili oleh abakus itu dalam ${anAs(Bq.b)}.	The diagram below shows an abacus in ${anAs(Bq.b)}.<br>(a) Write the number represented by the abacus.<br>(b) State the digit value of the beads on the ${Bq.b}${ANSUP[Bq.p]} rod.<br>(c) ${Bq.add} more beads are put on the ${Bq.b}⁰ rod. Write the new number represented by the abacus in ${anAs(Bq.b)}.
+Sebuah kedai menyimpan rekod stok dalam asas lapan. Stok awal ialah ${anN(A.s0, 8)} batang pen. Kedai itu menjual ${anN(A.j, 8)} batang pen dan kemudian menerima ${anN(A.t, 8)} batang pen.<br>(a) Hitung baki stok dalam asas lapan.<br>(b) Nyatakan baki stok itu dalam asas sepuluh.	A shop keeps its stock records in base eight. The initial stock is ${anN(A.s0, 8)} pens. The shop sells ${anN(A.j, 8)} pens and then receives ${anN(A.t, 8)} pens.<br>(a) Calculate the remaining stock in base eight.<br>(b) State the remaining stock in base ten.
+Sebanyak ${Bq.n} biji telur dibungkus. Setiap dulang memuatkan ${Bq.b} biji dan setiap kotak memuatkan ${Bq.b} dulang. Telur dibungkus dalam kotak sebanyak mungkin, kemudian dalam dulang, dan bakinya diasingkan. Berapakah bilangan kotak, dulang dan telur yang berbaki?	A total of ${Bq.n} eggs are packed. Each tray holds ${Bq.b} eggs and each box holds ${Bq.b} trays. The eggs are packed in as many boxes as possible, then in trays, and the remainder is set aside. How many boxes, trays and remaining eggs are there?
+Guli dibungkus dalam beg berisi ${A.b} biji. Setiap kotak berisi ${A.b} beg dan setiap peti berisi ${A.b} kotak. Aiman mempunyai ${A.d[0]} peti, ${A.d[1]} kotak, ${A.d[2]} beg dan ${A.d[3]} biji guli. Berapakah jumlah guli Aiman?	Marbles are packed in bags of ${A.b}. Each box holds ${A.b} bags and each crate holds ${A.b} boxes. Aiman has ${A.d[0]} crates, ${A.d[1]} boxes, ${A.d[2]} bags and ${A.d[3]} marbles. How many marbles does Aiman have altogether?
+Hasil tambah dua nombor dalam ${anAs(Cq.b)} ialah ${anN(Cq.sum, Cq.b)}. Salah satu nombor itu ialah ${anN(Cq.a, Cq.b)}.<br>(a) Cari nombor yang satu lagi dalam ${anAs(Cq.b)}.<br>(b) Nyatakan kedua-dua nombor dalam asas sepuluh.	The sum of two numbers in ${anAs(Cq.b)} is ${anN(Cq.sum, Cq.b)}. One of the numbers is ${anN(Cq.a, Cq.b)}.<br>(a) Find the other number in ${anAs(Cq.b)}.<br>(b) State both numbers in base ten.
+Dua papan lampu memaparkan nombor P dan Q dalam asas dua (menyala = 1, padam = 0), seperti dalam rajah.<br>(a) Nyatakan P dan Q dalam asas sepuluh.<br>(b) Hitung P + Q dalam asas dua.<br>(c) Tukar jawapan (b) kepada asas lapan.	Two light boards display the numbers P and Q in base two (on = 1, off = 0), as in the diagram.<br>(a) State P and Q in base ten.<br>(b) Calculate P + Q in base two.<br>(c) Convert the answer in (b) to base eight.
+Diberi P = ${anN(Cq.s1, Cq.b1)} dan Q = ${anN(Cq.s2, Cq.b2)}.<br>(a) Cari nilai digit ${Cq.d} dalam P.<br>(b) Cari nilai digit ${Cq.d} dalam Q.<br>(c) Nombor manakah yang mempunyai nilai lebih besar, dan berapakah bezanya?	Given P = ${anN(Cq.s1, Cq.b1)} and Q = ${anN(Cq.s2, Cq.b2)}.<br>(a) Find the digit value of ${Cq.d} in P.<br>(b) Find the digit value of ${Cq.d} in Q.<br>(c) Which number has a greater value, and what is the difference?
+Sebuah papan menggunakan ${bits.length} biji lampu untuk memaparkan nombor dalam asas dua. Lampu menyala mewakili 1 dan lampu padam mewakili 0. Nombor apakah (dalam asas sepuluh) yang dipaparkan dalam rajah di bawah?	A board uses ${bits.length} lights to display numbers in base two. A light that is on represents 1 and a light that is off represents 0. What number (in base ten) is displayed in the diagram below?
+Rajah di bawah menunjukkan nombor ${anN(A.s, A.b)} dalam jadual nilai tempat.<br>(a) Nyatakan nilai tempat setiap digit.<br>(b) Cari nilai digit bagi digit ${A.d}.<br>(c) Hitung nilai nombor itu dalam asas sepuluh.	The diagram below shows the number ${anN(A.s, A.b)} in a place value table.<br>(a) State the place value of each digit.<br>(b) Find the digit value of the digit ${A.d}.<br>(c) Calculate the number value in base ten.
+Diberi ${anN(A.a, '<i>n</i>')} + ${anN(A.c, '<i>n</i>')} = ${anN(A.s, '<i>n</i>')}.<br>(a) Cari nilai <i>n</i>.<br>(b) Nyatakan ${anN(A.s, '<i>n</i>')} dalam asas sepuluh.<br>(c) Tukar jawapan (b) kepada asas dua.	Given ${anN(A.a, '<i>n</i>')} + ${anN(A.c, '<i>n</i>')} = ${anN(A.s, '<i>n</i>')}.<br>(a) Find the value of <i>n</i>.<br>(b) State ${anN(A.s, '<i>n</i>')} in base ten.<br>(c) Convert the answer in (b) to base two.
+Diberi P = ${anN(Cq.s1, Cq.b1)} dan Q = ${anN(Cq.s2, Cq.b2)}.<br>(a) Tukar P dan Q kepada asas sepuluh.<br>(b) Nyatakan nombor yang lebih besar.<br>(c) Ungkapkan P + Q sebagai nombor dalam ${anAs(Cq.c)}.	Given P = ${anN(Cq.s1, Cq.b1)} and Q = ${anN(Cq.s2, Cq.b2)}.<br>(a) Convert P and Q to base ten.<br>(b) State the larger number.<br>(c) Express P + Q as a number in ${anAs(Cq.c)}.
+(a) Tukar ${Bq.n} kepada nombor dalam asas dua.<br>(b) Dengan mengumpulkan tiga digit, tukar jawapan (a) kepada asas lapan.<br>(c) Semak jawapan (b) dengan pembahagian berulang ${Bq.n} dengan 8.	(a) Convert ${Bq.n} to a number in base two.<br>(b) By grouping three digits, convert the answer in (a) to base eight.<br>(c) Check the answer in (b) by repeated division of ${Bq.n} by 8.
+(a) Tukar ${anN(A.s, A.b)} kepada nombor dalam asas sepuluh.<br>(b) Seterusnya, tukar jawapan (a) kepada nombor dalam ${anAs(A.c)}.<br>(c) Tukar jawapan (a) kepada nombor dalam asas dua.	(a) Convert ${anN(A.s, A.b)} to a number in base ten.<br>(b) Hence, convert the answer in (a) to a number in ${anAs(A.c)}.<br>(c) Convert the answer in (a) to a number in base two.
+Diberi P = ${anN(Bq.p, 2)} dan Q = ${anN(Bq.q, 2)}.<br>(a) Hitung P + Q.<br>(b) Hitung P − Q.<br>(c) Semak jawapan (a) dan (b) dengan menukar kepada asas sepuluh.	Given P = ${anN(Bq.p, 2)} and Q = ${anN(Bq.q, 2)}.<br>(a) Calculate P + Q.<br>(b) Calculate P − Q.<br>(c) Check the answers in (a) and (b) by converting to base ten.
+Umur datuk ditulis sebagai ${anN(Cq.s1, Cq.b1)} tahun dan umur cucunya ditulis sebagai ${anN(Cq.s2, Cq.b2)} tahun. Berapakah beza umur mereka dalam asas sepuluh?	A grandfather's age is written as ${anN(Cq.s1, Cq.b1)} years and his grandchild's age is written as ${anN(Cq.s2, Cq.b2)} years. What is the difference in their ages in base ten?
+${N} menulis ${x} ${op} ${y} dengan terus ${op === '+' ? 'menambah' : 'menolak'} digit-digitnya. Adakah cara ini betul? Cari jawapan sebenar dalam ${anAs(c)}.	${N} wrote ${x} ${op} ${y} by directly ${op === '+' ? 'adding' : 'subtracting'} the digits. Is this method correct? Find the actual answer in ${anAs(c)}.
+Rajah di bawah menunjukkan ${bits.length} biji lampu. Lampu menyala = 1, lampu padam = 0. Tulis nombor yang dipaparkan dalam asas dua dan dalam asas sepuluh.	The diagram below shows ${bits.length} lights. Light on = 1, light off = 0. Write the number displayed in base two and in base ten.
+(c) Tiang ${b2}⁰ ada ${s2[2]} manik; ${s2[2]} + ${add} = ${+s2[2] + add} ≥ ${b2}, maka ${b2} manik dikumpulkan menjadi 1 manik pada tiang ${b2}¹ (bawa 1).	(c) The ${b2}⁰ rod has ${s2[2]} beads; ${s2[2]} + ${add} = ${+s2[2] + add} ≥ ${b2}, so ${b2} beads are grouped into 1 bead on the ${b2}¹ rod (carry 1).
+Nombor ${m} hendak dipaparkan dengan lampu (menyala = 1, padam = 0). Berapakah bilangan lampu paling sedikit yang diperlukan? Lampu manakah yang menyala?	The number ${m} is to be displayed with lights (on = 1, off = 0). What is the least number of lights needed? Which lights are on?
+Rajah di bawah menunjukkan beberapa biji guli yang dikumpulkan dalam kumpulan ${ANWORD[b]}. Tulis bilangan guli itu sebagai nombor dalam ${anAs(b)}.	The diagram below shows some marbles grouped in groups of ${ANWORD[b]}. Write the number of marbles as a number in ${anAs(b)}.
+${N} mengira nilai tempat bermula dengan ${b}<sup>1</sup> pada digit paling kanan. Digit paling kanan mempunyai nilai tempat ${b}<sup>0</sup> = 1.	${N} counted the place values starting with ${b}<sup>1</sup> at the rightmost digit. The rightmost digit has a place value of ${b}<sup>0</sup> = 1.
+Dalam nombor ${anN(s, b)}, berapakah nilai digit ${d1} lebih besar atau lebih kecil daripada nilai digit ${d2}? Nyatakan bezanya.	In the number ${anN(s, b)}, by how much is the digit value of ${d1} greater or smaller than the digit value of ${d2}? State the difference.
+Sebanyak ${n} biji guli dikumpulkan dalam kumpulan ${ANWORD[b]} seperti dalam rajah. Tulis ${n} sebagai nombor dalam ${anAs(b)}.	A total of ${n} marbles are grouped in groups of ${ANWORD[b]} as in the diagram. Write ${n} as a number in ${anAs(b)}.
+Semak: ${anN(10, b)} = ${b} hingga ${anN(String(b - 1).repeat(2), b)} = ${b * b - 1}; ${b * b - 1} − ${b} + 1 = ${b * (b - 1)}	Check: ${anN(10, b)} = ${b} to ${anN(String(b - 1).repeat(2), b)} = ${b * b - 1}; ${b * b - 1} − ${b} + 1 = ${b * (b - 1)}
+Nombor ${x} dan ${y} mempunyai asas yang berbeza. Cari ${op === '+' ? 'hasil tambah' : 'beza'} kedua-duanya dalam ${anAs(c)}.	The numbers ${x} and ${y} have different bases. Find the ${op === '+' ? 'sum' : 'difference'} of both in ${anAs(c)}.
+Lajur ${nm}: ${fmt(top)} &lt; ${C[i]}, pinjam 1 (= ${b}) daripada lajur kiri: ${tt} + ${b} − ${C[i]} = ${top + b - C[i]}	${nm} column: ${fmt(top)} &lt; ${C[i]}, borrow 1 (= ${b}) from the left column: ${tt} + ${b} − ${C[i]} = ${top + b - C[i]}
+Asas mesti lebih besar daripada digit terbesar, maka asas terkecil ialah ${Math.max(...big.split('').map(Number)) + 1}.	The base must be greater than the largest digit, so the smallest base is ${Math.max(...big.split('').map(Number)) + 1}.
+Nombor ${T} mempunyai satu digit <i>k</i> yang tidak diketahui. Diberi nilai digit <i>k</i> ialah ${v}, cari <i>k</i>.	The number ${T} has an unknown digit <i>k</i>. Given the digit value of <i>k</i> is ${v}, find <i>k</i>.
+Nilai tempat: ${b}<sup>3</sup> = ${b ** 3}, ${b}<sup>2</sup> = ${b * b}, ${b}<sup>1</sup> = ${b}, ${b}<sup>0</sup> = 1	Place values: ${b}<sup>3</sup> = ${b ** 3}, ${b}<sup>2</sup> = ${b * b}, ${b}<sup>1</sup> = ${b}, ${b}<sup>0</sup> = 1
+${op === '+' ? 'Cari hasil tambah' : 'Cari beza antara'} ${anN(a, 2)} dan ${anN(c, 2)}. Beri jawapan dalam asas dua.	${op === '+' ? 'Find the sum of' : 'Find the difference between'} ${anN(a, 2)} and ${anN(c, 2)}. Give the answer in base two.
+Tulis setiap digit ${anN(s8, 8)} sebagai tiga digit asas dua. Seterusnya, nyatakan nombor itu dalam asas dua.	Write each digit of ${anN(s8, 8)} as three base two digits. Hence, state the number in base two.
+Nombor dalam asas berbeza tidak boleh ditambah atau ditolak terus. Tukar kedua-duanya ke asas sepuluh dahulu.	Numbers in different bases cannot be added or subtracted directly. Convert both to base ten first.
+Semak: ${anN(R.s, b)} + ${anN(c, b)} = ${anN(a, b)} (${anFrom(R.s, b)} + ${anFrom(c, b)} = ${anFrom(a, b)})	Check: ${anN(R.s, b)} + ${anN(c, b)} = ${anN(a, b)} (${anFrom(R.s, b)} + ${anFrom(c, b)} = ${anFrom(a, b)})
+Setiap kotak biru mengandungi ${b} biji guli. Nyatakan jumlah guli dalam rajah sebagai nombor ${anAs(b)}.	Each blue box contains ${b} marbles. State the total number of marbles in the diagram as a number in ${anAs(b)}.
+Tukar ${n} kepada nombor dalam ${anAs(b)}. Semak jawapan anda dengan menukar semula kepada asas sepuluh.	Convert ${n} to a number in ${anAs(b)}. Check your answer by converting it back to base ten.
+Tukar ${anN(s, b)} kepada ${anAs(c)}. Semak jawapan dengan menukar kedua-dua nombor kepada asas sepuluh.	Convert ${anN(s, b)} to ${anAs(c)}. Check the answer by converting both numbers to base ten.
+Nilai tempat dari kanan: ${Array.from({ length: s.length }, (_, i) => `${b}<sup>${i}</sup>`).join(', ')}	Place values from the right: ${Array.from({ length: s.length }, (_, i) => `${b}<sup>${i}</sup>`).join(', ')}
+Lajur ${nm}: ${+A[i]} + ${+C[i]}${k ? ' + 1' : ''} = ${t} = 1(${b}) + ${t - b} → tulis ${t - b}, bawa 1	${nm} column: ${+A[i]} + ${+C[i]}${k ? ' + 1' : ''} = ${t} = 1(${b}) + ${t - b} → write ${t - b}, carry 1
+Apakah nilai tempat digit bergaris dalam nombor ${U}? Beri jawapan dalam bentuk indeks dan nombor.	What is the place value of the underlined digit in the number ${U}? Give the answer in index form and as a number.
+${s3} mengandungi digit ${Math.max(...s3.split('').map(Number))} yang tidak kurang daripada ${b3}.	${s3} contains the digit ${Math.max(...s3.split('').map(Number))} which is not less than ${b3}.
+Digit pertama: 1 hingga ${b - 1} (${b - 1} pilihan); digit kedua: 0 hingga ${b - 1} (${b} pilihan)	First digit: 1 to ${b - 1} (${b - 1} choices); second digit: 0 to ${b - 1} (${b} choices)
+Semak (asas sepuluh): ${anFrom(a, b)} + ${anFrom(c, b)} ${plus ? '+' : '−'} ${anFrom(d, b)} = ${v}	Check (base ten): ${anFrom(a, b)} + ${anFrom(c, b)} ${plus ? '+' : '−'} ${anFrom(d, b)} = ${v}
+Tulis ${anN(s, b)} dalam bentuk pengembangan nilai tempat dan hitung nilainya dalam asas sepuluh.	Write ${anN(s, b)} in expanded place value form and calculate its value in base ten.
+${N} menyatakan bahawa nilai digit bagi digit bergaris dalam ${U} ialah ${d}. Adakah ${N} betul?	${N} states that the digit value of the underlined digit in ${U} is ${d}. Is ${N} correct?
+${N} berkata ${anN(s, b)} = ${ds} kerana ${s.split('').join(' + ')} = ${ds}. Adakah ${N} betul?	${N} says ${anN(s, b)} = ${ds} because ${s.split('').join(' + ')} = ${ds}. Is ${N} correct?
+${anTo(m, 2)} mempunyai ${anTo(m, 2).length} digit, maka ${anTo(m, 2).length} lampu diperlukan.	${anTo(m, 2)} has ${anTo(m, 2).length} digits, so ${anTo(m, 2).length} lights are needed.
+Apakah nombor empat digit yang terkecil dalam ${anAs(b)}? Nyatakan nilainya dalam asas sepuluh.	What is the smallest four-digit number in ${anAs(b)}? State its value in base ten.
+Nyatakan nombor tiga digit yang terbesar dalam ${anAs(b)} sebagai nombor dalam asas sepuluh.	State the largest three-digit number in ${anAs(b)} as a number in base ten.
+Digit bergaris berada pada tempat ke-${p + 1} dari kanan → ${b}<sup>${p}</sup> = ${b ** p}	The underlined digit is in position ${p + 1} from the right → ${b}<sup>${p}</sup> = ${b ** p}
+Hitung nilai digit ${d} yang bergaris dalam nombor ${U}. Beri jawapan dalam asas sepuluh.	Calculate the digit value of the underlined digit ${d} in the number ${U}. Give the answer in base ten.
+Tukar nombor ${anAs(b)} ${anN(s, b)} kepada asas sepuluh dengan menggunakan nilai tempat.	Convert the ${anAs(b)} number ${anN(s, b)} to base ten using place values.
+Cari nilai digit setiap digit dalam ${anN(s, b)}, seterusnya nyatakan nilai nombor itu.	Find the digit value of each digit in ${anN(s, b)}, hence state the number value.
+${N} berkata nilai tempat digit bergaris dalam ${U} ialah ${claim}. Adakah ${N} betul?	${N} says the place value of the underlined digit in ${U} is ${claim}. Is ${N} correct?
+Antara nombor berikut, yang manakah <b>bukan</b> nombor dalam ${anAs(b)}?<br>${list}	Which of the following numbers is <b>not</b> a number in ${anAs(b)}?<br>${list}
+Dengan menggunakan kaedah pembahagian berulang, tukar ${n} kepada nombor ${anAs(b)}.	Using the repeated division method, convert ${n} to a ${anAs(b)} number.
+Dalam nombor ${T}, nilai digit bagi digit <i>k</i> ialah ${v}. Cari nilai <i>k</i>.	In the number ${T}, the digit value of the digit <i>k</i> is ${v}. Find the value of <i>k</i>.
+${N} menukar ${n} kepada ${anAs(b)} dan mendapat ${anN(rv, b)}. Adakah ${N} betul?	${N} converted ${n} to ${anAs(b)} and obtained ${anN(rv, b)}. Is ${N} correct?
+${N} menghitung ${anN(a, b)} + ${anN(c, b)} = ${anN(wrong, b)}. Adakah ${N} betul?	${N} calculated ${anN(a, b)} + ${anN(c, b)} = ${anN(wrong, b)}. Is ${N} correct?
+${+pd[0]} peti, ${+pd[1]} kotak besar, ${+pd[2]} kotak kecil, ${+pd[3]} batang pen	${+pd[0]} crates, ${+pd[1]} large boxes, ${+pd[2]} small boxes, ${+pd[3]} pens
+${N} berkata ${anN(s, b)} = ${anN(s, c)} kerana digitnya sama. Adakah ${N} betul?	${N} says ${anN(s, b)} = ${anN(s, c)} because the digits are the same. Is ${N} correct?
+Dengan menggunakan bentuk lajur, cari hasil tambah ${anN(a, b)} dan ${anN(c, b)}.	Using the vertical form, find the sum of ${anN(a, b)} and ${anN(c, b)}.
+(a) Bilangan manik pada setiap tiang: ${s2.split('').join(', ')} → ${anN(s2, b2)}	(a) Number of beads on each rod: ${s2.split('').join(', ')} → ${anN(s2, b2)}
+Asas mesti positif, maka <i>n</i> = ${n}. Semak: digit terbesar ${mx} &lt; ${n} ✓	The base must be positive, so <i>n</i> = ${n}. Check: largest digit ${mx} &lt; ${n} ✓
+Diberi nilai digit bagi <i>k</i> dalam ${T} ialah ${v}. Tentukan digit <i>k</i>.	Given the digit value of <i>k</i> in ${T} is ${v}. Determine the digit <i>k</i>.
+(<i>n</i> − ${n})(<i>n</i> + ${o2}) = 0 → <i>n</i> = ${n} atau <i>n</i> = −${o2}	(<i>n</i> − ${n})(<i>n</i> + ${o2}) = 0 → <i>n</i> = ${n} or <i>n</i> = −${o2}
+Tolak ${anN(c, b)} daripada ${anN(a, b)}. Semak jawapan anda dengan penambahan.	Subtract ${anN(c, b)} from ${anN(a, b)}. Check your answer by addition.
+Tulis (a) digit terbesar dan (b) nombor tiga digit terbesar dalam ${anAs(b2)}.	Write (a) the largest digit and (b) the largest three-digit number in ${anAs(b2)}.
+Hitung beza antara nilai digit ${d1} dan nilai digit ${d2} dalam ${anN(s, b)}.	Calculate the difference between the digit value of ${d1} and the digit value of ${d2} in ${anN(s, b)}.
+${N} menambah digit sahaja. Setiap digit mesti didarab dengan nilai tempatnya.	${N} only added the digits. Each digit must be multiplied by its place value.
+Digit berubah apabila asas berubah. Tukar ${anN(s, b)} ke asas sepuluh dahulu.	The digits change when the base changes. Convert ${anN(s, b)} to base ten first.
+Lengkapkan ${op === '+' ? 'penambahan' : 'penolakan'} dalam asas dua di bawah.	Complete the ${op === '+' ? 'addition' : 'subtraction'} in base two below.
+Nombor ${T} bersamaan dengan ${v} dalam asas sepuluh. Tentukan digit <i>p</i>.	The number ${T} is equal to ${v} in base ten. Determine the digit <i>p</i>.
+Cari hasil tambah nilai digit ${d1} dan nilai digit ${d2} dalam ${anN(s, b)}.	Find the sum of the digit value of ${d1} and the digit value of ${d2} in ${anN(s, b)}.
+Nombor ${T} bersamaan dengan ${v} dalam asas sepuluh. Tentukan asas <i>n</i>.	The number ${T} is equal to ${v} in base ten. Determine the base <i>n</i>.
+Semak: ${anFrom(a, b)} + ${anFrom(c, b)} = ${anFrom(R.s, b)} = ${anN(R.s, b)}	Check: ${anFrom(a, b)} + ${anFrom(c, b)} = ${anFrom(R.s, b)} = ${anN(R.s, b)}
+Semak: ${na} ${op} ${nc} = ${op === '+' ? na + nc : na - nc} = ${anN(R.s, 2)}	Check: ${na} ${op} ${nc} = ${op === '+' ? na + nc : na - nc} = ${anN(R.s, 2)}
+Digit terbesar dalam ${big} ialah ${Math.max(...big.split('').map(Number))}.	The largest digit in ${big} is ${Math.max(...big.split('').map(Number))}.
+${N} membaca baki dari atas ke bawah. Baki mesti dibaca dari bawah ke atas.	${N} read the remainders from top to bottom. The remainders must be read from bottom to top.
+Nombor tiga digit terbesar menggunakan digit ${b2 - 1} pada setiap tempat.	The largest three-digit number uses the digit ${b2 - 1} in every place.
+Dengan menggunakan jadual nilai tempat, hitung nilai nombor ${anN(s, b)}.	Using a place value table, calculate the number value of ${anN(s, b)}.
+${bad} mengandungi digit ${maxd} ≥ ${b}, maka ${anN(bad, b)} tidak wujud.	${bad} contains the digit ${maxd} ≥ ${b}, so ${anN(bad, b)} does not exist.
+Langkah 2: ${anN(s1, b)} ${plus ? '+' : '−'} ${anN(d, b)} = ${anN(s2, b)}	Step 2: ${anN(s1, b)} ${plus ? '+' : '−'} ${anN(d, b)} = ${anN(s2, b)}
+Tambah ${anN(a, b)} dan ${anN(c, b)}. Nyatakan jawapan dalam ${anAs(b)}.	Add ${anN(a, b)} and ${anN(c, b)}. State the answer in ${anAs(b)}.
+${N} mendapati <i>p</i> = ${wrongP} bagi ${T} = ${v}. Adakah ${N} betul?	${N} found <i>p</i> = ${wrongP} for ${T} = ${v}. Is ${N} correct?
+Adakah ${anN(s3, b3)} nombor yang sah dalam ${anAs(b3)}? Berikan sebab.	Is ${anN(s3, b3)} a valid number in ${anAs(b3)}? Give a reason.
+Beza = ${Math.max(n1, n2)} − ${Math.min(n1, n2)} = ${Math.abs(n1 - n2)}	Difference = ${Math.max(n1, n2)} − ${Math.min(n1, n2)} = ${Math.abs(n1 - n2)}
+Gabungkan dan buang sifar di hadapan: ${anN(anTo(anFrom(s8, 8), 2), 2)}	Combine and remove the leading zeros: ${anN(anTo(anFrom(s8, 8), 2), 2)}
+Lajur ${nm}: ${+A[i]} + ${+C[i]}${k ? ' + 1' : ''} = ${t} → tulis ${t}	${nm} column: ${+A[i]} + ${+C[i]}${k ? ' + 1' : ''} = ${t} → write ${t}
+Dengan mengumpulkan tiga digit, tukar ${anN(s2, 2)} kepada asas lapan.	By grouping three digits, convert ${anN(s2, 2)} to base eight.
+Selesaikan operasi asas dua berikut: ${anN(a, 2)} ${op} ${anN(c, 2)}.	Solve the following base two operation: ${anN(a, 2)} ${op} ${anN(c, 2)}.
+Cari <i>x</i> jika ${L}. Nyatakan <i>x</i> sebagai nombor ${anAs(b)}.	Find <i>x</i> if ${L}. State <i>x</i> as a ${anAs(b)} number.
+Jika <i>p</i> = ${wrongP}, nilai nombor itu ialah ${wv}, bukan ${v}.	If <i>p</i> = ${wrongP}, the value of the number is ${wv}, not ${v}.
+Dalam nombor ${U}, digit ${d} digariskan. Nyatakan nilai tempatnya.	In the number ${U}, the digit ${d} is underlined. State its place value.
+Tukar ${anN(s, b)} kepada asas sepuluh, kemudian kepada ${anAs(c)}.	Convert ${anN(s, b)} to base ten, then to ${anAs(c)}.
+Hitung ${anN(a, b)} + ${anN(c, b)}. Beri jawapan dalam ${anAs(b)}.	Calculate ${anN(a, b)} + ${anN(c, b)}. Give the answer in ${anAs(b)}.
+Hitung ${anN(a, b)} − ${anN(c, b)}. Beri jawapan dalam ${anAs(b)}.	Calculate ${anN(a, b)} − ${anN(c, b)}. Give the answer in ${anAs(b)}.
+Antara berikut, yang manakah <b>bukan</b> nombor dalam ${anAs(b)}?	Which of the following is <b>not</b> a number in ${anAs(b)}?
+${N} hanya menulis digit itu. Nilai digit = digit × nilai tempat.	${N} only wrote the digit. Digit value = digit × place value.
+Tukar ${anN(s2, 2)} kepada asas lapan dengan kaedah yang sesuai.	Convert ${anN(s2, 2)} to base eight using a suitable method.
+Cari beza antara ${anN(a, b)} dan ${anN(c, b)} dalam ${anAs(b)}.	Find the difference between ${anN(a, b)} and ${anN(c, b)} in ${anAs(b)}.
+Digit ${Bq.d.join(', ')} ialah bilangan kotak, dulang dan biji.	The digits ${Bq.d.join(', ')} are the numbers of boxes, trays and eggs.
+Nilai digit bagi digit bergaris dalam ${anNu(s2, b, k)} ialah	The digit value of the underlined digit in ${anNu(s2, b, k)} is
+Ungkapkan ${n}<sub>10</sub> sebagai nombor dalam ${anAs(b)}.	Express ${n}<sub>10</sub> as a number in ${anAs(b)}.
+${N} tidak membawa 1 apabila hasil tambah satu lajur ≥ ${b}.	${N} did not carry 1 when the sum of a column is ≥ ${b}.
+Nilai digit ${d1} = ${d1} × ${b}<sup>${3 - i1}</sup> = ${v1}	Digit value of ${d1} = ${d1} × ${b}<sup>${3 - i1}</sup> = ${v1}
+Nilai digit ${d2} = ${d2} × ${b}<sup>${3 - i2}</sup> = ${v2}	Digit value of ${d2} = ${d2} × ${b}<sup>${3 - i2}</sup> = ${v2}
+(a) Nombor itu = ${anN(ss, b)} − ${anN(a, b)} = ${anN(c, b)}	(a) The number = ${anN(ss, b)} − ${anN(a, b)} = ${anN(c, b)}
+Nyatakan nilai tempat bagi digit yang bergaris dalam ${U}.	State the place value of the underlined digit in ${U}.
+Digit ${d} digariskan dalam ${U}. Nyatakan nilai digitnya.	The digit ${d} is underlined in ${U}. State its digit value.
+Apakah nilai tempat digit bergaris dalam ${anNu(s, b, k)}?	What is the place value of the underlined digit in ${anNu(s, b, k)}?
+Digit selebihnya (${a.slice(0, i + 1)}) diturunkan terus.	The remaining digits (${a.slice(0, i + 1)}) are brought down directly.
+Ungkapkan ${anN(s, b)} sebagai nombor dalam asas sepuluh.	Express ${anN(s, b)} as a number in base ten.
+Ungkapkan ${x} ${op} ${y} sebagai nombor dalam asas ${c}.	Express ${x} ${op} ${y} as a number in base ${c}.
+Nilai tempat digit ${d} = ${b}<sup>${p}</sup> = ${b ** p}	Place value of the digit ${d} = ${b}<sup>${p}</sup> = ${b ** p}
+Diberi ${anN(s, '<i>n</i>')} = ${v}. Nilai <i>n</i> ialah	Given ${anN(s, '<i>n</i>')} = ${v}. The value of <i>n</i> is
+(a) ${Cq.v1} (b) ${Cq.v2} (c) ${Cq.big}, beza ${Cq.diff}	(a) ${Cq.v1} (b) ${Cq.v2} (c) ${Cq.big}, difference ${Cq.diff}
+Adakah ${L} dan ${R} mewakili nilai yang sama? Buktikan.	Do ${L} and ${R} represent the same value? Prove it.
+Nyatakan asas terkecil yang mungkin bagi nombor ${big}.	State the smallest possible base of the number ${big}.
+${anTo(m, 2).length} lampu; corak ${anN(anTo(m, 2), 2)}	${anTo(m, 2).length} lights; pattern ${anN(anTo(m, 2), 2)}
+Nilai tempat <i>k</i> = ${b}<sup>${p}</sup> = ${b ** p}	Place value of <i>k</i> = ${b}<sup>${p}</sup> = ${b ** p}
+Nyatakan nilai nombor ${anN(s, b)} dalam asas sepuluh.	State the number value of ${anN(s, b)} in base ten.
+Ungkapkan ${anN(s, b)} sebagai nombor dalam asas ${c}.	Express ${anN(s, b)} as a number in base ${c}.
+Hitung ${x} ${op} ${y}. Beri jawapan dalam ${anAs(c)}.	Calculate ${x} ${op} ${y}. Give the answer in ${anAs(c)}.
+Susun nombor berikut mengikut tertib menurun: ${list}.	Arrange the following numbers in descending order: ${list}.
+Langkah 1: ${anN(a, b)} + ${anN(c, b)} = ${anN(s1, b)}	Step 1: ${anN(a, b)} + ${anN(c, b)} = ${anN(s1, b)}
+Cari nilai digit bagi digit yang bergaris dalam ${U}.	Find the digit value of the underlined digit in ${U}.
+Berapakah nilai digit bagi digit bergaris dalam ${U}?	What is the digit value of the underlined digit in ${U}?
+Benar atau palsu: ${L} = ${R}? Tunjukkan jalan kerja.	True or false: ${L} = ${R}? Show the working.
+Susun nombor berikut mengikut tertib menaik: ${list}.	Arrange the following numbers in ascending order: ${list}.
+Jika ${T} = ${v}<sub>10</sub>, apakah nilai <i>p</i>?	If ${T} = ${v}<sub>10</sub>, what is the value of <i>p</i>?
+Berapakah bilangan nombor dua digit dalam ${anAs(b)}?	How many two-digit numbers are there in ${anAs(b)}?
+Asas ${b} menggunakan digit 0 hingga ${b - 1} sahaja.	Base ${b} uses only the digits 0 to ${b - 1}.
+Asas ${(Math.max(...big.split('').map(Number)) + 1)}	Base ${(Math.max(...big.split('').map(Number)) + 1)}
+Kenal pasti nombor yang paling kecil antara ${list}.	Identify the smallest number among ${list}.
+Jika ${T} = ${v}<sub>10</sub>, apakah asas <i>n</i>?	If ${T} = ${v}<sub>10</sub>, what is the base <i>n</i>?
+${Bq.d[0]} kotak, ${Bq.d[1]} dulang, ${Bq.d[2]} biji	${Bq.d[0]} boxes, ${Bq.d[1]} trays, ${Bq.d[2]} eggs
+Baca baki dari bawah ke atas: ${anN(anTo(n, b), b)}	Read the remainders from bottom to top: ${anN(anTo(n, b), b)}
+Nilaikan ${E} dan nyatakan jawapan dalam asas ${b}.	Evaluate ${E} and state the answer in base ${b}.
+Nombor terbesar: ${anN(String(b - 1).repeat(3), b)}	Largest number: ${anN(String(b - 1).repeat(3), b)}
+(a) ${anN(Bq.s2, 2)} (b) ${anN(Bq.s8, 8)} (c) Sama	(a) ${anN(Bq.s2, 2)} (b) ${anN(Bq.s8, 8)} (c) The same
+Diberi ${L}. Cari nilai <i>x</i> dalam ${anAs(b)}.	Given ${L}. Find the value of <i>x</i> in ${anAs(b)}.
+Bilangan kumpulan ${ANWORD[b]} = ${g}, baki = ${s}	Number of groups of ${ANWORD[b]} = ${g}, remainder = ${s}
+Papan lampu: menyala mewakili 1, padam mewakili 0	Light board: a light that is on represents 1, a light that is off represents 0
+Antara ${list}, nombor manakah yang paling besar?	Among ${list}, which number is the largest?
+${m} ÷ ${b} = ${Math.floor(m / b)} baki ${m % b}	${m} ÷ ${b} = ${Math.floor(m / b)} remainder ${m % b}
+Asas ${b2} menggunakan digit 0 hingga ${b2 - 1}.	Base ${b2} uses the digits 0 to ${b2 - 1}.
+Lengkapkan penambahan dalam ${anAs(b)} di bawah.	Complete the addition in ${anAs(b)} below.
+(a) ${anN(Cq.c, Cq.b)} (b) ${Cq.na} dan ${Cq.nc}	(a) ${anN(Cq.c, Cq.b)} (b) ${Cq.na} and ${Cq.nc}
+${g} kumpulan ${b} biji guli dan ${s} biji guli	${g} groups of ${b} marbles and ${s} marbles
+Nyatakan ${anN(s8, 8)} sebagai nombor asas dua.	State ${anN(s8, 8)} as a base two number.
+Lengkapkan penolakan dalam ${anAs(b)} di bawah.	Complete the subtraction in ${anAs(b)} below.
+Semua digit dalam ${s3} kurang daripada ${b3}.	All the digits in ${s3} are less than ${b3}.
+Tukar ${anN(s, b)} kepada nombor asas sepuluh.	Convert ${anN(s, b)} to a base ten number.
+Kumpul tiga digit dari kanan: ${g.join(' | ')}	Group three digits from the right: ${g.join(' | ')}
+Nyatakan ${n} sebagai nombor dalam asas ${b}.	State ${n} as a number in base ${b}.
+Tentukan nombor <i>x</i> yang memuaskan ${L}.	Determine the number <i>x</i> that satisfies ${L}.
+Beza = ${Cq.n1} − ${Cq.n2} = ${Cq.n1 - Cq.n2}	Difference = ${Cq.n1} − ${Cq.n2} = ${Cq.n1 - Cq.n2}
+Lajur ${nm}: ${tt} − ${C[i]} = ${top - C[i]}	${nm} column: ${tt} − ${C[i]} = ${top - C[i]}
+Nombor empat digit terkecil: ${anN(1000, b)}	Smallest four-digit number: ${anN(1000, b)}
+Hitung ${E}. Beri jawapan dalam ${anAs(b)}.	Calculate ${E}. Give the answer in ${anAs(b)}.
+Maka ${anN(s2, 2)} = ${anN(anTo(n2, 8), 8)}	Hence ${anN(s2, 2)} = ${anN(anTo(n2, 8), 8)}
+Nilai ${anN(s, b)} dalam asas sepuluh ialah	The value of ${anN(s, b)} in base ten is
+Tukar ${n} kepada nombor dalam ${anAs(b)}.	Convert ${n} to a number in ${anAs(b)}.
+Nyatakan ${anN(s, b)} dalam asas sepuluh.	State ${anN(s, b)} in base ten.
+Tukarkan ${anN(s, b)} kepada ${anAs(c)}.	Convert ${anN(s, b)} to ${anAs(c)}.
+Diberi ${T} = ${v}. Cari nilai <i>p</i>.	Given ${T} = ${v}. Find the value of <i>p</i>.
+Diberi ${T} = ${v}. Cari nilai <i>n</i>.	Given ${T} = ${v}. Find the value of <i>n</i>.
+Diberi ${T} = ${v}. Nilai <i>p</i> ialah	Given ${T} = ${v}. The value of <i>p</i> is
+Selesaikan ${anN(a, b)} + ${anN(c, b)}.	Solve ${anN(a, b)} + ${anN(c, b)}.
+Selesaikan ${anN(a, b)} − ${anN(c, b)}.	Solve ${anN(a, b)} − ${anN(c, b)}.
+Hitung ${anN(a, 2)} ${op} ${anN(c, 2)}.	Calculate ${anN(a, 2)} ${op} ${anN(c, 2)}.
+Cari digit <i>p</i> supaya ${T} = ${v}.	Find the digit <i>p</i> such that ${T} = ${v}.
+Semak: digit terbesar ${mx} &lt; ${n} ✓	Check: largest digit ${mx} &lt; ${n} ✓
+Tukar ${anN(s, b)} kepada asas sepuluh.	Convert ${anN(s, b)} to base ten.
+Tukar ${anN(s2, 2)} kepada asas lapan.	Convert ${anN(s2, 2)} to base eight.
+Pembahagian berulang ${n} dengan ${b}	Repeated division of ${n} by ${b}
+Nilai digit = ${d} × ${b ** p} = ${v}	Digit value = ${d} × ${b ** p} = ${v}
+${anN(s, b)} dalam asas sepuluh ialah	${anN(s, b)} in base ten is
+Jumlah = ${anN(A.d.join(''), A.b)}	Total = ${anN(A.d.join(''), A.b)}
+Asas ${b}: digit 0 hingga ${b - 1}	Base ${b}: digits 0 to ${b - 1}
+Beza = ${v1} − ${v2} = ${v1 - v2}	Difference = ${v1} − ${v2} = ${v1 - v2}
+Nombor manakah yang paling besar?	Which number is the largest?
+Tentukan sama ada ${L} = ${R}.	Determine whether ${L} = ${R}.
+${n} = ${n2}, maka ${L} = ${R}	${n} = ${n2}, so ${L} = ${R}
+${n} ≠ ${n2}, maka ${L} ≠ ${R}	${n} ≠ ${n2}, so ${L} ≠ ${R}
+Lajur ${nm}: bawa 1 → tulis 1	${nm} column: carry 1 → write 1
+Jadual nilai tempat asas ${b}	Place value table of base ${b}
+Tukar ${n} kepada ${anAs(b)}.	Convert ${n} to ${anAs(b)}.
+${n} dalam ${anAs(b)} ialah	${n} in ${anAs(b)} is
+Cari digit, asas & banding	Find digits, bases & compare
+Nilai digit ${d1} = ${v1}	Digit value of ${d1} = ${v1}
+Nilai digit ${d2} = ${v2}	Digit value of ${d2} = ${v2}
+kumpul 3 digit dari kanan	group 3 digits from the right
+Penambahan bentuk lajur	Addition in vertical form
+Semak: ${d} &lt; ${b} ✓	Check: ${d} &lt; ${b} ✓
+Dua papan lampu P dan Q	Two light boards P and Q
+ tidak sah dalam asas 	 is not valid in base 
+Penolakan bentuk lajur	Subtraction in vertical form
+${Cq.n1 - Cq.n2} tahun	${Cq.n1 - Cq.n2} years
+Corak: ${anN(bits, 2)}	Pattern: ${anN(bits, 2)}
+Nombor ${s} asas ${b}	Number ${s} base ${b}
+Tukar ke asas sepuluh	Convert to base ten
+Nilai tempat & digit	Place values & digits
+tiada guli berbaki	no marbles left over
+Tidak sama (palsu)	Not equal (false)
+asas ${ANWORD[b]}	base ${ANWORD[b]}
+Cari hasil tambah	Find the sum of
+Dari asas sepuluh	From base ten
+Abakus asas ${b}	Base ${b} abacus
+Cari beza antara	Find the difference between
+Selesaikan ${E}.	Solve ${E}.
+Ya, sama (benar)	Yes, equal (true)
+${n} → asas ${b}	${n} → base ${b}
+Digit asas ${b}	Base ${b} digits
+Ke asas sepuluh	To base ten
+→ asas sepuluh	→ base ten
+dan bandingkan	and compare
+Tambah & tolak	Addition & subtraction
+hasil tambah	sum
+${A.n} biji	${A.n} marbles
+Kad nombor	Number card
+baki ${r}	remainder ${r}
+Tidak sah	Not valid
+sembilan	nine
+sepuluh	ten
+Ya, sah	Yes, valid
+digit 	digit 
+empat	four
+tujuh	seven
+lapan	eight
+nyala	on
+padam	off
+tiga	three
+lima	five
+enam	six
