@@ -1,0 +1,4 @@
+jenis: inv ? 'songsang' : 'langsung'	jenis: inv ? 'inversely' : 'directly'
+d.q.replace('Hitung', 'Cari')	d.q.replace('Calculate', 'Find')
+d.q.replace('Hitung', 'Tentukan')	d.q.replace('Calculate', 'Determine')
+aria-label="Jadual nilai ${X} dan ${Y}"	aria-label="Table of values of ${X} and ${Y}"

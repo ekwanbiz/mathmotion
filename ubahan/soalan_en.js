@@ -1,5 +1,5 @@
 'use strict';
-/* ENGLISH (DLP): dijana daripada soalan.js oleh alat/en/soalan_ubahan_en.py; jangan sunting dengan tangan. */
+/* ENGLISH (DLP): dijana daripada soalan.js oleh alat/en/soalan_en.py ubahan; jangan sunting dengan tangan. */
 /* =================== UBAHAN · SOALAN BAB 1 UBAHAN (Tingkatan 5) =================== */
 // QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
 // Semua nama global berawalan "ub" / "UB".

@@ -56,7 +56,7 @@ S(s, 'DEFINITION', 'Meaning of direct variation',
 
 S(s, 'EXAMPLE 1', 'Changes in direct variation',
   p('In daily life, we often face situations involving the relation of changes in quantities. For example, the travel distance and the taxi fare.'),
-  stack(work([('CONTOH 1', ['The total wage of a part-time salesperson varies directly as the number of hours he works. State the change in (a) the total wage if the number of hours is tripled, (b) the total wage if the number of hours decreases by 25%, (c) the number of working hours if the total wage is half of the original wage.']),
+  stack(work([('EXAMPLE 1', ['The total wage of a part-time salesperson varies directly as the number of hours he works. State the change in (a) the total wage if the number of hours is tripled, (b) the total wage if the number of hours decreases by 25%, (c) the number of working hours if the total wage is half of the original wage.']),
               ('Solution', ['(a) The total wage is tripled.', '(b) The total wage decreases by 25%.', '(c) The number of working hours is half of the original number of hours.'])], s, 1, 15)))
 
 S(s, 'CONCEPT', 'Relation between two variables for direct variation',
@@ -99,7 +99,7 @@ S(s, 'EXAMPLE 4', 'Expressing the relation in the form of an equation',
   + work([('(a)', [f'{i("m")} {PR} {i("n")}', f'{i("m")} = {k}{i("n")}', f'1.2 = {k}(0.064)', f'{k} = {F("1.2", "0.064")} = 18.75', f'Hence, {i("m")} = 18.75{i("n")}']),
           ('(b)', [f'{i("m")} {PR} {sq(i("n"), 3)}', f'{i("m")} = {k}{sq(i("n"), 3)}', f'1.2 = {k}({sq("0.064", 3)})', f'{k} = {F("1.2", "0.4")} = 3', f'Hence, {i("m")} = 3{sq(i("n"), 3)}'])], s, 2, 17)
   + note(f'Write the relation in the form of an equation, then substitute the given values to obtain the value of {k}.', 'Tips:'),
-  work([('CONTOH 5', [f'The extension of a spring, {x} cm, varies directly as the mass of the load, {i("w")} g, that it supports. It is given that the extension of the spring is 4 cm when a load of 250 g is placed. Express {x} in terms of {i("w")}.']),
+  work([('EXAMPLE 5', [f'The extension of a spring, {x} cm, varies directly as the mass of the load, {i("w")} g, that it supports. It is given that the extension of the spring is 4 cm when a load of 250 g is placed. Express {x} in terms of {i("w")}.']),
         ('Solution', [f'{x} {PR} {i("w")}', f'{x} = {k}{i("w")}', f'4 = {k}(250)', f'{k} = {F(4, 250)} = 0.016', f'Hence, {x} = 0.016{i("w")}'])], s, 1, 17))
 
 assert near(0.36 / 0.4, 0.9) and near(0.9 * 6, 5.4) and near(1.125 / 0.9, 1.25)
@@ -108,7 +108,7 @@ assert near(k7, 11 / 28) and near(math.sqrt(27.72 * 28 / 11), 8.4)
 S(s, 'EXAMPLE 6', 'Calculating the value of a variable',
   p(f'<b>EXAMPLE 6</b> Given {y} varies directly as {x}. If {y} = 0.36 when {x} = 0.4, calculate the value of (a) {y} when {x} = 6, (b) {x} when {y} = 1.125.')
   + work([('Solution', [f'{y} = {k}{x}; 0.36 = {k}(0.4); {k} = 0.9. Hence, {y} = 0.9{x}', f'(a) When {x} = 6, {y} = 0.9(6) = 5.4', f'(b) When {y} = 1.125, 1.125 = 0.9{x}, {x} = {F("1.125", "0.9")} = 1.25'])], s, 1, 17),
-  work([('CONTOH 7', [f'The area, {i("L")} cm², of a semicircle varies directly as the square of its diameter, {i("d")} cm. It is given that the area of the semicircle is 6.93 cm² when its diameter is 4.2 cm. Calculate the value of {i("d")} when {i("L")} = 27.72.']),
+  work([('EXAMPLE 7', [f'The area, {i("L")} cm², of a semicircle varies directly as the square of its diameter, {i("d")} cm. It is given that the area of the semicircle is 6.93 cm² when its diameter is 4.2 cm. Calculate the value of {i("d")} when {i("L")} = 27.72.']),
         ('Solution', [f'{i("L")} = {k}{i("d")}²; 6.93 = {k}(4.2)²; {k} = {F("6.93", "(4.2)²")} = {F(11, 28)}', f'Hence, {i("L")} = {F(11, 28)}{i("d")}²', f'When {i("L")} = 27.72, {i("d")}² = {F("27.72 × 28", 11)} = 70.56', f'{i("d")} = {sq("70.56")} = 8.4 cm']),
         ('Alternative Method (using the concept of proportion)', [f'{F(f"{i("L")}₁", f"{i("L")}₂")} = {F(f"({i("d")}₁)²", f"({i("d")}₂)²")}; {F("6.93", "27.72")} = {F("4.2²", f"({i("d")}₂)²")}; {i("d")}₂ = 8.4 cm'])], s, 1, 15))
 
@@ -124,7 +124,7 @@ S(s, 'DEFINITION', 'Joint variation',
   + de(s, 'Joint variation is a direct variation in which one variable varies as the product of two or more other variables.')
   + formula(f'{y} {PR} {x}<sup>{i("m")}</sup>{z}<sup>{i("n")}</sup> &nbsp;&nbsp; {y} = {k}{x}<sup>{i("m")}</sup>{z}<sup>{i("n")}</sup>', c)
   + p(f'where {i("m")}, {i("n")} = 1, 2, 3, {F(1, 2)}, {F(1, 3)} and {k} is a constant.'),
-  stack(work([('CONTOH 9', ['Write the relation using the symbol ∝ and the equation for each of the following.', f'(a) {i("a")} varies directly as {i("b")} and the square root of {i("c")}.', f'(b) {y} varies directly as the cube of {i("m")} and the square of {i("n")}.',
+  stack(work([('EXAMPLE 9', ['Write the relation using the symbol ∝ and the equation for each of the following.', f'(a) {i("a")} varies directly as {i("b")} and the square root of {i("c")}.', f'(b) {y} varies directly as the cube of {i("m")} and the square of {i("n")}.',
                                   f'(c) The volume of a prism, {i("V")} varies directly as its cross-sectional area, {i("A")} and its height, {i("h")}.', f'(d) The mass, {i("w")} of a cylindrical iron rod varies directly as its length, {i("p")} and the square of the diameter of its base, {i("d")}.']),
               ('Solution', [f'(a) {i("a")} {PR} {i("b")}{sq(i("c"))}, {i("a")} = {k}{i("b")}{sq(i("c"))}', f'(b) {y} {PR} {i("m")}³{i("n")}², {y} = {k}{i("m")}³{i("n")}²', f'(c) {i("V")} {PR} {i("Ah")}, {i("V")} = {k}{i("Ah")}', f'(d) {i("w")} {PR} {i("pd")}², {i("w")} = {k}{i("pd")}²'])], s, 1, 15),
         note(f'{y} {PR} {x}{z} is the combination of the two relations {y} {PR} {x} and {y} {PR} {z}.', 'Info:')))
@@ -240,7 +240,7 @@ S(s, 'DEFINITION', 'Combined variation',
   + p(f'For a combined variation, {y} varies directly as {x}<sup>{i("m")}</sup> and inversely as {z}<sup>{i("n")}</sup> can be written as')
   + formula(f'{y} {PR} {F(f"{x}<sup>{i("m")}</sup>", f"{z}<sup>{i("n")}</sup>")} &nbsp;&nbsp; {y} = {F(f"{k}{x}<sup>{i("m")}</sup>", f"{z}<sup>{i("n")}</sup>")}', c)
   + p(f'where {i("m")}, {i("n")} = 1, 2, 3, {F(1, 2)}, {F(1, 3)} and {k} is a constant.'),
-  work([('CONTOH 22', [f'It is given that {y} varies directly as the square of {x} and inversely as the square root of {z}. If {y} = 6 when {x} = 3 and {z} = 16, express {y} in terms of {x} and {z}.']),
+  work([('EXAMPLE 22', [f'It is given that {y} varies directly as the square of {x} and inversely as the square root of {z}. If {y} = 6 when {x} = 3 and {z} = 16, express {y} in terms of {x} and {z}.']),
         ('Solution', [f'{y} {PR} {F(f"{x}²", sq(z))}', f'{y} = {F(f"{k}{x}²", sq(z))}', f'6 = {F(f"{k}(3)²", sq(16))}', f'{k} = {F("6(4)", 9)} = {F(8, 3)}', f'Hence, {y} = {F(f"8{x}²", f"3{sq(z)}")}'])], s, 1, 18))
 
 k23 = 5 * 0.8 / 8

@@ -30,6 +30,11 @@ def kick(m):
     if mm and mm.group(1) in KICK: w = KICK[mm.group(1)] + (mm.group(2) or '') + (' (continued)' if mm.group(3) else '')
     return m.group(1) + w + "'"
 s = re.sub(r"(S\(s, ')([^']+)'", kick, s)
+# label huruf besar lain dalam tuple work/stack, cth. ('CONTOH 5', [...])
+def kick2(m):
+    w, n, c = m.group(1), m.group(2) or '', m.group(3)
+    return "'" + KICK[w] + n + (' (continued)' if c else '') + "'" if w in KICK else m.group(0)
+s = re.sub(r"'([A-Z][A-Z\- ]*?)( \d+)?( \(sambungan\))?'", kick2, s)
 s = s.replace("exec(open(os.path.join(HERE, 'umum.py')).read())\n", "exec(open(os.path.join(HERE, 'umum.py')).read())\n\n\ndef pen(s, items, label=True):\n    return (p('<b>Solution:</b>') if label else '') + steps(s, items)\n\n\ndef note(html, lb='Reminder:'):\n    return f'<div class=\"sl-note\"><b>{lb}</b> {html}</div>'\n", 1)
 L = {"'Peringatan:'": "'Reminder:'", "'Tip:'": "'Tips:'", "'Imbas kembali:'": "'Flashback:'", "'Imbas Kembali:'": "'Flashback:'", "'Buletin:'": "'Bulletin:'", "'Kuiz:'": "'Quiz:'", "'Ingat:'": "'Reminder:'", "'Nota:'": "'Note:'", "'Sudut diskusi:'": "'Discussion corner:'", "'Bijak minda:'": "'Smart mind:'", "'Petua:'": "'Tips:'"}
 for a, b in L.items(): s = s.replace(a, b)

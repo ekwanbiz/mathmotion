@@ -1,0 +1,159 @@
+Kedai A	Shop A
+Kedai B	Shop B
+Kedai C	Shop C
+Kelas 5A	Class 5A
+Kelas 5B	Class 5B
+Kelas 5C	Class 5C
+Pasukan Merah	Red Team
+Pasukan Biru	Blue Team
+Pasukan Hijau	Green Team
+epal	apples
+oren	oranges
+pisang	bananas
+lelaki	male
+perempuan	female
+guru	teachers
+emas	gold
+perak	silver
+gangsa	bronze
+Nyatakan peringkat matriks ${mxH(A)}.	State the order of the matrix ${mxH(A)}.
+Berapakah bilangan baris dan bilangan lajur bagi matriks ${mxH(A)}? Seterusnya nyatakan peringkatnya.	How many rows and columns does the matrix ${mxH(A)} have? Hence, state its order.
+Tentukan peringkat bagi matriks <i>P</i> = ${mxH(A)}.	Determine the order of the matrix <i>P</i> = ${mxH(A)}.
+${N} berkata peringkat matriks ${mxH(A)} ialah ${A[0].length} × ${A.length}. Adakah ${N} betul?	${N} says the order of the matrix ${mxH(A)} is ${A[0].length} × ${A.length}. Is ${N} correct?
+Peringkat ditulis sebagai bilangan baris × bilangan lajur.	The order is written as number of rows × number of columns.
+Diberi <i>A</i> = ${mxH(A)}. Nyatakan unsur <i>a</i><sub>${i}${j}</sub>.	Given <i>A</i> = ${mxH(A)}. State the element <i>a</i><sub>${i}${j}</sub>.
+Bagi matriks <i>A</i> = ${mxH(A)}, apakah unsur pada baris ke-${i} dan lajur ke-${j}?	For the matrix <i>A</i> = ${mxH(A)}, what is the element in row ${i} and column ${j}?
+Matriks <i>A</i> = ${mxH(A)}. Cari nilai <i>a</i><sub>${i}${j}</sub>.	Matrix <i>A</i> = ${mxH(A)}. Find the value of <i>a</i><sub>${i}${j}</sub>.
+Diberi <i>A</i> = ${mxH(A)}. Kenal pasti kedudukan unsur ${fmt(v)} dalam bentuk <i>a</i><sub>ij</sub>.	Given <i>A</i> = ${mxH(A)}. Identify the position of the element ${fmt(v)} in the form <i>a</i><sub>ij</sub>.
+Jadual di bawah menunjukkan ${what}. Wakilkan maklumat itu dalam bentuk matriks dan nyatakan peringkatnya.	The table below shows ${what}. Represent the information in the form of a matrix and state its order.
+Tulis satu matriks yang mewakili ${what} dalam jadual di bawah. Apakah peringkat matriks itu?	Write a matrix that represents ${what} in the table below. What is the order of the matrix?
+Berdasarkan jadual di bawah tentang ${what}, bentukkan matriks <i>M</i> dan nyatakan peringkat <i>M</i>.	Based on the table below about ${what}, form matrix <i>M</i> and state the order of <i>M</i>.
+Diberi ${mxH(L)} = ${mxH(R)}. Cari nilai <i>x</i> dan nilai <i>y</i>.	Given ${mxH(L)} = ${mxH(R)}. Find the value of <i>x</i> and of <i>y</i>.
+Dua matriks ${mxH(L)} dan ${mxH(R)} adalah sama. Hitung nilai <i>x</i> dan <i>y</i>.	Two matrices ${mxH(L)} and ${mxH(R)} are equal. Calculate the values of <i>x</i> and <i>y</i>.
+Jika ${mxH(L)} = ${mxH(R)}, tentukan nilai <i>x</i> dan <i>y</i>.	If ${mxH(L)} = ${mxH(R)}, determine the values of <i>x</i> and <i>y</i>.
+Bina matriks <i>A</i> berperingkat ${m} × ${n} dengan <i>a</i><sub>ij</sub> = ${rule}.	Construct matrix <i>A</i> of order ${m} × ${n} with <i>a</i><sub>ij</sub> = ${rule}.
+Matriks <i>A</i> berperingkat ${m} × ${n} mempunyai unsur <i>a</i><sub>ij</sub> = ${rule}. Tulis matriks <i>A</i>.	Matrix <i>A</i> of order ${m} × ${n} has elements <i>a</i><sub>ij</sub> = ${rule}. Write matrix <i>A</i>.
+Tulis matriks ${m} × ${n} yang unsurnya diberi oleh <i>a</i><sub>ij</sub> = ${rule}.	Write the ${m} × ${n} matrix whose elements are given by <i>a</i><sub>ij</sub> = ${rule}.
+Diberi ${mxH(L)} = ${mxH(R)}. (a) Nyatakan peringkat matriks itu. (b) Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>.	Given ${mxH(L)} = ${mxH(R)}. (a) State the order of the matrix. (b) Find the values of <i>x</i>, <i>y</i> and <i>z</i>.
+Matriks ${mxH(L)} dan ${mxH(R)} adalah sama. Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>, kemudian nyatakan unsur <i>a</i><sub>22</sub> matriks itu.	The matrices ${mxH(L)} and ${mxH(R)} are equal. Find the values of <i>x</i>, <i>y</i> and <i>z</i>, then state the element <i>a</i><sub>22</sub> of the matrix.
+Jika ${mxH(L)} = ${mxH(R)}, hitung nilai <i>x</i>, <i>y</i> dan <i>z</i>. Tunjukkan langkah kerja.	If ${mxH(L)} = ${mxH(R)}, calculate the values of <i>x</i>, <i>y</i> and <i>z</i>. Show your working.
+Hitung ${mxH(A)} + ${mxH(B, 'pu')}.	Calculate ${mxH(A)} + ${mxH(B, 'pu')}.
+Diberi <i>A</i> = ${mxH(A)} dan <i>B</i> = ${mxH(B, 'pu')}. Cari <i>A</i> + <i>B</i>.	Given <i>A</i> = ${mxH(A)} and <i>B</i> = ${mxH(B, 'pu')}. Find <i>A</i> + <i>B</i>.
+Permudahkan ${mxH(A)} + ${mxH(B, 'pu')}.	Simplify ${mxH(A)} + ${mxH(B, 'pu')}.
+Hitung ${mxH(A)} − ${mxH(B, 'pu')}.	Calculate ${mxH(A)} − ${mxH(B, 'pu')}.
+Diberi <i>P</i> = ${mxH(A)} dan <i>Q</i> = ${mxH(B, 'pu')}. Cari <i>P</i> − <i>Q</i>.	Given <i>P</i> = ${mxH(A)} and <i>Q</i> = ${mxH(B, 'pu')}. Find <i>P</i> − <i>Q</i>.
+Cari hasil tolak ${mxH(A)} − ${mxH(B, 'pu')}.	Find the difference ${mxH(A)} − ${mxH(B, 'pu')}.
+${N} menghitung ${mxH(A)} − ${mxH(B, 'pu')} dan mendapat ${mxH(wrong, 'rd')}. Adakah ${N} betul?	${N} calculated ${mxH(A)} − ${mxH(B, 'pu')} and obtained ${mxH(wrong, 'rd')}. Is ${N} correct?
+Tolak setiap unsur sepadan dan berhati-hati dengan nombor negatif.	Subtract each corresponding element and be careful with negative numbers.
+Hitung ${fmt(k)}${mxH(A)}.	Calculate ${fmt(k)}${mxH(A)}.
+Diberi <i>A</i> = ${mxH(A)}. Cari ${fmt(k)}<i>A</i>.	Given <i>A</i> = ${mxH(A)}. Find ${fmt(k)}<i>A</i>.
+Darabkan matriks ${mxH(A)} dengan skalar ${fmt(k)}.	Multiply the matrix ${mxH(A)} by the scalar ${fmt(k)}.
+Diberi <i>A</i> = ${mxH(A)} dan <i>B</i> = ${mxH(B, 'pu')}. Cari ${p}<i>A</i> − ${q === 1 ? '' : q}<i>B</i>.	Given <i>A</i> = ${mxH(A)} and <i>B</i> = ${mxH(B, 'pu')}. Find ${p}<i>A</i> − ${q === 1 ? '' : q}<i>B</i>.
+Hitung ${p}${mxH(A)} − ${q === 1 ? '' : q}${mxH(B, 'pu')}.	Calculate ${p}${mxH(A)} − ${q === 1 ? '' : q}${mxH(B, 'pu')}.
+Jika <i>A</i> = ${mxH(A)} dan <i>B</i> = ${mxH(B, 'pu')}, ungkapkan ${p}<i>A</i> − ${q === 1 ? '' : q}<i>B</i> sebagai satu matriks.	If <i>A</i> = ${mxH(A)} and <i>B</i> = ${mxH(B, 'pu')}, express ${p}<i>A</i> − ${q === 1 ? '' : q}<i>B</i> as a single matrix.
+Cari matriks <i>X</i> jika ${k}<i>X</i> + ${mxH(A)} = ${mxH(B, 'pu')}.	Find matrix <i>X</i> if ${k}<i>X</i> + ${mxH(A)} = ${mxH(B, 'pu')}.
+Selesaikan persamaan matriks ${k}<i>X</i> + ${mxH(A)} = ${mxH(B, 'pu')}.	Solve the matrix equation ${k}<i>X</i> + ${mxH(A)} = ${mxH(B, 'pu')}.
+Diberi ${k}<i>X</i> + ${mxH(A)} = ${mxH(B, 'pu')}. Tentukan matriks <i>X</i>.	Given ${k}<i>X</i> + ${mxH(A)} = ${mxH(B, 'pu')}. Determine matrix <i>X</i>.
+Diberi ${L1} + ${L2} = ${R}. Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>.	Given ${L1} + ${L2} = ${R}. Find the values of <i>x</i>, <i>y</i> and <i>z</i>.
+Persamaan matriks ${L1} + ${L2} = ${R} diberi. Hitung nilai <i>x</i>, <i>y</i> dan <i>z</i>.	The matrix equation ${L1} + ${L2} = ${R} is given. Calculate the values of <i>x</i>, <i>y</i> and <i>z</i>.
+Tentukan nilai <i>x</i>, <i>y</i> dan <i>z</i> yang memuaskan ${L1} + ${L2} = ${R}.	Determine the values of <i>x</i>, <i>y</i> and <i>z</i> that satisfy ${L1} + ${L2} = ${R}.
+Matriks <i>A</i> berperingkat ${a} dan matriks <i>B</i> berperingkat ${b}. Adakah <i>AB</i> tertakrif? Jika ya, nyatakan peringkat <i>AB</i>.	Matrix <i>A</i> has the order ${a} and matrix <i>B</i> has the order ${b}. Is <i>AB</i> defined? If yes, state the order of <i>AB</i>.
+Diberi peringkat <i>A</i> ialah ${a} dan peringkat <i>B</i> ialah ${b}. Tentukan sama ada hasil darab <i>AB</i> boleh dilakukan dan peringkatnya.	Given the order of <i>A</i> is ${a} and the order of <i>B</i> is ${b}. Determine whether the product <i>AB</i> can be performed and its order.
+Bolehkah matriks ${a} didarab dengan matriks ${b} (dalam tertib itu)? Nyatakan peringkat hasil darab jika boleh.	Can a ${a} matrix be multiplied by a ${b} matrix (in that order)? State the order of the product if possible.
+Hitung ${mxH(A)}${mxH(B, 'pk')}.	Calculate ${mxH(A)}${mxH(B, 'pk')}.
+Cari hasil darab ${mxH(A)} × ${mxH(B, 'pk')}.	Find the product ${mxH(A)} × ${mxH(B, 'pk')}.
+Diberi <i>A</i> = ${mxH(A)} dan <i>B</i> = ${mxH(B, 'pk')}. Cari <i>AB</i>.	Given <i>A</i> = ${mxH(A)} and <i>B</i> = ${mxH(B, 'pk')}. Find <i>AB</i>.
+Diberi <i>P</i> = ${mxH(A)} dan <i>Q</i> = ${mxH(B, 'pk')}. Cari <i>PQ</i>.	Given <i>P</i> = ${mxH(A)} and <i>Q</i> = ${mxH(B, 'pk')}. Find <i>PQ</i>.
+Darabkan ${mxH(A)} dengan ${mxH(B, 'pk')} (dalam tertib itu).	Multiply ${mxH(A)} by ${mxH(B, 'pk')} (in that order).
+Diberi <i>A</i> = ${mxH(A)}. Cari <i>A</i>².	Given <i>A</i> = ${mxH(A)}. Find <i>A</i>².
+Hitung <i>A</i>² bagi <i>A</i> = ${mxH(A)}.	Calculate <i>A</i>² for <i>A</i> = ${mxH(A)}.
+${N} berkata jika <i>A</i> = ${mxH(A)}, maka <i>A</i>² = ${mxH(wrong, 'rd')}. Adakah ${N} betul?	${N} says if <i>A</i> = ${mxH(A)}, then <i>A</i>² = ${mxH(wrong, 'rd')}. Is ${N} correct?
+<i>A</i>² = <i>A</i> × <i>A</i> menggunakan baris × lajur, bukan kuasa dua setiap unsur.	<i>A</i>² = <i>A</i> × <i>A</i> using row × column, not the square of each element.
+Diberi <i>A</i> = ${mxH(A)} dan <i>I</i> ialah matriks identiti 2 × 2. Cari <i>AI</i> − <i>A</i> + 2<i>I</i>.	Given <i>A</i> = ${mxH(A)} and <i>I</i> is the 2 × 2 identity matrix. Find <i>AI</i> − <i>A</i> + 2<i>I</i>.
+Jika <i>I</i> ialah matriks identiti dan <i>A</i> = ${mxH(A)}, hitung <i>IA</i> + 2<i>I</i> − <i>A</i>.	If <i>I</i> is the identity matrix and <i>A</i> = ${mxH(A)}, calculate <i>IA</i> + 2<i>I</i> − <i>A</i>.
+Permudahkan <i>AI</i> + 2<i>I</i> − <i>IA</i> dengan <i>A</i> = ${mxH(A)}.	Simplify <i>AI</i> + 2<i>I</i> − <i>IA</i> with <i>A</i> = ${mxH(A)}.
+Diberi ${mxH(A)}${mxH(B, 'pk')} = ${mxH(R, 'am')}. Cari nilai <i>h</i> dan nilai <i>k</i>.	Given ${mxH(A)}${mxH(B, 'pk')} = ${mxH(R, 'am')}. Find the value of <i>h</i> and of <i>k</i>.
+Hasil darab ${mxH(A)}${mxH(B, 'pk')} ialah ${mxH(R, 'am')}. Hitung nilai <i>h</i> dan <i>k</i>.	The product ${mxH(A)}${mxH(B, 'pk')} is ${mxH(R, 'am')}. Calculate the values of <i>h</i> and <i>k</i>.
+Cari nilai <i>h</i> dan <i>k</i> jika ${mxH(A)}${mxH(B, 'pk')} = ${mxH(R, 'am')}.	Find the values of <i>h</i> and <i>k</i> if ${mxH(A)}${mxH(B, 'pk')} = ${mxH(R, 'am')}.
+Cari penentu bagi matriks ${mxH(A)}.	Find the determinant of the matrix ${mxH(A)}.
+Hitung |<i>A</i>| jika <i>A</i> = ${mxH(A)}. Adakah <i>A</i> mempunyai songsang?	Calculate |<i>A</i>| if <i>A</i> = ${mxH(A)}. Does <i>A</i> have an inverse?
+Tentukan sama ada matriks ${mxH(A)} mempunyai matriks songsang. Beri sebab.	Determine whether the matrix ${mxH(A)} has an inverse matrix. Give a reason.
+Cari matriks songsang bagi ${mxH(A)}.	Find the inverse matrix of ${mxH(A)}.
+Diberi <i>A</i> = ${mxH(A)}. Cari <i>A</i><sup>−1</sup>.	Given <i>A</i> = ${mxH(A)}. Find <i>A</i><sup>−1</sup>.
+Tentukan songsang bagi matriks <i>M</i> = ${mxH(A)}.	Determine the inverse of the matrix <i>M</i> = ${mxH(A)}.
+Tentukan sama ada ${mxH(B, 'pu')} ialah matriks songsang bagi ${mxH(A)}.	Determine whether ${mxH(B, 'pu')} is the inverse matrix of ${mxH(A)}.
+Adakah <i>B</i> = ${mxH(B, 'pu')} songsang bagi <i>A</i> = ${mxH(A)}? Tunjukkan dengan mendarab.	Is <i>B</i> = ${mxH(B, 'pu')} the inverse of <i>A</i> = ${mxH(A)}? Show by multiplying.
+${N} berkata ${mxH(B, 'pu')} ialah songsang bagi ${mxH(A)}. Semak dakwaan ${N} dengan mencari hasil darab kedua-dua matriks.	${N} says ${mxH(B, 'pu')} is the inverse of ${mxH(A)}. Check ${N}’s claim by finding the product of both matrices.
+Tulis persamaan linear serentak ${e1} dan ${e2} dalam bentuk matriks.	Write the simultaneous linear equations ${e1} and ${e2} in the form of matrices.
+Ungkapkan ${e1}, ${e2} dalam bentuk <i>AX</i> = <i>B</i>.	Express ${e1}, ${e2} in the form <i>AX</i> = <i>B</i>.
+Persamaan ${e1} dan ${e2} diberi. Bentukkan persamaan matriks yang setara.	The equations ${e1} and ${e2} are given. Form the equivalent matrix equation.
+Dengan kaedah matriks, selesaikan persamaan linear serentak ${e1} dan ${e2}.	Using the matrix method, solve the simultaneous linear equations ${e1} and ${e2}.
+Gunakan matriks songsang untuk mencari <i>x</i> dan <i>y</i> yang memuaskan ${e1} dan ${e2}.	Use the inverse matrix to find <i>x</i> and <i>y</i> that satisfy ${e1} and ${e2}.
+Selesaikan ${e1} dan ${e2} menggunakan kaedah matriks. Seterusnya nyatakan titik persilangan kedua-dua garis itu.	Solve ${e1} and ${e2} using the matrix method. Hence, state the point of intersection of the two lines.
+${sit} Bentukkan persamaan matriks dan gunakan kaedah matriks untuk mencari jawapan.	${sit} Form a matrix equation and use the matrix method to find the answer.
+${sit} Selesaikan masalah ini menggunakan kaedah matriks.	${sit} Solve this problem using the matrix method.
+${sit} Tulis dua persamaan linear, ungkapkan dalam bentuk matriks dan selesaikan.	${sit} Write two linear equations, express them in the form of matrices and solve.
+Bilangan baris = ${m}, bilangan lajur = ${n}.	Number of rows = ${m}, number of columns = ${n}.
+Peringkat = ${m} × ${n}	Order = ${m} × ${n}
+Baris ke-${i}, lajur ke-${j}.	Row ${i}, column ${j}.
+${fmt(v)} berada pada baris ke-${i} dan lajur ke-${j}.	${fmt(v)} is in row ${i} and column ${j}.
+bilangan buah yang dijual oleh beberapa kedai	the number of fruits sold by several shops
+bilangan murid dalam beberapa kelas	the number of pupils in several classes
+bilangan pingat yang dimenangi oleh beberapa pasukan	the number of medals won by several teams
+<i>M</i> = ${mxH(M)}, peringkat ${m} × ${n}	<i>M</i> = ${mxH(M)}, order ${m} × ${n}
+Setiap baris jadual menjadi satu baris matriks; setiap lajur jadual menjadi satu lajur matriks.	Each row of the table becomes a row of the matrix; each column of the table becomes a column of the matrix.
+Peringkat = ${m} baris × ${n} lajur = ${m} × ${n}	Order = ${m} rows × ${n} columns = ${m} × ${n}
+Samakan unsur sepadan: ${p}<i>x</i>${a ? (a < 0 ? ' − ' : ' + ') + Math.abs(a) : ''} = ${fmt(p * x + a)}	Equate the corresponding elements: ${p}<i>x</i>${a ? (a < 0 ? ' − ' : ' + ') + Math.abs(a) : ''} = ${fmt(p * x + a)}
+Peringkat 2 × 2.	Order 2 × 2.
+Tambah unsur sepadan.	Add the corresponding elements.
+Tolak unsur sepadan.	Subtract the corresponding elements.
+Darab setiap unsur dengan ${fmt(k)}.	Multiply each element by ${fmt(k)}.
+Ya, <i>AB</i> berperingkat ${m} × ${p}	Yes, <i>AB</i> is of order ${m} × ${p}
+Tidak tertakrif	Not defined
+Lajur <i>A</i> = ${n} = baris <i>B</i>.	Columns of <i>A</i> = ${n} = rows of <i>B</i>.
+Lajur <i>A</i> = ${n} ≠ baris <i>B</i> = ${n2}.	Columns of <i>A</i> = ${n} ≠ rows of <i>B</i> = ${n2}.
+Peringkat <i>AB</i> = ${m} × ${p}	Order of <i>AB</i> = ${m} × ${p}
+<i>AB</i> tidak boleh dikira.	<i>AB</i> cannot be calculated.
+Selesaikan serentak: <i>h</i> = ${fmt(h)}, <i>k</i> = ${fmt(k)}	Solve simultaneously: <i>h</i> = ${fmt(h)}, <i>k</i> = ${fmt(k)}
+Semak: ${fmt(A[0][0])}(${fmt(h)}) + ${par(A[0][1])}(${fmt(k)}) = ${fmt(R2[0][0])} ✓	Check: ${fmt(A[0][0])}(${fmt(h)}) + ${par(A[0][1])}(${fmt(k)}) = ${fmt(R2[0][0])} ✓
+mempunyai songsang	has an inverse
+tiada songsang	no inverse
+${fmt(d)} ≠ 0, maka songsang wujud.	${fmt(d)} ≠ 0, hence the inverse exists.
+Penentu = 0, maka tiada songsang.	Determinant = 0, hence there is no inverse.
+Penentu = (${fmt(A[0][0])})(${fmt(A[1][1])}) − (${fmt(A[0][1])})(${fmt(A[1][0])}) = ${fmt(d)}	Determinant = (${fmt(A[0][0])})(${fmt(A[1][1])}) − (${fmt(A[0][1])})(${fmt(A[1][0])}) = ${fmt(d)}
+Tukar <i>a</i> ↔ <i>d</i>, tukar tanda <i>b</i> dan <i>c</i>: ${mxH(mxAdj(A))}	Interchange <i>a</i> ↔ <i>d</i>, change the signs of <i>b</i> and <i>c</i>: ${mxH(mxAdj(A))}
+Ya, hasil darab = <i>I</i> ${mxH([[1, 0], [0, 1]])}	Yes, the product = <i>I</i> ${mxH([[1, 0], [0, 1]])}
+Bukan, hasil darab = ${mxH(P)} ≠ <i>I</i>	No, the product = ${mxH(P)} ≠ <i>I</i>
+Hasil darab ialah matriks identiti, maka songsang.	The product is the identity matrix, hence it is the inverse.
+Hasil darab bukan matriks identiti, maka bukan songsang.	The product is not the identity matrix, hence it is not the inverse.
+Pekali <i>x</i> dan <i>y</i> → matriks <i>A</i>; pemboleh ubah → <i>X</i>; pemalar → <i>B</i>.	Coefficients of <i>x</i> and <i>y</i> → matrix <i>A</i>; variables → <i>X</i>; constants → <i>B</i>.
+Penentu = ${fmt(d)}	Determinant = ${fmt(d)}
+= ${mxH([[s.x], [s.y]])}; titik persilangan (${fmt(s.x)}, ${fmt(s.y)})	= ${mxH([[s.x], [s.y]])}; point of intersection (${fmt(s.x)}, ${fmt(s.y)})
+${vnama()} membeli ${a} buku dan ${b} pen dengan harga RM${a * x + b * y}. ${vnama()} membeli ${c} buku dan ${d} pen dengan harga RM${c * x + d * y}.	${vnama()} bought ${a} books and ${b} pens for RM${a * x + b * y}. ${vnama()} bought ${c} books and ${d} pens for RM${c * x + d * y}.
+Harga sebuah buku RM${x}, sebatang pen RM${y}	The price of a book is RM${x}, a pen is RM${y}
+harga sebuah buku (RM<i>x</i>) dan sebatang pen (RM<i>y</i>)	the price of a book (RM<i>x</i>) and a pen (RM<i>y</i>)
+Sebuah kedai menjual ${a} kek dan ${b} roti dengan jumlah RM${a * x + b * y}. Keesokan harinya, ${c} kek dan ${d} roti dijual dengan jumlah RM${c * x + d * y}.	A shop sold ${a} cakes and ${b} loaves of bread for a total of RM${a * x + b * y}. The next day, ${c} cakes and ${d} loaves of bread were sold for a total of RM${c * x + d * y}.
+Harga sebiji kek RM${x}, sebuku roti RM${y}	The price of a cake is RM${x}, a loaf of bread is RM${y}
+harga sebiji kek (RM<i>x</i>) dan sebuku roti (RM<i>y</i>)	the price of a cake (RM<i>x</i>) and a loaf of bread (RM<i>y</i>)
+Tiket ${a} dewasa dan ${b} kanak-kanak berharga RM${a * x + b * y}. Tiket ${c} dewasa dan ${d} kanak-kanak berharga RM${c * x + d * y}.	Tickets for ${a} adults and ${b} children cost RM${a * x + b * y}. Tickets for ${c} adults and ${d} children cost RM${c * x + d * y}.
+Tiket dewasa RM${x}, tiket kanak-kanak RM${y}	Adult ticket RM${x}, child ticket RM${y}
+harga tiket dewasa (RM<i>x</i>) dan kanak-kanak (RM<i>y</i>)	the price of an adult ticket (RM<i>x</i>) and a child ticket (RM<i>y</i>)
+ Cari ${what}.	 Find ${what}.
+${mxH(A)}${mxH(mxXY, 'pk')} = ${mxH(b, 'am')}; penentu = ${fmt(d)}	${mxH(A)}${mxH(mxXY, 'pk')} = ${mxH(b, 'am')}; determinant = ${fmt(d)}
+Apakah peringkat matriks ini?	What is the order of this matrix?
+Bagi matriks <i>A</i>, apakah unsur <i>a</i><sub>${i}${j}</sub>?	For matrix <i>A</i>, what is the element <i>a</i><sub>${i}${j}</sub>?
+Diberi [${p}x ${a < 0 ? '−' : '+'} ${Math.abs(a)}  5] = [${fmt(p * x + a)}  5]. Nilai x ialah	Given [${p}x ${a < 0 ? '−' : '+'} ${Math.abs(a)}  5] = [${fmt(p * x + a)}  5]. The value of x is
+Hitung A + B.	Calculate A + B.
+Hitung ${fmt(k)}A.	Calculate ${fmt(k)}A.
+Hitung A − B.	Calculate A − B.
+A berperingkat ${m} × ${n} dan B berperingkat ${n} × ${p}. Peringkat AB ialah	A is of order ${m} × ${n} and B is of order ${n} × ${p}. The order of AB is
+Hitung AB.	Calculate AB.
+Apakah unsur baris 1, lajur 1 bagi AB?	What is the element in row 1, column 1 of AB?
+Penentu matriks ini ialah	The determinant of this matrix is
+Matriks songsang bagi A ialah	The inverse matrix of A is
+penentu = 1	determinant = 1
+Selesaikan: ${s.e1.replace(/<\/?i>/g, '')}, ${s.e2.replace(/<\/?i>/g, '')}	Solve: ${s.e1.replace(/<\/?i>/g, '')}, ${s.e2.replace(/<\/?i>/g, '')}
+Peringkat & unsur	Order & elements
+Tambah, tolak, skalar	Addition, subtraction, scalar
+Pendaraban matriks	Matrix multiplication
+Penentu & songsang	Determinant & inverse
