@@ -1,0 +1,10 @@
+const B3POLY = { 3: 'segi tiga', 4: 'segi empat', 5: 'pentagon', 6: 'heksagon', 7: 'heptagon', 8: 'oktagon', 9: 'nonagon', 10: 'dekagon', 12: 'dodekagon' };	const B3POLY = { 3: 'triangular', 4: 'quadrilateral', 5: 'pentagonal', 6: 'hexagonal', 7: 'heptagonal', 8: 'octagonal', 9: 'nonagonal', 10: 'decagonal', 12: 'dodecagonal' }; const b3W = w => ({ muka: 'faces', tepi: 'edges', bucu: 'vertices' })[w] || w; const aan = s => (/^([aeio]|8|11|18)/i.test(String(s)) ? 'an ' : 'a ') + s;
+const B3CONF = { kubus: 'kuboid', kuboid: 'kubus', prisma3: 'piramid tapak segi tiga', prisma5: 'piramid tapak pentagon', prisma6: 'prisma pentagon', piramid4: 'prisma segi empat', piramid3: 'prisma segi tiga', piramid5: 'prisma pentagon', silinder: 'prisma bulatan', kon: 'piramid', sfera: 'bulatan' };	const B3CONF = { kubus: 'cuboid', kuboid: 'cube', prisma3: 'triangular-based pyramid', prisma5: 'pentagonal-based pyramid', prisma6: 'pentagonal prism', piramid4: 'quadrilateral prism', piramid3: 'triangular prism', piramid5: 'pentagonal prism', silinder: 'circular prism', kon: 'pyramid', sfera: 'circle' };
+includes('dadu')	includes('dice')
+includes('digulung')	includes('rolled')
+includes('kapsul')	includes('capsule')
+includes('roket')	includes('rocket')
+includes('aiskrim')	includes('ice cream')
+includes('lubang')	includes('hole')
+includes('dileburkan')	includes('melted')
+v.ans = vcap(n === 4 ? 'segi empat' : P);	v.ans = vcap(n === 4 ? 'segi empat' : P) + ' base';

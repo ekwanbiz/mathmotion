@@ -1,0 +1,10 @@
+nm: 'kubus'	nm: 'cube'
+nm: 'kuboid'	nm: 'cuboid'
+nm: 'silinder'	nm: 'cylinder'
+nm: 'kon'	nm: 'cone'
+nm: 'sfera'	nm: 'sphere'
+nm: 'prisma'	nm: 'prism'
+nm: 'piramid'	nm: 'pyramid'
+B3NETCL = \{ kubus: 'kuboid', kuboid: 'kubus',	B3NETCL = { kubus: 'cuboid', kuboid: 'cube',
+silinder: 'kon', kon: 'silinder' \}	silinder: 'cone', kon: 'cylinder' }
+ok \? 'Ya' : 'No'	ok ? 'Yes' : 'No'

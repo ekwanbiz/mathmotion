@@ -12,7 +12,7 @@ seterusnya berapakah hitungkan lengkapkan permudahkan kembangkan faktorkan ungka
 ketik tekan cuba lagi mula tunjuk sorok kosong baharu pertama kedua ketiga keempat kelima diberi diberikan terdapat
 mempunyai menggunakan tersebut adalah oleh kerana jika maka manakala selepas sebelum antara semua hanya juga lebih kurang
 besar kecil tinggi rendah atas bawah kiri kanan murid guru kelas buah orang kereta rumah sekolah hari minggu bulan tahun
-harga jualan untung ganjil genap sekata pedalaman peluaran bulatan lilitan tembereng sukuan paksi'''.split())
+harga jualan untung ya ganjil genap sekata pedalaman peluaran bulatan lilitan tembereng sukuan paksi'''.split())
 OK = set('min mod data graf'.split())  # sama dalam English atau kunci
 for p in sys.argv[1:]:
     s = open(p, encoding='utf-8').read()

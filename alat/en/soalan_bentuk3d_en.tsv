@@ -1,0 +1,523 @@
+Sebuah model roket terdiri daripada sebuah kon di atas sebuah silinder. Kedua-duanya berjejari ${b3n(rk.j)} cm. Tinggi silinder ialah ${rk.t} cm dan tinggi sendeng kon ialah ${rk.s} cm. Tapak silinder tertutup. Hitung luas permukaan model itu.${b3PiTx(rk.pi)}	A model rocket consists of a cone on top of a cylinder. Both have a radius of ${b3n(rk.j)} cm. The height of the cylinder is ${rk.t} cm and the slant height of the cone is ${rk.s} cm. The base of the cylinder is closed. Calculate the surface area of the model.${b3PiTx(rk.pi)}
+Sebuah bongkah kayu berbentuk kuboid berukuran ${hb.p} cm × ${hb.l} cm × ${hb.t} cm. Sebuah lubang berbentuk silinder berjejari ${b3n(hb.j)} cm ditebuk tembus dari permukaan atas hingga ke tapak. Hitung isi padu kayu yang tinggal.${b3PiTx(hb.pi)}	A cuboid block of wood measures ${hb.p} cm × ${hb.l} cm × ${hb.t} cm. A cylindrical hole with a radius of ${b3n(hb.j)} cm is drilled through from the top surface to the base. Calculate the volume of the remaining wood.${b3PiTx(hb.pi)}
+Sebuah bekas silinder berjejari 7 cm dan tinggi ${t} cm penuh dengan air. Semua air itu dituang ke dalam sebuah bekas kuboid kosong bertapak ${p} cm × ${l} cm. Berapakah kedalaman air dalam bekas kuboid itu? (Guna π = ${fr(22, 7)}.)	A cylindrical container with a radius of 7 cm and a height of ${t} cm is full of water. All the water is poured into an empty cuboid container with a base of ${p} cm × ${l} cm. What is the depth of the water in the cuboid container? (Use π = ${fr(22, 7)}.)
+Sebuah tangki air berbentuk kuboid tanpa penutup berukuran ${ct.p} m × ${ct.l} m × ${ct.t} m. Bahagian luar tangki itu (termasuk tapak) akan dicat dengan kos RM${ct.rate} bagi setiap meter persegi. Hitung kos mengecat tangki itu.	An open cuboid-shaped water tank measures ${ct.p} m × ${ct.l} m × ${ct.t} m. The outside of the tank (including the base) will be painted at a cost of RM${ct.rate} per square metre. Calculate the cost of painting the tank.
+${N} menuang air dari sebuah kotak kuboid penuh berukuran ${p} cm × ${l} cm × ${t} cm ke dalam sebuah bekas silinder kosong berjejari 7 cm. Tiada air yang tumpah. Cari tinggi air dalam bekas silinder. (Guna π = ${fr(22, 7)}.)	${N} pours water from a full cuboid box measuring ${p} cm × ${l} cm × ${t} cm into an empty cylindrical container with a radius of 7 cm. No water is spilled. Find the height of the water in the cylindrical container. (Use π = ${fr(22, 7)}.)
+Bentangan kuboid berukuran ${kb.p} cm × ${kb.l} cm × ${kb.t} cm seperti dalam rajah dipotong daripada sekeping kadbod segi empat tepat yang paling kecil. (a) Nyatakan ukuran kadbod itu. (b) Hitung luas kadbod yang terbuang.	The net of a cuboid measuring ${kb.p} cm × ${kb.l} cm × ${kb.t} cm as shown in the diagram is cut from the smallest rectangular piece of cardboard. (a) State the measurements of the cardboard. (b) Calculate the area of the cardboard wasted.
+Sebuah balang silinder (jejari 7 cm, tinggi ${t} cm) diisi penuh dengan jus. Semua jus itu dituang ke dalam sebuah bekas kuboid bertapak ${p} cm × ${l} cm. Cari kedalaman jus dalam bekas kuboid. (Guna π = ${fr(22, 7)}.)	A cylindrical jar (radius 7 cm, height ${t} cm) is filled with juice. All the juice is poured into a cuboid container with a base of ${p} cm × ${l} cm. Find the depth of the juice in the cuboid container. (Use π = ${fr(22, 7)}.)
+Sebuah akuarium kuboid berukuran ${p} cm × ${l} cm × ${t} cm penuh dengan air. Semua air itu dipindahkan ke dalam sebuah balang silinder berjejari 7 cm. Berapakah tinggi air dalam balang itu? (Guna π = ${fr(22, 7)}.)	A cuboid aquarium measuring ${p} cm × ${l} cm × ${t} cm is full of water. All the water is transferred into a cylindrical jar with a radius of 7 cm. What is the height of the water in the jar? (Use π = ${fr(22, 7)}.)
+Air yang memenuhi sebuah bekas kuboid berukuran ${p} cm × ${l} cm × ${t} cm dituang semuanya ke dalam sebuah bekas silinder kosong berjejari 7 cm. Hitung tinggi air dalam bekas silinder itu. (Guna π = ${fr(22, 7)}.)	The water that fills a cuboid container measuring ${p} cm × ${l} cm × ${t} cm is all poured into an empty cylindrical container with a radius of 7 cm. Calculate the height of the water in the cylindrical container. (Use π = ${fr(22, 7)}.)
+Sebuah aiskrim terdiri daripada sebuah kon berjejari ${b3n(ai.j)} cm dan tinggi ${ai.t} cm dengan sebuah hemisfera aiskrim berjejari sama di atasnya. Hitung isi padu aiskrim itu jika kon diisi penuh.${b3PiTx(ai.pi)}	An ice cream consists of a cone with a radius of ${b3n(ai.j)} cm and a height of ${ai.t} cm with a hemisphere of ice cream of the same radius on top. Calculate the volume of the ice cream if the cone is completely filled.${b3PiTx(ai.pi)}
+Sebuah tangki berbentuk kuboid berukuran ${tk.p} cm × ${tk.l} cm × ${tk.t} cm kosong. Air dialirkan masuk pada kadar ${tk.rate} liter seminit. Berapa minitkah masa yang diambil untuk mengisi penuh tangki itu?	An empty cuboid tank measures ${tk.p} cm × ${tk.l} cm × ${tk.t} cm. Water flows in at a rate of ${tk.rate} litres per minute. How many minutes does it take to fill the tank completely?
+Tanpa melukis, tentukan bilangan muka, tepi dan bucu bagi sebuah ${nm}. (Petunjuk: tapaknya mempunyai ${n} sisi; ${type === 'prisma' ? 'prisma mempunyai 2 tapak' : 'piramid mempunyai 1 tapak dan 1 puncak'}.)	Without drawing, determine the number of faces, edges and vertices of ${aan(nm)}. (Hint: its base has ${n} sides; ${type === 'prisma' ? 'a prism has 2 bases' : 'a pyramid has 1 base and 1 apex'}.)
+Air dalam sebuah tin silinder penuh berjejari 7 cm dan tinggi ${t} cm dipindahkan ke dalam sebuah bekas kuboid bertapak ${p} cm × ${l} cm. Hitung tinggi air dalam bekas kuboid itu. (Guna π = ${fr(22, 7)}.)	The water in a full cylindrical tin with a radius of 7 cm and a height of ${t} cm is transferred into a cuboid container with a base of ${p} cm × ${l} cm. Calculate the height of the water in the cuboid container. (Use π = ${fr(22, 7)}.)
+Sebuah penahan pintu berbentuk prisma tegak dengan keratan rentas segi tiga bersudut tegak bersisi ${a} cm, ${b} cm dan ${c} cm. Panjangnya ${L} cm. Seluruh permukaannya dicat. Hitung luas yang dicat.	A door stopper is in the shape of a right prism with a right-angled triangular cross section with sides of ${a} cm, ${b} cm and ${c} cm. Its length is ${L} cm. The whole surface is painted. Calculate the area painted.
+Sebuah sfera logam berjejari ${lb.R} cm dileburkan dan dibentuk semula menjadi beberapa biji sfera kecil yang sama saiz berjejari ${lb.r} cm. Berapakah bilangan sfera kecil yang dapat dibentuk?	A metal sphere with a radius of ${lb.R} cm is melted and recast into several identical small spheres with a radius of ${lb.r} cm. How many small spheres can be formed?
+Sebuah kapsul terdiri daripada sebuah silinder berjejari ${b3n(cp.j)} cm dan panjang ${cp.t} cm dengan sebuah hemisfera pada setiap hujungnya. Hitung luas permukaan kapsul itu.${b3PiTx(cp.pi)}	A capsule consists of a cylinder with a radius of ${b3n(cp.j)} cm and a length of ${cp.t} cm with a hemisphere at each end. Calculate the surface area of the capsule.${b3PiTx(cp.pi)}
+Rajah di bawah menunjukkan sebuah prisma dengan keratan rentas trapezium. Sisi selarinya ${a} cm dan ${b} cm, tinggi trapezium ${h} cm dan panjang prisma ${L} cm. Hitung isi padu prisma itu.	The diagram below shows a prism with a trapezium cross section. Its parallel sides are ${a} cm and ${b} cm, the height of the trapezium is ${h} cm and the length of the prism is ${L} cm. Calculate the volume of the prism.
+Sebuah piramid tapak ${g.P} dicantumkan di atas sebuah prisma ${g.P} supaya tapaknya bertindih tepat dengan tapak atas prisma itu. Hitung bilangan muka, tepi dan bucu pepejal gabungan itu.	A ${g.P}-based pyramid is joined on top of a ${g.P} prism so that its base fits exactly on the top base of the prism. Calculate the number of faces, edges and vertices of the combined solid.
+Sebuah kapsul terdiri daripada sebuah silinder berjejari ${b3n(cp.j)} cm dan panjang ${cp.t} cm dengan sebuah hemisfera pada setiap hujungnya. Hitung isi padu kapsul itu.${b3PiTx(cp.pi)}	A capsule consists of a cylinder with a radius of ${b3n(cp.j)} cm and a length of ${cp.t} cm with a hemisphere at each end. Calculate the volume of the capsule.${b3PiTx(cp.pi)}
+Sebatang coklat berbentuk prisma tegak dengan keratan rentas segi tiga bersudut tegak bertapak ${b} cm dan bertinggi ${h} cm. Panjangnya ${L} cm. Hitung isi padu coklat itu.	A chocolate bar is in the shape of a right prism with a right-angled triangular cross section with a base of ${b} cm and a height of ${h} cm. Its length is ${L} cm. Calculate the volume of the chocolate.
+Sebatang kayu berbentuk prisma mempunyai keratan rentas trapezium dengan sisi selari ${a} cm dan ${b} cm serta tinggi ${h} cm. Panjang kayu itu ${L} cm. Cari isi padunya.	A piece of wood in the shape of a prism has a trapezium cross section with parallel sides of ${a} cm and ${b} cm and a height of ${h} cm. The length of the wood is ${L} cm. Find its volume.
+Sebuah model piramid bertapak segi empat sama bersisi ${s} cm. Tinggi sendeng setiap muka segi tiganya ${h} cm. Seluruh permukaan model itu dicat. Hitung luas yang dicat.	A model pyramid has a square base with sides of ${s} cm. The slant height of each triangular face is ${h} cm. The whole surface of the model is painted. Calculate the area painted.
+Bentangan sebuah silinder berjejari ${b3n(j)} cm terdiri daripada 2 bulatan dan sebuah segi empat tepat selebar ${t} cm. Cari panjang segi empat tepat itu.${b3PiTx(pi)}	The net of a cylinder with a radius of ${b3n(j)} cm consists of 2 circles and a rectangle ${t} cm wide. Find the length of the rectangle.${b3PiTx(pi)}
+Bentangan sebuah kon terdiri daripada sebuah sektor dan sebuah bulatan. Jejari tapak kon ialah ${kn.j} cm dan tinggi sendengnya ${kn.s} cm. Hitung sudut sektor itu.	The net of a cone consists of a sector and a circle. The radius of the base of the cone is ${kn.j} cm and its slant height is ${kn.s} cm. Calculate the angle of the sector.
+Rajah di bawah menunjukkan bentangan sebuah silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm. Hitung panjang segi empat tepat dalam bentangan itu.${b3PiTx(pi)}	The diagram below shows the net of a cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm. Calculate the length of the rectangle in the net.${b3PiTx(pi)}
+Sebuah tin silinder berjejari ${b3n(j)} cm. Label kertas segi empat tepat dibalut tepat sekali di sekeliling tin itu. Berapakah panjang label itu?${b3PiTx(pi)}	A cylindrical tin has a radius of ${b3n(j)} cm. A rectangular paper label is wrapped exactly once around the tin. What is the length of the label?${b3PiTx(pi)}
+Sekeping kertas segi empat tepat sepanjang ${b3n(L)} cm digulung tepat menjadi permukaan melengkung sebuah silinder. Hitung jejari silinder itu.${b3PiTx(pi)}	A rectangular piece of paper ${b3n(L)} cm long is rolled exactly into the curved surface of a cylinder. Calculate the radius of the cylinder.${b3PiTx(pi)}
+Sebuah kotak kasut berbentuk kuboid berukuran ${p} cm × ${l} cm × ${t} cm. Hitung luas kadbod yang diperlukan untuk membuat kotak itu (termasuk penutup).	A cuboid shoe box measures ${p} cm × ${l} cm × ${t} cm. Calculate the area of cardboard needed to make the box (including the cover).
+Sebuah tin susu tertutup berbentuk silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm. Hitung luas kepingan logam yang digunakan untuk membuat tin itu.	A closed milk tin is in the shape of a cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm. Calculate the area of the metal sheet used to make the tin.
+Sebuah sektor bulatan berjejari ${kn.s} cm dengan sudut ${kn.th}° digulung menjadi permukaan melengkung sebuah kon. Hitung jejari tapak kon itu.	A sector of a circle with a radius of ${kn.s} cm and an angle of ${kn.th}° is rolled into the curved surface of a cone. Calculate the radius of the base of the cone.
+Sebuah tong air berbentuk silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm. Berapakah kapasiti tong itu dalam liter? (Guna π = ${fr(22, 7)}.)	A cylindrical water barrel has a radius of ${b3n(j)} cm and a height of ${t} cm. What is the capacity of the barrel in litres? (Use π = ${fr(22, 7)}.)
+Sebuah bongkah kayu berbentuk kon berjejari ${b3n(j)} cm dan tinggi sendeng ${s} cm. Seluruh permukaannya divarnis. Hitung luas yang divarnis.	A block of wood in the shape of a cone has a radius of ${b3n(j)} cm and a slant height of ${s} cm. The whole surface is varnished. Calculate the area varnished.
+Sebuah kotak hadiah berbentuk kubus bersisi ${s} cm. Berapakah luas minimum kertas pembalut yang diperlukan untuk membalut seluruh kotak itu?	A gift box is in the shape of a cube with sides of ${s} cm. What is the minimum area of wrapping paper needed to wrap the whole box?
+${N} memotong bentangan di bawah daripada sekeping kadbod. Bolehkah ${N} melipatnya menjadi sebuah kotak berbentuk kubus yang tertutup?	${N} cut the net below from a piece of cardboard. Can ${N} fold it into a closed cube-shaped box?
+Rajah di bawah menunjukkan bentangan sebuah dadu. Jumlah nombor pada setiap pasang muka yang bertentangan ialah 7. Cari nilai x dan y.	The diagram below shows the net of a dice. The total of the numbers on each pair of opposite faces is 7. Find the values of x and y.
+Berapa liter air diperlukan untuk memenuhkan sebuah bekas silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm? (Guna π = ${fr(22, 7)}.)	How many litres of water are needed to fill a cylindrical container with a radius of ${b3n(j)} cm and a height of ${t} cm? (Use π = ${fr(22, 7)}.)
+Label sebuah tin silinder sepanjang ${b3n(L)} cm membalut tepat sekali di sekeliling tin itu. Berapakah jejari tin itu?${b3PiTx(pi)}	A label ${b3n(L)} cm long wraps exactly once around a cylindrical tin. What is the radius of the tin?${b3PiTx(pi)}
+Sebuah kotak berbentuk ${desc.replace('sebuah ', '')} hendak dibuat daripada kadbod. Lukis bentangan kotak itu pada grid di bawah.	A box in the shape of ${desc} is to be made from cardboard. Draw the net of the box on the grid below.
+Lengkapkan: Panjang segi empat tepat dalam bentangan silinder berjejari ${b3n(j)} cm = 2πj = 2 × ${fr(22, 7)} × ${b3n(j)} = ___ cm	Complete: The length of the rectangle in the net of a cylinder with a radius of ${b3n(j)} cm = 2πr = 2 × ${fr(22, 7)} × ${b3n(j)} = ___ cm
+Dua piramid tapak ${d.P} yang serupa dicantumkan tapak dengan tapak. Hitung bilangan muka, tepi dan bucu pepejal yang terbentuk.	Two identical ${d.P}-based pyramids are joined base to base. Calculate the number of faces, edges and vertices of the solid formed.
+sebuah prisma tegak dengan keratan rentas segi tiga bersudut tegak bertapak ${b} cm dan bertinggi ${h} cm, serta panjang ${L} cm	a right prism with a right-angled triangular cross section with a base of ${b} cm and a height of ${h} cm, and a length of ${L} cm
+Sebuah kolam ikan berbentuk kuboid berukuran ${p} m × ${l} m × ${t} m. Berapa liter air diperlukan untuk memenuhkan kolam itu?	A cuboid fish pond measures ${p} m × ${l} m × ${t} m. How many litres of water are needed to fill the pond?
+sebuah prisma tegak dengan keratan rentas segi tiga bersudut tegak bersisi ${a} cm, ${b} cm dan ${c} cm, serta panjang ${L} cm	a right prism with a right-angled triangular cross section with sides of ${a} cm, ${b} cm and ${c} cm, and a length of ${L} cm
+Prisma ${g.P}: ${g.n + 2} muka, ${3 * g.n} tepi, ${2 * g.n} bucu. Piramid: ${g.n + 1} muka, ${2 * g.n} tepi, ${g.n + 1} bucu.	${vcap(g.P)} prism: ${g.n + 2} faces, ${3 * g.n} edges, ${2 * g.n} vertices. Pyramid: ${g.n + 1} faces, ${2 * g.n} edges, ${g.n + 1} vertices.
+${N} berkata muka ${claim} bertentangan dengan muka ${X} apabila bentangan di bawah dilipat menjadi kubus. Adakah ${N} betul?	${N} says the face ${claim} is opposite the face ${X} when the net below is folded into a cube. Is ${N} correct?
+Sebatang coklat berbentuk prisma dipotong selari dengan tapaknya. Setiap keratan berbentuk ${P}. Namakan bentuk coklat itu.	A chocolate bar in the shape of a prism is cut parallel to its base. Each cut is ${P}. Name the shape of the chocolate bar.
+Panjang segi empat tepat dalam bentangan sebuah silinder ialah ${b3n(L)} cm. Cari jejari tapak silinder itu.${b3PiTx(pi)}	The length of the rectangle in the net of a cylinder is ${b3n(L)} cm. Find the radius of the base of the cylinder.${b3PiTx(pi)}
+Hitung isi padu, dalam liter, sebuah tangki silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm. (Guna π = ${fr(22, 7)}.)	Calculate the volume, in litres, of a cylindrical tank with a radius of ${b3n(j)} cm and a height of ${t} cm. (Use π = ${fr(22, 7)}.)
+${N} mengira isi padu prisma dalam rajah di bawah sebagai (${a} + ${b}) × ${h} × ${L} = ${wrong} cm³. Adakah ${N} betul?	${N} calculated the volume of the prism in the diagram below as (${a} + ${b}) × ${h} × ${L} = ${wrong} cm³. Is ${N} correct?
+Bagi sebuah ${nm}, sahkan rumus Euler F + V − E = 2, dengan F = bilangan muka, V = bilangan bucu dan E = bilangan tepi.	For ${aan(nm)}, verify Euler's formula F + V − E = 2, where F = number of faces, V = number of vertices and E = number of edges.
+Sebuah kolam renang kecil berbentuk kuboid berukuran ${p} m × ${l} m × ${t} m. Nyatakan isi padu kolam itu dalam liter.	A small cuboid swimming pool measures ${p} m × ${l} m × ${t} m. State the volume of the pool in litres.
+${N} memotong bentangan kuboid di bawah. Jalur empat segi empat tepat yang bersambung panjangnya ${tot} cm. Hitung x.	${N} cut out the net of the cuboid below. The strip of four joined rectangles is ${tot} cm long. Calculate x.
+Sebuah bekas berbentuk kon berjejari ${b3n(j)} cm dan tinggi ${t} cm diisi penuh dengan air. Hitung isi padu air itu.	A cone-shaped container with a radius of ${b3n(j)} cm and a height of ${t} cm is filled with water. Calculate the volume of the water.
+Lebar kadbod = ${kb.l} + ${kb.p} + ${kb.l} + ${kb.p} = ${kb.W} cm; tinggi = ${kb.l} + ${kb.t} + ${kb.l} = ${kb.H} cm	Width of cardboard = ${kb.l} + ${kb.p} + ${kb.l} + ${kb.p} = ${kb.W} cm; height = ${kb.l} + ${kb.t} + ${kb.l} = ${kb.H} cm
+Sebatang kayu berbentuk prisma mempunyai luas keratan rentas ${A} cm² dan panjang ${L} cm. Hitung isi padu kayu itu.	A piece of wood in the shape of a prism has a cross-sectional area of ${A} cm² and a length of ${L} cm. Calculate the volume of the wood.
+Sebuah polihedron mempunyai ${V} bucu dan ${E} tepi. Guna rumus Euler F + V − E = 2 untuk mencari bilangan mukanya.	A polyhedron has ${V} vertices and ${E} edges. Use Euler's formula F + V − E = 2 to find its number of faces.
+Bentangan itu terdiri daripada 1 segi empat sama dan 4 segi tiga, maka ia membentuk piramid tapak segi empat sama.	The net consists of 1 square and 4 triangles, so it forms a square-based pyramid.
+sebuah piramid tegak bertapak segi empat sama bersisi ${s} cm dengan tinggi sendeng setiap muka segi tiga ${h} cm	a right pyramid with a square base of sides ${s} cm and a slant height of each triangular face of ${h} cm
+Sebuah model piramid kaca bertapak segi empat sama bersisi ${s} cm dan tinggi ${H} cm. Hitung isi padu model itu.	A glass model pyramid has a square base with sides of ${s} cm and a height of ${H} cm. Calculate the volume of the model.
+Sebuah polihedron mempunyai ${F} muka dan ${E} tepi. Dengan rumus Euler F + V − E = 2, hitung bilangan bucunya.	A polyhedron has ${F} faces and ${E} edges. Using Euler's formula F + V − E = 2, calculate its number of vertices.
+Tinggi sendeng muka segi tiga = ${rt(`${H}² + ${hb}²`)} = ${rt(H * H + hb * hb)} = ${hs} cm (teorem Pythagoras)	Slant height of the triangular face = ${rt(`${H}² + ${hb}²`)} = ${rt(H * H + hb * hb)} = ${hs} cm (Pythagoras theorem)
+Sebuah bongkah kayu berbentuk kuboid berukuran ${p} cm × ${l} cm × ${t} cm. Hitung isi padu bongkah kayu itu.	A block of wood in the shape of a cuboid measures ${p} cm × ${l} cm × ${t} cm. Calculate the volume of the block of wood.
+Rajah di bawah menunjukkan sebuah prisma. Muka berlorek ialah keratan rentas seragamnya. Namakan prisma itu.	The diagram below shows a prism. The shaded face is its uniform cross section. Name the prism.
+Sebuah hemisfera pepejal mempunyai jejari ${b3n(hm.j)} cm. Hitung jumlah luas permukaannya.${b3PiTx(hm.pi)}	A solid hemisphere has a radius of ${b3n(hm.j)} cm. Calculate its total surface area.${b3PiTx(hm.pi)}
+Rajah di bawah menunjukkan sebuah bentangan. Namakan pepejal yang terbentuk apabila bentangan itu dilipat.	The diagram below shows a net. Name the solid formed when the net is folded.
+Apabila bentangan kubus di bawah dilipat, muka ${X} menjadi tapak. Muka manakah yang menjadi penutup atas?	When the cube net below is folded, the face ${X} becomes the base. Which face becomes the top cover?
+Silinder berjejari ${b3n(j)} cm. Berapakah panjang segi empat tepat dalam bentangannya? (π = ${fr(22, 7)})	A cylinder has a radius of ${b3n(j)} cm. What is the length of the rectangle in its net? (π = ${fr(22, 7)})
+Rajah di bawah menunjukkan bentangan sebuah kuboid. Panjang jalur mengufuk ialah ${tot} cm. Cari nilai x.	The diagram below shows the net of a cuboid. The length of the horizontal strip is ${tot} cm. Find the value of x.
+Sebuah tin minuman berbentuk silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm. Hitung isi padu tin itu.	A drink can in the shape of a cylinder has a radius of ${b3n(j)} cm and a height of ${t} cm. Calculate the volume of the can.
+Kira bilangan ${what} pepejal dalam rajah di bawah. (Garis putus-putus mewakili tepi yang tersembunyi.)	Count the number of ${b3W(what)} of the solid in the diagram below. (The dashed lines represent hidden edges.)
+${N} melukis rajah di bawah sebagai bentangan sebuah ${nm}. Adakah bentangan itu boleh membentuk ${nm}?	${N} drew the diagram below as the net of ${aan(nm)}. Can the net form ${aan(nm)}?
+Lukis 4 segi empat tepat bersambung dalam satu baris (lebar ${l}, ${p}, ${l}, ${p}) dengan tinggi ${t}.	Draw 4 joined rectangles in a row (widths ${l}, ${p}, ${l}, ${p}) with a height of ${t}.
+Bentangan itu terdiri daripada 2 segi tiga dan 3 segi empat tepat, maka ia membentuk prisma segi tiga.	The net consists of 2 triangles and 3 rectangles, so it forms a triangular prism.
+Satu segi tiga berada pada hujung atas dan satu lagi pada hujung bawah, jadi kedua-dua tapak tertutup.	One triangle is at the top end and the other at the bottom end, so both bases are closed.
+Berapakah bilangan <b>${what}</b> sebuah ${pr ? `prisma ${B3POLY[n]}` : `piramid tapak ${B3POLY[n]}`}?	How many <b>${b3W(what)}</b> does ${pr ? `${aan(B3POLY[n])} prism` : `${aan(B3POLY[n])}-based pyramid`} have?
+Sebuah prisma mempunyai ${e.E} tepi. (a) Namakan prisma itu. (b) Berapakah bilangan muka dan bucunya?	A prism has ${e.E} edges. (a) Name the prism. (b) How many faces and vertices does it have?
+Setiap piramid: ${d.n} muka sisi, ${d.n} tepi tapak, ${d.n} tepi sisi, ${d.n} bucu tapak + 1 puncak.	Each pyramid: ${d.n} side faces, ${d.n} base edges, ${d.n} side edges, ${d.n} base vertices + 1 apex.
+Sebuah bekas berbentuk kubus bersisi ${s} cm diisi penuh dengan pasir. Berapakah isi padu pasir itu?	A container in the shape of a cube with sides of ${s} cm is filled with sand. What is the volume of the sand?
+Dua tapak yang bercantum hilang (bukan lagi muka luar): muka = ${g.n + 2} + ${g.n + 1} − 2 = ${g.F}	The two joined bases disappear (no longer outer faces): faces = ${g.n + 2} + ${g.n + 1} − 2 = ${g.F}
+${vcap(desc)} digunakan sebagai ${use}. Berapakah luas bahan yang diperlukan untuk membuatnya?${pt}	${vcap(desc)} is used as ${use}. What is the area of material needed to make it?${pt}
+Sebuah bekas berbentuk ${nm}${given} boleh diisi penuh dengan ${V} cm³ air. Berapakah ${what}?${pt}	A container in the shape of ${aan(nm)}${given} can be filled completely with ${V} cm³ of water. What is the ${what}?${pt}
+Setiap muka kuboid mempunyai pasangan yang sama saiz; jumlah luas tiga muka mesti didarab dengan 2.	Each face of a cuboid has a pair of the same size; the total area of three faces must be multiplied by 2.
+Sfera berjejari ${R} cm dileburkan menjadi sfera kecil berjejari ${rr} cm. Berapa biji sfera kecil?	A sphere with a radius of ${R} cm is melted into small spheres with a radius of ${rr} cm. How many small spheres?
+${N} mengira bilangan ${what} ${nm} dalam rajah di bawah dan mendapat ${claim}. Adakah ${N} betul?	${N} counted the number of ${b3W(what)} of the ${nm} in the diagram below and got ${claim}. Is ${N} correct?
+Sekeping kadbod dipotong mengikut bentangan di bawah lalu dilipat. Apakah bentuk 3D yang terhasil?	A piece of cardboard is cut according to the net below and folded. What 3D shape is formed?
+Lukis segi empat tepat ${p} × ${l} di atas dan di bawah segi empat tepat ${p} × ${t} yang pertama.	Draw a ${p} × ${l} rectangle above and below the first ${p} × ${t} rectangle.
+Bentangan di bawah dilipat menjadi sebuah kubus. Muka manakah yang bertentangan dengan muka ${X}?	The net below is folded into a cube. Which face is opposite the face ${X}?
+${N} membina sebuah ${nm}${given} daripada ${A} cm² kadbod tanpa lebihan. Berapakah ${what}?${pt}	${N} builds ${aan(nm)}${given} from ${A} cm² of cardboard without any excess. What is the ${what}?${pt}
+Bentangan itu terdiri daripada 6 segi empat tepat (3 pasang yang sama), maka ia membentuk kuboid.	The net consists of 6 rectangles (3 equal pairs), so it forms a cuboid.
+Isi padu silinder berjejari ${b3n(j)} cm ialah ${b3n(V)} cm³. Tinggi silinder? (π = ${fr(22, 7)})	The volume of a cylinder with a radius of ${b3n(j)} cm is ${b3n(V)} cm³. Height of the cylinder? (π = ${fr(22, 7)})
+Enam segi empat sama disusun seperti rajah di bawah. Bolehkah susunan ini dilipat menjadi kubus?	Six squares are arranged as shown in the diagram below. Can this arrangement be folded into a cube?
+Bilangan = (${fr(4, 3)} π × ${lb.R}³) ÷ (${fr(4, 3)} π × ${lb.r}³) = ${lb.R ** 3} ÷ ${lb.r ** 3}	Number = (${fr(4, 3)} π × ${lb.R}³) ÷ (${fr(4, 3)} π × ${lb.r}³) = ${lb.R ** 3} ÷ ${lb.r ** 3}
+Sebiji bebola coklat berbentuk sfera berjejari ${b3n(j)} cm. Hitung isi padu bebola coklat itu.	A chocolate ball in the shape of a sphere has a radius of ${b3n(j)} cm. Calculate the volume of the chocolate ball.
+Muka yang bersebelahan dengan ${X} menjadi muka sisi: ${b3Dan(adj.map(j => labs[j]).sort())}.	The faces adjacent to ${X} become the side faces: ${b3Dan(adj.map(j => labs[j]).sort())}.
+Bentangan itu terdiri daripada 1 segi empat tepat dan 2 bulatan, maka ia membentuk silinder.	The net consists of 1 rectangle and 2 circles, so it forms a cylinder.
+Apabila digulung, kedua-dua bulatan menutup hujung yang sama, manakala hujung bawah terbuka.	When rolled, both circles cover the same end, while the bottom end is open.
+Setiap sisi segi empat sama mempunyai satu segi tiga, dan semua segi tiga bertemu di puncak.	Each side of the square has a triangle, and all the triangles meet at the apex.
+Kon berjejari ${j} cm dan tinggi sendeng ${s} cm. Berapakah sudut sektor dalam bentangannya?	A cone has a radius of ${j} cm and a slant height of ${s} cm. What is the angle of the sector in its net?
+Muka ${claim} bersebelahan dengan muka ${X} (berkongsi satu tepi), jadi tidak bertentangan.	The face ${claim} is adjacent to the face ${X} (they share an edge), so they are not opposite.
+Keenam-enam muka kubus lengkap tanpa pertindihan, maka bentangan ini boleh membentuk kubus.	All six faces of the cube are complete without overlapping, so this net can form a cube.
+Bentangan itu terdiri daripada 6 segi empat sama yang sama saiz, maka ia membentuk kubus.	The net consists of 6 equal squares, so it forms a cube.
+Hujung yang satu lagi terbuka, maka bentangan ini tidak boleh membentuk prisma segi tiga.	The other end is open, so this net cannot form a triangular prism.
+Luas permukaan sebuah sfera ialah ${b3n(A)} cm². Berapakah jejarinya? (π = ${fr(22, 7)})	The surface area of a sphere is ${b3n(A)} cm². What is its radius? (π = ${fr(22, 7)})
+Saya mempunyai ${V} bucu, ${E} tepi dan ${F} muka. Semua muka saya rata. Siapakah saya?	I have ${V} vertices, ${E} edges and ${F} faces. All my faces are flat. What am I?
+1 permukaan melengkung sahaja dan setiap titik pada permukaannya sama jarak dari pusat	only 1 curved surface and every point on its surface is equidistant from the centre
+Diberi jumlah luas permukaan sebuah ${nm}${given} ialah ${A} cm². Hitung ${what}.${pt}	Given the total surface area of ${aan(nm)}${given} is ${A} cm². Calculate the ${what}.${pt}
+Hitung kapasiti, dalam liter, sebuah tangki kuboid berukuran ${p} m × ${l} m × ${t} m.	Calculate the capacity, in litres, of a cuboid tank measuring ${p} m × ${l} m × ${t} m.
+Bentangan itu terdiri daripada 4 segi tiga, maka ia membentuk piramid tapak segi tiga.	The net consists of 4 triangles, so it forms a triangular-based pyramid.
+sebuah piramid tegak bertapak segi empat sama bersisi ${s} cm dan tinggi tegak ${H} cm	a right pyramid with a square base of sides ${s} cm and a vertical height of ${H} cm
+Luas bentangan = 2(${kb.p}×${kb.l} + ${kb.p}×${kb.t} + ${kb.l}×${kb.t}) = ${kb.A} cm²	Area of net = 2(${kb.p}×${kb.l} + ${kb.p}×${kb.t} + ${kb.l}×${kb.t}) = ${kb.A} cm²
+Bentangan itu terdiri daripada 1 sektor bulatan dan 1 bulatan, maka ia membentuk kon.	The net consists of 1 sector of a circle and 1 circle, so it forms a cone.
+Sebuah ${type} mempunyai ${F} muka, ${E} tepi dan ${V} bucu. Apakah bentuk tapaknya?	A ${type === 'prisma' ? 'prism' : 'pyramid'} has ${F} faces, ${E} edges and ${V} vertices. What is the shape of its base?
+Silinder tertutup: j = ${b3n(j)} cm, t = ${t} cm. Luas permukaan? (π = ${fr(22, 7)})	Closed cylinder: r = ${b3n(j)} cm, h = ${t} cm. Surface area? (π = ${fr(22, 7)})
+Piramid tapak segi empat sama bersisi ${s} cm, tinggi tegak ${H} cm. Luas permukaan?	A square-based pyramid with sides of ${s} cm and a vertical height of ${H} cm. Surface area?
+Jumlah bilangan muka, tepi dan bucu sebuah prisma ialah ${s.S}. Namakan prisma itu.	The total number of faces, edges and vertices of a prism is ${s.S}. Name the prism.
+Luas = luas permukaan melengkung silinder + 2 × luas permukaan melengkung hemisfera	Area = curved surface area of cylinder + 2 × curved surface area of hemisphere
+Dalam rajah, kedua-dua segi tiga berada pada hujung yang sama, jadi akan bertindih.	In the diagram, both triangles are at the same end, so they will overlap.
+Luas 3 muka segi empat tepat = (${a} + ${b} + ${c}) × ${L} = ${(a + b + c) * L} cm²	Area of 3 rectangular faces = (${a} + ${b} + ${c}) × ${L} = ${(a + b + c) * L} cm²
+Sebiji bola berbentuk sfera berjejari ${b3n(j)} cm. Hitung luas permukaan bola itu.	A ball in the shape of a sphere has a radius of ${b3n(j)} cm. Calculate the surface area of the ball.
+${N} berkata bentuk 3D dalam rajah di bawah ialah ${B3CONF[k]}. Adakah ${N} betul?	${N} says the 3D shape in the diagram below is a ${B3CONF[k]}. Is ${N} correct?
+${N} mengira luas permukaan ${desc} dan mendapat ${wrong}. Adakah ${N} betul?${pt}	${N} calculated the surface area of ${desc} and got ${wrong}. Is ${N} correct?${pt}
+Berdasarkan ukuran pada rajah di bawah, cari jumlah luas permukaan ${nm} itu.${pt}	Based on the measurements in the diagram below, find the total surface area of the ${nm}.${pt}
+Rajah di bawah menunjukkan sebuah ${nm} pepejal. Berapakah luas permukaannya?${pt}	The diagram below shows a solid ${nm}. What is its surface area?${pt}
+Muka yang tinggal, ${Y}, menjadi penutup atas, maka ${Y} bertentangan dengan ${X}.	The remaining face, ${Y}, becomes the top cover, so ${Y} is opposite ${X}.
+Sebuah pepejal mempunyai ${F} muka, ${E} tepi dan ${V} bucu. Namakan pepejal itu.	A solid has ${F} faces, ${E} edges and ${V} vertices. Name the solid.
+${vcap(obj)} mengandungi ${v} ${from} air. Nyatakan isi padu air itu dalam ${to}.	${vcap(obj)} contains ${v} ${from} of water. State the volume of the water in ${to}.
+Isi padu lubang = πj²t = ${hb.pi.t} × ${b3n(hb.j)}² × ${hb.t} = ${b3x(hb.v2)} cm³	Volume of hole = πr²h = ${hb.pi.t} × ${b3n(hb.j)}² × ${hb.t} = ${b3x(hb.v2)} cm³
+sebuah kotak berbentuk kuboid tanpa penutup berukuran ${p} cm × ${l} cm × ${t} cm	an open cuboid box measuring ${p} cm × ${l} cm × ${t} cm
+Kon: j = ${b3n(j)} cm, tinggi sendeng ${s} cm. Luas permukaan? (π = ${fr(22, 7)})	Cone: r = ${b3n(j)} cm, slant height ${s} cm. Surface area? (π = ${fr(22, 7)})
+Tapak mempunyai ${n} sisi kerana tepi = 2 × ${n} = ${E}, bucu = ${n} + 1 = ${V}.	The base has ${n} sides because edges = 2 × ${n} = ${E}, vertices = ${n} + 1 = ${V}.
+sebuah piramid tegak bertapak segi empat sama bersisi ${s} cm dan tinggi ${H} cm	a right pyramid with a square base of sides ${s} cm and a height of ${H} cm
+1 tapak segi empat sama dan 4 muka sisi segi tiga yang bertemu pada satu puncak	1 square base and 4 triangular side faces that meet at an apex
+Lukis bentangan bagi ${desc} pada grid segi empat sama bersisi 1 unit di bawah.	Draw the net of ${desc} on the 1-unit square grid below.
+Luas = tapak bulatan + permukaan melengkung silinder + permukaan melengkung kon	Area = circular base + curved surface of cylinder + curved surface of cone
+${N} terlupa ${fr(1, 2)} dalam rumus luas trapezium, ${fr(1, 2)} × (a + b) × t.	${N} forgot the ${fr(1, 2)} in the formula for the area of a trapezium, ${fr(1, 2)} × (a + b) × h.
+Bilangan bucu genap (${V}) dan tepi = 3 × ${n}: ciri prisma bertapak ${n} sisi.	The number of vertices is even (${V}) and edges = 3 × ${n}: a property of a prism with an ${n}-sided base.
+Sekurang-kurangnya dua segi empat sama bertindih pada kedudukan muka yang sama.	At least two squares overlap at the same face position.
+Kuboid mempunyai 2 muka ${p} × ${l}, 2 muka ${p} × ${t} dan 2 muka ${l} × ${t}.	A cuboid has 2 faces of ${p} × ${l}, 2 faces of ${p} × ${t} and 2 faces of ${l} × ${t}.
+2 tapak segi tiga yang selari dan sama saiz serta 3 muka sisi segi empat tepat	2 parallel and equal triangular bases and 3 rectangular side faces
+Tapak sebuah ${type} berbentuk ${P}. Nyatakan bilangan muka, tepi dan bucunya.	The base of a ${type === 'prisma' ? 'prism' : 'pyramid'} is ${P}. State its number of faces, edges and vertices.
+Sebuah ${nm}${given} mempunyai luas permukaan ${A} cm². Tentukan ${what}.${pt}	${vcap(aan(nm))}${given} has a surface area of ${A} cm². Determine the ${what}.${pt}
+Rajah di bawah menunjukkan ${desc}. Berapakah luas permukaan pepejal itu?${pt}	The diagram below shows ${desc}. What is the surface area of the solid?${pt}
+Semak: muka = ${n} + 2 = ${F}, tepi = 3 × ${n} = ${E}, bucu = 2 × ${n} = ${V}.	Check: faces = ${n} + 2 = ${F}, edges = 3 × ${n} = ${E}, vertices = 2 × ${n} = ${V}.
+2 tapak pentagon yang selari dan sama saiz serta 5 muka sisi segi empat tepat	2 parallel and equal pentagonal bases and 5 rectangular side faces
+2 tapak heksagon yang selari dan sama saiz serta 6 muka sisi segi empat tepat	2 parallel and equal hexagonal bases and 6 rectangular side faces
+Muka sisi piramid bertemu pada puncak, maka setiap muka sisi ialah segi tiga.	The side faces of a pyramid meet at the apex, so each side face is a triangle.
+Maka satu muka kubus akan terbuka; bentangan ini tidak boleh membentuk kubus.	So one face of the cube will be open; this net cannot form a cube.
+N hanya mengira permukaan melengkung πjs. Luas tapak πj² juga perlu ditambah.	N only counted the curved surface πrs. The base area πr² must also be added.
+sebuah bekas silinder tanpa penutup berjejari ${b3n(j)} cm dan tinggi ${t} cm	an open cylindrical container with a radius of ${b3n(j)} cm and a height of ${t} cm
+6 muka segi empat tepat (tidak semuanya segi empat sama), 12 tepi dan 8 bucu	6 rectangular faces (not all of them squares), 12 edges and 8 vertices
+Muka: tapak tersembunyi, tinggal ${d.n} + ${d.n} = ${2 * d.n} muka segi tiga	Faces: the bases are hidden, leaving ${d.n} + ${d.n} = ${2 * d.n} triangular faces
+Pada grid di bawah, lukis satu bentangan yang boleh dilipat menjadi ${desc}.	On the grid below, draw a net that can be folded into ${desc}.
+${N} mengira isi padu ${desc} dan mendapat ${wrong}. Adakah ${N} betul?${pt}	${N} calculated the volume of ${desc} and got ${wrong}. Is ${N} correct?${pt}
+Rajah di bawah menunjukkan sebuah model pepejal. Kenal pasti bentuk 3D itu.	The diagram below shows a solid model. Identify the 3D shape.
+Tepi: ${d.n} tepi tapak (dikongsi) + ${d.n} + ${d.n} tepi sisi = ${3 * d.n}	Edges: ${d.n} base edges (shared) + ${d.n} + ${d.n} side edges = ${3 * d.n}
+Piramid tapak segi empat sama memerlukan 1 segi empat sama dan 4 segi tiga.	A square-based pyramid needs 1 square and 4 triangles.
+Lukis satu segi empat sama di atas dan satu di bawah segi empat sama kedua.	Draw one square above and one below the second square.
+Silinder mempunyai permukaan melengkung; prisma hanya mempunyai muka rata.	A cylinder has a curved surface; a prism has only flat faces.
+Muka x bertentangan dengan muka ${dc.ox}, maka x = 7 − ${dc.ox} = ${dc.x}.	The face x is opposite the face ${dc.ox}, so x = 7 − ${dc.ox} = ${dc.x}.
+Muka y bertentangan dengan muka ${dc.oy}, maka y = 7 − ${dc.oy} = ${dc.y}.	The face y is opposite the face ${dc.oy}, so y = 7 − ${dc.oy} = ${dc.y}.
+Prisma segi tiga memerlukan 2 segi tiga pada dua hujung yang bertentangan.	A triangular prism needs 2 triangles at two opposite ends.
+Tinggi sendeng s = ${rt(`${j}² + ${t}²`)} = ${rt(j * j + t * t)} = ${s} cm	Slant height s = ${rt(`${j}² + ${t}²`)} = ${rt(j * j + t * t)} = ${s} cm
+Bentuk ini mempunyai keratan rentas segi tiga yang seragam, bukan puncak.	This shape has a uniform triangular cross section, not an apex.
+Cari jumlah luas permukaan ${desc}. Ingat: bahagian atasnya terbuka.${pt}	Find the total surface area of ${desc}. Remember: the top is open.${pt}
+Isi padu sebuah kubus ialah ${kv.V} cm³. Hitung luas permukaan kubus itu.	The volume of a cube is ${kv.V} cm³. Calculate the surface area of the cube.
+Diberi isi padu sebuah ${nm}${given} ialah ${V} cm³. Hitung ${what}.${pt}	Given the volume of ${aan(nm)}${given} is ${V} cm³. Calculate the ${what}.${pt}
+N menambah luas dengan panjang. Isi padu = luas keratan rentas × panjang.	N added the area to the length. Volume = area of cross section × length.
+1 tapak pentagon dan 5 muka sisi segi tiga yang bertemu pada satu puncak	1 pentagonal base and 5 triangular side faces that meet at an apex
+Bentuk ini mempunyai keratan rentas pentagon yang seragam, bukan puncak.	This shape has a uniform pentagonal cross section, not an apex.
+Keratan rentas piramid semakin kecil ke arah puncak, maka tidak seragam.	The cross section of a pyramid gets smaller towards the apex, so it is not uniform.
+Nyatakan bilangan ${attr} yang terdapat pada ${nm} dalam rajah di bawah.	State the number of ${b3W(attr)} of the ${nm} in the diagram below.
+${N} berkata sebuah ${nm} mempunyai ${claim} ${attr}. Adakah ${N} betul?	${N} says ${aan(nm)} has ${claim} ${b3W(attr)}. Is ${N} correct?
+Keratan rentas seragam sebuah prisma berbentuk ${P}. Namakan prisma itu.	The uniform cross section of a prism is ${P}. Name the prism.
+Sebuah ${nm}${given} mempunyai isi padu ${V} cm³. Tentukan ${what}.${pt}	${vcap(aan(nm))}${given} has a volume of ${V} cm³. Determine the ${what}.${pt}
+Luas 4 muka segi tiga = 4 × ${fr(1, 2)} × ${s} × ${h} = ${2 * s * h} cm²	Area of 4 triangular faces = 4 × ${fr(1, 2)} × ${s} × ${h} = ${2 * s * h} cm²
+N hanya mengira satu tapak bulatan. Silinder tertutup mempunyai 2 tapak.	N only counted one circular base. A closed cylinder has 2 bases.
+Piramid tapak segi empat sama bersisi ${s} cm, tinggi ${H} cm. Isi padu?	A square-based pyramid with sides of ${s} cm and a height of ${H} cm. Volume?
+Bolehkah bentangan di bawah dilipat menjadi sebuah ${nm} yang tertutup?	Can the net below be folded into a closed ${nm}?
+Rajah di bawah menunjukkan ${desc}. Cari luas permukaan ${nm} itu.${pt}	The diagram below shows ${desc}. Find the surface area of the ${nm}.${pt}
+Bentangan ini hanya mempunyai 3 segi tiga, jadi satu muka sisi terbuka.	This net has only 3 triangles, so one side face is open.
+N hanya mengira satu muka segi tiga. Prisma mempunyai 2 muka segi tiga.	N only counted one triangular face. A prism has 2 triangular faces.
+2 tapak bulatan yang selari dan sama saiz serta 1 permukaan melengkung	2 parallel and equal circular bases and 1 curved surface
+Muka kuboid ialah segi empat tepat dan tidak semuanya segi empat sama.	The faces of a cuboid are rectangles and not all of them are squares.
+Sfera hanya mempunyai 1 permukaan melengkung dan tiada permukaan rata.	A sphere has only 1 curved surface and no flat surfaces.
+Prisma segi tiga mempunyai 5 muka: 2 segi tiga dan 3 segi empat tepat.	A triangular prism has 5 faces: 2 triangles and 3 rectangles.
+${N} terlupa ${what} yang tersembunyi di belakang (garis putus-putus).	${N} forgot the hidden ${b3W(what)} at the back (dashed lines).
+${N} berkata bentangan di bawah membentuk ${claim}. Adakah ${N} betul?	${N} says the net below forms a ${claim}. Is ${N} correct?
+Adakah bentangan di bawah boleh membentuk sebuah kubus? Berikan sebab.	Can the net below form a cube? Give a reason.
+Luas permukaan sebuah ${nm}${given} ialah ${A} cm². Cari ${what}.${pt}	The surface area of ${aan(nm)}${given} is ${A} cm². Find the ${what}.${pt}
+Keratan rentas berbentuk ${P} (${n} sisi), maka ia ialah ${B3S[k].nm}.	The cross section is ${P} (${n} sides), so it is ${aan(B3S[k].nm)}.
+Satu bulatan pada sisi atas dan satu pada sisi bawah segi empat tepat.	One circle on the top side and one on the bottom side of the rectangle.
+Luas permukaan sebuah kubus ialah ${A} cm². Berapakah panjang sisinya?	The surface area of a cube is ${A} cm². What is the length of its side?
+${n} tepi tapak + ${n} tepi sisi yang bertemu di puncak = ${s.E} tepi	${n} base edges + ${n} side edges that meet at the apex = ${s.E} edges
+Tepi tapak dikongsi: tepi = ${3 * g.n} + ${2 * g.n} − ${g.n} = ${g.E}	The base edges are shared: edges = ${3 * g.n} + ${2 * g.n} − ${g.n} = ${g.E}
+Bucu tapak dikongsi: bucu = ${2 * g.n} + ${g.n + 1} − ${g.n} = ${g.V}	The base vertices are shared: vertices = ${2 * g.n} + ${g.n + 1} − ${g.n} = ${g.V}
+Berdasarkan ukuran pada rajah di bawah, cari isi padu ${nm} itu.${pt}	Based on the measurements in the diagram below, find the volume of the ${nm}.${pt}
+Nama prisma ditentukan oleh bentuk keratan rentas seragamnya (tapak).	The name of a prism is determined by the shape of its uniform cross section (base).
+Luas 4 segi tiga = 4 × ${fr(1, 2)} × ${s} × ${hs} = ${2 * s * hs} cm²	Area of 4 triangles = 4 × ${fr(1, 2)} × ${s} × ${hs} = ${2 * s * hs} cm²
+sebuah prisma dengan luas keratan rentas ${A} cm² dan panjang ${L} cm	a prism with a cross-sectional area of ${A} cm² and a length of ${L} cm
+Silinder: j = ${b3n(j)} cm, t = ${t} cm. Isi padu? (π = ${fr(22, 7)})	Cylinder: r = ${b3n(j)} cm, h = ${t} cm. Volume? (π = ${fr(22, 7)})
+Muka sisinya bertemu pada satu puncak; tiada keratan rentas seragam.	Its side faces meet at an apex; there is no uniform cross section.
+Rajah di bawah menunjukkan sebuah ${nm}. Berapakah isi padunya?${pt}	The diagram below shows ${aan(nm)}. What is its volume?${pt}
+Luas 2 muka segi tiga = 2 × ${fr(1, 2)} × ${a} × ${b} = ${a * b} cm²	Area of 2 triangular faces = 2 × ${fr(1, 2)} × ${a} × ${b} = ${a * b} cm²
+sebuah kon pepejal berjejari ${b3n(j)} cm dan tinggi sendeng ${s} cm	a solid cone with a radius of ${b3n(j)} cm and a slant height of ${s} cm
+Sfera berjejari ${j} cm. Isi padu?${b3PiTx(pi).replace('Guna ', '')}	A sphere has a radius of ${j} cm. Volume?${b3PiTx(pi).replace('Use ', '')}
+Keratan rentas prisma sama bentuk dan saiz di sepanjang panjangnya.	The cross section of a prism has the same shape and size along its length.
+Apakah nama pepejal geometri yang ditunjukkan dalam rajah di bawah?	What is the name of the geometric solid shown in the diagram below?
+${vcap(obj)} berbentuk ${nm}. Berapakah bilangan ${attr} objek itu?	${vcap(obj)} is in the shape of ${aan(nm)}. How many ${b3W(attr)} does the object have?
+Lengkapkan: Sebuah ${nm} mempunyai ___ muka, ___ tepi dan ___ bucu.	Complete: ${vcap(aan(nm))} has ___ faces, ___ edges and ___ vertices.
+Nama sesebuah prisma atau piramid ditentukan oleh bentuk tapaknya.	The name of a prism or pyramid is determined by the shape of its base.
+Adakah rajah di bawah ialah bentangan sebuah ${nm}? Berikan sebab.	Is the diagram below the net of ${aan(nm)}? Give a reason.
+sebuah silinder tertutup berjejari ${b3n(j)} cm dan tinggi ${t} cm	a closed cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm
+N menggunakan rumus luas bulatan πj². Luas permukaan sfera = 4πj².	N used the formula for the area of a circle πr². Surface area of a sphere = 4πr².
+Rajah di bawah menunjukkan ${desc}. Cari isi padu ${nm} itu.${pt}	The diagram below shows ${desc}. Find the volume of the ${nm}.${pt}
+Isi padu sebuah ${nm}${given} ialah ${V} cm³. Cari ${what}.${pt}	The volume of ${aan(nm)}${given} is ${V} cm³. Find the ${what}.${pt}
+Lukis 4 segi empat sama ${p} × ${p} bersambung dalam satu baris.	Draw 4 joined ${p} × ${p} squares in a row.
+Sfera berjejari ${b3n(j)} cm. Luas permukaan? (π = ${fr(22, 7)})	A sphere has a radius of ${b3n(j)} cm. Surface area? (π = ${fr(22, 7)})
+Kon: j = ${b3n(j)} cm, t = ${t} cm. Isi padu? (π = ${fr(22, 7)})	Cone: r = ${b3n(j)} cm, h = ${t} cm. Volume? (π = ${fr(22, 7)})
+Prisma segi tiga memerlukan 3 segi empat tepat dan 2 segi tiga.	A triangular prism needs 3 rectangles and 2 triangles.
+Tapak kon ialah bulatan dan ia mempunyai permukaan melengkung.	The base of a cone is a circle and it has a curved surface.
+Contohnya, prisma bertapak heksagon dinamakan prisma heksagon.	For example, a prism with a hexagonal base is named a hexagonal prism.
+Saya ialah sebuah pepejal. Saya mempunyai ${d}. Siapakah saya?	I am a solid. I have ${d}. What am I?
+Tapak ${P} mempunyai ${n} sisi dan piramid mempunyai 1 puncak.	The ${P} base has ${n} sides and a pyramid has 1 apex.
+Luas trapezium = ${fr(1, 2)} × (${a} + ${b}) × ${h} = ${A} cm²	Area of trapezium = ${fr(1, 2)} × (${a} + ${b}) × ${h} = ${A} cm²
+Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"	State whether the following statement is true or false: "${s}"
+sebuah kon pepejal berjejari ${j} cm dan tinggi tegak ${t} cm	a solid cone with a radius of ${j} cm and a vertical height of ${t} cm
+Bulatan ialah bentuk 2D, manakala objek ini ialah bentuk 3D.	A circle is a 2D shape, whereas this object is a 3D shape.
+Kubus mempunyai keratan rentas segi empat sama yang seragam.	A cube has a uniform square cross section.
+${vcap(desc)}. Cari jumlah luas permukaannya. (${hint})${pt}	${vcap(desc)}. Find its total surface area. (${hint})${pt}
+Isi padu kuboid = ${hb.p} × ${hb.l} × ${hb.t} = ${hb.v1} cm³	Volume of cuboid = ${hb.p} × ${hb.l} × ${hb.t} = ${hb.v1} cm³
+Tapak ${P} mempunyai ${n} sisi dan prisma mempunyai 2 tapak.	The ${P} base has ${n} sides and a prism has 2 bases.
+Muka sisinya ialah segi tiga yang bertemu pada satu puncak.	Its side faces are triangles that meet at an apex.
+Berapakah bilangan ${what} bagi ${nm} dalam rajah di bawah?	How many ${b3W(what)} does the ${nm} in the diagram below have?
+Prisma bertapak n sisi: muka = n + 2, tepi = 3n, bucu = 2n.	A prism with an n-sided base: faces = n + 2, edges = 3n, vertices = 2n.
+Luas = permukaan melengkung (separuh sfera) + tapak bulatan	Area = curved surface (half a sphere) + circular base
+Kos = ${b3n(ct.A)} × RM${ct.rate} = RM${ct.cost.toFixed(2)}	Cost = ${b3n(ct.A)} × RM${ct.rate} = RM${ct.cost.toFixed(2)}
+Bekas tanpa penutup: 1 tapak bulatan + permukaan melengkung	Open container: 1 circular base + curved surface
+N hanya mengira luas satu muka. Isi padu kubus = s × s × s.	N only calculated the area of one face. Volume of a cube = s × s × s.
+N hanya mengira luas tapak. Isi padu = luas tapak × tinggi.	N only calculated the base area. Volume = base area × height.
+Isi padu = ${fr(22, 7)} × ${b3n(j)}² × ${t} = ${b3n(V)} cm³	Volume = ${fr(22, 7)} × ${b3n(j)}² × ${t} = ${b3n(V)} cm³
+Bucu: ${d.n} bucu tapak (dikongsi) + 2 puncak = ${d.n + 2}	Vertices: ${d.n} base vertices (shared) + 2 apexes = ${d.n + 2}
+Bentangan dalam rajah di bawah akan membentuk pepejal apa?	What solid will the net in the diagram below form?
+Berdasarkan ukuran dalam bentangan di bawah, cari nilai x.	Based on the measurements in the net below, find the value of x.
+Lipat bentangan dengan satu segi empat sama sebagai tapak.	Fold the net with one square as the base.
+Piramid tapak segi empat sama memerlukan 4 muka segi tiga.	A square-based pyramid needs 4 triangular faces.
+Maka bentangan ini tidak boleh membentuk piramid tertutup.	So this net cannot form a closed pyramid.
+Luas keratan rentas = ${fr(1, 2)} × ${b} × ${h} = ${A} cm²	Area of cross section = ${fr(1, 2)} × ${b} × ${h} = ${A} cm²
+6 muka segi empat sama yang sama saiz, 12 tepi dan 8 bucu	6 equal square faces, 12 edges and 8 vertices
+Isi padu = ${tk.p} × ${tk.l} × ${tk.t} = ${b3n(tk.V)} cm³	Volume = ${tk.p} × ${tk.l} × ${tk.t} = ${b3n(tk.V)} cm³
+sebuah kuboid berukuran ${p} unit × ${l} unit × ${t} unit	a cuboid measuring ${p} units × ${l} units × ${t} units
+sebuah silinder berjejari ${b3n(j)} cm dan tinggi ${t} cm	a cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm
+1 m = 100 cm, maka 1 m³ = 100 × 100 × 100 = 1 000 000 cm³	1 m = 100 cm, so 1 m³ = 100 × 100 × 100 = 1 000 000 cm³
+Muka manakah bertentangan dengan muka <b>${labs[xi]}</b>?	Which face is opposite the face <b>${labs[xi]}</b>?
+Setiap segi empat sama menjadi satu muka yang berlainan.	Each square becomes a different face.
+Jadikan muka ${X} sebagai tapak dan lipat bentangan itu.	Make the face ${X} the base and fold the net.
+Sebuah pepejal mempunyai ${d}. Apakah nama pepejal itu?	A solid has ${d}. What is the name of the solid?
+Apakah bentuk keratan rentas seragam bagi sebuah ${nm}?	What is the shape of the uniform cross section of ${aan(nm)}?
+${vcap(desc)}. Berapakah jumlah luas permukaannya?${pt}	${vcap(desc)}. What is its total surface area?${pt}
+N menggunakan diameter, bukan jejari, dalam rumus πj²t.	N used the diameter, not the radius, in the formula πr²h.
+Semua muka kubus ialah segi empat sama yang sama saiz.	All the faces of a cube are equal squares.
+(a) Prisma ${e.P} (b) ${e.n + 2} muka, ${2 * e.n} bucu	(a) ${vcap(e.P)} prism (b) ${e.n + 2} faces, ${2 * e.n} vertices
+Hitung luas permukaan ${nm} dalam rajah di bawah.${pt}	Calculate the surface area of the ${nm} in the diagram below.${pt}
+Isi padu = isi padu silinder + 2 hemisfera (= 1 sfera)	Volume = volume of cylinder + 2 hemispheres (= 1 sphere)
+Pepejal yang mempunyai ${B3S[k].d} ialah ${B3S[k].nm}.	The solid that has ${B3S[k].d} is ${aan(B3S[k].nm)}.
+Kubus mempunyai 6 muka segi empat sama yang sama saiz.	A cube has 6 equal square faces.
+Rujuk rajah jawapan (salah satu bentangan yang boleh).	Refer to the answer diagram (one of the possible nets).
+Kapasiti = ${b3n(V)} ÷ 1000 ${b3eq(V / 1000, 'liter')}	Capacity = ${b3n(V)} ÷ 1000 ${b3eq(V / 1000, 'litres')}
+1 tapak ${P} + ${n} muka sisi segi tiga = ${s.F} muka	1 ${P} base + ${n} triangular side faces = ${s.F} faces
+Terbuang = ${kb.W * kb.H} − ${kb.A} = ${kb.waste} cm²	Wasted = ${kb.W * kb.H} − ${kb.A} = ${kb.waste} cm²
+Silinder memerlukan 1 segi empat tepat dan 2 bulatan.	A cylinder needs 1 rectangle and 2 circles.
+Luas kadbod = ${kb.W} × ${kb.H} = ${kb.W * kb.H} cm²	Area of cardboard = ${kb.W} × ${kb.H} = ${kb.W * kb.H} cm²
+Maka bentangan ini boleh membentuk prisma segi tiga.	So this net can form a triangular prism.
+Kedua-dua bulatan berada pada sisi yang sama (atas).	Both circles are on the same side (top).
+Luas = ${p} × ${l} + 2(${p} × ${t}) + 2(${l} × ${t})	Area = ${p} × ${l} + 2(${p} × ${t}) + 2(${l} × ${t})
+sebuah kon berjejari ${b3n(j)} cm dan tinggi ${t} cm	a cone with a radius of ${b3n(j)} cm and a height of ${t} cm
+Isi padu = ${b3n(V)} × 1000 = ${b3n(V * 1000)} liter	Volume = ${b3n(V)} × 1000 = ${b3n(V * 1000)} litres
+Semua muka sisi sebuah piramid berbentuk segi tiga.	All the side faces of a pyramid are triangles.
+Bilangan muka = bilangan bucu (${F}): ciri piramid.	Number of faces = number of vertices (${F}): a property of a pyramid.
+sebuah kuboid berukuran ${p} cm × ${l} cm × ${t} cm	a cuboid measuring ${p} cm × ${l} cm × ${t} cm
+Berapakah bilangan <b>${what}</b> bagi ${s.nm} ini?	How many <b>${b3W(what)}</b> does this ${s.nm} have?
+Kubus bersisi ${s} cm. Berapakah luas permukaannya?	A cube has sides of ${s} cm. What is its surface area?
+1 tapak bulatan, 1 permukaan melengkung dan 1 bucu	1 circular base, 1 curved surface and 1 vertex
+Tapak bentuk ini mempunyai 6 sisi, iaitu heksagon.	The base of this shape has 6 sides, that is a hexagon.
+Sebuah ${nm} mempunyai berapa muka, tepi dan bucu?	How many faces, edges and vertices does ${aan(nm)} have?
+s³ = ${kv.V}, maka s = ${rt(kv.V, 3)} = ${kv.s} cm	s³ = ${kv.V}, so s = ${rt(kv.V, 3)} = ${kv.s} cm
+Masa = ${b3n(tk.L)} ÷ ${tk.rate} = ${tk.min} minit	Time = ${b3n(tk.L)} ÷ ${tk.rate} = ${tk.min} minutes
+Maka bentangan ini tidak boleh membentuk silinder.	So this net cannot form a cylinder.
+Isi padu air = ${fr(22, 7)} × 7² × ${t} = ${V} cm³	Volume of water = ${fr(22, 7)} × 7² × ${t} = ${V} cm³
+Muka = n + 2 = ${e.n + 2}; bucu = 2n = ${2 * e.n}	Faces = n + 2 = ${e.n + 2}; vertices = 2n = ${2 * e.n}
+${2 * d.n} muka, ${3 * d.n} tepi, ${d.n + 2} bucu	${2 * d.n} faces, ${3 * d.n} edges, ${d.n + 2} vertices
+Jumlah = ${a * b} + ${(a + b + c) * L} = ${A} cm²	Total = ${a * b} + ${(a + b + c) * L} = ${A} cm²
+Isi padu air = ${p} × ${l} × ${b3n(t)} = ${V} cm³	Volume of water = ${p} × ${l} × ${b3n(t)} = ${V} cm³
+${n} tepi pada setiap tapak: ${n} × 2 = ${2 * n}	${n} edges on each base: ${n} × 2 = ${2 * n}
+Tapak mempunyai ${s.n} sisi, maka prisma ${s.P}.	The base has ${s.n} sides, so it is ${aan(s.P)} prism.
+Hitung isi padu ${nm} dalam rajah di bawah.${pt}	Calculate the volume of the ${nm} in the diagram below.${pt}
+Panjang segi empat tepat = lilitan bulatan tapak	Length of rectangle = circumference of the circular base
+N hanya mengira 4 muka. Kubus mempunyai 6 muka.	N only counted 4 faces. A cube has 6 faces.
+Isi padu prisma = luas keratan rentas × panjang	Volume of a prism = area of cross section × length
+piramid tapak ${B3POLY[n + 1] || B3POLY[n - 1]}	${B3POLY[n + 1] || B3POLY[n - 1]}-based pyramid
+Piramid mempunyai keratan rentas yang seragam.	A pyramid has a uniform cross section.
+3n = ${e.E}, maka n = ${e.n}: tapaknya ${e.P}.	3n = ${e.E}, so n = ${e.n}: its base is ${e.P}.
+Isi padu sfera besar = ${fr(4, 3)} π(${lb.R})³	Volume of large sphere = ${fr(4, 3)} π(${lb.R})³
+Isi padu sfera kecil = ${fr(4, 3)} π(${lb.r})³	Volume of small sphere = ${fr(4, 3)} π(${lb.r})³
+Panjang segi empat tepat = lilitan tapak = 2πj	Length of rectangle = circumference of base = 2πr
+Luas tapak kuboid = ${p} × ${l} = ${p * l} cm²	Base area of cuboid = ${p} × ${l} = ${p * l} cm²
+Prisma mempunyai keratan rentas yang seragam.	A prism has a uniform cross section.
+Berapakah bilangan ${attr} bagi sebuah ${nm}?	How many ${b3W(attr)} does ${aan(nm)} have?
+ dalam luas segi tiga. Luas keratan rentas = 	 in the area of the triangle. Area of cross section = 
+N menggunakan j², bukan j³. Isi padu sfera = 	N used r², not r³. Volume of a sphere = 
+Bolehkah bentangan ini dilipat menjadi kubus?	Can this net be folded into a cube?
+Hitung isi padu prisma dalam rajah di bawah.	Calculate the volume of the prism in the diagram below.
+Isi padu = isi padu kon + isi padu hemisfera	Volume = volume of cone + volume of hemisphere
+Maka bentangan ini boleh membentuk silinder.	So this net can form a cylinder.
+Jumlah = ${s * s} + ${2 * s * hs} = ${A} cm²	Total = ${s * s} + ${2 * s * hs} = ${A} cm²
+Kedalaman = ${V} ÷ ${p * l} ${b3eq(h, 'cm')}	Depth = ${V} ÷ ${p * l} ${b3eq(h, 'cm')}
+Isi padu = ${p} × ${l} × ${t} = ${b3n(V)} m³	Volume = ${p} × ${l} × ${t} = ${b3n(V)} m³
+Berapakah bilangan <b>${a}</b> bagi ${s.nm}?	How many <b>${b3W(a)}</b> does ${aan(s.nm)} have?
+2 tapak ${P} + ${n} muka sisi = ${s.F} muka	2 ${P} bases + ${n} side faces = ${s.F} faces
+${n} tepi sisi yang menyambungkan dua tapak	${n} side edges that join the two bases
+Isi padu tinggal = ${hb.v1} − ${b3x(hb.v2)}	Remaining volume = ${hb.v1} − ${b3x(hb.v2)}
+piramid tapak ${n === 4 ? 'segi empat' : P}	${n === 4 ? 'quadrilateral' : P}-based pyramid
+Maka bentangan ini boleh membentuk piramid.	So this net can form a pyramid.
+Jumlah = ${s * s} + ${2 * s * h} = ${A} cm²	Total = ${s * s} + ${2 * s * h} = ${A} cm²
+Panjang lengkok sektor = lilitan tapak kon	Length of arc of sector = circumference of base of cone
+Luas = tapak + 4 muka sisi (tiada penutup)	Area = base + 4 side faces (no cover)
+${vcap(desc)}. Berapakah isi padunya?${pt}	${vcap(desc)}. What is its volume?${pt}
+= ${b3n(tk.V)} ÷ 1000 = ${b3n(tk.L)} liter	= ${b3n(tk.V)} ÷ 1000 = ${b3n(tk.L)} litres
+Cari tinggi sendeng muka segi tiga dahulu.	Find the slant height of the triangular face first.
+Bilangan ${attr} bagi ${nm} ialah ${ans}.	The number of ${b3W(attr)} of ${aan(nm)} is ${ans}.
+Prisma bertapak n sisi mempunyai 3n tepi.	A prism with an n-sided base has 3n edges.
+ dengan panjang ${p} cm dan lebar ${l} cm	 with a length of ${p} cm and a width of ${l} cm
+ bertapak segi empat sama bersisi ${s} cm	 with a square base of sides ${s} cm
+${n} bucu tapak + 1 puncak = ${s.V} bucu	${n} base vertices + 1 apex = ${s.V} vertices
+Hitung luas permukaan luar ${desc}.${pt}	Calculate the outer surface area of ${desc}.${pt}
+Bentangan lain yang betul juga diterima.	Other correct nets are also accepted.
+Kotak tanpa penutup: tapak + 4 muka sisi	Open box: base + 4 side faces
+Isi padu = ${fr(1, 3)} × ${s * s} × ${H}	Volume = ${fr(1, 3)} × ${s * s} × ${H}
+Isi padu = luas keratan rentas × panjang	Volume = area of cross section × length
+prisma ${B3POLY[n + 1] || B3POLY[n - 1]}	${B3POLY[n + 1] || B3POLY[n - 1]} prism
+Puncak kon ialah satu-satunya bucu kon.	The apex of a cone is the only vertex of the cone.
+Namakan bentuk 3D dalam rajah di bawah.	Name the 3D shape in the diagram below.
+Nyatakan bilangan ${what} sebuah ${nm}.	State the number of ${b3W(what)} of ${aan(nm)}.
+${N} berkata, "${s}" Adakah ${N} betul?	${N} says, "${s}" Is ${N} correct?
+Luas tapak = ${s} × ${s} = ${s * s} cm²	Area of base = ${s} × ${s} = ${s * s} cm²
+Jumlah = ${2 * n} + ${n} = ${s.E} tepi	Total = ${2 * n} + ${n} = ${s.E} edges
+Namakan bentuk 3D yang mempunyai ${d}.	Name the 3D shape that has ${d}.
+Hasilnya 2, maka rumus Euler disahkan.	The result is 2, so Euler's formula is verified.
+${g.F} muka, ${g.E} tepi, ${g.V} bucu	${g.F} faces, ${g.E} edges, ${g.V} vertices
+Kuboid mempunyai 12 tepi dan 8 bucu.	A cuboid has 12 edges and 8 vertices.
+Lengkapkan: ${v} ${from} = ___ ${to}	Complete: ${v} ${from} = ___ ${to}
+Bentangan ini membentuk pepejal apa?	What solid does this net form?
+Berapakah luas permukaan kuboid ini?	What is the surface area of this cuboid?
+4 muka segi tiga, 6 tepi dan 4 bucu	4 triangular faces, 6 edges and 4 vertices
+Kuboid: 6 muka, 12 tepi dan 8 bucu.	Cuboid: 6 faces, 12 edges and 8 vertices.
+Jumlah = (n + 2) + 3n + 2n = 6n + 2	Total = (n + 2) + 3n + 2n = 6n + 2
+Hitung luas permukaan ${desc}.${pt}	Calculate the surface area of ${desc}.${pt}
+Cari jumlah luas permukaan ${desc}.	Find the total surface area of ${desc}.
+Tukarkan ${v} ${from} kepada ${to}.	Convert ${v} ${from} to ${to}.
+Berapakah ${to} dalam ${v} ${from}?	How many ${to} are there in ${v} ${from}?
+Maka bentuk ini ialah ${B3S[k].nm}.	Hence this shape is ${aan(B3S[k].nm)}.
+sebuah sfera berjejari ${b3n(j)} cm	a sphere with a radius of ${b3n(j)} cm
+ berukuran ${p} cm × ${l} cm × t cm	 measuring ${p} cm × ${l} cm × t cm
+Prisma segi tiga mempunyai 6 muka.	A triangular prism has 6 faces.
+${b3n(v)} liter = ${b3n(v)} × 1000	${b3n(v)} litres = ${b3n(v)} × 1000
+Sfera mempunyai 1 permukaan rata.	A sphere has 1 flat surface.
+Bentuk ini mempunyai ${B3S[k].d}.	This shape has ${B3S[k].d}.
+${F} + ${V} − ${E} = 2 (disahkan)	${F} + ${V} − ${E} = 2 (verified)
+Isi padu = ${A} × ${L} = ${V} cm³	Volume = ${A} × ${L} = ${V} cm³
+1 m³ = 1 000 000 cm³ = 1000 liter	1 m³ = 1 000 000 cm³ = 1000 litres
+Tinggi air = ${V} ÷ 154 = ${h} cm	Height of water = ${V} ÷ 154 = ${h} cm
+Luas permukaan = 2(pl + pt + lt)	Surface area = 2(lw + lh + wh)
+Jumlah = ${n} × 2 = ${s.V} bucu	Total = ${n} × 2 = ${s.V} vertices
+${vcap(s.nm)} mempunyai ${s.d}.	${vcap(aan(s.nm))} has ${s.d}.
+Maka bilangan ${attr} = ${ans}.	Hence the number of ${b3W(attr)} = ${ans}.
+${F} muka, ${E} tepi, ${V} bucu	${F} faces, ${E} edges, ${V} vertices
+Kubus dengan piramid di atasnya	Cube with a pyramid on top
+Cari tinggi sendeng kon dahulu.	Find the slant height of the cone first.
+Isi padu kubus bersisi ${s} cm?	Volume of a cube with sides of ${s} cm?
+Silinder tidak mempunyai bucu.	A cylinder has no vertices.
+sebuah kubus bersisi ${p} unit	a cube with sides of ${p} units
+Jalur mengufuk = x + p + x + p	Horizontal strip = x + p + x + p
+piramid tapak ${B3POLY[n - 1]}	${B3POLY[n - 1]}-based pyramid
+Tidak, ada muka yang bertindih	No, some faces overlap
+Berapakah isi padu kuboid ini?	What is the volume of this cuboid?
+piramid tapak segi empat sama	square-based pyramid
+Hitung isi padu ${desc}.${pt}	Calculate the volume of ${desc}.${pt}
+sebuah kubus bersisi ${s} cm	a cube with sides of ${s} cm
+Luas permukaan = 2πj² + 2πjt	Surface area = 2πr² + 2πrh
+${n} bucu pada setiap tapak	${n} vertices on each base
+Kubus ialah sejenis prisma.	A cube is a type of prism.
+Luas permukaan sfera = 4πj²	Surface area of a sphere = 4πr²
+Silinder mempunyai 2 bucu.	A cylinder has 2 vertices.
+Tentukan isi padu ${desc}.	Determine the volume of ${desc}.
+Luas permukaan kubus = 6s²	Surface area of a cube = 6s²
+Luas permukaan = πj² + πjs	Surface area = πr² + πrs
+N terlupa mendarab dengan 	N forgot to multiply by 
+piramid tapak ${B3POLY[n]}	${B3POLY[n]}-based pyramid
+Piramid tapak ${B3POLY[n]}	${vcap(B3POLY[n])}-based pyramid
+Ya, boleh membentuk kuboid	Yes, it can form a cuboid
+Ya, boleh membentuk kubus	Yes, it can form a cube
+sebuah tin susu tertutup	a closed milk tin
+Isi padu silinder = πj²t	Volume of a cylinder = πr²h
+= ${b3n(v / 1000)} liter	= ${b3n(v / 1000)} litres
+= ${b3n(v * 1000)} liter	= ${b3n(v * 1000)} litres
+piramid tapak segi tiga	triangular-based pyramid
+Tidak, ${N} tidak betul	No, ${N} is not correct
+ dalam luas segi tiga (	 in the area of a triangle (
+ berjejari ${b3n(j)} cm	 with a radius of ${b3n(j)} cm
+ × luas tapak × tinggi.	 × base area × height.
+prisma ${B3POLY[n - 1]}	${B3POLY[n - 1]} prism
+Tidak, kurang satu muka	No, one face is missing
+piramid tapak pentagon	pentagonal-based pyramid
+Betul atau salah? ${s}	True or false? ${s}
+Muka = 2 + ${n} = ${F}	Faces = 2 + ${n} = ${F}
+Tepi = ${n} × 3 = ${E}	Edges = ${n} × 3 = ${E}
+Bucu = ${n} × 2 = ${V}	Vertices = ${n} × 2 = ${V}
+Muka = 1 + ${n} = ${F}	Faces = 1 + ${n} = ${F}
+Tepi = ${n} × 2 = ${E}	Edges = ${n} × 2 = ${E}
+Bucu = ${n} + 1 = ${V}	Vertices = ${n} + 1 = ${V}
+panjang sisi kubus itu	length of the side of the cube
+tinggi sendeng kon itu	slant height of the cone
+ × luas tapak × tinggi	 × base area × height
+Luas tapak silinder = 	Base area of cylinder = 
+Namakan bentuk 3D ini.	Name this 3D shape.
+Kon mempunyai 1 bucu.	A cone has 1 vertex.
+Dua piramid bercantum	Two joined pyramids
+. Isi padu piramid = 	. Volume of a pyramid = 
+ (Guna π = ${pi.t}.)	 (Use π = ${pi.t}.)
+Luas permukaan = 6s²	Surface area = 6s²
+permukaan melengkung	curved surfaces
+Grid segi empat sama	Square grid
+Bentangan sebuah kon	net of a cone
+Tangki tanpa penutup	Open tank
+Isi padu = p × l × t	Volume = l × w × h
+sebuah bongkah kayu	a block of wood
+dicantumkan di atas	joined on top
+ × tapak × tinggi).	 × base × height).
+tinggi silinder itu	height of the cylinder
+Isi padu kubus = s³	Volume of a cube = s³
+Isi padu piramid = 	Volume of a pyramid = 
+prisma ${B3POLY[n]}	${B3POLY[n]} prism
+Prisma ${B3POLY[n]}	${vcap(B3POLY[n])} prism
+Bentangan silinder	Net of a cylinder
+piramid tapak ${P}	${P}-based pyramid
+tapak dengan tapak	base to base
+ × tapak × tinggi.	 × base × height.
+1 liter = 1000 cm³	1 litre = 1000 cm³
+tinggi piramid itu	height of the pyramid
+prisma segi empat	quadrilateral prism
+panjang = ${o.tw}	length = ${o.tw}
+silinder tertutup	closed cylinder
+Luas = πj² + 2πjt	Area = πr² + 2πrh
+hemisfera pepejal	solid hemisphere
+. Isi padu kon = 	. Volume of a cone = 
+Isi padu sfera = 	Volume of a sphere = 
+1 liter = 1000 ml	1 litre = 1000 ml
+tinggi kuboid itu	height of the cuboid
+1 m³ = 1000 liter	1 m³ = 1000 litres
+Muka, tepi & bucu	Faces, edges & vertices
+prisma segi tiga	triangular prism
+segi empat tepat	rectangular
+Prisma segi tiga	Triangular prism
+Prisma trapezium	Trapezium prism
+sebiji guli kaca	a glass marble
+bilangan mukanya	its number of faces
+Bentangan kuboid	Net of a cuboid
+jejari sfera itu	radius of the sphere
+prisma pentagon	pentagonal prism
+prisma heksagon	hexagonal prism
+segi empat sama	square
+Rajah bentuk 3D	3D shape diagram
+Bentangan kubus	Net of a cube
+${tk.min} minit	${tk.min} minutes
+bentuk tapaknya	shape of its base
+Isi padu kon = 	Volume of a cone = 
+prisma bulatan	circular prism
+Ya, ${N} betul	Yes, ${N} is correct
+= ${lb.n} biji	= ${lb.n} spheres
+permukaan rata	flat surfaces
+Bentangan dadu	Net of a dice
+bekas simpanan	a storage box
+tinggi kon itu	height of the cone
+Bekas silinder	Cylindrical container
+Luas permukaan	Surface area
+Bentangan kon	net of a cone
+Prisma ${s.P}	${vcap(s.P)} prism
+sebuah tangki	a tank
+piramid tegak	right pyramid
+${lb.n} biji	${lb.n} spheres
+bekas pensel	a pencil holder
+sebuah botol	a bottle
+sebuah baldi	a pail
+sebuah bekas	a container
+prisma ${P}	${P} prism
+kon pepejal	solid cone
+Model roket	Model rocket
+Sfera logam	Metal sphere
+segi empat	quadrilateral
+N terlupa 	N forgot the 
+tangki air	water tank
+segi tiga	triangle
+Bentangan	Net
+${F} muka	${F} faces
+${V} bucu	${V} vertices
+Hemisfera	Hemisphere
+Silinder	Cylinder
+Isi padu	Volume
+Pepejal	Solid
+Piramid	Pyramid
+nilai t	value of t
+Aiskrim	Ice cream
+Kuboid	Cuboid
+Prisma	Prism
+Kapsul	Capsule
+ dan 	 and 
+Kubus	Cube
+Sfera	Sphere
+Betul	True
+Salah	False
+Tidak	No
+Bekas	Container
+Kolam	Pond
+Kon	Cone

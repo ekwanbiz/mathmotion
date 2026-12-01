@@ -1,0 +1,523 @@
+1	 and 
+2	 (Use π = ${pi.t}.)
+3	triangle
+4	quadrilateral
+5	6 equal square faces, 12 edges and 8 vertices
+6	6 rectangular faces (not all of them squares), 12 edges and 8 vertices
+7	triangular prism
+8	2 parallel and equal triangular bases and 3 rectangular side faces
+9	pentagonal prism
+10	2 parallel and equal pentagonal bases and 5 rectangular side faces
+11	hexagonal prism
+12	2 parallel and equal hexagonal bases and 6 rectangular side faces
+13	square-based pyramid
+14	1 square base and 4 triangular side faces that meet at an apex
+15	triangular-based pyramid
+16	4 triangular faces, 6 edges and 4 vertices
+17	pentagonal-based pyramid
+18	1 pentagonal base and 5 triangular side faces that meet at an apex
+19	2 parallel and equal circular bases and 1 curved surface
+20	1 circular base, 1 curved surface and 1 vertex
+21	only 1 curved surface and every point on its surface is equidistant from the centre
+22	quadrilateral prism
+23	circular prism
+24	All the faces of a cube are equal squares.
+25	The faces of a cuboid are rectangles and not all of them are squares.
+26	This shape has a uniform triangular cross section, not an apex.
+27	This shape has a uniform pentagonal cross section, not an apex.
+28	The base of this shape has 6 sides, that is a hexagon.
+29	Its side faces are triangles that meet at an apex.
+30	Its side faces meet at an apex; there is no uniform cross section.
+31	A cylinder has a curved surface; a prism has only flat faces.
+32	The base of a cone is a circle and it has a curved surface.
+33	A circle is a 2D shape, whereas this object is a 3D shape.
+34	square
+35	rectangular
+36	2 ${P} bases + ${n} side faces = ${s.F} faces
+37	${n} edges on each base: ${n} × 2 = ${2 * n}
+38	${n} side edges that join the two bases
+39	Total = ${2 * n} + ${n} = ${s.E} edges
+40	${n} vertices on each base
+41	Total = ${n} × 2 = ${s.V} vertices
+42	1 ${P} base + ${n} triangular side faces = ${s.F} faces
+43	${n} base edges + ${n} side edges that meet at the apex = ${s.E} edges
+44	${n} base vertices + 1 apex = ${s.V} vertices
+45	A prism has a uniform cross section.
+46	The cross section of a prism has the same shape and size along its length.
+47	A pyramid has a uniform cross section.
+48	The cross section of a pyramid gets smaller towards the apex, so it is not uniform.
+49	A cube is a type of prism.
+50	A cube has a uniform square cross section.
+51	A cylinder has 2 vertices.
+52	A cylinder has no vertices.
+53	A cone has 1 vertex.
+54	The apex of a cone is the only vertex of the cone.
+55	A sphere has 1 flat surface.
+56	A sphere has only 1 curved surface and no flat surfaces.
+57	All the side faces of a pyramid are triangles.
+58	The side faces of a pyramid meet at the apex, so each side face is a triangle.
+59	A triangular prism has 6 faces.
+60	A triangular prism has 5 faces: 2 triangles and 3 rectangles.
+61	The name of a prism or pyramid is determined by the shape of its base.
+62	For example, a prism with a hexagonal base is named a hexagonal prism.
+63	A cuboid has 12 edges and 8 vertices.
+64	Cuboid: 6 faces, 12 edges and 8 vertices.
+65	3D shape diagram
+69	Solid
+72	Net
+73	Net of a cube
+74	length = ${o.tw}
+75	Net of a cylinder
+76	net of a cone
+77	Cube
+78	Cuboid
+79	Triangular prism
+80	Pyramid
+81	Cylinder
+82	Cone
+83	Sphere
+84	Trapezium prism
+85	Prism
+86	Name the 3D shape in the diagram below.
+87	What is the name of the geometric solid shown in the diagram below?
+88	The diagram below shows a solid model. Identify the 3D shape.
+89	${N} says the 3D shape in the diagram below is a ${B3CONF[k]}. Is ${N} correct?
+90	How many ${b3W(what)} does the ${nm} in the diagram below have?
+91	State the number of ${b3W(what)} of ${aan(nm)}.
+92	Count the number of ${b3W(what)} of the solid in the diagram below. (The dashed lines represent hidden edges.)
+93	${N} counted the number of ${b3W(what)} of the ${nm} in the diagram below and got ${claim}. Is ${N} correct?
+94	${N} forgot the hidden ${b3W(what)} at the back (dashed lines).
+95	How many ${b3W(attr)} does ${aan(nm)} have?
+96	State the number of ${b3W(attr)} of the ${nm} in the diagram below.
+97	${vcap(obj)} is in the shape of ${aan(nm)}. How many ${b3W(attr)} does the object have?
+98	${N} says ${aan(nm)} has ${claim} ${b3W(attr)}. Is ${N} correct?
+99	The number of ${b3W(attr)} of ${aan(nm)} is ${ans}.
+100	Name the 3D shape that has ${d}.
+101	I am a solid. I have ${d}. What am I?
+102	A solid has ${d}. What is the name of the solid?
+103	The uniform cross section of a prism is ${P}. Name the prism.
+104	What is the shape of the uniform cross section of ${aan(nm)}?
+105	The diagram below shows a prism. The shaded face is its uniform cross section. Name the prism.
+106	A chocolate bar in the shape of a prism is cut parallel to its base. Each cut is ${P}. Name the shape of the chocolate bar.
+107	State whether the following statement is true or false: "${s}"
+108	True
+109	False
+110	True or false? ${s}
+111	${N} says, "${s}" Is ${N} correct?
+112	Yes, ${N} is correct
+113	No, ${N} is not correct
+114	How many faces, edges and vertices does ${aan(nm)} have?
+115	The base of a ${type === 'prisma' ? 'prism' : 'pyramid'} is ${P}. State its number of faces, edges and vertices.
+116	Complete: ${vcap(aan(nm))} has ___ faces, ___ edges and ___ vertices.
+117	Without drawing, determine the number of faces, edges and vertices of ${aan(nm)}. (Hint: its base has ${n} sides; ${type === 'prisma' ? 'a prism has 2 bases' : 'a pyramid has 1 base and 1 apex'}.)
+118	A solid has ${F} faces, ${E} edges and ${V} vertices. Name the solid.
+119	I have ${V} vertices, ${E} edges and ${F} faces. All my faces are flat. What am I?
+120	A ${type === 'prisma' ? 'prism' : 'pyramid'} has ${F} faces, ${E} edges and ${V} vertices. What is the shape of its base?
+121	For ${aan(nm)}, verify Euler's formula F + V − E = 2, where F = number of faces, V = number of vertices and E = number of edges.
+122	A polyhedron has ${V} vertices and ${E} edges. Use Euler's formula F + V − E = 2 to find its number of faces.
+123	A polyhedron has ${F} faces and ${E} edges. Using Euler's formula F + V − E = 2, calculate its number of vertices.
+124	A ${g.P}-based pyramid is joined on top of a ${g.P} prism so that its base fits exactly on the top base of the prism. Calculate the number of faces, edges and vertices of the combined solid.
+125	${g.F} faces, ${g.E} edges, ${g.V} vertices
+126	${vcap(g.P)} prism: ${g.n + 2} faces, ${3 * g.n} edges, ${2 * g.n} vertices. Pyramid: ${g.n + 1} faces, ${2 * g.n} edges, ${g.n + 1} vertices.
+127	The two joined bases disappear (no longer outer faces): faces = ${g.n + 2} + ${g.n + 1} − 2 = ${g.F}
+128	The base edges are shared: edges = ${3 * g.n} + ${2 * g.n} − ${g.n} = ${g.E}
+129	The base vertices are shared: vertices = ${2 * g.n} + ${g.n + 1} − ${g.n} = ${g.V}
+130	A prism has ${e.E} edges. (a) Name the prism. (b) How many faces and vertices does it have?
+131	(a) ${vcap(e.P)} prism (b) ${e.n + 2} faces, ${2 * e.n} vertices
+132	A prism with an n-sided base has 3n edges.
+133	3n = ${e.E}, so n = ${e.n}: its base is ${e.P}.
+134	Faces = n + 2 = ${e.n + 2}; vertices = 2n = ${2 * e.n}
+135	Two identical ${d.P}-based pyramids are joined base to base. Calculate the number of faces, edges and vertices of the solid formed.
+136	${2 * d.n} faces, ${3 * d.n} edges, ${d.n + 2} vertices
+137	Each pyramid: ${d.n} side faces, ${d.n} base edges, ${d.n} side edges, ${d.n} base vertices + 1 apex.
+138	Faces: the bases are hidden, leaving ${d.n} + ${d.n} = ${2 * d.n} triangular faces
+139	Edges: ${d.n} base edges (shared) + ${d.n} + ${d.n} side edges = ${3 * d.n}
+140	Vertices: ${d.n} base vertices (shared) + 2 apexes = ${d.n + 2}
+141	The total number of faces, edges and vertices of a prism is ${s.S}. Name the prism.
+142	${vcap(s.P)} prism
+143	A prism with an n-sided base: faces = n + 2, edges = 3n, vertices = 2n.
+144	Total = (n + 2) + 3n + 2n = 6n + 2
+145	The base has ${s.n} sides, so it is ${aan(s.P)} prism.
+146	The diagram below shows a net. Name the solid formed when the net is folded.
+147	What solid will the net in the diagram below form?
+148	A piece of cardboard is cut according to the net below and folded. What 3D shape is formed?
+149	${N} says the net below forms a ${claim}. Is ${N} correct?
+150	Can the net below form a cube? Give a reason.
+151	Six squares are arranged as shown in the diagram below. Can this arrangement be folded into a cube?
+152	${N} cut the net below from a piece of cardboard. Can ${N} fold it into a closed cube-shaped box?
+153	Is the diagram below the net of ${aan(nm)}? Give a reason.
+154	Can the net below be folded into a closed ${nm}?
+155	${N} drew the diagram below as the net of ${aan(nm)}. Can the net form ${aan(nm)}?
+156	Draw the net of ${desc} on the 1-unit square grid below.
+157	On the grid below, draw a net that can be folded into ${desc}.
+158	A box in the shape of ${desc} is to be made from cardboard. Draw the net of the box on the grid below.
+159	The net below is folded into a cube. Which face is opposite the face ${X}?
+160	When the cube net below is folded, the face ${X} becomes the base. Which face becomes the top cover?
+161	${N} says the face ${claim} is opposite the face ${X} when the net below is folded into a cube. Is ${N} correct?
+162	The face ${claim} is adjacent to the face ${X} (they share an edge), so they are not opposite.
+163	The diagram below shows the net of a cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm. Calculate the length of the rectangle in the net.${b3PiTx(pi)}
+164	A cylindrical tin has a radius of ${b3n(j)} cm. A rectangular paper label is wrapped exactly once around the tin. What is the length of the label?${b3PiTx(pi)}
+165	Complete: The length of the rectangle in the net of a cylinder with a radius of ${b3n(j)} cm = 2πr = 2 × ${fr(22, 7)} × ${b3n(j)} = ___ cm
+166	The net of a cylinder with a radius of ${b3n(j)} cm consists of 2 circles and a rectangle ${t} cm wide. Find the length of the rectangle.${b3PiTx(pi)}
+167	The length of the rectangle in the net of a cylinder is ${b3n(L)} cm. Find the radius of the base of the cylinder.${b3PiTx(pi)}
+168	A rectangular piece of paper ${b3n(L)} cm long is rolled exactly into the curved surface of a cylinder. Calculate the radius of the cylinder.${b3PiTx(pi)}
+169	A label ${b3n(L)} cm long wraps exactly once around a cylindrical tin. What is the radius of the tin?${b3PiTx(pi)}
+170	The diagram below shows the net of a cuboid. The length of the horizontal strip is ${tot} cm. Find the value of x.
+171	Based on the measurements in the net below, find the value of x.
+172	${N} cut out the net of the cuboid below. The strip of four joined rectangles is ${tot} cm long. Calculate x.
+173	The diagram below shows the net of a dice. The total of the numbers on each pair of opposite faces is 7. Find the values of x and y.
+174	The face x is opposite the face ${dc.ox}, so x = 7 − ${dc.ox} = ${dc.x}.
+175	The face y is opposite the face ${dc.oy}, so y = 7 − ${dc.oy} = ${dc.y}.
+176	The net of a cone consists of a sector and a circle. The radius of the base of the cone is ${kn.j} cm and its slant height is ${kn.s} cm. Calculate the angle of the sector.
+177	Length of arc of sector = circumference of base of cone
+178	A sector of a circle with a radius of ${kn.s} cm and an angle of ${kn.th}° is rolled into the curved surface of a cone. Calculate the radius of the base of the cone.
+179	The net of a cuboid measuring ${kb.p} cm × ${kb.l} cm × ${kb.t} cm as shown in the diagram is cut from the smallest rectangular piece of cardboard. (a) State the measurements of the cardboard. (b) Calculate the area of the cardboard wasted.
+180	Width of cardboard = ${kb.l} + ${kb.p} + ${kb.l} + ${kb.p} = ${kb.W} cm; height = ${kb.l} + ${kb.t} + ${kb.l} = ${kb.H} cm
+181	Area of cardboard = ${kb.W} × ${kb.H} = ${kb.W * kb.H} cm²
+182	Area of net = 2(${kb.p}×${kb.l} + ${kb.p}×${kb.t} + ${kb.l}×${kb.t}) = ${kb.A} cm²
+183	Wasted = ${kb.W * kb.H} − ${kb.A} = ${kb.waste} cm²
+184	Calculate the surface area of ${desc}.${pt}
+185	${vcap(desc)}. What is its total surface area?${pt}
+186	The diagram below shows ${desc}. Find the surface area of the ${nm}.${pt}
+187	${N} calculated the surface area of ${desc} and got ${wrong}. Is ${N} correct?${pt}
+188	Find the total surface area of ${desc}.
+189	Calculate the surface area of the ${nm} in the diagram below.${pt}
+190	Based on the measurements in the diagram below, find the total surface area of the ${nm}.${pt}
+191	The diagram below shows a solid ${nm}. What is its surface area?${pt}
+192	The surface area of ${aan(nm)}${given} is ${A} cm². Find the ${what}.${pt}
+193	Given the total surface area of ${aan(nm)}${given} is ${A} cm². Calculate the ${what}.${pt}
+194	${N} builds ${aan(nm)}${given} from ${A} cm² of cardboard without any excess. What is the ${what}?${pt}
+195	${vcap(aan(nm))}${given} has a surface area of ${A} cm². Determine the ${what}.${pt}
+196	${vcap(desc)}. Find its total surface area. (${hint})${pt}
+197	The diagram below shows ${desc}. What is the surface area of the solid?${pt}
+198	Calculate the outer surface area of ${desc}.${pt}
+199	${vcap(desc)} is used as ${use}. What is the area of material needed to make it?${pt}
+200	Find the total surface area of ${desc}. Remember: the top is open.${pt}
+201	A capsule consists of a cylinder with a radius of ${b3n(cp.j)} cm and a length of ${cp.t} cm with a hemisphere at each end. Calculate the surface area of the capsule.${b3PiTx(cp.pi)}
+202	Area = curved surface area of cylinder + 2 × curved surface area of hemisphere
+203	A model rocket consists of a cone on top of a cylinder. Both have a radius of ${b3n(rk.j)} cm. The height of the cylinder is ${rk.t} cm and the slant height of the cone is ${rk.s} cm. The base of the cylinder is closed. Calculate the surface area of the model.${b3PiTx(rk.pi)}
+204	Area = circular base + curved surface of cylinder + curved surface of cone
+205	A solid hemisphere has a radius of ${b3n(hm.j)} cm. Calculate its total surface area.${b3PiTx(hm.pi)}
+206	Area = curved surface (half a sphere) + circular base
+207	An open cuboid-shaped water tank measures ${ct.p} m × ${ct.l} m × ${ct.t} m. The outside of the tank (including the base) will be painted at a cost of RM${ct.rate} per square metre. Calculate the cost of painting the tank.
+208	Area = base + 4 side faces (no cover)
+209	Cost = ${b3n(ct.A)} × RM${ct.rate} = RM${ct.cost.toFixed(2)}
+210	The volume of a cube is ${kv.V} cm³. Calculate the surface area of the cube.
+211	s³ = ${kv.V}, so s = ${rt(kv.V, 3)} = ${kv.s} cm
+212	Surface area = 6s²
+213	Calculate the volume of ${desc}.${pt}
+214	${vcap(desc)}. What is its volume?${pt}
+215	The diagram below shows ${desc}. Find the volume of the ${nm}.${pt}
+216	${N} calculated the volume of ${desc} and got ${wrong}. Is ${N} correct?${pt}
+217	Determine the volume of ${desc}.
+218	Calculate the volume of the ${nm} in the diagram below.${pt}
+219	Based on the measurements in the diagram below, find the volume of the ${nm}.${pt}
+220	The diagram below shows ${aan(nm)}. What is its volume?${pt}
+221	Convert ${v} ${from} to ${to}.
+222	Complete: ${v} ${from} = ___ ${to}
+223	${vcap(obj)} contains ${v} ${from} of water. State the volume of the water in ${to}.
+224	How many ${to} are there in ${v} ${from}?
+225	The volume of ${aan(nm)}${given} is ${V} cm³. Find the ${what}.${pt}
+226	Given the volume of ${aan(nm)}${given} is ${V} cm³. Calculate the ${what}.${pt}
+227	A container in the shape of ${aan(nm)}${given} can be filled completely with ${V} cm³ of water. What is the ${what}?${pt}
+228	${vcap(aan(nm))}${given} has a volume of ${V} cm³. Determine the ${what}.${pt}
+229	The water that fills a cuboid container measuring ${p} cm × ${l} cm × ${t} cm is all poured into an empty cylindrical container with a radius of 7 cm. Calculate the height of the water in the cylindrical container. (Use π = ${fr(22, 7)}.)
+230	A cuboid aquarium measuring ${p} cm × ${l} cm × ${t} cm is full of water. All the water is transferred into a cylindrical jar with a radius of 7 cm. What is the height of the water in the jar? (Use π = ${fr(22, 7)}.)
+231	${N} pours water from a full cuboid box measuring ${p} cm × ${l} cm × ${t} cm into an empty cylindrical container with a radius of 7 cm. No water is spilled. Find the height of the water in the cylindrical container. (Use π = ${fr(22, 7)}.)
+232	A cylindrical container with a radius of 7 cm and a height of ${t} cm is full of water. All the water is poured into an empty cuboid container with a base of ${p} cm × ${l} cm. What is the depth of the water in the cuboid container? (Use π = ${fr(22, 7)}.)
+233	The water in a full cylindrical tin with a radius of 7 cm and a height of ${t} cm is transferred into a cuboid container with a base of ${p} cm × ${l} cm. Calculate the height of the water in the cuboid container. (Use π = ${fr(22, 7)}.)
+234	A cylindrical jar (radius 7 cm, height ${t} cm) is filled with juice. All the juice is poured into a cuboid container with a base of ${p} cm × ${l} cm. Find the depth of the juice in the cuboid container. (Use π = ${fr(22, 7)}.)
+235	A cylindrical water barrel has a radius of ${b3n(j)} cm and a height of ${t} cm. What is the capacity of the barrel in litres? (Use π = ${fr(22, 7)}.)
+236	Calculate the volume, in litres, of a cylindrical tank with a radius of ${b3n(j)} cm and a height of ${t} cm. (Use π = ${fr(22, 7)}.)
+237	How many litres of water are needed to fill a cylindrical container with a radius of ${b3n(j)} cm and a height of ${t} cm? (Use π = ${fr(22, 7)}.)
+238	A cuboid fish pond measures ${p} m × ${l} m × ${t} m. How many litres of water are needed to fill the pond?
+239	Calculate the capacity, in litres, of a cuboid tank measuring ${p} m × ${l} m × ${t} m.
+240	A small cuboid swimming pool measures ${p} m × ${l} m × ${t} m. State the volume of the pool in litres.
+241	The diagram below shows a prism with a trapezium cross section. Its parallel sides are ${a} cm and ${b} cm, the height of the trapezium is ${h} cm and the length of the prism is ${L} cm. Calculate the volume of the prism.
+242	A piece of wood in the shape of a prism has a trapezium cross section with parallel sides of ${a} cm and ${b} cm and a height of ${h} cm. The length of the wood is ${L} cm. Find its volume.
+243	Calculate the volume of the prism in the diagram below.
+244	${N} calculated the volume of the prism in the diagram below as (${a} + ${b}) × ${h} × ${L} = ${wrong} cm³. Is ${N} correct?
+245	${N} forgot the ${fr(1, 2)} in the formula for the area of a trapezium, ${fr(1, 2)} × (a + b) × h.
+246	A capsule consists of a cylinder with a radius of ${b3n(cp.j)} cm and a length of ${cp.t} cm with a hemisphere at each end. Calculate the volume of the capsule.${b3PiTx(cp.pi)}
+247	Volume = volume of cylinder + 2 hemispheres (= 1 sphere)
+248	An ice cream consists of a cone with a radius of ${b3n(ai.j)} cm and a height of ${ai.t} cm with a hemisphere of ice cream of the same radius on top. Calculate the volume of the ice cream if the cone is completely filled.${b3PiTx(ai.pi)}
+249	Volume = volume of cone + volume of hemisphere
+250	A cuboid block of wood measures ${hb.p} cm × ${hb.l} cm × ${hb.t} cm. A cylindrical hole with a radius of ${b3n(hb.j)} cm is drilled through from the top surface to the base. Calculate the volume of the remaining wood.${b3PiTx(hb.pi)}
+251	Volume of cuboid = ${hb.p} × ${hb.l} × ${hb.t} = ${hb.v1} cm³
+252	Volume of hole = πr²h = ${hb.pi.t} × ${b3n(hb.j)}² × ${hb.t} = ${b3x(hb.v2)} cm³
+253	Remaining volume = ${hb.v1} − ${b3x(hb.v2)}
+254	A metal sphere with a radius of ${lb.R} cm is melted and recast into several identical small spheres with a radius of ${lb.r} cm. How many small spheres can be formed?
+255	${lb.n} spheres
+256	Volume of large sphere = ${fr(4, 3)} π(${lb.R})³
+257	Volume of small sphere = ${fr(4, 3)} π(${lb.r})³
+258	Number = (${fr(4, 3)} π × ${lb.R}³) ÷ (${fr(4, 3)} π × ${lb.r}³) = ${lb.R ** 3} ÷ ${lb.r ** 3}
+259	= ${lb.n} spheres
+260	An empty cuboid tank measures ${tk.p} cm × ${tk.l} cm × ${tk.t} cm. Water flows in at a rate of ${tk.rate} litres per minute. How many minutes does it take to fill the tank completely?
+261	${tk.min} minutes
+262	Volume = ${tk.p} × ${tk.l} × ${tk.t} = ${b3n(tk.V)} cm³
+263	= ${b3n(tk.V)} ÷ 1000 = ${b3n(tk.L)} litres
+264	Time = ${b3n(tk.L)} ÷ ${tk.rate} = ${tk.min} minutes
+266	This shape has ${B3S[k].d}.
+267	Hence this shape is ${aan(B3S[k].nm)}.
+268	flat surfaces
+269	curved surfaces
+270	a closed milk tin
+271	a block of wood
+272	a glass marble
+273	${vcap(aan(s.nm))} has ${s.d}.
+274	Hence the number of ${b3W(attr)} = ${ans}.
+276	The solid that has ${B3S[k].d} is ${aan(B3S[k].nm)}.
+277	The name of a prism is determined by the shape of its uniform cross section (base).
+278	The cross section is ${P} (${n} sides), so it is ${aan(B3S[k].nm)}.
+279	${P} prism
+280	${P}-based pyramid
+281	The ${P} base has ${n} sides and a prism has 2 bases.
+282	Faces = 2 + ${n} = ${F}
+283	Edges = ${n} × 3 = ${E}
+284	Vertices = ${n} × 2 = ${V}
+285	The ${P} base has ${n} sides and a pyramid has 1 apex.
+286	Faces = 1 + ${n} = ${F}
+287	Edges = ${n} × 2 = ${E}
+288	Vertices = ${n} + 1 = ${V}
+290	${F} faces, ${E} edges, ${V} vertices
+291	${n === 4 ? 'quadrilateral' : P}-based pyramid
+292	The number of vertices is even (${V}) and edges = 3 × ${n}: a property of a prism with an ${n}-sided base.
+293	Check: faces = ${n} + 2 = ${F}, edges = 3 × ${n} = ${E}, vertices = 2 × ${n} = ${V}.
+294	Number of faces = number of vertices (${F}): a property of a pyramid.
+295	The base has ${n} sides because edges = 2 × ${n} = ${E}, vertices = ${n} + 1 = ${V}.
+296	shape of its base
+297	${F} + ${V} − ${E} = 2 (verified)
+298	The result is 2, so Euler's formula is verified.
+299	its number of faces
+300	${F} faces
+301	${V} vertices
+302	joined on top
+303	Cube with a pyramid on top
+304	base to base
+305	Two joined pyramids
+306	The net consists of 6 equal squares, so it forms a cube.
+307	The net consists of 6 rectangles (3 equal pairs), so it forms a cuboid.
+308	The net consists of 2 triangles and 3 rectangles, so it forms a triangular prism.
+309	The net consists of 1 square and 4 triangles, so it forms a square-based pyramid.
+310	The net consists of 4 triangles, so it forms a triangular-based pyramid.
+311	The net consists of 1 rectangle and 2 circles, so it forms a cylinder.
+312	The net consists of 1 sector of a circle and 1 circle, so it forms a cone.
+313	Net of a cuboid
+316	No
+317	Fold the net with one square as the base.
+318	Each square becomes a different face.
+319	All six faces of the cube are complete without overlapping, so this net can form a cube.
+320	At least two squares overlap at the same face position.
+321	So one face of the cube will be open; this net cannot form a cube.
+322	A triangular prism needs 3 rectangles and 2 triangles.
+323	One triangle is at the top end and the other at the bottom end, so both bases are closed.
+324	So this net can form a triangular prism.
+325	A triangular prism needs 2 triangles at two opposite ends.
+326	In the diagram, both triangles are at the same end, so they will overlap.
+327	The other end is open, so this net cannot form a triangular prism.
+328	A cylinder needs 1 rectangle and 2 circles.
+329	One circle on the top side and one on the bottom side of the rectangle.
+330	So this net can form a cylinder.
+331	Both circles are on the same side (top).
+332	When rolled, both circles cover the same end, while the bottom end is open.
+333	So this net cannot form a cylinder.
+334	A square-based pyramid needs 1 square and 4 triangles.
+335	Each side of the square has a triangle, and all the triangles meet at the apex.
+336	So this net can form a pyramid.
+337	A square-based pyramid needs 4 triangular faces.
+338	This net has only 3 triangles, so one side face is open.
+339	So this net cannot form a closed pyramid.
+341	a cube with sides of ${p} units
+342	a cuboid measuring ${p} units × ${l} units × ${t} units
+343	Square grid
+344	A cube has 6 equal square faces.
+345	Draw 4 joined ${p} × ${p} squares in a row.
+346	Draw one square above and one below the second square.
+347	A cuboid has 2 faces of ${p} × ${l}, 2 faces of ${p} × ${t} and 2 faces of ${l} × ${t}.
+348	Draw 4 joined rectangles in a row (widths ${l}, ${p}, ${l}, ${p}) with a height of ${t}.
+349	Draw a ${p} × ${l} rectangle above and below the first ${p} × ${t} rectangle.
+350	Other correct nets are also accepted.
+351	Refer to the answer diagram (one of the possible nets).
+353	Make the face ${X} the base and fold the net.
+354	The faces adjacent to ${X} become the side faces: ${b3Dan(adj.map(j => labs[j]).sort())}.
+355	The remaining face, ${Y}, becomes the top cover, so ${Y} is opposite ${X}.
+357	Length of rectangle = circumference of base = 2πr
+359	Length of rectangle = circumference of the circular base
+361	Horizontal strip = x + p + x + p
+362	Net of a dice
+363	net of a cone
+364	a cube with sides of ${s} cm
+365	A gift box is in the shape of a cube with sides of ${s} cm. What is the minimum area of wrapping paper needed to wrap the whole box?
+366	N only counted 4 faces. A cube has 6 faces.
+367	Surface area of a cube = 6s²
+368	a cuboid measuring ${p} cm × ${l} cm × ${t} cm
+369	A cuboid shoe box measures ${p} cm × ${l} cm × ${t} cm. Calculate the area of cardboard needed to make the box (including the cover).
+370	Each face of a cuboid has a pair of the same size; the total area of three faces must be multiplied by 2.
+371	Surface area = 2(lw + lh + wh)
+372	a right prism with a right-angled triangular cross section with sides of ${a} cm, ${b} cm and ${c} cm, and a length of ${L} cm
+373	A door stopper is in the shape of a right prism with a right-angled triangular cross section with sides of ${a} cm, ${b} cm and ${c} cm. Its length is ${L} cm. The whole surface is painted. Calculate the area painted.
+374	N only counted one triangular face. A prism has 2 triangular faces.
+375	Area of 2 triangular faces = 2 × ${fr(1, 2)} × ${a} × ${b} = ${a * b} cm²
+376	Area of 3 rectangular faces = (${a} + ${b} + ${c}) × ${L} = ${(a + b + c) * L} cm²
+377	Total = ${a * b} + ${(a + b + c) * L} = ${A} cm²
+378	a right pyramid with a square base of sides ${s} cm and a slant height of each triangular face of ${h} cm
+379	A model pyramid has a square base with sides of ${s} cm. The slant height of each triangular face is ${h} cm. The whole surface of the model is painted. Calculate the area painted.
+380	N forgot the 
+381	 in the area of a triangle (
+382	 × base × height).
+383	Area of base = ${s} × ${s} = ${s * s} cm²
+384	Area of 4 triangular faces = 4 × ${fr(1, 2)} × ${s} × ${h} = ${2 * s * h} cm²
+385	Total = ${s * s} + ${2 * s * h} = ${A} cm²
+386	a closed cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm
+387	A closed milk tin is in the shape of a cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm. Calculate the area of the metal sheet used to make the tin.
+388	N only counted one circular base. A closed cylinder has 2 bases.
+389	Surface area = 2πr² + 2πrh
+390	a solid cone with a radius of ${b3n(j)} cm and a slant height of ${s} cm
+391	A block of wood in the shape of a cone has a radius of ${b3n(j)} cm and a slant height of ${s} cm. The whole surface is varnished. Calculate the area varnished.
+392	N only counted the curved surface πrs. The base area πr² must also be added.
+393	Surface area = πr² + πrs
+394	a sphere with a radius of ${b3n(j)} cm
+395	A ball in the shape of a sphere has a radius of ${b3n(j)} cm. Calculate the surface area of the ball.
+396	N used the formula for the area of a circle πr². Surface area of a sphere = 4πr².
+397	Surface area of a sphere = 4πr²
+398	length of the side of the cube
+399	 measuring ${p} cm × ${l} cm × t cm
+400	value of t
+401	closed cylinder
+402	 with a radius of ${b3n(j)} cm
+403	height of the cylinder
+404	radius of the sphere
+405	solid cone
+406	slant height of the cone
+409	a right pyramid with a square base of sides ${s} cm and a vertical height of ${H} cm
+410	Find the slant height of the triangular face first.
+411	Slant height of the triangular face = ${rt(`${H}² + ${hb}²`)} = ${rt(H * H + hb * hb)} = ${hs} cm (Pythagoras theorem)
+412	Area of 4 triangles = 4 × ${fr(1, 2)} × ${s} × ${hs} = ${2 * s * hs} cm²
+413	Total = ${s * s} + ${2 * s * hs} = ${A} cm²
+414	a solid cone with a radius of ${j} cm and a vertical height of ${t} cm
+415	Find the slant height of the cone first.
+416	Slant height s = ${rt(`${j}² + ${t}²`)} = ${rt(j * j + t * t)} = ${s} cm
+418	an open cylindrical container with a radius of ${b3n(j)} cm and a height of ${t} cm
+419	a pencil holder
+420	Open container: 1 circular base + curved surface
+421	Area = πr² + 2πrh
+422	an open cuboid box measuring ${p} cm × ${l} cm × ${t} cm
+423	a storage box
+424	Open box: base + 4 side faces
+425	Area = ${p} × ${l} + 2(${p} × ${t}) + 2(${l} × ${t})
+426	Capsule
+427	Model rocket
+428	solid hemisphere
+429	Hemisphere
+430	water tank
+431	Open tank
+432	A container in the shape of a cube with sides of ${s} cm is filled with sand. What is the volume of the sand?
+433	N only calculated the area of one face. Volume of a cube = s × s × s.
+434	Volume of a cube = s³
+435	A block of wood in the shape of a cuboid measures ${p} cm × ${l} cm × ${t} cm. Calculate the volume of the block of wood.
+436	N only calculated the base area. Volume = base area × height.
+437	Volume = l × w × h
+438	a right prism with a right-angled triangular cross section with a base of ${b} cm and a height of ${h} cm, and a length of ${L} cm
+439	A chocolate bar is in the shape of a right prism with a right-angled triangular cross section with a base of ${b} cm and a height of ${h} cm. Its length is ${L} cm. Calculate the volume of the chocolate.
+440	 in the area of the triangle. Area of cross section = 
+441	 × base × height.
+442	Volume of a prism = area of cross section × length
+443	Area of cross section = ${fr(1, 2)} × ${b} × ${h} = ${A} cm²
+444	Volume = ${A} × ${L} = ${V} cm³
+445	a prism with a cross-sectional area of ${A} cm² and a length of ${L} cm
+446	A piece of wood in the shape of a prism has a cross-sectional area of ${A} cm² and a length of ${L} cm. Calculate the volume of the wood.
+447	N added the area to the length. Volume = area of cross section × length.
+448	a cylinder with a radius of ${b3n(j)} cm and a height of ${t} cm
+449	A drink can in the shape of a cylinder has a radius of ${b3n(j)} cm and a height of ${t} cm. Calculate the volume of the can.
+450	N used the diameter, not the radius, in the formula πr²h.
+451	Volume of a cylinder = πr²h
+452	a right pyramid with a square base of sides ${s} cm and a height of ${H} cm
+453	A glass model pyramid has a square base with sides of ${s} cm and a height of ${H} cm. Calculate the volume of the model.
+454	N forgot to multiply by 
+455	. Volume of a pyramid = 
+456	 × base area × height.
+457	Volume of a pyramid = 
+458	 × base area × height
+459	Volume = ${fr(1, 3)} × ${s * s} × ${H}
+460	a cone with a radius of ${b3n(j)} cm and a height of ${t} cm
+461	A cone-shaped container with a radius of ${b3n(j)} cm and a height of ${t} cm is filled with water. Calculate the volume of the water.
+462	. Volume of a cone = 
+463	Volume of a cone = 
+464	A chocolate ball in the shape of a sphere has a radius of ${b3n(j)} cm. Calculate the volume of the chocolate ball.
+465	N used r², not r³. Volume of a sphere = 
+466	Volume of a sphere = 
+467	1 litre = 1000 cm³
+468	= ${b3n(v / 1000)} litres
+469	1 litre = 1000 ml
+470	${b3n(v)} litres = ${b3n(v)} × 1000
+471	1 m = 100 cm, so 1 m³ = 100 × 100 × 100 = 1 000 000 cm³
+472	1 m³ = 1 000 000 cm³ = 1000 litres
+473	= ${b3n(v * 1000)} litres
+474	a bottle
+475	a tank
+476	a pail
+477	a container
+478	Container
+479	 with a length of ${p} cm and a width of ${l} cm
+480	height of the cuboid
+481	height of the cone
+482	right pyramid
+483	 with a square base of sides ${s} cm
+484	height of the pyramid
+486	Volume of water = ${p} × ${l} × ${b3n(t)} = ${V} cm³
+487	Base area of cylinder = 
+488	Height of water = ${V} ÷ 154 = ${h} cm
+489	Cylindrical container
+490	Volume of water = ${fr(22, 7)} × 7² × ${t} = ${V} cm³
+491	Base area of cuboid = ${p} × ${l} = ${p * l} cm²
+492	Depth = ${V} ÷ ${p * l} ${b3eq(h, 'cm')}
+493	Volume = ${fr(22, 7)} × ${b3n(j)}² × ${t} = ${b3n(V)} cm³
+494	Capacity = ${b3n(V)} ÷ 1000 ${b3eq(V / 1000, 'litres')}
+495	Volume = ${p} × ${l} × ${t} = ${b3n(V)} m³
+496	1 m³ = 1000 litres
+497	Volume = ${b3n(V)} × 1000 = ${b3n(V * 1000)} litres
+498	Pond
+500	Volume = area of cross section × length
+501	Area of trapezium = ${fr(1, 2)} × (${a} + ${b}) × ${h} = ${A} cm²
+502	Ice cream
+503	Metal sphere
+505	Name this 3D shape.
+506	How many <b>${b3W(a)}</b> does ${aan(s.nm)} have?
+507	How many <b>${b3W(what)}</b> does this ${s.nm} have?
+508	${B3POLY[n]} prism
+509	${B3POLY[n]}-based pyramid
+510	${vcap(B3POLY[n])}-based pyramid
+511	${vcap(B3POLY[n])} prism
+512	${B3POLY[n + 1] || B3POLY[n - 1]} prism
+513	${B3POLY[n + 1] || B3POLY[n - 1]}-based pyramid
+514	${B3POLY[n - 1]}-based pyramid
+515	${B3POLY[n - 1]} prism
+516	How many <b>${b3W(what)}</b> does ${pr ? `${aan(B3POLY[n])} prism` : `${aan(B3POLY[n])}-based pyramid`} have?
+517	What solid does this net form?
+518	Yes, it can form a cube
+519	No, some faces overlap
+520	Yes, it can form a cuboid
+521	No, one face is missing
+522	Can this net be folded into a cube?
+523	Which face is opposite the face <b>${labs[xi]}</b>?
+524	A cylinder has a radius of ${b3n(j)} cm. What is the length of the rectangle in its net? (π = ${fr(22, 7)})
+525	A cone has a radius of ${j} cm and a slant height of ${s} cm. What is the angle of the sector in its net?
+526	A cube has sides of ${s} cm. What is its surface area?
+527	What is the surface area of this cuboid?
+528	Closed cylinder: r = ${b3n(j)} cm, h = ${t} cm. Surface area? (π = ${fr(22, 7)})
+529	A sphere has a radius of ${b3n(j)} cm. Surface area? (π = ${fr(22, 7)})
+530	Cone: r = ${b3n(j)} cm, slant height ${s} cm. Surface area? (π = ${fr(22, 7)})
+531	A square-based pyramid with sides of ${s} cm and a vertical height of ${H} cm. Surface area?
+532	The surface area of a cube is ${A} cm². What is the length of its side?
+533	The surface area of a sphere is ${b3n(A)} cm². What is its radius? (π = ${fr(22, 7)})
+534	What is the volume of this cuboid?
+535	Volume of a cube with sides of ${s} cm?
+536	Cylinder: r = ${b3n(j)} cm, h = ${t} cm. Volume? (π = ${fr(22, 7)})
+537	Cone: r = ${b3n(j)} cm, h = ${t} cm. Volume? (π = ${fr(22, 7)})
+538	A square-based pyramid with sides of ${s} cm and a height of ${H} cm. Volume?
+539	A sphere has a radius of ${j} cm. Volume?${b3PiTx(pi).replace('Use ', '')}
+540	The volume of a cylinder with a radius of ${b3n(j)} cm is ${b3n(V)} cm³. Height of the cylinder? (π = ${fr(22, 7)})
+541	A sphere with a radius of ${R} cm is melted into small spheres with a radius of ${rr} cm. How many small spheres?
+542	Faces, edges & vertices
+543	Surface area
+544	Volume

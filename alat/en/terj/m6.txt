@@ -1,0 +1,61 @@
+bentangan:0	>Open the Net · Chapter 6<
+bentangan:3	>📄 Open<
+bentangan:4	>Fold 📦<
+bentangan:5	>📄 Open<
+bentangan:6	>📦 Fold<
+bentangan:8	="Net"
+bentangan:10	'Surface area = 6 × (4 × 4) = 6 × 16 = <b>96 cm²</b>'
+bentangan:11	'Cube with sides of 4 cm'
+bentangan:12	'Surface area = 2(24) + 2(18) + 2(12) = <b>108 cm²</b>'
+bentangan:13	'Cuboid 6 cm × 4 cm × 3 cm'
+bentangan:14	'Surface area = 2(6) + 18 + 24 + 30 = <b>84 cm²</b>'
+bentangan:15	'Prism: triangle 3-4-5 cm, length 6 cm'
+bentangan:16	'Surface area = 36 + 4 × (½ × 6 × 5) = 36 + 60 = <b>96 cm²</b>'
+bentangan:17	'Pyramid with a 6 cm × 6 cm base, slant height 5 cm'
+bentangan:18	'Surface area = 2(πr²) + 2πrh = 2(154) + 440 = <b>748 cm²</b>'
+bentangan:19	'Cylinder r = 7 cm, h = 10 cm (π = 22/7)'
+bentangan:20	'Cube'
+bentangan:21	'Cuboid'
+bentangan:22	'Prism'
+bentangan:23	'Pyramid'
+bentangan:24	'Cylinder'
+bentangan:26	'The number on each face is its area (cm²).'
+bentangan:27	'Drag the shape to rotate it. Open it again to see the area of each face.'
+isi-air:0	>Fill with Water · Chapter 6<
+isi-air:3	>💧 Fill with Water<
+isi-air:4	>🫗 Cone vs Cylinder<
+isi-air:6	="Volume"
+isi-air:8	'Cuboid'
+isi-air:9	'Prism'
+isi-air:10	'Cylinder'
+isi-air:11	'Cone & Cylinder'
+isi-air:12	'Pyramid & Prism'
+isi-air:14	`Height of container = ${o.H} cm`
+isi-air:15	`<div class="f2">Area of cross section (A) = ${o.Atx} cm²</div><div class="f">Volume of water = A × h = ${o.A} × ${lv} = <b>${o.A*lv} cm³</b></div>${lv>=o.H?`<div class="tip">Full! Volume of ${o.n.toLowerCase()} = ${o.A} × ${o.H} = <b>${o.A*o.H} cm³</b></div>`:'<div class="tip">The water rises layer by layer — each layer is the same cross section.</div>'}`
+isi-air:16	`<div class="seg" id="ssel">${SH.map((x,i)=>`<button data-s="${i}" class="${i===si?'on':''}">${x.n}</button>`).join('')}</div>\n <div class="line"><label for="hr">Height of water</label><input type="range" id="hr" min="0" max="${o.H}" step="0.5" value="${lv}"></div>\n <div class="btns"><button class="big" id="go">💧 Fill up</button><button class="big alt sm" id="rs" aria-label="Empty">↺</button></div>`
+isi-air:17	'Cone'
+isi-air:18	'Pyramid'
+isi-air:19	'Same base, same height'
+isi-air:20	`<b class="t">3 ${a}s = 1 full ${b}!</b><div class="f">Volume of ${a} = <b>⅓ × volume of ${b}</b></div><div class="f2">${P.circ?'Cone = ⅓ × πr² × h':'Pyramid = ⅓ × base area × h'}</div>`
+isi-air:21	`<div class="f">Pours: <b>${pours} / 3</b></div><div class="tip">Pour a ${a} full of water into the ${b}. How many pours are needed to fill it?</div>`
+isi-air:22	`<div class="seg">${PAIR.map((x,i)=>`<button data-p="${i}" class="${i===pi_?'on':''}">${x.n}</button>`).join('')}</div><div class="btns"><button class="big" id="go">🫗 Pour</button><button class="big alt sm" id="rs" aria-label="Reset">↺</button></div>`
+isi-air:+1	a=P.circ?'kon':'piramid',b=P.circ?'silinder':'prisma'	a=P.circ?'cone':'pyramid',b=P.circ?'cylinder':'prism'
+putar-3d:0	>Rotate 3D · Chapter 6<
+putar-3d:3	>🟦 Faces<
+putar-3d:4	>📏 Edges<
+putar-3d:5	>🔴 Vertices<
+putar-3d:6	>Drag the shape to rotate it. Press a button to count.<
+putar-3d:8	="3D shape"
+putar-3d:10	'Cube'
+putar-3d:11	'Cuboid'
+putar-3d:12	'Prism'
+putar-3d:13	'Triangular prism'
+putar-3d:14	'Pyramid'
+putar-3d:15	'Quadrilateral-based pyramid'
+putar-3d:16	'Cylinder'
+putar-3d:17	'Cone'
+putar-3d:18	'Sphere'
+putar-3d:21	'Faces'
+putar-3d:22	'Edges'
+putar-3d:23	'Vertices'
+putar-3d:24	`<div class="tip">${o.m[0]?o.m[0]+' flat faces + ':''}${o.m[1]} curved surfaces${o.t?' · curved edges':''}</div>`
