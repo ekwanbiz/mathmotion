@@ -4,11 +4,12 @@
    dan ganti H di bawah (semua orang perlu log masuk semula).
    Pautan Kuiz Online murid (#/q/...) tidak dikunci. */
 (function () {
+  var AKTIF = false; // true = kunci dihidupkan (3 Dis: cikgu buka semula, eksperimen sahaja)
   var H = '583b40caf69484745e3dccc7fc3d9519ca521098813a19efbafd628fd02fc8c6', K = 'terokamath-masuk';
   var ok = false;
   try { ok = localStorage.getItem(K) === H; } catch (e) {}
   window.tmLogKeluar = function () { try { localStorage.removeItem(K); } catch (e) {} location.reload(); };
-  if (ok || /^#\/q\//.test(location.hash)) return;
+  if (!AKTIF || ok || /^#\/q\//.test(location.hash)) return;
   var dalam = false; try { dalam = window.self !== window.top; } catch (e) { dalam = true; }
   var st = document.createElement('style');
   st.textContent = 'body>*:not(#tmKunci){visibility:hidden!important}html,body{overflow:hidden!important}' +
