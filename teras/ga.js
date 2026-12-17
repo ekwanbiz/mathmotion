@@ -4,6 +4,13 @@
    Rekod halaman/tab sahaja – tiada nama atau data murid. Link kongsi (#/k/…) dan kod kuiz (#/q/…)
    TIDAK dihantar: hanya segmen pertama hash direkod sebagai laluan maya, cth. /isomove/nota/.
    Game: /game/<id-game>/<id-bab>/ */
+/* Analytic X (app pantau Cg. Ikhwan): kira pelawat setiap halaman. Hanya laluan + segmen pertama hash. */
+(function () {
+  if (location.hostname !== 'terokamath.com') return;
+  var s = document.createElement('script'); s.defer = true;
+  s.src = 'https://ekwanbiz.github.io/analyticx/t.js'; s.setAttribute('data-app', 'terokamath');
+  document.head.appendChild(s);
+})();
 (function () {
   var ID = 'G-CDH0P91G0V';
   if (location.hostname !== 'terokamath.com') return;
