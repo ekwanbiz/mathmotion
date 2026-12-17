@@ -28,7 +28,7 @@ html.light{--bg:#F4F6FB;--nav:#FFFFFF;--surf:#FFFFFF;--bd:#D5DCE8;--tx:#14152B;-
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;min-height:100vh}
 button,a{font:inherit;color:inherit}
-header{height:64px;display:flex;align-items:center;gap:14px;padding:0 20px;padding-top:env(safe-area-inset-top,0);background:var(--nav);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:2}
+header{height:calc(64px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:14px;padding:0 20px;padding-top:env(safe-area-inset-top,0px);background:var(--nav);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:2}
 .back{height:44px;padding:0 14px;display:flex;align-items:center;gap:6px;border-radius:12px;border:1px solid var(--bd);text-decoration:none;font-weight:700;font-size:15px}
 .ttl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px}.ttl span{color:var(--am)}
 main{max-width:1240px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:400px 1fr;gap:30px}
