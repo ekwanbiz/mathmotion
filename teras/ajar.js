@@ -572,7 +572,7 @@ function bindTayang() {
 }
 document.addEventListener('keydown', e => {
   if (!ajIsPlay()) return;
-  if (e.target.closest && e.target.closest('input,textarea,select,.lv')) return;
+  if (e.target.closest && (e.target.closest('input,textarea,select') || (e.target.closest('.lv') && (e.key === ' ' || e.key === 'Enter')))) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('a,button,label')) return;
     e.preventDefault(); ajNext();

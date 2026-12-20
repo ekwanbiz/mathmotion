@@ -138,7 +138,7 @@ function tmLive(st, s, revealAll) {
 }
 document.addEventListener('keydown', e => {
   if (!/^#\/nota\/\d/.test(location.hash)) return;
-  if (e.target.closest && e.target.closest('input,textarea,select,.lv')) return;
+  if (e.target.closest && (e.target.closest('input,textarea,select') || (e.target.closest('.lv') && (e.key === ' ' || e.key === 'Enter')))) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
     if (e.key === 'Enter' && e.target.closest && e.target.closest('a,button')) return;
     e.preventDefault(); nextStep();
