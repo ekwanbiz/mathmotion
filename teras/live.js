@@ -30,7 +30,7 @@
   /* ---------- kotak "Cuba dulu" (contoh) ---------- */
   function cuba(ctx, items, diFig) {
     const en = ctx.en;
-    const box = el(`<div class="lv lv-cuba" role="group" aria-label="${en ? 'Try first' : 'Cuba dulu'}"><b>${en ? 'TRY FIRST' : 'CUBA DULU'}</b>${items.map((it, i) => `<label>${it.l}<input data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="${it.l.replace(/<[^>]+>/g, '')}">${it.u || ''}</label>`).join('')}<button type="button" class="lv-btn">${en ? 'Check' : 'Semak'}</button><span class="lv-fb" aria-live="polite"></span></div>`);
+    const box = el(`<div class="lv lv-cuba" role="group" aria-label="${en ? 'Try first' : 'Cuba dulu'}"><b>${en ? 'TRY FIRST' : 'CUBA DULU'}</b>${items.map((it, i) => `<label>${it.l}<input data-i="${i}" inputmode="${items.some(t => t.a < 0) ? 'text' : 'decimal'}" autocomplete="off" aria-label="${it.l.replace(/<[^>]+>/g, '')}">${it.u || ''}</label>`).join('')}<button type="button" class="lv-btn">${en ? 'Check' : 'Semak'}</button><span class="lv-fb" aria-live="polite"></span></div>`);
     const tgt = [...ctx.txt.children].find(c => /Penyelesaian|Solution/.test(c.textContent) && c.querySelector('.rv, b') && c.textContent.trim().length < 40) || [...ctx.txt.children].find(c => c.classList.contains('rv') || c.querySelector('.rv'));
     if (diFig) { ctx.fig.appendChild(box); const sv = ctx.fig.querySelector('svg.sl-svg'); if (sv) sv.style.maxHeight = '40vh'; }
     else if (tgt) ctx.txt.insertBefore(box, tgt); else ctx.txt.appendChild(box);
@@ -38,7 +38,7 @@
     let cubaan = 0;
     const semak = () => {
       let ok = 0;
-      inp.forEach((x, i) => { const v = parseFloat(String(x.value).replace(',', '.').replace(/[^\d.\-]/g, '')); const b = Math.abs(v - items[i].a) < 0.05; x.classList.toggle('ok', b); x.classList.toggle('no', !b); if (b) ok++; });
+      inp.forEach((x, i) => { const v = parseFloat(String(x.value).replace(/[−–]/g, '-').replace(',', '.').replace(/[^\d.\-]/g, '')); const b = Math.abs(v - items[i].a) < 0.05; x.classList.toggle('ok', b); x.classList.toggle('no', !b); if (b) ok++; });
       cubaan++;
       if (ok === inp.length) { fb.className = 'lv-fb ok'; fb.textContent = en ? 'Correct! Well done 🎉' : 'Betul! Syabas 🎉'; ctx.revealAll(); }
       else {
