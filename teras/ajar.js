@@ -564,14 +564,15 @@ function bindTayang() {
   const st = document.getElementById('stage');
   if (st) {
     let x0 = null, y0 = 0;
-    st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    st.addEventListener('touchstart', e => { x0 = e.target.closest && e.target.closest('.lv') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     st.addEventListener('touchend', e => { if (x0 == null || AJ.tool) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) ajNext(); else ajPrev(); } }, { passive: true });
   }
   bindPen();
+  if (it.t === 'slaid' && typeof tmLive === 'function') tmLive(st, slideOf(it), () => { AJ.r = 999; ajApplyReveal(); });
 }
 document.addEventListener('keydown', e => {
   if (!ajIsPlay()) return;
-  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,.lv')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('a,button,label')) return;
     e.preventDefault(); ajNext();

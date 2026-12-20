@@ -860,3 +860,32 @@ html.t2 .slbar{border-bottom:2px solid var(--line)}
 .tmsw.on .tmpv{border-color:var(--pu);box-shadow:0 0 0 3px color-mix(in srgb,var(--pu) 35%,transparent)}
 .tmsw.on .tmnm{color:var(--pu)}
 @media (max-width:520px){.tmgrid{grid-template-columns:repeat(3,1fr)}}
+/* =================== Slaid interaktif (.lv, TM_LIVE) =================== */
+.sl-fig:has(>.lv){flex-direction:column;align-items:stretch;gap:8px}
+.lv{display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);width:100%;font-size:calc(var(--fs) * .72);color:var(--tx)}
+.lv svg.lv-svg{width:100%;height:auto;max-height:52vh;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.lv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:center}
+.lv-bar label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mu)}
+.lv-bar input[type=range]{width:clamp(120px,14vw,220px);accent-color:var(--c);height:28px}
+.lv-n{min-width:2.2em;text-align:center;font-family:var(--head);font-weight:700;font-size:1.25em;color:var(--c)}
+.lv-btn{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--bd);border-bottom-width:4px;background:var(--surf);color:var(--tx);font:inherit;font-weight:800;cursor:pointer}
+.lv-btn:hover{border-color:var(--c)}
+.lv-btn.on{background:var(--c);border-color:var(--c);color:var(--on)}
+.lv-btn:active{transform:translateY(2px);border-bottom-width:2px}
+.lv-info{margin:0;text-align:center;font-weight:700;line-height:1.4}
+.lv-info b{color:var(--c)}
+.lv-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.lv-chip{min-height:40px;padding:2px 4px;border-radius:10px;border:2px solid var(--bd);background:var(--surf);color:var(--tx);font:inherit;font-size:.86em;font-weight:800;cursor:pointer;line-height:1.15}
+.lv-chip.s{border-color:var(--tr);color:var(--tr)}.lv-chip.t{border-color:var(--pa);color:var(--pa)}
+.lv-chip.ok{background:color-mix(in srgb,var(--gr) 18%,transparent);border-color:var(--gr)}.lv-chip.no{background:color-mix(in srgb,var(--rd) 18%,transparent);border-color:var(--rd)}
+.lv-cuba{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-radius:14px;border:2px dashed color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 6%,transparent)}
+.lv-cuba>b{color:var(--c);font-family:var(--head);letter-spacing:.04em}
+.lv-cuba label{display:flex;align-items:center;gap:5px;font-weight:700}
+.lv-cuba input{width:4.4em;min-height:38px;padding:0 8px;border-radius:10px;border:2px solid var(--bd);background:var(--surf);color:var(--tx);font:inherit;font-weight:800;text-align:center}
+.lv-cuba input:focus{outline:none;border-color:var(--c)}
+.lv-cuba input.ok{border-color:var(--gr);background:color-mix(in srgb,var(--gr) 14%,var(--surf))}.lv-cuba input.no{border-color:var(--rd);background:color-mix(in srgb,var(--rd) 12%,var(--surf))}
+.lv-fb{font-weight:800}.lv-fb.ok{color:var(--gr)}.lv-fb.no{color:var(--rd)}
+.sl-fig:has(>.lv-ov){position:relative}.lv-ov{position:absolute;right:6px;top:6px;width:auto}.lv-ov .lv-btn{min-height:34px;padding:0 10px;font-size:.92em;opacity:.85}
+.lv-drag{cursor:grab}.lv-drag:active{cursor:grabbing}
+@media (max-width:600px){.lv{font-size:14px}.lv-chips{grid-template-columns:repeat(3,1fr)}.lv svg.lv-svg{max-height:44vh}}
+@media print{.lv-bar,.lv-cuba,.lv-chips{display:none}}

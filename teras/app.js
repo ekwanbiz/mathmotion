@@ -118,16 +118,27 @@ function bindSlide() {
   document.getElementById('printSub').onclick = () => printSlides(SLIDES.filter(x => x.sub === s.sub));
   const st = document.getElementById('stage');
   let x0 = null, y0 = 0;
-  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  st.addEventListener('touchstart', e => { x0 = e.target.closest && e.target.closest('.lv') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   st.addEventListener('touchend', e => {
     if (x0 == null || AJ.tool) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) nextStep(); else prevStep(); }
   }, { passive: true });
   bindPen();
+  tmLive(st, s, () => { NOTA.r = 999; applyReveal(); });
+}
+/* Slaid interaktif: fail <bab>/interaktif.js daftar TM_LIVE['sub/n'] = ctx => {...}. Dijalankan selepas slaid dipapar
+   (NOTA & Pelan Mengajar). Cetakan & pratonton guna slideHTML biasa (statik). Elemen dalam .lv tidak mencetus leret slaid. */
+window.TM_LIVE = window.TM_LIVE || {};
+function tmLive(st, s, revealAll) {
+  if (!st || !s) return; const f = TM_LIVE[s.sub + '/' + s.n]; if (!f) return;
+  const root = st.querySelector('.slide'); if (!root) return;
+  const light = slPal();
+  try { f({ root, txt: root.querySelector('.sl-text'), fig: root.querySelector('.sl-fig'), s, light, th: x => themed(x, light), en: typeof tmEN !== 'undefined' && !!tmEN, revealAll: revealAll || (() => {}) }); }
+  catch (e) { console.error('TM_LIVE', s.sub, s.n, e); }
 }
 document.addEventListener('keydown', e => {
   if (!/^#\/nota\/\d/.test(location.hash)) return;
-  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,.lv')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
     if (e.key === 'Enter' && e.target.closest && e.target.closest('a,button')) return;
     e.preventDefault(); nextStep();
