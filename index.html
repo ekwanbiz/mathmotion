@@ -64,6 +64,10 @@ html.light{--bg:#FFFFFF;--card:#FFFFFF;--line:#E5E5E5;--h:#3C3C3C;--p:#6B6B6B;--
 .hero{text-align:center;padding:22px 16px 6px}
 .hero h1{margin:0;font-size:28px;font-weight:900;color:var(--h);line-height:1.15}
 .hero p{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--p)}
+.lvl{display:flex;gap:4px;max-width:440px;height:54px;margin:14px 12px 0;padding:4px;border-radius:16px;border:2px solid var(--line);border-bottom-width:6px;background:var(--card)}
+.lvl button{flex:1 1 0;min-width:0;border:0;border-radius:11px;padding:0 4px;background:none;color:var(--mu);font:inherit;font-weight:900;font-size:15px;cursor:pointer}
+.lvl button[aria-pressed=true]{background:#4F46E5;color:#fff}
+@media(min-width:464px){.lvl{margin:14px auto 0}}
 .tabs{display:flex;justify-content:center;gap:6px;padding:14px 12px}
 .tabs button{flex:1 1 0;min-width:0;padding:0;max-width:120px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:16px;border:2px solid var(--line);border-bottom-width:6px;background:var(--card);color:var(--h);font:inherit;cursor:pointer}
 .tabs button b{font-size:22px;font-weight:900;line-height:1}.tabs button small{font-size:8.5px;font-weight:800;letter-spacing:.02em}
@@ -78,7 +82,7 @@ html.light{--bg:#FFFFFF;--card:#FFFFFF;--line:#E5E5E5;--h:#3C3C3C;--p:#6B6B6B;--
 .card .nm{font-size:14px;font-weight:800;line-height:1.25}
 .card .gl{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#0B0C18}
 .card .st{position:absolute;top:8px;right:10px;font-size:12px;font-weight:900;color:var(--star)}
-.card.soon{border-style:dashed;color:var(--ghost);cursor:default}.card.soon .gl{background:var(--card2);color:var(--ghost)}
+.card.soon{border-style:dashed;color:var(--ghost);cursor:default}.card.soon .gl{background:var(--card2);color:var(--ghost)}.card.sk{color:var(--p)}.card.sk .gl{background:#15162A}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:8px 24px}.top{padding-left:24px;padding-right:24px}}
@@ -194,11 +198,22 @@ const BAB={
  3:['Indeks','Bentuk Piawai','Simpanan & Pelaburan, Kredit & Hutang','Lukisan Berskala','Nisbah Trigonometri','Sudut & Tangen bagi Bulatan','Pelan & Dongakan','Lokus dalam Dua Dimensi','Garis Lurus'],
  4:['Fungsi & Persamaan Kuadratik','Asas Nombor','Penaakulan Logik','Operasi Set','Rangkaian dalam Teori Graf','Ketaksamaan Linear dalam Dua Pemboleh Ubah','Graf Gerakan','Sukatan Serakan Data Tak Terkumpul','Kebarangkalian Peristiwa Bergabung','Pengurusan Kewangan'],
  5:['Ubahan','Matriks','Insurans','Percukaian','Kekongruenan, Pembesaran & Gabungan Transformasi','Nisbah & Graf Fungsi Trigonometri','Sukatan Serakan Data Terkumpul','Pemodelan Matematik']};
+/* =================== Sekolah Rendah (tajuk ikut DSKP; T1 = KP2027, T2–6 = KSSR) =================== */
+const SKG={nombor:['123','#38BDF8'],operasi:['+ −','#34D399'],pecahan:['½','#FBBF24'],wang:['RM','#34D399'],masa:['12:30','#FB923C'],ukuran:['cm','#A78BFA'],ruang:['△','#F472B6'],koordinat:['(x,y)','#22D3EE'],data:['Data','#F472B6']};
+const SK46=[['Nombor Bulat & Operasi Asas','nombor'],['Pecahan, Perpuluhan & Peratus','pecahan'],['Wang','wang'],['Masa & Waktu','masa'],['Ukuran & Sukatan','ukuran'],['Ruang','ruang'],['Koordinat, Nisbah & Kadaran','koordinat']];
+const TAJUK={
+ 1:[['Nombor Bulat hingga 100','nombor'],['Operasi Asas','operasi'],['Wang','wang'],['Ruang','ruang'],['Masa','masa'],['Ukuran Panjang','ukuran'],['Pengurusan Data','data']],
+ 2:[['Nombor Bulat hingga 1000','nombor'],['Operasi Asas','operasi'],['Pecahan & Perpuluhan','pecahan'],['Wang','wang'],['Masa & Waktu','masa'],['Ukuran & Sukatan','ukuran'],['Ruang','ruang'],['Pengurusan Data','data']],
+ 3:[['Nombor Bulat hingga 10 000','nombor'],['Operasi Asas','operasi'],['Pecahan, Perpuluhan & Peratus','pecahan'],['Wang','wang'],['Masa & Waktu','masa'],['Ukuran & Sukatan','ukuran'],['Ruang','ruang'],['Koordinat','koordinat'],['Pengurusan Data','data']],
+ 4:[...SK46,['Pengurusan Data','data']],
+ 5:[...SK46,['Pengurusan Data','data']],
+ 6:[...SK46,['Pengurusan Data & Kebolehjadian','data']]};
 /* =================== Simpanan =================== */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function starsOf(a){if(!a.key)return 0;try{const o=JSON.parse(localStorage.getItem(a.key)||'null');return o&&+o.stars||0}catch(e){return 0}}
 const totalStars=()=>APPS.reduce((s,a)=>s+starsOf(a),0);
 let tab=+LS.get('mathmotion-tab','2');if(!(tab>=1&&tab<=5))tab=2;
+let sk=LS.get('mathmotion-peringkat','smk')==='sk',tahun=+LS.get('mathmotion-tahun','1');if(!(tahun>=1&&tahun<=6))tahun=1;
 /* =================== Ikon =================== */
 const LOGO=(s=34)=>`<svg class="logoM" width="${s}" height="${s}" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#15162A"/><circle cx="256" cy="256" r="178" fill="none" stroke="#2B2C4A" stroke-width="14"/><polygon points="256,62 290,222 256,256 222,222" fill="#2EE6A6"/><polygon points="450,256 290,290 256,256 290,222" fill="#FF8A3D"/><polygon points="256,450 222,290 256,256 290,290" fill="#B57BFF"/><polygon points="62,256 222,222 256,256 222,290" fill="#FFC93C"/><circle cx="256" cy="256" r="24" fill="#FFFFFF"/></svg>`;
 const I={
@@ -213,12 +228,15 @@ const I={
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* =================== Data kad =================== */
 function chapters(t){return BAB[t].map((nm,i)=>{const bab=i+1,app=APPS.find(a=>a.where.some(([tt,b])=>tt===t&&b===bab));return{t,bab,nm,app}})}
-const TCOL=['#3F8F02','#1580C2','#9B4FE0','#C26A00','#D93636'];
+const TCOL=['#3F8F02','#1580C2','#9B4FE0','#C26A00','#D93636','#0F7F78'];
 function cardHTML(c){
- if(!c.app)return`<div class="card soon" aria-disabled="true" data-soon="${c.bab}"><span class="gl">${c.bab}</span><span class="bb">BAB ${c.bab}</span><span class="nm">${esc(c.nm)}</span></div>`;
+ if(!c.app)return`<div class="card soon" aria-disabled="true" data-soon="Bab ${c.bab}"><span class="gl">${c.bab}</span><span class="bb">BAB ${c.bab}</span><span class="nm">${esc(c.nm)}</span></div>`;
  const a=c.app,s=starsOf(a);
  const pic=a.logo?`<img class="lgimg" src="${a.logo}" alt="" width="84" height="84">`:`<span class="gl" style="background:${a.col}">${a.glyph}</span>`;
  return`<a class="card" href="${a.path}" data-app="${a.id}" aria-label="Tingkatan ${c.t} Bab ${c.bab}, ${esc(c.nm)}">${pic}<span class="bb">BAB ${c.bab}</span><span class="nm">${esc(c.nm)}</span>${s?`<span class="st">★ ${s}</span>`:''}</a>`}
+const SKSIAP={'3-1':'/sk/t3-nombor/'};
+function tajukHTML([nm,g],i){const u=SKSIAP[tahun+'-'+(i+1)];if(u)return`<a class="card" href="${u}" aria-label="Tahun ${tahun} Tajuk ${i+1}, ${esc(nm)}"><span class="gl" style="background:#15162A;color:${SKG[g][1]}">${SKG[g][0]}</span><span class="bb">TAJUK ${i+1}</span><span class="nm">${esc(nm)}</span></a>`;
+ return`<div class="card soon sk" aria-disabled="true" data-soon="Tajuk ${i+1}"><span class="gl" style="color:${SKG[g][1]}">${SKG[g][0]}</span><span class="bb">TAJUK ${i+1}</span><span class="nm">${esc(nm)}</span></div>`}
 /* =================== Paparan =================== */
 const app=document.getElementById('app');
 const IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h6M7 12h4"/></svg>';
@@ -238,10 +256,11 @@ function home(){const light=document.documentElement.classList.contains('light')
   
   <div class="rolesw" role="group" aria-label="Mod pengguna"><button type="button" data-r="guru" aria-pressed="${!murid}" aria-label="Guru" title="Guru"><span class="ri">${IG}</span><span class="tx">Guru</span></button><button type="button" data-r="murid" aria-pressed="${murid}" aria-label="Murid" title="Murid"><span class="ri">${IM}</span><span class="tx">Murid</span></button></div>
   ${typeof tmLangBtn==='function'?tmLangBtn('ck sq langbtn'):''}<button class="ck sq" id="mode" aria-label="${light?'Tukar ke mod gelap':'Tukar ke mod cerah'}">${light?I.moon:I.sun}</button></header>
- <section class="hero"><h1>Teroka. Faham. Kuasai.</h1><p>Pilih tingkatan, kemudian pilih bab.</p>
+ <section class="hero"><h1>Teroka. Faham. Kuasai.</h1><p>${sk?'Pilih tahun, kemudian pilih tajuk.':'Pilih tingkatan, kemudian pilih bab.'}</p>
 </section>
- <div class="tabs" role="tablist" aria-label="Tingkatan">${[1,2,3,4,5].map(t=>`<button role="tab" data-t="${t}" aria-selected="${tab===t}" aria-label="Tingkatan ${t}"${tab===t?` style="background:${TCOL[t-1]}"`:''}><b>${t}</b><small>TINGKATAN</small></button>`).join('')}</div>
- <div class="grid" id="grid">${chapters(tab).map(cardHTML).join('')}</div>
+ <div class="lvl" role="group" aria-label="Peringkat sekolah"><button type="button" data-l="sk" aria-pressed="${sk}">Sekolah Rendah</button><button type="button" data-l="smk" aria-pressed="${!sk}">Sekolah Menengah</button></div>
+ <div class="tabs" role="tablist" aria-label="${sk?'Tahun':'Tingkatan'}">${(sk?[1,2,3,4,5,6]:[1,2,3,4,5]).map(t=>{const on=t===(sk?tahun:tab);return`<button role="tab" data-t="${t}" aria-selected="${on}" aria-label="${sk?'Tahun':'Tingkatan'} ${t}"${on?` style="background:${TCOL[t-1]}"`:''}><b>${t}</b><small>${sk?'TAHUN':'TINGKATAN'}</small></button>`}).join('')}</div>
+ <div class="grid" id="grid">${sk?TAJUK[tahun].map(tajukHTML).join(''):chapters(tab).map(cardHTML).join('')}</div>
  
  <footer class="milik"><div class="mk"><a class="tgk" href="https://t.me/cgikhwann" target="_blank" rel="noopener" aria-label="Komuniti Telegram Cg. Ikhwan" title="Sertai Komuniti Cg. Ikhwan di Telegram"><svg class="tgl" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="tgg" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#tgg)"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3.2 1 .4 3.1.2 4.7-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.9 11.4-50.6 33.5-4.8 3.3-9.1 4.9-13 4.8-4.3-.1-12.5-2.4-18.7-4.4-7.5-2.4-13.5-3.7-13-7.9.3-2.2 3.3-4.4 8.9-6.7z"/></svg></a><div><b class="mn">Teroka<span>Math</span></b><span class="mp">Cikgu Ikhwan</span><a class="tgt" href="https://t.me/cgikhwann" target="_blank" rel="noopener">Sertai komuniti di Telegram →</a></div></div>
  <nav class="ml" aria-label="Pautan"><a href="game/">Game Bebas</a><span aria-hidden="true">·</span><a href="#/pasang">Cara Pasang</a><span aria-hidden="true">·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdgxNeB9wg-rd7DI483IefrdaoQHgAqb5-bFadoP-Ey0L5asQ/viewform" target="_blank" rel="noopener">Lapor Kesilapan</a></nav>
@@ -254,9 +273,10 @@ function pasang(){return`<main class="pg"><a class="back" href="#/">${I.left} Ke
  <p class="note">Selepas dibuka sekali dengan internet, semua bab dimuat turun dan boleh digunakan tanpa internet.</p></main>`}
 function bindHome(){
  if(typeof tmBindLang==='function')tmBindLang();document.getElementById('mode').onclick=()=>{const h=document.documentElement,l=!h.classList.contains('light');h.classList.toggle('light',l);LS.set('mathmotion-mode',l?'cerah':'gelap');setTheme();render()};
- document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;LS.set('mathmotion-tab',String(tab));render()});
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const n=+b.dataset.t;if(sk){tahun=n;LS.set('mathmotion-tahun',String(n))}else{tab=n;LS.set('mathmotion-tab',String(n))}render()});
+ document.querySelectorAll('.lvl button').forEach(b=>b.onclick=()=>{sk=b.dataset.l==='sk';LS.set('mathmotion-peringkat',b.dataset.l);render()});
  document.querySelectorAll('[data-app]').forEach(a=>a.addEventListener('click',()=>LS.set('mathmotion-last',a.dataset.app)));
- document.querySelectorAll('[data-soon]').forEach(d=>d.onclick=()=>toast('Bab '+d.dataset.soon+' akan datang. Nantikan!'));
+ document.querySelectorAll('[data-soon]').forEach(d=>d.onclick=()=>toast(d.dataset.soon+' akan datang. Nantikan!'));
  document.querySelectorAll('.rolesw button').forEach(b=>b.onclick=()=>{const r=b.dataset.r;if((r==='murid')===isMurid())return;tmSetRole(r);render();toast(r==='murid'?'Mod Murid':'Mod Guru')})}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 function setTheme(){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.documentElement.classList.contains('light')?'#FFFFFF':'#0B0C18'}
