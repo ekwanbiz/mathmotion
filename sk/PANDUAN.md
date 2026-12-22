@@ -80,3 +80,19 @@ Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan m
 - Rajah mesti menunjukkan semua maklumat yang diperlukan untuk menjawab, termasuk pada soalan terakhir.
 - Contoh terbaik: `t4-nombor` (bentuk lazim dan bahagi panjang berwarna), `t4-pecahan` (langkah pecahan), `t4-wang`, `t4-masa`, `t4-ukuran` (unit bercampur), `t4-ruang`, `t4-koordinat`, `t4-data`. Salin pembantunya.
 - `belajar` maksimum 12 langkah; gabungkan langkah digit yang remeh. `IK` sudah digunakan oleh enjin.
+
+## Tahun 6 – tambahan
+- Nombor hingga 10 000 000. `warnaB`/`kataB` hanya sampai 999 999: buat pembantu sendiri dalam bab.js untuk digit juta (warna gelap biasa) dan sebutan "... juta ...".
+- Pecahan juta (penyebut 2, 4, 5, 8, 10), perpuluhan juta (hingga 3 tempat perpuluhan). Pecahan dan operasi bergabung dengan kurungan dan anu.
+- Muka surat PDF: satu fail, halaman PDF = hlm + 7.
+- Tajuk buku teks DSKP: Tahun 6 KSSR Semakan 2017. jawapan.txt ialah helaian jawapan semua bab; cari tajuk dan soalan yang betul.
+- Wang (Bab 3): istilah kewangan ikut buku. Kadar cukai, faedah dan dividen ialah contoh buku; tulis "contoh" atau tahunnya pada slaid. Tiada jenama. Insurans dan takaful: terangkan secara neutral, jangan galakkan produk.
+- Zon masa (Bab 4): guna bandar dan perbezaan yang diberi dalam buku. Semak dengan fakta sebenar (waktu musim panas boleh mengubah perbezaan); laporkan jika buku tidak tepat.
+- Kebolehjadian (Bab 8): mustahil, kecil kemungkinan, sama kemungkinan, besar kemungkinan, pasti. Elak situasi judi; guna guli, kad, dadu, cakera pusing, cuaca.
+
+## Pengajaran daripada Tahun 5 (semakan manager)
+- Contoh terbaik mengikut bab: `t5-nombor`, `t5-pecahan`, `t5-wang`, `t5-masa`, `t5-ukuran`, `t5-ruang` (protraktor, poligon), `t5-koordinat`, `t5-data` (carta pai). Salin pembantunya.
+- Kad kiraan jangan mengecil: digit bentuk lazim dan bahagi panjang sekurang-kurangnya 22px. Jika tiada ruang, pendekkan bahagian kiri.
+- Pecahan di dalam SVG mesti dilukis bertingkat dan boleh dibaca.
+- Ayat maskot jangan sebut nombor atau contoh yang tiada pada slaid.
+- Label data mesti berubah mengikut soalan semasa, supaya semua nombor yang diperlukan sentiasa kelihatan.
