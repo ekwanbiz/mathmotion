@@ -69,3 +69,14 @@ Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan m
 - Muka surat PDF: hlm 1–121 dalam Bahagian 1 (hlm + 7), hlm 122–250 dalam Bahagian 2 (hlm - 121).
 - Ujian `sk_rangka` hanya memeriksa keadaan awal dan akhir; lihat juga langkah tengah untuk isi yang terkeluar.
 - Nama global `mk*` milik enjin. Semak nama pembantu anda tidak bertembung dengan nota.js.
+
+## Tahun 5 – tambahan
+- Nombor hingga 1 000 000. `warnaB`/`kataB` hanya sampai 999 999; untuk 1 000 000 tulis "satu juta" sendiri dan guna warna gelap biasa untuk digit juta.
+- Semua peraturan Tahun 4 terpakai (contoh kerja lengkap, jawapan.txt, wang dan kad tanpa jenama, tarikh pada data atau kadar yang berubah).
+- Muka surat PDF: hlm 1-87 Bahagian 1 (hlm + 7), hlm 88-181 Bahagian 2 (hlm - 87), hlm 182-274 Bahagian 3 (hlm - 181).
+
+## Pengajaran daripada Tahun 4 (semakan manager)
+- Tajuk slaid mesti sesuai untuk SEMUA soalan dalam slaid itu, bukan soalan pertama sahaja.
+- Rajah mesti menunjukkan semua maklumat yang diperlukan untuk menjawab, termasuk pada soalan terakhir.
+- Contoh terbaik: `t4-nombor` (bentuk lazim dan bahagi panjang berwarna), `t4-pecahan` (langkah pecahan), `t4-wang`, `t4-masa`, `t4-ukuran` (unit bercampur), `t4-ruang`, `t4-koordinat`, `t4-data`. Salin pembantunya.
+- `belajar` maksimum 12 langkah; gabungkan langkah digit yang remeh. `IK` sudah digunakan oleh enjin.
