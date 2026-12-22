@@ -179,7 +179,7 @@ const TMX = {
   'Buka laman ↗': 'Open page ↗', 'Dipaparkan dalam slaid semasa tayang': 'Shown inside the slide when presenting', 'Jangan tutup halaman ini.': 'Do not close this page.', 'Membuka fail…': 'Opening file…', 'Menyimpan…': 'Saving…',
   'Pelan ini ada gambar atau slaid import. Gambar dan slaid import tidak disertakan dalam link. Penerima hanya nampak slaid yang lain.': 'This plan has images or imported slides. Images and imported slides are not included in the link. Recipients only see the other slides.',
   // sekolah rendah (halaman utama)
-  'Sekolah Rendah': 'Primary School', 'Sekolah Menengah': 'Secondary School', 'Peringkat sekolah': 'School level', 'Tahun': 'Year', 'TAHUN': 'YEAR', 'Tajuk': 'Topic', 'TAJUK': 'TOPIC', 'Pilih tahun, kemudian pilih tajuk': 'Choose a year, then choose a topic',
+  'Sekolah Rendah': 'Primary School', 'Sekolah Menengah': 'Secondary School', 'Peringkat sekolah': 'School level', 'Tahun': 'Year', 'TAHUN': 'YEAR', 'Pilih tahun, kemudian pilih bab': 'Choose a year, then choose a chapter',
   'Nombor Bulat hingga 100': 'Whole Numbers up to 100', 'Nombor Bulat hingga 1000': 'Whole Numbers up to 1000', 'Nombor Bulat hingga 10 000': 'Whole Numbers up to 10 000', 'Operasi Asas': 'Basic Operations', 'Nombor Bulat & Operasi Asas': 'Whole Numbers & Basic Operations',
   'Pecahan & Perpuluhan': 'Fractions & Decimals', 'Pecahan, Perpuluhan & Peratus': 'Fractions, Decimals & Percentages', 'Wang': 'Money', 'Masa': 'Time', 'Masa & Waktu': 'Time', 'Ukuran Panjang': 'Length', 'Ukuran & Sukatan': 'Measurement', 'Ruang': 'Space',
   'Koordinat, Nisbah & Kadaran': 'Coordinates, Ratio & Proportion', 'Pengurusan Data': 'Data Handling', 'Pengurusan Data & Kebolehjadian': 'Data Handling & Likelihood',
