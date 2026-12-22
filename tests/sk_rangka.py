@@ -28,6 +28,9 @@ def uji(folder, jawab, awal=None):
                 ok(E("(()=>{const k=document.querySelector('.app').getBoundingClientRect(),z=k.height/720,p=document.querySelector('#pentas').getBoundingClientRect();return [...document.querySelectorAll('#pentas>*,#pentas>*>*,footer>*')].every(e=>{const b=e.getBoundingClientRect();return !b.width||(b.left>=k.left-1&&b.right<=k.right+1&&b.bottom<=k.bottom+1&&(e.closest('footer')||(b.top>=p.top-6*z&&b.bottom<=p.bottom+14*z)))})})()"), m + ': isi terkeluar dari slaid')
             if G: g.screenshot(path=f'{G}/{nama}-00.png')
             semak('menu')
+            ok(g.locator('.bhg button').all_inner_texts() == ['Nota', 'Latihan', 'Game'], 'tiga bahagian SK')
+            for i, x in ((1, 'Latihan'), (2, 'Game')): g.locator('.bhg button').nth(i).click(); ok(f'{x} akan datang' in g.inner_text('#pentas') and not g.locator('.sb').count(), x); semak(x)
+            g.locator('.bhg button').first.click(); ok(g.locator('.sb').count() == len(SUB), 'kembali ke Nota')
             for a, S in enumerate(SUB):
                 g.locator('.sb').nth(a).click()
                 for i, s in enumerate(S):

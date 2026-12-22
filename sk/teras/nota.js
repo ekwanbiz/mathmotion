@@ -138,10 +138,11 @@ function garis(a, b, langkah, tanda) {
 /* ---------- menu, slaid dan navigasi ---------- */
 let kini = 0, sub = -1, no = 0; // kini naik setiap kali slaid dilukis: pemasa slaid lama tahu ia sudah basi
 function bersih(w) { kini++; raya = false; maju = null; if (window.speechSynthesis) speechSynthesis.cancel(); document.body.style.background = w; $('#trs').classList.remove('lagi'); }
-function menu() {
+const BHG = ['Nota', 'Latihan', 'Game'];
+function menu(t = 0) {
   bersih('#8FD8F7'); sub = -1; document.body.classList.add('menu'); $('#nm').textContent = BAB.label; $('#sp').textContent = ''; $('.laluan i').style.width = 0; $('#rumah').setAttribute('aria-label', 'Kembali ke TerokaMath');
-  P.innerHTML = `<h1 class="tj">${BAB.tajuk}</h1><div class="subs">${SUB.map((s, i) => `<button type="button" class="sb" style="--w:${s.w}"><span class="si" aria-hidden="true">${s.i}</span><b>${i + 1}. ${s.nama}</b></button>`).join('')}</div>`;
-  klik('.sb', (b, i) => pergi(i, 0)); cakap('Pilih subtopik.'); history.replaceState(null, '', '#menu');
+  P.innerHTML = `<h1 class="tj">${BAB.tajuk}</h1><div class="bhg" role="group" aria-label="Bahagian">${BHG.map((x, i) => `<button type="button" aria-pressed="${i === t}">${x}</button>`).join('')}</div>${t ? `<div class="nanti"><b>${BHG[t]} akan datang</b><span>Buat masa ini, guna Nota dahulu.</span></div>` : `<div class="subs">${SUB.map((s, i) => `<button type="button" class="sb" style="--w:${s.w}"><span class="si" aria-hidden="true">${s.i}</span><b>${i + 1}. ${s.nama}</b></button>`).join('')}</div>`}`;
+  klik('.bhg button', (b, i) => menu(i)); klik('.sb', (b, i) => pergi(i, 0)); cakap(t ? 'Nantikan!' : 'Pilih subtopik.'); history.replaceState(null, '', '#menu');
 }
 function pergi(a, i) {
   if (a < 0) return menu(); const u = SUB[a]; if (i < 0 || i >= u.s.length) return menu();
