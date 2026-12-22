@@ -31,10 +31,10 @@ with sync_playwright() as p:
             ok(all(os.path.exists(AKAR + x.get_attribute('src')) for x in g.locator('.card .lgimg').all()) and g.locator('.card .lgimg').count() == k, f'ikon Tahun {t}')
         g.click('.tabs [data-t="4"]'); g.reload()
         ok(g.locator('.tabs [aria-selected=true]').get_attribute('data-t') == '4', 'pilihan SK mesti diingat')
-        for y, bil in (('1', 7), ('2', 8), ('3', 9)):
+        for y, bil in (('1', 7), ('2', 8), ('3', 9), ('4', 8)):
             g.click(f'.tabs [data-t="{y}"]'); h = [a.get_attribute('href') for a in g.locator('a.card').all()]
             ok(len(h) == bil and all(f'/t{y}-' in x and os.path.exists(AKAR + x + 'bab.js') for x in h), f'pautan {bil} bab Tahun {y}')
-        g.click('.tabs [data-t="4"]')
+        g.click('.tabs [data-t="5"]')
         g.locator('.card').first.click()
         ok('Bab 1 akan datang' in g.inner_text('#toast'), 'mesej akan datang')
         ok(g.evaluate('document.documentElement.scrollWidth<=innerWidth'), 'skrin tidak boleh terkeluar ke tepi')

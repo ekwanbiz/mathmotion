@@ -4,10 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8FD8F7">
-<title>Pecahan, Perpuluhan &amp; Peratus · Tahun 4 · TerokaMath</title>
-<meta name="description" content="Slaid nota interaktif Matematik Tahun 4: Pecahan, Perpuluhan &amp; Peratus. Ikut DSKP dan buku teks KSSR.">
+<title>Pecahan, Perpuluhan dan Peratus · Tahun 4 · TerokaMath</title>
+<meta name="description" content="Slaid nota interaktif Matematik Tahun 4: Pecahan, Perpuluhan dan Peratus. Ikut DSKP dan buku teks KSSR.">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../teras/nota.css">
+<style>
+/* bentuk lazim */
+.kerja{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:nowrap}
+.lz{display:flex;background:#fff;border-radius:22px;border-bottom:7px solid #C9D6E6;padding:8px 14px 12px;font-weight:900;text-align:center}
+.lk{width:var(--c,72px)}.lk>small{display:block;height:30px;font-size:22px;line-height:30px}
+.lk.s{background:#FFEDD9}.lk.sp{background:#DDF3F5}.lk.sr{background:#FDE4F0}
+.lk:nth-child(2){border-radius:12px 0 0 12px}.lk:last-child{border-radius:0 12px 12px 0}.lk.tn{width:46px}
+.td{height:calc(var(--m)*32px);display:flex;flex-direction:column-reverse;align-items:center;color:#C4006E;font-size:27px;line-height:32px}
+.lk b{display:block;height:var(--h,60px);line-height:var(--h,60px);font-size:calc(var(--h,60px)*.8);font-weight:900}
+.lk b.g{border-top:5px solid #23304A}
+.x{position:relative}.x::after{content:"";position:absolute;left:50%;top:50%;width:1.05em;height:4px;margin:-2px 0 0 -.52em;border-radius:3px;background:#C4006E;rotate:-52deg}
+.td .x::after{height:3px}
+.lk b.kini{background:#FFE27A;border-radius:12px;box-shadow:inset 0 0 0 4px #23304A}
+.kpt{display:grid;gap:8px;justify-items:start;min-width:430px;text-align:left}
+.kpt>div{background:#fff;border-radius:16px;padding:7px 18px;font-size:30px;line-height:1.25;animation:muncul .35s;white-space:nowrap}
+.kpt .hasil{background:#FFF3B0}
+.pdk{display:grid;grid-template-columns:repeat(3,78px);gap:9px}.pdk .kad{padding:0;height:66px;font-size:34px;border-radius:18px;border-bottom-width:6px}.pdk .lbr{grid-column:span 2;font-size:26px}
+.arw{flex:none;width:58px;align-self:center}.kad.kata,.cr,.sit{text-wrap:balance}
+.cuba{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nw{white-space:nowrap}
+.cr{background:#fff;border-radius:26px;border-bottom:8px solid #C9D6E6;padding:12px 34px;font-size:38px;line-height:1.95;max-width:1080px}.cr .pc{font-size:.76em}.hasil:has(+.cr){font-size:28px}
+.cr .lb{min-height:54px;min-width:120px;padding:0 12px;font-size:36px;vertical-align:middle;line-height:46px}
+.cr .lb:not(.kos){background:#C9F2C2}
+.df{display:grid;gap:8px;text-align:left;min-width:520px}.df>div{background:#fff;border-radius:16px;padding:8px 18px;font-size:29px;line-height:1.25;animation:muncul .35s;display:flex;gap:16px;align-items:center}
+.df em{font-style:normal;background:#BFE8A8;border-radius:10px;padding:2px 14px;flex:none;width:112px;text-align:center}
+.gbr{display:block;font-family:Nunito,system-ui;font-weight:900}.gbr text{font-family:Nunito,system-ui;font-weight:900}
+.lk.p{background:#E2F5E5}.lk.t{background:#E3F0FD}.lk.sb{background:#E9E6FA}.sb{color:#4B3FA8}.sp{color:#0B6E7D}.sr{color:#A81C63}
+.lk[data-k] b{position:relative}.lk[data-k] b.d::after{content:"";position:absolute;right:-7px;top:50%;width:13px;height:13px;border-radius:50%;background:#23304A;margin-top:4px;z-index:1}
+svg [role=button]:focus:not(:focus-visible){outline:none}
+.df>.hasil{background:#FFF3B0;font-size:34px}
+/* pecahan bertingkat */
+.pc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-variant-numeric:lining-nums}
+.pc>i{font-style:normal;padding:0 .14em;white-space:nowrap}.pc>i:first-child{border-bottom:.09em solid currentColor;padding-bottom:.03em}.pc>i:last-child{padding-top:.03em}
+.pt{white-space:nowrap}.pcs{font-weight:900}
+.gr{display:grid;gap:4px;justify-items:start;font-size:38px;font-weight:900;text-align:left}.gr>div{background:#fff;border-radius:18px;padding:5px 22px;animation:muncul .35s;white-space:nowrap}.gr>div.hs{background:#FFF3B0}
+.gr .u,.u{color:#A81C63}.gr .v,.v{color:#0B6E7D}
+.js{display:flex;border:4px solid #23304A;border-radius:10px;overflow:hidden;background:#fff}.js>*{flex:1;display:grid;place-items:center;border:0;border-right:3px solid #23304A;padding:0;font-weight:900;background:#fff;min-width:0}.js>*:last-child{border-right:0}
+.pr{display:flex;align-items:center;gap:18px}.pr>.pcs{width:70px;font-size:36px}
+.p100{display:grid;grid-template-columns:repeat(10,1fr);grid-auto-flow:row;border:4px solid #23304A;background:#23304A;gap:2px}.p100 i{background:#fff}
+.kd{min-width:150px;padding:8px 18px;font-size:40px;min-height:104px;display:grid;place-items:center}
+.kd.w{font-size:27px;max-width:250px}
+.ingat.kcl>div{padding:4px 0;font-size:33px;min-height:64px}.si .pc{font-size:.72em}.si .pt{font-size:.9em}
+.bh{background:#fff;border-radius:22px;border-bottom:7px solid #C9D6E6;padding:6px 16px;display:block}.bh text{font-family:Nunito,system-ui;font-weight:900;fill:#23304A;text-anchor:middle}
+.bh text.t{fill:var(--ratus)}.bh text.p{fill:var(--puluh)}.bh text.s{fill:var(--sa)}.bh text.sp{fill:#0B6E7D}.bh text.sr{fill:#A81C63}.bh text.sb{fill:#4B3FA8}
+.gr.k5{font-size:30px}.df>div{white-space:nowrap}
+.ms{position:relative;display:inline-block}.ms::before{content:attr(data-b);position:absolute;left:0;right:0;text-align:center;top:-.95em;font-size:.72em;color:#C4006E}.ms.bh2::before{top:auto;bottom:-1.15em}.gr>div:has(.ms){padding-top:.75em;padding-bottom:.75em}
+.sf{border-spacing:4px}.sf td,.sf th{background:#fff;border-radius:8px;padding:2px 16px;font-size:27px;line-height:34px;min-width:76px;text-align:center}.sf th{background:#FFD98A}.sf .on{background:#FFE27A;outline:3px solid #23304A}
+.sq{display:grid;border:4px solid #23304A;background:#23304A;gap:3px;flex:none}.sq i{background:#fff;display:grid;place-items:center;font-style:normal;color:#D62839;font-size:26px;font-weight:900;line-height:1}
+.tp0{display:flex;align-items:center;background:#fff;border-radius:26px;padding:18px 34px}.tp0 b{font-size:92px;line-height:1;width:66px;text-align:center}.tp0 i{width:24px;height:24px;border-radius:50%;align-self:flex-end;margin:0 -6px 6px;border:4px solid transparent}.tp0 i.as{border-color:#C9D6E6}.tp0 i.on{background:#C4006E;border-color:#C4006E}
+.kq{border:0;background:none;padding:0;display:grid;place-items:center}
+.lk[data-k] b.d.x::after{left:auto;margin:4px 0 0;rotate:none;background:#23304A;height:13px;border-radius:50%}.lk[data-k] b.d.x::before{content:"";position:absolute;left:50%;top:50%;width:1.05em;height:4px;margin:-2px 0 0 -.52em;border-radius:3px;background:#C4006E;rotate:-52deg}
+th{font-weight:900}
+</style>
 </head>
 <body>
 <script src="../teras/nota.js"></script>
