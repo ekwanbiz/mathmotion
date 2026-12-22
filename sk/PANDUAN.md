@@ -39,3 +39,10 @@ Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan m
 1. `CEPAT=1 GAMBAR=/tmp/<folder> python3 tests/sk-<folder>.py`, kemudian ujian penuh tanpa CEPAT.
 2. **Lihat gambar setiap slaid** (gabungkan jadi helaian supaya jimat) dan baiki: kosong, sesak, teks kecil, bertindih, rajah tidak betul.
 3. Semak semula setiap jawapan dengan mengira dalam kod atau tangan, dan banding dengan buku.
+
+## Pengajaran daripada Tahun 3 (semakan manager)
+- Pembantu yang sudah diuji boleh disalin ke bab.js: bentuk lazim nombor bulat dan bahagi panjang (`t3-operasi`), wang, unit bercampur (`t3-wang`, `t3-masa`, `t3-ukuran`), muka jam (`t3-masa`), pecahan dan petak seratus (`t3-pecahan`), pepejal dan simetri (`t3-ruang`), carta dan gundal (`t3-data`). Salin yang perlu sahaja; jangan reka semula.
+- Elak gambar khinzir, anjing, arak, dan botol yang kelihatan seperti botol arak. Tabung = balang jernih. Jangan sebut fakta yang cepat lapuk.
+- Maskot jangan ulang ayat dalam kotak kuning; beri semakan, peringatan unit atau ajak sebut bersama.
+- Kad pilihan dalam satu soalan mesti sama saiz. Slaid tidak boleh tinggal kosong selepas aktiviti selesai: tunjuk hasil atau rumusan.
+- Slaid jangan bermula hampir kosong.
