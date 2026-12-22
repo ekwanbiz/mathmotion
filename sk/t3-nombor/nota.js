@@ -71,6 +71,8 @@ function belajar(langkah) {
   maju = () => { if (i >= langkah.length) return false; buka(); ton(520 + i * 60); if (i === langkah.length) $('#trs').classList.add('lagi'); return true; };
 }
 const H = (t, k = '') => `<div class="hasil ${k}">${t}</div>`, B = h => `<div class="besar">${h}</div>`;
+// Slaid penutup subtopik: isi penting untuk murid salin
+function ingat(baris) { belajar([() => papar(`<div class="ingat"><div>${baris[0]}</div></div>`), ...baris.slice(1).map(b => () => P.querySelector('.ingat').insertAdjacentHTML('beforeend', `<div>${b}</div>`))]); }
 /* ---------- komponen: soalan pilihan ---------- */
 // soalan: [[teks, jawapan, pilihan, petunjuk]]
 function soal(soalan, atas = '') {
@@ -128,7 +130,7 @@ padan: { tj: 'Padankan', sp: '1.1.1', hlm: 2, c: 'Tekan angka, kemudian perkataa
 } },
 ribu: { tj: '10 Ratus', sp: '1.1.2', hlm: 5, c: 'Tambah ratus sampai 10!', m() {
   let n = 1;
-  papar('<div class="ratusan"></div>'); papar('<div class="besar t" style="font-size:clamp(48px,7vw,84px)"></div>'); papar('<button type="button" class="bt u" id="tb">+ 1 ratus</button>');
+  papar('<div class="ratusan"></div>'); papar('<div class="besar t" style="font-size:clamp(48px,7cqw,84px)"></div>'); papar('<button type="button" class="bt u" id="tb">+ 1 ratus</button>');
   const R = P.children[1], B = P.children[2], lukis = () => { R.innerHTML = blok('b100', n, 66, 66); B.textContent = f(n * 100); }; lukis();
   $('#tb').onclick = () => { n++; ton(400 + n * 45); lukis();
     if (n === 10) { $('#tb').remove(); setTimeout(() => { if (!R.isConnected) return; R.style.display = 'block'; R.innerHTML = blok('b1000', 1, 150, 150); B.className = 'hasil'; B.style.fontSize = ''; B.innerHTML = '<span class="t">10 ratus</span> = <span class="r">1 ribu</span>'; siap(); }, 700); } };
@@ -153,7 +155,7 @@ nilai: { tj: 'Nilai Digit', sp: '1.4.1', hlm: 7, c: 'Tekan setiap digit.', m() {
     if (b.size === 4 && !P.querySelector('.hasil')) { papar(`<div class="hasil">${D.map((x, j) => `<span class="${KLS[j]}">${f(x * KUASA[j])}</span>`).join(' + ')}</div>`); siap(); } });
 } },
 cerakin: { tj: 'Cerakin 6 035', sp: '1.4.2', hlm: 7, c: 'Isi petak kosong.', m() {
-  papar(`<div class="besar" style="font-size:clamp(48px,7vw,84px)">${warna(6035)}</div>`);
+  papar(`<div class="besar" style="font-size:clamp(48px,7cqw,84px)">${warna(6035)}</div>`);
   isi({ barisan: ['6 ribu', '0 ratus', { k: '3 puluh' }, '5 sa'], pilihan: ['3 ratus', '3 puluh', '3 sa'], antara: '+', petak: x => `<span>${x}</span>`, tamat() {
     betul('Sekarang, nilai digit!');
     isi({ barisan: [{ k: '6 000' }, '0', { k: '30' }, '5'], pilihan: ['6 000', '600', '30', '3'], antara: '+', petak: x => `<span>${x}</span>`, tamat: () => { P.querySelectorAll('.lb').forEach((l, i) => l.classList.add(KLS[i % 4])); siap(); } });
@@ -200,7 +202,7 @@ lompat: { tj: 'Bilang & Lompat', sp: '1.3.1', hlm: 12, c: 'Pilih, kemudian Lompa
   lukis();
 } },
 anggar: { tj: 'Lebih atau Kurang?', sp: '1.5.1', hlm: 15, c: 'Bekas 2 ialah 1 500 g. Bekas 1 pula?', m() {
-  const balang = (n, h, t) => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span>Bekas ${n}</span><svg width="${innerWidth < 560 ? 92 : 130}" viewBox="0 0 130 180" role="img" aria-label="Bekas ${n}"><rect x="28" y="4" width="74" height="20" rx="6" fill="#E63946"/><rect x="12" y="24" width="106" height="152" rx="20" fill="#ffffffc0" stroke="#fff" stroke-width="6"/><path d="M15 ${172 - h}q26-9 50 0t50 0V160q0 13-13 13H28q-13 0-13-13z" fill="#F4E3C1"/></svg><div class="lb" id="k${n}" style="min-width:0;font-size:clamp(17px,2vw,26px);min-height:52px">${t}</div></div>`;
+  const balang = (n, h, t) => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span>Bekas ${n}</span><svg width="130" viewBox="0 0 130 180" role="img" aria-label="Bekas ${n}"><rect x="28" y="4" width="74" height="20" rx="6" fill="#E63946"/><rect x="12" y="24" width="106" height="152" rx="20" fill="#ffffffc0" stroke="#fff" stroke-width="6"/><path d="M15 ${172 - h}q26-9 50 0t50 0V160q0 13-13 13H28q-13 0-13-13z" fill="#F4E3C1"/></svg><div class="lb" id="k${n}" style="min-width:0;font-size:clamp(17px,2cqw,26px);min-height:52px">${t}</div></div>`;
   papar(`<div class="baris" style="align-items:flex-end;flex-wrap:nowrap">${balang(1, 50, '?')}${balang(2, 72, '1 500 g')}${balang(3, 144, '?')}</div>`);
   papar(`<div class="baris"><button type="button" class="kad kata">kurang daripada 1 500 g</button><button type="button" class="kad kata">lebih daripada 1 500 g</button></div>`);
   let q = 0;
@@ -209,12 +211,10 @@ anggar: { tj: 'Lebih atau Kurang?', sp: '1.5.1', hlm: 15, c: 'Bekas 2 ialah 1 50
 } },
 puluh: { tj: 'Bundar: Puluh Terdekat', sp: '1.6.1', hlm: 17, c: 'Tekan nombor. Ke mana bola bergolek?', m() {
   const X = i => 90 + i * 72, Y = i => 250 - (i <= 5 ? i : 10 - i) * 38, b = new Set(); let sb = false;
-  papar(`<svg class="garis" viewBox="0 0 900 330" style="max-height:42vh" role="group" aria-label="Bukit nombor 1 360 hingga 1 370"><path d="M40 276 ${X(5)} ${Y(5) + 14} 860 276z" fill="#A8703A" stroke="#7DC95E" stroke-width="16" stroke-linejoin="round"/>
+  papar(`<svg class="garis" viewBox="0 0 900 330" style="max-height:42cqh" role="group" aria-label="Bukit nombor 1 360 hingga 1 370"><path d="M40 276 ${X(5)} ${Y(5) + 14} 860 276z" fill="#A8703A" stroke="#7DC95E" stroke-width="16" stroke-linejoin="round"/>
   ${[[0, '#1F7A3A'], [10, '#C14A00']].map(([i, w]) => `<rect x="${X(i) - 62}" y="272" width="124" height="52" rx="26" fill="${w}"/><text x="${X(i)}" y="309" text-anchor="middle" font-size="32" style="fill:#fff">${f(1360 + i)}</text>`).join('')}
   ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<g class="no" data-i="${i}" role="button" tabindex="0" aria-label="${f(1360 + i)}" style="cursor:pointer"><circle cx="${X(i)}" cy="${Y(i) - 22}" r="33" fill="#fff" stroke="#23304A" stroke-width="3"/><text x="${X(i)}" y="${Y(i) - 14}" text-anchor="middle" font-size="22">${f(1360 + i)}</text></g>`).join('')}
   <circle id="bola" class="bola" r="17" cx="0" cy="0" fill="#FF5D73" stroke="#fff" stroke-width="4" style="transform:translate(-60px,-60px)"/></svg>`);
-  // telefon: bulatan atas bukit terlalu kecil untuk ditekan, jadi beri butang besar
-  if (innerWidth < 560) { papar(`<div class="baris" style="gap:8px">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<button type="button" class="bt pl" data-j="${i}">${f(1360 + i)}</button>`).join('')}</div>`); klik('.pl', b => P.querySelector(`.no[data-i="${b.dataset.j}"]`).onclick()); }
   papar('<div class="hasil" style="visibility:hidden">1 362 → 1 360</div>');
   const B = $('#bola'), H = P.querySelector('.hasil');
   P.querySelectorAll('.no').forEach(g => { const go = () => { if (sb) return; sb = true; const i = +g.dataset.i, k = i < 5 ? 0 : 10; B.style.transition = 'none'; B.style.transform = `translate(${X(i)}px,${Y(i) - 2}px)`; void B.getBoundingClientRect(); B.style.transition = ''; B.style.transform = `translate(${X(k)}px,252px)`; ton(700, 600, 500); g.querySelector('circle').setAttribute('fill', '#FFE27A');
@@ -224,7 +224,7 @@ puluh: { tj: 'Bundar: Puluh Terdekat', sp: '1.6.1', hlm: 17, c: 'Tekan nombor. K
 ratusribu: { tj: 'Bundar: Ratus & Ribu', sp: '1.6.1', hlm: 18, c: '', m() {
   const Q = [[1350, 100], [5820, 1000], [4095, 1000]]; let q = 0; const ini = kini;
   const lukis = () => { P.querySelectorAll(':scope>:not(.tj)').forEach(e => e.remove()); const [n, k] = Q[q], a = Math.floor(n / k) * k, z = a + k, jwp = n - a >= k / 2 ? z : a, iw = k === 100 ? 2 : 1, d = digit(n), g = garis(a, z, k / 10, v => v === a || v === z || v === a + k / 2);
-    papar(`<div class="besar" style="font-size:clamp(48px,7vw,84px)">${d.map((x, i) => `<span${i === iw ? ' style="background:#FFE27A;border-radius:14px;padding:0 8px"' : ''}>${x}</span>${i ? '' : ' '}`).join('')}</div>`);
+    papar(`<div class="besar" style="font-size:clamp(48px,7cqw,84px)">${d.map((x, i) => `<span${i === iw ? ' style="background:#FFE27A;border-radius:14px;padding:0 8px"' : ''}>${x}</span>${i ? '' : ' '}`).join('')}</div>`);
     papar(g.svg(`<circle cx="${g.x(n)}" cy="90" r="15" fill="#FF5D73" stroke="#fff" stroke-width="4"/><path d="M${g.x(n)} 66V44" stroke="#FF5D73" stroke-width="5"/><text x="${Math.max(60, g.x(n))}" y="34" text-anchor="middle" font-size="30">${f(n)}</text>`));
     papar(`<div class="baris">${[a, z].map(v => `<button type="button" class="kad" data-v="${v}">${f(v)}</button>`).join('')}</div>`); cakap(`${k === 100 ? 'Ratus' : 'Ribu'} terdekat?`);
     klik('.kad', b => { if (+b.dataset.v !== jwp) { goyang(b); return silap(`Lihat digit ${d[iw]}.`); } b.parentElement.outerHTML = `<div class="hasil">${f(n)} → ${f(jwp)}</div>`; const t = `Digit ${d[iw]}: ${d[iw] >= 5 ? 'tambah 1!' : 'kekal!'}`;
@@ -243,7 +243,7 @@ turun: { tj: 'Pola Menurun', sp: '1.7.2', hlm: 20, c: 'Tolak enam-enam.', m() {
 chalet: { tj: 'Nombor Chalet', sp: '1.8.1', hlm: 23, c: 'Apakah nombor chalet ungu? Lihat pola.', m() {
   const W = ['#F2C200', '#3FA84A', '#F58A1F', '#2F86DE', '#DB3A4A', '#8E5BD0'];
   isi({ barisan: [1302, 1304, 1306, { k: 1308 }, { k: 1310 }, { k: 1312 }], pilihan: [1308, 1309, 1310, 1312, 1314], petak: f, tamat() { papar('<div class="hasil">Chalet ungu: 1 312</div>'); siap('Menaik dua-dua!'); } });
-  P.querySelectorAll('.lb').forEach((l, i) => { const k = document.createElement('div'); k.innerHTML = `<svg width="100%" viewBox="0 0 120 66" style="display:block" aria-hidden="true"><path d="M4 62 60 6l56 56z" fill="${W[i]}" stroke="${W[i]}" stroke-width="6" stroke-linejoin="round"/></svg>`; k.style.width = 'clamp(92px,13vw,150px)'; l.replaceWith(k); k.append(l); l.style.cssText = 'display:grid;min-width:0;border-radius:0 0 14px 14px'; });
+  P.querySelectorAll('.lb').forEach((l, i) => { const k = document.createElement('div'); k.innerHTML = `<svg width="100%" viewBox="0 0 120 66" style="display:block" aria-hidden="true"><path d="M4 62 60 6l56 56z" fill="${W[i]}" stroke="${W[i]}" stroke-width="6" stroke-linejoin="round"/></svg>`; k.style.width = 'clamp(92px,13cqw,150px)'; l.replaceWith(k); k.append(l); l.style.cssText = 'display:grid;min-width:0;border-radius:0 0 14px 14px'; });
 } },
 /* ---------- slaid penerangan & Cuba Ini ---------- */
 baca: { tj: 'Baca Nombor', sp: '1.1.1', hlm: 1, c: '2 780 peket coklat. Bagaimana sebut?', m() {
@@ -309,7 +309,7 @@ reben: { tj: 'Cuba Ini', sp: '1.5.1', hlm: 15, c: 'Anggarkan panjang reben merah
   soal([['Reben merah?', 'lebih kurang 50 cm', ['lebih kurang 10 cm', 'lebih kurang 50 cm', 'lebih kurang 90 cm'], 'Banding dengan reben biru.']], `<svg class="garis" viewBox="0 0 900 150" role="img" aria-label="Reben biru 100 cm, reben merah kira-kira separuhnya"><path d="M30 14h700l-18 24 18 24H30z" fill="#3FA7F5"/><text x="745" y="49" font-size="34">100 cm</text><path d="M30 86h338l-18 24 18 24H30z" fill="#E63946"/><text x="385" y="121" font-size="34">? cm</text></svg>`);
 } },
 petua: { tj: 'Petua Bundar', sp: '1.6.1', hlm: 18, c: 'Ribu terdekat: lihat digit ratus.', m() {
-  const k = a => a.map(x => `<span class="lb" style="min-width:0;width:clamp(48px,6vw,78px)">${x}</span>`).join('');
+  const k = a => a.map(x => `<span class="lb" style="min-width:0;width:clamp(48px,6cqw,78px)">${x}</span>`).join('');
   belajar([k([0, 1, 2, 3, 4]), H('Kekal', 'p'), () => { papar(`<div class="baris muncul">${k([5, 6, 7, 8, 9])}</div>`); }, () => { papar(H('Tambah 1', 'r')); }]);
 } },
 cBundar: { tj: 'Cuba Ini', sp: '1.6.1', hlm: 19, c: 'Bundarkan.', m() {
@@ -333,19 +333,27 @@ skor: { tj: 'Skor Permainan', sp: '1.8.1', hlm: 22, c: 'Skor siapa lebih kecil?'
 penonton: { tj: 'Jumlah Penonton', sp: '1.8.1', hlm: 24, c: 'Dibundar ke puluh terdekat: 1 500. Berapa penonton sebenar?', m() {
   const g = garis(1490, 1510, 1, v => v % 5 === 0), z = (a, b, w) => `<path d="M${g.x(a)} 90H${g.x(b)}" stroke="${w}" stroke-width="14" stroke-linecap="round"/>`, k = () => P.querySelector('svg');
   belajar([() => papar(g.svg(`<circle cx="${g.x(1500)}" cy="90" r="13" fill="#23304A"/>`)), () => { k().insertAdjacentHTML('beforeend', z(1495, 1499, '#FF7A1A')); papar(H('1 495 hingga 1 499')); }, () => { k().insertAdjacentHTML('beforeend', z(1501, 1504, '#8E5BD0')); papar(H('1 501 hingga 1 504')); }, () => cakap('Semua ini jadi 1 500.')]);
-} }
+} },
+ingat1: { tj: 'Ingat!', sp: '1.2.1', hlm: 4, c: 'Salin dalam buku.', m() { ingat([`<span>${warna(2780)}</span> <span>${kataHTML(2780)}</span>`, `<span>${warna(3006)}</span> <span>${kataHTML(3006)}</span>`, '0 di tengah tidak disebut']); } },
+ingat2: { tj: 'Ingat!', sp: '1.4.2', hlm: 7, c: 'Salin dalam buku.', m() { ingat(['<span><span class="t">10 ratus</span> = <span class="r">1 ribu</span></span>', `<span>${warna(1247)}</span> <span>${digit(1247).map((x, i) => `<span class="${KLS[i]}">${x} ${TMP[i]}</span>`).join(' + ')}</span>`, `<span>${warna(1247)}</span> <span>${digit(1247).map((x, i) => `<span class="${KLS[i]}">${f(x * KUASA[i])}</span>`).join(' + ')}</span>`]); } },
+ingat3: { tj: 'Ingat!', sp: '1.1.2', hlm: 9, c: 'Salin dalam buku.', m() { ingat(['<mark>Lebih banyak digit</mark> lebih besar', '<mark>Digit sama banyak</mark> <span>banding <span class="r">ribu</span>, <span class="t">ratus</span>, <span class="p">puluh</span>, <span class="s">sa</span></span>', '1 835 lebih besar daripada 1 249']); } },
+ingat4: { tj: 'Ingat!', sp: '1.1.2', hlm: 11, c: 'Salin dalam buku.', m() { ingat(['<mark>Tertib menaik</mark> kecil ke besar', '2 800, 2 900, 3 000, 3 100', '<mark>Tertib menurun</mark> besar ke kecil', '3 100, 3 000, 2 900, 2 800']); } },
+ingat5: { tj: 'Ingat!', sp: '1.5.1', hlm: 15, c: 'Salin dalam buku.', m() { ingat(['<mark>lebih kurang</mark> hampir sama', '<mark>kurang daripada</mark> lebih sedikit', '<mark>lebih daripada</mark> lebih banyak']); } },
+ingat6: { tj: 'Ingat!', sp: '1.6.1', hlm: 18, c: 'Salin dalam buku.', m() { ingat(['Ribu terdekat: lihat <span class="t">digit ratus</span>', '<mark>0, 1, 2, 3, 4</mark> kekal <span>4 <span class="t">0</span>95 → 4 000</span>', '<mark>5, 6, 7, 8, 9</mark> tambah 1 <span>5 <span class="t">8</span>20 → 6 000</span>']); } },
+ingat7: { tj: 'Ingat!', sp: '1.7.1', hlm: 20, c: 'Salin dalam buku.', m() { ingat(['<mark>Pola menaik</mark> makin besar', '1 200, 1 205, 1 210 <span class="p">+5</span>', '<mark>Pola menurun</mark> makin kecil', '3 076, 3 070, 3 064 <span class="r">−6</span>']); } },
+ingat8: { tj: 'Ingat!', sp: '1.8.1', hlm: 22, c: 'Salin dalam buku.', m() { ingat(['<mark>1</mark> Faham soalan', '<mark>2</mark> Pilih cara', '<mark>3</mark> Selesaikan', '<mark>4</mark> Semak jawapan']); } }
 };
 
 /* ==================== SUBTOPIK (ikut tajuk kecil buku teks) ==================== */
 const SUB = [
-  { nama: 'Kenal dan Tulis Nombor', w: '#8FD8F7', i: '123', s: ['baca', 'kenal', 'sifar', 'padan', 'angka', 'perkataan'] },
-  { nama: 'Teroka Nombor', w: '#FFC4D6', i: '1 000', s: ['ribu', 'ribuan', 'bina', 'abakus', 'nilai', 'cerakin1', 'cerakin', 'c2917'] },
-  { nama: 'Banding Nombor', w: '#BFD9FF', i: '<span><span style="font-size:1.4em">8</span> <span style="font-size:.7em">3</span></span>', s: ['banding', 'kecil', 'kanan', 'cBanding'] },
-  { nama: 'Susun dan Bilang Nombor', w: '#BFE8A8', i: '1 2 3', s: ['naikturun', 'susun', 'lompat', 'cSusun', 'cBilang'] },
-  { nama: 'Anggar Lebih atau Kurang', w: '#FFD98A', i: '<span style="font-size:.62em">lebih kurang</span>', s: ['separuh', 'anggar', 'reben'] },
-  { nama: 'Bundar Nombor', w: '#A9E4E8', i: '→ 0', s: ['puluh', 'petua', 'ratusribu', 'cBundar'] },
-  { nama: 'Pola Nombor', w: '#E3CCFF', i: '+5', s: ['apaPola', 'naik', 'turun', 'cPola'] },
-  { nama: 'Selesaikan Masalah', w: '#FFE08A', i: '?', s: ['skor', 'chalet', 'penonton'] }
+  { nama: 'Kenal dan Tulis Nombor', w: '#8FD8F7', i: '123', s: ['baca', 'kenal', 'sifar', 'padan', 'angka', 'perkataan', 'ingat1'] },
+  { nama: 'Teroka Nombor', w: '#FFC4D6', i: '1 000', s: ['ribu', 'ribuan', 'bina', 'abakus', 'nilai', 'cerakin1', 'cerakin', 'c2917', 'ingat2'] },
+  { nama: 'Banding Nombor', w: '#BFD9FF', i: '<span><span style="font-size:1.4em">8</span> <span style="font-size:.7em">3</span></span>', s: ['banding', 'kecil', 'kanan', 'cBanding', 'ingat3'] },
+  { nama: 'Susun dan Bilang Nombor', w: '#BFE8A8', i: '1 2 3', s: ['naikturun', 'susun', 'lompat', 'cSusun', 'cBilang', 'ingat4'] },
+  { nama: 'Anggar Lebih atau Kurang', w: '#FFD98A', i: '<span style="font-size:.62em">lebih kurang</span>', s: ['separuh', 'anggar', 'reben', 'ingat5'] },
+  { nama: 'Bundar Nombor', w: '#A9E4E8', i: '→ 0', s: ['puluh', 'petua', 'ratusribu', 'cBundar', 'ingat6'] },
+  { nama: 'Pola Nombor', w: '#E3CCFF', i: '+5', s: ['apaPola', 'naik', 'turun', 'cPola', 'ingat7'] },
+  { nama: 'Selesaikan Masalah', w: '#FFE08A', i: '?', s: ['skor', 'chalet', 'penonton', 'ingat8'] }
 ];
 let kini = 0, sub = -1, no = 0; // kini naik setiap kali slaid dilukis: pemasa slaid lama tahu ia sudah basi
 function bersih(w) { kini++; raya = false; maju = null; if (window.speechSynthesis) speechSynthesis.cancel(); document.body.style.background = w; $('#trs').classList.remove('lagi'); }
@@ -364,8 +372,10 @@ function pergi(a, i) {
 const depan = () => { if (sub >= 0 && !(maju && maju())) pergi(sub, no + 1); }, balik = () => { if (sub >= 0) pergi(sub, no - 1); };
 $('#trs').onclick = depan; $('#blk').onclick = balik; $('#ulang').onclick = () => pergi(sub, no);
 $('#rumah').onclick = () => { if (sub >= 0) menu(); else location.href = '/'; };
-$('#penuh').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen())?.catch(() => cakap('Skrin penuh tidak dibenarkan di sini.')); };
+$('#penuh').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})))?.catch(() => cakap('Skrin penuh tidak dibenarkan di sini.')); };
 if (!document.documentElement.requestFullscreen) $('#penuh').hidden = true;
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') depan(); if (e.key === 'ArrowLeft' || e.key === 'PageUp') balik(); });
 if (window.speechSynthesis) speechSynthesis.getVoices();
+const skala = () => document.documentElement.style.setProperty('--sk', Math.min(innerWidth / 1280, innerHeight / 720));
+addEventListener('resize', skala); skala();
 lukisBunyi(); { const m = location.hash.match(/^#s(\d)-(\d+)$/); m && SUB[m[1] - 1] ? pergi(m[1] - 1, m[2] - 1) : menu(); }
