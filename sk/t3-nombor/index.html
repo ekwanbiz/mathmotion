@@ -28,9 +28,10 @@ header,.pentas,footer{position:relative;z-index:1}
 header{display:flex;align-items:center;gap:12px;padding:12px 16px}
 .ik{flex:none;width:50px;height:50px;border:0;border-radius:16px;background:#fff;border-bottom:5px solid #C9D6E6;display:grid;place-items:center;text-decoration:none;color:inherit}
 .ik:active,.bt:active,.kad:active{translate:0 3px;border-bottom-width:2px}
-.laluan{flex:1;height:20px;border-radius:12px;background:#ffffffb0;overflow:hidden}
+.kpl{flex:1;min-width:0;background:#fff;border-radius:16px;border-bottom:5px solid #C9D6E6;padding:7px 16px 8px}.kpl>div:first-child{display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:clamp(15px,1.5vw,20px);line-height:1.2}.kpl b{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kpl span{white-space:nowrap;font-size:.85em;color:#4C5A75}
+.menu .laluan,.menu #ulang,.menu .nav{display:none}
+.laluan{margin-top:5px;height:9px;border-radius:12px;background:#E1E8F2;overflow:hidden}
 .laluan i{display:block;height:100%;border-radius:12px;background:#FFC21A;transition:width .4s}
-.bin{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:0 14px;height:50px;font-weight:900;font-size:22px;border-bottom:5px solid #C9D6E6}
 .pentas{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px);padding:4px 16px 8px;text-align:center}
 .tj{margin:0;font-weight:900;font-size:clamp(22px,3vw,34px);background:#fff;border-radius:999px;padding:6px 26px;border-bottom:5px solid #C9D6E6}
 footer{display:flex;align-items:flex-end;gap:12px;padding:0 16px calc(12px + env(safe-area-inset-bottom))}
@@ -69,6 +70,16 @@ footer{display:flex;align-items:flex-end;gap:12px;padding:0 16px calc(12px + env
 .lb{display:inline-grid;place-items:center;min-width:clamp(92px,12vw,150px);min-height:clamp(54px,7vw,76px);border-radius:18px;background:#fff;padding:4px 12px;font-weight:900;font-size:clamp(22px,2.9vw,38px)}
 .lb.kos{background:#ffffff80;border:4px dashed #23304A;color:transparent}.lb.kos.kini{background:#FFE27A}
 .tmb{font-weight:900;font-size:clamp(22px,3vw,38px)}
+.tny{font-weight:900;font-size:clamp(26px,3.8vw,48px);line-height:1.2}
+.kata{font-weight:900;font-size:clamp(28px,4.4vw,56px)}.lbl{width:clamp(110px,13vw,170px);font-size:clamp(17px,2vw,26px)}
+.lb.r{color:var(--ribu)}.kekunci{max-width:700px;gap:10px}.kekunci .bt{padding:0 22px}
+.lebar{width:min(300px,90vw)}.duo{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:center}.duo>.muncul{display:grid;gap:8px}.duo .tangga{height:clamp(110px,20vh,170px)}.duo .tangga div{width:clamp(66px,8.5vw,110px);font-size:clamp(18px,2.1vw,27px)}.duo .sebut{min-height:0;width:auto;padding:10px 20px}
+.abakus{width:min(560px,92vw,72vh);display:block}
+.sel{display:block;border-radius:18px;background:#fff;width:clamp(60px,9vw,110px);font-size:clamp(32px,4.4vw,56px);line-height:1.25}.sel.aktif{background:#FFE27A}td.k{font-size:clamp(20px,2.6vw,32px)}
+.subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:min(1120px,100%)}
+.sb{border:0;border-radius:26px;background:#fff;border-bottom:8px solid #C9D6E6;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:clamp(16px,1.7vw,22px);line-height:1.2}
+.sb b{font-weight:900}.si{width:100%;height:clamp(60px,12vh,96px);border-radius:18px;background:var(--w);display:grid;place-items:center;font-weight:900;font-size:clamp(26px,3.4vw,44px)}
+@media(hover:hover){.sb:hover{background:#FFF3B0}}
 /* jadual */
 table{border-spacing:8px;font-weight:900}
 td button{border:0;border-radius:18px;background:#fff;padding:6px 0;width:clamp(68px,10vw,120px);font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1.1}
@@ -86,8 +97,8 @@ td .aktif{background:#FFE27A}td .tutup{color:transparent;background:#ffffff80}
 .pl.on{background:#FFE27A;border-color:#D9B400}
 .cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:9;pointer-events:none;animation:cf 1.8s ease-in forwards}
 @keyframes cf{to{translate:var(--x) 105vh;rotate:720deg}}
-@media(max-width:560px){header{padding:10px;gap:8px}.ik,.bin{height:46px}.ik{width:46px}footer{flex-wrap:wrap;gap:8px;padding:0 10px 10px}.cakap{flex:1 1 0;margin-bottom:12px;padding:10px 14px}.nav{width:100%}.nav .bt{flex:1}.pentas{padding:4px 8px}.kad{padding:12px 16px}.awan.a{top:70px}}
-@media(max-height:640px) and (min-width:561px){.tapir{width:84px}.cakap{margin-bottom:10px}.awan{display:none}.pentas{gap:10px}}
+@media(max-width:560px){header{padding:10px;gap:8px}.ik{height:46px;width:42px}.kpl{padding:6px 10px}#penuh{display:none}.subs{grid-template-columns:1fr 1fr!important;gap:10px!important}.sb{padding:10px 8px!important}.kekunci .bt{padding:0;width:56px}.kekunci .bt:last-child{width:auto;padding:0 14px}footer{flex-wrap:wrap;gap:8px;padding:0 10px 10px}.cakap{flex:1 1 0;margin-bottom:12px;padding:10px 14px}.nav{width:100%}.nav .bt{flex:1}.pentas{padding:4px 8px}.kad{padding:12px 16px}.awan.a{top:70px}}
+@media(max-height:680px) and (min-width:561px){footer{margin-top:-14px}.kad{padding:10px 20px}.tj{font-size:26px}.tapir{width:84px}.cakap{margin-bottom:10px}.awan{display:none}.pentas{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -101,10 +112,11 @@ td .aktif{background:#FFE27A}td .tutup{color:transparent;background:#ffffff80}
 </defs></svg>
 <div class="app">
  <div class="awan a"></div><div class="awan b"></div><div class="bkt"></div><div class="bkt b"></div>
- <header><a class="ik" href="/" aria-label="Kembali ke TerokaMath"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></a>
-  <div class="laluan" role="progressbar" aria-label="Kemajuan"><i></i></div>
-  <div class="bin" aria-label="Bintang"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFC21A" stroke="#D99A00" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg><span id="bil">0</span></div>
-  <button class="ik" id="bunyi" type="button"></button></header>
+ <header><button class="ik" id="rumah" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button>
+  <div class="kpl"><div><b id="nm"></b><span id="sp"></span></div><div class="laluan"><i></i></div></div>
+  <button class="ik" id="ulang" type="button" aria-label="Ulang slaid ini"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+  <button class="ik" id="bunyi" type="button"></button>
+  <button class="ik" id="penuh" type="button" aria-label="Skrin penuh"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></header>
  <main class="pentas" id="pentas"></main>
  <footer>
   <svg class="tapir" id="tapir" viewBox="0 0 140 130" role="img" aria-label="Tapi si tapir"><ellipse cx="70" cy="122" rx="46" ry="7" fill="#00000022"/><path d="M30 118V84c0-22 18-36 40-36s40 14 40 36v34z" fill="#fff"/><path d="M30 118V98h22v20zM88 118V98h22v20z" fill="#2B3148"/><path d="M34 26 42 8q12 2 14 16zM106 26 98 8Q86 10 84 24z" fill="#2B3148"/><path d="M42 16l4-3q5 3 5 9zM98 16l-4-3q-5 3-5 9z" fill="#F7A6B8"/><ellipse cx="70" cy="48" rx="42" ry="34" fill="#2B3148"/><path d="M52 58q0-14 18-14t18 14v18q0 12-10 12-6 0-8-4-2 4-8 4-10 0-10-12z" fill="#4A5272"/><circle cx="66" cy="80" r="2.4" fill="#1B2034"/><circle cx="75" cy="80" r="2.4" fill="#1B2034"/><circle cx="50" cy="42" r="9" fill="#fff"/><circle cx="90" cy="42" r="9" fill="#fff"/><circle cx="51" cy="43" r="5" fill="#1B2034"/><circle cx="89" cy="43" r="5" fill="#1B2034"/><circle cx="53" cy="41" r="1.8" fill="#fff"/><circle cx="91" cy="41" r="1.8" fill="#fff"/><circle cx="40" cy="57" r="6" fill="#F7A6B8" opacity=".75"/><circle cx="100" cy="57" r="6" fill="#F7A6B8" opacity=".75"/></svg>
