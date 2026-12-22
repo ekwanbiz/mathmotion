@@ -60,3 +60,12 @@ Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan m
 - Sunting `bab.js` terus dalam repo, bukan melalui salinan sumber di tempat lain.
 - Halaman bab (bar atas, tab NOTA, LATIHAN, GAMES, kad subtopik) dibuat oleh enjin, sama susunan dengan bab SMK; bab tidak perlu buat apa-apa. Kandungan Latihan dan Games ditambah pada `mkISI` dalam `nota.js`. Nama bermula `mk` milik enjin.
 - Mesin ada dua teras sahaja dan ada ejen lain: guna `CEPAT=1` semasa membina, ujian penuh sekali sahaja pada akhir.
+
+## Tahun 4 – tambahan
+- Murid lebih matang: contoh kerja lengkap langkah demi langkah penting, tetapi masih satu idea setiap slaid dan ceria. Jangan jejalkan; pilih contoh terbaik buku untuk setiap kemahiran.
+- Nombor hingga 100 000: guna `warnaB(n)`, `kataB(n)`, `KLSB`, `TMPB` dalam enjin (kelas `pr` puluh ribu ungu, `rr` ratus ribu). Ribu merah, ratus biru, puluh hijau, sa jingga kekal.
+- Satuan rujukan jawapan: `jawapan.txt` (jawapan buku untuk Akal Pintar, Maju Minda). Jika jawapan kita berbeza, semak semula dan lapor.
+- Wang asing, kad bayaran: lukisan ringkas sendiri tanpa jenama atau rupa wang sebenar. Kadar tukaran ialah kadar buku (1.10.2019); tulis tarikh itu pada slaid.
+- Muka surat PDF: hlm 1–121 dalam Bahagian 1 (hlm + 7), hlm 122–250 dalam Bahagian 2 (hlm - 121).
+- Ujian `sk_rangka` hanya memeriksa keadaan awal dan akhir; lihat juga langkah tengah untuk isi yang terkeluar.
+- Nama global `mk*` milik enjin. Semak nama pembantu anda tidak bertembung dengan nota.js.

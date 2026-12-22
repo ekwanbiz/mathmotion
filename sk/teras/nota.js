@@ -39,6 +39,10 @@ function sebutan(n) {
   else { if (p) k.push([SAT[p] + ' puluh', 'p']); if (s) k.push([SAT[s], 's']); }
   return k.length ? k : [['sifar', 's']];
 }
+/* Nombor besar (Tahun 4 ke atas, hingga 999 999): warnaB digit berwarna, kataB perkataan biasa */
+const KLSB = ['rr', 'pr', 'r', 't', 'p', 's'], TMPB = ['ratus ribu', 'puluh ribu', 'ribu', 'ratus', 'puluh', 'sa'];
+const warnaB = n => { const d = String(n).split(''), L = d.length; return d.map((x, i) => `<span class="${KLSB[6 - L + i]}">${x}</span>${L > 3 && L - i === 4 ? ' ' : ''}`).join(''); };
+const kataB = n => { const r = Math.floor(n / 1000), b = n % 1000; return [r && (r === 1 ? 'seribu' : kataTeks(r) + ' ribu'), (b || !r) && kataTeks(b)].filter(Boolean).join(' '); };
 const kataTeks = n => sebutan(n).map(k => k[0]).join(' ');
 const kataHTML = n => sebutan(n).map(([k, c]) => `<span class="${c}">${k}</span>`).join(' ');
 const warna = n => { const d = String(n).split(''); return d.map((x, i) => `<span class="${KLS[4 - d.length + i]}">${x}</span>${d.length === 4 && i === 0 ? ' ' : ''}`).join(''); };
