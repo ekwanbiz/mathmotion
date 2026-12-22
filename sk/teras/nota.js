@@ -143,6 +143,7 @@ function garis(a, b, langkah, tanda) {
 let kini = 0, sub = -1, no = 0; // kini naik setiap kali slaid dilukis: pemasa slaid lama tahu ia sudah basi
 function bersih(w) { kini++; raya = false; maju = null; if (window.speechSynthesis) speechSynthesis.cancel(); document.body.style.background = w; $('#trs').classList.remove('lagi'); }
 /* Halaman bab: susunan sama dengan bab SMK (bar atas, tab, kad subtopik). Tambah kandungan Latihan dan Games di mkISI. */
+let mkMod = null; const mkMula = {}; // latihan.js: mod semasa dan pemula tab
 const mkM = document.body.appendChild(document.createElement('div')); mkM.id = 'muka';
 const mkTAB = [['nota', 'NOTA', '<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>'], ['latihan', 'LATIHAN', '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'], ['games', 'GAMES', '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>']];
 const mkWK = ['#0284C7', '#059669', '#EA580C', '#7C3AED', '#DB2777', '#0F766E', '#B45309', '#4F46E5'], mkIkon = (d, z = 22) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -154,26 +155,26 @@ const mkISI = {
   games: () => mkAkan('Games', 'Buat masa ini, guna Nota dahulu.')
 };
 function menu(t = 'nota') {
-  bersih(''); sub = -1; P.innerHTML = ''; document.body.classList.add('menu'); const [th, b] = BAB.label.match(/\d+/g), g = mkGelap(), x = mkTAB.find(k => k[0] === t);
+  bersih(''); sub = -1; mkMod = null; $('#blk').textContent = 'Balik'; $('#blk').disabled = false; P.innerHTML = ''; document.body.classList.add('menu'); const [th, b] = BAB.label.match(/\d+/g), g = mkGelap(), x = mkTAB.find(k => k[0] === t);
   mkM.className = 'y' + th + (g ? ' gelap' : '');
   mkM.innerHTML = `<div class="mk-bar"><a class="mk-logo" href="/" aria-label="Kembali ke TerokaMath (semua bab)"><svg class="logoM" width="40" height="40" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#15162A"/><circle cx="256" cy="256" r="178" fill="none" stroke="#2B2C4A" stroke-width="14"/><polygon points="256,62 290,222 256,256 222,222" fill="#2EE6A6"/><polygon points="450,256 290,290 256,256 290,222" fill="#FF8A3D"/><polygon points="256,450 222,290 256,256 290,290" fill="#B57BFF"/><polygon points="62,256 222,222 256,256 222,290" fill="#FFC93C"/><circle cx="256" cy="256" r="24" fill="#FFFFFF"/></svg></a><a class="mk-jen" href="/" tabindex="-1" aria-hidden="true"><b>Teroka<i>Math</i></b><small><b>Bab ${b}</b> : ${BAB.tajuk}</small></a>
 <nav class="mk-tab" aria-label="Tab utama">${mkTAB.map(([k, n, d]) => `<button type="button" data-tab="${k}"${k === t ? ' aria-current="page"' : ''}>${mkIkon(d)}<span>${n}</span></button>`).join('')}</nav>
 <div class="mk-end"><button type="button" class="mk-ib" id="mk-mod" aria-label="${g ? 'Tukar ke mod cerah' : 'Tukar ke mod gelap'}">${mkIkon(g ? '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>' : '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', 20)}</button><button type="button" class="mk-ib mk-fs" id="mk-fs" aria-label="Skrin penuh"${document.documentElement.requestFullscreen ? '' : ' hidden'}>${mkIkon('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', 20)}</button></div></div>
-<main class="mk-isi"><p class="mk-eb">BAB ${b} · TAHUN ${th}</p><h1>${BAB.tajuk}</h1><p class="mk-ld">${t === 'nota' ? 'Pilih subtopik untuk mula mengajar.' : t === 'latihan' ? 'Latihan mengikut subtopik.' : 'Permainan mengikut subtopik.'}</p>${mkISI[t](b)}</main>`;
-  mkM.querySelectorAll('[data-tab]').forEach(e => e.onclick = () => menu(e.dataset.tab)); mkM.querySelectorAll('.mk-kad').forEach((e, i) => e.onclick = () => pergi(i, 0));
+<main class="mk-isi"><p class="mk-eb">BAB ${b} · TAHUN ${th}</p><h1>${BAB.tajuk}</h1><p class="mk-ld">${t === 'nota' ? 'Pilih subtopik untuk mula mengajar.' : t === 'latihan' ? 'Pilih subtopik. Setiap set ada 10 soalan.' : 'Permainan mengikut subtopik.'}</p>${mkISI[t](b)}</main>`;
+  mkM.querySelectorAll('[data-tab]').forEach(e => e.onclick = () => menu(e.dataset.tab)); mkM.querySelectorAll('.mk-kad').forEach((e, i) => e.onclick = () => (mkMula[t] || (x => pergi(x, 0)))(i));
   mkM.querySelector('#mk-mod').onclick = () => { try { localStorage.setItem('mathmotion-mode', g ? 'cerah' : 'gelap'); } catch (e) {} menu(t); }; mkM.querySelector('#mk-fs').onclick = () => $('#penuh').click();
   mkM.scrollTop = 0; history.replaceState(null, '', t === 'nota' ? '#menu' : '#' + t);
 }
 function pergi(a, i) {
   if (a < 0) return menu(); const u = SUB[a]; if (i < 0 || i >= u.s.length) return menu();
-  sub = a; no = i; const s = A[u.s[i]]; bersih(u.w); document.body.classList.remove('menu');
+  sub = a; no = i; mkMod = null; $('#blk').textContent = 'Balik'; $('#blk').disabled = false; $('#ulang').setAttribute('aria-label', 'Ulang slaid ini'); const s = A[u.s[i]]; bersih(u.w); document.body.classList.remove('menu');
   P.innerHTML = `<h1 class="tj">${s.tj}</h1>`; cakap(s.c); s.m();
   $('#nm').textContent = `${a + 1}. ${u.nama}`; $('#sp').textContent = `${i + 1}/${u.s.length} · SP ${s.sp}`; $('.laluan i').style.width = (i + 1) / u.s.length * 100 + '%';
   $('#trs').textContent = i === u.s.length - 1 ? 'Tamat' : 'Seterusnya'; $('#rumah').setAttribute('aria-label', 'Senarai subtopik'); history.replaceState(null, '', `#s${a + 1}-${i + 1}`);
 }
-const depan = () => { if (sub >= 0 && !(maju && maju())) pergi(sub, no + 1); }, balik = () => { if (sub >= 0) pergi(sub, no - 1); };
-$('#trs').onclick = depan; $('#blk').onclick = balik; $('#ulang').onclick = () => pergi(sub, no);
-$('#rumah').onclick = () => { if (sub >= 0) menu(); else location.href = '/'; };
+const depan = () => { if (mkMod) return mkMod.depan(); if (sub >= 0 && !(maju && maju())) pergi(sub, no + 1); }, balik = () => { if (mkMod) return mkMod.balik(); if (sub >= 0) pergi(sub, no - 1); };
+$('#trs').onclick = depan; $('#blk').onclick = balik; $('#ulang').onclick = () => mkMod ? mkMod.ulang() : pergi(sub, no);
+$('#rumah').onclick = () => { if (mkMod) mkMod.rumah(); else if (sub >= 0) menu(); else location.href = '/'; };
 $('#penuh').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})))?.catch(() => cakap('Skrin penuh tidak dibenarkan di sini.')); };
 if (!document.documentElement.requestFullscreen) $('#penuh').hidden = true;
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') depan(); if (e.key === 'ArrowLeft' || e.key === 'PageUp') balik(); });
