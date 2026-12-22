@@ -8,6 +8,60 @@
 <meta name="description" content="Slaid nota interaktif Matematik Tahun 6: Ukuran &amp; Sukatan. Ikut DSKP dan buku teks KSSR.">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../teras/nota.css">
+<style>
+/* bentuk lazim */
+.kerja{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:nowrap}
+.lz{display:flex;background:#fff;border-radius:22px;border-bottom:7px solid #C9D6E6;padding:8px 14px 12px;font-weight:900;text-align:center;flex:none}
+.lk{width:var(--c,72px)}.lk>small{display:grid;align-content:end;height:var(--hd,30px);font-size:22px;line-height:25px;padding-bottom:3px}
+.lk.j{background:#E6E9F0}.lk.rr{background:#DDF1F4}.lk.pr{background:#F0E4FA}.lk.r{background:#FFE9EB}.lk.t{background:#E3F0FD}.lk.p{background:#E2F5E5}.lk.s{background:#FFEDD9}.lk.sp{background:#DDF3F5}.lk.sr{background:#FDE4F0}.lk.sb{background:#E9E6FA}.lk.sc{background:#EDEFD8}
+.lk:nth-child(2){border-radius:12px 0 0 12px}.lk:last-child{border-radius:0 12px 12px 0}.lk.tn{width:46px}.lk.un{width:74px}.lk.un b{font-size:27px;text-align:left;padding-left:12px}
+.td{height:calc(var(--m)*32px);display:flex;flex-direction:column-reverse;align-items:center;color:#C4006E;font-size:27px;line-height:32px}
+.lk b{display:block;position:relative;height:var(--h,60px);line-height:var(--h,60px);font-size:calc(var(--h,60px)*.8);font-weight:900}
+.lk b.g{border-top:5px solid #23304A}
+.lk[data-k] b.d::after{content:"";position:absolute;right:-7px;top:50%;width:13px;height:13px;border-radius:50%;background:#23304A;margin-top:4px;z-index:1}
+.x{position:relative}.x::after{content:"";position:absolute;left:50%;top:50%;width:1.05em;height:4px;margin:-2px 0 0 -.52em;border-radius:3px;background:#C4006E;rotate:-52deg}
+.td .x::after{height:3px}
+.lk[data-k] b.d.x::after{left:auto;margin:4px 0 0;rotate:none;background:#23304A;height:13px;border-radius:50%}.lk[data-k] b.d.x::before{content:"";position:absolute;left:50%;top:50%;width:1.05em;height:4px;margin:-2px 0 0 -.52em;border-radius:3px;background:#C4006E;rotate:-52deg}
+.lk b.kini{background:#FFE27A;border-radius:12px;box-shadow:inset 0 0 0 4px #23304A}
+.bw{position:absolute;left:3px;top:-7px;font-size:22px;line-height:26px;color:#C4006E;font-style:normal}
+.kpt{display:grid;gap:8px;justify-items:start;min-width:400px;text-align:left}
+.kpt>div{background:#fff;border-radius:16px;padding:7px 18px;font-size:29px;line-height:1.25;animation:muncul .35s;white-space:nowrap}.kpt .hasil{background:#FFF3B0}
+.pdk{display:grid;grid-template-columns:repeat(3,78px);gap:9px;flex:none}.pdk .kad{padding:0;height:66px;font-size:34px;border-radius:18px;border-bottom-width:6px}.pdk .lbr{grid-column:span 2;font-size:26px}
+.arw{flex:none;width:58px;align-self:center}.kad.kata,.cr{text-wrap:balance}
+.cuba{display:flex;flex-direction:column;align-items:center;gap:14px}.nw{white-space:nowrap}
+.bh{background:#fff;border-radius:22px;border-bottom:7px solid #C9D6E6;padding:6px 16px;display:block;flex:none}.bh text{font-family:Nunito,system-ui;font-weight:900;fill:#23304A;text-anchor:middle}
+.bh text.rr{fill:var(--rribu)}.bh text.pr{fill:var(--pribu)}.bh text.r{fill:var(--ribu)}.bh text.t{fill:var(--ratus)}.bh text.p{fill:var(--puluh)}.bh text.s{fill:var(--sa)}.bh text.sp{fill:#0B6E7D}.bh text.sr,.bh text.u{fill:#C4006E}.bh text.sb{fill:#4B3FA8}.bh text.sc{fill:#5C6612}
+.j{color:#23304A}.sp{color:#0B6E7D}.sr{color:#A81C63}.sb{color:#4B3FA8}.sc{color:#5C6612}
+.df{display:grid;gap:8px;text-align:left;min-width:520px}.df>div{background:#fff;border-radius:16px;padding:8px 18px;font-size:28px;line-height:1.25;animation:muncul .35s;display:flex;gap:16px;align-items:center;white-space:nowrap}
+.df em{font-style:normal;background:#BFE8A8;border-radius:10px;padding:2px 14px;flex:none;width:112px;text-align:center}
+.gbr{display:block}.gbr text{font-family:Nunito,system-ui;font-weight:900}
+.kad>svg{flex:none}.pentas svg [role=button]:focus:not(:focus-visible){outline:none}
+/* pecahan bertingkat */
+.pc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em}
+.pc>i{font-style:normal;padding:0 .14em;white-space:nowrap}.pc>i:first-child{border-bottom:.09em solid currentColor;padding-bottom:.03em}.pc>i:last-child{padding-top:.03em}
+.u{color:#C4006E}.pentas s{color:#C4006E;text-decoration-thickness:4px}
+.gr{display:grid;gap:7px;justify-items:start;font-size:34px;font-weight:900;text-align:left}.gr>div{background:#fff;border-radius:18px;padding:6px 20px;animation:muncul .35s;white-space:nowrap}.gr>div.hs{background:#FFF3B0}.gr.k5{font-size:30px}.gr.k4{font-size:27px;gap:5px}
+.gr .pc,.df .pc,.kpt .pc,.cakap .pc,.hasil .pc,.awn2 .pc,.ingat .pc{font-size:.86em}
+.ms{display:inline-block}.ms::before{content:attr(data-b);position:absolute;left:0;right:0;text-align:center;top:-.95em;font-size:.72em;color:#C4006E}.ms.bh2::before{top:auto;bottom:-1.15em}.gr>div:has(.ms){padding-top:.75em;padding-bottom:.75em}
+.an{font-style:italic;background:#FFE27A;border-radius:10px;padding:0 .28em;display:inline-block;line-height:1.15}
+.krg{background:#FFE27A;border-radius:14px;padding:0 12px}
+.awn2{background:#fff;border-radius:40px;padding:20px 32px;font-size:36px;line-height:1.45;font-weight:900;display:grid;justify-items:center;white-space:nowrap}.awn2 small{font-size:24px}
+.ingat.kcl>div{padding:7px 0;font-size:33px;min-height:64px}.si .pc{font-size:.72em}.si .pt{font-size:.9em}
+.mk2{padding:14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;font-size:32px}.mk2 .mkt{font-size:28px;background:#E3ECF7;border-radius:14px;padding:4px 20px}.mk2 .gr{font-size:30px;gap:4px}.mk2 .gr>div,.mk2.ok .gr>div{background:none;padding:3px 6px}
+.pdn>div{display:grid;gap:12px}.pdn .kad{height:84px;padding:4px 14px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:36px;border-radius:20px}.pdn .kad.kata{font-size:30px}.pdn .pc{font-size:.8em}
+.slt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:64px;font-weight:900;white-space:nowrap}.slt .lb{min-width:84px;min-height:84px;font-size:58px;padding:0 6px;line-height:80px}.slt .lb.ada{background:#C9F2C2}.slt .pc>i{padding:6px}.slt .pc .lb{min-height:70px;line-height:66px}.slt small{font-size:44px}
+.tp0{display:flex;align-items:center;background:#fff;border-radius:26px;padding:14px 30px}.tp0 b{font-size:84px;line-height:1;text-align:center}.tp0 i{width:24px;height:24px;border-radius:50%;align-self:flex-end;margin:0 -8px 6px;border:4px solid transparent;flex:none}.tp0 i.as{border-color:#9DB2CC}.tp0 i.on{background:#C4006E;border-color:#C4006E}.tp0 .gk{margin-left:34px;background:#FFE27A;border-radius:16px;padding:8px 18px;font-size:30px;width:170px;text-align:center}
+.cr{background:#fff;border-radius:26px;border-bottom:8px solid #C9D6E6;padding:12px 34px;font-size:36px;line-height:1.7;max-width:1080px}
+.js{display:flex;border:4px solid #23304A;border-radius:10px;overflow:hidden;background:#fff}.js>*{flex:1;display:grid;place-items:center;border:0;border-right:3px solid #23304A;padding:0;font-weight:900;background:#fff;min-width:0;border-radius:0}.js>*:last-child{border-right:0}
+.tb{border-spacing:6px}.tb td,.tb th{background:#fff;border-radius:12px;padding:6px 14px;font-size:32px;min-width:120px;text-align:center;white-space:nowrap}.tb th{background:#FFE27A;font-size:26px}.tb td.kos{background:#ffffff80;outline:4px dashed #23304A;outline-offset:-4px;color:transparent}.tb td.kini{background:#FFE27A}.tb td.ada{background:#C9F2C2}.tb .pc{font-size:.8em}
+th{font-weight:900}.pentas .pl{font-size:22px;min-height:58px;padding:0 14px}
+.tny .pc{font-size:.72em}.hs1{background:#FFF3B0;border-radius:14px;padding:0 14px}
+/* bab ini sahaja */
+.kdr{display:grid;grid-template-columns:auto 84px auto;gap:6px;align-items:center;justify-items:center;background:#fff;border-radius:24px;border-bottom:7px solid #C9D6E6;padding:10px 26px 12px;font-weight:900;font-size:32px;white-space:nowrap}
+.kdr i{font-style:normal;display:grid;place-items:center}.kdr .kt{font-size:25px;color:#55607A}.kdr .ka,.kdr .kb{border-radius:14px;padding:4px 20px;min-width:150px;text-align:center}.kdr .ka{background:#CFE8FB}.kdr .kb{background:#FFF0B8}
+.kdr .ko{position:relative;background:#FFD9EA;color:#C4006E;border-radius:12px;padding:1px 16px;font-size:28px;min-width:74px;text-align:center}
+.mk2 .kdr{border:0;font-size:29px;padding:4px}.mk2 .kdr .ka,.mk2 .kdr .kb{min-width:130px}
+</style>
 </head>
 <body>
 <script src="../teras/nota.js"></script>

@@ -8,6 +8,38 @@
 <meta name="description" content="Slaid nota interaktif Matematik Tahun 6: Pengurusan Data &amp; Kebolehjadian. Ikut DSKP dan buku teks KSSR.">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../teras/nota.css">
+<style>
+.kr{display:flex;align-items:center;justify-content:center;gap:34px;width:100%}.kr.tegak{flex-direction:column;gap:14px}
+.kk{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:600px}.tegak .kk{max-width:1200px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 24px}
+.ayt{font-size:38px;font-weight:900;line-height:1.3}.ayt small{font-size:28px;display:block}.jw{min-height:60px}.jw:empty{visibility:hidden}
+.pks{display:flex;align-items:center;gap:14px}.pk{background:#fff;border-radius:26px;border-bottom:8px solid #C9D6E6;padding:10px 16px;position:relative}
+.cr{display:inline-block;background:#E3CCFF;border-radius:12px;padding:2px 16px;font-size:24px;font-weight:900}
+.lz{display:block;margin:auto}.lz text,.gb text{font-family:Nunito,system-ui;font-weight:900}.tutupL{visibility:hidden}.tegak .jw{max-width:300px}.apn{width:54px;flex:none}
+.gb{display:block}.jd{border-collapse:separate;border-spacing:4px}.jd th,.jd td{background:#fff;border-radius:10px;padding:8px 16px;font-size:26px;font-weight:900}.jd th{background:#FFE27A}.jd td.on{background:#C9F2C2}
+.ktk{display:inline-block;min-width:64px;background:#fff;border:4px dashed #23304A;line-height:1.15;border-radius:12px;padding:0 14px;text-align:center}.ayt mark{background:#fff;color:inherit;border-radius:12px;padding:0 12px}
+.brg{display:flex;flex-direction:column;align-items:center;gap:6px}.hrg{background:#fff;border-radius:12px;padding:4px 14px;font-size:26px;font-weight:900;border-bottom:4px solid #C9D6E6}
+.ss{display:flex;align-items:center;justify-content:center;gap:50px;width:100%}.sn{display:grid;gap:14px;justify-items:stretch;width:460px}.sn .kad{padding:12px 20px}
+.kpk{background:var(--w);border-radius:28px;padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:36px;font-weight:900}.kpk small{font-size:26px;line-height:1.2}.jd.kcl th,.jd.kcl td{font-size:22px;padding:3px 14px}
+.kpk{background:var(--w);border-radius:28px;padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:36px;font-weight:900}.kpk .baris{align-items:flex-end}.kpk .baris>div{display:grid;justify-items:center;gap:6px}.kpk small{font-size:26px;line-height:1.2}
+.baris:has(>.sebut){align-items:stretch}.jd.spt th,.jd.spt td{padding:7px 9px;white-space:nowrap}
+.ask{min-height:92px;display:grid;place-items:center}.ask .kad{font-size:32px}.asg{display:flex;gap:26px}.asb{width:560px;min-height:290px;border:0;border-bottom:8px solid #00000022;border-radius:28px;background:var(--w);padding:14px 20px;display:flex;flex-direction:column;gap:8px;align-items:stretch;font-size:25px;font-weight:900}.asb b{font-size:32px}.asb span{background:#fff;border-radius:14px;padding:5px 14px}.asb.salah{animation:geleng .3s 2}
+.pdn{display:grid;grid-template-columns:270px 850px;gap:22px}.pdn>div{display:grid;gap:9px}.pdn .kad{width:100%;height:61px;padding:4px 16px;font-size:25px;line-height:1.1;border-bottom-width:6px}.pdn .pdk{font-size:28px;white-space:nowrap}
+.pc{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}.pc>span:first-child{border-bottom:4px solid #23304A;padding:0 6px 2px}.pc>span:last-child{padding:2px 6px 0}
+s{text-decoration:none;position:relative}s::after{content:"";position:absolute;left:-2px;right:-2px;top:46%;height:4px;background:#E0303F;transform:rotate(-55deg)}del{text-decoration-color:#E0303F;text-decoration-thickness:4px}
+.lkj{display:grid;grid-template-columns:auto auto;gap:9px 12px;align-items:center;font-weight:900;padding:18px 26px;white-space:nowrap}.lkj .ki{text-align:right}.lkj .ka{text-align:left}.lkj .pnuh{grid-column:1/3;text-align:left}
+.isl{display:grid;gap:12px;align-content:center;width:470px}.ist{background:var(--w);border-radius:22px;padding:12px 20px;display:grid;gap:4px;font-size:26px;line-height:1.2;width:100%}.ist b{font-size:33px;font-weight:900}.ist span b{font-size:inherit}
+.lkh span,.ist,.kpk,.hrg,.asb,.jd td,.kpk.fk{box-shadow:0 0 0 2.5px #23304A26}.ayt:empty{display:none}.ask .kad{display:flex;align-items:center;gap:18px}.pdn .pdk{font-size:26px}.bk{white-space:nowrap}.ptx{background:#FF9AA3;opacity:.6;text-decoration:line-through}
+.tumbuh .tutupL{display:none}.lkh{display:grid;gap:10px;text-align:left}.lkh span{background:#fff;border-radius:14px;padding:4px 22px;font-size:29px;font-weight:900}.jd td{white-space:nowrap}
+.bk{border:4px dashed #23304A;border-radius:12px;background:#fff;padding:2px 14px;min-width:120px;min-height:48px;font-size:28px;font-weight:900}.jd td.jm{background:#CFE4FF}
+.krt{background:#fff;border-radius:26px;border-bottom:8px solid #C9D6E6;padding:8px 14px;display:grid;justify-items:center;gap:4px;flex:none}.krt>b{font-size:27px;font-weight:900}
+.kt2>span{display:flex;align-items:center;gap:12px;padding:6px 20px;white-space:nowrap}.kt2 .lb{min-width:120px;min-height:50px;font-size:29px;padding:0 10px}.kt2 .lb.kos,.jd .lb.kos{background:#fff}.kt2 .lb.kini,.jd .lb.kini{background:#FFE27A}.jd .lb{min-width:110px;min-height:46px;font-size:29px;padding:0 10px}
+.tt{font-size:33px;padding:9px 22px}.kn{display:grid;gap:14px;justify-items:center;text-align:center;width:520px}.jd.sls td,.jd.sls th{font-size:28px;padding:6px 18px}.jd .wn{display:inline-block;width:26px;height:26px;border-radius:7px;border:3px solid #23304A;vertical-align:-4px;margin-right:10px}
+.gb [role=button]{cursor:pointer}.gb [role=button]:focus:not(:focus-visible){outline:none}.duel{padding:12px 16px;display:grid;gap:6px;justify-items:center;font-size:30px}
+.pst{display:grid;grid-template-columns:400px 300px 420px;gap:14px;align-items:stretch}.pst>div{border-radius:22px;padding:12px 16px;font-size:28px;font-weight:900;display:grid;place-items:center;align-content:center;gap:6px;line-height:1.2;min-height:112px}
+.sk5{display:grid;grid-template-columns:repeat(5,224px);gap:8px}.sk5>div{border-radius:20px;padding:10px 6px;display:grid;justify-items:center;gap:6px;font-size:26px;font-weight:900;line-height:1.1;align-content:start;min-height:76px;place-content:center}.sk5>div.pudar{opacity:.32}.sk5>div.on{outline:6px solid #23304A}
+.ask .kad{display:flex;align-items:center;gap:18px;padding:8px 22px;font-size:31px}.asg.lima{gap:8px}.asg.lima .asb{width:236px;min-height:220px;padding:10px 8px;gap:5px}.asg.lima .asb b{font-size:25px;line-height:1.1;min-height:56px;display:grid;place-items:center}.asg.lima .asb span{font-size:22px;line-height:1.1;padding:4px 6px}
+.pdn{grid-template-columns:430px 760px}.lbr .bk{width:310px}.ayb{background:#fff;border-radius:14px;padding:3px 24px;font-size:29px;font-weight:900}.jd.sls .pc,.ayb .pc{font-size:23px;line-height:1}.jd.sls td:has(.pc){padding:1px 18px}.ayb{padding:0 24px}.ptr{transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transform-origin:0 0}
+</style>
 </head>
 <body>
 <script src="../teras/nota.js"></script>
