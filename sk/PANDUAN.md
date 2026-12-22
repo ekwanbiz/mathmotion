@@ -58,5 +58,5 @@ Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan m
 - Blok ratus ada 100 petak dan blok puluh ada 10 petak tepat; gambar yang boleh dibilang mesti betul bilangannya.
 - Dalam ujian, jangan klik pada piksel tetap; guna pecahan `bounding_box()`.
 - Sunting `bab.js` terus dalam repo, bukan melalui salinan sumber di tempat lain.
-- Menu bab ada butang Nota | Latihan | Game yang dibuat oleh enjin; bab tidak perlu buat apa-apa.
+- Halaman bab (bar atas, tab NOTA, LATIHAN, GAMES, kad subtopik) dibuat oleh enjin, sama susunan dengan bab SMK; bab tidak perlu buat apa-apa. Kandungan Latihan dan Games ditambah pada `mkISI` dalam `nota.js`. Nama bermula `mk` milik enjin.
 - Mesin ada dua teras sahaja dan ada ejen lain: guna `CEPAT=1` semasa membina, ujian penuh sekali sahaja pada akhir.

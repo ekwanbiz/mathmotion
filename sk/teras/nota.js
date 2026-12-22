@@ -138,11 +138,27 @@ function garis(a, b, langkah, tanda) {
 /* ---------- menu, slaid dan navigasi ---------- */
 let kini = 0, sub = -1, no = 0; // kini naik setiap kali slaid dilukis: pemasa slaid lama tahu ia sudah basi
 function bersih(w) { kini++; raya = false; maju = null; if (window.speechSynthesis) speechSynthesis.cancel(); document.body.style.background = w; $('#trs').classList.remove('lagi'); }
-const BHG = ['Nota', 'Latihan', 'Game'];
-function menu(t = 0) {
-  bersih('#8FD8F7'); sub = -1; document.body.classList.add('menu'); $('#nm').textContent = BAB.label; $('#sp').textContent = ''; $('.laluan i').style.width = 0; $('#rumah').setAttribute('aria-label', 'Kembali ke TerokaMath');
-  P.innerHTML = `<h1 class="tj">${BAB.tajuk}</h1><div class="bhg" role="group" aria-label="Bahagian">${BHG.map((x, i) => `<button type="button" aria-pressed="${i === t}">${x}</button>`).join('')}</div>${t ? `<div class="nanti"><b>${BHG[t]} akan datang</b><span>Buat masa ini, guna Nota dahulu.</span></div>` : `<div class="subs">${SUB.map((s, i) => `<button type="button" class="sb" style="--w:${s.w}"><span class="si" aria-hidden="true">${s.i}</span><b>${i + 1}. ${s.nama}</b></button>`).join('')}</div>`}`;
-  klik('.bhg button', (b, i) => menu(i)); klik('.sb', (b, i) => pergi(i, 0)); cakap(t ? 'Nantikan!' : 'Pilih subtopik.'); history.replaceState(null, '', '#menu');
+/* Halaman bab: susunan sama dengan bab SMK (bar atas, tab, kad subtopik). Tambah kandungan Latihan dan Games di mkISI. */
+const mkM = document.body.appendChild(document.createElement('div')); mkM.id = 'muka';
+const mkTAB = [['nota', 'NOTA', '<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>'], ['latihan', 'LATIHAN', '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'], ['games', 'GAMES', '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>']];
+const mkWK = ['#0284C7', '#059669', '#EA580C', '#7C3AED', '#DB2777', '#0F766E', '#B45309', '#4F46E5'], mkIkon = (d, z = 22) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const mkGelap = () => { try { const m = localStorage.getItem('mathmotion-mode'); return m ? m !== 'cerah' : !matchMedia('(prefers-color-scheme: light)').matches; } catch (e) { return false; } };
+const mkAkan = (nm, ayat) => `<div class="mk-kosong">${$('#tapir').outerHTML.replace(' id="tapir"', '')}<b>${nm} akan datang</b><span>${ayat}</span></div>`;
+const mkISI = {
+  nota: b => `<div class="mk-grid${SUB.length > 6 ? ' b4' : ''}">${SUB.map((s, i) => `<button type="button" class="mk-kad" style="--c:${mkWK[i % 8]};--w:${s.w}"><span class="mk-top"><span class="mk-no">${b}.${i + 1}</span><span class="mk-bil">${s.s.length} slaid</span></span><b class="mk-nm">${s.nama}</b><span class="si" aria-hidden="true">${s.i}</span></button>`).join('')}</div>`,
+  latihan: () => mkAkan('Latihan', 'Buat masa ini, guna Nota dahulu.'),
+  games: () => mkAkan('Games', 'Buat masa ini, guna Nota dahulu.')
+};
+function menu(t = 'nota') {
+  bersih(''); sub = -1; P.innerHTML = ''; document.body.classList.add('menu'); const [th, b] = BAB.label.match(/\d+/g), g = mkGelap(), x = mkTAB.find(k => k[0] === t);
+  mkM.className = 'y' + th + (g ? ' gelap' : '');
+  mkM.innerHTML = `<div class="mk-bar"><a class="mk-logo" href="/" aria-label="Kembali ke TerokaMath (semua bab)"><svg class="logoM" width="40" height="40" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#15162A"/><circle cx="256" cy="256" r="178" fill="none" stroke="#2B2C4A" stroke-width="14"/><polygon points="256,62 290,222 256,256 222,222" fill="#2EE6A6"/><polygon points="450,256 290,290 256,256 290,222" fill="#FF8A3D"/><polygon points="256,450 222,290 256,256 290,290" fill="#B57BFF"/><polygon points="62,256 222,222 256,256 222,290" fill="#FFC93C"/><circle cx="256" cy="256" r="24" fill="#FFFFFF"/></svg></a><a class="mk-jen" href="/" tabindex="-1" aria-hidden="true"><b>Teroka<i>Math</i></b><small><b>Bab ${b}</b> : ${BAB.tajuk}</small></a>
+<nav class="mk-tab" aria-label="Tab utama">${mkTAB.map(([k, n, d]) => `<button type="button" data-tab="${k}"${k === t ? ' aria-current="page"' : ''}>${mkIkon(d)}<span>${n}</span></button>`).join('')}</nav>
+<div class="mk-end"><button type="button" class="mk-ib" id="mk-mod" aria-label="${g ? 'Tukar ke mod cerah' : 'Tukar ke mod gelap'}">${mkIkon(g ? '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>' : '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', 20)}</button><button type="button" class="mk-ib mk-fs" id="mk-fs" aria-label="Skrin penuh"${document.documentElement.requestFullscreen ? '' : ' hidden'}>${mkIkon('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', 20)}</button></div></div>
+<main class="mk-isi"><p class="mk-eb">BAB ${b} · TAHUN ${th}</p><h1>${BAB.tajuk}</h1><p class="mk-ld">${t === 'nota' ? 'Pilih subtopik untuk mula mengajar.' : t === 'latihan' ? 'Latihan mengikut subtopik.' : 'Permainan mengikut subtopik.'}</p>${mkISI[t](b)}</main>`;
+  mkM.querySelectorAll('[data-tab]').forEach(e => e.onclick = () => menu(e.dataset.tab)); mkM.querySelectorAll('.mk-kad').forEach((e, i) => e.onclick = () => pergi(i, 0));
+  mkM.querySelector('#mk-mod').onclick = () => { try { localStorage.setItem('mathmotion-mode', g ? 'cerah' : 'gelap'); } catch (e) {} menu(t); }; mkM.querySelector('#mk-fs').onclick = () => $('#penuh').click();
+  mkM.scrollTop = 0; history.replaceState(null, '', t === 'nota' ? '#menu' : '#' + t);
 }
 function pergi(a, i) {
   if (a < 0) return menu(); const u = SUB[a]; if (i < 0 || i >= u.s.length) return menu();
@@ -161,5 +177,5 @@ if (window.speechSynthesis) speechSynthesis.getVoices();
 const skala = () => document.documentElement.style.setProperty('--sk', Math.min(innerWidth / 1280, innerHeight / 720));
 addEventListener('resize', skala); skala();
 function mulaNota() {
-  lukisBunyi(); const m = location.hash.match(/^#s(\d)-(\d+)$/); m && SUB[m[1] - 1] ? pergi(m[1] - 1, m[2] - 1) : menu();
+  lukisBunyi(); const m = location.hash.match(/^#s(\d)-(\d+)$/); m && SUB[m[1] - 1] ? pergi(m[1] - 1, m[2] - 1) : menu(mkTAB.some(k => '#' + k[0] === location.hash) ? location.hash.slice(1) : 'nota');
 }
