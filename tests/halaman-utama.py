@@ -30,7 +30,7 @@ with sync_playwright() as p:
             ok(g.locator('.card').count() == k, f'Tahun {t}')
         g.click('.tabs [data-t="4"]'); g.reload()
         ok(g.locator('.tabs [aria-selected=true]').get_attribute('data-t') == '4', 'pilihan SK mesti diingat')
-        ok(g.locator('.tabs [data-t="3"]').click() is None and g.locator('a.card').get_attribute('href') == '/sk/t3-nombor/', 'pautan nota Tahun 3'); g.click('.tabs [data-t="4"]')
+        ok(g.locator('.tabs [data-t="3"]').click() is None and g.locator('a.card').count() == 9 and all(os.path.exists(AKAR + g.locator('a.card').nth(i).get_attribute('href') + 'bab.js') for i in range(9)), 'pautan 9 bab Tahun 3'); g.click('.tabs [data-t="4"]')
         g.locator('.card').first.click()
         ok('Tajuk 1 akan datang' in g.inner_text('#toast'), 'mesej akan datang')
         ok(g.evaluate('document.documentElement.scrollWidth<=innerWidth'), 'skrin tidak boleh terkeluar ke tepi')

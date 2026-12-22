@@ -102,7 +102,7 @@ function soal(soalan, atas = '') {
   let q = 0; const ini = kini;
   if (atas) papar(atas);
   const w = papar('<div style="display:contents"></div>');
-  const tanya = () => { const [t, j, p, tip] = soalan[q]; w.innerHTML = `<div class="tny">${t}</div><div class="baris">${p.map(x => `<button type="button" class="kad${String(x).length > 9 ? " kata" : ""}" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const tanya = () => { const [t, j, p, tip] = soalan[q]; w.innerHTML = `<div class="tny">${t}</div><div class="baris">${p.map(x => `<button type="button" class="kad${p.some(y => String(y).length > 9) ? " kata" : ""}" data-v="${x}">${x}</button>`).join('')}</div>`;
     w.querySelectorAll('.kad').forEach(b => b.onclick = () => { if (w.dataset.k) return; if (b.dataset.v !== String(j)) { goyang(b); return silap(tip); } w.dataset.k = 1; b.classList.add('ok');
       if (++q === soalan.length) siap(); else { betul(); setTimeout(() => { if (kini !== ini) return; delete w.dataset.k; tanya(); }, 1300); } }); };
   tanya();
