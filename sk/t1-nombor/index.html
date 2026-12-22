@@ -8,6 +8,29 @@
 <meta name="description" content="Slaid nota interaktif Matematik Tahun 1: Nombor Bulat hingga 100. Ikut DSKP dan buku teks KP2027.">
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../teras/nota.css">
+<style>
+svg{display:block}svg text{font-family:Nunito,system-ui;font-weight:900}
+.kerja{display:flex;align-items:center;justify-content:center;gap:34px}
+.lj{display:grid;justify-items:center;align-content:center;gap:16px}
+.pil{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:18px}.pil .kad{min-width:150px;white-space:nowrap}
+.kot{background:#fff;border-radius:26px;border-bottom:8px solid #C9D6E6;padding:14px 20px}
+.jln{display:flex;gap:10px}.jln button{width:78px;height:66px;border:0;border-radius:18px;background:#fff;border-bottom:7px solid #C9D6E6;font-weight:900;font-size:38px;line-height:1}.jln .ok{background:#C9F2C2}.jln .kini{background:#FFC21A;border-color:#C98F00}
+.bn{display:flex;align-items:flex-end;justify-content:center;gap:10px}.bn .rod{display:flex;gap:6px}.bn .st{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:4px;align-content:end}
+.nom{font-weight:900;line-height:1}
+.pb{display:flex;gap:26px}.pb .tg{width:320px;padding:8px 14px 12px}.pb .bi{height:172px;display:flex;align-items:flex-end;justify-content:center}.pb .n{font-size:64px;width:80px}.pb .pm{align-items:center}.pb h3{font-size:30px}
+.lr{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;border:0;background:none;padding:6px;border-radius:18px;font-size:32px;font-weight:900;color:#23304A}.lr span{min-height:42px;line-height:42px}.lr.ada{background:#FFF3B0}
+.slot{border-radius:22px;border:5px dashed #23304A;background:#ffffff80;display:grid;place-items:center;font-weight:900;line-height:1}.slot.ada{border-style:solid;border-color:#7CC56F;background:#fff}
+.suk{border:0;border-radius:22px;background:#fff;border-bottom:8px solid #C9D6E6;font-size:56px;font-weight:900;min-width:130px;height:100px;padding:0 22px}.suk.salah{animation:geleng .3s 2;background:#FFD3D3}
+.g100{display:grid;grid-template-columns:repeat(10,72px);gap:2px;background:#5B49B0;padding:5px;border-radius:14px}.g100 button{border:0;background:#fff;height:37px;font-size:25px;font-weight:900;line-height:1;padding:0}.g100 .ok2{background:#FFC21A}.g100 .mula{background:#C9F2C2}
+.beratur{display:flex;gap:2px;align-items:flex-end}.org{border:0;background:none;padding:0;width:104px;display:grid;justify-items:center;position:relative}.org .tag{height:78px;width:0;display:flex;justify-content:center;align-items:flex-end}.org .tag b{white-space:nowrap;font-size:24px;background:#FFF3B0;border-radius:12px;padding:3px 9px;margin-bottom:2px}.org:nth-child(even) .tag b{margin-bottom:40px}
+.org:focus-visible{outline-offset:0}
+.ord .lb{min-width:206px;font-size:32px;min-height:74px}.ord+.baris .kad{font-size:32px;min-width:190px}
+.pasang .kad{width:96px;height:96px;padding:0;font-size:52px}
+.tulis svg{touch-action:none;cursor:crosshair}
+svg [role=button]{cursor:pointer}svg [role=button]:focus:not(:focus-visible){outline:none}
+.stroke{stroke-dasharray:1;stroke-dashoffset:0;animation:lukis .9s ease-in-out backwards}@keyframes lukis{from{stroke-dashoffset:1}}
+.sb .si .bn{gap:5px}
+</style>
 </head>
 <body>
 <script src="../teras/nota.js"></script>
