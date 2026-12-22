@@ -14,6 +14,7 @@
   let BANK = null, L = null;
   const jenis = x => x.p || x.tetap ? 'pilih' : x.pasang ? 'padan' : x.susun ? 'susun' : x.betul ? 'banyak' : 'isi';
   const buat = t => typeof t === 'function' ? t() : t;
+  const buatS = t => { for (let i = 0; ; i++) try { return buat(t); } catch (e) { if (i > 30) throw e; } }; // cuba lagi jika nilai rawak tidak sesuai
   const bersihkan = s => String(s).replace(/[\s,]/g, '');
   const sama = (a, b) => { a = bersihkan(a); b = bersihkan(b); return a === b || (/^\d*\.?\d+$/.test(a) && /^\d*\.?\d+$/.test(b) && Math.abs(a - b) < 1e-9); };
   const teks = h => String(h).replace(/&nbsp;|\u00a0/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, '[gambar]').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -23,12 +24,12 @@
   const ruang = t => /^\d{4,}(\.\d*)?$/.test(t) ? String(t).replace(/^\d+/, m => f(m)).replace(/ /g, '\u00a0') : t;
   // Kira semula setiap ayat matematik dalam jalan kerja, cth. "5 000 − 80 = 4 920"
   const NO = '(?:\\d{1,3}(?: \\d{3})+|\\d+)(?:\\.\\d+)?', KIRA = new RegExp(`(?:^|[^\\d.+−×÷()/%] ?)(${NO}(?: ?[+−×÷] ?${NO})+) ?= ?(${NO})(?! ?[\\d+−×÷/%])`, 'g');
-  const kiraSalah = w => { if (/lt-pc|<svg|baki/.test(w)) return ''; for (const [m, e, h] of (' ' + teks(w.replace(/RM ?/g, ''))).matchAll(KIRA)) { const v = Function('return ' + e.replace(/ /g, '').replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\b0+(?=\d)/g, ''))(); if (Math.abs(v - h.replace(/ /g, '')) > 1e-6) return m.trim(); } return ''; };
+  const kiraSalah = w => { if (/lt-pc|<svg|baki/.test(w)) return ''; for (const [m, e, h] of (' ' + teks(w.replace(/RM ?/g, ''))).matchAll(KIRA)) { const v = Function('return ' + e.replace(/ /g, '').replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/(?<![\d.])0+(?=\d)/g, ''))(); if (Math.abs(v - h.replace(/ /g, '')) > 1e-6) return m.trim(); } return ''; };
 
   function set(i) {
     const B = BANK[i], h = [], ada = new Set();
     for (const a of ['m', 's', 'k']) { let k = [];
-      for (let n = 0, c = 0; n < BIL[a] && c < 60; c++) { if (!k.length) k = kocok(B[a]); const x = buat(k.pop()), id = teks(x.q) + teks(x.g || '') + JSON.stringify(x.a ?? x.pasang ?? x.susun ?? x.betul); if (ada.has(id) && c < 50) continue; ada.add(id); h.push({ ...x, aras: a }); n++; } }
+      for (let n = 0, c = 0; n < BIL[a] && c < 60; c++) { if (!k.length) k = kocok(B[a]); const x = buatS(k.pop()), id = teks(x.q) + teks(x.g || '') + JSON.stringify(x.a ?? x.pasang ?? x.susun ?? x.betul); if (ada.has(id) && c < 50) continue; ada.add(id); h.push({ ...x, aras: a }); n++; } }
     return h;
   }
   function mula(i) { L = { sub: i, s: set(i), n: 0, h: [] }; mkMod = { depan, balik: jawapan, ulang: () => mula(i), rumah: () => menu('latihan') }; soalan(); }
@@ -90,17 +91,18 @@
   function susun(x, J) {
     const n = x.susun.length; let u; do u = kocok([...Array(n).keys()]); while (n > 1 && u.every((k, i) => k === i)); let s = 0;
     J.innerHTML = `<div class="baris lt-pt2">${x.susun.map(() => '<span class="lt-st"></span>').join('')}</div><div class="baris">${u.map(k => `<button type="button" class="kad kata" data-n="${k}">${nb(x.susun[k])}</button>`).join('')}</div>`;
-    const S = J.querySelectorAll('.lt-st'); J.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.s) return; if (x.susun[b.dataset.n] !== x.susun[s]) return salah(b, x); S[s].innerHTML = b.innerHTML; S[s].classList.add('ya'); b.dataset.s = 1; b.style.visibility = 'hidden'; if (++s === n) { b.parentElement.remove(); selesai(); } else ton(560 + s * 60); });
+    const S = J.querySelectorAll('.lt-st'); J.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.s) return; if (x.susun[b.dataset.n] !== x.susun[s]) return salah(b, x); S[s].innerHTML = b.innerHTML; S[s].classList.add('ya'); b.dataset.s = 1; b.style.visibility = 'hidden'; if (++s === n) { b.parentElement.remove(); selesai(); } else { ton(560 + s * 60); muat(); } });
   }
   function banyak(x, J) {
     const o = kocok([...x.betul.map(t => [t, true]), ...x.silap.map(t => [t, false])]); let s = 0;
     J.innerHTML = `<div class="baris">${o.map(([t]) => `<button type="button" class="kad kata">${nb(t)}</button>`).join('')}</div>`;
     J.querySelectorAll('button').forEach((b, i) => { b.dataset.ok = o[i][1] ? 1 : ''; b.onclick = () => { if (L.siap || b.dataset.s) return; if (!o[i][1]) return salah(b, x); b.dataset.s = 1; b.classList.add('ok'); if (++s === x.betul.length) selesai(); else { ton(600 + s * 50); cakap(`${s} betul. Cari lagi!`); } }; });
   }
-  addEventListener('keydown', e => { if (!L || !L.taip || !mkMod || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key === 'Backspace' ? '⌫' : e.key === 'Enter' ? 'ok' : e.key; if (/^[\d.]$|^⌫$|^ok$/.test(k)) { e.preventDefault(); L.taip(k); } });
+  addEventListener('keydown', e => { if (!L || !L.taip || !mkMod || !P.querySelector('.lt-kk') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key === 'Backspace' ? '⌫' : e.key === 'Enter' ? 'ok' : e.key; if (/^[\d.]$|^⌫$|^ok$/.test(k)) { e.preventDefault(); L.taip(k); } });
   addEventListener('resize', () => { if (mkMod) muat(); });
 
   /* ---------- pendaftaran bab dan semakan ujian ---------- */
+  window.latihanAlat = { ...D, bank: () => BANK, buatS, jenis, templat, ruang, nb, teks, bersihkan, muat }; // games.js dan ujian
   window.latihan = bina => { BANK = bina(D);
     mkISI.latihan = b => `<div class="mk-grid${SUB.length > 6 ? ' b4' : ''}">${SUB.map((s, i) => `<button type="button" class="mk-kad" style="--c:${mkWK[i % 8]};--w:${s.w}"><span class="mk-top"><span class="mk-no">${b}.${i + 1}</span><span class="mk-bil">10 soalan</span></span><b class="mk-nm">${s.nama}</b><span class="si" aria-hidden="true">${s.i}</span></button>`).join('')}</div>`;
     mkMula.latihan = mula; if (location.hash === '#latihan') menu('latihan'); };
@@ -118,7 +120,7 @@
         c.forEach((x, r) => ct.push(`${id}.${r} [${jenis(x)}] ${teks(x.q)}${x.g ? ' {' + teks(x.g).slice(0, 80) + '}' : ''} => ${x.p || x.tetap ? teks(x.a) + ' | ' + (x.p || x.tetap).map(teks).join(' / ') : x.pasang ? x.pasang.map(p => p.map(teks).join('=')).join('; ') : x.susun ? x.susun.map(teks).join(' > ') : x.betul ? x.betul.map(teks).join(', ') + ' BUKAN ' + x.silap.map(teks).join(', ') : teks(templat(x, q => [].concat(x.a)[q]))}${x.w ? ' || ' + [].concat(x.w).map(teks).join(' ; ') : ''}`)); }); } });
     return { er: [...new Set(er)].slice(0, 80), ct }; };
   // Ujian: papar templat tertentu
-  window.latihanPapar = (i, a, k) => { L = { sub: i, s: Array.from({ length: 10 }, () => ({ ...buat(BANK[i][a][k]), aras: a })), n: 0, h: [] }; mkMod = { depan, balik: jawapan, ulang: () => mula(i), rumah: () => menu('latihan') }; soalan(); return jenis(L.s[0]); };
+  window.latihanPapar = (i, a, k) => { L = { sub: i, s: Array.from({ length: 10 }, () => ({ ...buatS(BANK[i][a][k]), aras: a })), n: 0, h: [] }; mkMod = { depan, balik: jawapan, ulang: () => mula(i), rumah: () => menu('latihan') }; soalan(); return jenis(L.s[0]); };
   window.latihanJawab = () => { const x = L.s[L.n]; return { j: jenis(x), a: [].concat(x.a ?? []).map(bersihkan), n: x.pasang ? x.pasang.length : x.susun ? x.susun.length : 0 }; };
   window.latihanBil = () => BANK.map(B => ({ m: B.m.length, s: B.s.length, k: B.k.length }));
 })();

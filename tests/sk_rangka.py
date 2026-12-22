@@ -29,8 +29,8 @@ def uji(folder, jawab, awal=None):
             if G: g.screenshot(path=f'{G}/{nama}-00.png')
             def semakMuka(m): ok(E("(()=>{const m=document.querySelector('#muka');return m.scrollWidth<=m.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&[...m.querySelectorAll('.mk-bar *,.mk-kad,.mk-nm,.mk-kad .si>*')].every(e=>{const b=e.getBoundingClientRect(),k=(e.closest('.mk-kad')||m).getBoundingClientRect();return !b.width||(b.left>=k.left-1&&b.right<=k.right+1)})})()"), m + ': halaman bab terkeluar ke tepi')
             semakMuka('nota'); ok(g.locator('.mk-tab button').all_inner_texts() == ['NOTA', 'LATIHAN', 'GAMES'], 'tiga tab SK')
-            for i, x in ((1, 'Latihan'), (2, 'Games')): g.locator('.mk-tab button').nth(i).click(); ok((g.locator('.mk-kad').count() == len(SUB) if i == 1 and E("'latihan' in mkMula") else f'{x} akan datang' in g.inner_text('#muka') and not g.locator('.mk-kad').count()) and g.url.endswith('#' + x.lower()), x); semakMuka(x)
-            g.reload(); ok('Games akan datang' in g.inner_text('#muka'), 'tab kekal selepas muat semula')
+            for i, x in ((1, 'Latihan'), (2, 'Games')): g.locator('.mk-tab button').nth(i).click(); ok(g.locator('.mk-kad').count() == (len(SUB) if i == 1 else 4) and g.url.endswith('#' + x.lower()), x); semakMuka(x)
+            g.reload(); ok('Cabaran 60 Saat' in g.inner_text('#muka'), 'tab kekal selepas muat semula')
             g.click('#mk-mod'); a = g.get_attribute('#muka', 'class'); g.click('#mk-mod'); ok(('gelap' in a) != ('gelap' in g.get_attribute('#muka', 'class')), 'mod gelap')
             g.locator('.mk-tab button').first.click(); ok(g.locator('.mk-kad').count() == len(SUB) and all(f'{len(S)} slaid' in g.locator('.mk-kad').nth(a).inner_text() for a, S in enumerate(SUB)), 'kad subtopik dan bilangan slaid')
             for a, S in enumerate(SUB):

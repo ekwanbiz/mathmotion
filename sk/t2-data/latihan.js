@@ -1,0 +1,73 @@
+'use strict';
+/* Tahun 2 · Bab 8: latihan. Setiap subtopik: m = mudah, s = sederhana, k = sukar. Data rawak; satu senggatan carta palang mewakili satu unit. */
+latihan(({ R, ambil, kocok }) => {
+  const NM = ['Aina', 'Wei Jie', 'Kavitha', 'Danish', 'Mei Ling', 'Arif', 'Devi', 'Siti', 'Raju', 'Jalil'], WP = [U, V, J, O, '#F58F8F']; // R di sini ialah nombor rawak, bukan warna bab.js
+  // tajuk: [tajuk carta, nama paksi kategori, kata kerja, kategori]
+  const TJ = [['Jus Kegemaran', 'Jenis jus', 'suka', ['Nanas', 'Jambu', 'Oren', 'Epal', 'Laici']], ['Permainan Kegemaran', 'Permainan', 'suka', ['Wau', 'Dam', 'Gasing', 'Guli', 'Catur']], ['Buah Kegemaran', 'Jenis buah', 'suka', ['Betik', 'Mangga', 'Pisang', 'Ciku', 'Durian']], ['Haiwan Peliharaan', 'Jenis haiwan', 'bela', ['Kucing', 'Arnab', 'Ikan', 'Burung', 'Ayam']], ['Sukan Kegemaran', 'Jenis sukan', 'suka', ['Bola', 'Renang', 'Hoki', 'Silat', 'Lari']]];
+  const nilai = (n, a = 1, b = 9) => ambil(Array.from({ length: b - a + 1 }, (_, i) => a + i), n); // semua berlainan
+  const data = (n = 4, a = 1, b = 9) => { const [tj, k, v, K] = ambil(TJ), N = ambil(K, n), V = nilai(n, a, b); return { tj, k, v, D: N.map((x, i) => [x, V[i]]) }; };
+  const crt = (d, o = {}) => { const h = o.ufuk ?? R(0, 1); return carta(d.D.map(([n, v], i) => [n, v ?? 0, WP[i]]), { tj: d.tj, x: h ? 'Bilangan murid' : d.k, y: h ? d.k : 'Bilangan murid', M: o.M || Math.max(...d.D.map(x => x[1] || 0), 6), ufuk: h, W: 560, H: 376 }).replace(/aria-label="Carta palang: [^"]*"/, `aria-label="Carta ${h ? 'mengufuk' : 'mencancang'} ${d.D.map(([n, v]) => `${n} ${v ?? '?'}`).join(', ')}"`); };
+  const gdl = (n, k = 1.5) => gundal(n).replace(/width="(\d+)" height="46"/, (_, w) => `width="${w * k}" height="${46 * k}"`);
+  const jad = (K, B) => `<table class="jd" style="border-spacing:6px;--g:auto"><tr>${K.map(x => `<th style="background:#D9E6F7;font-size:28px">${x}</th>`).join('')}</tr>${B.map(b => `<tr>${b.map(x => `<td style="background:#EEF3FA;font-size:28px;padding:8px 14px">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const jG = (d, tahu = () => false, G = null) => jad([d.k, 'Gundal', ...(G ? ['Bilangan'] : [])], d.D.map(([n, v], i) => [n, gdl(v, 1), ...(G ? [tahu(i) ? v : '?'] : [])]));
+  const jB = (d, B = 'Bilangan') => jad([d.k, B], d.D.map(([n, v]) => [n, v ?? '?']));
+  // bunga berwarna bercampur
+  const kebun = K => { const S = kocok(Object.entries(K).flatMap(([w, n]) => Array(n).fill(w))); return `<div role="img" aria-label="bunga ${Object.entries(K).map(([w, n]) => w + ' ' + n).join(', ')}" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:440px">${S.map(w => bungaK(WR[w], 62)).join('')}</div>`; };
+  const maks = D => D.reduce((a, b) => b[1] > a[1] ? b : a), min = D => D.reduce((a, b) => b[1] < a[1] ? b : a), jum = D => D.reduce((a, b) => a + b[1], 0);
+
+  return [
+/* 1. Kumpul data */
+{ m: [
+  () => { const n = R(3, 19); return { q: 'Gundal ini menunjukkan berapa?', g: gdl(n, n > 15 ? 1.4 : 1.9), a: n, t: 'Bilang lima-lima, kemudian satu-satu.' }; },
+  () => { const n = R(6, 14); return { q: `Mana gundal bagi ${n}?`, a: gdl(n), p: [gdl(n + 1), gdl(n - 1)], t: 'Setiap yang kelima dipalang.' }; },
+  () => { const [a, b, c] = ambil(['Merah', 'Biru', 'Kuning'], 3), K = { [a]: R(4, 8), [b]: R(3, 7), [c]: R(2, 5) }; return { q: `Berapa kuntum bunga ${a.toLowerCase()}?`, g: kebun(K), f: '{0} kuntum', a: K[a], t: 'Kira satu warna sahaja.' }; },
+  () => { const d = data(3, 3, 14), [n, v] = ambil(d.D); return { q: `Berapa murid ${d.v} ${n.toLowerCase()}?`, g: jG(d), f: '{0} orang', a: v, t: 'Kira gundal.' }; },
+  () => { const d = data(4, 2, 14), h = R(0, 1), x = h ? maks(d.D) : min(d.D); return { q: `Mana paling ${h ? 'banyak' : 'sedikit'}?`, g: jG(d), tetap: d.D.map(x => x[0]), a: x[0], w: `${x[0]}: ${x[1]}`, t: 'Banding gundal.' }; }
+], s: [
+  () => { const d = data(3, 4, 15); return { q: 'Tulis bilangan bagi setiap gundal.', g: jG(d), f: d.D.map((x, i) => `<span style="display:inline-flex;align-items:center;gap:12px;white-space:nowrap">${x[0]} {${i}}</span>`).join(' '), a: d.D.map(x => x[1]), w: d.D.map(x => `${x[0]} ${x[1]}`).join(', '), t: '5, 10, kemudian satu-satu.' }; },
+  () => { const N = nilai(4, 4, 15); return { q: 'Padankan gundal dengan bilangan.', pasang: N.map(n => [gdl(n, 1.2), n]) }; },
+  () => { const d = data(4, 2, 14); return { q: 'Susun daripada bilangan paling sedikit.', g: jG(d), susun: [...d.D].sort((a, b) => a[1] - b[1]).map(x => x[0]), t: 'Kira setiap gundal dahulu.' }; },
+  () => { const d = data(3, 3, 12), [a, b] = ambil(d.D, 2); return { q: `Berapakah jumlah murid yang ${d.v} ${a[0].toLowerCase()} dan ${b[0].toLowerCase()}?`, g: jG(d), f: '{0} orang', a: a[1] + b[1], w: [`${a[0]} ${a[1]}. ${b[0]} ${b[1]}.`, `${a[1]} + ${b[1]} = ${a[1] + b[1]}`], t: 'Kira dua gundal itu sahaja.' }; },
+  () => { const [a, b, c] = ambil(['Merah', 'Biru', 'Kuning'], 3), K = { [a]: R(5, 8), [b]: R(3, 7), [c]: R(2, 5) }; return { q: `Kira bunga ${a.toLowerCase()} dan bunga ${b.toLowerCase()}.`, g: kebun(K), f: `<span>${a}</span> {0} <span>${b}</span> {1}`, a: [K[a], K[b]], w: `${a}: ${K[a]}. ${b}: ${K[b]}.`, t: 'Buat gundal semasa mengira.' }; }
+], k: [
+  () => { const d = data(3, 3, 12), i = R(0, 2), h = jum(d.D), x = d.D[i], L = d.D.filter((_, k) => k !== i); return { q: `Ada ${h} orang murid semuanya. Berapa murid ${d.v} ${x[0].toLowerCase()}?`, g: jad([d.k, 'Gundal'], d.D.map(([n, v], k) => [n, k === i ? '?' : gdl(v, 1)])), f: '{0} orang', a: x[1], w: [`${L[0][1]} + ${L[1][1]} = ${L[0][1] + L[1][1]}`, `${h} − ${L[0][1] + L[1][1]} = ${x[1]}`], t: 'Kira yang diketahui dahulu.' }; },
+  () => { const n = R(12, 20), k = R(2, 5); return { q: `${ambil(NM)} mengira ${n} buah buku. Gundalnya belum cukup. Berapa gundal lagi?`, g: gdl(n - k, 1.6), f: '{0} gundal', a: k, w: [`Sudah ada ${n - k}`, `${n} − ${n - k} = ${k}`], t: 'Kira gundal yang ada dahulu.' }; },
+  () => { const a = R(6, 13), b = R(2, 4), g = a + b; return { q: `Ini gundal murid lelaki. Murid perempuan ${b} orang lebih. Berapakah jumlah semua murid?`, g: gdl(a, 1.8), f: '{0} orang', a: a + g, w: [`Perempuan: ${a} + ${b} = ${g}`, `${a} + ${g} = ${a + g}`], t: 'Cari bilangan murid perempuan dahulu.' }; }
+] },
+/* 2. Carta palang */
+{ m: [
+  () => { const d = data(), [n, v] = ambil(d.D); return { q: `Berapa murid ${d.v} ${n.toLowerCase()}?`, g: crt(d), f: '{0} orang', a: v, t: 'Dari hujung palang, lihat nombor pada paksi.' }; },
+  () => { const d = data(), h = R(0, 1), x = h ? maks(d.D) : min(d.D); return { q: `Mana paling ${h ? 'banyak' : 'sedikit'} dipilih?`, g: crt(d), tetap: d.D.map(x => x[0]), a: x[0], w: `Palang paling ${h ? 'panjang' : 'pendek'}: ${x[1]} orang`, t: 'Banding palang.' }; },
+  () => { const d = data(3), L = ambil(TJ.map(t => t[0]).filter(t => t !== d.tj), 2); return { q: 'Apakah tajuk carta ini?', g: crt(d), a: d.tj, p: L, t: 'Tajuk ditulis di atas carta.' }; },
+  () => { const d = data(3), h = R(0, 1), u = R(0, 1); return { q: `Paksi ${u ? 'mengufuk' : 'mencancang'} menunjukkan apa?`, g: crt(d, { ufuk: h }), tetap: [d.k, 'Bilangan murid'], a: (u ? !h : h) ? d.k : 'Bilangan murid', w: u ? 'Paksi mengufuk: baring' : 'Paksi mencancang: tegak', t: 'Mengufuk baring. Mencancang tegak.' }; },
+  () => { const d = data(), x = ambil(d.D); return { q: `Mana yang dipilih oleh ${x[1]} orang murid?`, g: crt(d), tetap: d.D.map(x => x[0]), a: x[0], t: `Cari ${x[1]} pada paksi.` }; }
+], s: [
+  () => { const d = data(), [a, b] = ambil(d.D, 2).sort((x, y) => y[1] - x[1]); return { q: `Berapa lebih banyak murid ${d.v} ${a[0].toLowerCase()} daripada ${b[0].toLowerCase()}?`, g: crt(d), f: '{0} orang', a: a[1] - b[1], w: [`${a[0]} ${a[1]}. ${b[0]} ${b[1]}.`, `${a[1]} − ${b[1]} = ${a[1] - b[1]}`], t: 'Baca dua palang, kemudian tolak.' }; },
+  () => { const d = data(); return { q: 'Susun daripada paling banyak dipilih.', g: crt(d), susun: [...d.D].sort((a, b) => b[1] - a[1]).map(x => x[0]), t: 'Palang paling panjang dahulu.' }; },
+  () => { const d = data(3); return { q: 'Berapakah jumlah semua murid?', g: crt(d), f: '{0} orang', a: jum(d.D), w: `${d.D.map(x => x[1]).join(' + ')} = ${jum(d.D)}`, t: 'Baca setiap palang. Tambah.' }; },
+  () => { const d = data(); return { q: 'Baca carta. Tulis bilangan murid.', g: crt(d), f: d.D.slice(0, 2).map((x, i) => `<span>${x[0]}</span> {${i}}`).join(' '), a: d.D.slice(0, 2).map(x => x[1]), w: d.D.slice(0, 2).map(x => `${x[0]} ${x[1]}`).join(', '), t: 'Lihat hujung setiap palang.' }; },
+  () => { const d = data(5, 1, 9), k = [...d.D].sort((a, b) => a[1] - b[1])[2][1]; return { q: `Pilih semua yang dipilih oleh lebih daripada ${k} orang.`, g: crt(d, { ufuk: 1 }), betul: d.D.filter(x => x[1] > k).map(x => x[0]), silap: d.D.filter(x => x[1] <= k).map(x => x[0]), t: `Cari ${k} pada paksi dahulu.` }; }
+], k: [
+  () => { const d = data(4, 2, 9), i = R(0, 3), x = d.D[i], h = jum(d.D), L = d.D.filter((_, k) => k !== i).map(y => y[1]), s = L[0] + L[1] + L[2]; return { q: `Palang ${x[0].toLowerCase()} belum dilukis. Ada ${h} orang murid semuanya. Berapa murid pilih ${x[0].toLowerCase()}?`, g: crt({ ...d, D: d.D.map((y, k) => k === i ? [y[0], null] : y) }, { M: 9 }), f: '{0} orang', a: x[1], w: [`${L.join(' + ')} = ${s}`, `${h} − ${s} = ${x[1]}`], t: 'Jumlahkan palang yang ada.' }; },
+  () => { const v = R(3, 6), d = data(4, 1, 2), O4 = [v - 1, v + 1, R(1, v - 2 || 1)], T = kocok([0, 1, 2, 3]), D = d.D.map((x, i) => [x[0], T[i] === 3 ? null : O4[T[i]]]), i = T.indexOf(3), c = D[T.indexOf(1)][0], b = D[T.indexOf(0)][0]; return { q: `${D[i][0]} lebih banyak daripada ${b.toLowerCase()} tetapi kurang daripada ${c.toLowerCase()}. Berapa murid pilih ${D[i][0].toLowerCase()}?`, g: crt({ ...d, D }, { M: 8 }), f: '{0} orang', a: v, w: [`${b} ${v - 1}. ${c} ${v + 1}.`, `Di antara ${v - 1} dengan ${v + 1}: ${v}`], t: 'Baca dua palang itu dahulu.' }; },
+  () => { const d = data(4, 2, 9), S = [...d.D].sort((a, b) => b[1] - a[1]), [a, b, c, e] = S; return { q: 'Pilih semua ayat yang betul.', g: crt(d), betul: [`${a[0]} paling banyak`, `${c[0]}: ${c[1]} orang`], silap: [`${b[0]} paling sedikit`, `${e[0]}: ${e[1] + 1} orang`], t: 'Semak setiap ayat dengan carta.' }; },
+  () => { const d = data(4, 1, 7), S = [...d.D].sort((a, b) => b[1] - a[1]), x = S[S.length - 1], a = S[0], k = a[1] - x[1]; return { q: `Berapa murid lagi perlu pilih ${x[0].toLowerCase()} supaya sama banyak dengan ${a[0].toLowerCase()}?`, g: crt(d), f: '{0} orang', a: k, w: [`${a[0]} ${a[1]}. ${x[0]} ${x[1]}.`, `${a[1]} − ${x[1]} = ${k}`], t: 'Banding panjang dua palang.' }; }
+] },
+/* 3. Selesaikan masalah */
+{ m: [
+  () => { const d = data(4, 5, 30), x = maks(d.D); return { q: `Kelas mahu buat poster tentang pilihan paling ramai murid. Mana patut dipilih?`, g: jB(d), tetap: d.D.map(x => x[0]), a: x[0], w: `${x[1]} ialah bilangan paling besar` }; },
+  () => { const N = ambil(NM, 4), V = nilai(4, 2, 9), i = R(0, 3), d = { tj: 'Buku yang Dibaca', k: 'Nama', D: N.map((n, k) => [n, V[k]]) }; return { q: `Berapa buah buku dibaca oleh ${N[i]}?`, g: crt(d, { ufuk: 1 }).replace('>Bilangan murid<', '>Bilangan buku<'), f: '{0} buah', a: V[i], t: `Cari palang ${N[i]}.` }; },
+  () => { const S = ambil([28, 29, 30, 31, 32, 33], 4).sort((a, b) => a - b), V = nilai(4, 2, 12), i = R(0, 3); return { q: `Berapa murid pakai kasut saiz ${S[i]}?`, g: jad(['Saiz', 'Gundal'], S.map((s, k) => [s, gdl(V[k], 1)])), f: '{0} orang', a: V[i], t: 'Kira gundal di sebelah saiz itu.' }; }
+], s: [
+  () => { const K = ambil(['Bas', 'Kereta', 'Basikal', 'Jalan kaki'], 3), V = nilai(3, 3, 14), h = V[0] + V[1] + V[2]; return { q: 'Berapakah jumlah murid dalam rekod ini?', g: jad(['Cara ke sekolah', 'Gundal'], K.map((n, i) => [n, gdl(V[i], 1)])), f: '{0} orang', a: h, w: `${V.join(' + ')} = ${h}`, t: 'Kira setiap gundal, kemudian tambah.' }; },
+  () => { const N = ambil(NM, 4), v = R(3, 7), W = nilai(9, 1, 9).filter(x => x !== v).slice(0, 2), T = kocok([v, v, ...W]), S = N.filter((_, i) => T[i] === v), d = { tj: 'Buku yang Dibaca', k: 'Nama', D: N.map((n, k) => [n, T[k]]) }, L = N.filter((_, i) => T[i] !== v); return { q: 'Siapa membaca bilangan buku yang sama?', g: crt(d, { ufuk: 1 }).replace('>Bilangan murid<', '>Bilangan buku<'), a: S.join(' dan '), p: [`${S[0]} dan ${L[0]}`, `${L[0]} dan ${L[1]}`, `${S[1]} dan ${L[1]}`], w: `${S.join(' dan ')}: ${v} buah buku`, t: 'Cari dua palang yang sama panjang.' }; },
+  () => { const d = data(4, 2, 9), a = maks(d.D), b = min(d.D); return { q: 'Berapakah beza antara yang paling banyak dengan yang paling sedikit?', g: crt(d), f: '{0} orang', a: a[1] - b[1], w: [`Paling banyak ${a[1]}. Paling sedikit ${b[1]}.`, `${a[1]} − ${b[1]} = ${a[1] - b[1]}`], t: 'Cari palang paling panjang dan paling pendek.' }; },
+  () => { const d = data(4, 6, 40); return { q: 'Susun daripada paling digemari.', g: jB(d), susun: [...d.D].sort((a, b) => b[1] - a[1]).map(x => x[0]) }; },
+  () => { const d = data(3, 2, 9), D2 = { ...d, D: d.D.map(x => [...x]) }, u = R(0, 1), i = R(0, 2); if (!u) D2.D[i][1] = D2.D[i][1] > 5 ? D2.D[i][1] - 2 : D2.D[i][1] + 2; return { q: 'Adakah carta ini sama dengan jadual?', lebar: true, g: `<div style="display:flex;gap:40px;align-items:center">${jB(d)}${crt(D2, { ufuk: 1, M: 9 }).replace('width="560" height="376"', 'width="357" height="240"')}</div>`, tetap: ['Sama', 'Tidak sama'], a: u ? 'Sama' : 'Tidak sama', w: u ? 'Semua palang betul' : `${d.D[i][0]} ${d.D[i][1]}, tetapi carta tunjuk ${D2.D[i][1]}`, t: 'Semak satu demi satu.' }; }
+], k: [
+  () => { const d = data(3, 2, 9), k = R(2, 3), x = ambil(d.D); return { q: `Setiap murid yang pilih ${x[0].toLowerCase()} mendapat ${k} keping pelekat. Berapa keping pelekat perlu?`, g: crt(d), f: '{0} keping', a: x[1] * k, w: [`${x[0]}: ${x[1]} orang`, `${x[1]} × ${k} = ${x[1] * k}`], t: 'Baca bilangan murid dahulu.' }; },
+  () => { const d = data(4, 3, 9), h = jum(d.D), x = maks(d.D); return { q: `Berapa murid tidak pilih ${x[0].toLowerCase()}?`, g: crt(d), f: '{0} orang', a: h - x[1], w: [`Yang lain: ${d.D.filter(y => y !== x).map(y => y[1]).join(' + ')} = ${h - x[1]}`], t: `Tinggalkan palang ${x[0].toLowerCase()}. Tambah yang lain.` }; },
+  () => { const N = ambil(NM, 3), a = R(5, 12), b = R(2, 4), c = R(1, 3), V = [a, a + b, a + b - c]; return { q: `${N[1]} kumpul ${b} tin lebih daripada ${N[0]}. ${N[2]} kumpul ${c} tin kurang daripada ${N[1]}. Berapa tin ${N[2]} kumpul?`, g: jad(['Nama', 'Gundal'], [[N[0], gdl(a, 1)], [N[1], '?'], [N[2], '?']]), f: '{0} tin', a: V[2], w: [`${N[1]}: ${a} + ${b} = ${a + b}`, `${N[2]}: ${a + b} − ${c} = ${a + b - c}`], t: `Kira gundal ${N[0]} dahulu.` }; }
+] }
+  ];
+});

@@ -42,3 +42,8 @@ Medan lain: `g` rajah (SVG/HTML, di kiri; lebar 490, tinggi hingga 330), `lebar:
 ## Ujian
 `CEPAT=1 GAMBAR=<folder> TEKS=<fail> python3 tests/sk_latihan.py <bab>` — semak data 200 kali setiap templat, kira semula ayat matematik dalam `w`, papar dan jawab setiap templat, semak muat. Akhir sekali tanpa CEPAT (3 saiz).
 **Ujian tidak tahu jika jawapan `a` salah.** Baca fail TEKS sepenuhnya: selesaikan setiap contoh sendiri dan banding dengan jawapan. Lihat gambar untuk soalan yang ada rajah.
+
+## Games
+Tab **Games** (`sk/teras/games.js`) guna bank soalan ini, tiada fail tambahan bagi setiap bab. Empat game sama dengan SMK: Cabaran 60 Saat, Pertandingan Kumpulan, Siapa Nak Jawab?, Roda Nama.
+Soalan `pilih` dipakai terus; soalan `isi` ditukar kepada empat pilihan (pengganggu dijana). `padan`, `susun`, `banyak` tidak dipakai. Setiap subtopik perlu sekurang-kurangnya satu soalan mudah jenis `pilih` atau `isi`.
+Ujian: `python3 tests/sk_games.py [bab ...]`.

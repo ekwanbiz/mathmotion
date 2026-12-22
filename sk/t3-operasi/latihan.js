@@ -1,0 +1,166 @@
+'use strict';
+/* Tahun 3 · Bab 2: latihan. Setiap subtopik: m = mudah, s = sederhana, k = sukar. Nombor rawak setiap kali. */
+latihan(({ R, ambil, px, f, kocok }) => {
+  const KU = [1, 10, 100, 1000], T4 = ['Sa', 'Puluh', 'Ratus', 'Ribu'], W = ['#FF9F45', '#5AA9F0', '#7ED08A'];
+  const F = a => a.map(f), pg = (a, c, n) => F(px(a, c, n)), dg = (n, c) => Math.floor(n / KU[c]) % 10;
+  const nama = () => ambil(['Aina', 'Wei Ling', 'Kumar', 'Adam', 'Mei', 'Devi', 'Hakim', 'Siti', 'Jason', 'Anjali']);
+  let _n = 0;
+  // Bentuk lazim. h = baris jawapan (kosong jika tiada). '▢' boleh diguna sebagai digit
+  const lz = (op, N, h = '') => { const n = Math.max(...[...N, h].map(x => String(x).length)); return petak('lt' + ++_n, n, [...N.map((d, i) => ({ d, s: i === N.length - 1 ? op : '' })), { d: h, g: true }], { m: 0, c: 74, h: 62 }); };
+  const tutup = (n, c) => { const s = String(n).split(''); s[s.length - 1 - c] = '▢'; return s.join(''); };
+  // Kesilapan biasa: lupa bawa; tolak digit besar dengan digit kecil
+  const lupa = (a, b) => KU.reduce((t, k, c) => t + (dg(a, c) + dg(b, c)) % 10 * k, 0), balik = (a, b) => KU.reduce((t, k, c) => t + Math.abs(dg(a, c) - dg(b, c)) * k, 0);
+  // Jalan kerja
+  const wT = (a, b) => { const r = []; let s = 0; for (let c = 0; c < 4; c++) { const j = dg(a, c) + dg(b, c) + s; if (j > 9) r.push(`${T4[c]}: ${s ? s + ' + ' : ''}${dg(a, c)} + ${dg(b, c)} = ${j}, bawa 1`); s = j > 9 ? 1 : 0; } return r.slice(0, 2).concat(`${f(a)} + ${f(b)} = ${f(a + b)}`); };
+  const wO = (a, b) => { const k = [0, 1, 2, 3].map(c => dg(a, c)), r = []; for (let c = 0; c < 4; c++) { const y = dg(b, c); if (k[c] < y) { let i = c + 1; while (!k[i]) i++; k[i]--; while (--i > c) k[i] = 9; k[c] += 10; r.push(`${T4[c]}: tukar, ${k[c]} − ${y} = ${k[c] - y}`); } } return r.slice(0, 2).concat(`${f(a)} − ${f(b)} = ${f(a - b)}`); };
+  const bhg = a => [3, 2, 1, 0].map(c => dg(a, c) * KU[c]).filter(Boolean);
+  const wD = (a, b) => { const B = bhg(a); return [B.map(x => `${b} × ${f(x)} = ${f(b * x)}`).join(', ')].concat(B.length > 1 ? `${B.map(x => f(x * b)).join(' + ')} = ${f(a * b)}` : []); };
+  const wB = (a, b) => { const d = String(a), r = []; let k = 0, m = 0; [...d].forEach((x, i) => { k = k * 10 + +x; if (k < b && !m && i < d.length - 1) return; m = 1; const v = Math.floor(k / b), t = T4[d.length - 1 - i].toLowerCase(); r.push(`${k} ${t} ÷ ${b} = ${v} ${t}${k % b ? ` baki ${k % b}` : ''}`); k %= b; }); return r.length > 3 ? [r.slice(0, 2).join(', '), r.slice(2).join(', ')] : r; };
+  const nom = (a = 1100, b = 8900) => R(a, b);
+  // Tambah atau tolak tanpa kumpul semula
+  const mudahT = () => { const a = [], b = []; for (let i = 0; i < 4; i++) { const x = R(1, 7), y = R(1, 9 - x); a.push(x); b.push(y); } return [+a.join(''), +b.join('')]; };
+  const mudahO = () => { const a = [], b = []; for (let i = 0; i < 4; i++) { const x = R(3, 9), y = R(1, x - 1); a.push(x); b.push(y); } return [+a.join(''), +b.join('')]; };
+  const bawaT = () => { let a, b; do { a = nom(1100, 6900); b = nom(1100, 9900 - a); } while (dg(a, 0) + dg(b, 0) < 10 || dg(a, 1) + dg(b, 1) < 9 || lupa(a, b) === a + b); return [a, b]; };
+  const tukarO = () => { let a, b; do { a = nom(3000, 9800); b = nom(1100, a - 800); } while (dg(a, 0) >= dg(b, 0) || dg(a, 1) > dg(b, 1)); return [a, b]; };
+  const lompat = (a, l, k) => { const n = 6, x0 = l > 0 ? a : a + l * n, g = garis(x0, x0 + Math.abs(l) * n, Math.abs(l), v => v === a), t = l > 0 ? '+' : '−'; return g.svg(Array.from({ length: k }, (_, i) => { const p = g.x(a + l * i), q = g.x(a + l * (i + 1)), m = (p + q) / 2; return `<path d="M${p} 74Q${m} 6 ${q} 74m${l > 0 ? '-14 -8l14 8 2-16' : '14 -8l-14 8-2-16'}" fill="none" stroke="#D62839" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="${m}" y="28" text-anchor="middle" font-size="26">${t}${Math.abs(l)}</text>`; }).join('') + `<text x="${g.x(a + l * k)}" y="136" text-anchor="middle" font-size="32">?</text>`); };
+  // Rantai: nombor, operasi, nombor
+  const rantai = (N, O) => { const w = 106, j = 84; return `<svg class="gbr" width="486" height="130" viewBox="0 0 486 130" role="img" aria-label="Rantai kiraan">${N.map((n, i) => { const x = i * (w + j); return `<rect x="${x + 2}" y="38" width="${w - 4}" height="66" rx="14" fill="${n === '?' ? '#FFE27A' : '#E3F0FD'}" stroke="#23304A" stroke-width="3"/><text x="${x + w / 2}" y="82" text-anchor="middle" font-size="31" fill="#23304A">${n}</text>${O[i] ? `<path d="M${x + w + 6} 71h${j - 14}m-12-9 12 9-12 9" fill="none" stroke="#D62839" stroke-width="5"/><text x="${x + w + j / 2}" y="52" text-anchor="middle" font-size="24" fill="#23304A">${O[i]}</text>` : ''}`; }).join('')}</svg>`; };
+  // Kumpulan objek: k kumpulan, n sekumpulan, b baki
+  const kump = (k, n, w = '#FF9F1C', b = 0) => { const c = n > 10 ? 6 : n > 6 ? 5 : n > 4 ? 3 : n, r = Math.ceil(n / c), z = 24, lw = c * z + 20, lh = r * z + 20, pl = Math.min(k, Math.floor(486 / (lw + 10))), br = Math.ceil(k / pl), H = br * (lh + 10) + (b ? 44 : 0), T = pl * (lw + 10); return `<svg class="gbr" width="${T}" height="${H}" viewBox="0 0 ${T} ${H}" role="img" aria-label="${k} kumpulan">${Array.from({ length: k }, (_, i) => { const x = i % pl * (lw + 10) + 5, y = Math.floor(i / pl) * (lh + 10) + 5; return `<rect x="${x}" y="${y}" width="${lw}" height="${lh}" rx="12" fill="#FFF6E3" stroke="#8A5A2B" stroke-width="3"/>${Array.from({ length: n }, (_, q) => `<circle cx="${x + 10 + z / 2 + q % c * z}" cy="${y + 10 + z / 2 + Math.floor(q / c) * z}" r="9" fill="${w}"/>`).join('')}`; }).join('')}${Array.from({ length: b }, (_, q) => `<circle cx="${20 + q * z}" cy="${H - 20}" r="9" fill="${w}"/>`).join('')}</svg>`; };
+  // Kekisi: a × b (b satu digit)
+  const kekisi = (a, b) => { const D = String(a).split('').map(Number), S = 96, x = i => 6 + i * S, t = (X, Y, v, z = 36) => `<text x="${X}" y="${Y}" text-anchor="middle" font-size="${z}" fill="#23304A">${v}</text>`, W = D.length * S + 70; return `<svg class="gbr" width="${W}" height="168" viewBox="0 0 ${W} 168" role="img" aria-label="Kekisi ${a} darab ${b}">${D.map((d, i) => { const p = String(d * b).padStart(2, '0'); return `<rect x="${x(i)}" y="4" width="${S}" height="54" fill="#E3F0FD" stroke="#23304A" stroke-width="3"/>${t(x(i) + S / 2, 44, d)}<rect x="${x(i)}" y="58" width="${S}" height="${S}" fill="#fff" stroke="#23304A" stroke-width="3"/><path d="M${x(i) + S} 58l-${S} ${S}" stroke="#23304A" stroke-width="3"/>${t(x(i) + 28, 98, p[0])}${t(x(i) + S - 26, 144, p[1])}`; }).join('')}${t(x(D.length) + 32, 120, b, 42)}<path d="M${x(D.length)} 58h58v${S}h-58" fill="none" stroke="#23304A" stroke-width="3"/></svg>`; };
+  // Model luas dua bahagian
+  const luas = (p, s, b) => `<svg class="gbr" width="480" height="190" viewBox="0 0 480 190" role="img" aria-label="${b} darab ${p} dan ${s}"><rect x="50" y="46" width="270" height="130" fill="#BFE8A8" stroke="#23304A" stroke-width="4"/><rect x="320" y="46" width="140" height="130" fill="#FFD9A8" stroke="#23304A" stroke-width="4"/>${[[185, 34, p], [390, 34, s], [24, 124, b], [185, 124, '?'], [390, 124, '?']].map(([x, y, v]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="34" fill="#23304A">${v}</text>`).join('')}</svg>`;
+  const AN = ANU(34), abu = h => `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center">${h}</div>`, kotakN = (t, n) => `<span style="background:#E3F0FD;border:3px solid #23304A;border-radius:14px;padding:8px 16px;font-size:28px;font-weight:900">${t}<br>${n}</span>`;
+
+  // Rajah bar: bahagian kecil dilebarkan supaya label muat
+  const rb = (B, bawah) => { const j = B.reduce((a, x) => a + x[0], 0); return bar(B.map(([v, t, w]) => [Math.max(v, j * .3), t, w]), bawah); };
+
+  return [
+/* 1. Tambah */
+{ m: [
+  () => { const [a, b] = mudahT(); return { q: 'Cari hasil tambah.', g: lz('+', [a, b]), a: a + b, t: 'Mula menambah daripada sa.' }; },
+  () => { const a = R(110, 980) * 10 + R(1, 5), b = R(2, 4); return { q: `${f(a)} + ${b} = ?`, a: f(a + b), p: pg(a + b, [a + b * 10, a + b * 100, a - b, a + b + 1]), t: `Tambah ${b} sa sahaja.` }; },
+  () => { const l = ambil([10, 100]), a = R(12, 80) * 100, k = R(3, 5); return { q: `Tambah ${l} sebanyak ${k} kali. Apakah nombornya?`, g: lompat(a, l, k), lebar: true, a: a + l * k, w: `${f(a)} + ${l * k} = ${f(a + l * k)}` }; },
+  () => { const a = R(2, 7), b = R(1, 9 - a); return { q: `${a} ribu + ${b} ribu = ?`, a: f((a + b) * 1000), p: F([(a + b) * 100, (a + b) * 10, a + b]), w: `${f(a * 1000)} + ${f(b * 1000)} = ${f((a + b) * 1000)}` }; }
+], s: [
+  () => { const [a, b] = bawaT(); return { q: 'Cari hasil tambah.', g: lz('+', [a, b]), a: a + b, w: wT(a, b), t: '10 sa = 1 puluh. Bawa ke kiri.' }; },
+  () => { const a = R(1100, 6000), b = R(110, 990), c = R(11, 99); return { q: `${f(a)} + ${b} + ${c} = ?`, a: a + b + c, w: [`${f(a)} + ${b} = ${f(a + b)}`, `${f(a + b)} + ${c} = ${f(a + b + c)}`], t: 'Tambah dua nombor dahulu.' }; },
+  () => { const k = R(1, 4), r = R(1, 3) * 1000, a = R(1100, 5900) + k; return { q: `Lengkapkan cara mudah.<br>${f(a)} + ${f(r - k)} = ▢ + ${f(r)}`, a: a - k, w: [`${f(r - k)} + ${k} = ${f(r)}`, `${f(a)} − ${k} = ${f(a - k)}`], t: `${f(r - k)} tambah berapa jadi ${f(r)}?` }; },
+  () => { const [a, b] = bawaT(); return { q: `${f(a)} + ${f(b)} = ?`, a: f(a + b), p: pg(a + b, [lupa(a, b), a + b - 10, a + b + 100, a + b - 100]), w: wT(a, b), t: 'Jangan lupa tambah yang dibawa.' }; }
+], k: [
+  () => { const [a, b] = bawaT(), c = a + b, x = dg(a, 1), y = dg(b, 2), s0 = dg(a, 0) + dg(b, 0) > 9 ? 1 : 0, s1 = x + dg(b, 1) + s0 > 9 ? 1 : 0, j1 = x + dg(b, 1) + s0, j2 = dg(a, 2) + y + s1; return { q: 'Cari digit yang hilang.', g: lz('+', [tutup(a, 1), tutup(b, 2)], c), f: 'puluh {0} &nbsp; ratus {1}', a: [x, y], w: [`Puluh: ${s0} + ${x} + ${dg(b, 1)} = ${j1}`, `Ratus: ${s1 ? s1 + ' + ' : ''}${dg(a, 2)} + ${y} = ${j2}`], t: 'Ada yang dibawa dari sa.' }; },
+  () => { const [a, b] = bawaT(), n = nama(); return { q: `Kiraan ${n} salah. Tulis jawapan yang betul.`, g: lz('+', [a, b], lupa(a, b)), a: a + b, w: [`${n} lupa tambah yang dibawa`, ...wT(a, b).slice(-1)], t: 'Semak setiap 10 yang dibawa.' }; },
+  () => { const T = R(5, 9) * 1000; let N; do N = [R(11, T / 100 - 11) * 100 + R(1, 9) * 10, R(12, 40) * 100 + 50, R(12, 40) * 100 + 20, R(12, 40) * 100 + 70]; while ((() => { const A = [N[0], T - N[0], ...N.slice(1)]; let c = 0; A.forEach((x, i) => A.forEach((y, j) => { if (j > i && x + y === T) c++; })); return c !== 1 || new Set(A).size < 5 || A.some(x => x < 1000); })()); return { q: `Pilih dua nombor yang jumlahnya tepat ${f(T)}.`, betul: F([N[0], T - N[0]]), silap: F(N.slice(1)), t: 'Lihat puluh dahulu: mesti jadi 100.' }; }
+] },
+/* 2. Tolak */
+{ m: [
+  () => { const [a, b] = mudahO(); return { q: 'Cari hasil tolak.', g: lz('−', [a, b]), a: a - b, t: 'Mula menolak daripada sa.' }; },
+  () => { const a = R(110, 980) * 10 + R(5, 9), b = R(2, 4); return { q: `${f(a)} − ${b} = ?`, a: f(a - b), p: pg(a - b, [a - b * 10, a - b * 100, a + b, a - b - 1]), t: `Tolak ${b} sa sahaja.` }; },
+  () => { const l = ambil([10, 100]), a = R(20, 90) * 100, k = R(3, 5); return { q: `Tolak ${l} sebanyak ${k} kali. Apakah nombornya?`, g: lompat(a, -l, k), lebar: true, a: a - l * k, w: `${f(a)} − ${l * k} = ${f(a - l * k)}` }; },
+  () => { const a = R(4, 9), b = R(1, a - 2); return { q: `${a} ribu − ${b} ribu = ?`, a: f((a - b) * 1000), p: F([(a - b) * 100, (a + b) * 1000, (a - b) * 10]), w: `${f(a * 1000)} − ${f(b * 1000)} = ${f((a - b) * 1000)}` }; }
+], s: [
+  () => { const [a, b] = tukarO(); return { q: 'Cari hasil tolak.', g: lz('−', [a, b]), a: a - b, w: wO(a, b), t: 'Tidak cukup? Tukar 1 dari sebelah kiri.' }; },
+  () => { const a = R(3000, 9000), b = R(110, 990), c = R(11, 99); return { q: `${f(a)} − ${b} − ${c} = ?`, a: a - b - c, w: [`${f(a)} − ${b} = ${f(a - b)}`, `${f(a - b)} − ${c} = ${f(a - b - c)}`], t: 'Tolak satu nombor dahulu.' }; },
+  () => { const [a, b] = tukarO(); return { q: `Berapakah beza antara ${f(a)} dengan ${f(b)}?`, a: f(a - b), p: pg(a - b, [balik(a, b), a - b + 10, a - b - 100, a - b + 100]), w: wO(a, b), t: 'Tidak cukup? Tukar 1 dari sebelah kiri.' }; },
+  () => { const b = R(1100, 4000), c = R(1100, 5000); return { q: `${f(b + c)} − ▢ = ${f(c)}<br>Apakah nombor yang ditolak?`, g: rb([[b, '?', W[0]], [c, f(c), W[1]]], f(b + c)), a: b, w: [`${f(b + c)} − ${f(c)} = ${f(b)}`, `Semak: ${f(b)} + ${f(c)} = ${f(b + c)}`] }; }
+], k: [
+  () => { const r = R(3, 9) * 1000, b = R(1101, r - 1100); return { q: `Lengkapkan cara mudah.<br>${f(r)} − ${f(b)} = ${f(r - 1)} − ▢`, a: b - 1, w: ['Tolak 1 daripada kedua-dua nombor', `${f(r - 1)} − ${f(b - 1)} = ${f(r - b)}`], t: `${f(r)} ditolak 1 jadi ${f(r - 1)}.` }; },
+  () => { const [a, b] = tukarO(), n = nama(); return { q: `Kiraan ${n} salah. Tulis jawapan yang betul.`, g: lz('−', [a, b], balik(a, b)), a: a - b, w: [`${n} menolak digit atas daripada digit bawah`, ...wO(a, b).slice(-1)], t: `Lihat sa: ${dg(a, 0)} tidak cukup.` }; },
+  () => { const [a, b] = tukarO(), c = a - b, y = dg(b, 0), z = dg(a, 2), s1 = dg(a, 1) - 1 < dg(b, 1) ? 1 : 0; return { q: 'Cari digit yang hilang.', g: lz('−', [tutup(a, 2), tutup(b, 0)], c), f: 'sa {0} &nbsp; ratus {1}', a: [y, z], w: [`Sa: ${dg(a, 0) + 10} − ${y} = ${dg(c, 0)}`, `Semak: ${f(c)} + ${f(b)} = ${f(a)}`], t: 'Semak dengan tambah.' }; }
+] },
+/* 3. Tambah dan Tolak */
+{ m: [
+  () => { const [a, b] = [R(12, 45), R(12, 40)], c = R(2, 9); return { q: 'Isi dua petak kuning.', g: rantai([a, '?', '?'], [`+ ${b}`, `− ${c}`]), f: '{0} &nbsp; {1}', a: [a + b, a + b - c], w: `${a} + ${b} − ${c} = ${a + b - c}`, t: 'Kira dari kiri ke kanan.' }; },
+  () => { const a = R(300, 900) * 10, b = R(11, 99) * 10, c = R(11, 99), u = R(0, 1), [o, p] = u ? ['+', '−'] : ['−', '+'], K = [`${f(a)} ${o} ${b}`, `${b} ${p} ${c}`]; return { q: `${f(a)} ${o} ${b} ${p} ${c}<br>Kiraan mana dibuat dahulu?`, a: K[0], p: [K[1], `${f(a)} ${p} ${c}`], t: 'Kira dari kiri ke kanan.' }; },
+  () => { const h = R(2, 6) * 1000, a = h + R(4, 6) * 100 + 50, b = R(1, 3) * 100, c = R(1, 4) * 10; return { q: `${f(a)} + ${b} − ${c} = ?`, a: a + b - c, w: [`${f(a)} + ${b} = ${f(a + b)}`, `${f(a + b)} − ${c} = ${f(a + b - c)}`] }; },
+  () => { const a = R(30, 60), b = R(5, 9) + 10, c = R(3, 9); return { q: `${a} − ${b} + ${c} = ?`, a: String(a - b + c), p: px(a - b + c, [a - b - c, a + b + c, a + b - c, a - b]).map(String), w: `${a} − ${b} = ${a - b}, ${a - b} + ${c} = ${a - b + c}`, t: 'Tolak dahulu, kemudian tambah.' }; }
+], s: [
+  () => { const a = R(4000, 8000), b = R(210, 990), c = R(110, 890); return { q: 'Isi dua petak kuning.', g: rantai([f(a), '?', '?'], [`− ${b}`, `+ ${c}`]), f: '{0} &nbsp; {1}', a: [a - b, a - b + c], w: [`${f(a)} − ${b} = ${f(a - b)}`, `${f(a - b)} + ${c} = ${f(a - b + c)}`] }; },
+  () => { const a = R(2000, 6000), b = R(310, 990), c = R(1100, 1900); return { q: `${f(a)} + ${b} − ${f(c)} = ?`, a: a + b - c, w: [`${f(a)} + ${b} = ${f(a + b)}`, `${f(a + b)} − ${f(c)} = ${f(a + b - c)}`], t: 'Bawa jawapan pertama ke kiraan kedua.' }; },
+  () => { const a = R(12, 30) * 100, b = R(3, 9) * 100, c = R(4, 10) * 100 + 50, L = [`${f(a)} + ${b} − ${f(c)}`, `${f(a)} − ${b} + ${f(c)}`, `${f(a)} + ${b} + ${f(c)}`]; return { q: 'Ayat matematik mana sesuai untuk mencari baki?', g: rb([[c, `${f(c)} dijual`, W[0]], [a + b - c, 'baki', W[1]]], `${f(a)} + ${b} telur`), a: L[0], p: L.slice(1), w: ['Jumlah telur dahulu, kemudian tolak yang dijual', `${L[0]} = ${f(a + b - c)}`] }; }
+], k: [
+  () => { const a = R(30, 70) * 100 + R(11, 99), b = R(210, 890), c = R(110, 890) + 1000, i = R(0, 1), h = i ? a - b + c : a + b - c, O = ['+ dan −', '− dan +', '+ dan +', '− dan −']; return { q: `${f(a)} ▢ ${b} ▢ ${f(c)} = ${f(h)}<br>Simbol mana yang betul?`, tetap: O, a: O[i], w: i ? [`${f(a)} − ${b} = ${f(a - b)}`, `${f(a - b)} + ${f(c)} = ${f(h)}`] : [`${f(a)} + ${b} = ${f(a + b)}`, `${f(a + b)} − ${f(c)} = ${f(h)}`], t: 'Jawapan lebih besar atau lebih kecil daripada nombor pertama?' }; },
+  () => { const a = R(4000, 8000), b = R(210, 690), c = R(110, 890), n = nama(); return { q: `${n} mengira ${f(a)} − ${b} + ${c} dengan menolak ${f(b + c)}. Jawapannya salah. Tulis jawapan yang betul.`, a: a - b + c, w: [`${c} perlu ditambah, bukan ditolak`, `${f(a)} − ${b} = ${f(a - b)}`, `${f(a - b)} + ${c} = ${f(a - b + c)}`], t: 'Tolak dahulu, kemudian tambah.' }; },
+  () => { const x = R(1200, 5000), b = R(210, 890), c = R(110, 690), h = x + b - c; return { q: 'Apakah nombor pertama?', g: rantai(['?', f(x + b), f(h)], [`+ ${b}`, `− ${c}`]).replace(`>${f(x + b)}<`, '> <'), a: x, w: [`Songsangkan: ${f(h)} + ${c} = ${f(h + c)}`, `${f(h + c)} − ${b} = ${f(x)}`], t: 'Mula dari nombor akhir. Songsangkan operasi.' }; }
+] },
+/* 4. Darab */
+{ m: [
+  () => { const k = R(2, 4), n = ambil([10, 11, 12]); return { q: `${k} kotak limau. Setiap kotak ada ${n} biji. Berapakah jumlah limau?`, g: kump(k, n), a: k * n, w: `${k} × ${n} = ${k * n}` }; },
+  () => { const b = R(2, 3), m = Math.floor(9 / b), a = +[R(1, m), R(0, m), R(1, m)].join(''); return { q: 'Cari hasil darab.', g: lz('×', [a, b]), a: a * b, t: 'Darab sa, puluh, kemudian ratus.' }; },
+  () => { const [b, a] = ambil([[10, R(12, 990)], [100, R(12, 99)], [1000, R(2, 9)]]), A = a % 10 ? a : a + 1; return { q: `${A} × ${f(b)} = ?`, a: f(A * b), p: pg(A * b, [A, A * b / 10, A * b * 10, A + b].filter(x => x <= 10000 && x)), t: `Ada berapa sifar pada ${f(b)}?` }; },
+  () => { const n = R(11, 34), k = R(3, 5); return { q: `${Array(k).fill(n).join(' + ')} = ▢ × ${n}`, a: k, w: `Ada ${k} kumpulan ${n}` }; }
+], s: [
+  () => { const [x, y, z] = ambil([2, 3, 4, 5, 6, 7, 8, 9], 3); return { q: 'Padankan dengan hasil darab.', pasang: [[`${x} × 1 000`, f(x * 1000)], [`${y}0 × 10`, `${y}00`], [`${z}4 × 100`, f((z * 10 + 4) * 100)], [`${y}5 × 10`, `${y}50`]] }; },
+  () => { const b = 2, a = +[R(1, 4), R(1, 4), R(1, 4), R(1, 4)].join(''), B = bhg(a); return { q: `Darab ikut nilai tempat.<br>${f(a)} × ${b}`, f: '{0} + {1} + {2} + {3}', a: B.map(x => x * b), w: `${B.map(x => f(x * b)).join(' + ')} = ${f(a * b)}` }; },
+  () => { const b = ambil([10, 100, 1000]), a = R(2, 9); return { q: `${a} × ▢ = ${f(a * b)}`, tetap: ['10', '100', '1 000'], a: f(b), w: `${a} × ${f(b)} = ${f(a * b)}`, t: `Kira sifar pada ${f(a * b)}.` }; },
+  () => { const k = R(3, 4), a = +[R(1, 2), R(0, 2), R(1, 2)].join(''); return { q: `${k} baris. Setiap baris ${a} kerusi. Berapakah jumlah kerusi?`, g: abu(Array(k).fill(0).map((_, i) => kotakN(`Baris ${i + 1}`, a)).join('')), a: a * k, w: wD(a, k) }; }
+], k: [
+  () => { const x = R(2, 6), y = R(2, 9); return { q: `Setem dijual dalam album 1 000 keping dan sampul 100 keping. Ada ${x} album dan ${y} sampul. Jumlah setem?`, a: x * 1000 + y * 100, w: [`${x} × 1 000 = ${f(x * 1000)}, ${y} × 100 = ${y * 100}`, `${f(x * 1000)} + ${y * 100} = ${f(x * 1000 + y * 100)}`] }; },
+  () => { const d = ambil([4, 6, 8]); return { q: `Pilih semua yang sama dengan ${f(d * 1000)}.`, betul: [`${d} × 1 000`, `${d}0 × 100`, `${d}00 × 10`, `${f(d * 500)} × 2`], silap: [`${d}0 × 10`, `${d}00 × 1`, `${f(d * 100)} × 2`], t: 'Kira bilangan sifar.' }; },
+  () => { const a = R(12, 89), A = a % 10 ? a : a + 1; return { q: `▢ × 100 = ${f(A * 100)}<br>Berapakah ▢ × 10?`, a: A * 10, w: [`${A} × 100 = ${f(A * 100)}`, `${A} × 10 = ${A * 10}`], t: 'Cari ▢ dahulu.' }; }
+] },
+/* 5. Darab Lagi */
+{ m: [
+  () => { const b = R(3, 6), a = R(1, 3) * 10 + R(4, 9); return { q: 'Cari hasil darab.', g: lz('×', [a, b]), a: a * b, w: wD(a, b), t: 'Tambah yang dibawa.' }; },
+  () => { const b = R(3, 7), p = R(2, 6) * 10, s = R(2, 9); return { q: `${b} × ${p + s}<br>Isi hasil darab setiap bahagian.`, g: luas(p, s, b), f: '{0} + {1}', a: [b * p, b * s], w: `${b * p} + ${b * s} = ${b * (p + s)}` }; },
+  () => { const b = R(4, 9), a = R(2, 6) * 10 + R(3, 9), h = a * b, l = Math.floor(a / 10) * b * 10 + (a % 10) * b % 10; return { q: `${a} × ${b} = ?`, a: f(h), p: pg(h, [l, h + 10, h - b, h + b, a + b]), w: wD(a, b), t: 'Darab sa dahulu.' }; }
+], s: [
+  () => { let a, b; do { a = R(104, 989); b = R(3, 9); } while (a % 10 * b < 10); return { q: 'Cari hasil darab.', g: lz('×', [a, b]), a: a * b, w: wD(a, b) }; },
+  () => { let a, b; do { b = R(3, 8); a = R(105, 899); } while (a * b > 9999 || !dg(a, 0) || !dg(a, 1)); return { q: `Tambah ikut garis serong.<br>${a} × ${b} = ?`, g: kekisi(a, b), a: a * b, w: wD(a, b), t: 'Mula dari kanan.' }; },
+  () => { let a, b; do { b = R(3, 8); a = R(1011, 3200); } while (a * b > 9999 || a % 10 * b < 10); return { q: `${f(a)} × ${b} = ?`, a: a * b, w: wD(a, b) }; },
+  () => { const r = R(1, 2) * 1000, k = R(8, 40), b = R(3, 4); return { q: `${f(r + k)} × ${b} paling hampir dengan nombor mana?`, a: f(r * b), p: pg(r * b, [r * b / 10, r * b + 1000, r * b - 1000, r + b * 1000].filter(x => Math.abs(x - r * b) >= 900)), w: [`${f(r + k)} hampir ${f(r)}`, `${f(r)} × ${b} = ${f(r * b)}`] }; }
+], k: [
+  () => { let a, b; do { b = R(3, 8); a = R(1, 1) * 1000 + R(1, 9) * 10 + R(2, 9); } while (a * b > 9999 || a % 10 * b < 10); const n = nama(), h = a * b, l = [3, 2, 1, 0].reduce((t, c) => t + dg(a, c) * b % 10 * KU[c], 0); return { q: `Kiraan ${n} salah. Tulis jawapan yang betul.`, g: lz('×', [a, b], l), a: h, w: [`${n} lupa tambah yang dibawa`, ...wD(a, b)], t: 'Semak yang dibawa.' }; },
+  () => { const b = R(3, 9), p = R(2, 8), d = R(1, 9), a = p * 10 + d; return { q: `▢ ialah satu digit.<br>${p}▢ × ${b} = ${a * b}<br>Apakah ▢?`, a: d, w: [`${p * 10} × ${b} = ${p * 10 * b}`, `${a * b} − ${p * 10 * b} = ${d * b}, ${d * b} ÷ ${b} = ${d}`], t: `Cari ${p * 10} × ${b} dahulu.` }; },
+  () => { const b = R(4, 6), a = R(120, 180), n = R(2, 3); return { q: `Satu bas membawa ${b * 5} murid. Satu kereta api membawa ${a} murid. ${n} kereta api membawa berapa lebih daripada ${b} bas?`, a: n * a - b * b * 5, w: [`${n} × ${a} = ${n * a}`, `${b} × ${b * 5} = ${b * b * 5}`, `${n * a} − ${b * b * 5} = ${n * a - b * b * 5}`] }; }
+] },
+/* 6. Bahagi */
+{ m: [
+  () => { const k = R(2, 5), n = R(4, 9); return { q: `${k * n} biji guli dibahagi sama banyak ke dalam ${k} bekas. Berapa biji dalam setiap bekas?`, g: kump(k, n, '#2F86DE'), a: n, w: `${k * n} ÷ ${k} = ${n}` }; },
+  () => { const b = ambil([10, 100, 1000]), a = b === 1000 ? R(2, 9) : b === 100 ? R(11, 99) : R(101, 999), A = a % 10 ? a : a + 1; return { q: `${f(A * b)} ÷ ${f(b)} = ?`, a: f(A), p: pg(A, [A * 10, A * 100, A * b, Math.floor(A / 10)].filter(x => x && x <= 10000)), t: `Potong sifar sebanyak sifar pada ${f(b)}.` }; },
+  () => { const n = R(3, 5), k = R(3, 6), b = R(1, n - 1); return { q: `${k * n + b} biji guli. ${n} biji sebekas. Berapa bekas penuh dan berapa baki?`, g: kump(k, n, '#8E5BD0', b), f: '{0} baki {1}', a: [k, b], w: `${k * n + b} ÷ ${n} = ${k} baki ${b}`, t: 'Yang tinggal ialah baki.' }; }
+], s: [
+  () => { let b, q; do { b = R(3, 8); q = R(112, 280); } while (b * q > 999); return { q: `${b * q} ÷ ${b} = ?`, a: q, w: wB(b * q, b), t: 'Bahagi dari kiri: ratus dahulu.' }; },
+  () => { const b = R(3, 8), q = R(21, 98), r = R(1, b - 1), a = b * q + r; return { q: `${a} ÷ ${b} = ?`, f: '{0} baki {1}', a: [q, r], w: wB(a, b), t: `Baki mesti kurang daripada ${b}.` }; },
+  () => { const b = ambil([10, 100, 1000]), a = R(2, 9) * 1000 + R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9), q = Math.floor(a / b); return { q: `${f(a)} ÷ ${f(b)} = ?`, f: '{0} baki {1}', a: [q, a % b], w: `Baki ialah ${String(b).length - 1} digit di hujung`, t: `${f(b)} ada ${String(b).length - 1} sifar.` }; },
+  () => { const b = R(4, 9), q = R(1, 2) * 100 + R(1, 9), a = b * q; return { q: `${f(a)} ÷ ${b} = ?`, a: String(q), p: px(q, [Math.floor(q / 100) * 10 + q % 10, q % 10 * 10 + Math.floor(q / 100) * 100, q + 10, q * 10]).map(f), w: `Semak: ${q} × ${b} = ${f(a)}`, t: 'Tidak cukup? Tulis 0.' }; }
+], k: [
+  () => { const b = R(4, 9), q = R(21, 98), r = R(1, b - 1); return { q: `Satu nombor dibahagi dengan ${b}. Hasilnya ${q} baki ${r}. Apakah nombor itu?`, a: b * q + r, w: [`${q} × ${b} = ${q * b}`, `${q * b} + ${r} = ${q * b + r}`], t: 'Songsangkan: darab, kemudian tambah baki.' }; },
+  () => { const b = R(6, 9), q = R(12, 40), r = R(1, b - 1), a = b * q + r; return { q: `${a} orang murid menaiki van. Satu van muat ${b} orang. Berapa van yang perlu supaya semua murid dapat naik?`, a: q + 1, w: [`${a} ÷ ${b} = ${q} baki ${r}`, `${r} orang lagi perlu 1 van. ${q} + 1 = ${q + 1}`], t: 'Baki murid pun perlu van.' }; },
+  () => { const b = R(4, 7), q = R(12, 30), r = R(1, b - 1), a = b * q + r, n = nama(); return { q: `${n} menulis ${a} ÷ ${b} = ${q - 1} baki ${r + b}. Bakinya terlalu besar. Betulkan.`, f: '{0} baki {1}', a: [q, r], w: [`Baki ${r + b} masih boleh dibahagi ${b}`, `${a} ÷ ${b} = ${q} baki ${r}`], t: `Baki mesti kurang daripada ${b}.` }; }
+] },
+/* 7. Kenal Anu */
+{ m: [
+  () => { const a = R(3, 8), b = R(2, 6), L = ['bilangan ikan yang ditambah', `${a} ekor ikan dalam akuarium`, `jumlah ${a + b} ekor ikan`]; return { q: 'Apakah anu dalam gambar ini?', g: abu(`<div style="width:210px;min-height:120px;background:#CBEFFF;border:4px solid #23304A;border-radius:16px;display:flex;flex-wrap:wrap;gap:6px;padding:10px;align-content:center;justify-content:center">${IKAN('#FF7A1A', 54).repeat(a)}</div><b style="font-size:40px">+</b><div style="width:92px;height:110px;background:#FFE27A;border:4px solid #23304A;border-radius:16px;display:grid;place-items:center;font-size:52px;font-weight:900">?</div><b style="font-size:40px">= ${a + b}</b>`), a: L[0], p: L.slice(1), t: 'Anu ialah kuantiti yang tidak diketahui.' }; },
+  () => { const a = R(11, 60), b = R(3, 9), L = [`${a} + ${AN} = ${a + b}`, `${a} + ${b} = ${a + b}`, `${a + b} − ${a} = ${b}`]; return { q: 'Ayat matematik mana ada anu?', a: L[0], p: L.slice(1), t: 'Cari kotak kuning.' }; },
+  () => { const a = R(5, 9), b = R(2, 4), o = R(0, 1), c = R(3, 5), Q = [[`${a} + ${AN} = ${a + b}`, 'tambah'], [`${a + b} − ${AN} = ${a}`, 'tolak'], [`${c} × ${AN} = ${c * b}`, 'darab'], [`${c * b} ÷ ${AN} = ${c}`, 'bahagi']], q = ambil(Q); return { q: `${q[0]}<br>Apakah operasi yang melibatkan anu ini?`, tetap: ['tambah', 'tolak', 'darab', 'bahagi'], a: q[1] }; },
+  () => { const n = R(8, 12), m = R(2, 5), L = [`${n} − ${AN} = ${n - m}`, `${n} + ${AN} = ${n - m}`, `${n - m} − ${AN} = ${n}`]; return { q: `Ada ${n} biji kek. Beberapa biji dimakan. Tinggal ${n - m} biji. Pilih ayat matematik.`, g: `<div style="display:grid;grid-template-columns:repeat(6,62px);gap:6px">${KEK().repeat(n)}</div>`, a: L[0], p: L.slice(1), t: 'Dimakan: tolak.' }; }
+], s: [
+  () => { const n = R(3, 5), h = R(20, 60), L = [`${n} × ${AN} = ${n * h}`, `${n} + ${AN} = ${n * h}`, `${n * h} × ${n} = ${AN}`]; return { q: `${n} buku sama tebal. Jumlah halamannya ${n * h}. Pilih ayat matematik.`, g: abu(BUKUK().repeat(n) + `<b style="font-size:36px">= ${n * h} halaman</b>`), a: L[0], p: L.slice(1), w: 'Anu: halaman setiap buku' }; },
+  () => { const a = R(12, 40), b = R(5, 9), n = R(3, 6), k = R(4, 9); return { q: 'Padankan situasi dengan ayat matematik.', pasang: [[`${a} guli, ditambah beberapa biji. Jadi ${a + b}.`, `${a} + ${AN} = ${a + b}`], [`${a + b} guli, beberapa biji hilang. Tinggal ${a}.`, `${a + b} − ${AN} = ${a}`], [`${n} kotak sama banyak. Jumlah ${n * k} guli.`, `${n} × ${AN} = ${n * k}`]] }; },
+  () => { const k = R(3, 8), n = R(4, 9) * 10; return { q: `Beberapa helai sijil dibahagi sama banyak kepada ${k} kelas. Setiap kelas dapat ${n} helai. Lengkapkan.`, f: `${AN} ÷ {0} = {1}`, a: [k, n], w: 'Anu: jumlah sijil', t: 'Berapa kelas? Setiap kelas dapat berapa?' }; },
+  () => { const k = R(4, 9), n = R(5, 9), L = [`bilangan epal dalam setiap beg`, `bilangan beg`, `jumlah epal`]; return { q: `${k * n} ÷ ${AN} = ${n}<br>Ada ${k * n} biji epal. Setiap beg diisi ${n} biji. Apakah anu?`, a: L[1], p: [L[0], L[2]], w: `Setiap beg ${n} biji, jumlah ${k * n} biji. Bilangan beg tidak diketahui.` }; }
+], k: [
+  () => { const a = R(110, 480), b = R(120, 390), c = a + b; return { q: `Pagi: ${a} tiket dijual. Petang: beberapa tiket. Jumlah sehari: ${c}. Pilih semua ayat matematik yang sesuai.`, betul: [`${a} + ${AN} = ${c}`, `${AN} + ${a} = ${c}`], silap: [`${a} − ${AN} = ${c}`, `${AN} − ${a} = ${c}`, `${c} + ${AN} = ${a}`], t: 'Pagi dan petang digabungkan.' }; },
+  () => { const a = R(2100, 4800), b = R(1100, 1900), L = [`${AN} − ${f(b)} = ${f(a)}`, `${AN} + ${f(b)} = ${f(a)}`, `${f(b)} − ${AN} = ${f(a)}`, `${f(a)} − ${f(b)} = ${AN}`]; return { q: 'Beberapa botol air dibawa ke pesta. Pilih ayat matematik.', g: rb([[b, `${f(b)} diagih`, W[0]], [a, `${f(a)} baki`, W[1]]], 'semua botol = anu'), a: L[0], p: L.slice(1), w: ['Anu ialah jumlah botol pada mulanya', `${L[0]}`], t: 'Apa yang tidak diketahui?' }; },
+  () => { const k = R(4, 8), n = R(11, 30), L = [`${k} beg manik. Setiap beg sama banyak. Jumlah ${k * n} biji.`, `${k} biji manik ditambah lagi. Jadi ${k * n} biji.`, `${k * n} beg. Setiap beg ada ${k} biji manik.`]; return { q: `Cerita mana sesuai dengan<br>${k} × ${AN} = ${k * n}?`, a: L[0], p: L.slice(1), w: `${k} kumpulan sama banyak, jumlah ${k * n}` }; }
+] },
+/* 8. Selesaikan Masalah */
+{ m: [
+  () => { const a = R(1100, 4900), b = R(310, 990); return { q: `${nama()} ada ${f(a)} poskad Malaysia dan ${b} poskad luar negara. Berapakah jumlah poskad?`, g: abu(POSKAD) + rb([[a, f(a), W[0]], [b, b, W[1]]], '?'), a: a + b, w: `${f(a)} + ${b} = ${f(a + b)}`, t: 'Jumlah: tambah.' }; },
+  () => { const [a, b] = mudahO(), [k, l] = ambil([['dewasa', 'kanak-kanak'], ['lelaki', 'perempuan']]); return { q: `Ada ${f(a)} orang di stadium. ${f(b)} orang ialah ${k}. Yang lain ${l}. Berapakah bilangan ${l}?`, a: a - b, w: `${f(a)} − ${f(b)} = ${f(a - b)}`, t: 'Cari yang tinggal: tolak.' }; },
+  () => { const [o, q] = ambil([['+', 'Ada 1 240 baju biru dan 968 baju merah. Jumlah baju?'], ['−', 'Ada 1 240 baju. 968 baju dijual. Berapakah bakinya?'], ['×', '18 tangkai bunga dalam satu pasu. Berapa tangkai dalam 6 pasu?'], ['÷', '96 biji donat dibahagi sama banyak ke dalam 6 kotak. Berapa biji sekotak?']]); return { q: `${q}<br>Operasi mana yang sesuai?`, tetap: ['+', '−', '×', '÷'], a: o }; },
+  () => { const k = R(3, 6), n = R(12, 24); return { q: `Satu kotak ada ${n} botol jus. Berapa botol dalam ${k} kotak?`, g: abu(Array(k).fill(`<span style="text-align:center;font-weight:900">${KOTAK}<br>${n}</span>`).join('')), a: k * n, w: `${k} × ${n} = ${k * n}` }; }
+], s: [
+  () => { const a = R(1100, 2900), k = R(2, 3); return { q: `Ladang A ada ${f(a)} pokok koko. Ladang B ada ${k} kali bilangan itu. Berapa pokok di Ladang B?`, g: abu(POKOK) + `<div style="display:grid;gap:12px;font-weight:900;justify-items:start"><span>A ${'<i class="nw" style="font-style:normal;background:#BFE0FF;border:3px solid #1668B8;border-radius:10px;padding:4px 12px;margin-left:6px">' + f(a) + '</i>'}</span><span>B ${('<i class="nw" style="font-style:normal;background:#BFE0FF;border:3px solid #1668B8;border-radius:10px;padding:4px 12px;margin-left:6px">' + f(a) + '</i>').repeat(k)}</span></div>`, a: a * k, w: wD(a, k) }; },
+  () => { const a = R(1200, 2400), b = R(510, 990), c = R(1010, 1650); return { q: `Ada ${f(a)} botol air. PIBG beri ${b} botol lagi. ${f(c)} botol diagihkan. Berapakah bakinya?`, g: abu(BOTOL('#7CCBF2')) + rb([[c, `${f(c)} diagih`, W[0]], [a + b - c, 'baki ?', W[1]]], `${f(a)} + ${b}`), a: a + b - c, w: [`${f(a)} + ${b} = ${f(a + b)}`, `${f(a + b)} − ${f(c)} = ${f(a + b - c)}`], t: 'Tambah dahulu, kemudian tolak.' }; },
+  () => { const b = R(6, 9), q = R(101, 140), r = R(1, b - 1), a = b * q + r; return { q: `${f(a)} biji donat. ${b} biji dalam setiap kotak. Berapa kotak penuh dan berapa bakinya?`, f: '{0} kotak, baki {1}', a: [q, r], w: wB(a, b), t: 'Bahagi. Yang tinggal ialah baki.' }; },
+  () => { const a = R(4, 8) * 1000, b = R(11, 29) * 100, L = [`Kilang ada ${f(a)} kotak biskut. ${f(b)} kotak dijual.`, `Kilang ada ${f(a)} kotak biskut. ${f(b)} kotak dibuat lagi.`, `Kilang ada ${f(b)} kotak biskut. ${f(a)} kotak dibuat lagi.`]; return { q: `Cerita mana sesuai dengan<br>${f(a)} − ${f(b)} = ${f(a - b)}?`, a: L[0], p: L.slice(1), w: `Dijual: tolak. Baki ${f(a - b)} kotak.` }; }
+], k: [
+  () => { const a = R(20, 60) * 10, b = R(11, 19) * 10, c = R(3, 9) * 10, T = [`${a} orang dalam kereta api. ${b} orang turun, ${c} orang naik.`, `${a} orang dalam kereta api. ${b} orang naik, ${c} orang turun.`, `${a} orang dalam kereta api. ${b} orang turun, ${c} orang turun.`]; return { q: `Cerita mana sesuai dengan<br>${a} − ${b} + ${c} = ${a - b + c}?`, a: T[0], p: T.slice(1), w: ['Turun: tolak. Naik: tambah.', `${a} − ${b} + ${c} = ${a - b + c}`] }; },
+  () => { const k = R(3, 6), n = R(110, 180), j = R(110, 290); return { q: `Kedai terima ${k} kotak. Setiap kotak ada ${n} pensel. ${j} pensel dijual. Berapakah baki pensel?`, a: k * n - j, w: [`${k} × ${n} = ${k * n}`, `${k * n} − ${j} = ${k * n - j}`], t: 'Cari jumlah pensel dahulu.' }; },
+  () => { const x = R(1100, 2500), d = R(120, 480); return { q: `Sekolah Jati ada ${f(x)} murid. Sekolah Melor ada ${d} murid lebih daripada Sekolah Jati. Berapakah jumlah murid dua sekolah itu?`, a: 2 * x + d, w: [`Melor: ${f(x)} + ${d} = ${f(x + d)}`, `Jumlah: ${f(x)} + ${f(x + d)} = ${f(2 * x + d)}`], t: 'Cari murid Sekolah Melor dahulu.' }; }
+] }
+  ];
+});
