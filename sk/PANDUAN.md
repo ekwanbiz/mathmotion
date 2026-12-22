@@ -1,0 +1,41 @@
+# Panduan bina nota SK (slaid untuk guru mengajar)
+
+Contoh lengkap: `sk/t3-nombor/bab.js` (45 slaid, 8 subtopik) dan ujiannya `tests/sk-t3-nombor.py`. Baca dahulu; ikut gaya dan mutunya.
+
+## Kehendak cikgu
+1. **Guru mengajar di hadapan kelas**, bukan murid pakai sendiri. Skrin ditayang ke TV/projektor atau dari telefon melintang.
+2. **Sangat ceria dan interaktif, sikit tulisan.** Satu idea setiap slaid. Arahan maskot <= 8 perkataan. Tiada perenggan. Lukisan dan objek, bukan teks.
+3. **Jangan lari daripada DSKP dan buku teks.** Subtopik, susunan, nombor, istilah dan cara kira (bentuk lazim, garis nombor, kumpulan) ikut buku teks. Jangan ajar kaedah, istilah atau simbol yang tiada di situ.
+4. Bahasa Melayu ringkas, ikut istilah buku teks. Rajah dilukis sendiri (SVG/CSS); jangan salin gambar buku. Watak buku tidak digunakan; maskot kita Tapi si tapir.
+5. Tiada emoji, tiada bintang/markah, tiada pemasa yang menekan murid.
+
+## Aliran setiap subtopik
+terang (`belajar`, didedah selangkah demi selangkah dengan Seterusnya) → aktiviti yang murid buat di depan → `Cuba Ini` (soalan buku teks) → `Ingat!` (`ingat`, 3–4 baris untuk disalin).
+- Paling banyak **8 subtopik** setiap bab (senarai 4x2). Gabung tajuk kecil yang serupa. Subtopik terakhir: Selesaikan Masalah.
+- 3–8 slaid setiap subtopik termasuk Ingat!. Setiap SP dalam DSKP mesti disentuh sekurang-kurangnya satu slaid.
+- Pelbagaikan aktiviti: tekan, bina, susun, padan, timbang, putar jarum jam, isi petak. Jangan jadikan semuanya `soal`.
+
+## Fail
+- `sk/<folder>/bab.js`: `const BAB={label,tajuk}`, `const A={kunci:{tj,sp,hlm,c,m(){...}}}`, `const SUB=[{nama,w,i,s:[kunci]}]`, akhir sekali `mulaNota();`
+  - tj tajuk pendek; sp kod SP DSKP; hlm muka surat buku; c arahan maskot (HTML); m() melukis isi. SUB.i ikon pendek (teks/HTML/SVG) untuk kad menu; w warna latar pastel.
+- `sk/<folder>/index.html` sudah ada. CSS khas bab: tambah `<style>` di dalamnya sahaja.
+- `tests/sk-<folder>.py`: `from sk_rangka import uji`, `def jawab(g, s, ok)`, `uji('<folder>', jawab)`. Uji juga jawapan salah ditolak dan nilai penting yang dikira.
+- **Jangan ubah `sk/teras/*`, `tests/sk_rangka.py`, `index.html`, `sw.js` atau folder bab lain.** Jika enjin ada pepijat, lapor kepada manager.
+
+## Enjin (sk/teras/nota.js) – semuanya global
+- `papar(html)` tambah elemen terus ke pentas `P`, pulangkan elemen itu. `klik(selektor, (b,i)=>...)`, `goyang(b)`, `kocok(arr)`, `ton(hz,...)`, `sebut(n)` (suara, nombor sahaja), `cakap(html)`.
+- `betul(t?)` jawapan betul; `silap(petunjuk?)` salah; **`siap(t?)` aktiviti selesai** (konfeti, butang Seterusnya berdenyut). Setiap slaid aktiviti mesti memanggil `siap` tepat apabila selesai; ujian bergantung padanya.
+- `belajar([html | fn, ...])` langkah pertama dipapar terus, selebihnya dengan Seterusnya.
+- `ingat([html,...])` 3–4 baris; `<mark>` untuk istilah; bungkus kumpulan berwarna dalam satu `<span>` (baris ialah flex).
+- `soal([[teks, jawapan, [pilihan], petunjuk?],...], htmlAtas?)`, `isi({barisan:[x,{k:jwp}],pilihan,antara,petak,tamat})`, `bukaKad([[depan, belakang],...])` (murid jawab dahulu, guru buka), `garis(a,b,langkah,v=>papar label?)` → `{x(n), svg(isi)}`.
+- `f(1234)` → "1 234"; `warna(n)` digit berwarna; `kataHTML(n)`; `KLS` r/t/p/s = ribu merah, ratus biru, puluh hijau, sa jingga. **Kekalkan kod warna ini** untuk nilai tempat; jangan guna warna itu dengan makna lain dalam bentuk lazim.
+- `kini` token slaid: `const ini = kini; setTimeout(() => { if (kini !== ini) return; ... })` untuk setiap pemasa.
+- `B(html)` tulisan besar; `H(html)` kotak hasil kuning. Kelas: .baris .kad .kad.kata .kad.sebut .lb .bt .bt.u .tny .hasil .besar .tg .tiang .tangga .duo .tmb.
+
+## Saiz
+Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan maskot. Guna `cqw`/`cqh`, **bukan vw/vh**. Teks terkecil 22px; sasaran tekan >= 56px (telefon melintang mengecilkan slaid kepada separuh). Isi tidak boleh keluar dari ruang itu pada mana-mana keadaan, termasuk selepas semua langkah didedah. SVG dan butang boleh ditekan: `<button>` atau `role="button" tabindex="0"` dengan Enter/Space dan aria-label.
+
+## Sebelum lapor siap
+1. `CEPAT=1 GAMBAR=/tmp/<folder> python3 tests/sk-<folder>.py`, kemudian ujian penuh tanpa CEPAT.
+2. **Lihat gambar setiap slaid** (gabungkan jadi helaian supaya jimat) dan baiki: kosong, sesak, teks kecil, bertindih, rajah tidak betul.
+3. Semak semula setiap jawapan dengan mengira dalam kod atau tangan, dan banding dengan buku.

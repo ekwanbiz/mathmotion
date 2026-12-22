@@ -1,18 +1,5 @@
-"""Ujian nota SK Tahun 3 Bab 1 (guru mengajar): buka setiap subtopik, dedah setiap langkah, siapkan setiap aktiviti.
-Jalankan: python3 tests/sk-t3-nombor.py   (GAMBAR=<folder> untuk simpan gambar setiap slaid)"""
-import http.server, threading, functools, os
-from playwright.sync_api import sync_playwright
-AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-class H(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=AKAR))
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-G = os.environ.get('GAMBAR'); n = 0
-def ok(x, m):
-    global n
-    assert x, m
-    n += 1
-def jawab(g, s):
+from sk_rangka import uji
+def jawab(g, s, ok):
     k = lambda q: g.locator('#pentas ' + q); teks = lambda: g.inner_text('#pentas')
     isi = lambda *v: [k(f'button.kad[data-v="{x}"]').last.click() for x in v]
     def soal(*v):
@@ -63,34 +50,6 @@ def jawab(g, s):
     elif s == 'chalet': isi(1308, 1310, 1312)
     else: return False
     return True
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    for nama, w, h in (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812)):
-        c = b.new_context(viewport={'width': w, 'height': h}, service_workers='block', reduced_motion='reduce'); g = c.new_page(); ralat = []
-        g.on('pageerror', lambda e: ralat.append(str(e)))
-        g.goto(f'http://127.0.0.1:{srv.server_port}/sk/t3-nombor/'); E = g.evaluate
-        for x, a in ((3589, 'tiga ribu lima ratus lapan puluh sembilan'), (1013, 'seribu tiga belas'), (3006, 'tiga ribu enam'), (8016, 'lapan ribu enam belas'), (1011, 'seribu sebelas'), (10000, 'sepuluh ribu')): ok(E(f'kataTeks({x})') == a, a)
-        SUB = E('SUB.map(s=>s.s)'); ok(sorted(sum(SUB, [])) == sorted(E('Object.keys(A)')), 'setiap slaid ada dalam satu subtopik')
-        def semak(m):
-            ok(E('document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight'), m + ': halaman tidak boleh skrol')
-            ok(E("(()=>{const k=document.querySelector('.app').getBoundingClientRect(),z=k.height/720,p=document.querySelector('#pentas').getBoundingClientRect();return [...document.querySelectorAll('#pentas>*,#pentas>*>*,footer>*')].every(e=>{const b=e.getBoundingClientRect();return !b.width||(b.left>=k.left-1&&b.right<=k.right+1&&b.bottom<=k.bottom+1&&(e.closest('footer')||(b.top>=p.top-6*z&&b.bottom<=p.bottom+14*z)))})})()"), m + ': isi terkeluar dari slaid')
-        if G: g.screenshot(path=f'{G}/{nama}-00.png')
-        semak('menu')
-        for a, S in enumerate(SUB):
-            g.locator('.sb').nth(a).click()
-            for i, s in enumerate(S):
-                m = f'{nama} {a+1}-{i+1} {s}'; ok(g.url.endswith(f'#s{a+1}-{i+1}'), m); semak(m)
-                if G and s not in ('baca', 'sifar'): g.screenshot(path=f'{G}/{nama}-{a+1}{i+1}a.png')
-                if jawab(g, s): pass
-                else:
-                    for _ in range(12):
-                        if E("document.querySelector('#trs').classList.contains('lagi')"): break
-                        g.click('#trs')
-                ok(g.url.endswith(f'#s{a+1}-{i+1}') and E("document.querySelector('#trs').classList.contains('lagi')"), m + ': tidak selesai'); semak(m + ' siap')
-                if G: g.screenshot(path=f'{G}/{nama}-{a+1}{i+1}b.png')
-                g.click('#trs')
-            ok(g.locator('.sb').count() == 8, f'{nama} subtopik {a+1}: tamat kembali ke senarai')
-        g.locator('.sb').nth(1).click(); g.click('#trs'); g.click('#trs'); g.click('#ulang'); ok(g.url.endswith('#s2-2'), 'ulang'); g.click('#blk'); ok(g.url.endswith('#s2-1'), 'balik'); g.click('#rumah'); ok(g.url.endswith('#menu'), 'senarai')
-        ok(not ralat, ralat); c.close()
-    b.close()
-print(f'Ujian: {n} lulus, 0 gagal')
+def awal(E, ok):
+    for x, a in ((3589, 'tiga ribu lima ratus lapan puluh sembilan'), (1013, 'seribu tiga belas'), (3006, 'tiga ribu enam'), (8016, 'lapan ribu enam belas'), (1011, 'seribu sebelas'), (10000, 'sepuluh ribu')): ok(E(f'kataTeks({x})') == a, a)
+uji('t3-nombor', jawab, awal)
