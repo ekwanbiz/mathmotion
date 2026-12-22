@@ -46,3 +46,17 @@ Slaid tetap 1280x720; ruang isi lebih kurang 1240 x 500 di antara bar atas dan m
 - Maskot jangan ulang ayat dalam kotak kuning; beri semakan, peringatan unit atau ajak sebut bersama.
 - Kad pilihan dalam satu soalan mesti sama saiz. Slaid tidak boleh tinggal kosong selepas aktiviti selesai: tunjuk hasil atau rumusan.
 - Slaid jangan bermula hampir kosong.
+
+## Tahun 1 (KP2027) – tambahan
+- **Murid baru belajar membaca.** Tajuk <= 3 perkataan, arahan maskot <= 5 perkataan, `Ingat!` 2–3 baris pendek. Gambar dan nombor lebih besar daripada tahun lain. Guru yang bercerita, bukan skrin.
+- Ikut CPA seperti buku: objek → gambar/blok/bingkai sepuluh (2 x 5) → simbol. Warna blok ikut kod kita: puluh hijau, sa jingga (buku guna merah untuk sa; kita kekal jingga supaya sama dengan tahun lain).
+- Had kandungan: nombor hingga 100, tambah dan tolak hingga 30. Jangan guna simbol > dan <, pecahan, darab atau kaedah tahun lain.
+- Buku ialah gambar sahaja: baca helaian `hlm-*.jpg`. Muka surat PDF = hlm + 8.
+
+## Pengajaran daripada Tahun 2 (semakan manager)
+- Baris `ingat`: jangan letak koma atau titik bertindih terus selepas `</mark>` (jarak flex memisahkannya). Tulis "dan" atau bungkus dalam satu `<span>`.
+- Blok ratus ada 100 petak dan blok puluh ada 10 petak tepat; gambar yang boleh dibilang mesti betul bilangannya.
+- Dalam ujian, jangan klik pada piksel tetap; guna pecahan `bounding_box()`.
+- Sunting `bab.js` terus dalam repo, bukan melalui salinan sumber di tempat lain.
+- Menu bab ada butang Nota | Latihan | Game yang dibuat oleh enjin; bab tidak perlu buat apa-apa.
+- Mesin ada dua teras sahaja dan ada ejen lain: guna `CEPAT=1` semasa membina, ujian penuh sekali sahaja pada akhir.
