@@ -1,656 +1,320 @@
 'use strict';
-/* =================== KEWANGAN · SOALAN BAB 10 MATEMATIK PENGGUNA: PENGURUSAN KEWANGAN (Tingkatan 4) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "kw" / "KW" supaya tidak bertembung dengan teras.
-// Takrif yang digunakan (ikut buku teks):
-//   aliran tunai = jumlah pendapatan − jumlah perbelanjaan (positif = lebihan, negatif = defisit)
-//   pelan kewangan: pendapatan − simpanan tetap (10%) − dana kecemasan − perbelanjaan tetap − perbelanjaan tidak tetap = lebihan
-//   simpanan bulanan = nilai matlamat ÷ bilangan bulan; tempoh = nilai matlamat ÷ simpanan bulanan (bundar ke atas)
-//   pelan boleh dilaksanakan jika simpanan bulanan yang diperlukan ≤ lebihan pendapatan bulanan
+/* =================== KEWANGAN · SOALAN BAB 10 MATEMATIK PENGGUNA: PENGURUSAN KEWANGAN (Tingkatan 4 KSSM) =================== */
+// GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · CQGEN/gq/cq: games. Semua nama global berawalan "kw" / "KW".
+// Rumus sama dengan buku teks dan nota (slides.js):
+//   jumlah pendapatan = pendapatan aktif + pendapatan pasif · jumlah perbelanjaan = perbelanjaan tetap + perbelanjaan tidak tetap
+//   baki pendapatan = jumlah pendapatan − simpanan · aliran tunai = baki pendapatan − jumlah perbelanjaan
+//   aliran tunai positif = pendapatan lebihan · aliran tunai negatif = defisit (kurangan)
+//   simpanan bulanan = jumlah wang yang diperlukan ÷ bilangan bulan
+// Jangka pendek: kurang daripada setahun. Jangka panjang: lebih daripada lima tahun (soalan tidak menguji tempoh di antaranya).
+// Masalah harian ditulis penuh satu per satu bersama set nombor yang disemak.
 
-/* =================== pembantu nombor & wang =================== */
-const kwR2 = x => Math.round((x + (x >= 0 ? 1e-9 : -1e-9)) * 100) / 100;
-const kwGrp = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const kwN = x => { x = kwR2(x); const neg = x < 0; x = Math.abs(x); const s = Number.isInteger(x) ? kwGrp(String(x)) : (() => { const [a, b] = x.toFixed(2).split('.'); return kwGrp(a) + '.' + b; })(); return (neg ? '−' : '') + s; };
-const kwRM = x => { x = kwR2(x); return (x < 0 ? '−' : '') + 'RM' + kwN(Math.abs(x)); };
-const kwD2 = x => { const v = Math.round(x * 100) / 100; return String(v); };       // 16.67 (perpuluhan kemas)
-const kwDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-const kwSum = a => a.reduce((s, v) => s + v, 0);
-// rawak: kwRG untuk Latihan Kelas / games, kwRW (berbenih) untuk Lembaran Kerja
-const kwRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
-const kwRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const kwShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const kwStep = (r, a, b, s) => a + s * r.i(0, Math.floor((b - a) / s));           // nombor rawak a..b dengan langkah s
-const kwAt = (r, list, k, m = 7) => (k == null ? r.p(list) : list[(k * m + 3) % list.length]);
-const kwCF = x => (x > 0 ? 'aliran tunai positif' : x < 0 ? 'aliran tunai negatif' : 'aliran tunai sifar');
+const kwR2 = x => Math.round((Math.abs(x) + 1e-9) * 100) / 100 * (x < 0 ? -1 : 1);
+const kwG = s => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const kwN = x => { x = kwR2(x); if (Number.isInteger(x)) return kwG(x); const [a, b] = x.toFixed(2).split('.'); return kwG(a) + '.' + b; };
+const kwRM = x => (kwR2(x) < 0 ? '−RM' : 'RM') + kwN(Math.abs(x));
+const kwD = x => String(+(+x).toFixed(2));
+const kwJum = a => a.reduce((s, v) => s + v, 0);
+const kwTambah = a => a.map(kwRM).join(' + ');
+const kwRG = { i: (a, b) => ri(a, b), p: a => pick(a) };          // Latihan Kelas
+// Lembaran Kerja (berbenih): pilihan daripada senarai yang sama tidak diulang sehingga semuanya digunakan
+const KWPAKAI = {};
+const kwRW = { i: (a, b) => wri(a, b), p: a => { if (a.length < 4) return wpick(a); const k = JSON.stringify(a); let u = KWPAKAI[k]; if (!u || !u.length) u = KWPAKAI[k] = a.map((_, i) => i); return a[u.splice(wri(0, u.length - 1), 1)[0]]; } };
+const kwL = (r, a, b, s) => a + s * r.i(0, Math.round((b - a) / s));   // nombor a..b dengan langkah s
+const kwPilih = (r, a, n) => { a = a.slice(); const o = []; while (o.length < n && a.length) o.push(a.splice(r.i(0, a.length - 1), 1)[0]); return o; };
+const kwDan = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a[0];
+const kwKecil = s => s[0].toLowerCase() + s.slice(1);
+const kwJ = (cerita, ...b) => `<span class="qj">${cerita}${b.map((x, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${x}</span>`).join('')}</span>`;
+const kwA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const kwTbl = (kepala, baris, kiri) => { const kc = kepala.length > 3 ? ' style="font-size:min(18px,3.7vw)"' : '', p = kepala.length > 3 ? ';padding:9px 5px' : '', st = i => ` style="text-align:${i && !kiri ? 'center' : 'left'}${p}"`; return `<table class="jd"${kc}><thead><tr>${kepala.map((k, i) => `<th${st(i)}>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map((c, i) => `<td${st(i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
+const kwSen = L => L.map(([a, b]) => [a, typeof b === 'number' ? kwN(b) : b]);
+const QV = { n: [d => ({ q: d.q })] };
+const kwQ = (q, ans, work, fig, figAns) => GEN_LQ('n', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const kwO = o => kwQ(o.q, o.ans, o.work, o.fig, o.figAns);
+const kwDari = L => (r, i) => kwO(L[i == null ? r.i(0, L.length - 1) : i % L.length](r));
+const kwJenis = x => x > 0 ? 'aliran tunai positif' : 'aliran tunai negatif';
+const kwHasil = x => `${kwRM(x)} (${kwJenis(x)})`;
 
-/* =================== data bersama =================== */
-const KWLANGKAH = ['Menetapkan matlamat kewangan', 'Menilai status kewangan', 'Mewujudkan pelan kewangan', 'Melaksanakan pelan kewangan', 'Mengkaji semula dan menyemak kemajuan'];
-const KWAKT = [
-  ['menentukan bahawa dia mahu membeli komputer riba dalam tempoh setahun', 0],
-  ['memutuskan untuk mengumpul RM5 000 bagi wang pendahuluan kereta', 0],
-  ['menyenaraikan barang yang diingini dan mengutamakan keperluan', 0],
-  ['menyenaraikan semua aset dan liabiliti yang dimilikinya', 1],
-  ['mengira jumlah pendapatan dan perbelanjaan bulanannya sekarang', 1],
-  ['menyemak baki akaun bank dan jumlah hutang yang ada', 1],
-  ['menyediakan belanjawan bulanan dan menetapkan jumlah simpanan', 2],
-  ['merancang untuk mengasingkan 10% daripada gajinya sebagai simpanan', 2],
-  ['merancang dana kecemasan dan had perbelanjaan setiap bulan', 2],
-  ['merekod perbelanjaan harian mengikut belanjawan', 3],
-  ['membandingkan perbelanjaan sebenar dengan perbelanjaan yang dirancang', 3],
-  ['memasukkan RM200 ke dalam akaun simpanan setiap bulan seperti yang dirancang', 3],
-  ['mendapati matlamatnya tidak realistik lalu memanjangkan tempoh simpanan', 4],
-  ['menyemak kemajuan simpanan setiap tiga bulan dan mengubah suai pelan', 4],
-  ['mengubah pelan kewangannya selepas gajinya meningkat', 4]
-];
-const KWPERLU = [
-  ['beras dan lauk-pauk', 1], ['sewa rumah', 1], ['bil elektrik', 1], ['tambang bas ke sekolah', 1],
-  ['ubat-ubatan', 1], ['pakaian seragam sekolah', 1], ['bil air', 1], ['buku latihan dan alat tulis', 1],
-  ['telefon pintar model terbaharu', 0], ['kasut sukan berjenama', 0], ['langganan permainan dalam talian', 0], ['makan malam di restoran mewah', 0],
-  ['jam tangan pintar', 0], ['percutian ke luar negara', 0], ['beg tangan berjenama', 0], ['konsol permainan video', 0]
-];
-const KWPEND = [
-  ['gaji bulanan', 1], ['elaun kerja lebih masa', 1], ['komisen jualan', 1], ['upah mengajar tuisyen', 1],
-  ['bonus tahunan daripada majikan', 1], ['upah kerja sambilan', 1], ['bayaran menjahit baju tempahan', 1], ['upah menghantar makanan', 1],
-  ['sewa rumah yang disewakan kepada orang lain', 0], ['dividen saham', 0], ['faedah simpanan tetap', 0], ['royalti buku', 0],
-  ['hasil sewa kedai', 0], ['dividen amanah saham', 0], ['hasil sewa tanah', 0], ['faedah akaun simpanan', 0]
-];
-const KWBEL = [
-  ['sewa rumah', 1], ['ansuran kereta', 1], ['premium insurans', 1], ['bayaran balik pinjaman PTPTN', 1],
-  ['ansuran rumah', 1], ['yuran tuisyen bulanan anak', 1], ['ansuran motosikal', 1], ['yuran gimnasium bulanan', 1],
-  ['bil elektrik', 0], ['bil air', 0], ['makanan', 0], ['petrol', 0],
-  ['hiburan', 0], ['pakaian', 0], ['barang dapur', 0], ['makan di luar', 0]
-];
-// matlamat: [frasa, harga min, harga maks, langkah]
-const KWBARANG = [['membeli komputer riba', 1800, 4200, 600], ['membeli telefon pintar', 1200, 3000, 600], ['membeli basikal', 480, 1200, 120],
-  ['membeli motosikal', 4800, 9600, 1200], ['membayar yuran kursus memandu', 1200, 2400, 600], ['melancong ke Sabah', 1800, 3600, 600],
-  ['membeli mesin jahit', 960, 1920, 240], ['membeli peti sejuk baharu', 1800, 3000, 600]];
-// matlamat jangka panjang: [frasa kerja, frasa nama, harga min, harga maks]
-const KWPANJANG = [['membeli rumah', 'wang pendahuluan rumah', 300000, 600000], ['menyimpan untuk persaraan', 'dana persaraan', 200000, 500000], ['membiayai pengajian universiti anak', 'dana pengajian anak', 50000, 150000],
-  ['membuka perniagaan sendiri', 'modal perniagaan', 30000, 100000], ['menunaikan haji', 'tabungan haji', 20000, 40000]];
-// pilih matlamat yang sesuai dengan nilai wang
-const KWITEM = [[1500, ['membeli basikal', 'membeli telefon pintar', 'membeli mesin jahit', 'membayar yuran kursus memandu']],
-  [5000, ['membeli komputer riba', 'melancong ke Sabah', 'membeli peti sejuk baharu', 'membeli set sofa baharu']],
-  [15000, ['membeli motosikal', 'melancong ke Jepun', 'mengubah suai dapur rumah', 'membeli perabot baharu']],
-  [Infinity, ['membayar wang pendahuluan kereta', 'membayar wang pendahuluan rumah', 'membeli kereta terpakai']]];
-const kwItemFor = (r, v) => r.p(KWITEM.find(x => v <= x[0])[1]);
-const KWHURUF = ['P', 'Q', 'R', 'S', 'T'];
-const KWSMART = { S: 'Spesifik (S)', M: 'Boleh diukur (M)', T: 'Tempoh masa (T)' };
-const KWBS1 = [
-  ['Langkah pertama dalam proses pengurusan kewangan ialah menetapkan matlamat kewangan.', true, 'Proses bermula dengan menetapkan matlamat kewangan.'],
-  ['Proses pengurusan kewangan mempunyai lima langkah.', true, 'Lima langkah: matlamat, status, pelan, laksana, semak semula.'],
-  ['Matlamat "Saya mahu menjadi kaya" ialah matlamat SMART.', false, 'Matlamat itu tidak spesifik, tidak boleh diukur dan tiada tempoh masa.'],
-  ['Kehendak perlu diutamakan sebelum keperluan.', false, 'Keperluan mesti diutamakan sebelum kehendak.'],
-  ['Matlamat kewangan jangka pendek biasanya dicapai dalam tempoh setahun atau kurang.', true, 'Matlamat jangka pendek: setahun atau kurang.'],
-  ['Membeli rumah biasanya ialah matlamat kewangan jangka pendek.', false, 'Membeli rumah memerlukan jumlah wang yang besar dan tempoh yang panjang, maka ia matlamat jangka panjang.'],
-  ['Huruf T dalam SMART bermaksud tempoh masa.', true, 'T: matlamat mesti mempunyai tempoh masa atau tarikh akhir.'],
-  ['Pelan kewangan tidak perlu dikaji semula selepas dilaksanakan.', false, 'Langkah kelima ialah mengkaji semula dan menyemak kemajuan pelan.'],
-  ['Menilai status kewangan termasuk mengenal pasti aset dan liabiliti.', true, 'Status kewangan dinilai melalui pendapatan, perbelanjaan, aset dan liabiliti.']
-];
-const KWBS2 = [
-  ['Gaji ialah contoh pendapatan aktif.', true, 'Gaji diperoleh dengan bekerja, maka ia pendapatan aktif.'],
-  ['Dividen saham ialah contoh pendapatan aktif.', false, 'Dividen diperoleh tanpa bekerja secara aktif, maka ia pendapatan pasif.'],
-  ['Ansuran kereta ialah perbelanjaan tetap.', true, 'Jumlah ansuran kereta sama setiap bulan.'],
-  ['Bil elektrik ialah perbelanjaan tetap kerana dibayar setiap bulan.', false, 'Jumlah bil elektrik berubah setiap bulan, maka ia perbelanjaan tidak tetap.'],
-  ['Aliran tunai positif bermaksud jumlah pendapatan melebihi jumlah perbelanjaan.', true, 'Aliran tunai = pendapatan − perbelanjaan > 0.'],
-  ['Aliran tunai negatif bermaksud ada lebihan wang untuk disimpan.', false, 'Aliran tunai negatif bermaksud perbelanjaan melebihi pendapatan (defisit).'],
-  ['Gaji bersih digunakan dalam pelan kewangan peribadi.', true, 'Gaji bersih ialah wang yang benar-benar diterima selepas potongan.'],
-  ['Simpanan sebaik-baiknya diasingkan pada awal bulan, sebelum berbelanja.', true, 'Konsep "bayar diri sendiri dahulu".'],
-  ['Sewa yang diterima daripada rumah yang disewakan ialah pendapatan pasif.', true, 'Sewa diterima tanpa bekerja secara aktif.']
-];
-const KWBS3 = [
-  ['Pelan kewangan boleh dilaksanakan jika simpanan bulanan yang diperlukan tidak melebihi lebihan pendapatan.', true, 'Simpanan perlu ≤ lebihan → boleh dilaksanakan.'],
-  ['Memanjangkan tempoh simpanan akan menambah simpanan bulanan yang diperlukan.', false, 'Tempoh lebih panjang → simpanan bulanan lebih kecil.'],
-  ['Jika simpanan bulanan RM250 dan matlamat RM1 000, tempohnya ialah 4 bulan.', true, 'Tempoh = 1 000 ÷ 250 = 4 bulan.'],
-  ['Tempoh 2 tahun bersamaan dengan 24 bulan.', true, '2 × 12 = 24 bulan.'],
-  ['Tempoh simpanan 16.2 bulan dibundarkan kepada 16 bulan.', false, 'Selepas 16 bulan simpanan belum cukup, maka bundarkan ke atas: 17 bulan.'],
-  ['Mengurangkan perbelanjaan tidak tetap boleh menambah lebihan pendapatan.', true, 'Lebihan = pendapatan − perbelanjaan; perbelanjaan berkurang, lebihan bertambah.'],
-  ['Kebolehlaksanaan pelan dinilai dengan membandingkan simpanan perlu dengan jumlah pendapatan.', false, 'Bandingkan dengan lebihan pendapatan, bukan jumlah pendapatan.'],
-  ['Menambah pendapatan pasif ialah satu cara menambah baik pelan kewangan.', true, 'Pendapatan bertambah, maka lebihan bertambah.']
-];
+const KWNM = ['Encik Faizal', 'Puan Rohana', 'Encik Tan', 'Puan Kavitha', 'Cik Mei Yee', 'Encik Suresh', 'Puan Jelita', 'Encik Kelvin', 'Cik Nadia', 'Puan Lim', 'Encik Arumugam', 'Puan Salmah'];
+const KWNK = KWNM.filter(n => !n.startsWith('Cik'));   // untuk situasi yang melibatkan anak
+const KWKE = ['pertama', 'kedua', 'ketiga', 'keempat', 'kelima'];
+const KWMD = ['Aiman', 'Xin Yi', 'Kumar', 'Farhana', 'Jia Wei', 'Priya', 'Hakim', 'Melissa'];
+const KWLK = ['Menetapkan matlamat kewangan', 'Menilai kedudukan kewangan', 'Mewujudkan pelan kewangan', 'Melaksanakan pelan kewangan', 'Mengkaji semula dan menyemak kemajuan'];
+const KWS = { S: '<i>Specific</i> [Khusus]', M: '<i>Measurable</i> [Boleh diukur]', A: '<i>Attainable</i> [Boleh dicapai]', R: '<i>Realistic</i> [Bersifat realistik]', T: '<i>Time-bound</i> [Tempoh masa]' };
+const kwBS = L => (r, i) => { const [s, ok, w] = i == null ? r.p(L) : L[(i * 3 + r.i(0, 2)) % L.length]; return kwQ(`Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>${s}`, `${ok ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+const kwIsi = L => (r, i) => { const [s, a, w] = i == null ? r.p(L) : L[(i * 2 + r.i(0, 1)) % L.length]; return kwQ(`Isi tempat kosong dengan jawapan yang betul.<br>${s}`, a, [w, s.replace('______', `<b>${a}</b>`)]); };
+const kwSebab = L => (r, i) => { const [q, a, w] = i == null ? r.p(L) : L[i % L.length]; return kwQ(q, a, w); };
 
-/* =================== rajah (SVG ikut tema: var(--…)) =================== */
-const kwT = (x, y, t, c = 'tx', sz = 16, a = 'middle', w = 700) => `<text x="${+(+x).toFixed(1)}" y="${+(+y).toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Inter, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const kwRect = (x, y, w, h, c, op = .18, rx = 10, sw = 2) => `<rect x="${+(+x).toFixed(1)}" y="${+(+y).toFixed(1)}" width="${+Math.max(1, w).toFixed(1)}" height="${+Math.max(1, h).toFixed(1)}" rx="${rx}" style="fill:var(--${c});fill-opacity:${op};stroke:var(--${c})" stroke-width="${sw}"/>`;
-const kwSvg = (w, h, s, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="Inter, sans-serif">${s}</svg>`;
-// penyata / kad maklumat: rows = [[label, nilai, warna]] ; label '—' = garis pemisah
-function kwKad(title, rows, c = 'gr') {
-  let y = 66, s = '';
-  rows.forEach(([l, v, cl]) => {
-    if (l === '—') { s += `<line x1="18" y1="${y - 16}" x2="342" y2="${y - 16}" style="stroke:var(--bd)" stroke-width="2"/>`; y += 6; return; }
-    s += kwT(20, y, l, 'mu', 15, 'start', 600) + kwT(340, y, v, cl || 'tx', 16, 'end', 800); y += 34;
-  });
-  const H = y - 8;
-  return kwSvg(360, H, `<rect x="2" y="2" width="356" height="${H - 4}" rx="16" style="fill:var(--surf);stroke:var(--${c})" stroke-width="2.5"/>` + kwT(180, 28, title, c, 16, 'middle', 800) + `<line x1="18" y1="46" x2="342" y2="46" style="stroke:var(--bd)" stroke-width="2"/>` + s, title);
-}
-// balang simpanan: isi (0..1), label atas & bawah
-function kwBalang(top, bot, frac, c = 'gr') {
-  const fh = 150 * Math.max(0, Math.min(1, frac));
-  let s = kwRect(108, 182 - fh, 124, fh, c, .35, 8, 0);
-  s += `<path d="M100 40 V170 Q100 190 120 190 H220 Q240 190 240 170 V40" style="fill:none;stroke:var(--${c})" stroke-width="5" stroke-linejoin="round"/>` + kwRect(92, 26, 156, 16, c, .3, 6, 3);
-  s += `<circle cx="170" cy="112" r="24" style="fill:var(--am);fill-opacity:.25;stroke:var(--am)" stroke-width="4"/>` + kwT(170, 113, 'RM', 'am', 16, 'middle', 800);
-  s += kwT(300, 70, top, 'tx', 17, 'middle', 800) + kwT(300, 150, bot, 'mu', 15, 'middle', 700);
-  return kwSvg(380, 210, s, 'Balang simpanan');
-}
-// ikon tema (untuk games)
-function kwIkon(kind) {
-  let s = '';
-  if (kind === 'kitaran') {
-    const cols = ['tr', 'pu', 'gr', 'am', 'pk'];
-    for (let i = 0; i < 5; i++) { const a = (-90 + 72 * i) * Math.PI / 180, x = 150 + 92 * Math.cos(a), y = 140 + 92 * Math.sin(a); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" style="fill:var(--${cols[i]});fill-opacity:.25;stroke:var(--${cols[i]})" stroke-width="4"/>` + kwT(x, y + 1, i + 1, cols[i], 22, 'middle', 800); }
-    s += `<circle cx="150" cy="140" r="56" style="fill:none;stroke:var(--mu2)" stroke-width="3" stroke-dasharray="7 7"/>` + kwT(150, 141, 'RM', 'am', 22, 'middle', 800);
-  } else if (kind === 'smart') {
-    const cols = ['tr', 'gr', 'am', 'pa', 'pk'];
-    'SMART'.split('').forEach((L, i) => { s += kwRect(14 + i * 56, 100, 48, 72, cols[i], .22, 12, 3) + kwT(38 + i * 56, 137, L, cols[i], 34, 'middle', 800); });
-    s += kwT(150, 60, 'Matlamat kewangan', 'tx', 20, 'middle', 800) + kwT(150, 214, 'Spesifik · Diukur · Dicapai', 'mu', 14, 'middle', 700) + kwT(150, 236, 'Realistik · Tempoh', 'mu', 14, 'middle', 700);
-  } else if (kind === 'aliran') {
-    s = kwRect(30, 60, 90, 170, 'gr', .25, 8, 3) + kwRect(180, 110, 90, 120, 'pk', .25, 8, 3) + kwT(75, 40, 'Masuk', 'gr', 18, 'middle', 800) + kwT(225, 90, 'Keluar', 'pk', 18, 'middle', 800);
-    s += `<line x1="20" y1="232" x2="280" y2="232" style="stroke:var(--mu)" stroke-width="3"/>` + kwT(150, 262, 'Aliran tunai = masuk − keluar', 'mu', 15, 'middle', 700);
-  } else {
-    s = `<ellipse cx="150" cy="150" rx="92" ry="66" style="fill:var(--gr);fill-opacity:.2;stroke:var(--gr)" stroke-width="5"/><rect x="122" y="80" width="56" height="10" rx="4" style="fill:var(--gr)"/><line x1="92" y1="208" x2="92" y2="232" style="stroke:var(--gr)" stroke-width="12" stroke-linecap="round"/><line x1="208" y1="208" x2="208" y2="232" style="stroke:var(--gr)" stroke-width="12" stroke-linecap="round"/><circle cx="200" cy="138" r="7" style="fill:var(--gr)"/><circle cx="150" cy="46" r="24" style="fill:var(--am);fill-opacity:.25;stroke:var(--am)" stroke-width="4"/>` + kwT(150, 47, 'RM', 'am', 17, 'middle', 800);
-  }
-  return kwSvg(300, 280, s, 'Ikon pengurusan kewangan');
-}
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 10.1.1 Proses Kewangan ---------- */
-  langkahNo: [
-    ({ n }) => ({ q: `Apakah langkah ke-${n} dalam proses pengurusan kewangan?` }),
-    ({ n }) => ({ q: `Proses pengurusan kewangan mempunyai lima langkah. Nyatakan langkah ke-${n}.` }),
-    ({ n }) => ({ q: `Lengkapkan: Langkah ${n} dalam proses pengurusan kewangan ialah ___.` }),
-    ({ n, prev }) => ({ q: n === 1 ? `Proses pengurusan kewangan ialah satu kitaran. Selepas langkah "${prev}", proses bermula semula dengan langkah apa?` : `Dalam proses pengurusan kewangan, apakah langkah yang dilakukan selepas "${prev}"?` })
-  ],
-  langkahAkt: [
-    ({ N, akt }) => ({ q: `${N} ${akt}. Langkah manakah dalam proses pengurusan kewangan yang sedang dilakukannya?` }),
-    ({ akt }) => ({ q: `Aktiviti "${akt}" termasuk dalam langkah pengurusan kewangan yang mana?` }),
-    ({ N, akt }) => ({ q: `${N} ${akt}. Nyatakan langkah pengurusan kewangan yang sepadan dengan tindakan ini.` }),
-    ({ N, akt, wrong, ans }) => Object.assign({ q: `${N} ${akt}. Rakannya berkata ini ialah langkah "${wrong}". Adakah rakannya betul?` }, salah(N, ans, `Langkah "${wrong}" tidak sepadan dengan aktiviti ini.`))
-  ],
-  perlu: [
-    ({ item }) => ({ q: `Kelaskan "${item}" sebagai keperluan atau kehendak.` }),
-    ({ item }) => ({ q: `Adakah perbelanjaan untuk ${item} satu keperluan atau kehendak?` }),
-    ({ N, item }) => ({ q: `${N} mahu menggunakan wangnya untuk ${item}. Adakah ini satu keperluan atau kehendak?` }),
-    ({ N, item, claim, ans }) => Object.assign({ q: `${N} berkata ${item} ialah satu ${claim}. Adakah ${N} betul?` }, salah(N, ans, `${vcap(item)} ialah ${ans.toLowerCase()}.`))
-  ],
-  jangka: [
-    ({ N, goal, amt, per }) => ({ q: `${N} merancang untuk ${goal} bernilai ${amt} dalam tempoh ${per}. Adakah ini matlamat kewangan jangka pendek atau jangka panjang?` }),
-    ({ goal, amt, per }) => ({ q: `Kelaskan matlamat berikut sebagai jangka pendek atau jangka panjang: ${goal} bernilai ${amt} dalam tempoh ${per}.` }),
-    ({ N, goal, amt, per }) => ({ q: `Matlamat ${N}: "Saya mahu ${goal} (${amt}) dalam masa ${per}." Apakah jenis matlamat kewangan ini?` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  smartKurang: [
-    ({ N, st }) => ({ q: `Matlamat ${N}: "${st}" Ciri SMART manakah yang tidak dipenuhi oleh matlamat ini?` }),
-    ({ N, st }) => ({ q: `${N} menulis matlamat kewangan "${st}" Nyatakan ciri SMART yang tiada dalam matlamat itu.` }),
-    ({ st }) => ({ q: `Mengapakah matlamat "${st}" bukan matlamat SMART?` }),
-    ({ st }) => ({ q: `Kenal pasti ciri SMART yang perlu ditambah supaya matlamat "${st}" menjadi matlamat SMART.` })
-  ],
-  realistik: [
-    ({ N, g, goal, item, m }) => ({ q: `${N} menerima gaji bersih ${kwRM(g)} sebulan. Dia mahu menyimpan ${kwRM(goal)} untuk ${item} dalam ${m} bulan. Hitung simpanan bulanannya dan nyatakan simpanan itu sebagai peratus daripada gaji bersih.` }),
-    ({ N, g, goal, m }) => ({ q: `Matlamat ${N} ialah mengumpul ${kwRM(goal)} dalam tempoh ${m} bulan. Gaji bersihnya ${kwRM(g)} sebulan. Berapakah simpanan bulanan yang diperlukan, dan berapa peratus daripada gajinya?` }),
-    ({ N, g, goal, item, m }) => ({ q: `Untuk menilai sama ada matlamatnya realistik, ${N} (gaji bersih ${kwRM(g)}) mengira simpanan bulanan untuk ${item} bernilai ${kwRM(goal)} dalam ${m} bulan sebagai peratus daripada gajinya. Apakah jawapannya?` })
-  ],
-  susun: [
-    ({ list }) => ({ q: `Susun langkah berikut mengikut urutan proses pengurusan kewangan: ${list}.` }),
-    ({ list }) => ({ q: `Langkah-langkah pengurusan kewangan di bawah tidak tersusun: ${list}. Tulis urutan yang betul.` }),
-    ({ N, list }) => ({ q: `${N} mencatat langkah pengurusan kewangan secara rawak: ${list}. Bantu ${N} menyusunnya mengikut urutan yang betul.` })
-  ],
-  k111: [
-    ({ a }) => ({ q: `${a.N} menerima gaji bersih ${kwRM(a.g)} sebulan. Dia ada dua matlamat: (i) ${a.g1} bernilai ${kwRM(a.c1)} dalam ${a.m1} bulan, (ii) mengumpul ${a.g2} sebanyak ${kwRM(a.c2)} dalam ${a.y2} tahun. (a) Kelaskan setiap matlamat sebagai jangka pendek atau jangka panjang. (b) Hitung simpanan bulanan bagi setiap matlamat. (c) Berapakah baki gajinya selepas kedua-dua simpanan itu?`,
-      ans: `(a) (i) jangka pendek, (ii) jangka panjang (b) ${kwRM(a.s1)} dan ${kwRM(a.s2)} (c) ${kwRM(a.g - a.s1 - a.s2)}`,
-      work: [`(a) (i) ${a.m1} bulan ≤ 1 tahun → jangka pendek; (ii) ${a.y2} tahun > 5 tahun → jangka panjang.`, `(b) (i) ${kwN(a.c1)} ÷ ${a.m1} = ${kwRM(a.s1)}`, `(ii) ${a.y2} tahun = ${a.y2 * 12} bulan; ${kwN(a.c2)} ÷ ${a.y2 * 12} = ${kwRM(a.s2)}`, `(c) ${kwN(a.g)} − ${kwN(a.s1)} − ${kwN(a.s2)} = ${kwRM(a.g - a.s1 - a.s2)}`] }),
-    ({ b }) => ({ q: `${b.N} mahu mengumpul ${kwRM(b.D)} untuk ${b.what} dalam tempoh ${b.y} tahun. Gaji bersihnya ${kwRM(b.g)} sebulan. (a) Hitung simpanan bulanan yang diperlukan. (b) Berapa peratus daripada gajinya simpanan itu? (c) Jika dia hanya mampu menyimpan 10% daripada gajinya, berapa tahunkah diperlukan?`,
-      ans: `(a) ${kwRM(b.s)} (b) ${b.pc}% (c) ${b.Y2} tahun`,
-      work: [`(a) ${b.y} tahun = ${b.y * 12} bulan; ${kwN(b.D)} ÷ ${b.y * 12} = ${kwRM(b.s)}`, `(b) ${kwN(b.s)} ÷ ${kwN(b.g)} × 100% = ${b.pc}%`, `(c) 10% × ${kwN(b.g)} = ${kwRM(b.g / 10)} sebulan`, `${kwN(b.D)} ÷ ${kwN(b.g / 10)} = ${b.Y2 * 12} bulan = ${b.Y2} tahun`] }),
-    ({ c }) => ({ q: `Matlamat ${c.N}: "Saya mahu ${c.goal}." (a) Nyatakan dua ciri SMART yang tidak dipenuhi. (b) Kos yang dianggarkan ialah ${kwRM(c.cost)} dan ${c.N} mahu mencapainya dalam ${c.m} bulan. Tulis semula matlamat itu sebagai matlamat SMART. (c) Hitung simpanan bulanan yang diperlukan.`,
-      ans: `(a) Boleh diukur (tiada jumlah wang) dan tempoh masa (tiada tempoh) (b) "Saya mahu menyimpan ${kwRM(c.cost)} untuk ${c.goal} dalam tempoh ${c.m} bulan." (c) ${kwRM(c.cost / c.m)}`,
-      work: ['(a) Matlamat itu tidak menyatakan jumlah wang dan tidak menyatakan tempoh.', `(b) Tambah jumlah wang (${kwRM(c.cost)}) dan tempoh (${c.m} bulan).`, `(c) ${kwN(c.cost)} ÷ ${c.m} = ${kwRM(c.cost / c.m)}`] })
-  ],
-
-  /* ---------- 10.1.2 Pelan & Aliran Tunai ---------- */
-  jenisPend: [
-    ({ item }) => ({ q: `Adakah ${item} pendapatan aktif atau pendapatan pasif?` }),
-    ({ item }) => ({ q: `Kelaskan "${item}" sebagai pendapatan aktif atau pendapatan pasif.` }),
-    ({ N, item }) => ({ q: `${N} menerima wang daripada ${item}. Apakah jenis pendapatan ini?` }),
-    ({ N, item, claim, ans, why }) => Object.assign({ q: `${N} berkata ${item} ialah ${claim.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, why))
-  ],
-  jenisBel: [
-    ({ item }) => ({ q: `Adakah perbelanjaan untuk ${item} perbelanjaan tetap atau perbelanjaan tidak tetap?` }),
-    ({ item }) => ({ q: `Kelaskan "${item}" sebagai perbelanjaan tetap atau perbelanjaan tidak tetap.` }),
-    ({ N, item }) => ({ q: `${N} membelanjakan wang untuk ${item} setiap bulan. Apakah jenis perbelanjaan ini?` }),
-    ({ N, item, claim, ans, why }) => Object.assign({ q: `${N} berkata ${item} ialah ${claim.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, why))
-  ],
-  aliranJum: [
-    ({ N, I, E }) => ({ q: `Jumlah pendapatan bulanan ${N} ialah ${kwRM(I)} dan jumlah perbelanjaannya ${kwRM(E)}. Hitung aliran tunainya dan nyatakan sama ada positif atau negatif.` }),
-    ({ N, I, E, mo }) => ({ q: `Pada bulan ${mo}, ${N} menerima ${kwRM(I)} dan membelanjakan ${kwRM(E)}. Berapakah aliran tunai bulan itu?` }),
-    ({ I, E }) => ({ q: `Lengkapkan: Aliran tunai = ${kwRM(I)} − ${kwRM(E)} = ___` }),
-    ({ N, I, E, ans }) => Object.assign({ q: `Pendapatan ${N} ialah ${kwRM(I)} dan perbelanjaannya ${kwRM(E)}. ${N} mengira aliran tunainya sebagai ${kwN(E)} − ${kwN(I)} = ${kwRM(E - I)}. Adakah ${N} betul?` }, salah(N, ans, 'Aliran tunai = jumlah pendapatan − jumlah perbelanjaan, bukan sebaliknya.'))
-  ],
-  jumPend: [
-    ({ N }) => ({ q: `Rajah di bawah menunjukkan pendapatan bulanan ${N}. Hitung jumlah pendapatannya.` }),
-    ({ N }) => ({ q: `Berdasarkan maklumat dalam rajah, berapakah jumlah pendapatan bulanan ${N}?` }),
-    ({ N }) => ({ q: `${N} menyenaraikan semua sumber pendapatannya seperti dalam rajah. Berapakah jumlah aliran tunai masuk sebulan?` })
-  ],
-  jumJenis: [
-    ({ N, jenis }) => ({ q: `Rajah di bawah menunjukkan sumber pendapatan ${N}. Hitung jumlah pendapatan ${jenis}nya.` }),
-    ({ N, jenis }) => ({ q: `Berdasarkan rajah, kenal pasti pendapatan ${jenis} ${N} dan hitung jumlahnya.` }),
-    ({ N, jenis }) => ({ q: `Antara pendapatan ${N} dalam rajah, berapakah jumlah pendapatan ${jenis}?` })
-  ],
-  aliranSenarai: [
-    ({ N }) => ({ q: `Rajah di bawah menunjukkan pendapatan dan perbelanjaan bulanan ${N}. Hitung aliran tunainya dan nyatakan sama ada positif atau negatif.` }),
-    ({ N }) => ({ q: `Berdasarkan penyata bulanan ${N} dalam rajah, adakah ${N} mempunyai aliran tunai positif atau negatif? Tunjukkan pengiraan.` }),
-    ({ N }) => ({ q: `${N} menyenaraikan pendapatan dan perbelanjaan bulanannya seperti dalam rajah. Berapakah lebihan atau defisit wangnya sebulan?` })
-  ],
-  kelasJumlah: [
-    ({ N }) => ({ q: `Rajah di bawah menunjukkan perbelanjaan bulanan ${N}. Hitung jumlah perbelanjaan tetap dan jumlah perbelanjaan tidak tetapnya.` }),
-    ({ N }) => ({ q: `Kelaskan perbelanjaan ${N} dalam rajah kepada tetap dan tidak tetap, kemudian hitung jumlah setiap jenis.` }),
-    ({ N }) => ({ q: `Berdasarkan senarai perbelanjaan ${N} dalam rajah, berapakah jumlah perbelanjaan tetap dan jumlah perbelanjaan tidak tetap?` })
-  ],
-  pelan: [
-    ({ N, g, p, dk, tf, tv }) => ({ q: `${N} menerima gaji bersih ${kwRM(g)} dan pendapatan pasif ${kwRM(p)} sebulan. Dia menyimpan 10% daripada jumlah pendapatan dan ${kwRM(dk)} untuk dana kecemasan. Perbelanjaan tetapnya ${kwRM(tf)} dan perbelanjaan tidak tetapnya ${kwRM(tv)}. Hitung lebihan atau kurangan pendapatannya.` }),
-    ({ N }) => ({ q: `Rajah di bawah menunjukkan pelan kewangan bulanan ${N}. Lengkapkan pelan itu dengan mencari nilai lebihan atau kurangan pendapatan.` }),
-    ({ N, g, p, dk, tf, tv }) => ({ q: `Dalam pelan kewangan ${N}, jumlah pendapatan ialah ${kwRM(g + p)}. Selepas simpanan tetap 10% dan dana kecemasan ${kwRM(dk)}, dia membayar perbelanjaan tetap ${kwRM(tf)} dan perbelanjaan tidak tetap ${kwRM(tv)}. Berapakah baki akhirnya?` })
-  ],
-  cariX: [
-    ({ N, I, known, x, CF }) => ({ q: `Jumlah pendapatan ${N} ialah ${kwRM(I)} sebulan. Perbelanjaannya ialah ${known} serta ${x}. Jika aliran tunainya ${kwRM(CF)}, berapakah perbelanjaan untuk ${x}?` }),
-    ({ N, I, known, x, CF }) => ({ q: `${N} mempunyai aliran tunai positif ${kwRM(CF)} sebulan. Pendapatannya ${kwRM(I)}, dan perbelanjaannya terdiri daripada ${known} serta ${x}. Cari perbelanjaan untuk ${x}.` }),
-    ({ N, x }) => ({ q: `Rajah di bawah menunjukkan penyata bulanan ${N}. Perbelanjaan untuk ${x} tertinggal. Cari nilai itu.` })
-  ],
-  k112: [
-    ({ a }) => ({ q: `${a.N} menerima gaji bersih ${kwRM(a.g)} dan sewa bilik ${kwRM(a.p)} sebulan. Perbelanjaan tetapnya ${kwRM(a.tf)} dan perbelanjaan tidak tetapnya ${kwRM(a.tv)}. Dia menyimpan 10% daripada jumlah pendapatan. (a) Hitung jumlah pendapatan. (b) Hitung simpanan bulanan. (c) Hitung lebihan atau kurangan pendapatan. (d) ${a.neg ? 'Berapakah perbelanjaan tidak tetap yang perlu dikurangkan supaya tiada kurangan?' : `Berapa bulankah lebihan itu diperlukan untuk mengumpul ${kwRM(a.T)}?`}`,
-      ans: `(a) ${kwRM(a.I)} (b) ${kwRM(a.sv)} (c) ${a.L < 0 ? 'Kurangan ' + kwRM(-a.L) : 'Lebihan ' + kwRM(a.L)} (d) ${a.neg ? kwRM(-a.L) : a.mo + ' bulan'}`,
-      work: [`(a) ${kwN(a.g)} + ${kwN(a.p)} = ${kwRM(a.I)}`, `(b) 10% × ${kwN(a.I)} = ${kwRM(a.sv)}`, `(c) ${kwN(a.I)} − ${kwN(a.sv)} − ${kwN(a.tf)} − ${kwN(a.tv)} = ${kwRM(a.L)}`, a.neg ? `(d) Kurangkan perbelanjaan tidak tetap sekurang-kurangnya ${kwRM(-a.L)} sebulan.` : `(d) ${kwN(a.T)} ÷ ${kwN(a.L)} = ${a.mo} bulan`] }),
-    ({ b }) => ({ q: `Pendapatan ${b.N} ialah ${kwRM(b.I)} setiap bulan. Pada bulan Januari, perbelanjaannya ${kwRM(b.E1)}. Pada bulan Februari, perbelanjaan tetapnya tidak berubah tetapi perbelanjaan tidak tetapnya bertambah ${kwRM(b.d)}. (a) Hitung aliran tunai bulan Januari. (b) Hitung aliran tunai bulan Februari dan nyatakan jenisnya. (c) Berapakah perubahan aliran tunai?`,
-      ans: `(a) ${kwRM(b.I - b.E1)} (b) ${kwRM(b.I - b.E1 - b.d)}, ${kwCF(b.I - b.E1 - b.d)} (c) berkurang ${kwRM(b.d)}`,
-      work: [`(a) ${kwN(b.I)} − ${kwN(b.E1)} = ${kwRM(b.I - b.E1)}`, `(b) Perbelanjaan Februari = ${kwN(b.E1)} + ${kwN(b.d)} = ${kwRM(b.E1 + b.d)}`, `Aliran tunai = ${kwN(b.I)} − ${kwN(b.E1 + b.d)} = ${kwRM(b.I - b.E1 - b.d)} (${kwCF(b.I - b.E1 - b.d)})`, `(c) Aliran tunai berkurang sebanyak ${kwRM(b.d)}, iaitu pertambahan perbelanjaan tidak tetap.`] }),
-    ({ c }) => ({ q: `${c.N} ialah pelajar Tingkatan 4. Dia menerima wang saku ${kwRM(c.ws)} dan upah kerja sambilan ${kwRM(c.up)} sebulan. Dia berbelanja ${kwRM(c.mk)} untuk makanan, ${kwRM(c.tb)} untuk tambang dan ${kwRM(c.hb)} untuk hiburan. (a) Hitung aliran tunainya. (b) ${c.N} mahu menyimpan 10% daripada pendapatannya. Adakah lebihannya cukup? (c) Jika dia mengurangkan hiburan separuh, berapakah lebihan baharunya selepas simpanan 10%?`,
-      ans: `(a) ${kwRM(c.CF)} (b) ${c.CF >= c.sv ? 'Ya' : 'Tidak'}, simpanan 10% = ${kwRM(c.sv)} (c) ${kwRM(c.CF + c.hb / 2 - c.sv)}`,
-      work: [`(a) Pendapatan = ${c.ws} + ${c.up} = ${kwRM(c.I)}; perbelanjaan = ${c.mk} + ${c.tb} + ${c.hb} = ${kwRM(c.E)}`, `Aliran tunai = ${kwN(c.I)} − ${kwN(c.E)} = ${kwRM(c.CF)}`, `(b) 10% × ${kwN(c.I)} = ${kwRM(c.sv)}; ${kwRM(c.CF)} ${c.CF >= c.sv ? '≥' : '<'} ${kwRM(c.sv)}`, `(c) Hiburan baharu = ${c.hb} ÷ 2 = ${kwRM(c.hb / 2)}; lebihan = ${kwN(c.CF)} + ${kwN(c.hb / 2)} − ${kwN(c.sv)} = ${kwRM(c.CF + c.hb / 2 - c.sv)}`] })
-  ],
-
-  /* ---------- 10.1.3 Menilai Pelan ---------- */
-  simpBulan: [
-    ({ N, goal, item, m }) => ({ q: `${N} mahu mengumpul ${kwRM(goal)} untuk ${item} dalam tempoh ${m} bulan. Berapakah simpanan bulanan yang diperlukan?` }),
-    ({ goal, m }) => ({ q: `Hitung simpanan bulanan untuk mencapai matlamat ${kwRM(goal)} dalam ${m} bulan.` }),
-    ({ goal, m }) => ({ q: `Lengkapkan: Simpanan bulanan = ${kwRM(goal)} ÷ ${m} bulan = ___` }),
-    ({ N, goal, item, m, ans }) => Object.assign({ q: `${N} mahu ${item} bernilai ${kwRM(goal)} dalam ${m} bulan. Dia berkata dia perlu menyimpan ${kwRM(goal * m)} sebulan. Adakah ${N} betul?` }, salah(N, ans, `${N} mendarab dengan bilangan bulan. Sepatutnya nilai matlamat ÷ bilangan bulan.`))
-  ],
-  simpTahun: [
-    ({ N, goal, item, y }) => ({ q: `${N} merancang untuk ${item} bernilai ${kwRM(goal)} dalam masa ${y} tahun. Berapakah yang perlu disimpan setiap bulan?` }),
-    ({ goal, y }) => ({ q: `Matlamat sebuah keluarga ialah mengumpul ${kwRM(goal)} dalam tempoh ${y} tahun. Hitung simpanan bulanan yang diperlukan.` }),
-    ({ N, goal, y, ans }) => Object.assign({ q: `${N} mahu mengumpul ${kwRM(goal)} dalam ${y} tahun. Dia mengira simpanan bulanannya sebagai ${kwN(goal)} ÷ ${y} = ${kwRM(goal / y)}. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak menukar ${y} tahun kepada ${y * 12} bulan.`)),
-    ({ goal, y }) => ({ q: `Berapakah simpanan sebulan untuk mencapai ${kwRM(goal)} dalam ${y} tahun?` })
-  ],
-  tempoh: [
-    ({ N, goal, s, item }) => ({ q: `${N} menyimpan ${kwRM(s)} sebulan untuk ${item} bernilai ${kwRM(goal)}. Berapa bulankah yang diperlukan untuk mencapai matlamatnya?` }),
-    ({ goal, s }) => ({ q: `Berapa bulankah diperlukan untuk mengumpul ${kwRM(goal)} jika ${kwRM(s)} disimpan setiap bulan?` }),
-    ({ goal, s }) => ({ q: `Lengkapkan: Tempoh = ${kwRM(goal)} ÷ ${kwRM(s)} = ___ bulan` }),
-    ({ N, goal, s, item }) => ({ q: `Dengan menyimpan ${kwRM(s)} setiap bulan, dalam berapa bulankah ${N} dapat ${item} yang berharga ${kwRM(goal)}?` })
-  ],
-  bolehMudah: [
-    ({ N, need, L }) => ({ q: `${N} perlu menyimpan ${kwRM(need)} sebulan untuk mencapai matlamatnya. Lebihan pendapatannya ialah ${kwRM(L)} sebulan. Adakah pelan kewangannya boleh dilaksanakan?` }),
-    ({ need, L }) => ({ q: `Simpanan bulanan yang diperlukan ialah ${kwRM(need)} dan lebihan pendapatan bulanan ialah ${kwRM(L)}. Nilaikan kebolehlaksanaan pelan ini.` }),
-    ({ N, need, L }) => ({ q: `Lebihan pendapatan ${N} ialah ${kwRM(L)} sebulan. Matlamatnya memerlukan simpanan ${kwRM(need)} sebulan. Bolehkah matlamat itu dicapai mengikut pelan?` })
-  ],
-  tempohAtas: [
-    ({ N, goal, s, item }) => ({ q: `${N} menyimpan ${kwRM(s)} sebulan untuk ${item} berharga ${kwRM(goal)}. Berapakah bilangan bulan minimum yang diperlukan?` }),
-    ({ goal, s }) => ({ q: `Hitung tempoh minimum (dalam bulan) untuk mengumpul ${kwRM(goal)} dengan simpanan ${kwRM(s)} sebulan.` }),
-    ({ N, goal, s, ans, lo }) => Object.assign({ q: `${N} menyimpan ${kwRM(s)} sebulan untuk mengumpul ${kwRM(goal)}. Dia berkata dia memerlukan ${lo} bulan. Adakah ${N} betul?` }, salah(N, ans, `Selepas ${lo} bulan, simpanan hanya ${kwRM(s * lo)}, belum cukup. Tempoh mesti dibundarkan ke atas.`))
-  ],
-  nilai: [
-    ({ N, goal, item, y, L }) => ({ q: `${N} mahu ${item} bernilai ${kwRM(goal)} dalam ${y} tahun. Lebihan pendapatannya ialah ${kwRM(L)} sebulan. Adakah pelan ini boleh dilaksanakan? Tunjukkan pengiraan.` }),
-    ({ N, goal, item, y, L }) => ({ q: `Nilaikan kebolehlaksanaan pelan ${N}: matlamat ${kwRM(goal)} untuk ${item} dalam tempoh ${y} tahun, dengan lebihan pendapatan ${kwRM(L)} sebulan.` }),
-    ({ N, goal, y, L }) => ({ q: `Lebihan pendapatan bulanan ${N} ialah ${kwRM(L)}. Dia mahu mengumpul ${kwRM(goal)} dalam ${y} tahun. Bolehkah dia mencapainya? Jika tidak, berapakah kekurangan sebulan?` })
-  ],
-  ubahTempoh: [
-    ({ N, goal, m, L }) => ({ q: `${N} mahu mengumpul ${kwRM(goal)} dalam ${m} bulan, tetapi lebihan pendapatannya hanya ${kwRM(L)} sebulan. Jika dia menyimpan semua lebihannya, berapakah tempoh minimum yang diperlukan?` }),
-    ({ N, goal, m, L }) => ({ q: `Pelan ${N} untuk mengumpul ${kwRM(goal)} dalam ${m} bulan tidak boleh dilaksanakan kerana lebihannya ${kwRM(L)} sebulan. Cadangkan tempoh baharu (dalam bulan) yang paling singkat.` }),
-    ({ goal, m, L }) => ({ q: `Matlamat ${kwRM(goal)} dalam ${m} bulan tidak dapat dicapai dengan lebihan ${kwRM(L)} sebulan. Berapa bulankah sebenarnya diperlukan jika semua lebihan disimpan?` })
-  ],
-  kurangBelanja: [
-    ({ N, goal, m, L }) => ({ q: `${N} mahu mengumpul ${kwRM(goal)} dalam ${m} bulan. Lebihan pendapatannya ${kwRM(L)} sebulan. Berapakah perbelanjaan tidak tetap yang perlu dikurangkan setiap bulan supaya pelan itu boleh dilaksanakan?` }),
-    ({ N, goal, m, L }) => ({ q: `Untuk mencapai ${kwRM(goal)} dalam ${m} bulan, ${N} yang mempunyai lebihan ${kwRM(L)} sebulan perlu mengurangkan perbelanjaan. Hitung jumlah minimum yang perlu dikurangkan sebulan.` }),
-    ({ N, goal, m, L }) => ({ q: `${N} mempunyai lebihan ${kwRM(L)} sebulan. Matlamatnya ${kwRM(goal)} dalam ${m} bulan. Berapakah pendapatan tambahan sebulan yang diperlukan daripada kerja sambilan?` })
-  ],
-  k113: [
-    ({ a }) => ({ q: `${a.N} menerima gaji bersih ${kwRM(a.I)} sebulan. Perbelanjaan tetapnya ${kwRM(a.tf)} dan perbelanjaan tidak tetapnya ${kwRM(a.tv)}. Dia mahu ${a.item} bernilai ${kwRM(a.goal)} dalam ${a.y} tahun. (a) Hitung lebihan pendapatannya. (b) Hitung simpanan bulanan yang diperlukan. (c) Adakah pelan ini boleh dilaksanakan? (d) ${a.ok ? 'Berapakah baki lebihan selepas simpanan?' : 'Cadangkan tempoh minimum (dalam bulan) jika dia menyimpan semua lebihannya.'}`,
-      ans: `(a) ${kwRM(a.L)} (b) ${kwRM(a.need)} (c) ${a.ok ? 'Boleh' : 'Tidak boleh'} (d) ${a.ok ? kwRM(a.L - a.need) : a.mo + ' bulan'}`,
-      work: [`(a) ${kwN(a.I)} − ${kwN(a.tf)} − ${kwN(a.tv)} = ${kwRM(a.L)}`, `(b) ${a.y} tahun = ${a.y * 12} bulan; ${kwN(a.goal)} ÷ ${a.y * 12} = ${kwRM(a.need)}`, `(c) ${kwRM(a.need)} ${a.ok ? '≤' : '>'} ${kwRM(a.L)}, maka ${a.ok ? 'boleh' : 'tidak boleh'} dilaksanakan.`, a.ok ? `(d) ${kwN(a.L)} − ${kwN(a.need)} = ${kwRM(a.L - a.need)}` : `(d) ${kwN(a.goal)} ÷ ${kwN(a.L)} = ${kwD2(a.goal / a.L)} → ${a.mo} bulan`] }),
-    ({ b }) => ({ q: `${b.N} mahu mengumpul ${kwRM(b.goal)} untuk wang pendahuluan kereta. Lebihan pendapatannya ${kwRM(b.L)} sebulan dan semuanya disimpan. (a) Berapa bulankah diperlukan? (b) Jika dia mengurangkan perbelanjaan hiburan sebanyak ${kwRM(b.x)} sebulan dan menyimpan wang itu juga, berapa bulankah diperlukan? (c) Berapa bulan lebih awal matlamat itu tercapai?`,
-      ans: `(a) ${b.m1} bulan (b) ${b.m2} bulan (c) ${b.m1 - b.m2} bulan`,
-      work: [`(a) ${kwN(b.goal)} ÷ ${kwN(b.L)} = ${b.m1} bulan`, `(b) Simpanan baharu = ${kwN(b.L)} + ${kwN(b.x)} = ${kwRM(b.L + b.x)}; ${kwN(b.goal)} ÷ ${kwN(b.L + b.x)} = ${b.m2} bulan`, `(c) ${b.m1} − ${b.m2} = ${b.m1 - b.m2} bulan`] }),
-    ({ c }) => ({ q: `${c.N} sudah mempunyai simpanan ${kwRM(c.S0)}. Dia mahu ${c.item} bernilai ${kwRM(c.goal)} dalam ${c.m} bulan. Lebihan pendapatannya ${kwRM(c.L)} sebulan. (a) Berapakah lagi wang yang perlu dikumpul? (b) Hitung simpanan bulanan yang diperlukan. (c) Adakah pelan itu boleh dilaksanakan? Beri sebab.`,
-      ans: `(a) ${kwRM(c.goal - c.S0)} (b) ${kwRM(c.need)} (c) ${c.ok ? 'Boleh' : 'Tidak boleh'}, kerana ${kwRM(c.need)} ${c.ok ? '≤' : '>'} ${kwRM(c.L)}`,
-      work: [`(a) ${kwN(c.goal)} − ${kwN(c.S0)} = ${kwRM(c.goal - c.S0)}`, `(b) ${kwN(c.goal - c.S0)} ÷ ${c.m} = ${kwRM(c.need)}`, `(c) Bandingkan dengan lebihan: ${kwRM(c.need)} ${c.ok ? '≤' : '>'} ${kwRM(c.L)}, maka pelan ${c.ok ? 'boleh' : 'tidak boleh'} dilaksanakan.`] })
-  ]
-};
-
-/* =================== pembina soalan (r = kwRG atau kwRW) =================== */
 const KW = {};
-/* ---------- 10.1.1 ---------- */
-KW.langkahNo = (r, k) => {
-  const n = k == null ? r.i(1, 5) : (k % 5) + 1, ans = KWLANGKAH[n - 1], prev = KWLANGKAH[(n + 3) % 5];
-  return GEN_LQ('langkahNo', { n, prev, ans, work: ['Lima langkah: (1) menetapkan matlamat kewangan, (2) menilai status kewangan, (3) mewujudkan pelan kewangan, (4) melaksanakan pelan kewangan, (5) mengkaji semula dan menyemak kemajuan.', `Langkah ${n}: ${ans}.`] });
-};
-KW.langkahAkt = (r, k) => {
-  const [akt, st] = kwAt(r, KWAKT, k, 4), ans = KWLANGKAH[st];
-  const wrong = KWLANGKAH[(st + 1 + r.i(0, 3)) % 5], N = vnama();
-  return GEN_LQ('langkahAkt', { N, akt, wrong, ans, work: [`Aktiviti ini ialah sebahagian daripada langkah ${st + 1}: ${ans.toLowerCase()}.`] });
-};
-KW.perlu = (r, k) => {
-  const [item, ok] = kwAt(r, KWPERLU, k, 5), ans = ok ? 'Keperluan' : 'Kehendak', N = vnama();
-  return GEN_LQ('perlu', { N, item, claim: ok ? 'kehendak' : 'keperluan', ans, work: [ok ? `${vcap(item)} perlu untuk kehidupan harian, maka ia keperluan.` : `Kita masih boleh hidup tanpa ${item}, maka ia kehendak.`] });
-};
-KW.jangka = (r, k) => {
-  const pendek = k == null ? r.f() < .5 : k % 2 === 0, N = vnama();
-  let goal, amt, per, ans, work;
-  if (pendek) {
-    const [g, lo, hi, st] = r.p(KWBARANG), m = r.p([3, 4, 6, 8, 10, 12]);
-    goal = g; amt = kwRM(kwStep(r, lo, hi, st)); per = m === 12 ? '1 tahun' : `${m} bulan`; ans = 'Jangka pendek';
-    work = [`Tempoh ${per} ialah setahun atau kurang, maka ia matlamat jangka pendek.`];
-  } else {
-    const [g, , lo, hi] = r.p(KWPANJANG), y = r.p([6, 8, 10, 15, 20, 25]);
-    goal = g; amt = kwRM(kwStep(r, lo, hi, 10000)); per = `${y} tahun`; ans = 'Jangka panjang';
-    work = [`Tempoh ${per} lebih daripada 5 tahun dan jumlah wang besar, maka ia matlamat jangka panjang.`];
-  }
-  return GEN_LQ('jangka', { N, goal, amt, per, ans, work });
-};
-KW.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-KW.smartKurang = (r, k) => {
-  const miss = k == null ? r.p(['S', 'M', 'T']) : ['S', 'M', 'T'][k % 3], N = vnama();
-  const [g, lo, hi, st] = r.p(KWBARANG), m = r.p([6, 8, 10, 12, 18, 24]);
-  const amt = kwRM(kwStep(r, lo, hi, st)), per = `${m} bulan`;
-  const stTxt = miss === 'S' ? `Saya mahu menyimpan ${amt} dalam tempoh ${per}.` : miss === 'M' ? `Saya mahu menyimpan wang untuk ${g} dalam tempoh ${per}.` : `Saya mahu menyimpan ${amt} untuk ${g}.`;
-  const why = { S: 'Matlamat tidak menyatakan untuk apa wang itu disimpan.', M: 'Matlamat tidak menyatakan jumlah wang, jadi kemajuan tidak boleh diukur.', T: 'Matlamat tidak menyatakan tempoh atau tarikh akhir.' }[miss];
-  return GEN_LQ('smartKurang', { N, st: stTxt, ans: KWSMART[miss], work: [why] });
-};
-KW.realistik = r => {
-  const g = kwStep(r, 1200, 4500, 100), pc = r.p([5, 8, 10, 12, 15, 20]), m = r.p([6, 8, 10, 12, 18, 24]), s = g * pc / 100, goal = s * m;
-  const item = kwItemFor(r, goal), N = vnama();
-  return GEN_LQ('realistik', { N, g, goal, item, m, ans: `${kwRM(s)} sebulan, iaitu ${pc}% daripada gaji bersih`, work: [`Simpanan bulanan = ${kwN(goal)} ÷ ${m} = ${kwRM(s)}`, `Peratus = ${kwN(s)} ÷ ${kwN(g)} × 100% = ${pc}%`, 'Panduan: simpanan sekitar 10% daripada pendapatan dianggap munasabah.'] });
-};
-KW.susun = r => {
-  const perm = kwShuf(r, [0, 1, 2, 3, 4]), N = vnama();
-  const list = perm.map((st, i) => `${KWHURUF[i]}: ${KWLANGKAH[st].toLowerCase()}`).join('; ');
-  const order = [0, 1, 2, 3, 4].map(st => KWHURUF[perm.indexOf(st)]);
-  return GEN_LQ('susun', { N, list, ans: order.join(' → '), work: KWLANGKAH.map((t, i) => `${i + 1}. ${t} (${KWHURUF[perm.indexOf(i)]})`) });
-};
-KW.k111 = r => {
-  // (1) dua matlamat
-  const [g1, lo, hi, st] = r.p(KWBARANG), m1 = r.p([6, 8, 10, 12]), s1 = kwStep(r, Math.ceil(lo / m1 / 10) * 10, Math.max(Math.ceil(lo / m1 / 10) * 10, Math.floor(hi / m1 / 10) * 10), 10);
-  const g2 = r.p(KWPANJANG)[1], y2 = r.p([6, 8, 10]), s2 = r.p([100, 150, 200, 250]), gg = kwStep(r, 2500, 5000, 100);
-  const a = { N: vnama(), g: gg, g1, c1: s1 * m1, m1, s1, g2, c2: s2 * 12 * y2, y2, s2 };
-  // (2) wang pendahuluan
-  const g = r.p([2000, 2400, 3000, 3600, 4000, 5000]), [Y2, y] = r.p([[10, 5], [8, 4], [6, 4], [10, 4], [8, 5], [6, 5]]);
-  const D = g / 10 * 12 * Y2, s = D / (12 * y);
-  const b = { N: vnama(), D, g, y, Y2, s, pc: kwR2(s / g * 100), what: r.p(['wang pendahuluan rumah', 'modal perniagaan', 'dana pengajian']) };
-  // (3) tulis semula SMART
-  const [goal, cost, m] = r.p([['melancong ke Sabah', 2400, 12], ['membeli komputer riba', 3000, 10], ['membeli basikal baharu', 900, 6], ['membeli mesin jahit', 1440, 8], ['membeli telefon pintar', 1800, 9]]);
-  const c = { N: vnama(), goal, cost, m };
-  return GEN_LQ('k111', { a, b, c });
-};
+/* =================== 10.1.1 PROSES · mudah =================== */
+const KWLP = [[0, 2], [1, 3], [2, 4], [0, 3], [1, 4]];
+KW.lengkap = (r, i) => { const h = i == null ? r.p(KWLP) : KWLP[i % 5], n = ['<i>P</i>', '<i>Q</i>']; return kwQ('Jadual menunjukkan lima langkah dalam proses pengurusan kewangan mengikut urutan. Nyatakan langkah <i>P</i> dan langkah <i>Q</i>.', h.map((x, j) => `${n[j]}: ${KWLK[x]}`).join('<br>'), KWLK.map((t, j) => `Langkah ${j + 1}: ${t}`), kwTbl(['Langkah', 'Proses pengurusan kewangan'], KWLK.map((t, j) => [j + 1, h.includes(j) ? n[h.indexOf(j)] : t]))); };
+const KWAKT = [
+  ['menulis bahawa beliau ingin mengumpul RM6 000 dalam masa 10 bulan untuk membeli sebuah motosikal', 0], ['menyenaraikan perkara yang ingin dicapai, lalu mengutamakan keperluan daripada kehendak', 0],
+  ['menyenaraikan semua aset dan liabiliti yang dimilikinya', 1], ['menyemak baki simpanan di bank, pinjaman yang belum selesai dan bil yang belum dijelaskan', 1],
+  ['menyusun sumber pendapatan dan perbelanjaan bulanannya dalam sebuah jadual, serta memperuntukkan 10% daripada pendapatan untuk simpanan', 2], ['membuat anggaran perbelanjaan tetap dan perbelanjaan tidak tetap bagi bulan hadapan', 2],
+  ['berbelanja mengikut peruntukan yang telah dirancang dan mencatat perbelanjaan sebenar setiap hari', 3], ['menjelaskan ansuran kereta pada tarikhnya dan menyimpan RM300 seperti yang dirancang', 3],
+  ['memanjangkan tempoh simpanan selepas mendapati matlamat asalnya tidak realistik', 4], ['meneliti pelannya selepas enam bulan dan mengubah jumlah simpanan kerana gajinya telah meningkat', 4]];
+KW.langkahAkt = (r, i) => { const [a, n] = i == null ? r.p(KWAKT) : KWAKT[(i * 2 + r.i(0, 1)) % 10], N = r.p(KWNM); return kwQ(`${N} ${kwG4(a)}.<br>Nyatakan langkah dalam proses pengurusan kewangan yang sedang dilakukan oleh ${N}.`, KWLK[n], [`Tindakan itu dilakukan dalam langkah ${KWKE[n]} proses pengurusan kewangan.`, `Maka, langkah itu ialah ${kwKecil(KWLK[n])}.`]); };
+const kwG4 = s => s.replace(/RM(\d) (\d{3})/g, 'RM$1\u00a0$2');
+KW.isi1 = kwIsi([
+  ['Langkah pertama dalam proses pengurusan kewangan ialah menetapkan ______ kewangan.', 'matlamat', 'Matlamat ditetapkan dahulu supaya pelan kewangan mempunyai tujuan yang jelas.'],
+  ['Semasa menentukan matlamat kewangan, seseorang perlu mengutamakan keperluan daripada ______.', 'kehendak', 'Makanan, tempat tinggal dan pakaian ialah contoh keperluan asas.'],
+  ['Matlamat kewangan jangka pendek ialah matlamat yang hendak dicapai dalam masa kurang daripada ______.', 'setahun', 'Matlamat jangka panjang pula mengambil masa lebih daripada lima tahun.'],
+  ['Matlamat kewangan jangka ______ mengambil masa lebih daripada lima tahun dan melibatkan jumlah wang yang banyak.', 'panjang', 'Contohnya ialah simpanan untuk persaraan dan pendidikan anak.'],
+  ['Huruf T dalam konsep SMART mewakili <i>time-bound</i>, iaitu matlamat itu mempunyai ______.', 'tempoh masa', 'Contohnya, matlamat itu hendak dicapai dalam masa 10 bulan.'],
+  ['Huruf M dalam konsep SMART mewakili <i>measurable</i>, iaitu matlamat itu boleh ______.', 'diukur', 'Jumlah wang yang diperlukan mesti diketahui.'],
+  ['Kedudukan kewangan seseorang dinilai berdasarkan aset dan ______ yang dimilikinya.', 'liabiliti', 'Pinjaman bank dan hutang kad kredit ialah contoh liabiliti.'],
+  ['Selepas pelan kewangan dilaksanakan, pelan itu perlu ______ dari semasa ke semasa untuk menyemak kemajuan.', 'dikaji semula', 'Langkah terakhir ialah mengkaji semula dan menyemak kemajuan.']]);
+const KWPER = ['Beras dan sayur-sayuran', 'Sewa rumah', 'Ubat demam', 'Pakaian seragam sekolah', 'Bil air', 'Tambang bas ke sekolah'], KWKEH = ['Jam tangan berjenama', 'Makan malam di restoran mewah', 'Konsol permainan video', 'Percutian ke luar negara', 'Beg tangan berjenama', 'Tiket konsert'];
+const kwKelas = (r, tanya, A, B, na, nb, sebab, n = 4) => { const k = r.i(1, n - 1), L = kwPilih(r, kwPilih(r, A, k).map(x => [x, 0]).concat(kwPilih(r, B, n - k).map(x => [x, 1])), n); return kwQ(kwJ(tanya, ...L.map(x => x[0])), kwA(...L.map(x => x[1] ? nb : na)), sebab); };
+KW.perlu = r => kwKelas(r, 'Nyatakan sama ada setiap perbelanjaan yang berikut ialah keperluan atau kehendak.', KWPER, KWKEH, 'Keperluan', 'Kehendak', ['Keperluan ialah perkara asas dalam kehidupan, seperti makanan, tempat tinggal dan pakaian.', 'Kehendak ialah keinginan yang boleh ditangguhkan atau tidak dipenuhi.']);
+KW.aset = r => kwKelas(r, 'Nyatakan sama ada setiap perkara yang berikut ialah aset atau liabiliti.', ['Wang tunai', 'Simpanan tetap', 'Saham syarikat', 'Amanah saham', 'Pelaburan hartanah'], ['Hutang kad kredit', 'Pinjaman kereta', 'Pinjaman peribadi', 'Pinjaman perumahan', 'Pinjaman pendidikan'], 'Aset', 'Liabiliti', ['Aset ialah wang atau harta yang dimiliki.', 'Liabiliti ialah pinjaman atau hutang yang perlu dibayar.']);
+const KWMP = [['membeli sebuah komputer riba', 2400, 4000, 200], ['membeli sebuah telefon bimbit', 1200, 2400, 200], ['membeli sebuah kerusi sofa', 1200, 2400, 200], ['membeli sebuah mesin basuh', 1200, 2000, 100], ['melancong ke Pulau Langkawi bersama-sama keluarga', 1800, 3000, 200]];
+const KWMJ = [['menyediakan wang persaraan', 300000, 600000, 50000, [20, 25, 30]], ['membiayai pendidikan anak di universiti', 60000, 120000, 10000, [10, 12, 15]], ['membayar wang pendahuluan rumah', 40000, 60000, 5000, [6, 7, 8]], ['membuka sebuah kedai roti', 60000, 100000, 10000, [7, 8, 10]]];
+KW.jangka = r => { const k = r.i(1, 2), P = kwPilih(r, KWMP, k).map(m => [`${vcap(m[0])} yang bernilai ${kwRM(kwL(r, m[1], m[2], m[3]))} dalam masa ${r.i(4, 10)} bulan`.replace('keluarga yang bernilai', 'keluarga dengan perbelanjaan'), 0]), J = kwPilih(r, KWMJ, 3 - k).map(m => [`${vcap(m[0])} sebanyak ${kwRM(kwL(r, m[1], m[2], m[3]))} dalam masa ${r.p(m[4])} tahun`.replace('kedai roti sebanyak', 'kedai roti dengan modal'), 1]), L = kwPilih(r, P.concat(J), 3); return kwQ(kwJ('Tentukan sama ada setiap matlamat kewangan yang berikut ialah matlamat jangka pendek atau matlamat jangka panjang.', ...L.map(x => x[0])), kwA(...L.map(x => x[1] ? 'Jangka panjang' : 'Jangka pendek')), ['Matlamat jangka pendek hendak dicapai dalam masa kurang daripada setahun.', 'Matlamat jangka panjang mengambil masa lebih daripada lima tahun.']); };
+const KWBL = [['sebuah mesin basuh', 1800, 6], ['sebuah komputer riba', 3200, 8], ['sebuah basikal', 1000, 5], ['sebuah peti sejuk', 2700, 9], ['sebuah mesin jahit', 1400, 7], ['sebuah telefon bimbit', 1500, 6], ['sebuah meja tulis dan kerusi', 800, 4]];
+KW.smartPadan = r => { const [b, h, m] = r.p(KWBL), N = r.p(KWNM), I = [[`membeli ${b}`, 'S'], [`harga barang itu ialah ${kwRM(h)}`, 'M'], [`dalam masa ${m} bulan`, 'T']], L = kwPilih(r, I, 3); return kwQ(kwJ(`${N} ingin membeli ${b} yang berharga ${kwRM(h)} dalam masa ${m} bulan. Beliau menyimpan ${kwRM(h / m)} sebulan untuk tujuan itu.<br>Nyatakan komponen SMART yang ditunjukkan oleh setiap maklumat yang berikut.`, ...L.map(x => vcap(x[0]))), kwA(...L.map(x => KWS[x[1]])), [`${KWS.S}: tujuan simpanan dinyatakan dengan jelas.`, `${KWS.M}: jumlah wang yang diperlukan diketahui.`, `${KWS.T}: masa untuk mencapai matlamat ditetapkan.`]); };
 
-/* ---------- 10.1.2 ---------- */
-KW.jenisPend = (r, k) => {
-  const [item, akt] = kwAt(r, KWPEND, k, 5), ans = akt ? 'Pendapatan aktif' : 'Pendapatan pasif', N = vnama();
-  const why = 'Tanya: adakah wang itu diperoleh dengan bekerja (aktif) atau tanpa bekerja secara aktif (pasif)?';
-  return GEN_LQ('jenisPend', { N, item, ans, why, claim: akt ? 'Pendapatan pasif' : 'Pendapatan aktif', work: [akt ? `${vcap(item)} diperoleh dengan bekerja, maka ia pendapatan aktif.` : `${vcap(item)} diperoleh tanpa bekerja secara aktif, maka ia pendapatan pasif.`] });
-};
-KW.jenisBel = (r, k) => {
-  const [item, tetap] = kwAt(r, KWBEL, k, 5), ans = tetap ? 'Perbelanjaan tetap' : 'Perbelanjaan tidak tetap', N = vnama();
-  const why = 'Tanya: adakah jumlahnya sama setiap bulan (tetap) atau berubah-ubah (tidak tetap)?';
-  return GEN_LQ('jenisBel', { N, item, ans, why, claim: tetap ? 'Perbelanjaan tidak tetap' : 'Perbelanjaan tetap', work: [tetap ? `Perbelanjaan untuk ${item} adalah sama setiap bulan, maka ia perbelanjaan tetap.` : `Perbelanjaan untuk ${item} berubah-ubah setiap bulan, maka ia perbelanjaan tidak tetap.`] });
-};
-KW.aliranJum = r => {
-  let I, E; do { I = kwStep(r, 1500, 8000, 100); E = I + kwStep(r, -1200, 800, 50); } while (E <= 0 || E === I);
-  const CF = I - E, N = vnama(), mo = r.p(['Januari', 'Mac', 'Mei', 'Julai', 'Oktober', 'Disember']);
-  return GEN_LQ('aliranJum', { N, I, E, mo, ans: `${kwRM(CF)} (${kwCF(CF)})`, work: ['Aliran tunai = jumlah pendapatan − jumlah perbelanjaan', `= ${kwN(I)} − ${kwN(E)} = ${kwRM(CF)}`, CF > 0 ? 'Pendapatan melebihi perbelanjaan, maka aliran tunai positif.' : 'Perbelanjaan melebihi pendapatan, maka aliran tunai negatif.'] });
-};
-KW.jumPend = r => {
-  const N = vnama(), akt = kwShuf(r, KWPEND.filter(x => x[1])).slice(0, 2), pas = kwShuf(r, KWPEND.filter(x => !x[1])).slice(0, r.i(1, 2));
-  const va = akt.map((_, i) => i === 0 ? kwStep(r, 1800, 5000, 100) : kwStep(r, 100, 900, 50)), vp = pas.map(() => kwStep(r, 50, 1200, 50));
-  const rows = akt.map((x, i) => [vcap(x[0]), kwRM(va[i]), 'gr']).concat(pas.map((x, i) => [vcap(x[0]), kwRM(vp[i]), 'tr']));
-  const mode = r.p([0, 0, 1, 2]), all = va.concat(vp);
-  let ans, work, pasOnly = false;
-  if (mode === 0) { ans = kwRM(kwSum(all)); work = [`Jumlah pendapatan = ${all.map(kwN).join(' + ')} = ${ans}`]; }
-  else if (mode === 1) { pasOnly = true; ans = kwRM(kwSum(vp)); work = [`Pendapatan pasif: ${pas.map(x => x[0]).join(', ')}.`, `Jumlah = ${vp.map(kwN).join(' + ')} = ${ans}`]; }
-  else { ans = kwRM(kwSum(va)); work = [`Pendapatan aktif: ${akt.map(x => x[0]).join(', ')}.`, `Jumlah = ${va.map(kwN).join(' + ')} = ${ans}`]; }
-  const v = mode === 0 ? vq('jumPend', { N }) : vq('jumJenis', { N, jenis: pasOnly ? 'pasif' : 'aktif' });
-  return { q: v.q, ans, work, fig: kwKad(`Pendapatan bulanan ${N}`, rows, 'gr') };
-};
-// penyata pendapatan & perbelanjaan rawak
-function kwPenyata(r, opt = {}) {
-  const inc = [['gaji bersih', kwStep(r, 2500, 5000, 100)]];
-  if (r.f() < .6) inc.push([r.p(KWPEND.filter(x => !x[1]))[0], kwStep(r, 100, 800, 50)]);
-  const fix = kwShuf(r, KWBEL.filter(x => x[1])).slice(0, 2).map(x => [x[0], kwStep(r, 150, 1200, 50)]);
-  const vr_ = kwShuf(r, KWBEL.filter(x => !x[1])).slice(0, 3).map(x => [x[0], kwStep(r, 150, 1200, 10)]);
-  return { inc, fix, vr: vr_, I: kwSum(inc.map(x => x[1])), F: kwSum(fix.map(x => x[1])), V: kwSum(vr_.map(x => x[1])) };
-}
-KW.aliranSenarai = r => {
-  let p; do { p = kwPenyata(r); } while (p.I === p.F + p.V);
-  const N = vnama(), CF = p.I - p.F - p.V, all = p.fix.concat(p.vr);
-  const rows = p.inc.map(([a, b]) => [vcap(a), kwRM(b), 'gr']).concat([['—']]).concat(all.map(([a, b]) => [vcap(a), kwRM(b), 'pk']));
-  return GEN_LQ('aliranSenarai', { N, ans: `${kwRM(CF)} (${kwCF(CF)})`, work: [p.inc.length > 1 ? `Jumlah pendapatan = ${p.inc.map(x => kwN(x[1])).join(' + ')} = ${kwRM(p.I)}` : `Jumlah pendapatan = ${kwRM(p.I)}`, `Jumlah perbelanjaan = ${all.map(x => kwN(x[1])).join(' + ')} = ${kwRM(p.F + p.V)}`, `Aliran tunai = ${kwN(p.I)} − ${kwN(p.F + p.V)} = ${kwRM(CF)}`] }, { fig: kwKad(`Penyata bulanan ${N}`, rows, 'gr') });
-};
-KW.kelasJumlah = r => {
-  const N = vnama(), fix = kwShuf(r, KWBEL.filter(x => x[1])).slice(0, r.i(2, 3)).map(x => [x[0], kwStep(r, 150, 1200, 50)]);
-  const vr_ = kwShuf(r, KWBEL.filter(x => !x[1])).slice(0, r.i(2, 3)).map(x => [x[0], kwStep(r, 60, 800, 10)]);
-  const all = kwShuf(r, fix.concat(vr_)), F = kwSum(fix.map(x => x[1])), V = kwSum(vr_.map(x => x[1]));
-  return GEN_LQ('kelasJumlah', { N, ans: `Tetap: ${kwRM(F)}; tidak tetap: ${kwRM(V)}`, work: [`Tetap: ${fix.map(x => x[0]).join(', ')} → ${fix.map(x => kwN(x[1])).join(' + ')} = ${kwRM(F)}`, `Tidak tetap: ${vr_.map(x => x[0]).join(', ')} → ${vr_.map(x => kwN(x[1])).join(' + ')} = ${kwRM(V)}`] }, { fig: kwKad(`Perbelanjaan bulanan ${N}`, all.map(([a, b]) => [vcap(a), kwRM(b), 'pk']), 'pk') });
-};
-KW.pelan = r => {
-  let g, p, dk, tf, tv, L;
-  do { g = kwStep(r, 2500, 7000, 100); p = kwStep(r, 100, 800, 100); dk = r.p([100, 150, 200, 250, 300]); tf = kwStep(r, 800, 2500, 50); tv = kwStep(r, 600, 2200, 50); L = g + p - (g + p) / 10 - dk - tf - tv; } while (L === 0 || L < -600 || L > 1500);
-  const I = g + p, sv = I / 10, N = vnama(), lab = L > 0 ? 'Lebihan pendapatan' : 'Kurangan pendapatan';
-  const fig = kwKad(`Pelan kewangan ${N}`, [['Gaji bersih', kwRM(g), 'gr'], ['Pendapatan pasif', kwRM(p), 'gr'], ['—'], ['Simpanan tetap (10%)', '?', 'tr'], ['Dana kecemasan', kwRM(dk), 'tr'], ['Perbelanjaan tetap', kwRM(tf), 'pu'], ['Perbelanjaan tidak tetap', kwRM(tv), 'pk'], ['—'], ['Lebihan / kurangan', '?', 'am']], 'gr');
-  return GEN_LQ('pelan', { N, g, p, dk, tf, tv, ans: `${lab} ${kwRM(Math.abs(L))}`, work: [`Jumlah pendapatan = ${kwN(g)} + ${kwN(p)} = ${kwRM(I)}`, `Simpanan tetap = 10% × ${kwN(I)} = ${kwRM(sv)}`, `Baki = ${kwN(I)} − ${kwN(sv)} − ${kwN(dk)} = ${kwRM(I - sv - dk)}`, `${kwN(I - sv - dk)} − ${kwN(tf)} − ${kwN(tv)} = ${kwRM(L)}`, L > 0 ? 'Nilai positif: lebihan pendapatan.' : 'Nilai negatif: kurangan pendapatan (defisit).'] }, { fig });
-};
-KW.cariX = r => {
-  const p = kwPenyata(r), N = vnama(), all = p.fix.concat(p.vr), xi = r.i(0, all.length - 1), x = all[xi][0], xv = all[xi][1];
-  let CF = p.I - p.F - p.V;
-  if (CF <= 0) { p.inc[0][1] += Math.ceil((-CF + 100) / 100) * 100; p.I = kwSum(p.inc.map(v => v[1])); CF = p.I - p.F - p.V; }
-  const others = all.filter((_, i) => i !== xi), known = others.map(([a, b]) => `${a} ${kwRM(b)}`).join(', ');
-  const rows = p.inc.map(([a, b]) => [vcap(a), kwRM(b), 'gr']).concat([['—']]).concat(all.map(([a, b], i) => [vcap(a), i === xi ? '?' : kwRM(b), 'pk'])).concat([['—'], ['Aliran tunai', kwRM(CF), 'am']]);
-  return GEN_LQ('cariX', { N, I: p.I, known, x, CF, ans: kwRM(xv), work: [`Jumlah perbelanjaan = ${kwN(p.I)} − ${kwN(CF)} = ${kwRM(p.I - CF)}`, `Perbelanjaan lain = ${others.map(v => kwN(v[1])).join(' + ')} = ${kwRM(kwSum(others.map(v => v[1])))}`, `${vcap(x)} = ${kwN(p.I - CF)} − ${kwN(kwSum(others.map(v => v[1])))} = ${kwRM(xv)}`] }, { fig: kwKad(`Penyata bulanan ${N}`, rows, 'gr') });
-};
-KW.k112 = r => {
-  // (1) pelan penuh
-  let a; do {
-    const g = kwStep(r, 2500, 6000, 100), p = kwStep(r, 200, 800, 100), I = g + p, sv = I / 10, tf = kwStep(r, 800, 2200, 50), tv = kwStep(r, 600, 2000, 50), L = I - sv - tf - tv;
-    const T = r.p([1200, 1800, 2400, 3000, 3600, 6000]);
-    a = { N: vnama(), g, p, I, sv, tf, tv, L, neg: L < 0, T, mo: L > 0 ? Math.ceil(T / L - 1e-9) : 0 };
-  } while (a.L === 0 || a.L < -800 || (a.L > 0 && (a.T % a.L !== 0 || a.mo > 36 || a.mo < 2)));
-  // (2) dua bulan
-  let b; do { const I = kwStep(r, 2500, 6000, 100), E1 = I - kwStep(r, 100, 600, 50), d = kwStep(r, 150, 900, 50); b = { N: vnama(), I, E1, d }; } while (b.I - b.E1 - b.d === 0);
-  // (3) pelajar
-  let c; do {
-    const ws = kwStep(r, 100, 300, 10), up = kwStep(r, 100, 400, 10), mk = kwStep(r, 80, 250, 10), tb = kwStep(r, 20, 80, 10), hb = kwStep(r, 20, 120, 20);
-    c = { N: vnama(), ws, up, mk, tb, hb, I: ws + up, E: mk + tb + hb }; c.CF = c.I - c.E; c.sv = c.I / 10;
-  } while (c.CF <= 0 || c.I % 10 !== 0 || c.CF + c.hb / 2 - c.sv <= 0);
-  return GEN_LQ('k112', { a, b, c });
-};
+/* =================== 10.1.1 · sederhana =================== */
+KW.smartKurang = (r, i) => { const k = i == null ? r.i(0, 2) : i % 3, [b, h, m] = r.p(KWBL), N = r.p(KWNM), x = b.replace('sebuah ', '') + ' itu', penuh = `Saya ingin menyimpan ${kwRM(h)} dalam masa ${m} bulan untuk membeli ${b}.`;
+  const s = [`Saya ingin menyimpan ${kwRM(h)} dalam masa ${m} bulan.`, `Saya ingin menyimpan wang dalam masa ${m} bulan untuk membeli ${b}.`, `Saya ingin menyimpan ${kwRM(h)} untuk membeli ${b}.`][k], tambah = [`simpanan itu adalah untuk membeli ${b}`, `harga ${x} ialah ${kwRM(h)}`, `${x} hendak dibeli dalam masa ${m} bulan`][k], K = KWS['SMT'[k]];
+  return kwQ(kwJ(`${N} menulis matlamat kewangan yang berikut.<br>“${s}”`, 'Nyatakan satu komponen SMART yang belum dipenuhi oleh matlamat itu.', `Diberi bahawa ${tambah}. Tulis semula matlamat ${N} supaya komponen itu dipenuhi.`), kwA(K, `“${penuh}”`), [[`Tujuan simpanan tidak dinyatakan.`, 'Jumlah wang yang diperlukan tidak dinyatakan.', 'Tempoh masa tidak dinyatakan.'][k], `Maka, komponen yang belum dipenuhi ialah ${K}.`]); };
+const KWRL = [[3000, 10, 8, 'sebuah peti sejuk'], [2800, 10, 10, 'sebuah mesin basuh'], [3500, 8, 10, 'sebuah kerusi sofa'], [4000, 12, 10, 'sebuah komputer riba'], [2500, 10, 6, 'sebuah telefon bimbit'], [3600, 5, 10, 'sebuah basikal'], [3200, 10, 9, 'sebuah mesin pengering pakaian'], [4500, 10, 8, 'sebuah komputer riba']];
+KW.peratus = r => { const [g, p, m, b] = r.p(KWRL), s = g * p / 100, N = r.p(KWNM); return kwQ(kwJ(`Pendapatan ${N} ialah ${kwRM(g)} sebulan. Beliau ingin membeli ${b} yang berharga ${kwRM(s * m)} dalam masa ${m} bulan.`, 'Hitung simpanan bulanan yang diperlukan.', 'Berapakah peratus simpanan itu daripada pendapatan bulanannya?'), kwA(kwRM(s), `${p}%`), [`(a) Simpanan bulanan = ${fr(kwRM(s * m), m)} = ${kwRM(s)}`, `(b) Peratus = ${fr(kwRM(s), kwRM(g))} × 100% = ${p}%`]); };
+const KWCR = [
+  ['Cik Nadia', ['Cik Nadia bercadang untuk membeli sebuah motosikal yang berharga RM7 200 dalam masa 10 bulan.', 'Cik Nadia mendapati beliau mempunyai simpanan RM1 200 dan tiada hutang.', 'Cik Nadia memperuntukkan simpanan RM600 sebulan dan menghadkan perbelanjaan hiburannya.', 'Cik Nadia menyimpan RM600 pada setiap awal bulan dan mencatat perbelanjaannya.', 'Cik Nadia menambah simpanannya kepada RM700 sebulan selepas menerima kenaikan gaji.']],
+  ['Encik Tan', ['Encik Tan ingin menyimpan RM3 000 dalam masa 10 bulan untuk membaiki bumbung rumah.', 'Encik Tan menyenaraikan simpanan, pinjaman kereta dan bil yang belum dijelaskan.', 'Encik Tan membahagikan pendapatannya kepada simpanan, perbelanjaan tetap dan perbelanjaan tidak tetap.', 'Encik Tan membayar ansuran kereta dan berbelanja mengikut peruntukan yang dibuat.', 'Encik Tan menyemak simpanannya selepas lima bulan dan mengurangkan belanja makan di luar.']],
+  ['Puan Kavitha', ['Puan Kavitha ingin mengumpul RM60 000 dalam masa 10 tahun untuk pendidikan anaknya.', 'Puan Kavitha mengira nilai aset dan liabiliti keluarganya.', 'Puan Kavitha menyediakan jadual pendapatan dan perbelanjaan yang mengandungi simpanan RM500 sebulan.', 'Puan Kavitha memasukkan RM500 ke dalam akaun simpanan pada setiap bulan.', 'Puan Kavitha meneliti jumlah simpanan pada akhir setiap tahun dan mengubah pelannya apabila perlu.']]];
+KW.susun = (r, i) => { const [N, C] = i == null ? r.p(KWCR) : KWCR[i % 3], P = kwPilih(r, [0, 1, 2, 3, 4], 5), H = 'PQRST', u = [0, 1, 2, 3, 4].map(n => H[P.indexOf(n)]); return kwQ(kwJ(`Jadual menunjukkan lima tindakan ${N} dalam menguruskan kewangannya.<br>Susun tindakan itu mengikut urutan proses pengurusan kewangan.`), u.map(x => `<i>${x}</i>`).join(', '), KWLK.map((t, j) => `${t}: <i>${u[j]}</i>`), kwTbl(['', 'Tindakan'], P.map((n, j) => [`<i>${H[j]}</i>`, kwG4(C[n])]), true)); };
+const KWAL = [[1500, 8000, 6000, 3200, 1800], [2000, 12000, 5000, 9500, 2500], [1200, 5000, 3000, 11000, 1700], [3000, 15000, 10000, 16000, 2400], [800, 4500, 2000, 8600, 1200], [2500, 9000, 7500, 12000, 1000]];
+KW.beza = r => { const [a, b, c, d, e] = r.p(KWAL), A = a + b + c, L = d + e, N = r.p(KWNM); return kwQ(kwJ(`Jadual menunjukkan aset dan liabiliti ${N}.`, 'Hitung jumlah aset dan jumlah liabiliti.', `Adakah jumlah aset ${N} melebihi jumlah liabilitinya? Nyatakan bezanya.`), kwA(`Aset: ${kwRM(A)}, liabiliti: ${kwRM(L)}`, `${A > L ? 'Ya' : 'Tidak'}. Bezanya ialah ${kwRM(Math.abs(A - L))}.`), [`Aset ialah wang tunai, simpanan tetap dan amanah saham.`, `Jumlah aset = ${kwTambah([a, b, c])} = ${kwRM(A)}`, `Jumlah liabiliti = ${kwTambah([d, e])} = ${kwRM(L)}`, `Beza = ${kwRM(Math.max(A, L))} − ${kwRM(Math.min(A, L))} = ${kwRM(Math.abs(A - L))}`], kwTbl(['Perkara', 'Nilai (RM)'], kwSen(kwPilih(r, [['Wang tunai', a], ['Simpanan tetap', b], ['Amanah saham', c], ['Baki pinjaman kereta', d], ['Hutang kad kredit', e]], 5)))); };
+const KWDK = [[1500, 3000, 300], [1800, 4800, 400], [2000, 7500, 300], [1600, 3600, 250], [2200, 5700, 500], [1400, 2400, 300], [2500, 9000, 400]];
+KW.dana = r => { const [b, a, s] = r.p(KWDK), T = 6 * b, N = r.p(KWNM); return kwQ(kwJ(`${N} membelanjakan ${kwRM(b)} sebulan untuk keperluan asas. Beliau ingin menyediakan simpanan yang mencukupi untuk keperluan asas selama enam bulan. Kini, beliau mempunyai simpanan ${kwRM(a)}.`, 'Berapakah jumlah simpanan yang diperlukan?', `Jika beliau menyimpan ${kwRM(s)} sebulan, selepas berapa bulankah jumlah itu dapat dikumpulkan?`), kwA(kwRM(T), `${(T - a) / s} bulan`), [`(a) Jumlah simpanan = ${kwRM(b)} × 6 = ${kwRM(T)}`, `(b) Wang yang belum mencukupi = ${kwRM(T)} − ${kwRM(a)} = ${kwRM(T - a)}`, `Bilangan bulan = ${fr(kwRM(T - a), kwRM(s))} = ${(T - a) / s}`]); };
+KW.bs1 = kwBS([
+  ['“Saya ingin menjadi kaya suatu hari nanti” ialah matlamat kewangan yang berkonsep SMART.', 0, 'Jumlah wang dan tempoh masa tidak dinyatakan, malah matlamat itu tidak khusus.'],
+  ['Pelan kewangan tidak perlu diubah selepas dilaksanakan.', 0, 'Pelan kewangan perlu dikaji semula apabila pendapatan atau perbelanjaan berubah.'],
+  ['Kedudukan kewangan perlu dinilai sebelum pelan kewangan diwujudkan.', 1, 'Seseorang perlu mengetahui aset, liabiliti dan bayaran yang belum dijelaskan sebelum membuat pelan.'],
+  ['Pinjaman kereta ialah satu aset.', 0, 'Pinjaman kereta ialah hutang yang perlu dibayar, jadi pinjaman itu ialah liabiliti.'],
+  ['Wang untuk membeli makanan perlu diperuntukkan sebelum wang untuk menonton wayang.', 1, 'Makanan ialah keperluan manakala menonton wayang ialah kehendak.'],
+  ['Simpanan untuk persaraan ialah contoh matlamat kewangan jangka pendek.', 0, 'Simpanan untuk persaraan mengambil masa lebih daripada lima tahun, jadi matlamat itu ialah matlamat jangka panjang.']]);
+KW.sebab1 = kwSebab([
+  ['Berikan dua perbezaan antara matlamat kewangan jangka pendek dengan matlamat kewangan jangka panjang.', 'Matlamat jangka pendek hendak dicapai dalam masa kurang daripada setahun dan tidak melibatkan jumlah wang yang besar.<br>Matlamat jangka panjang mengambil masa lebih daripada lima tahun dan melibatkan jumlah wang yang besar.', ['Bandingkan tempoh masa dan jumlah wang yang diperlukan.']],
+  ['Mengapakah matlamat kewangan perlu ditetapkan sebelum pelan kewangan dibuat?', 'Contoh jawapan: Matlamat itu menentukan jumlah simpanan bulanan yang diperlukan dan membantu seseorang mengawal perbelanjaannya.', ['Simpanan bulanan bergantung pada jumlah wang dan tempoh masa bagi sesuatu matlamat.']],
+  ['Berikan dua kelebihan mengkaji semula dan menyemak kemajuan pelan kewangan.', 'Contoh jawapan: Aliran tunai dapat dipastikan sentiasa positif. Pelan dapat diubah jika matlamat yang ditetapkan tidak realistik.', ['Pendapatan dan perbelanjaan seseorang boleh berubah dari semasa ke semasa.']],
+  ['Mengapakah sebilangan golongan muda menghadapi masalah hutang yang serius? Berikan dua sebab.', 'Contoh jawapan: Mereka berbelanja melebihi pendapatan. Mereka juga gagal menjelaskan ansuran kereta, pinjaman atau hutang kad kredit.', ['Perbelanjaan mengikut kehendak boleh menyebabkan seseorang berbelanja lebih daripada pendapatan.']],
+  ['Selepas menerima gaji, Encik Kelvin membeli kasut berjenama dahulu. Kemudian, beliau tidak mempunyai wang yang cukup untuk membayar sewa rumah.<br>Apakah kesilapan Encik Kelvin? Apakah yang sepatutnya dilakukan?', 'Encik Kelvin mengutamakan kehendak daripada keperluan. Beliau sepatutnya membayar sewa rumah dahulu.', ['Sewa rumah ialah keperluan dan perbelanjaan tetap.', 'Kasut berjenama ialah kehendak.']]]);
 
-/* ---------- 10.1.3 ---------- */
-KW.simpBulan = r => {
-  const m = r.p([4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24]), s = kwStep(r, 50, 600, 10), goal = s * m, item = kwItemFor(r, goal), N = vnama();
-  return GEN_LQ('simpBulan', { N, goal, item, m, ans: kwRM(s), work: ['Simpanan bulanan = nilai matlamat ÷ bilangan bulan', `= ${kwN(goal)} ÷ ${m} = ${kwRM(s)}`] });
-};
-KW.simpTahun = r => {
-  const y = r.p([2, 3, 4, 5, 6, 8, 10]), s = kwStep(r, 100, 800, 25), goal = s * 12 * y, item = kwItemFor(r, goal), N = vnama();
-  return GEN_LQ('simpTahun', { N, goal, item, y, ans: kwRM(s), work: [`Tempoh = ${y} × 12 = ${y * 12} bulan`, `Simpanan bulanan = ${kwN(goal)} ÷ ${y * 12} = ${kwRM(s)}`] });
-};
-KW.tempoh = r => {
-  const s = kwStep(r, 50, 500, 25), m = r.i(3, 30), goal = s * m, item = kwItemFor(r, goal), N = vnama();
-  return GEN_LQ('tempoh', { N, goal, s, item, ans: `${m} bulan`, work: ['Tempoh = nilai matlamat ÷ simpanan bulanan', `= ${kwN(goal)} ÷ ${kwN(s)} = ${m} bulan`] });
-};
-KW.bolehMudah = (r, k) => {
-  const ok = k == null ? r.f() < .5 : k % 2 === 0, L = kwStep(r, 150, 1200, 50);
-  let need; do { need = ok ? kwStep(r, 50, L, 10) : kwStep(r, L + 10, L + 400, 10); } while (need <= 0);
-  const N = vnama();
-  return GEN_LQ('bolehMudah', { N, need, L, ans: ok ? 'Boleh dilaksanakan' : 'Tidak boleh dilaksanakan', work: [`Simpanan perlu = ${kwRM(need)}; lebihan = ${kwRM(L)}`, ok ? `${kwRM(need)} ≤ ${kwRM(L)}, maka pelan boleh dilaksanakan.` : `${kwRM(need)} > ${kwRM(L)}, maka pelan tidak boleh dilaksanakan (kurang ${kwRM(need - L)} sebulan).`] });
-};
-KW.tempohAtas = r => {
-  let s, goal; do { s = kwStep(r, 120, 600, 20); goal = kwStep(r, 1000, 9000, 100); } while (goal % s === 0 || goal / s > 40 || goal / s < 3);
-  const m = Math.ceil(goal / s), lo = m - 1, item = kwItemFor(r, goal), N = vnama();
-  return GEN_LQ('tempohAtas', { N, goal, s, item, lo, ans: `${m} bulan`, work: [`Tempoh = ${kwN(goal)} ÷ ${kwN(s)} = ${kwD2(goal / s)} bulan`, `Selepas ${lo} bulan: ${kwRM(s * lo)} (belum cukup); selepas ${m} bulan: ${kwRM(s * m)} ✓`, `Bundarkan ke atas: ${m} bulan`] });
-};
-KW.nilai = (r, k) => {
-  const ok = k == null ? r.f() < .5 : k % 2 === 0, y = r.p([1, 2, 3, 4, 5]), need = kwStep(r, 100, 800, 25), goal = need * 12 * y;
-  let L; do { L = ok ? kwStep(r, need, need + 400, 50) : kwStep(r, Math.max(50, need - 300), need - 25, 25); } while (L <= 0 || (ok ? L < need : L >= need));
-  const item = kwItemFor(r, goal), N = vnama();
-  return GEN_LQ('nilai', { N, goal, item, y, L, ans: ok ? `Boleh dilaksanakan; simpanan perlu ${kwRM(need)} ≤ lebihan ${kwRM(L)}` : `Tidak boleh dilaksanakan; kurang ${kwRM(need - L)} sebulan`, work: [`Tempoh = ${y} × 12 = ${y * 12} bulan`, `Simpanan perlu = ${kwN(goal)} ÷ ${y * 12} = ${kwRM(need)}`, ok ? `${kwRM(need)} ≤ ${kwRM(L)} → boleh dilaksanakan.` : `${kwRM(need)} > ${kwRM(L)} → tidak boleh; kekurangan = ${kwN(need)} − ${kwN(L)} = ${kwRM(need - L)} sebulan.`] });
-};
-KW.ubahTempoh = r => {
-  let goal, m, L; do { L = kwStep(r, 150, 700, 50); m = r.p([6, 8, 10, 12, 15, 18, 24]); goal = kwStep(r, 1200, 12000, 100); } while (goal / m <= L || goal / L > 48 || goal % m !== 0);
-  const mo = Math.ceil(goal / L - 1e-9), N = vnama();
-  return GEN_LQ('ubahTempoh', { N, goal, m, L, ans: `${mo} bulan`, work: [`Simpanan perlu dalam ${m} bulan = ${kwN(goal)} ÷ ${m} = ${kwRM(goal / m)} > ${kwRM(L)}`, `Tempoh baharu = ${kwN(goal)} ÷ ${kwN(L)} = ${kwD2(goal / L)} bulan`].concat(goal % L ? [`Bundarkan ke atas: ${mo} bulan`] : []) });
-};
-KW.kurangBelanja = r => {
-  let goal, m, L; do { m = r.p([6, 8, 10, 12, 15, 18, 24]); const need = kwStep(r, 150, 900, 10); goal = need * m; L = kwStep(r, 100, need - 10, 10); } while (goal / m - L < 20);
-  const need = goal / m, N = vnama();
-  return GEN_LQ('kurangBelanja', { N, goal, m, L, ans: kwRM(need - L), work: [`Simpanan perlu = ${kwN(goal)} ÷ ${m} = ${kwRM(need)}`, `Kekurangan = ${kwN(need)} − ${kwN(L)} = ${kwRM(need - L)} sebulan`, 'Perbelanjaan perlu dikurangkan (atau pendapatan ditambah) sebanyak nilai ini.'] });
-};
-KW.k113 = r => {
-  let a; do {
-    const I = kwStep(r, 2500, 6000, 100), tf = kwStep(r, 700, 2000, 50), tv = kwStep(r, 600, 2000, 50), L = I - tf - tv, y = r.p([1, 2, 3]), need = kwStep(r, 100, 700, 25);
-    a = { N: vnama(), I, tf, tv, L, y, need, goal: need * 12 * y }; a.item = kwItemFor(r, a.goal);
-    a.ok = a.need <= a.L; a.mo = a.L > 0 ? Math.ceil(a.goal / a.L - 1e-9) : 0;
-  } while (a.L <= 50 || a.L === a.need || (!a.ok && a.mo > 60));
-  let b; do { const L = kwStep(r, 200, 800, 50), x = kwStep(r, 50, 300, 50), m1 = r.i(8, 30); b = { N: vnama(), L, x, m1, goal: L * m1 }; b.m2 = b.goal / (L + x); } while (!Number.isInteger(b.m2) || b.m1 === b.m2);
-  let c; do { const m = r.p([6, 8, 10, 12]), need = kwStep(r, 100, 600, 10), S0 = kwStep(r, 200, 3000, 100), L = kwStep(r, 100, 700, 50); c = { N: vnama(), m, need, S0, goal: S0 + need * m, L }; c.item = kwItemFor(r, c.goal); c.ok = c.need <= c.L; } while (c.need === c.L);
-  return GEN_LQ('k113', { a, b, c });
-};
+/* =================== 10.1.1 · sukar =================== */
+const KWK1 = [
+  r => { const [g1, s1, m1, b1, b2, h2, s2, m2, b3] = r.p([[3000, 300, 8, 'peti sejuk', 'komputer riba', 3600, 300, 10, 'rumah teres'], [2500, 250, 6, 'mesin basuh', 'motosikal', 6000, 500, 10, 'kereta'], [3500, 350, 10, 'komputer riba', 'kerusi sofa', 2400, 250, 8, 'rumah pangsa'], [2500, 200, 9, 'telefon bimbit', 'peti sejuk', 2500, 300, 7, 'kereta']]), [A, B, C] = kwPilih(r, KWNM, 3);
+    const L = kwPilih(r, [`${A} berpendapatan ${kwRM(g1)} sebulan. Beliau ingin membeli sebuah ${b1} yang berharga ${kwRM(s1 * m1)} dengan menyimpan ${kwRM(s1)} sebulan selama ${m1} bulan.`, `${B} ingin membeli sebuah ${b2} yang berharga ${kwRM(h2)} dalam masa ${m2} bulan. Beliau menyimpan ${kwRM(s2)} sebulan untuk tujuan itu.`, `${C} ingin membeli sebuah ${b3} apabila wangnya sudah mencukupi.`], 3);
+    return { q: kwJ(`Antara tiga individu yang berikut, siapakah yang mematuhi konsep SMART? Berikan justifikasi anda.<br>• ${L.join('<br>• ')}`), ans: `${A}. Matlamatnya khusus, boleh diukur (${kwRM(s1 * m1)}), boleh dicapai, realistik (simpanan hanya ${kwD(kwR2(s1 / g1 * 100))}% daripada pendapatan) dan mempunyai tempoh masa (${m1} bulan).`, work: [`${A}: ${kwRM(s1)} × ${m1} = ${kwRM(s1 * m1)}, iaitu cukup untuk membeli ${b1}.`, `Peratus simpanan = ${fr(kwRM(s1), kwRM(g1))} × 100% = ${kwD(kwR2(s1 / g1 * 100))}%`, `${B}: ${kwRM(s2)} × ${m2} = ${kwRM(s2 * m2)}, iaitu kurang daripada ${kwRM(h2)}. Matlamat itu tidak dapat dicapai dalam tempoh yang ditetapkan.`, `${C}: jumlah wang dan tempoh masa tidak dinyatakan.`] }; },
+  r => { const [g, b, h, m, T, y] = r.p([[4000, 'sebuah komputer riba', 3000, 10, 36000, 10], [4500, 'sebuah kerusi sofa', 2400, 8, 28800, 8], [5000, 'sebuah peti sejuk', 2800, 8, 48000, 10], [3800, 'sebuah mesin basuh', 1500, 6, 18000, 6]]), s = h / m, t = T / 12 / y, N = r.p(KWNK); return { q: kwJ(`Pendapatan ${N} ialah ${kwRM(g)} sebulan. Beliau mempunyai dua matlamat kewangan, iaitu membeli ${b} yang berharga ${kwRM(h)} dalam masa ${m} bulan dan mengumpul ${kwRM(T)} dalam masa ${y} tahun untuk pendidikan anaknya.`, 'Tentukan jenis setiap matlamat itu berdasarkan tempoh masanya.', 'Hitung simpanan bulanan yang diperlukan bagi setiap matlamat.', `Berapakah baki pendapatan ${N} setiap bulan jika beliau menyimpan untuk kedua-dua matlamat itu serentak?`), ans: kwA(`Membeli ${b}: jangka pendek<br>Pendidikan anak: jangka panjang`, `${kwRM(s)} dan ${kwRM(t)}`, kwRM(g - s - t)), work: [`(a) ${m} bulan adalah kurang daripada setahun, manakala ${y} tahun adalah lebih daripada lima tahun.`, `(b) ${fr(kwRM(h), m)} = ${kwRM(s)}`, `${fr(kwRM(T), `${y} × 12`)} = ${kwRM(t)}`, `(c) ${kwRM(g)} − ${kwRM(s)} − ${kwRM(t)} = ${kwRM(g - s - t)}`] }; },
+  r => { const [g, b, h, m] = r.p([[2800, 'sebuah komputer riba', 4200, 5], [3000, 'sebuah kamera', 3600, 4], [2500, 'sebuah peti sejuk', 2500, 4], [3200, 'sebuah basikal lumba', 4800, 6], [3600, 'set perabot ruang tamu', 5400, 6]]), s = h / m, k = g / 10, t = h / k, N = r.p(KWNM); return { q: kwJ(`${N} berpendapatan ${kwRM(g)} sebulan. Beliau ingin membeli ${b} yang berharga ${kwRM(h)} dalam masa ${m} bulan. Selepas menilai kedudukan kewangannya, beliau hanya mampu menyimpan 10% daripada pendapatannya setiap bulan.`, `Adakah matlamat ${N} realistik? Tunjukkan pengiraan anda.`, 'Tulis semula matlamat itu berpandukan konsep SMART.'), ans: kwA(`Tidak. Simpanan yang diperlukan ialah ${kwRM(s)} sebulan, tetapi beliau hanya mampu menyimpan ${kwRM(k)} sebulan.`, `“Saya ingin membeli ${b} yang berharga ${kwRM(h)} dalam masa ${t} bulan dengan menyimpan ${kwRM(k)} sebulan.”`), work: [`(a) Simpanan bulanan yang diperlukan = ${fr(kwRM(h), m)} = ${kwRM(s)}`, `Simpanan yang mampu dibuat = ${fr(10, 100)} × ${kwRM(g)} = ${kwRM(k)}`, `${kwRM(s)} > ${kwRM(k)}, maka matlamat itu tidak realistik.`, `(b) Tempoh baharu = ${fr(kwRM(h), kwRM(k))} = ${t} bulan`] }; },
+  r => { const [w, b, h, m, x] = r.p([[12, 9, 180, 3, 'sepasang kasut sukan'], [15, 11, 240, 3, 'sebuah raket badminton'], [10, 8, 150, 3, 'sebuah kalkulator saintifik dan beg sekolah'], [14, 10, 360, 4, 'sebuah gitar'], [12, 10, 200, 4, 'sebuah papan catur elektronik']]), a = (w - b) * 20, s = h / m, N = r.p(KWMD), ok = a >= s; return { q: kwJ(`${N} menerima wang saku ${kwRM(w)} sehari dan membelanjakan ${kwRM(b)} sehari di sekolah. Baki wang saku itu disimpan untuk membeli ${x} yang berharga ${kwRM(h)} dalam masa ${m} bulan. Andaikan terdapat 20 hari persekolahan dalam sebulan.`, `Hitung simpanan ${N} dalam sebulan.`, 'Bolehkah matlamat itu dicapai dalam tempoh yang ditetapkan? Berikan sebab untuk jawapan anda.', 'Berapakah simpanan minimum sehari yang diperlukan untuk mencapai matlamat itu?'), ans: kwA(kwRM(a), ok ? `Ya. Jumlah simpanan selepas ${m} bulan ialah ${kwRM(a * m)}.` : `Tidak. Jumlah simpanan selepas ${m} bulan hanya ${kwRM(a * m)}.`, kwRM(s / 20)), work: [`(a) Simpanan sebulan = (${kwRM(w)} − ${kwRM(b)}) × 20 = ${kwRM(a)}`, `(b) ${kwRM(a)} × ${m} = ${kwRM(a * m)}`, `${kwRM(a * m)} ${a * m === h ? '=' : a * m > h ? '>' : '<'} ${kwRM(h)}`, `(c) Simpanan sebulan yang diperlukan = ${fr(kwRM(h), m)} = ${kwRM(s)}`, `Simpanan sehari = ${kwRM(s)} ÷ 20 = ${kwRM(s / 20)}`] }; },
+  r => { const [t, s, l, h, k, b, q] = r.p([[1000, 6500, 9000, 12000, 1500, 1900, 300], [800, 4000, 6000, 7500, 1300, 1600, 400], [1500, 7500, 12000, 15000, 2000, 2200, 350], [1200, 6000, 5000, 10500, 1700, 1700, 250]]), A = t + s + l, L = h + k, T = 6 * b, N = r.p(KWNM); return { q: kwJ(`Jadual menunjukkan kedudukan kewangan ${N}. Perbelanjaannya untuk keperluan asas ialah ${kwRM(b)} sebulan.`, 'Hitung beza antara jumlah aset dengan jumlah liabiliti.', `Wang tunai dan akaun simpanan boleh digunakan semasa kecemasan. Adakah wang itu mencukupi untuk keperluan asas selama enam bulan?`, `Jika ${N} menambah simpanannya sebanyak ${kwRM(q)} sebulan, berapakah bilangan bulan minimum supaya wang itu mencukupi untuk enam bulan?`), ans: kwA(kwRM(Math.abs(A - L)), `Tidak. Wang itu tidak mencukupi sebanyak ${kwRM(T - t - s)}.`, `${Math.ceil((T - t - s) / q)} bulan`), work: [`(a) Jumlah aset = ${kwTambah([t, s, l])} = ${kwRM(A)}`, `Jumlah liabiliti = ${kwTambah([h, k])} = ${kwRM(L)}`, `Beza = ${kwRM(A)} − ${kwRM(L)} = ${kwRM(A - L)}`, `(b) Keperluan asas selama enam bulan = ${kwRM(b)} × 6 = ${kwRM(T)}`, `Wang tunai dan simpanan = ${kwRM(t + s)}; kekurangan = ${kwRM(T - t - s)}`, `(c) ${fr(kwRM(T - t - s), kwRM(q))} = ${kwD((T - t - s) / q)}${(T - t - s) % q ? `. Maka, sekurang-kurangnya ${Math.ceil((T - t - s) / q)} bulan diperlukan.` : ''}`], fig: kwTbl(['Aset', 'RM', 'Liabiliti', 'RM'], [['Wang tunai', kwN(t), 'Baki pinjaman kereta', kwN(h)], ['Akaun simpanan', kwN(s), 'Hutang kad kredit', kwN(k)], ['Amanah saham', kwN(l), '', '']]) }; },
+  r => { const [g, b, h, m, T] = r.p([[4000, 'telefon bimbit', 1800, 9, 28800], [5000, 'komputer riba', 3000, 10, 32400], [6000, 'peti sejuk', 3600, 9, 36000], [4400, 'mesin basuh', 1600, 8, 28800]]), s = h / m, t = T / 72, N = r.p(KWNK); return { q: kwJ(`${N} berpendapatan ${kwRM(g)} sebulan. Beliau meminta anda mencadangkan satu matlamat kewangan jangka pendek dan satu matlamat kewangan jangka panjang. Jumlah simpanan bagi kedua-dua matlamat itu tidak boleh melebihi 15% daripada pendapatan bulanannya.<br>Tulis dua matlamat yang sesuai berpandukan konsep SMART. Tunjukkan pengiraan anda.`), ans: `Contoh jawapan:<br>Jangka pendek: membeli sebuah ${b} yang berharga ${kwRM(h)} dalam masa ${m} bulan dengan menyimpan ${kwRM(s)} sebulan.<br>Jangka panjang: mengumpul ${kwRM(T)} untuk pendidikan anak dalam masa 6 tahun dengan menyimpan ${kwRM(t)} sebulan.`, work: [`Simpanan maksimum = ${fr(15, 100)} × ${kwRM(g)} = ${kwRM(g * 0.15)}`, `Jangka pendek: ${fr(kwRM(h), m)} = ${kwRM(s)}`, `Jangka panjang: ${fr(kwRM(T), '6 × 12')} = ${kwRM(t)}`, `Jumlah simpanan = ${kwRM(s)} + ${kwRM(t)} = ${kwRM(s + t)}, iaitu tidak melebihi ${kwRM(g * 0.15)}.`] }; }
+];
+KW.k1a = kwDari([KWK1[0], KWK1[2]]);
+KW.k1b = kwDari([KWK1[1], KWK1[4]]);
+KW.k1c = kwDari([KWK1[3], KWK1[5]]);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 10.1.2 PELAN · data perbelanjaan =================== */
+const KWF = [['Ansuran kereta', 450, 800, 50], ['Premium insurans', 150, 350, 50], ['Sewa rumah', 700, 1200, 50], ['Bayaran pinjaman pendidikan', 100, 250, 50]];
+const KWV = [['Makanan', 500, 900, 50], ['Belanja petrol', 180, 400, 20], ['Bil utiliti', 120, 260, 10], ['Bil telefon', 60, 140, 10], ['Bayaran tol', 60, 150, 10], ['Hiburan', 80, 200, 20], ['Pemberian kepada ibu bapa', 200, 400, 50], ['Pakaian', 80, 200, 20]];
+const kwAmb = (r, L, n) => kwPilih(r, L, n).map(([t, a, b, s]) => [t, kwL(r, a, b, s)]);
+const kwNilai = L => L.map(x => x[1]);
+// perbelanjaan seorang pekerja: mesti ada tempat tinggal atau kereta, dan makanan; jumlahnya munasabah untuk gaji sekitar RM2 800 – RM4 500
+const kwBel = (r, nf, nv) => { let F, V; do { F = kwAmb(r, KWF, nf); V = kwPilih(r, kwAmb(r, [KWV[0]], 1).concat(kwAmb(r, KWV.slice(1), nv - 1)), nv); } while (kwJum(kwNilai(F.concat(V))) < 2300); return [F, V]; };
+const KWPAS = [['Sewa rumah yang diterima', 500, 900, 50], ['Dividen amanah saham', 80, 200, 20], ['Faedah simpanan tetap', 60, 150, 10], ['Sewa kedai yang diterima', 800, 1500, 100]];
+const KWAKF = [['Komisen jualan', 200, 600, 50], ['Elaun', 150, 400, 50], ['Upah mengajar tuisyen', 300, 800, 50], ['Upah kerja lebih masa', 200, 500, 50]];
+const kwPelanTbl = (N, B) => kwTbl([N ? `Pelan kewangan bulanan ${N}` : 'Pelan kewangan bulanan', 'RM'], B.map(([a, b, t]) => { const v = typeof b === 'number' ? kwN(b) : b; return t ? [`<b style="color:var(--tr)">${a}</b>`, `<b style="color:var(--tr)">${v}</b>`] : [a, v]; }));
+
+/* =================== 10.1.2 · mudah =================== */
+KW.jenisPend = r => kwKelas(r, 'Nyatakan sama ada setiap pendapatan yang berikut ialah pendapatan aktif atau pendapatan pasif.', ['Gaji seorang jururawat', 'Komisen seorang ejen insurans', 'Elaun kerja luar kawasan', 'Upah menjahit baju kurung', 'Upah mengajar tuisyen'], ['Sewa yang diterima daripada penyewa rumah', 'Dividen daripada amanah saham', 'Faedah simpanan tetap di bank', 'Sewa yang diterima daripada penyewa kedai'], 'Pendapatan aktif', 'Pendapatan pasif', ['Pendapatan aktif ialah gaji, elaun, komisen dan upah.', 'Pendapatan pasif ialah sewa yang diterima, faedah dan dividen.'], 3);
+KW.jenisBel = r => kwKelas(r, 'Nyatakan sama ada setiap perbelanjaan yang berikut ialah perbelanjaan tetap atau perbelanjaan tidak tetap.', ['Sewa rumah', 'Ansuran kereta', 'Premium insurans', 'Ansuran pinjaman rumah'], ['Belanja petrol', 'Barangan dapur', 'Bil elektrik', 'Bil air', 'Perbelanjaan melancong'], 'Perbelanjaan tetap', 'Perbelanjaan tidak tetap', ['Perbelanjaan tetap mesti dibayar setiap bulan, seperti sewa rumah, insurans dan ansuran.', 'Perbelanjaan tidak tetap berubah setiap bulan mengikut corak perbelanjaan.']);
+KW.jumPend = r => { const g = kwL(r, 2800, 5000, 100), [[a, x]] = kwAmb(r, KWAKF, 1), [[b, y]] = kwAmb(r, KWPAS, 1), N = r.p(KWNM); return kwQ(kwJ(`Jadual menunjukkan pendapatan bulanan ${N}. Hitung`, 'pendapatan aktif,', 'jumlah pendapatan bulanan.'), kwA(kwRM(g + x), kwRM(g + x + y)), [`(a) Pendapatan aktif = ${kwTambah([g, x])} = ${kwRM(g + x)}`, `(b) Pendapatan pasif = ${kwRM(y)}`, `Jumlah pendapatan = ${kwTambah([g + x, y])} = ${kwRM(g + x + y)}`], kwTbl(['Sumber pendapatan', 'RM'], kwSen(kwPilih(r, [['Gaji bersih', g], [a, x], [b, y]], 3)))); };
+KW.baki = (r, i) => { const g = kwL(r, 2800, 5500, 100), p = kwL(r, 200, 900, 100), N = r.p(KWNM), I = g + p; if (i == null ? r.i(0, 1) : i % 2) { const d = r.p([100, 150, 200]); return kwQ(`Jumlah pendapatan ${N} ialah ${kwRM(I)} sebulan. Beliau menyimpan 10% daripada pendapatannya sebagai simpanan tetap dan ${kwRM(d)} untuk dana kecemasan.<br>Hitung baki pendapatan ${N}.`, kwRM(I * 0.9 - d), [`Simpanan tetap = ${fr(10, 100)} × ${kwRM(I)} = ${kwRM(I / 10)}`, `Baki pendapatan = ${kwRM(I)} − ${kwRM(I / 10)} − ${kwRM(d)}`, `= ${kwRM(I * 0.9 - d)}`]); }
+  const s = kwL(r, 300, 600, 50); return kwQ(`${N} menerima pendapatan aktif ${kwRM(g)} dan pendapatan pasif ${kwRM(p)} sebulan. Beliau menyimpan ${kwRM(s)} setiap bulan.<br>Hitung baki pendapatan ${N}.`, kwRM(I - s), ['Baki pendapatan = Jumlah pendapatan bulanan − Simpanan bulanan', `= (${kwRM(g)} + ${kwRM(p)}) − ${kwRM(s)}`, `= ${kwRM(I - s)}`]); };
+KW.aliran = (r, i) => { const n = i == null ? r.i(0, 2) === 0 : i % 3 === 1, g = kwL(r, 2600, 5000, 100), E = g + (n ? 1 : -1) * kwL(r, 150, 700, 50), f = Math.round(E * r.i(45, 60) / 100 / 50) * 50, v = E - f, N = r.p(KWNM), CF = g - E; return kwQ(`Baki pendapatan ${N} selepas menolak simpanan ialah ${kwRM(g)} sebulan. Perbelanjaan tetapnya ialah ${kwRM(f)} dan perbelanjaan tidak tetapnya ialah ${kwRM(v)} sebulan.<br>Hitung aliran tunai bulanan ${N}. Nyatakan sama ada aliran tunai itu positif atau negatif.`, kwHasil(CF), ['Aliran tunai = Baki pendapatan − Jumlah perbelanjaan', `= ${kwRM(g)} − (${kwRM(f)} + ${kwRM(v)})`, `= ${kwRM(g)} − ${kwRM(E)}`, `= ${kwHasil(CF)}`]); };
+KW.isi2 = kwIsi([
+  ['Pendapatan yang diterima daripada gaji, elaun dan komisen dinamakan pendapatan ______.', 'aktif', 'Pendapatan pasif pula ialah sewa yang diterima, faedah dan dividen.'],
+  ['Sewa yang diterima, faedah dan dividen ialah contoh pendapatan ______.', 'pasif', 'Pendapatan aktif pula ialah gaji, elaun dan komisen.'],
+  ['Aliran tunai ______ wujud apabila jumlah perbelanjaan melebihi baki pendapatan.', 'negatif', 'Keadaan ini juga dinamakan defisit.'],
+  ['Jumlah pendapatan bulanan ditolak dengan simpanan bulanan memberikan ______.', 'baki pendapatan', 'Baki pendapatan = Jumlah pendapatan bulanan − Simpanan bulanan'],
+  ['Pelan kewangan yang cekap mendahulukan ______ sekurang-kurangnya 10% daripada pendapatan bulanan sebelum berbelanja.', 'simpanan', 'Simpanan ditolak sebelum perbelanjaan tetap dan perbelanjaan tidak tetap.'],
+  ['Gaji yang diterima oleh seorang pekerja ialah aliran tunai ______.', 'masuk', 'Pendapatan ialah aliran tunai masuk manakala perbelanjaan ialah aliran tunai keluar.'],
+  ['Bil elektrik dan belanja petrol ialah contoh perbelanjaan ______.', 'tidak tetap', 'Jumlahnya berubah setiap bulan.'],
+  ['Ansuran kereta dan premium insurans ialah contoh perbelanjaan ______.', 'tetap', 'Perbelanjaan ini mesti dibayar setiap bulan.']]);
+KW.laksana = r => { const L = kwPilih(r, [['Bil elektrik', 120, 200, 10, [30, 40, 50]], ['Makanan', 600, 900, 50, [80, 120, 150]], ['Belanja petrol', 240, 380, 20, [20, 40, 60]], ['Hiburan', 80, 160, 20, [40, 60, 80]]], 3), k = r.i(0, 2), D = L.map(x => kwL(r, x[1], x[2], x[3])), S = L.map((x, i) => i === k ? D[i] - r.p([0, 10, 20]) : D[i] + r.p(x[4])), N = r.p(KWNM), lebih = L.map((x, i) => [x[0], S[i] - D[i], i]).filter(x => x[1] > 0); return kwQ(kwJ(`Jadual menunjukkan perbelanjaan ${N} yang dirancang dan perbelanjaan sebenar dalam bulan pertama.<br>Perbelanjaan yang manakah perlu dikurangkan supaya mengikut pelan? Nyatakan jumlah yang perlu dikurangkan bagi setiap perbelanjaan itu.`), lebih.map(x => `${x[0]}: ${kwRM(x[1])}`).join('<br>'), L.map((x, i) => `${x[0]}: ${kwRM(S[i])} ${S[i] > D[i] ? `− ${kwRM(D[i])} = ${kwRM(S[i] - D[i])}` : `tidak melebihi ${kwRM(D[i])}`}`), kwTbl(['Perbelanjaan', 'Dirancang (RM)', 'Sebenar (RM)'], L.map((x, i) => [x[0], kwN(D[i]), kwN(S[i])]))); };
+
+/* =================== 10.1.2 · sederhana =================== */
+KW.aliranJ = (r, i) => { const n = i == null ? r.i(0, 2) === 0 : i % 3 === 2, N = r.p(KWNM); let F, V, E, b, y, CF, s, g; do { [F, V] = kwBel(r, 2, 3); E = kwJum(kwNilai(F.concat(V))); [[b, y]] = kwAmb(r, KWPAS.slice(0, 3), 1); CF = (n ? -1 : 1) * kwL(r, 100, 400, 50); s = kwL(r, 200, 350, 50); g = E + CF + s - y; } while (g < 2400); return kwQ(kwJ(`Jadual menunjukkan pendapatan dan perbelanjaan bulanan ${N}. Beliau menyimpan ${kwRM(s)} setiap bulan.<br>Hitung aliran tunai bulanan ${N}. Jelaskan jawapan anda.`), `${kwHasil(CF)}<br>${CF > 0 ? `${N} mempunyai lebihan wang selepas menolak semua perbelanjaan.` : `Perbelanjaan ${N} melebihi baki pendapatannya.`}`, [`Baki pendapatan = (${kwRM(g)} + ${kwRM(y)}) − ${kwRM(s)} = ${kwRM(g + y - s)}`, `Jumlah perbelanjaan = ${kwTambah(kwNilai(F.concat(V)))} = ${kwRM(E)}`, `Aliran tunai = ${kwRM(g + y - s)} − ${kwRM(E)} = ${kwRM(CF)}`], kwTbl(['Pendapatan dan perbelanjaan', 'RM'], kwSen([['Gaji bersih', g], [b, y], ...F, ...V]))); };
+KW.kelasJum = r => { const [F, V] = kwBel(r, r.i(2, 3), 3), N = r.p(KWNM), f = kwJum(kwNilai(F)), v = kwJum(kwNilai(V)); return kwQ(kwJ(`Jadual menunjukkan perbelanjaan bulanan ${N}. Hitung`, 'jumlah perbelanjaan tetap,', 'jumlah perbelanjaan tidak tetap,', 'jumlah perbelanjaan bulanan.'), kwA(kwRM(f), kwRM(v), kwRM(f + v)), [`(a) ${vcap(kwDan(F.map(x => kwKecil(x[0]))))}`, `${kwTambah(kwNilai(F))} = ${kwRM(f)}`, `(b) ${vcap(kwDan(V.map(x => kwKecil(x[0]))))}`, `${kwTambah(kwNilai(V))} = ${kwRM(v)}`, `(c) ${kwTambah([f, v])} = ${kwRM(f + v)}`], kwTbl(['Perbelanjaan', 'RM'], kwSen(kwPilih(r, F.concat(V), F.length + V.length)))); };
+KW.pelan = r => { const [F, V] = kwBel(r, 2, 3), f = kwJum(kwNilai(F)), v = kwJum(kwNilai(V)), d = r.p([100, 150, 200]), N = r.p(KWNM); let I = Math.ceil((f + v + d) / 0.9 / 100) * 100 + r.p([100, 200, 300]); const b = I * 0.9 - d, L = b - f - v, X = ['p', 'q', 'r', 's'].map(x => `<i>${x}</i>`);
+  const B = J => [['Jumlah pendapatan bulanan', I, 1], ['Tolak simpanan tetap (10%)', J ? I / 10 : X[0]], ['Tolak dana kecemasan', d], ['Baki pendapatan', J ? b : X[1], 1], ...F, ['Jumlah perbelanjaan tetap', J ? f : X[2], 1], ...V, ['Jumlah perbelanjaan tidak tetap', v, 1], ['Pendapatan lebihan', J ? L : X[3], 1]];
+  return kwQ('Jadual menunjukkan pelan kewangan yang belum lengkap. Cari nilai <i>p</i>, <i>q</i>, <i>r</i> dan <i>s</i>.', [I / 10, b, f, L].map((x, i) => `${X[i]} = ${kwN(x)}`).join('<br>'), [`${X[0]} = ${fr(10, 100)} × ${kwN(I)} = ${kwN(I / 10)}`, `${X[1]} = ${kwN(I)} − ${kwN(I / 10)} − ${d} = ${kwN(b)}`, `${X[2]} = ${kwNilai(F).map(kwN).join(' + ')} = ${kwN(f)}`, `${X[3]} = ${kwN(b)} − ${kwN(f)} − ${kwN(v)} = ${kwN(L)}`], kwPelanTbl(N, B(0))); };
+KW.cariX = r => { const [F, V] = kwBel(r, 2, 3), S = F.concat(V), k = r.i(2, 4), E = kwJum(kwNilai(S)), CF = kwL(r, 100, 450, 50), g = E + CF, N = r.p(KWNM), x = S[k], o = S.filter((_, i) => i !== k), jo = kwJum(kwNilai(o)); return kwQ(kwJ(`Baki pendapatan ${N} ialah ${kwRM(g)} sebulan dan aliran tunai bulanannya ialah ${kwRM(CF)}. Jadual menunjukkan perbelanjaan bulanan ${N}.<br>Cari nilai <i>x</i>.`), `<i>x</i> = ${kwN(x[1])}`, [`Jumlah perbelanjaan = ${kwRM(g)} − ${kwRM(CF)} = ${kwRM(E)}`, `Perbelanjaan lain = ${kwTambah(kwNilai(o))} = ${kwRM(jo)}`, `<i>x</i> = ${kwN(E)} − ${kwN(jo)} = ${kwN(x[1])}`], kwTbl(['Perbelanjaan', 'RM'], kwSen(S.map((s, i) => i === k ? [s[0], '<i>x</i>'] : s)))); };
+const KWUB = [[3200, 800, 300, 1300, 700, 70], [3000, 600, 300, 1200, 800, 60], [3500, 700, 400, 1500, 900, 25], [2800, 900, 350, 1100, 900, 50], [3600, 500, 400, 1600, 900, 40], [4000, 1000, 500, 1800, 1200, 30], [3400, 600, 300, 1400, 1000, 45]];
+KW.ubah = r => { const [a, p, s, f, v, k] = r.p(KWUB), N = r.p(KWNM), c = a + p - s - f - v, E = (f + v) * (100 + k) / 100, e = a - E; return kwQ(kwJ(`${N} menerima pendapatan aktif ${kwRM(a)} dan pendapatan pasif ${kwRM(p)} sebulan. Simpanan bulanannya ialah ${kwRM(s)}. Perbelanjaan tetapnya ialah ${kwRM(f)} dan perbelanjaan tidak tetapnya ialah ${kwRM(v)} sebulan.`, `Hitung aliran tunai bulanan ${N}.`, `Hitung aliran tunai bulanan ${N} jika beliau tidak mempunyai pendapatan pasif dan simpanan bulanan, manakala jumlah perbelanjaannya meningkat sebanyak ${k}%.`), kwA(kwHasil(c), kwHasil(e)), [`(a) Baki pendapatan = (${kwRM(a)} + ${kwRM(p)}) − ${kwRM(s)} = ${kwRM(a + p - s)}`, `Aliran tunai = ${kwRM(a + p - s)} − (${kwRM(f)} + ${kwRM(v)}) = ${kwRM(c)}`, `(b) Jumlah perbelanjaan = ${100 + k}% × ${kwRM(f + v)} = ${kwRM(E)}`, `Aliran tunai = ${kwRM(a)} − ${kwRM(E)} = ${kwRM(e)}`]); };
+KW.naik = r => { const [g, p, k, E] = r.p([[3500, 0, 10, 2900], [4000, 500, 5, 3700], [3000, 200, 10, 2650], [4500, 0, 8, 3800], [3200, 300, 5, 2950], [5000, 400, 6, 4500]]), N = r.p(KWNM), n = g * k / 100, a = (g + p) * 0.9 - E, b = (g + n + p) * 0.9 - E; return kwQ(kwJ(`Gaji ${N} ialah ${kwRM(g)} sebulan${p ? ` dan pendapatan pasifnya ialah ${kwRM(p)} sebulan` : '. Beliau tidak mempunyai pendapatan pasif'}. Beliau menyimpan 10% daripada jumlah pendapatannya dan membelanjakan ${kwRM(E)} sebulan. Gaji ${N} dinaikkan sebanyak ${k}% manakala perbelanjaannya tidak berubah.`, `Hitung gaji baharu ${N}.`, 'Berapakah pertambahan aliran tunai bulanannya?'), kwA(kwRM(g + n), kwRM(b - a)), [`(a) Kenaikan gaji = ${fr(k, 100)} × ${kwRM(g)} = ${kwRM(n)}`, `Gaji baharu = ${kwRM(g)} + ${kwRM(n)} = ${kwRM(g + n)}`, `(b) Aliran tunai asal = ${fr(90, 100)} × ${kwRM(g + p)} − ${kwRM(E)} = ${kwRM(a)}`, `Aliran tunai baharu = ${fr(90, 100)} × ${kwRM(g + n + p)} − ${kwRM(E)} = ${kwRM(b)}`, `Pertambahan = ${kwRM(b)} − ${kwRM(a)} = ${kwRM(b - a)}`]); };
+const KWSL2 = [
+  r => { const [a, p, s, E] = r.p([[3400, 600, 400, 3000], [2900, 500, 340, 2700], [4200, 800, 500, 3900]]), N = r.p(KWNM), M = r.p(KWMD); return { q: kwJ(`${N} mempunyai pendapatan aktif ${kwRM(a)}, pendapatan pasif ${kwRM(p)}, simpanan ${kwRM(s)} dan jumlah perbelanjaan ${kwRM(E)} sebulan. ${M} menghitung aliran tunai bulanan ${N} seperti yang berikut.<br>Aliran tunai = ${kwRM(a)} + ${kwRM(p)} + ${kwRM(s)} − ${kwRM(E)} = ${kwRM(a + p + s - E)}<br>Adakah pengiraan ${M} betul? Berikan sebab untuk jawapan anda.`), ans: `Tidak betul. Simpanan perlu ditolak daripada jumlah pendapatan. Aliran tunai yang betul ialah ${kwRM(a + p - s - E)}.`, work: [`Baki pendapatan = (${kwRM(a)} + ${kwRM(p)}) − ${kwRM(s)} = ${kwRM(a + p - s)}`, `Aliran tunai = ${kwRM(a + p - s)} − ${kwRM(E)} = ${kwRM(a + p - s - E)}`] }; },
+  r => { const [w, k, b, e] = r.p([[900, 650, 210, 180], [1000, 700, 240, 200], [800, 500, 180, 150]]), M = r.p(KWMD); return { q: kwJ(`Perbelanjaan bulanan sebuah keluarga ialah sewa rumah ${kwRM(w)}, ansuran kereta ${kwRM(k)}, bil utiliti ${kwRM(b)} dan premium insurans ${kwRM(e)}. ${M} menyatakan bahawa jumlah perbelanjaan tetap keluarga itu ialah ${kwRM(w + k + b)}.<br>Apakah kesilapan ${M}? Hitung jumlah perbelanjaan tetap yang betul.`), ans: `Bil utiliti ialah perbelanjaan tidak tetap manakala premium insurans ialah perbelanjaan tetap. Jumlah yang betul ialah ${kwRM(w + k + e)}.`, work: [`Perbelanjaan tetap: sewa rumah, ansuran kereta dan premium insurans`, `Jumlah = ${kwTambah([w, k, e])} = ${kwRM(w + k + e)}`] }; },
+  r => { const [g, p, E] = r.p([[3600, 400, 3400], [4200, 600, 4100], [2800, 700, 2900]]), M = r.p(KWNM), I = g + p; return { q: kwJ(`Pendapatan aktif ${M} ialah ${kwRM(g)} dan pendapatan pasifnya ialah ${kwRM(p)} sebulan. ${M} menyatakan bahawa simpanan sebanyak 10% daripada jumlah pendapatannya ialah ${kwRM(g / 10)}.<br>Adakah ${M} betul? Berikan sebab untuk jawapan anda.`), ans: `Tidak betul. Pendapatan pasif perlu diambil kira. Simpanan itu sepatutnya ${kwRM(I / 10)}.`, work: [`Jumlah pendapatan = ${kwTambah([g, p])} = ${kwRM(I)}`, `Simpanan = ${fr(10, 100)} × ${kwRM(I)} = ${kwRM(I / 10)}`] }; }
+];
+KW.silap2 = kwDari(KWSL2);
+KW.bs2 = kwBS([
+  ['Bil elektrik ialah perbelanjaan tetap kerana bil itu perlu dibayar setiap bulan.', 0, 'Jumlah bil elektrik berubah setiap bulan mengikut penggunaan, jadi bil itu ialah perbelanjaan tidak tetap.'],
+  ['Seseorang yang bergaji tinggi pasti mempunyai aliran tunai positif.', 0, 'Aliran tunai boleh menjadi negatif jika jumlah perbelanjaan melebihi baki pendapatan.'],
+  ['Pendapatan lebihan bertambah jika perbelanjaan tidak tetap dikurangkan manakala pendapatan dan simpanan tidak berubah.', 1, 'Jumlah perbelanjaan berkurang, jadi beza antara baki pendapatan dengan jumlah perbelanjaan bertambah.'],
+  ['Sewa yang diterima daripada penyewa rumah dan sewa rumah yang dibayar ialah aliran tunai masuk.', 0, 'Sewa yang diterima ialah aliran tunai masuk tetapi sewa yang dibayar ialah aliran tunai keluar.'],
+  ['Simpanan perlu diperuntukkan selepas semua perbelanjaan dibuat.', 0, 'Simpanan sekurang-kurangnya 10% daripada pendapatan perlu didahulukan sebelum berbelanja.'],
+  ['Pembayaran ansuran kereta perlu diutamakan daripada perbelanjaan hiburan.', 1, 'Ansuran kereta ialah perbelanjaan tetap. Caj bayaran lewat dikenakan jika ansuran itu lewat dibayar.']]);
+KW.sebab2 = kwSebab([
+  ['Apakah kesan terhadap seseorang jika aliran tunai bulanannya ialah<br>(a) positif, (b) negatif?', '(a) Contoh jawapan: Beliau dapat menambah simpanan dan mencapai matlamat kewangan seperti yang dirancang.<br>(b) Contoh jawapan: Beliau sukar mencapai matlamat kewangan dan mungkin perlu berhutang.', ['Aliran tunai positif: baki pendapatan melebihi jumlah perbelanjaan.', 'Aliran tunai negatif: baki pendapatan kurang daripada jumlah perbelanjaan.']],
+  ['Aliran tunai bulanan sebuah keluarga adalah negatif. Cadangkan dua cara untuk mengatasi masalah itu.', 'Contoh jawapan: Kurangkan perbelanjaan tidak tetap seperti hiburan dan makan di luar. Tambahkan pendapatan dengan melakukan kerja sampingan.', ['Perbelanjaan tetap seperti ansuran rumah masih perlu dibayar.', 'Aliran tunai bertambah apabila perbelanjaan dikurangkan atau pendapatan ditambah.']],
+  ['Apakah tujuan mewujudkan pelan kewangan?', 'Contoh jawapan: Pelan kewangan membantu seseorang memantau aliran tunai, mengawal perbelanjaan dan mencapai matlamat kewangannya.', ['Dua komponen penting dalam pelan kewangan ialah sumber pendapatan dan perbelanjaan.']],
+  ['Mengapakah pembayaran perbelanjaan tetap perlu diutamakan semasa melaksanakan pelan kewangan?', 'Contoh jawapan: Ansuran yang lewat dibayar akan dikenakan caj bayaran lewat. Keadaan ini menambahkan perbelanjaan.', ['Contoh perbelanjaan tetap ialah ansuran rumah, ansuran kereta dan bayaran kad kredit.']]]);
+
+/* =================== 10.1.2 · sukar =================== */
+const KWK2 = [
+  r => { const [N, kerja, g, k, w, F, V] = r.p([
+      ['Encik Suresh', 'juruteknik', 3600, 400, 500, [['Ansuran pinjaman rumah', 950], ['Ansuran kereta', 520], ['Premium insurans', 250]], [['Makanan', 850], ['Bil utiliti', 180], ['Belanja petrol dan tol', 260], ['Makan di restoran', 300]]],
+      ['Puan Rohana', 'jururawat', 4100, 300, 600, [['Ansuran pinjaman rumah', 1200], ['Ansuran kereta', 650], ['Premium insurans', 300]], [['Makanan', 900], ['Bil utiliti', 220], ['Belanja petrol', 280], ['Melancong', 350]]],
+      ['Encik Tan', 'penyelia kilang', 4400, 500, 700, [['Ansuran pinjaman rumah (1)', 1100], ['Ansuran pinjaman rumah (2)', 650], ['Premium insurans', 350]], [['Makanan', 1000], ['Bil utiliti', 200], ['Belanja petrol dan tol', 300], ['Hiburan', 250]]],
+      ['Cik Nadia', 'pereka grafik', 3200, 600, 0, [['Sewa rumah', 850], ['Ansuran kereta', 580], ['Bayaran pinjaman pendidikan', 200]], [['Makanan', 750], ['Bil telefon dan bil utiliti', 210], ['Belanja petrol', 240], ['Pakaian dan hiburan', 650]]]
+    ]), I = g + k + w, s = I / 10, f = kwJum(kwNilai(F)), v = kwJum(kwNilai(V)), b = I - s, L = b - f - v;
+    return { q: kwJ(`${N} bekerja sebagai ${kerja} dengan gaji bersih ${kwRM(g)} sebulan. Beliau juga menjadi ejen jualan secara sambilan dan memperoleh komisen kira-kira ${kwRM(k)} sebulan.${w ? ` Rumah keduanya disewakan pada kadar ${kwRM(w)} sebulan.` : ''} Jadual menunjukkan anggaran perbelanjaan bulanannya. ${N} menetapkan 10% daripada jumlah pendapatannya sebagai simpanan tetap bulanan.`, `Sediakan pelan kewangan peribadi bulanan untuk ${N}.`, `Berikan komen tentang lebihan atau kurangan yang dialami oleh ${N}.`), ans: kwA('Rujuk jadual.', L >= 0 ? `${N} mempunyai lebihan ${kwRM(L)}, iaitu aliran tunai positif. Lebihan ini boleh dijadikan simpanan tambahan.` : `${N} mengalami kurangan ${kwRM(-L)}, iaitu aliran tunai negatif. Beliau perlu mengurangkan perbelanjaan tidak tetap.`), work: [`Jumlah pendapatan = ${kwTambah([g, k].concat(w ? [w] : []))} = ${kwRM(I)}`, `Simpanan tetap = ${fr(10, 100)} × ${kwRM(I)} = ${kwRM(s)}`, `Baki pendapatan = ${kwRM(I)} − ${kwRM(s)} = ${kwRM(b)}`, `Perbelanjaan tetap = ${kwRM(f)}; perbelanjaan tidak tetap = ${kwRM(v)}`, `${kwRM(b)} − ${kwRM(f)} − ${kwRM(v)} = ${kwRM(L)}`], fig: kwTbl(['Perbelanjaan bulanan', 'RM'], kwSen(kwPilih(r, F.concat(V), 7))), figAns: kwPelanTbl(N, [['Gaji bersih', g], ['Komisen', k], ...(w ? [['Sewa rumah yang diterima', w]] : []), ['Jumlah pendapatan bulanan', I, 1], ['Tolak simpanan tetap (10%)', s], ['Baki pendapatan', b, 1], ...F, ['Jumlah perbelanjaan tetap', f, 1], ...V, ['Jumlah perbelanjaan tidak tetap', v, 1], [L >= 0 ? 'Pendapatan lebihan' : 'Kurangan', Math.abs(L), 1]]) }; },
+  r => { const [g, s, f, m, p, h, k1, k2] = r.p([[3500, 350, 1650, 900, 350, 400, 20, 50], [4000, 400, 1900, 1000, 400, 500, 10, 60], [3200, 320, 1500, 850, 300, 360, 20, 40], [3800, 380, 1800, 1000, 360, 440, 10, 15]]), N = r.p(KWNM), b = g - s, V = m + p + h, c = b - f - V, q = m * k1 / 100, t = h * k2 / 100, e = c + q + t; return { q: kwJ(`Jadual menunjukkan pelan kewangan bulanan ${N}.`, 'Hitung aliran tunai bulanan beliau.', `${N} bercadang untuk mengurangkan perbelanjaan makanan sebanyak ${k1}% dan perbelanjaan hiburan sebanyak ${k2}%. Adakah cadangan ini dapat mengatasi masalah aliran tunainya? Tunjukkan pengiraan anda.`), ans: kwA(kwHasil(c), e > 0 ? `Ya. Aliran tunai baharu ialah ${kwRM(e)}, iaitu positif.` : `Tidak. Aliran tunai baharu ialah ${kwRM(e)}, iaitu masih negatif.`), work: [`(a) Baki pendapatan = ${kwRM(g)} − ${kwRM(s)} = ${kwRM(b)}`, `Jumlah perbelanjaan = ${kwTambah([f, m, p, h])} = ${kwRM(f + V)}`, `Aliran tunai = ${kwRM(b)} − ${kwRM(f + V)} = ${kwRM(c)}`, `(b) Pengurangan = ${fr(k1, 100)} × ${kwRM(m)} + ${fr(k2, 100)} × ${kwRM(h)} = ${kwRM(q + t)}`, `Aliran tunai baharu = ${kwRM(c)} + ${kwRM(q + t)} = ${kwRM(e)}`], fig: kwTbl(['Perkara', 'RM'], kwSen([['Jumlah pendapatan', g], ['Simpanan bulanan', s], ['Perbelanjaan tetap', f], ['Makanan', m], ['Petrol dan tol', p], ['Hiburan', h]])) }; },
+  r => { const [a, b, k, d, c] = r.p([[3800, 3200, 40, 200, 500], [4500, 3500, 45, 300, 400], [3600, 2400, 35, 150, 450], [5000, 4000, 40, 300, 600]]), I = a + b, f = I * k / 100, B = I * 0.9 - d, N = r.p(['Encik Faizal', 'Encik Tan', 'Encik Suresh', 'Encik Kelvin']); return { q: kwJ(`Gaji bersih ${N} ialah ${kwRM(a)} dan gaji bersih isterinya ialah ${kwRM(b)} sebulan. Mereka menyimpan 10% daripada jumlah pendapatan dan memperuntukkan ${kwRM(d)} untuk dana kecemasan setiap bulan. Perbelanjaan tetap keluarga itu ialah ${k}% daripada jumlah pendapatan.<br>Mereka ingin memastikan aliran tunai bulanan sekurang-kurangnya ${kwRM(c)}. Berapakah perbelanjaan tidak tetap yang paling banyak boleh dibelanjakan dalam sebulan?`), ans: kwRM(B - f - c), work: [`Jumlah pendapatan = ${kwTambah([a, b])} = ${kwRM(I)}`, `Baki pendapatan = ${kwRM(I)} − ${kwRM(I / 10)} − ${kwRM(d)} = ${kwRM(B)}`, `Perbelanjaan tetap = ${fr(k, 100)} × ${kwRM(I)} = ${kwRM(f)}`, `Perbelanjaan tidak tetap maksimum = ${kwRM(B)} − ${kwRM(f)} − ${kwRM(c)} = ${kwRM(B - f - c)}`] }; },
+  r => { const [P, f, v] = r.p([[[4200, 2600, 3900], 1700, 1300], [[3600, 2400, 4000], 1500, 1200], [[5000, 2800, 3300], 1900, 1300], [[2700, 4400, 2500], 1650, 1250]]), C = P.map(x => x - f - v), T = kwJum(C), N = r.p(KWNM), B = ['Januari', 'Februari', 'Mac'], neg = C.map((x, i) => x < 0 ? B[i] : 0).filter(Boolean); return { q: kwJ(`${N} ialah seorang jurugambar bebas. Pendapatannya berubah setiap bulan seperti yang ditunjukkan dalam jadual. Perbelanjaan tetapnya ialah ${kwRM(f)} dan perbelanjaan tidak tetapnya ialah ${kwRM(v)} pada setiap bulan. Beliau tidak membuat simpanan lain.`, 'Hitung aliran tunai bagi setiap bulan.', `Jika lebihan pada setiap bulan disimpan dan digunakan untuk menampung defisit, berapakah wang yang tinggal pada akhir tiga bulan itu?`, `Apakah nasihat anda kepada ${N}?`), ans: kwA(C.map((x, i) => `${B[i]}: ${kwRM(x)}`).join(', '), kwRM(T), 'Contoh jawapan: Simpan lebihan daripada bulan yang berpendapatan tinggi untuk digunakan pada bulan yang berpendapatan rendah.'), work: [`Jumlah perbelanjaan sebulan = ${kwTambah([f, v])} = ${kwRM(f + v)}`, ...C.map((x, i) => `${B[i]}: ${kwRM(P[i])} − ${kwRM(f + v)} = ${kwRM(x)}`), `(b) ${C.map((x, i) => i ? (x < 0 ? ' − ' : ' + ') + kwRM(Math.abs(x)) : kwRM(x)).join('')} = ${kwRM(T)}`, `(c) Aliran tunai adalah negatif pada bulan ${kwDan(neg)}.`], fig: kwTbl(['Bulan', ...B], [['Pendapatan (RM)', ...P.map(kwN)]]) }; },
+  r => { const [c, w, k, a, u, h] = r.p([[250, 900, 10, 480, 40, 4], [300, 1000, 8, 620, 35, 4], [180, 800, 10, 450, 50, 4], [200, 1100, 10, 540, 45, 4]]), n = w * k / 100, e = c - n - a, N = r.p(KWNM), x = Math.ceil(-e / u); return { q: kwJ(`Aliran tunai bulanan ${N} ialah ${kwRM(c)}. Mulai bulan hadapan, sewa rumahnya yang berjumlah ${kwRM(w)} akan dinaikkan sebanyak ${k}%. Pada masa yang sama, beliau perlu membayar ansuran motosikal baharu sebanyak ${kwRM(a)} sebulan.`, 'Hitung aliran tunai baharu beliau.', `${N} bercadang untuk mengajar tuisyen dengan upah ${kwRM(u)} sejam. Berapakah bilangan jam minimum beliau perlu mengajar dalam sebulan supaya aliran tunainya tidak negatif?`), ans: kwA(kwHasil(e), `${x} jam`), work: [`(a) Kenaikan sewa = ${fr(k, 100)} × ${kwRM(w)} = ${kwRM(n)}`, `Aliran tunai baharu = ${kwRM(c)} − ${kwRM(n)} − ${kwRM(a)} = ${kwRM(e)}`, `(b) ${fr(kwRM(-e), kwRM(u))} = ${kwD(-e / u)}`, `Maka, beliau perlu mengajar sekurang-kurangnya ${x} jam.`] }; },
+  r => { const [d, f, v, I] = r.p([[200, 1800, 1500, 4200], [150, 1700, 1250, 3800], [100, 2100, 1650, 4500], [250, 2300, 1900, 5400]]), L = I * 0.9 - d - f - v, N = r.p(KWNM); return { q: kwJ(`Setiap bulan, ${N} menyimpan 10% daripada jumlah pendapatannya dan ${kwRM(d)} untuk dana kecemasan. Selepas membayar perbelanjaan tetap ${kwRM(f)} dan perbelanjaan tidak tetap ${kwRM(v)}, beliau mempunyai pendapatan lebihan ${kwRM(L)}.<br>Berapakah jumlah pendapatan bulanan ${N}?`), ans: kwRM(I), work: ['Katakan jumlah pendapatan bulanan ialah <i>x</i>.', `90% daripada <i>x</i> = ${kwTambah([d, f, v, L])} = ${kwRM(I * 0.9)}`, `<i>x</i> = ${kwRM(I * 0.9)} × ${fr(100, 90)} = ${kwRM(I)}`] }; }
+];
+KW.k2a = kwDari([KWK2[0], KWK2[3]]);
+KW.k2b = kwDari([KWK2[1], KWK2[4]]);
+KW.k2c = kwDari([KWK2[2], KWK2[5]]);
+
+/* =================== 10.1.3 MENILAI PELAN · mudah =================== */
+const kwBarang = (r, T) => r.p([[1600, ['membeli sebuah basikal', 'membeli sebuah telefon bimbit', 'membaiki motosikal']], [4500, ['membeli sebuah komputer riba', 'membeli sebuah peti sejuk', 'melancong ke Sabah']], [12000, ['membeli sebuah motosikal', 'mengubah suai dapur rumah', 'membaiki bumbung rumah']], [1e9, ['membayar wang pendahuluan kereta', 'membeli sebuah van terpakai', 'memulakan perniagaan katering']]].find(x => T <= x[0])[1]);
+KW.simpBulan = r => { const m = r.p([5, 6, 8, 9, 10]), s = kwL(r, 120, 450, 10), T = s * m; return kwQ(`${r.p(KWNM)} memerlukan ${kwRM(T)} untuk ${kwBarang(r, T)} dalam masa ${m} bulan.<br>Berapakah simpanan bulanan yang diperlukan?`, kwRM(s), [`Simpanan bulanan = ${fr(kwRM(T), m)}`, `= ${kwRM(s)}`]); };
+KW.simpTahun = r => { const y = r.p([2, 3, 4, 5]), s = kwL(r, 200, 600, 50), T = s * 12 * y; return kwQ(`${r.p(KWNM)} ingin mengumpul ${kwRM(T)} dalam masa ${y} tahun untuk ${kwBarang(r, T)}.<br>Hitung simpanan bulanan yang diperlukan.`, kwRM(s), [`Simpanan tahunan = ${fr(kwRM(T), y)} = ${kwRM(T / y)}`, `Simpanan bulanan = ${fr(kwRM(T / y), 12)} = ${kwRM(s)}`]); };
+KW.tempoh = r => { const s = kwL(r, 150, 500, 50), m = r.i(6, 20), T = s * m, N = r.p(KWNM); return kwQ(`${N} menyimpan ${kwRM(s)} sebulan untuk ${kwBarang(r, T)}. Jumlah wang yang diperlukan ialah ${kwRM(T)}.<br>Selepas berapa bulankah ${N} dapat mencapai matlamatnya?`, `${m} bulan`, [`Bilangan bulan = ${fr(kwRM(T), kwRM(s))}`, `= ${m}`]); };
+KW.jumSimpan = r => { const s = kwL(r, 250, 900, 50), y = r.p([6, 8, 10, 12, 15]); return kwQ(`${r.p(KWNK)} menyimpan ${kwRM(s)} sebulan untuk ${r.p(['persaraan', 'pendidikan anaknya', 'membeli sebuah rumah'])}. Beliau meneruskan simpanan itu selama ${y} tahun.<br>Berapakah jumlah simpanan yang dikumpulkan tanpa mengambil kira faedah?`, kwRM(s * 12 * y), [`Jumlah simpanan = ${kwRM(s)} × 12 × ${y}`, `= ${kwRM(s * 12 * y)}`]); };
+KW.boleh = (r, i) => { const ok = i == null ? r.i(0, 1) : i % 2, L = kwL(r, 250, 600, 50), m = r.p([6, 8, 10]), s = L + (ok ? -1 : 1) * r.p([20, 50, 80]), T = s * m, N = r.p(KWNM); return kwQ(`Pendapatan lebihan ${N} ialah ${kwRM(L)} sebulan. Beliau ingin menggunakan lebihan itu untuk mengumpul ${kwRM(T)} dalam masa ${m} bulan.<br>Bolehkah ${N} mencapai matlamatnya? Berikan sebab untuk jawapan anda.`, ok ? `Boleh. Simpanan yang diperlukan ialah ${kwRM(s)} sebulan, iaitu kurang daripada pendapatan lebihannya.` : `Tidak boleh. Simpanan yang diperlukan ialah ${kwRM(s)} sebulan, iaitu melebihi pendapatan lebihannya.`, [`Simpanan bulanan yang diperlukan = ${fr(kwRM(T), m)} = ${kwRM(s)}`, `${kwRM(s)} ${ok ? '<' : '>'} ${kwRM(L)}`]); };
+const KWJD = [['Berkahwin', 12000, 24000, 3], ['Wang pendahuluan kereta', 9000, 18000, 3], ['Membeli motosikal', 6000, 9600, 2], ['Pendidikan anak', 48000, 72000, 10], ['Wang pendahuluan rumah', 36000, 60000, 6], ['Menunaikan umrah', 9600, 14400, 4]];
+KW.jadual = r => { const L = kwPilih(r, KWJD, 2).map(([n, a, b, y]) => { let s; do s = kwL(r, 150, 800, 50); while (s * 12 * y < a || s * 12 * y > b); const t = r.i(2027, 2030); return { n, y, s, T: s * 12 * y, t }; }), h = ['<i>p</i>', '<i>q</i>']; return kwQ('Jadual menunjukkan dua matlamat kewangan seorang pekerja. Cari nilai <i>p</i> dan nilai <i>q</i>.', L.map((x, i) => `${h[i]} = ${kwN(x.s)}`).join('<br>'), L.flatMap((x, i) => [`${x.n}: tempoh = ${x.t + x.y} − ${x.t} = ${x.y} tahun`, `${h[i]} = ${fr(kwN(x.T), `${x.y} × 12`)} = ${kwN(x.s)}`]), kwTbl(['Matlamat', 'Tahun mula', 'Tahun sasaran', 'Jumlah (RM)', 'Simpanan sebulan (RM)'], L.map((x, i) => [x.n, x.t, x.t + x.y, kwN(x.T), h[i]]))); };
+KW.isi3 = kwIsi([
+  ['Semakin panjang tempoh untuk mencapai sesuatu matlamat, semakin ______ simpanan bulanan yang diperlukan.', 'rendah', 'Simpanan bulanan = Jumlah wang ÷ Bilangan bulan'],
+  ['Kenaikan tingkat harga umum secara berterusan dinamakan ______.', 'inflasi', 'Inflasi boleh menyebabkan jumlah perbelanjaan meningkat.'],
+  ['Kadar inflasi, kadar faedah dan ______ diri perlu diambil kira semasa membina pelan kewangan jangka panjang.', 'kesihatan', 'Masalah kesihatan boleh menjejaskan pekerjaan dan pendapatan seseorang.'],
+  ['Untuk mengatasi aliran tunai negatif, perbelanjaan ______ boleh dikurangkan supaya pembayaran ansuran tidak terjejas.', 'tidak tetap', 'Ansuran ialah perbelanjaan tetap yang perlu diutamakan.'],
+  ['Lebih awal seseorang mula menyimpan, lebih ______ matlamat kewangannya dapat dicapai.', 'cepat', 'Wang simpanan mula terkumpul lebih awal.'],
+  ['Simpanan di bank dan pelaburan boleh menambahkan pendapatan ______, iaitu faedah dan dividen.', 'pasif', 'Faedah dan dividen ialah pendapatan pasif.']]);
+
+/* =================== 10.1.3 · sederhana =================== */
+KW.tempohAtas = r => { let s, T; do { s = kwL(r, 160, 450, 10); T = kwL(r, 2000, 6000, 100); } while (T % s === 0 || (T / s * 10) % 1 || T / s > 20 || T / s < 6); const m = Math.ceil(T / s), N = r.p(KWNM); return kwQ(`${N} menyimpan ${kwRM(s)} setiap bulan untuk ${kwBarang(r, T)}. Jumlah wang yang diperlukan ialah ${kwRM(T)}.<br>Berapakah bilangan bulan minimum supaya simpanan ${N} mencukupi?`, `${m} bulan`, [`${fr(kwRM(T), kwRM(s))} = ${kwD(T / s)}`, `Selepas ${m - 1} bulan: ${kwRM(s)} × ${m - 1} = ${kwRM(s * (m - 1))}, belum mencukupi.`, `Selepas ${m} bulan: ${kwRM(s)} × ${m} = ${kwRM(s * m)}, sudah mencukupi.`]); };
+KW.tambahan = r => { const [T, y, g] = r.p([[108000, 15, 5000], [90000, 10, 6000], [72000, 10, 4500], [126000, 15, 5500], [96000, 10, 6500], [81000, 9, 6200]]), s = T / 12 / y, p = g / 10, N = r.p(KWNK); return kwQ(kwJ(`${N} berpendapatan ${kwRM(g)} sebulan dan menyimpan 10% daripada pendapatannya. Beliau ingin mengumpul ${kwRM(T)} dalam masa ${y} tahun untuk pendidikan anaknya.`, 'Hitung simpanan bulanan yang diperlukan untuk mencapai matlamat itu.', 'Berapakah tambahan simpanan yang diperlukan setiap bulan?'), kwA(kwRM(s), kwRM(s - p)), [`(a) Simpanan tahunan = ${fr(kwRM(T), y)} = ${kwRM(T / y)}`, `Simpanan bulanan = ${fr(kwRM(T / y), 12)} = ${kwRM(s)}`, `(b) Simpanan sekarang = ${fr(10, 100)} × ${kwRM(g)} = ${kwRM(p)}`, `Tambahan simpanan = ${kwRM(s)} − ${kwRM(p)} = ${kwRM(s - p)}`]); };
+KW.dahulu = r => { const [H, k, m, b] = r.p([[60000, 10, 12, 'kereta'], [54000, 10, 10, 'kereta'], [300000, 10, 60, 'rumah'], [360000, 10, 72, 'rumah'], [72000, 10, 16, 'kereta'], [48000, 15, 20, 'kereta'], [420000, 10, 84, 'rumah']]), W = H * k / 100, N = r.p(KWNM), t = m % 12 === 0 && m > 12 ? `${m / 12} tahun` : `${m} bulan`; return kwQ(kwJ(`${N} ingin membeli sebuah ${b} yang berharga ${kwRM(H)}. Beliau perlu membayar wang pendahuluan sebanyak ${k}% daripada harga itu dalam masa ${t}.`, 'Hitung wang pendahuluan yang perlu dibayar.', 'Hitung simpanan bulanan yang diperlukan untuk membayar wang pendahuluan itu.'), kwA(kwRM(W), kwRM(W / m)), [`(a) Wang pendahuluan = ${fr(k, 100)} × ${kwRM(H)} = ${kwRM(W)}`, `(b) ${m % 12 === 0 && m > 12 ? `${t} = ${m} bulan. ` : ''}Simpanan bulanan = ${fr(kwRM(W), m)} = ${kwRM(W / m)}`]); };
+KW.potong = r => { const [a, p, b, q, s] = r.p([[600, 25, 400, 10, 180], [500, 20, 450, 20, 200], [400, 50, 300, 10, 220], [480, 25, 350, 20, 200], [360, 50, 420, 10, 210], [600, 30, 380, 5, 210]]), x = a * p / 100, y = b * q / 100, N = r.p(KWNM), ok = x + y >= s; return kwQ(kwJ(`${N} memerlukan tambahan simpanan ${kwRM(s)} sebulan untuk mencapai matlamatnya. Beliau bercadang untuk mengurangkan perbelanjaan melancong sebanyak ${p}% dan belanja petrol sebanyak ${q}%. Kini, perbelanjaan melancong ialah ${kwRM(a)} dan belanja petrol ialah ${kwRM(b)} sebulan.<br>Adakah cadangan itu dapat memberikan tambahan simpanan yang mencukupi? Tunjukkan pengiraan anda.`), ok ? `Ya. Jumlah pengurangan ialah ${kwRM(x + y)}, iaitu ${x + y === s ? 'sama dengan' : 'melebihi'} ${kwRM(s)}.` : `Tidak. Jumlah pengurangan hanya ${kwRM(x + y)}, iaitu kurang daripada ${kwRM(s)}.`, [`Pengurangan perbelanjaan melancong = ${fr(p, 100)} × ${kwRM(a)} = ${kwRM(x)}`, `Pengurangan belanja petrol = ${fr(q, 100)} × ${kwRM(b)} = ${kwRM(y)}`, `Jumlah = ${kwTambah([x, y])} = ${kwRM(x + y)}`]); };
+KW.sedia = r => { const [H, a, m, b] = r.p([[4800, 1200, 9, 'sebuah komputer riba'], [9000, 3000, 12, 'sebuah motosikal'], [3500, 800, 9, 'sebuah peti sejuk'], [7200, 2400, 16, 'set perabot rumah'], [15000, 4200, 18, 'peralatan untuk kedai dobi'], [2600, 500, 6, 'sebuah kamera']]), N = r.p(KWNM), k = r.p([40, 60, 100]), s = (H - a) / m; return kwQ(kwJ(`${N} ingin membeli ${b} yang berharga ${kwRM(H)} dalam masa ${m} bulan. Beliau sudah mempunyai simpanan ${kwRM(a)}.`, 'Berapakah simpanan bulanan yang diperlukan?', `Pendapatan lebihan ${N} ialah ${kwRM(s + k)} sebulan. Berapakah lebihan yang tinggal selepas membuat simpanan itu?`), kwA(kwRM(s), kwRM(k)), [`(a) Wang yang belum mencukupi = ${kwRM(H)} − ${kwRM(a)} = ${kwRM(H - a)}`, `Simpanan bulanan = ${fr(kwRM(H - a), m)} = ${kwRM(s)}`, `(b) ${kwRM(s + k)} − ${kwRM(s)} = ${kwRM(k)}`]); };
+KW.inflasi = r => { const [H, k, m, b] = r.p([[4000, 5, 10, 'sebuah komputer riba'], [6000, 4, 12, 'sebuah motosikal'], [3000, 6, 12, 'sebuah peti sejuk'], [8000, 5, 20, 'pakej pelancongan keluarga'], [2500, 4, 10, 'sebuah mesin basuh']]), J = H * (100 + k) / 100, N = r.p(KWNM); return kwQ(kwJ(`${N} ingin membeli ${b} yang berharga ${kwRM(H)} selepas ${m} bulan. Disebabkan oleh inflasi, harga itu dijangka meningkat sebanyak ${k}% dalam tempoh tersebut.`, 'Hitung harga yang dijangka.', 'Hitung simpanan bulanan yang diperlukan berdasarkan harga yang dijangka.'), kwA(kwRM(J), kwRM(J / m)), [`(a) Kenaikan harga = ${fr(k, 100)} × ${kwRM(H)} = ${kwRM(J - H)}`, `Harga yang dijangka = ${kwRM(H)} + ${kwRM(J - H)} = ${kwRM(J)}`, `(b) Simpanan bulanan = ${fr(kwRM(J), m)} = ${kwRM(J / m)}`]); };
+const KWSL3 = [
+  r => { const [T, y] = r.p([[18000, 3], [24000, 4], [30000, 5]]), M = r.p(KWMD); return { q: kwJ(`Sebuah keluarga ingin mengumpul ${kwRM(T)} dalam masa ${y} tahun. ${M} menghitung simpanan bulanan keluarga itu seperti yang berikut.<br>Simpanan bulanan = ${fr(kwRM(T), y)} = ${kwRM(T / y)}<br>Apakah kesilapan ${M}? Hitung simpanan bulanan yang betul.`), ans: `${M} tidak menukarkan tempoh ${y} tahun kepada bulan. Simpanan bulanan yang betul ialah ${kwRM(T / y / 12)}.`, work: [`${kwRM(T / y)} ialah simpanan tahunan.`, `Simpanan bulanan = ${fr(kwRM(T / y), 12)} = ${kwRM(T / y / 12)}`] }; },
+  r => { const [T, s] = r.p([[3000, 400], [2500, 200], [4500, 360], [2700, 250]]), m = Math.floor(T / s), M = r.p(KWNM); return { q: kwJ(`${M} menyimpan ${kwRM(s)} sebulan untuk mengumpul ${kwRM(T)}. Beliau menghitung ${kwG(T)} ÷ ${s} = ${kwD(T / s)}, lalu membuat kesimpulan bahawa ${m} bulan sudah mencukupi.<br>Adakah kesimpulan ${M} betul? Berikan sebab untuk jawapan anda.`), ans: `Tidak betul. Selepas ${m} bulan, jumlah simpanan hanya ${kwRM(m * s)}. Beliau memerlukan ${m + 1} bulan.`, work: [`${kwRM(s)} × ${m} = ${kwRM(m * s)} < ${kwRM(T)}`, `${kwRM(s)} × ${m + 1} = ${kwRM((m + 1) * s)} > ${kwRM(T)}`] }; },
+  r => { const [g, E, s] = r.p([[4000, 3700, 400], [3500, 3250, 300], [5000, 4550, 500]]), M = r.p(KWNM); return { q: kwJ(`${M} berpendapatan ${kwRM(g)} dan berbelanja ${kwRM(E)} sebulan. Untuk mencapai matlamatnya, beliau perlu menyimpan ${kwRM(s)} sebulan. ${M} yakin bahawa pelannya boleh dilaksanakan kerana ${kwRM(s)} adalah kurang daripada pendapatannya.<br>Adakah ${M} betul? Berikan sebab untuk jawapan anda.`), ans: `Tidak betul. Wang yang tinggal selepas perbelanjaan hanya ${kwRM(g - E)}, iaitu kurang daripada ${kwRM(s)}.`, work: [`Pendapatan − perbelanjaan = ${kwRM(g)} − ${kwRM(E)} = ${kwRM(g - E)}`, `Simpanan yang diperlukan perlu dibandingkan dengan ${kwRM(g - E)}, bukan dengan ${kwRM(g)}.`] }; }
+];
+KW.silap3 = kwDari(KWSL3);
+KW.sebab3 = kwSebab([
+  ['Berikan dua faktor yang boleh mempengaruhi pelan kewangan jangka panjang.', 'Contoh jawapan: kadar inflasi, kadar faedah, kesihatan diri.', ['Inflasi menambahkan perbelanjaan.', 'Masalah kesihatan boleh mengurangkan pendapatan.']],
+  ['“Mulakan tabungan lebih awal untuk mencapai matlamat kewangan jangka panjang.”<br>Berikan satu sebab yang menyokong pernyataan ini.', 'Contoh jawapan: Tempoh menyimpan lebih panjang, jadi simpanan bulanan yang diperlukan lebih rendah.', ['Contoh: RM60\u00a0000 dalam 10 tahun memerlukan RM500 sebulan.', 'RM60\u00a0000 dalam 5 tahun memerlukan RM1\u00a0000 sebulan.']],
+  ['Huraikan dua faktor yang boleh menyebabkan pelan kewangan sukar dilaksanakan.', 'Contoh jawapan: Harga barangan meningkat akibat inflasi, jadi perbelanjaan bertambah. Seseorang juga mungkin kehilangan pekerjaan atau jatuh sakit, jadi pendapatannya berkurang.', ['Pelan sukar dilaksanakan apabila perbelanjaan bertambah atau pendapatan berkurang.']],
+  ['Gaji seorang pekerja dinaikkan sebanyak 2% setahun manakala harga barangan meningkat sebanyak 4% setahun.<br>Apakah kesan keadaan ini terhadap pelan kewangan jangka panjangnya? Cadangkan satu cara untuk mengatasinya.', 'Contoh jawapan: Perbelanjaannya meningkat lebih cepat daripada gajinya, jadi matlamatnya lebih sukar dicapai. Beliau boleh menambahkan pendapatan dengan melakukan kerja sampingan.', ['Pelan kewangan lebih mudah dilaksanakan jika kadar inflasi tidak melebihi kadar kenaikan gaji.']]]);
+
+/* =================== 10.1.3 · sukar =================== */
+const KWK3 = [
+  r => { const [N, x, g, d, f, V, H, C] = r.p([
+      ['Encik Faizal', 'sebuah komputer', 4200, 200, 1500, [['Makanan dan minuman', 900], ['Pendidikan anak-anak', 500], ['Belanja petrol', 400], ['Bil telefon', 300], ['Melancong', 400]], 4800, [['belanja petrol', 50], ['bil telefon', 100], ['perbelanjaan melancong', 250]]],
+      ['Puan Lim', 'sebuah mesin jahit industri', 4000, 150, 1450, [['Makanan dan minuman', 850], ['Pendidikan anak-anak', 450], ['Belanja petrol', 350], ['Bil telefon', 250], ['Hiburan', 500]], 4200, [['belanja petrol', 50], ['bil telefon', 100], ['perbelanjaan hiburan', 200]]],
+      ['Encik Arumugam', 'peralatan memasak', 5000, 200, 1900, [['Makanan dan minuman', 1000], ['Pendidikan anak-anak', 600], ['Belanja petrol', 450], ['Bil telefon', 350], ['Melancong', 500]], 6000, [['belanja petrol', 50], ['bil telefon', 150], ['perbelanjaan melancong', 300]]]
+    ]), v = kwJum(kwNilai(V)), b = g - d, L = b - f - v, s = H / 12, jc = kwJum(kwNilai(C));
+    return { q: kwJ(`Jadual menunjukkan pelan kewangan bulanan ${N}. Beliau ingin membeli ${x} yang bernilai ${kwRM(H)} untuk perniagaannya dalam masa setahun.`, 'Hitung pendapatan lebihan beliau. Seterusnya, nyatakan sama ada beliau boleh mencapai matlamatnya.', 'Berapakah simpanan bulanan yang diperlukan?', `Tanpa menggunakan dana kecemasan, cadangkan cara ${N} dapat memperoleh simpanan itu dengan mengurangkan perbelanjaan tidak tetap.`), ans: kwA(`${kwRM(L)}. Beliau tidak boleh mencapai matlamatnya kerana tiada wang untuk disimpan.`, kwRM(s), `Contoh jawapan: Kurangkan ${kwDan(C.map(c => `${c[0]} sebanyak ${kwRM(c[1])}`))}.`), work: [`(a) Baki pendapatan = ${kwRM(g)} − ${kwRM(d)} = ${kwRM(b)}`, `Perbelanjaan tidak tetap = ${kwTambah(kwNilai(V))} = ${kwRM(v)}`, `Pendapatan lebihan = ${kwRM(b)} − (${kwRM(f)} + ${kwRM(v)}) = ${kwRM(L)}`, `(b) Simpanan bulanan = ${fr(kwRM(H), 12)} = ${kwRM(s)}`, `(c) Jumlah pengurangan = ${kwTambah(kwNilai(C))} = ${kwRM(jc)}`], fig: kwPelanTbl('', [['Jumlah pendapatan bulanan', g, 1], ['Tolak simpanan tetap', 0], ['Tolak dana kecemasan', d], ['Jumlah perbelanjaan tetap', f, 1], ...V]) }; },
+  r => { const [g, w, T, y, a, p, b, q] = r.p([[6500, 500, 162000, 15, 600, 25, 850, 100], [5500, 500, 90000, 10, 500, 20, 700, 80], [6000, 800, 144000, 15, 480, 25, 600, 60], [7200, 800, 180000, 15, 800, 20, 700, 30]]), I = g + w, s = I / 10, n = T / 12 / y, x = a * p / 100, S = s + x + q, J = S * 12 * y, N = r.p(KWNK); return { q: kwJ(`${N} menerima gaji ${kwRM(g)} dan sewa rumah ${kwRM(w)} sebulan. Beliau menyimpan 10% daripada jumlah pendapatannya. ${N} ingin mengumpul ${kwRM(T)} dalam masa ${y} tahun untuk pendidikan anak-anaknya.`, 'Berapakah tambahan simpanan bulanan yang diperlukan?', `${N} mengurangkan perbelanjaan melancong yang berjumlah ${kwRM(a)} sebulan sebanyak ${p}% dan belanja petrol sebanyak ${kwRM(q)} sebulan. Semua wang itu dijadikan simpanan tambahan. Hitung jumlah simpanannya selepas ${y} tahun, tanpa mengambil kira faedah.`, 'Adakah matlamat itu dapat dicapai?'), ans: kwA(kwRM(n - s), kwRM(J), J >= T ? `Ya, kerana ${kwRM(J)} ${J === T ? 'sama dengan' : 'melebihi'} ${kwRM(T)}.` : `Tidak, kerana ${kwRM(J)} kurang daripada ${kwRM(T)}.`), work: [`(a) Simpanan bulanan yang diperlukan = ${fr(kwRM(T), `${y} × 12`)} = ${kwRM(n)}`, `Simpanan sekarang = ${fr(10, 100)} × ${kwRM(I)} = ${kwRM(s)}`, `Tambahan simpanan = ${kwRM(n)} − ${kwRM(s)} = ${kwRM(n - s)}`, `(b) Pengurangan = ${fr(p, 100)} × ${kwRM(a)} + ${kwRM(q)} = ${kwRM(x + q)}`, `Simpanan baharu = ${kwRM(s)} + ${kwRM(x + q)} = ${kwRM(S)} sebulan`, `Jumlah simpanan = ${kwRM(S)} × 12 × ${y} = ${kwRM(J)}`] }; },
+  r => { const [I, E, H, y, A] = r.p([[8000, 6400, 540000, 6, 2300], [9000, 7000, 480000, 5, 1900], [7500, 5900, 420000, 5, 1800], [8500, 6300, 450000, 5, 1950]]), W = H / 10, s = W / 12 / y, L = I - E, N = r.p(['Encik Faizal', 'Encik Tan', 'Encik Suresh', 'Encik Arumugam']); return { q: kwJ(`Jumlah pendapatan ${N} dan isterinya ialah ${kwRM(I)} sebulan. Jumlah perbelanjaan mereka ialah ${kwRM(E)} sebulan. Mereka ingin membeli sebuah rumah yang berharga ${kwRM(H)} selepas ${y} tahun dengan membayar wang pendahuluan sebanyak 10%. Ansuran bulanan bagi baki harga rumah itu dianggarkan sebanyak ${kwRM(A)}.`, 'Berapakah simpanan bulanan yang diperlukan untuk membayar wang pendahuluan? Bolehkah mereka menyimpan jumlah itu?', 'Adakah mereka mampu membayar ansuran bulanan selepas membeli rumah itu? Andaikan pendapatan dan perbelanjaan mereka tidak berubah.'), ans: kwA(`${kwRM(s)}. Boleh, kerana lebihan mereka ialah ${kwRM(L)} sebulan.`, A <= L ? `Ya. Ansuran ${kwRM(A)} adalah kurang daripada lebihan ${kwRM(L)}.` : `Tidak. Mereka kekurangan ${kwRM(A - L)} sebulan.`), work: [`(a) Wang pendahuluan = ${fr(10, 100)} × ${kwRM(H)} = ${kwRM(W)}`, `Simpanan bulanan = ${fr(kwRM(W), `${y} × 12`)} = ${kwRM(s)}`, `Lebihan bulanan = ${kwRM(I)} − ${kwRM(E)} = ${kwRM(L)}`, `(b) ${kwRM(A)} ${A <= L ? '<' : '>'} ${kwRM(L)}`] }; },
+  r => { const [T, a, b, c] = r.p([[180000, 25, 40, 55], [144000, 30, 40, 50], [240000, 30, 45, 55], [216000, 25, 37, 55]]), [A, B] = kwPilih(r, KWNM, 2), x = T / 12 / (c - a), y = T / 12 / (c - b); return { q: kwJ(`${A} dan ${B} masing-masing ingin mengumpul ${kwRM(T)} untuk persaraan pada umur ${c} tahun. ${A} mula menyimpan pada umur ${a} tahun manakala ${B} mula menyimpan pada umur ${b} tahun. Faedah simpanan tidak diambil kira.`, 'Hitung simpanan bulanan yang diperlukan oleh setiap individu.', 'Apakah yang dapat anda rumuskan tentang masa untuk memulakan simpanan?'), ans: kwA(`${A}: ${kwRM(x)}, ${B}: ${kwRM(y)}`, 'Semakin awal seseorang mula menyimpan, semakin rendah simpanan bulanan yang diperlukan.'), work: [`${A}: tempoh = ${c} − ${a} = ${c - a} tahun`, `Simpanan bulanan = ${fr(kwRM(T), `${c - a} × 12`)} = ${kwRM(x)}`, `${B}: tempoh = ${c} − ${b} = ${c - b} tahun`, `Simpanan bulanan = ${fr(kwRM(T), `${c - b} × 12`)} = ${kwRM(y)}`, `${kwRM(x)} < ${kwRM(y)}`] }; },
+  r => { const [g, k, T] = r.p([[4000, 10, 14400], [3500, 10, 12600], [5000, 6, 14000], [3600, 10, 13680]]), s = g / 10, n = g * k / 100, a = s * 12, u = s + n, m = (T - a) / u, N = r.p(KWNM); return { q: kwJ(`Gaji ${N} ialah ${kwRM(g)} sebulan. Beliau menyimpan 10% daripada gajinya setiap bulan untuk mengumpul ${kwRM(T)} sebagai wang pendahuluan kereta. Selepas menyimpan selama 12 bulan, gajinya dinaikkan sebanyak ${k}%. ${N} menambahkan semua kenaikan gaji itu kepada simpanan bulanannya.`, 'Hitung simpanan bulanan beliau selepas kenaikan gaji.', 'Berapa bulankah tempoh keseluruhan untuk mencapai matlamat itu?', 'Berapa bulankah lebih awal matlamat itu dicapai berbanding dengan pelan asal?'), ans: kwA(kwRM(u), `${12 + Math.ceil(m)} bulan`, `${T / s - 12 - Math.ceil(m)} bulan`), work: [`(a) Simpanan asal = ${fr(10, 100)} × ${kwRM(g)} = ${kwRM(s)}`, `Kenaikan gaji = ${fr(k, 100)} × ${kwRM(g)} = ${kwRM(n)}`, `Simpanan baharu = ${kwTambah([s, n])} = ${kwRM(u)}`, `(b) Simpanan selepas 12 bulan = ${kwRM(s)} × 12 = ${kwRM(a)}`, `Wang yang belum mencukupi = ${kwRM(T)} − ${kwRM(a)} = ${kwRM(T - a)}`, `${fr(kwRM(T - a), kwRM(u))} = ${kwD(m)}${m % 1 ? `, iaitu ${Math.ceil(m)} bulan lagi` : ''}`, `Tempoh keseluruhan = 12 + ${Math.ceil(m)} = ${12 + Math.ceil(m)} bulan`, `(c) Pelan asal: ${fr(kwRM(T), kwRM(s))} = ${T / s} bulan`, `${T / s} − ${12 + Math.ceil(m)} = ${T / s - 12 - Math.ceil(m)} bulan`] }; },
+  r => { const [g, S, B, H, y] = r.p([[6000, 150, 300, 480000, 5], [5000, 100, 250, 360000, 5], [7000, 200, 350, 540000, 6], [5500, 150, 200, 420000, 5]]), N = r.p(KWNM), L = [['Ansuran pinjaman rumah', .22], ['Ansuran kereta', .12], ['Premium insurans', .04], ['Makanan', .16], ['Bil utiliti', .05], ['Petrol dan tol', .1], ['Melancong', .1]].map(([a, k]) => [a, Math.round(g * k / 10) * 10]); L.push(['Membeli-belah', g - S - B - kwJum(kwNilai(L))]); const W = H / 10, s = W / 12 / y, a = S + B; return { q: kwJ(`Jadual menunjukkan pelan kewangan bulanan ${N}. Pendapatan lebihannya juga disimpan.`, `Adakah ${N} berbelanja secara berhemat? Berikan sebab untuk jawapan anda.`, `${N} ingin membayar wang pendahuluan sebanyak 10% untuk membeli hartanah yang bernilai ${kwRM(H)} selepas ${y} tahun. Bolehkah matlamat itu dicapai dengan corak perbelanjaan ini? Tunjukkan pengiraan anda.`), ans: kwA(`Tidak. Jumlah simpanannya hanya ${kwRM(a)} sebulan, iaitu kurang daripada 10% daripada pendapatannya (${kwRM(g / 10)}).`, `Tidak boleh. Beliau perlu menyimpan ${kwRM(s)} sebulan tetapi hanya menyimpan ${kwRM(a)} sebulan.`), work: [`(a) Jumlah simpanan sebulan = ${kwTambah([S, B])} = ${kwRM(a)}`, `10% daripada pendapatan = ${fr(10, 100)} × ${kwRM(g)} = ${kwRM(g / 10)}`, `(b) Wang pendahuluan = ${fr(10, 100)} × ${kwRM(H)} = ${kwRM(W)}`, `Simpanan bulanan yang diperlukan = ${fr(kwRM(W), `${y} × 12`)} = ${kwRM(s)}`, `${kwRM(s)} > ${kwRM(a)}`], fig: kwPelanTbl('', [['Gaji bersih', g, 1], ['Simpanan', S], ...L, ['Pendapatan lebihan', B, 1]]) }; },
+  r => { const [T, s, p, j, u] = r.p([[9600, 400, 200, 10, 40], [7200, 300, 150, 12, 25], [10800, 450, 150, 10, 27], [8400, 350, 250, 14, 25]]), a = T / (s + p), b = T / (s + j * u), N = r.p(KWNM), A = Math.ceil(a), B = Math.ceil(b); return { q: kwJ(`${N} menyimpan ${kwRM(s)} sebulan dan ingin mengumpul ${kwRM(T)} untuk mengubah suai rumah. Beliau mempertimbangkan dua cara untuk mempercepat simpanannya.<br>Cara I: Mengurangkan perbelanjaan makan di luar sebanyak ${kwRM(p)} sebulan.<br>Cara II: Melakukan kerja sampingan selama ${j} jam sebulan dengan upah ${kwRM(u)} sejam.`, 'Bagi setiap cara, hitung tempoh, dalam bulan, untuk mengumpul wang itu.', `Cara yang manakah anda cadangkan kepada ${N}? Berikan justifikasi anda.`), ans: kwA(`Cara I: ${A} bulan, Cara II: ${B} bulan`, `Contoh jawapan: Cara ${A < B ? 'I' : 'II'}, kerana matlamat dicapai ${Math.abs(A - B)} bulan lebih awal.`), work: [`Cara I: simpanan = ${kwTambah([s, p])} = ${kwRM(s + p)} sebulan`, `${fr(kwRM(T), kwRM(s + p))} = ${kwD(a)}${a % 1 ? `, iaitu ${A} bulan` : ' bulan'}`, `Cara II: simpanan = ${kwRM(s)} + (${j} × ${kwRM(u)}) = ${kwRM(s + j * u)} sebulan`, `${fr(kwRM(T), kwRM(s + j * u))} = ${kwD(b)}${b % 1 ? `, iaitu ${B} bulan` : ' bulan'}`, `Cara ${A < B ? 'II' : 'I'} juga boleh diterima jika justifikasinya munasabah.`] }; }
+];
+KW.k3a = kwDari([KWK3[0], KWK3[5]]);
+KW.k3b = kwDari([KWK3[1], KWK3[2], KWK3[3]]);
+KW.k3c = kwDari([KWK3[4], KWK3[6]]);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const kwGen = (...k) => k.map(n => () => KW[n](kwRG));
+// 10.1.3 disatukan ke 10.1.2 oleh BAB.gabung (lihat bab.js)
 const GEN = {
-  '10.1.1': {
-    m: [() => KW.langkahNo(kwRG), () => KW.langkahAkt(kwRG), () => KW.perlu(kwRG), () => KW.jangka(kwRG), () => KW.bs(kwRG, KWBS1)],
-    s: [() => KW.smartKurang(kwRG), () => KW.realistik(kwRG), () => KW.susun(kwRG)],
-    k: [() => KW.k111(kwRG)]
-  },
-  '10.1.2': {
-    m: [() => KW.jenisPend(kwRG), () => KW.jenisBel(kwRG), () => KW.aliranJum(kwRG), () => KW.jumPend(kwRG), () => KW.bs(kwRG, KWBS2)],
-    s: [() => KW.aliranSenarai(kwRG), () => KW.kelasJumlah(kwRG), () => KW.pelan(kwRG), () => KW.cariX(kwRG)],
-    k: [() => KW.k112(kwRG)]
-  },
-  '10.1.3': {
-    m: [() => KW.simpBulan(kwRG), () => KW.simpTahun(kwRG), () => KW.tempoh(kwRG), () => KW.bolehMudah(kwRG), () => KW.bs(kwRG, KWBS3)],
-    s: [() => KW.tempohAtas(kwRG), () => KW.nilai(kwRG), () => KW.ubahTempoh(kwRG), () => KW.kurangBelanja(kwRG)],
-    k: [() => KW.k113(kwRG)]
-  }
+  '10.1.1': { m: kwGen('lengkap', 'langkahAkt', 'isi1', 'perlu', 'aset', 'jangka', 'smartPadan'), s: kwGen('smartKurang', 'peratus', 'susun', 'beza', 'dana', 'bs1', 'sebab1'), k: kwGen('k1a', 'k1b', 'k1c') },
+  '10.1.2': { m: kwGen('jenisPend', 'jenisBel', 'jumPend', 'baki', 'aliran', 'isi2', 'laksana'), s: kwGen('aliranJ', 'kelasJum', 'pelan', 'cariX', 'ubah', 'naik', 'silap2', 'bs2', 'sebab2'), k: kwGen('k2a', 'k2b', 'k2c') },
+  '10.1.3': { m: kwGen('simpBulan', 'simpTahun', 'tempoh', 'jumSimpan', 'boleh', 'jadual', 'isi3'), s: kwGen('tempohAtas', 'tambahan', 'dahulu', 'potong', 'sedia', 'inflasi', 'silap3', 'sebab3'), k: kwGen('k3a', 'k3b', 'k3c') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 10.1.1
-WG.langkahNo = i => KW.langkahNo(kwRW, i * 2);
-WG.langkahAkt = i => KW.langkahAkt(kwRW, i);
-WG.perlu = i => KW.perlu(kwRW, i);
-WG.jangka = i => KW.jangka(kwRW, i);
-WG.bs1 = i => KW.bs(kwRW, KWBS1, [0, 3, 5][i % 3] + wri(0, 1));
-WG.smartKurang = i => KW.smartKurang(kwRW, i);
-WG.realistik = () => KW.realistik(kwRW);
-WG.susun = () => KW.susun(kwRW);
-WG.k111 = () => KW.k111(kwRW);
-// 10.1.2
-WG.jenisPend = i => KW.jenisPend(kwRW, i);
-WG.jenisBel = i => KW.jenisBel(kwRW, i);
-WG.aliranJum = () => KW.aliranJum(kwRW);
-WG.jumPend = () => KW.jumPend(kwRW);
-WG.bs2 = i => KW.bs(kwRW, KWBS2, [1, 3, 5][i % 3] + wri(0, 1) * 2);
-WG.aliranSenarai = () => KW.aliranSenarai(kwRW);
-WG.kelasJumlah = () => KW.kelasJumlah(kwRW);
-WG.pelan = () => KW.pelan(kwRW);
-WG.cariX = () => KW.cariX(kwRW);
-WG.k112 = () => KW.k112(kwRW);
-// 10.1.3
-WG.simpBulan = () => KW.simpBulan(kwRW);
-WG.simpTahun = () => KW.simpTahun(kwRW);
-WG.tempoh = () => KW.tempoh(kwRW);
-WG.bolehMudah = i => KW.bolehMudah(kwRW, i);
-WG.bs3 = i => KW.bs(kwRW, KWBS3, [1, 4, 6][i % 3] + wri(0, 1));
-WG.tempohAtas = () => KW.tempohAtas(kwRW);
-WG.nilai = i => KW.nilai(kwRW, i);
-WG.ubahTempoh = () => KW.ubahTempoh(kwRW);
-WG.kurangBelanja = () => KW.kurangBelanja(kwRW);
-WG.k113 = () => KW.k113(kwRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(KW).forEach(n => { WG[n] = i => KW[n](kwRW, i); });
 const WSPLAN = {
-  '10.1.1': [['m', 'langkahNo', 3], ['m', 'langkahAkt', 5], ['m', 'perlu', 4], ['m', 'jangka', 4], ['m', 'bs1', 2], ['s', 'smartKurang', 3], ['s', 'realistik', 3], ['s', 'susun', 3], ['k', 'k111', 3]],
-  '10.1.2': [['m', 'jenisPend', 4], ['m', 'jenisBel', 4], ['m', 'aliranJum', 5], ['m', 'jumPend', 3], ['m', 'bs2', 2], ['s', 'aliranSenarai', 3], ['s', 'kelasJumlah', 2], ['s', 'pelan', 2], ['s', 'cariX', 2], ['k', 'k112', 3]],
-  '10.1.3': [['m', 'simpBulan', 5], ['m', 'simpTahun', 4], ['m', 'tempoh', 4], ['m', 'bolehMudah', 3], ['m', 'bs3', 2], ['s', 'tempohAtas', 3], ['s', 'nilai', 2], ['s', 'ubahTempoh', 2], ['s', 'kurangBelanja', 2], ['k', 'k113', 3]]
+  '10.1.1': [['m', 'lengkap', 3], ['m', 'langkahAkt', 5], ['m', 'isi1', 4], ['m', 'perlu', 3], ['m', 'aset', 2], ['m', 'jangka', 3], ['m', 'smartPadan', 3], ['s', 'smartKurang', 3], ['s', 'peratus', 2], ['s', 'susun', 2], ['s', 'beza', 2], ['s', 'dana', 2], ['s', 'bs1', 2], ['s', 'sebab1', 5], ['k', 'k1a', 4], ['k', 'k1b', 3], ['k', 'k1c', 3]],
+  '10.1.2': [['m', 'jenisPend', 3], ['m', 'jenisBel', 3], ['m', 'jumPend', 3], ['m', 'baki', 4], ['m', 'aliran', 4], ['m', 'isi2', 4], ['m', 'laksana', 2], ['s', 'aliranJ', 3], ['s', 'kelasJum', 2], ['s', 'pelan', 2], ['s', 'cariX', 2], ['s', 'ubah', 2], ['s', 'naik', 2], ['s', 'silap2', 3], ['s', 'bs2', 2], ['s', 'sebab2', 4], ['k', 'k2a', 4], ['k', 'k2b', 3], ['k', 'k2c', 3]],
+  '10.1.3': [['m', 'simpBulan', 3], ['m', 'simpTahun', 3], ['m', 'tempoh', 3], ['m', 'jumSimpan', 2], ['m', 'boleh', 4], ['m', 'jadual', 2], ['m', 'isi3', 3], ['s', 'tempohAtas', 2], ['s', 'tambahan', 2], ['s', 'dahulu', 2], ['s', 'potong', 2], ['s', 'sedia', 2], ['s', 'inflasi', 2], ['s', 'silap3', 3], ['s', 'sebab3', 4], ['k', 'k3a', 4], ['k', 'k3b', 4], ['k', 'k3c', 3]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-function kwOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
+// pilihan salah = kesilapan lazim; isian automatik (langkah) hanya jika kurang daripada tiga
+function kwMcq(q, ans, calon, f, langkah, neg, fig) {
+  f = f || String; const A = f(ans), seen = new Set([A]), w = [];
+  for (const c of shuffle(calon)) { if (typeof c === 'number' && !neg && !(c > 0)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (langkah || 10); if (!neg && !(v > 0)) continue; const s = f(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(A) };
 }
-// pilihan nilai wang / bilangan: f = format; step = langkah isian jika calon tidak cukup
-function kwOptsN(ans, cands, f, step = 10, pos = true) {
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!isFinite(c) || (pos && c <= 0)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step; if (pos && v <= 0) continue; const s = f(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-const kwMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const kwBln = v => `${v} bulan`;
-const KWKAT = ['Pendapatan aktif', 'Pendapatan pasif', 'Perbelanjaan tetap', 'Perbelanjaan tidak tetap'];
+const kwBln = x => `${x} bulan`;
+const KWT = ['Khusus', 'Boleh diukur', 'Boleh dicapai', 'Bersifat realistik', 'Tempoh masa'];
 const CQGEN = {
-  proses: [
-    () => { const n = ri(1, 5); return kwMcq(Math.random() < .5 ? `Apakah langkah ke-${n} dalam proses pengurusan kewangan?` : `Langkah manakah datang selepas "${KWLANGKAH[(n + 3) % 5]}"?`, kwIkon('kitaran'), kwOptsT(KWLANGKAH[n - 1], KWLANGKAH)); },
-    () => { const [akt, st] = pick(KWAKT); return kwMcq(`Seorang pekerja ${akt}. Ini ialah langkah …`, kwIkon('kitaran'), kwOptsT(KWLANGKAH[st], KWLANGKAH)); },
-    () => {
-      if (Math.random() < .5) { const d = KW.smartKurang(kwRG); return kwMcq(d.q, kwIkon('smart'), kwOptsT(d.ans, ['Spesifik (S)', 'Boleh diukur (M)', 'Tempoh masa (T)', 'Realistik (R)'])); }
-      const d = KW.jangka(kwRG); return kwMcq(d.q, kwIkon('smart'), kwOptsT(d.ans, ['Jangka pendek', 'Jangka panjang', 'Bukan matlamat kewangan', 'Keperluan harian']));
+  proses: L => {
+    if (L === 0) { const n = ri(1, 5), t = KWKE[n - 1]; return Math.random() < .5 ? kwMcq(`Apakah langkah ${t} dalam proses pengurusan kewangan?`, KWLK[n - 1], KWLK) : (() => { const [h, i] = pick([['S', 0], ['M', 1], ['A', 2], ['R', 3], ['T', 4]]); return kwMcq(`Apakah maksud huruf ${h} dalam konsep SMART?`, KWT[i], KWT); })(); }
+    if (L === 1) {
+      if (Math.random() < .5) { const [a, n] = pick([['menyenaraikan aset dan liabilitinya', 1], ['menetapkan bahawa beliau ingin membeli rumah dalam masa 6 tahun', 0], ['membuat jadual anggaran pendapatan dan perbelanjaan', 2], ['berbelanja dan menyimpan mengikut pelan', 3], ['mengubah jumlah simpanan selepas gajinya meningkat', 4], ['menyemak baki hutang dan simpanannya', 1], ['memperuntukkan 10% daripada pendapatan untuk simpanan dalam pelannya', 2], ['menyemak kemajuan simpanan selepas enam bulan', 4]]); return kwMcq(`${pick(KWNM)} ${a}. Apakah langkah yang sedang dilakukan?`, KWLK[n], KWLK); }
+      const [p, q] = pick([[() => `Membeli komputer riba dalam masa ${ri(5, 10)} bulan`, 'Matlamat jangka pendek'], [() => `Menyediakan wang persaraan dalam masa ${pick([20, 25, 30])} tahun`, 'Matlamat jangka panjang'], [() => `Mengumpul wang pendidikan anak selama ${pick([10, 12, 15])} tahun`, 'Matlamat jangka panjang'], [() => 'Hutang kad kredit', 'Liabiliti'], [() => 'Simpanan tetap di bank', 'Aset'], [() => 'Pinjaman kereta', 'Liabiliti'], [() => 'Amanah saham', 'Aset']]); return kwMcq(`“${p()}” ialah contoh`, q, ['Matlamat jangka pendek', 'Matlamat jangka panjang', 'Aset', 'Liabiliti']);
     }
-  ],
-  jenis: [
-    () => { const all = KWPEND.map(([t, a]) => [t, a ? 0 : 1]).concat(KWBEL.map(([t, a]) => [t, a ? 2 : 3])), [t, k] = pick(all.filter(x => x[0] !== 'sewa rumah')); return kwMcq(`"${vcap(t)}" ialah …`, kwIkon('aliran'), kwOptsT(KWKAT[k], KWKAT)); },
-    () => { const per = shuffle(KWPERLU.filter(x => x[1])).slice(0, 3).map(x => x[0]), keh = pick(KWPERLU.filter(x => !x[1]))[0], opts = shuffle([keh, ...per]); return { type: 'mcq', q: 'Antara berikut, yang manakah satu <b>kehendak</b>?', fig: kwIkon('tabung'), opts: opts.map(vcap), c: opts.indexOf(keh) }; },
-    () => {
-      if (Math.random() < .5) { const a = shuffle(KWPEND.filter(x => x[1])).slice(0, 3).map(x => x[0]), p = pick(KWPEND.filter(x => !x[1]))[0], opts = shuffle([p, ...a]); return { type: 'mcq', q: 'Yang manakah <b>pendapatan pasif</b>?', fig: kwIkon('aliran'), opts: opts.map(vcap), c: opts.indexOf(p) }; }
-      const a = shuffle(KWBEL.filter(x => !x[1])).slice(0, 3).map(x => x[0]), p = pick(KWBEL.filter(x => x[1]))[0], opts = shuffle([p, ...a]); return { type: 'mcq', q: 'Yang manakah <b>perbelanjaan tetap</b>?', fig: kwIkon('aliran'), opts: opts.map(vcap), c: opts.indexOf(p) };
-    }
-  ],
-  aliran: [
-    () => { let I, E; do { I = ri(15, 60) * 100; E = I + ri(-20, 10) * 50; } while (E === I || E <= 0); return kwMcq(`Pendapatan ${kwRM(I)}, perbelanjaan ${kwRM(E)}. Berapakah aliran tunai?`, kwIkon('aliran'), kwOptsN(I - E, [E - I, I + E, I - E + 100, I - E - 100], kwRM, 50, false)); },
-    () => { const p = kwPenyata(kwRG), CF = p.I - p.F - p.V, rows = p.inc.map(([a, b]) => [vcap(a), kwRM(b), 'gr']).concat([['—']]).concat(p.fix.concat(p.vr).map(([a, b]) => [vcap(a), kwRM(b), 'pk'])); return kwMcq('Berdasarkan penyata, berapakah aliran tunai bulanan?', kwKad('Penyata bulanan', rows, 'gr'), kwOptsN(CF, [-CF, p.I - p.F, p.I - p.V, CF + p.fix[0][1]], kwRM, 50, false)); },
-    () => {
-      let g, tf, tv, L; do { g = ri(25, 60) * 100; tf = ri(16, 40) * 50; tv = ri(12, 40) * 50; L = g - g / 10 - tf - tv; } while (L === 0 || Math.abs(L) > 1500);
-      return kwMcq(`Gaji bersih ${kwRM(g)}. Simpan 10%, perbelanjaan tetap ${kwRM(tf)}, tidak tetap ${kwRM(tv)}. Berapakah lebihan (atau kurangan)?`, kwIkon('tabung'), kwOptsN(L, [g - tf - tv, L - g / 10, L + g / 10 + 100, -L], kwRM, 50, false));
-    }
-  ],
-  matlamat: [
-    () => { const m = pick([4, 5, 6, 8, 10, 12]), s = ri(5, 40) * 10, goal = s * m; return kwMcq(`Matlamat ${kwRM(goal)} dalam ${m} bulan. Simpanan bulanan?`, kwBalang(kwRM(goal), `${m} bulan`, .3), kwOptsN(s, [goal * m, s * 2, s + 50, goal / (m + 2)].map(v => Math.round(v)), kwRM, 10)); },
-    () => {
-      if (Math.random() < .5) { const y = pick([2, 3, 4, 5]), s = ri(4, 30) * 25, goal = s * 12 * y; return kwMcq(`Matlamat ${kwRM(goal)} dalam ${y} tahun. Simpanan bulanan?`, kwBalang(kwRM(goal), `${y} tahun`, .5), kwOptsN(s, [goal / y, s * 2, goal / (12 * y + 12), s + 25], kwRM, 25)); }
-      const s = ri(2, 20) * 25, m = ri(4, 24), goal = s * m; return kwMcq(`Simpan ${kwRM(s)} sebulan untuk ${kwRM(goal)}. Berapa bulan?`, kwBalang(kwRM(goal), `${kwRM(s)} sebulan`, .6), kwOptsN(m, [m + 1, m - 1, m * 2, m + 12], kwBln, 1));
-    },
-    () => {
-      if (Math.random() < .5) { let s, goal; do { s = ri(6, 30) * 20; goal = ri(10, 90) * 100; } while (goal % s === 0 || goal / s > 40 || goal / s < 3); const m = Math.ceil(goal / s); return kwMcq(`Simpan ${kwRM(s)} sebulan untuk ${kwRM(goal)}. Tempoh minimum?`, kwBalang(kwRM(goal), `${kwRM(s)} sebulan`, .8), kwOptsN(m, [m - 1, m + 1, m + 2], kwBln, 1)); }
-      const L = ri(6, 24) * 50, need = L + ri(1, 8) * 25, m = pick([6, 8, 10, 12]); return kwMcq(`Matlamat ${kwRM(need * m)} dalam ${m} bulan, lebihan ${kwRM(L)} sebulan. Berapakah kekurangan sebulan?`, kwBalang(kwRM(need * m), `${m} bulan`, .4), kwOptsN(need - L, [need, L, need + L, (need - L) * m], kwRM, 25));
-    }
-  ]
+    const [b, h, m] = pick(KWBL), j = ri(0, 3);
+    if (j === 0) return kwMcq(`“Saya ingin menyimpan ${kwRM(h)} untuk membeli ${b}.” Apakah komponen SMART yang tidak dinyatakan?`, 'Tempoh masa', ['Khusus', 'Boleh diukur', 'Tujuan simpanan']);
+    if (j === 1) return kwMcq(`“Saya ingin membeli ${b} dalam masa ${m} bulan.” Apakah maklumat yang perlu ditambah supaya matlamat ini boleh diukur?`, 'Harga barang', ['Tempoh masa', 'Nama barang', 'Tarikh hari ini']);
+    if (j === 2) return kwMcq(`Antara yang berikut, yang manakah matlamat SMART?`, `Menyimpan ${kwRM(h)} dalam masa ${m} bulan untuk membeli ${b}`, [`Membeli ${b} suatu hari nanti`, `Menyimpan wang yang banyak dalam masa ${m} bulan`, `Menyimpan ${kwRM(h)} apabila ada wang lebih`]);
+    const g = pick([2500, 3000, 3500, 4000]), s = g * pick([8, 10, 12]) / 100, t = pick([6, 8, 10]); return kwMcq(`Pendapatan ialah ${kwRM(g)} sebulan. Wang sebanyak ${kwRM(s * t)} perlu dikumpulkan dalam masa ${t} bulan. Berapakah peratus pendapatan yang perlu disimpan?`, s / g * 100, [s * t / g * 100, s / g * 100 * 2, s / g * 50, s / g * 100 + 5], x => kwD(x) + '%', 2);
+  },
+  jenis: L => {
+    const AK = ['Gaji', 'Komisen', 'Elaun', 'Upah mengajar tuisyen'], PS = ['Dividen', 'Faedah simpanan tetap', 'Sewa yang diterima'], TT = ['Ansuran kereta', 'Sewa rumah yang dibayar', 'Premium insurans', 'Ansuran rumah'], TK = ['Belanja petrol', 'Barangan dapur', 'Bil elektrik', 'Bil air'];
+    if (L === 0) { const K = ['Pendapatan aktif', 'Pendapatan pasif', 'Perbelanjaan tetap', 'Perbelanjaan tidak tetap'], k = ri(0, 3); return kwMcq(`${pick([AK, PS, TT, TK][k])} ialah contoh`, K[k], K); }
+    if (L === 1) { const [t, b, s] = pick([['pendapatan pasif', PS, AK], ['pendapatan aktif', AK, PS], ['perbelanjaan tetap', TT, TK], ['perbelanjaan tidak tetap', TK, TT], ['keperluan', ['Beras', 'Ubat', 'Pakaian seragam sekolah', 'Bil air'], ['Jam tangan berjenama', 'Tiket konsert', 'Konsol permainan video', 'Beg tangan berjenama']], ['kehendak', ['Jam tangan berjenama', 'Tiket konsert', 'Konsol permainan video'], ['Beras', 'Ubat', 'Pakaian seragam sekolah', 'Bil air']]]); return kwMcq(`Antara yang berikut, yang manakah ${t}?`, pick(b), s); }
+    if (Math.random() < .5) { const g = ri(28, 48) * 100, k = ri(4, 12) * 50, w = ri(8, 16) * 50, d = ri(4, 9) * 20; return Math.random() < .5 ? kwMcq(`Gaji ${kwRM(g)}, komisen ${kwRM(k)}, sewa diterima ${kwRM(w)}, dividen ${kwRM(d)}. Hitung pendapatan pasif.`, w + d, [g + k, k + w, k + d, w, g + k + w + d], kwRM, 20) : kwMcq(`Gaji ${kwRM(g)}, komisen ${kwRM(k)}, sewa diterima ${kwRM(w)}, dividen ${kwRM(d)}. Hitung pendapatan aktif.`, g + k, [g, w + d, g + k + w, g + w, g + k + w + d], kwRM, 20); }
+    const a = ri(9, 16) * 50, i = ri(3, 7) * 50, p = ri(10, 18) * 20, b = ri(12, 25) * 10, m = ri(10, 18) * 50; return kwMcq(`Ansuran kereta ${kwRM(a)}, insurans ${kwRM(i)}, petrol ${kwRM(p)}, bil elektrik ${kwRM(b)}, makanan ${kwRM(m)}. Hitung perbelanjaan tidak tetap.`, p + b + m, [a + i, p + m, a + p + b + m, i + p + b + m, a + i + p + b + m], kwRM, 20);
+  },
+  aliran: L => {
+    if (L === 0) { let I, E; do { I = ri(25, 55) * 100; E = I + ri(-14, 8) * 50; } while (E === I); return kwMcq(`Baki pendapatan ialah ${kwRM(I)} dan jumlah perbelanjaan ialah ${kwRM(E)}. Berapakah aliran tunai?`, I - E, [E - I, I + E, I - E + 100, I - E - 100], kwRM, 50, true); }
+    if (L === 1) { const g = ri(28, 50) * 100, s = ri(5, 10) * 50, f = ri(24, 34) * 50, v = Math.round((g - s - f) / 50) * 50 - ri(-6, 12) * 50 || 50, c = g - s - f - v; if (!c) return CQGEN.aliran(1); return kwMcq(`Pendapatan ${kwRM(g)}, simpanan ${kwRM(s)}, perbelanjaan tetap ${kwRM(f)}, perbelanjaan tidak tetap ${kwRM(v)}. Berapakah aliran tunai?`, c, [c + s, c + 2 * s, -c, c + v], kwRM, 50, true); }
+    if (Math.random() < .5) { const I = ri(32, 55) * 100, f = ri(26, 36) * 50, b = I * .9 - f, L2 = ri(2, 9) * 50, v = b - L2; return kwMcq(`Pendapatan ialah ${kwRM(I)}. Simpanan ialah 10% daripada pendapatan. Perbelanjaan tetap ${kwRM(f)} dan perbelanjaan tidak tetap ${kwRM(v)}. Hitung pendapatan lebihan.`, L2, [L2 + I / 10, L2 + f, L2 + 2 * I / 10, L2 + v], kwRM, 50); }
+    const b = ri(30, 45) * 100, f = ri(26, 36) * 50, c = ri(3, 10) * 50, v = b - f - c; return kwMcq(`Baki pendapatan ${kwRM(b)}, perbelanjaan tetap ${kwRM(f)}, aliran tunai ${kwRM(c)}. Hitung perbelanjaan tidak tetap.`, v, [b - f, v + 2 * c, b - c, f + c], kwRM, 50);
+  },
+  matlamat: L => {
+    if (L === 0) { const m = pick([4, 5, 6, 8, 10]), s = ri(10, 45) * 10, T = s * m; return kwMcq(`${kwRM(T)} perlu dikumpulkan dalam masa ${m} bulan. Berapakah simpanan bulanan?`, s, [T / 12, T / (m + 2), s * 2, s + 50].map(v => Math.round(v / 10) * 10), kwRM, 20); }
+    if (L === 1) { if (Math.random() < .5) { const y = pick([2, 3, 4, 5]), s = ri(4, 14) * 50, T = s * 12 * y; return kwMcq(`${kwRM(T)} perlu dikumpulkan dalam masa ${y} tahun. Berapakah simpanan bulanan?`, s, [T / y, s * y, s * 2, s / 2], kwRM, 50); }
+      const s = ri(6, 18) * 25, m = ri(6, 20); return kwMcq(`${kwRM(s)} disimpan sebulan. Selepas berapa bulankah ${kwRM(s * m)} dapat dikumpulkan?`, m, [m + 1, m - 1, m * 2, m + 12], kwBln, 1); }
+    const j = ri(0, 2);
+    if (j === 0) { let s, T; do { s = ri(8, 22) * 20; T = ri(15, 60) * 100; } while (T % s === 0 || T / s > 20 || T / s < 5); const m = Math.ceil(T / s); return kwMcq(`Simpanan ialah ${kwRM(s)} sebulan. Berapakah bilangan bulan minimum untuk mengumpul ${kwRM(T)}?`, m, [m - 1, m + 1, m + 2], kwBln, 1); }
+    if (j === 1) { const H = pick([48000, 54000, 60000, 72000, 90000]), m = pick([10, 12, 15]), W = H / 10; return kwMcq(`Harga kereta ialah ${kwRM(H)}. Wang pendahuluan 10% perlu dikumpulkan dalam masa ${m} bulan. Berapakah simpanan bulanan?`, W / m, [H / m, W / 2 / m, W / (m + 5), W], kwRM, 50); }
+    const A = ri(5, 12) * 50, x = ri(1, 6) * 50, m = pick([6, 8, 10, 12]); return kwMcq(`Pendapatan lebihan ialah ${kwRM(A)} sebulan. ${kwRM((A + x) * m)} perlu dikumpulkan dalam masa ${m} bulan. Berapakah kekurangan setiap bulan?`, x, [A + x, A, x * m, 2 * A + x], kwRM, 50);
+  }
 };
 const CQT = { proses: 'Proses & SMART', jenis: 'Pendapatan & perbelanjaan', aliran: 'Aliran tunai', matlamat: 'Simpanan & tempoh' };
-function kwCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.proses;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['proses', 'jenis', 'aliran', 'aliran', 'matlamat'] : Object.keys(CQT);
-  return kwCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return kwCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const kwAras = L => Math.max(0, Math.min(2, L | 0));
+function gq(level) { return CQGEN[pick(level === 0 ? ['proses', 'jenis', 'aliran', 'aliran', 'matlamat'] : Object.keys(CQT))](kwAras(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](kwAras(level)); }
