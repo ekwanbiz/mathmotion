@@ -1,774 +1,348 @@
 'use strict';
-/* =================== TRIGONOMETRI · SOALAN BAB 5 NISBAH TRIGONOMETRI (Tingkatan 3) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "tg" / "TG" supaya tidak bertembung dengan teras.
+/* =================== TRIGONO · SOALAN BAB 5 NISBAH TRIGONOMETRI (Tingkatan 3 KSSM) =================== */
+// GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · CQGEN/gq/cq: games. Semua nama global berawalan "tg" / "TG".
+// Kunci subtopik 5.1.1, 5.1.2, 5.1.4 dan 5.1.7 disatukan menjadi 5.1 melalui BAB.gabung (bab.js).
+// Semua rajah dilukis ikut skala melalui tgF. Sudut dibundarkan kepada minit terdekat (saat ≥ 30″ tambah 1′) seperti dalam nota.
 
-/* =================== pembantu nombor =================== */
-/* =================== pecahan bertingkat & punca (25 Nov) =================== */
-// tgBt: teks soalan → a/b, ½ … menjadi pecahan bertingkat fr(); √x, √(..), ∛x menjadi rt() bergaris atas.
-// Unit (km/j, m/s, RM/kg …) dan perkataan (dan/atau) tidak diubah. Rajah (fig) tidak disentuh.
-const TGBTG = { '½': [1, 2], '⅓': [1, 3], '⅔': [2, 3], '¼': [1, 4], '¾': [3, 4], '⅕': [1, 5], '⅖': [2, 5], '⅗': [3, 5], '⅘': [4, 5], '⅙': [1, 6], '⅚': [5, 6], '⅛': [1, 8], '⅜': [3, 8], '⅝': [5, 8], '⅞': [7, 8] };
-const TGBTAT = String.raw`(?:\d+(?:\.\d+)?|[A-Za-zθαβ]|\((?:[^()]|\([^()]*\))*\)|\u0004[^\u0006]*\u0006|\u0001[^\u0003]*\u0003)[²³]?`;
-const TGBTRE = new RegExp(String.raw`(?<![\w.>\u0003\u0006])((?:${TGBTAT})+)( ?)\/\2((?:${TGBTAT})+)(?![\w]|\.\d)`);
-const TGBTUN = /^(?:km|m|cm|mm|RM|kg|g|l|ml|sen|kWj|unit|orang|liter)$/, TGBTUD = /^(?:j|jam|s|min|saat|minit|hari|kg|g|m|m²|m³|cm|cm²|cm³|km|l|L|unit|liter|kWj|minggu|bulan|tahun|orang|kotak)$/;
-const tgBtP = x => (/^\((?:[^()]|\([^()]*\))*\)$/.test(x) ? x.slice(1, -1) : x);
-function tgBtTok(s) {
-  s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, c => '\u0001' + TGBTG[c][0] + '\u0002' + TGBTG[c][1] + '\u0003');
-  s = s.replace(/([√∛∜])(\((?:[^()]|\([^()]*\))*\)|\d+(?:\.\d+)?|[A-Za-zθ](?![A-Za-z]))/g, (m, r, x) => '\u0004' + ({ '∛': 3, '∜': 4 }[r] || '') + '\u0005' + tgBtP(x) + '\u0006');
-  let k = 0, m, skip = '';
-  while (k++ < 30 && (m = s.match(TGBTRE))) {
-    const a = m[1], b = m[3];
-    if ((/^[A-Za-z]{3,}$/.test(a) && /^[A-Za-z]{3,}$/.test(b)) || (TGBTUN.test(a) && TGBTUD.test(b)) || (/^[A-Za-z]{2,}$/.test(a) || /^RM/.test(a)) && TGBTUD.test(b)) {
-      skip += s.slice(0, m.index + m[0].length).replace(/\//g, '\u0007'); s = s.slice(m.index + m[0].length); continue;
-    }
-    s = s.slice(0, m.index) + '\u0001' + tgBtP(a) + '\u0002' + tgBtP(b) + '\u0003' + s.slice(m.index + m[0].length);
-  }
-  return (skip + s).replace(/\u0007/g, '/');
-}
-function tgBt(s) {
-  if (typeof s !== 'string' || !/[\/½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞√∛∜]/.test(s)) return s;
-  s = tgBtTok(s);
-  for (let k = 0; k < 12 && /[\u0001\u0004]/.test(s); k++)
-    s = s.replace(/\u0001([^\u0001-\u0006]*)\u0002([^\u0001-\u0006]*)\u0003/g, (m, a, b) => fr(a, b))
-      .replace(/\u0004([^\u0001-\u0006]*)\u0005([^\u0001-\u0006]*)\u0006/g, (m, n, x) => rt(x, n));
-  return s;
-}
-// tgBtSvg: teks rajah SVG dengan pecahan bertingkat & punca; y = garis tengah, st = gaya isi (cth 'style="fill:var(--tx)"')
-function tgBtTree(s) {
-  let i = 0;
-  const run = stop => {
-    const out = []; let buf = '';
-    const fl = () => { if (buf) out.push({ t: 's', v: buf }); buf = ''; };
-    while (i < s.length) {
-      const c = s[i];
-      if (stop.includes(c)) break;
-      if (c === '\u0001') { fl(); i++; const a = run('\u0002'); i++; const b = run('\u0003'); i++; out.push({ t: 'f', a, b }); }
-      else if (c === '\u0004') { fl(); i++; const n = run('\u0005'); i++; const k = run('\u0006'); i++; out.push({ t: 'r', n, k }); }
-      else { buf += c; i++; }
-    }
-    fl(); return out;
-  };
-  return run('');
-}
-const tgBtCW = ch => (ch === ' ' ? .27 : /[()[\].,:;'|]/.test(ch) ? .34 : ch === '1' ? .5 : /\d/.test(ch) ? .6 : /[mwMW]/.test(ch) ? .86 : /[−+=×÷<>≤≥]/.test(ch) ? .64 : /[ijlrtf]/.test(ch) ? .32 : /[A-Z]/.test(ch) ? .68 : ch === '°' ? .4 : .57);
-function tgBtMeas(L, z) {
-  let w = 0, up = z * .5, dn = z * .5;
-  L.forEach(n => {
-    if (n.t === 's') n.w = [...n.v].reduce((a, ch) => a + z * tgBtCW(ch), 0);
-    else if (n.t === 'f') { const z2 = z * .8, A = tgBtMeas(n.a, z2), B = tgBtMeas(n.b, z2); n.A = A; n.B = B; n.w = Math.max(A.w, B.w) + z * .24; up = Math.max(up, A.up + A.dn + z * .12); dn = Math.max(dn, B.up + B.dn + z * .12); }
-    else { const K = tgBtMeas(n.k, z), N = tgBtMeas(n.n, z * .5); n.K = K; n.ix = n.n.length ? Math.max(0, N.w - z * .25) : 0; n.w = K.w + z * .76 + n.ix; up = Math.max(up, K.up + z * .14); }
-    w += n.w;
-  });
-  return { w, up, dn };
-}
-function tgBtDraw(L, x, y, z, st, fw) {
-  let o = '';
-  const r = v => +v.toFixed(1), col = (st.match(/var\(--[\w-]+\)|#[0-9a-fA-F]{3,8}/) || ['currentColor'])[0];
-  L.forEach(n => {
-    if (n.t === 's') o += `<text x="${r(x)}" y="${r(y)}" ${st} font-size="${r(z)}" font-weight="${fw}" dominant-baseline="central">${n.v.replace(/ /g, ' ')}</text>`;
-    else if (n.t === 'f') {
-      o += tgBtDraw(n.a, x + (n.w - n.A.w) / 2, y - z * .12 - n.A.dn, z * .8, st, fw) + tgBtDraw(n.b, x + (n.w - n.B.w) / 2, y + z * .12 + n.B.up, z * .8, st, fw);
-      o += `<line x1="${r(x + z * .06)}" y1="${r(y)}" x2="${r(x + n.w - z * .06)}" y2="${r(y)}" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 14))}"/>`;
-    } else {
-      const x0 = x + n.ix, rw = z * .62, top = y - n.K.up - z * .1;
-      if (n.n.length) o += tgBtDraw(n.n, x, y - z * .38, z * .5, st, fw);
-      o += `<path d="M${r(x0)} ${r(y + z * .05)} L${r(x0 + rw * .3)} ${r(y - z * .05)} L${r(x0 + rw * .6)} ${r(y + z * .5)} L${r(x0 + rw)} ${r(top)} L${r(x + n.w)} ${r(top)}" fill="none" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 13))}" stroke-linejoin="round"/>`;
-      o += tgBtDraw(n.k, x0 + rw + z * .06, y, z, st, fw);
-    }
-    x += n.w;
-  });
-  return o;
-}
-const tgBtW = (t, z) => tgBtMeas(tgBtTree(tgBtTok(String(t))), z).w;
-function tgBtSvg(x, y, t, st, z, anchor = 'middle', fw = 700) {
-  const L = tgBtTree(tgBtTok(String(t))), m = tgBtMeas(L, z), x0 = anchor === 'start' ? x : anchor === 'end' ? x - m.w : x - m.w / 2;
-  return `<g>${tgBtDraw(L, x0, y, z, st, fw)}</g>`;
-}
-function tgBtO(o) {
-  if (typeof o === 'string') return tgBt(o);
-  if (Array.isArray(o)) return o.map(tgBtO);
-  if (o && typeof o === 'object') for (const k in o) if (!/fig|svg|img|^type$|^id$|^key$/i.test(k)) o[k] = tgBtO(o[k]);
-  return o;
-}
-
-const tgGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-// pecahan termudah dengan tanda tolak sebenar (−)
-const tgFr = (n, d) => {
-  if (d < 0) { n = -n; d = -d; }
-  const g = tgGcd(n, d) || 1; n /= g; d /= g;
-  return (n < 0 ? '−' : '') + Math.abs(n) + (d === 1 ? '' : '/' + d);
-};
-const tgAdd = (a, b) => { const n = a[0] * b[1] + b[0] * a[1], d = a[1] * b[1], g = tgGcd(n, d) || 1; return [n / g, d / g]; };
-const tgMul = (a, k) => { const n = a[0] * k, g = tgGcd(n, a[1]) || 1; return [n / g, a[1] / g]; };
-const tgRad = d => d * Math.PI / 180, tgDeg = r => r * 180 / Math.PI;
+const tgRad = d => d * Math.PI / 180, tgDeg = x => x * 180 / Math.PI;
 const TGF = { sin: d => Math.sin(tgRad(d)), kos: d => Math.cos(tgRad(d)), tan: d => Math.tan(tgRad(d)) };
-const TGINV = { sin: v => tgDeg(Math.asin(v)), kos: v => tgDeg(Math.acos(v)), tan: v => tgDeg(Math.atan(v)) };
-const tg4 = x => x.toFixed(4);
-const tg2 = x => x.toFixed(2);
-// darjah perpuluhan → darjah dan minit (minit dibundarkan)
-const tgDM = deg => { let D = Math.floor(deg), M = Math.round((deg - D) * 60); if (M === 60) { D++; M = 0; } return `${D}°${M}′`; };
-// rawak: tgRG untuk Latihan Kelas / games, tgRW (berbenih) untuk Lembaran Kerja
-const tgRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
-const tgRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const tgShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const tgSide = (a, b) => [a, b].sort().join('');
-// ∠XVY bagi bucu V (jiran disusun ikut abjad)
-const tgAng = (V, a, b) => { const [x, y] = [a, b].sort(); return `∠${x}${V}${y}`; };
-
-/* =================== data bersama =================== */
-// [bertentangan, bersebelahan, hipotenus] (tripel Pythagoras)
-const TGTRIP = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25], [6, 8, 10], [8, 6, 10], [9, 12, 15], [12, 9, 15], [20, 21, 29], [21, 20, 29], [9, 40, 41], [12, 16, 20]];
-const TGHUR3 = [['A', 'B', 'C'], ['P', 'Q', 'R'], ['K', 'L', 'M'], ['D', 'E', 'F'], ['S', 'T', 'U'], ['X', 'Y', 'Z'], ['G', 'H', 'J']];
-const TGHUR4 = [['A', 'B', 'C', 'D'], ['P', 'Q', 'R', 'S'], ['K', 'L', 'M', 'N'], ['E', 'F', 'G', 'H'], ['T', 'U', 'V', 'W']];
-const TGWHAT = { hyp: 'hipotenus', opp: 'sisi bertentangan', adj: 'sisi bersebelahan' };
+const TGI = { sin: v => tgDeg(Math.asin(v)), kos: v => tgDeg(Math.acos(v)), tan: v => tgDeg(Math.atan(v)) };
 const TGFN = ['sin', 'kos', 'tan'];
-const TGNISBAH = { sin: 'bertentangan ÷ hipotenus', kos: 'bersebelahan ÷ hipotenus', tan: 'bertentangan ÷ bersebelahan' };
-// nilai tepat sudut khas
-const TGKHAS = {
-  'sin 30°': '1/2', 'sin 45°': '1/√2', 'sin 60°': '√3/2',
-  'kos 30°': '√3/2', 'kos 45°': '1/√2', 'kos 60°': '1/2',
-  'tan 30°': '1/√3', 'tan 45°': '1', 'tan 60°': '√3'
-};
-const TGKHASV = ['1/2', '1/√2', '√3/2', '1/√3', '1', '√3'];
-// sebutan rasional bagi operasi: [paparan, gantian, nilai [n, d]]
-const TGTERM = [
-  ['sin 30°', '1/2', [1, 2]], ['kos 60°', '1/2', [1, 2]], ['tan 45°', '1', [1, 1]],
-  ['sin 60° × kos 30°', '√3/2 × √3/2', [3, 4]], ['tan 30° × tan 60°', '1/√3 × √3', [1, 1]],
-  ['sin 45° × kos 45°', '1/√2 × 1/√2', [1, 2]], ['kos 30° × tan 30°', '√3/2 × 1/√3', [1, 2]],
-  ['sin 60° × tan 60°', '√3/2 × √3', [3, 2]]
-];
-const TGBS1 = [
-  ['Hipotenus ialah sisi terpanjang dalam segi tiga bersudut tegak.', true, 'Hipotenus bertentangan dengan sudut tegak, iaitu sudut terbesar, maka ia sisi terpanjang.'],
-  ['Hipotenus boleh menjadi sisi bersebelahan bagi suatu sudut tirus.', false, 'Hipotenus menyentuh sudut tirus tetapi ia tidak dipanggil sisi bersebelahan.'],
-  ['Sisi bertentangan bagi suatu sudut tidak menyentuh bucu sudut itu.', true, 'Sisi bertentangan berada berhadapan dengan sudut itu.'],
-  ['Sisi bertentangan bagi satu sudut tirus ialah sisi bersebelahan bagi sudut tirus yang satu lagi.', true, 'Kedua-dua sisi pendek bertukar peranan apabila sudut yang dirujuk bertukar.'],
-  ['Hipotenus bertukar apabila sudut tirus yang dirujuk bertukar.', false, 'Hipotenus sentiasa bertentangan dengan sudut tegak, jadi ia tidak bertukar.'],
-  ['Sisi bersebelahan bagi suatu sudut menyentuh bucu sudut itu.', true, 'Sisi bersebelahan ialah sisi yang menyentuh sudut itu, selain hipotenus.'],
-  ['Sisi tegak dalam rajah sentiasa sisi bertentangan.', false, 'Nama sisi bergantung pada kedudukan sudut yang dirujuk, bukan arah sisi.'],
-  ['Setiap segi tiga bersudut tegak mempunyai dua sudut tirus.', true, 'Jumlah sudut 180°, satu sudut 90°, maka dua sudut lagi tirus.']
-];
-const TGBS2 = [
-  ['sin θ = sisi bertentangan ÷ hipotenus.', true, 'Ini ialah takrif sinus.'],
-  ['tan θ = sisi bersebelahan ÷ sisi bertentangan.', false, 'tan θ = sisi bertentangan ÷ sisi bersebelahan.'],
-  ['Nilai sin θ bagi sudut tirus sentiasa kurang daripada 1.', true, 'Sisi bertentangan sentiasa lebih pendek daripada hipotenus.'],
-  ['Apabila θ bertambah, nilai kos θ juga bertambah.', false, 'Apabila θ bertambah, kos θ berkurang.'],
-  ['Dua segi tiga bersudut tegak yang berlainan saiz tetapi mempunyai sudut θ yang sama mempunyai nilai sin θ yang sama.', true, 'Bagi sudut yang sama, nisbah sisi adalah tetap.'],
-  ['Nilai tan θ tidak boleh melebihi 1.', false, 'tan θ melebihi 1 apabila θ > 45°, contohnya tan 60° = √3.'],
-  ['kos θ = sisi bersebelahan ÷ hipotenus.', true, 'Ini ialah takrif kosinus.'],
-  ['Jika saiz segi tiga digandakan, nilai tan θ juga digandakan.', false, 'Kedua-dua sisi digandakan, maka nisbahnya tidak berubah.']
-];
+const tgR = (x, n) => (Math.round(x * 10 ** n + 1e-7) / 10 ** n).toFixed(n);
+const tg2 = x => tgR(x, 2), tg4 = x => tgR(x, 4);
+const tgD = x => String(+(+x).toFixed(6));
+const tgDM = x => { const m = Math.round(x * 60); return `${Math.floor(m / 60)}° ${m % 60}′`; };
+const tgG = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
+const tgFr = (n, d) => { const g = tgG(n, d); return d / g === 1 ? String(n / g) : fr(n / g, d / g); };
+const tgFrS = (n, d) => { const g = tgG(n, d); return g === 1 ? fr(n, d) : `${fr(n, d)} = ${tgFr(n, d)}`; };   // tunjuk langkah permudahkan
+const tgV = s => `<i>${s}</i>`, tgAn = s => `∠<i>${s}</i>`;
+const tgRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const tgRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const tgPilih = (r, a, n) => { a = a.slice(); const o = []; while (o.length < n && a.length) o.push(a.splice(r.i(0, a.length - 1), 1)[0]); return o; };
+const tgJ = (cerita, ...b) => `<span class="qj">${cerita}${b.map((x, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${x}</span>`).join('')}</span>`;
+const tgA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const tgTbl = (kepala, baris) => { const s = kepala.length > 3 ? ' style="padding:10px 4px"' : ''; return `<table class="jd"${s ? ' style="font-size:min(18px,3.9vw)"' : ''}><thead><tr>${kepala.map(k => `<th${s}>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td${s}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
+const QV = { n: [d => ({ q: d.q })] };
+const tgQ = (q, ans, work, fig, figAns) => GEN_LQ('n', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const tgO = o => tgQ(o.q, o.ans, o.work, o.fig, o.figAns);
+const tgDari = L => (r, i) => tgO(L[i == null ? r.i(0, L.length - 1) : i % L.length](r));
 
-/* =================== rajah =================== */
-const tgT = (x, y, t, c = 'tx', sz = 16, a = 'middle') => /[\u0001\u0004]/.test(tgBtTok(String(t))) ? tgBtSvg(x, y, t, `style="fill:var(--${c})" font-family="Space Grotesk, sans-serif"`, sz, a) : `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const tgL = (p, q, c, w = 3.5, dash) => `<line x1="${+p[0].toFixed(1)}" y1="${+p[1].toFixed(1)}" x2="${+q[0].toFixed(1)}" y2="${+q[1].toFixed(1)}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="7 6"' : ''}/>`;
-const tgU = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
-const tgRt = (M, P1, P2, k = 11) => { const u = tgU(M, P1), v = tgU(M, P2), a = [M[0] + u[0] * k, M[1] + u[1] * k], b = [a[0] + v[0] * k, a[1] + v[1] * k], c = [M[0] + v[0] * k, M[1] + v[1] * k]; return `<polyline points="${a.map(n => n.toFixed(1))} ${b.map(n => n.toFixed(1))} ${c.map(n => n.toFixed(1))}" style="fill:none;stroke:var(--tx)" stroke-width="1.8"/>`; };
-function tgArc(V, P1, P2, r, lab, c = 'pa') {
-  const u = tgU(V, P1), v = tgU(V, P2), a = [V[0] + u[0] * r, V[1] + u[1] * r], b = [V[0] + v[0] * r, V[1] + v[1] * r], cr = u[0] * v[1] - u[1] * v[0];
-  let s = `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${cr > 0 ? 1 : 0} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" style="fill:none;stroke:var(--${c})" stroke-width="3" stroke-linecap="round"/>`;
-  if (lab) { const bx = u[0] + v[0], by = u[1] + v[1], L = Math.hypot(bx, by) || 1, k = r + 9 + lab.length * 3.2; s += tgT(V[0] + bx / L * k, V[1] + by / L * k, lab, c, 15); }
-  return s;
+/* =================== rajah (ikut skala) =================== */
+const tgT = (x, y, t, c = 'tx', sz = 17, a = 'middle') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="700" font-family="Inter, sans-serif" text-anchor="${a}" dominant-baseline="central"${/^[A-Za-z]$/.test(t) ? ' font-style="italic"' : ''}>${t}</text>`;
+const tgU = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], d = Math.hypot(x, y) || 1; return [x / d, y / d]; };
+const tgPt = a => a.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+/* tgF({ P: {nama:[x,y]} (y ke atas), isi:[[nama…],warna], L:[[a,b,'putus'?,warna?]], R:[[v,a,b]] sudut tegak, A:[[v,a,b,label,jejari?]],
+   S:[[a,b,label,rujukan]] label sisi di sebelah bertentangan rujukan, T:[[a,b,n]] tanda sama panjang, V:'ABC' label bucu, VD:{A:[dx,dy]},
+   rot, flip, latar: q => svg, atas: q => svg, m:[mx,my], had: tinggi maksimum }) */
+function tgF(o) {
+  const K = Object.keys(o.P), Q = {}, c = Math.cos(tgRad(o.rot || 0)), s = Math.sin(tgRad(o.rot || 0));
+  K.forEach(k => { let [x, y] = o.P[k]; if (o.flip) x = -x; Q[k] = [x * c - y * s, -(x * s + y * c)]; });
+  const X = K.map(k => Q[k][0]), Y = K.map(k => Q[k][1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  const [mx, my] = o.m || [48, 34], W = 320, z = Math.min((W - 2 * mx) / (x1 - x0 || 1), ((o.had || 240) - 2 * my) / (y1 - y0 || 1)), H = (y1 - y0) * z + 2 * my, ox = (W - (x1 - x0) * z) / 2;
+  K.forEach(k => { Q[k] = [ox + (Q[k][0] - x0) * z, my + (Q[k][1] - y0) * z]; });
+  let b0 = 0, b1 = W; const lebar = (x, t, a) => { const w = t.length * 10 + 8, l = a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x; b0 = Math.min(b0, l); b1 = Math.max(b1, l + w); };   // lebarkan paparan jika label panjang
+  let g = o.latar ? o.latar(Q, z) : '';
+  (o.isi || []).forEach(([a, w]) => { g += `<polygon points="${tgPt([...a].map(k => Q[k]))}" style="fill:var(--${w || 'pu'});fill-opacity:.14;stroke:none"/>`; });
+  (o.L || []).forEach(([a, b, p, w]) => { g += `<line x1="${Q[a][0].toFixed(1)}" y1="${Q[a][1].toFixed(1)}" x2="${Q[b][0].toFixed(1)}" y2="${Q[b][1].toFixed(1)}" style="stroke:var(--${w || 'tx'})" stroke-width="${p ? 2 : 2.8}" stroke-linecap="round"${p ? ' stroke-dasharray="6 5"' : ''}/>`; });
+  (o.R || []).forEach(([v, a, b]) => { const u = tgU(Q[v], Q[a]), w = tgU(Q[v], Q[b]), k = 11, V = Q[v]; g += `<polyline points="${tgPt([[V[0] + u[0] * k, V[1] + u[1] * k], [V[0] + (u[0] + w[0]) * k, V[1] + (u[1] + w[1]) * k], [V[0] + w[0] * k, V[1] + w[1] * k]])}" style="fill:none;stroke:var(--tx)" stroke-width="1.8"/>`; });
+  (o.T || []).forEach(([a, b, n]) => { const u = tgU(Q[a], Q[b]), m = [(Q[a][0] + Q[b][0]) / 2, (Q[a][1] + Q[b][1]) / 2]; for (let i = 0; i < (n || 1); i++) { const e = (i - ((n || 1) - 1) / 2) * 5, x = m[0] + u[0] * e, y = m[1] + u[1] * e; g += `<line x1="${(x - u[1] * 7).toFixed(1)}" y1="${(y + u[0] * 7).toFixed(1)}" x2="${(x + u[1] * 7).toFixed(1)}" y2="${(y - u[0] * 7).toFixed(1)}" style="stroke:var(--tx)" stroke-width="2"/>`; } });
+  (o.A || []).forEach(([v, a, b, t, rr]) => {
+    const u = tgU(Q[v], Q[a]), w = tgU(Q[v], Q[b]), r = rr || 27, V = Q[v], cr = u[0] * w[1] - u[1] * w[0], h = Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1]))) / 2;
+    g += `<path d="M${(V[0] + u[0] * r).toFixed(1)} ${(V[1] + u[1] * r).toFixed(1)} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${(V[0] + w[0] * r).toFixed(1)} ${(V[1] + w[1] * r).toFixed(1)}" style="fill:none;stroke:var(--am)" stroke-width="2.4"/>`;
+    if (t) { const bi = tgU([0, 0], [u[0] + w[0], u[1] + w[1]]), pj = t.replace(/<[^>]*>/g, '').length, tebal = Math.abs(bi[1]) * pj * 4.6 + Math.abs(bi[0]) * 9 + 3, k = Math.max(r + 6 + Math.abs(bi[0]) * pj * 4.4 + Math.abs(bi[1]) * 7, tebal / Math.tan(h) + Math.abs(bi[0]) * pj * 4.4); g += tgT(V[0] + bi[0] * Math.min(k, 96), V[1] + bi[1] * Math.min(k, 96), t, 'am', 16); }
+  });
+  (o.S || []).forEach(([a, b, t, f, w]) => { const p = Q[a], q = Q[b], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], u = tgU(p, q); let n = [-u[1], u[0]]; const F = Array.isArray(f) ? f : Q[f]; if (F && (F[0] - m[0]) * n[0] + (F[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]]; const j = Math.abs(n[0]) < .3 ? 'middle' : n[0] > 0 ? 'start' : 'end'; lebar(m[0] + n[0] * (j === 'middle' ? 14 : 9), t, j); g += tgT(m[0] + n[0] * (j === 'middle' ? 14 : 9), m[1] + n[1] * 15, t, w || 'tx', 16, j); });
+  const cx = K.reduce((t, k) => t + Q[k][0], 0) / K.length, cy = K.reduce((t, k) => t + Q[k][1], 0) / K.length;
+  [...(o.V || '')].forEach(k => { const d = (o.VD || {})[k] || tgU([cx, cy], Q[k]); g += tgT(Q[k][0] + d[0] * 15, Q[k][1] + d[1] * 15, k, 'tx', 18); });
+  if (o.atas) g += o.atas(Q, z);
+  return `<svg viewBox="${b0.toFixed(0)} 0 ${(b1 - b0).toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="${esc(o.nama || 'Gambar rajah segi tiga bersudut tegak')}">${g}</svg>`;
 }
-function tgSideLab(p, q, cen, t, c) {
-  const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1;
-  let nx = -dy / L, ny = dx / L; if ((mx - cen[0]) * nx + (my - cen[1]) * ny < 0) { nx = -nx; ny = -ny; }
-  return tgT(mx + nx * 14, my + ny * 15, t, c, 16, Math.abs(nx) < .35 ? 'middle' : nx > 0 ? 'start' : 'end');
+const TGH3 = [['A', 'B', 'C'], ['P', 'Q', 'R'], ['K', 'L', 'M'], ['D', 'E', 'F'], ['S', 'T', 'U'], ['X', 'Y', 'Z'], ['G', 'H', 'J']];
+const tgOri = r => ({ rot: r.p([0, 0, 90, 180, 270, 25, -30, 145, 205]), flip: r.i(0, 1) === 1 });
+/* segi tiga bersudut tegak: a = bucu sudut yang dirujuk, b = sudut tegak, c = bucu ketiga; th = saiz sudut di a (darjah) */
+function tgTri(th, o) {
+  const P = { a: [0, 0], b: [Math.cos(tgRad(th)), 0], c: [Math.cos(tgRad(th)), Math.sin(tgRad(th))] }, H = o.V || null, n = k => H ? H['abc'.indexOf(k)] : k;
+  const M = {}; 'abc'.split('').forEach(k => { M[n(k)] = P[k]; }); const [a, b, c] = ['a', 'b', 'c'].map(n);
+  return tgF(Object.assign({ P: M, isi: [[[a, b, c]]], L: [[a, b], [b, c], [a, c]], R: [[b, a, c]], A: [].concat(o.th ? [[a, b, c, o.th]] : [], o.th2 ? [[c, a, b, o.th2]] : []), S: [].concat(o.hyp ? [[a, c, o.hyp, b]] : [], o.opp ? [[b, c, o.opp, a]] : [], o.adj ? [[a, b, o.adj, c]] : []), V: H ? H.join('') : '' }, o.ori || {}));
 }
-// segi tiga bersudut tegak: A = bucu sudut θ, R = sudut tegak, C = bucu ketiga
-// o = { w, h (bersebelahan, bertentangan: nisbah bentuk), rot 0–3, flip, V:[nA,nR,nC], th, hyp, opp, adj, col, label }
-function tgTri(o) {
-  const w = o.w || 4, h = o.h || 3;
-  let p = [[0, 0], [w, 0], [w, h]];
-  if (o.flip) p = p.map(([x, y]) => [-x, y]);
-  for (let i = 0; i < (o.rot || 0); i++) p = p.map(([x, y]) => [-y, x]);
-  p = p.map(([x, y]) => [x, -y]);
-  const xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const s = Math.min(190 / (x1 - x0), 140 / (y1 - y0)), ox = 160 - s * (x0 + x1) / 2, oy = 117 - s * (y0 + y1) / 2;
-  const [A, R, C] = p.map(([x, y]) => [ox + s * x, oy + s * y]), cen = [(A[0] + R[0] + C[0]) / 3, (A[1] + R[1] + C[1]) / 3];
-  const ch = o.col ? 'am' : 'tx', co = o.col ? 'pk' : 'tx', ca = o.col ? 'tr' : 'tx';
-  let g = `<polygon points="${A.map(n => n.toFixed(1))} ${R.map(n => n.toFixed(1))} ${C.map(n => n.toFixed(1))}" style="fill:var(--pu);fill-opacity:.1;stroke:none"/>`;
-  g += tgL(A, C, ch, o.col ? 4.5 : 3.5) + tgL(R, C, co, o.col ? 4 : 3.5) + tgL(A, R, ca, o.col ? 4 : 3.5) + tgRt(R, A, C);
-  if (o.th) { const r = Math.max(18, Math.min(34, .3 * Math.hypot(R[0] - A[0], R[1] - A[1]))); g += tgArc(A, R, C, r, o.th); }
-  if (o.hyp) g += tgSideLab(A, C, cen, o.hyp, ch);
-  if (o.opp) g += tgSideLab(R, C, cen, o.opp, co);
-  if (o.adj) g += tgSideLab(A, R, cen, o.adj, ca);
-  if (o.V) [A, R, C].forEach((q, i) => { const dx = q[0] - cen[0], dy = q[1] - cen[1], L = Math.hypot(dx, dy) || 1; g += tgT(q[0] + dx / L * 16, q[1] + dy / L * 16, o.V[i], 'tx', 18); });
-  return `<svg viewBox="0 0 320 234" role="img" aria-label="${esc(o.label || 'Segi tiga bersudut tegak')}" font-family="Inter, sans-serif">${g}</svg>`;
-}
-// orientasi rawak
-const tgOri = r => ({ rot: r.i(0, 3), flip: r.f() < .5 });
-// ∆ABC bersudut tegak di B, D pada AC dengan BD ⊥ AC; ang = bucu yang ditanda lengkok ('A' atau 'C')
-function tgAltFig(L, phi, ang) {
-  const [nA, nB, nC, nD] = L, A = [34, 184], C = [286, 184], B = [160 + 126 * Math.cos(tgRad(phi)), 184 - 126 * Math.sin(tgRad(phi))], D = [B[0], 184];
-  let g = `<polygon points="${A} ${B.map(n => n.toFixed(1))} ${C}" style="fill:var(--pu);fill-opacity:.1;stroke:none"/>`;
-  g += tgL(A, B, 'tx') + tgL(B, C, 'tx') + tgL(A, C, 'tx') + tgL(B, D, 'tx', 3) + tgRt(B, A, C, 12) + tgRt(D, B, C, 10);
-  if (ang === 'A') g += tgArc(A, C, B, 26, '');
-  if (ang === 'C') g += tgArc(C, A, B, 26, '');
-  g += tgT(A[0] - 12, A[1] + 4, nA, 'tx', 18) + tgT(C[0] + 12, C[1] + 4, nC, 'tx', 18) + tgT(B[0], B[1] - 16, nB, 'tx', 18) + tgT(D[0], D[1] + 18, nD, 'tx', 18);
-  return `<svg viewBox="0 0 320 214" role="img" aria-label="Segi tiga bersudut tegak dengan garis serenjang dari bucu sudut tegak" font-family="Inter, sans-serif">${g}</svg>`;
-}
-// rajah konteks: tangga, tanjakan, layang-layang, tiang
-function tgCtxFig(kind, th, labs) {
-  const c = Math.cos(tgRad(th)), s = Math.sin(tgRad(th));
-  let g = '', A, R, C;
-  if (kind === 'tangga') {
-    const L = 170 / Math.max(s, .55); A = [250 - L * c, 196]; R = [250, 196]; C = [250, 196 - L * s];
-    g += `<rect x="250" y="14" width="22" height="182" style="fill:var(--mu);fill-opacity:.25;stroke:var(--mu)" stroke-width="1.5"/>`;
-  } else if (kind === 'tanjakan' || kind === 'gelongsor') {
-    const k = Math.min(240, 150 / Math.max(Math.tan(tgRad(th)), .3)); A = [270 - k, 196]; R = [270, 196]; C = [270, 196 - k * Math.tan(tgRad(th))];
-  } else {
-    const k = Math.min(230, 170 / Math.max(Math.tan(tgRad(th)), .5)); A = [40, 196]; R = [40 + k, 196]; C = [40 + k, 196 - k * Math.tan(tgRad(th))];
-    if (kind === 'layang') g += `<polygon points="${C[0]},${C[1] - 16} ${C[0] + 12},${C[1]} ${C[0]},${C[1] + 16} ${C[0] - 12},${C[1]}" style="fill:var(--pk);stroke:var(--pk)" stroke-width="1.5"/>`;
-  }
-  const cen = [(A[0] + R[0] + C[0]) / 3, (A[1] + R[1] + C[1]) / 3];
-  g = `<line x1="14" y1="196" x2="306" y2="196" style="stroke:var(--mu)" stroke-width="3"/>` + g;
-  g += `<polygon points="${A.map(n => n.toFixed(1))} ${R.map(n => n.toFixed(1))} ${C.map(n => n.toFixed(1))}" style="fill:var(--pu);fill-opacity:.1;stroke:none"/>`;
-  g += tgL(A, C, 'am', 4.5) + tgL(R, C, 'tx', 3, true) + tgL(A, R, 'tx', 3, kind !== 'tangga' && kind !== 'tiang') + tgRt(R, A, C) + tgArc(A, R, C, 30, labs.th);
-  if (labs.hyp) g += tgSideLab(A, C, cen, labs.hyp, 'am');
-  if (labs.opp) g += tgSideLab(R, C, cen, labs.opp, 'pk');
-  if (labs.adj) g += tgT((A[0] + R[0]) / 2, 214, labs.adj, 'tr', 16);
-  return `<svg viewBox="0 0 320 228" role="img" aria-label="Rajah situasi" font-family="Inter, sans-serif">${g}</svg>`;
-}
+const tgS = (a, b) => [a, b].sort().join('');
+const tgNis = (fn, o, a, h) => fn === 'sin' ? [o, h] : fn === 'kos' ? [a, h] : [o, a];
+const TGNM = { sin: ['sisi bertentangan', 'hipotenus'], kos: ['sisi bersebelahan', 'hipotenus'], tan: ['sisi bertentangan', 'sisi bersebelahan'] };
+const TGTRIP = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25], [6, 8, 10], [8, 6, 10], [9, 12, 15], [12, 9, 15], [20, 21, 29], [21, 20, 29], [12, 16, 20], [16, 12, 20], [10, 24, 26], [15, 20, 25]];
+const TGNAMA = ['Hafiz', 'Mei Ling', 'Kavitha', 'Jun Wei', 'Nurul', 'Dinesh', 'Farah', 'Melvin'];
+const tgKed = s => [...s];
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 5.1.1 Sisi segi tiga ---------- */
-  kenalSisi: [
-    ({ what, tri }) => ({ q: `Rajah di bawah menunjukkan segi tiga bersudut tegak ${tri}. Namakan ${what} bagi sudut θ.` }),
-    ({ what }) => ({ q: `Berdasarkan rajah di bawah, sisi manakah ialah ${what} bagi sudut θ?` }),
-    ({ what, tri }) => ({ q: `Dalam ∆${tri} di bawah, θ ialah sudut tirus. Nyatakan ${what} bagi θ.` }),
-    ({ what, other, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata sisi ${other} dalam rajah di bawah ialah ${what} bagi sudut θ. Adakah ${N} betul?` }, salah(N, ans, `${other} bukan ${what} bagi θ.`)); }
-  ],
-  kenalNama: [
-    ({ tri, rt, what, ang }) => ({ q: `Dalam ∆${tri}, ${rt} = 90°. Nyatakan ${what} bagi ${ang}.` }),
-    ({ tri, rt, what, ang }) => ({ q: `∆${tri} ialah segi tiga bersudut tegak dengan ${rt} = 90°. Sisi manakah ialah ${what} bagi ${ang}?` }),
-    ({ tri, rt, what, ang }) => ({ q: `Diberi ∆${tri} dengan ${rt} = 90°. Namakan ${what} jika sudut yang dirujuk ialah ${ang}.` }),
-    ({ tri, rt, what, ang }) => ({ q: `Lakarkan ∆${tri} dengan ${rt} = 90°. Kemudian, nyatakan ${what} bagi ${ang}.` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  duaSudut: [
-    ({ a1, a2 }) => ({ q: `Berdasarkan rajah di bawah, nyatakan (a) sisi bertentangan bagi ${a1}, (b) sisi bersebelahan bagi ${a2}.` }),
-    ({ a1, a2 }) => ({ q: `Rajah di bawah menunjukkan segi tiga bersudut tegak. Namakan (a) sisi bertentangan bagi ${a1} dan (b) sisi bersebelahan bagi ${a2}.` }),
-    ({ a1, a2 }) => ({ q: `Dalam rajah di bawah, (a) sisi manakah bertentangan dengan ${a1}? (b) Sisi manakah bersebelahan dengan ${a2}?` })
-  ],
-  sudutDari: [
-    ({ sd, peranan }) => ({ q: `Berdasarkan rajah di bawah, sisi ${sd} ialah ${peranan} bagi sudut tirus yang mana?` }),
-    ({ sd, peranan }) => ({ q: `Dalam rajah di bawah, nyatakan sudut tirus yang mempunyai ${sd} sebagai ${peranan}nya.` }),
-    ({ sd, peranan, ans }) => { const N = vnama(); return { q: `${N} ingin menggunakan ${sd} sebagai ${peranan}. Sudut tirus manakah yang perlu ${N} rujuk dalam rajah di bawah?` }; }
-  ],
-  k511: [
-    ({ A, B, C, D }) => ({ q: `Dalam rajah di bawah, ${tgAng(B, A, C)} = 90° dan ${B}${D} berserenjang dengan ${A}${C}. (a) Namakan hipotenus bagi ∆${A}${B}${C} dan ∆${B}${C}${D}. (b) Dalam ∆${B}${C}${D}, namakan sisi bertentangan dan sisi bersebelahan bagi ${tgAng(C, B, D)}.`, ans: `(a) ${tgSide(A, C)}; ${tgSide(B, C)} (b) bertentangan ${tgSide(B, D)}, bersebelahan ${tgSide(C, D)}`, work: [`∆${A}${B}${C}: sudut tegak di ${B}, maka hipotenus = ${tgSide(A, C)}.`, `∆${B}${C}${D}: sudut tegak di ${D}, maka hipotenus = ${tgSide(B, C)}.`, `Bagi ${tgAng(C, B, D)}: sisi yang tidak menyentuh ${C} ialah ${tgSide(B, D)} (bertentangan); sisi yang menyentuh ${C} selain hipotenus ialah ${tgSide(C, D)} (bersebelahan).`] }),
-    ({ A, B, C, D }) => ({ q: `Dalam rajah di bawah, ${tgAng(B, A, C)} = 90° dan ${B}${D} ⊥ ${A}${C}. (a) Namakan hipotenus bagi ∆${A}${B}${D}. (b) Dalam ∆${A}${B}${D}, namakan sisi bertentangan dan sisi bersebelahan bagi ${tgAng(A, B, D)}.`, ans: `(a) ${tgSide(A, B)} (b) bertentangan ${tgSide(B, D)}, bersebelahan ${tgSide(A, D)}`, work: [`∆${A}${B}${D}: sudut tegak di ${D}, maka hipotenus = ${tgSide(A, B)}.`, `Bagi ${tgAng(A, B, D)}: ${tgSide(B, D)} tidak menyentuh ${A}, maka ia sisi bertentangan.`, `${tgSide(A, D)} menyentuh ${A} dan bukan hipotenus, maka ia sisi bersebelahan.`] }),
-    ({ A, B, C, D }) => ({ q: `Dalam rajah di bawah, ${tgAng(B, A, C)} = 90° dan ${B}${D} ⊥ ${A}${C}. Dalam ∆${B}${C}${D}, sisi ${B}${D} ialah sisi apa bagi (a) ${tgAng(C, B, D)}, (b) ${tgAng(B, C, D)}? (c) Namakan hipotenus ∆${B}${C}${D}.`, ans: `(a) sisi bertentangan (b) sisi bersebelahan (c) ${tgSide(B, C)}`, work: [`∆${B}${C}${D} bersudut tegak di ${D}, maka hipotenus = ${tgSide(B, C)}.`, `(a) ${tgAng(C, B, D)} di bucu ${C}: ${B}${D} tidak menyentuh ${C}, maka ia sisi bertentangan.`, `(b) ${tgAng(B, C, D)} di bucu ${B}: ${B}${D} menyentuh ${B} dan bukan hipotenus, maka ia sisi bersebelahan.`] })
-  ],
-
-  /* ---------- 5.1.2 sin, kos, tan ---------- */
-  nisbahRajah: [
-    ({ fn }) => ({ q: `Berdasarkan rajah di bawah, cari nilai ${fn} θ. Beri jawapan sebagai pecahan termudah.` }),
-    ({ fn }) => ({ q: `Rajah di bawah menunjukkan sebuah segi tiga bersudut tegak. Tulis ${fn} θ dalam bentuk pecahan.` }),
-    ({ fn }) => ({ q: `Hitung ${fn} θ bagi segi tiga dalam rajah di bawah.` }),
-    ({ fn, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menulis ${fn} θ = ${wrong} bagi segi tiga di bawah. Adakah ${N} betul?` }, salah(N, ans, `${N} tersilap memilih sisi. ${fn} θ = ${TGNISBAH[fn]}.`)); },
-    ({ fn }) => ({ q: `Lengkapkan: Bagi segi tiga di bawah, ${fn} θ = ${TGNISBAH[fn]} = ___` })
-  ],
-  nisbahHuruf: [
-    ({ fn, ang }) => ({ q: `Berdasarkan rajah di bawah, ungkapkan ${fn} ${ang} sebagai nisbah dua sisi.` }),
-    ({ fn, ang }) => ({ q: `Tulis ${fn} ${ang} dalam sebutan sisi-sisi segi tiga di bawah.` }),
-    ({ fn, ang }) => ({ q: `Rajah di bawah menunjukkan segi tiga bersudut tegak. Nyatakan ${fn} ${ang} sebagai pecahan dua sisi.` })
-  ],
-  sisiKetiga: [
-    ({ fn, giv }) => ({ q: `Dalam segi tiga bersudut tegak di bawah, ${giv}. Cari nilai ${fn} θ.` }),
-    ({ fn, giv }) => ({ q: `Diberi ${giv}, seperti dalam rajah di bawah. Hitung ${fn} θ sebagai pecahan termudah.` }),
-    ({ fn }) => ({ q: `Satu sisi segi tiga di bawah tidak diberi. Cari ${fn} θ.` }),
-    ({ fn, giv }) => ({ q: `Rajah di bawah menunjukkan segi tiga bersudut tegak dengan ${giv}. Tentukan ${fn} θ.` })
-  ],
-  kesanSudut: [
-    ({ fn, a, b }) => ({ q: `Tanpa menggunakan kalkulator, yang manakah lebih besar: ${fn} ${a}° atau ${fn} ${b}°? Beri sebab.` }),
-    ({ fn, a, b }) => ({ q: `Bandingkan ${fn} ${a}° dengan ${fn} ${b}°. Yang manakah lebih besar? Terangkan.` }),
-    ({ fn, a, b, ans }) => { const N = vnama(); return { q: `${N} berkata ${fn} ${a}° dan ${fn} ${b}° mempunyai nilai yang sama kerana kedua-duanya nisbah ${fn}. Adakah ${N} betul?`, ans: `Tidak betul. ${ans}` }; },
-    ({ fn, a, b }) => ({ q: `Tanpa mengira, nyatakan sama ada ${fn} ${a}° lebih besar atau lebih kecil daripada ${fn} ${b}°.` })
-  ],
-  k512: [
-    ({ g, H, ansP }) => ({ q: `Dalam ∆PQR di bawah, ∠PQR = 90°, ${g.giv} dan PR = ${H} cm, dengan θ = ∠QPR. Hitung (a) panjang ${g.sideN}, (b) panjang ${g.sideM}, (c) ${g.f2} θ.`, ans: ansP }),
-    ({ g, H }) => ({ q: `Sebuah segi tiga bersudut tegak mempunyai hipotenus ${H} cm dan ${g.giv}, dengan θ sudut tirus. Cari (a) sisi bertentangan, (b) sisi bersebelahan, (c) ${g.f2} θ.`, rev: true }),
-    ({ g, H }) => ({ q: `Diberi ${g.giv}, dengan θ sudut tirus dalam segi tiga bersudut tegak yang hipotenusnya ${H} cm. Tentukan (a) sisi bertentangan, (b) sisi bersebelahan, dan (c) nilai ${g.f2} θ.`, rev: true })
-  ],
-
-  /* ---------- 5.1.4 nilai & sudut khas ---------- */
-  kalk: [
-    ({ fn, a }) => ({ q: `Dengan menggunakan kalkulator, cari nilai ${fn} ${a}° betul kepada 4 tempat perpuluhan.` }),
-    ({ fn, a }) => ({ q: `Tentukan nilai ${fn} ${a}°. Beri jawapan betul kepada 4 tempat perpuluhan.` }),
-    ({ fn, a }) => ({ q: `Hitung ${fn} ${a}° (4 tempat perpuluhan).` }),
-    ({ fn, a, ans }) => { const N = vnama(); return { q: `${N} mendapati ${fn} ${a}° = ${ans}. Semak jawapan ${N} dengan kalkulator dan nyatakan sama ada betul.`, ans: `Betul, ${fn} ${a}° = ${ans}` }; }
-  ],
-  sudutKalk: [
-    ({ fn, v }) => ({ q: `Diberi ${fn} θ = ${v} dan θ ialah sudut tirus. Cari θ betul kepada 2 tempat perpuluhan.` }),
-    ({ fn, v }) => ({ q: `Cari sudut tirus θ jika ${fn} θ = ${v}. Beri jawapan dalam darjah, 2 tempat perpuluhan.` }),
-    ({ fn, v }) => ({ q: `Dengan kalkulator, tentukan θ (2 tempat perpuluhan) bagi ${fn} θ = ${v}, 0° &lt; θ &lt; 90°.` })
-  ],
-  khas: [
-    ({ e }) => ({ q: `Tanpa menggunakan kalkulator, nyatakan nilai ${e}.` }),
-    ({ e }) => ({ q: `Tulis nilai tepat bagi ${e}.` }),
-    ({ e }) => ({ q: `Berdasarkan segi tiga sudut khas, apakah nilai ${e}?` })
-  ],
-  darjahMinit: [
-    ({ x, toDM }) => ({ q: toDM ? `Tukarkan ${x}° kepada darjah dan minit.` : `Tukarkan ${x} kepada darjah dalam bentuk perpuluhan.` }),
-    ({ x, toDM }) => ({ q: toDM ? `Ungkapkan ${x}° dalam darjah dan minit.` : `Ungkapkan ${x} dalam darjah perpuluhan.` }),
-    ({ x, toDM }) => ({ q: toDM ? `Sudut ${x}° ditulis dalam darjah dan minit sebagai ___` : `Sudut ${x} bersamaan ___ darjah (perpuluhan).` })
-  ],
-  operasi: [
-    ({ e }) => ({ q: `Tanpa menggunakan kalkulator, hitung nilai ${e}.` }),
-    ({ e }) => ({ q: `Nilaikan ${e} tanpa kalkulator.` }),
-    ({ e }) => ({ q: `Cari nilai tepat bagi ${e}.` }),
-    ({ e, ans }) => { const N = vnama(); return { q: `${N} mengira ${e} tanpa kalkulator. Apakah jawapan yang sepatutnya diperoleh ${N}?` }; }
-  ],
-  khasSudut: [
-    ({ eq }) => ({ q: `Diberi ${eq} dan θ ialah sudut tirus. Cari θ tanpa menggunakan kalkulator.` }),
-    ({ eq }) => ({ q: `Tanpa kalkulator, tentukan sudut tirus θ jika ${eq}.` }),
-    ({ eq }) => ({ q: `Jika ${eq}, dengan 0° &lt; θ &lt; 90°, apakah nilai θ?` })
-  ],
-  sudutMinit: [
-    ({ fn, v }) => ({ q: `Diberi ${fn} θ = ${v}. Cari sudut tirus θ dalam darjah dan minit.` }),
-    ({ fn, v }) => ({ q: `Cari θ, dalam darjah dan minit, jika ${fn} θ = ${v} dan θ ialah sudut tirus.` }),
-    ({ fn, v }) => ({ q: `Dengan menggunakan kalkulator, tentukan θ (darjah dan minit) bagi ${fn} θ = ${v}.` })
-  ],
-  k514: [
-    ({ s }) => ({ q: `Dalam rajah di bawah, ∠ABC = 90°, ∠BAC = ${s.ang}° dan ${s.giv}. Tanpa menggunakan kalkulator, cari panjang ${s.f1} dan ${s.f2}.` }),
-    ({ s }) => ({ q: `Rajah di bawah menunjukkan ∆ABC bersudut tegak di B dengan ∠BAC = ${s.ang}° dan ${s.giv}. Hitung ${s.f1} dan ${s.f2} dalam bentuk tepat (tanpa kalkulator).` }),
-    ({ s }) => ({ q: `Gunakan nilai sudut khas untuk mencari panjang ${s.f1} dan ${s.f2} dalam rajah di bawah, dengan ∠BAC = ${s.ang}° dan ${s.giv}.` })
-  ],
-
-  /* ---------- 5.1.7 penyelesaian masalah ---------- */
-  cariSisi: [
-    () => ({ q: 'Berdasarkan rajah di bawah, hitung panjang <i>x</i>. Beri jawapan betul kepada 2 tempat perpuluhan.' }),
-    () => ({ q: 'Cari nilai <i>x</i> dalam rajah di bawah (2 tempat perpuluhan).' }),
-    ({ th, fn }) => ({ q: `Rajah di bawah menunjukkan segi tiga bersudut tegak dengan sudut ${th}°. Gunakan ${fn} ${th}° untuk mencari <i>x</i>, betul kepada 2 tempat perpuluhan.` }),
-    () => ({ q: 'Tentukan panjang sisi bertanda <i>x</i> dalam rajah di bawah. Bundarkan kepada 2 tempat perpuluhan.' })
-  ],
-  cariSudut: [
-    () => ({ q: 'Berdasarkan rajah di bawah, cari sudut θ dalam darjah dan minit.' }),
-    () => ({ q: 'Hitung sudut θ dalam rajah di bawah. Beri jawapan dalam darjah dan minit.' }),
-    ({ fn }) => ({ q: `Gunakan nisbah ${fn} untuk mencari θ dalam rajah di bawah (darjah dan minit).` }),
-    () => ({ q: 'Tentukan saiz sudut θ dalam segi tiga di bawah, dalam darjah dan minit.' })
-  ],
-  pilihNisbah: [
-    () => ({ q: 'Nisbah trigonometri manakah (sin, kos atau tan) paling sesuai untuk mencari <i>x</i> dalam rajah di bawah? Beri sebab.' }),
-    () => ({ q: 'Untuk mencari <i>x</i> dalam rajah di bawah, nyatakan nisbah yang perlu digunakan dan tulis persamaannya.' }),
-    ({ ans }) => { const N = vnama(); return { q: `${N} ingin mencari <i>x</i> dalam rajah di bawah. Nisbah manakah yang patut ${N} gunakan?` }; }
-  ],
-  cariSisiB: [
-    () => ({ q: 'Berdasarkan rajah di bawah, hitung panjang <i>x</i> betul kepada 2 tempat perpuluhan.' }),
-    () => ({ q: 'Cari <i>x</i> dalam rajah di bawah. Beri jawapan kepada 2 tempat perpuluhan.' }),
-    ({ wrongx, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mendapati <i>x</i> = ${wrongx} bagi rajah di bawah. Adakah ${N} betul?` }, salah(N, ans, `${N} mendarab dengan nisbah. Oleh sebab <i>x</i> berada di penyebut, kita perlu membahagi.`)); },
-    () => ({ q: 'Rajah di bawah menunjukkan segi tiga bersudut tegak. Tentukan panjang <i>x</i> (2 tempat perpuluhan).' })
-  ],
-  konteks: [
-    ({ c }) => ({ q: c.q1 }),
-    ({ c }) => ({ q: c.q2 }),
-    ({ c }) => ({ q: c.q3 })
-  ],
-  k517: [
-    ({ t }) => ({ q: t.q, ans: t.ans, work: t.work })
-  ]
-};
-
-/* =================== pembina soalan (r = tgRG atau tgRW) =================== */
+/* =================== 5.1.1 · Sisi segi tiga bersudut tegak =================== */
 const TG = {};
-/* ---------- 5.1.1 ---------- */
-// segi tiga rawak berhuruf: V = [bucu θ, bucu tegak, bucu ketiga]
-function tgLetTri(r) {
-  const L = tgShuf(r, r.p(TGHUR3)), [nA, nR, nC] = L;
-  return { V: L, nA, nR, nC, hyp: tgSide(nA, nC), opp: tgSide(nR, nC), adj: tgSide(nA, nR), tri: L.slice().sort().join('') };
-}
-TG.kenalSisi = (r, k) => {
-  const t = tgLetTri(r), role = k == null ? r.p(['hyp', 'opp', 'adj']) : ['hyp', 'opp', 'adj'][k % 3], what = TGWHAT[role], ans = t[role];
-  const other = t[role === 'hyp' ? 'adj' : role === 'opp' ? 'adj' : 'hyp'];
-  const work = [`Sudut tegak di ${t.nR}, maka hipotenus = ${t.hyp} (bertentangan dengan sudut tegak).`, `Sisi yang tidak menyentuh θ (di ${t.nA}) ialah sisi bertentangan = ${t.opp}.`, `Sisi yang menyentuh θ selain hipotenus ialah sisi bersebelahan = ${t.adj}.`];
-  const tp = r.p([[4, 3], [3, 2], [5, 3], [2, 1.4], [3, 4]]);
-  return GEN_LQ('kenalSisi', { what, ans, other, tri: t.tri, work }, { fig: tgTri(Object.assign({ w: tp[0], h: tp[1], V: t.V, th: 'θ' }, tgOri(r))) });
-};
-TG.kenalNama = (r, k) => {
-  const t = tgLetTri(r), role = k == null ? r.p(['hyp', 'opp', 'adj']) : ['opp', 'adj', 'hyp'][k % 3];
-  const ang = tgAng(t.nA, t.nR, t.nC), rt = tgAng(t.nR, t.nA, t.nC);
-  const work = [`${rt} = 90°, maka hipotenus = ${t.hyp}.`, `${ang} berada di bucu ${t.nA}.`, `Bertentangan (tidak menyentuh ${t.nA}) = ${t.opp}; bersebelahan (menyentuh ${t.nA}, bukan hipotenus) = ${t.adj}.`];
-  return GEN_LQ('kenalNama', { tri: t.tri, rt, ang, what: TGWHAT[role], ans: t[role], work }, { figAns: tgTri(Object.assign({ w: 4, h: 3, V: t.V, th: 'θ', col: true, hyp: 'hip.', opp: 'bert.', adj: 'bers.' }, tgOri(r))) });
-};
-TG.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-TG.duaSudut = r => {
-  const t = tgLetTri(r), a1 = tgAng(t.nA, t.nR, t.nC), a2 = tgAng(t.nC, t.nA, t.nR), swap = r.f() < .5;
-  // (a) bertentangan bagi a1 / a2, (b) bersebelahan bagi yang lain
-  const [x1, x2] = swap ? [a2, a1] : [a1, a2];
-  const opp1 = swap ? t.adj : t.opp, adj2 = swap ? t.opp : t.adj;
-  const fig = tgTri(Object.assign({ w: r.p([4, 3, 5]), h: r.p([3, 2, 4]), V: t.V }, tgOri(r)));
-  return GEN_LQ('duaSudut', { a1: x1, a2: x2, ans: `(a) ${opp1} (b) ${adj2}`, work: [`Hipotenus = ${t.hyp} (bertentangan dengan sudut tegak di ${t.nR}).`, `(a) Sisi yang tidak menyentuh bucu ${x1.slice(2, 3)} ialah ${opp1}.`, `(b) Sisi yang menyentuh bucu ${x2.slice(2, 3)}, selain hipotenus, ialah ${adj2}.`] }, { fig });
-};
-TG.sudutDari = r => {
-  const t = tgLetTri(r), useOpp = r.f() < .5, sd = t.opp; // sisi R–C
-  // sd bertentangan bagi sudut di A, bersebelahan bagi sudut di C
-  const ans = useOpp ? tgAng(t.nA, t.nR, t.nC) : tgAng(t.nC, t.nA, t.nR);
-  const peranan = useOpp ? 'sisi bertentangan' : 'sisi bersebelahan';
-  const fig = tgTri(Object.assign({ w: r.p([4, 3, 5]), h: r.p([3, 2, 4]), V: t.V }, tgOri(r)));
-  return GEN_LQ('sudutDari', { sd, peranan, ans, work: [`Sudut tirus ialah di ${t.nA} dan di ${t.nC}.`, `${sd} tidak menyentuh ${t.nA}, maka ${sd} bertentangan dengan ${tgAng(t.nA, t.nR, t.nC)}.`, `${sd} menyentuh ${t.nC} dan bukan hipotenus, maka ${sd} bersebelahan dengan ${tgAng(t.nC, t.nA, t.nR)}.`] }, { fig });
-};
-TG.k511 = r => {
-  const [A, B, C, D] = r.p(TGHUR4), phi = r.i(55, 125);
-  const v = GEN_LQ('k511', { A, B, C, D, ans: '' });
-  return Object.assign(v, { fig: tgAltFig([A, B, C, D], phi, '') });
-};
+const tgHuruf = r => { const h = r.p(TGH3), [a, b, c] = r.p([[0, 1, 2], [2, 1, 0], [1, 0, 2], [1, 2, 0], [0, 2, 1]]).map(i => h[i]); return { a, b, c, V: [a, b, c], nm: h.join(''), hyp: tgS(a, c), opp: tgS(b, c), adj: tgS(a, b), sA: c + a + b, sC: a + c + b }; };
+const tgSud = (v, a, b) => a + v + b;   // ∠avb
+TG.sisi = r => { const t = tgHuruf(r), th = r.p([30, 36, 42, 50, 56]), A = tgSud(t.a, t.b, t.c); return tgQ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV(t.nm)}. Kenal pasti hipotenus, sisi bertentangan dan sisi bersebelahan berdasarkan ${tgAn(A)}.`, `Hipotenus: ${tgV(t.hyp)}<br>Sisi bertentangan: ${tgV(t.opp)}<br>Sisi bersebelahan: ${tgV(t.adj)}`, [`Sudut 90° berada di ${tgV(t.b)}. Hipotenus bertentangan dengan sudut 90°, iaitu ${tgV(t.hyp)}.`, `${tgV(t.opp)} bertentangan dengan ${tgAn(A)}.`, `${tgV(t.adj)} ialah sisi bersebelahan bagi ${tgAn(A)}.`], tgTri(th, { V: t.V, ori: tgOri(r) })); };
+TG.sisiTheta = (r, i) => { const t = tgHuruf(r), k = ['opp', 'adj', 'hyp'][i == null ? r.i(0, 2) : i % 3], n = { opp: 'sisi bertentangan bagi sudut θ', adj: 'sisi bersebelahan bagi sudut θ', hyp: 'hipotenus' }[k]; return tgQ(`Berdasarkan gambar rajah, namakan ${n}.`, tgV(t[k]), [k === 'hyp' ? 'Hipotenus ialah sisi terpanjang yang bertentangan dengan sudut 90°.' : k === 'opp' ? `Sisi bertentangan terletak berhadapan dengan sudut θ di ${tgV(t.a)}.` : `Sisi bersebelahan ialah sisi yang bertemu di ${tgV(t.a)}, selain hipotenus ${tgV(t.hyp)}.`, `Maka, jawapannya ialah ${tgV(t[k])}.`], tgTri(r.p([28, 35, 42, 52, 60]), { V: t.V, th: 'θ', ori: tgOri(r) })); };
+TG.sisiPanjang = r => { const [o, a, h] = r.p(TGTRIP), y = r.i(0, 1); return tgQ(`Berdasarkan gambar rajah, nyatakan panjang sisi bertentangan dan panjang sisi bersebelahan bagi sudut ${tgV(y ? 'y' : 'x')}.`, `Sisi bertentangan = ${y ? a : o} cm<br>Sisi bersebelahan = ${y ? o : a} cm`, [`Hipotenus ialah ${h} cm kerana sisi ini bertentangan dengan sudut 90°.`, `Sisi yang bertentangan dengan sudut ${tgV(y ? 'y' : 'x')} ialah ${y ? a : o} cm.`, `Sisi yang bersebelahan dengan sudut ${tgV(y ? 'y' : 'x')} ialah ${y ? o : a} cm.`], tgTri(TGI.tan(o / a), { th: 'x', th2: 'y', opp: `${o} cm`, adj: `${a} cm`, hyp: `${h} cm`, ori: tgOri(r) })); };
+const TGISI1 = [
+  ['Hipotenus ialah sisi ______ dalam segi tiga bersudut tegak.', 'terpanjang', 'Hipotenus bertentangan dengan sudut yang paling besar, iaitu 90°.'],
+  ['Hipotenus sentiasa bertentangan dengan sudut ______.', '90°', 'Kedudukan hipotenus tidak bergantung pada sudut tirus yang dirujuk.'],
+  ['Dalam segi tiga bersudut tegak, hasil tambah dua sudut tirus ialah ______.', '90°', '180° − 90° = 90°'],
+  ['Sisi yang berhadapan dengan suatu sudut tirus dinamakan sisi ______.', 'bertentangan', 'Sisi ini tidak bertemu di bucu sudut itu.']
+];
+TG.isi1 = r => { const [s, a, w] = r.p(TGISI1); return tgQ(`Isi tempat kosong dengan jawapan yang betul.<br>${s}`, a, [w, s.replace('______', `<b>${a}</b>`)]); };
+TG.duaSudut = r => { const t = tgHuruf(r), k = r.p(['opp', 'adj']), n = k === 'opp' ? 'bertentangan' : 'bersebelahan', A = tgSud(t.a, t.b, t.c), C = tgSud(t.c, t.a, t.b), x = k === 'opp' ? [t.opp, t.adj] : [t.adj, t.opp]; return tgQ(tgJ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV(t.nm)}. Namakan sisi ${n} bagi`, tgAn(A) + ',', tgAn(C) + '.'), tgA(tgV(x[0]), tgV(x[1])), [`Hipotenus ialah ${tgV(t.hyp)}.`, `Bagi ${tgAn(A)}, sisi bertentangan ialah ${tgV(t.opp)} dan sisi bersebelahan ialah ${tgV(t.adj)}.`, `Bagi ${tgAn(C)}, sisi bertentangan ialah ${tgV(t.adj)} dan sisi bersebelahan ialah ${tgV(t.opp)}.`], tgTri(r.p([32, 40, 50, 58]), { V: t.V, ori: tgOri(r) })); };
+TG.sudutMana = r => { const t = tgHuruf(r), z = r.i(0, 1), k = r.i(0, 1), A = tgSud(t.a, t.b, t.c), C = tgSud(t.c, t.a, t.b); const s = z ? t.opp : t.adj, ans = (z === 1) === (k === 0) ? A : C; return tgQ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV(t.nm)}. ${tgV(s)} ialah sisi ${k ? 'bersebelahan' : 'bertentangan'} bagi sudut yang manakah?`, tgAn(ans), [`Hipotenus ialah ${tgV(t.hyp)}.`, k ? `${tgV(s)} dan hipotenus bertemu di bucu ${tgV(ans[1])}.` : `Bucu yang berhadapan dengan ${tgV(s)} ialah ${tgV(ans[1])}.`, `Maka, sudut itu ialah ${tgAn(ans)}.`], tgTri(r.p([32, 40, 50, 58]), { V: t.V, ori: tgOri(r) })); };
+// dua segi tiga: PQR garis lurus, T pada SQ
+const TGH5 = [['P', 'Q', 'R', 'S', 'T'], ['A', 'B', 'C', 'D', 'E'], ['K', 'L', 'M', 'N', 'O'], ['E', 'F', 'G', 'H', 'J']];
+const tgDuaFig = (H, pq, qr, sq, tq, x) => { const [p, q, rr, s, t] = H; return tgF(Object.assign({ P: { [p]: [-pq, 0], [q]: [0, 0], [rr]: [qr, 0], [s]: [0, sq], [t]: [0, tq] }, isi: [[[p, q, t], 'pa'], [[q, rr, s]]], L: [[p, rr], [p, t], [s, q], [s, rr]], R: [[q, s, rr]], V: H.join(''), VD: { [p]: [-.8, .7], [q]: [0, 1.05], [rr]: [.8, .7], [s]: [0, -1.05], [t]: [-.65, -1.2] } }, x || {})); };
+TG.duaSegi = r => { const H = r.p(TGH5), [p, q, c, s, t] = H, [a, b, n, m] = r.p([[5, 8, 9, 5], [6, 7, 8, 5], [4, 8, 7, 4], [7, 9, 8, 5]]), S1 = p + t + q, S2 = q + c + s; return tgQ(tgJ(`Dalam gambar rajah, ${tgV(p + q + c)} dan ${tgV(s + t + q)} ialah garis lurus. Nyatakan`, `hipotenus bagi segi tiga ${tgV(q + c + s)},`, `sisi bertentangan bagi ${tgAn(S2)},`, `sisi bersebelahan bagi ${tgAn(S1)}.`), tgA(tgV(c + s), tgV(q + s), tgV(q + t)), [`Segi tiga ${tgV(q + c + s)} bersudut tegak di ${tgV(q)}. Hipotenusnya ialah ${tgV(c + s)}.`, `Dalam segi tiga ${tgV(q + c + s)}, sisi yang bertentangan dengan ${tgAn(S2)} ialah ${tgV(q + s)}.`, `Dalam segi tiga ${tgV(p + q + t)}, hipotenus ialah ${tgV(p + t)} dan sisi bersebelahan bagi ${tgAn(S1)} ialah ${tgV(q + t)}.`], tgDuaFig(H, a, b, n, m)); };
+const TGBS1 = [
+  ['Hipotenus boleh menjadi sisi bersebelahan bagi suatu sudut tirus.', 0, 'Sisi bersebelahan ialah sisi yang membentuk sudut tirus itu, selain hipotenus.'],
+  ['Sisi bertentangan bagi satu sudut tirus ialah sisi bersebelahan bagi sudut tirus yang satu lagi.', 1, 'Kedudukan sisi bertentangan dan sisi bersebelahan bertukar apabila sudut yang dirujuk bertukar.'],
+  ['Sisi yang tegak dalam gambar rajah sentiasa sisi bertentangan.', 0, 'Nama sisi bergantung pada sudut yang dirujuk, bukan pada kedudukan segi tiga.'],
+  ['Hipotenus bertukar apabila sudut tirus yang dirujuk bertukar.', 0, 'Hipotenus sentiasa bertentangan dengan sudut 90°.']
+];
+const tgBS = L => (r, i) => { const [s, ok, w] = i == null ? r.p(L) : L[(i * 2 + r.i(0, 1)) % L.length]; return tgQ(`Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>${s}`, `${ok ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+TG.bs1 = tgBS(TGBS1);
+const TGK1 = [
+  r => { const [A, B, C, D] = r.p([['A', 'B', 'C', 'D'], ['P', 'Q', 'R', 'S'], ['K', 'L', 'M', 'N']]), [w, h] = r.p([[8, 5], [7, 5], [9, 5]]); return { q: tgJ(`Gambar rajah menunjukkan sebuah segi empat tepat ${tgV(A + B + C + D)} dan pepenjuru ${tgV(tgS(A, C))}.`, `Namakan sisi yang menjadi hipotenus bagi kedua-dua segi tiga ${tgV(A + B + C)} dan ${tgV(A + C + D)}.`, `Namakan dua sudut tirus yang mempunyai ${tgV(tgS(A, B))} atau ${tgV(tgS(C, D))} sebagai sisi bersebelahan.`, 'Adakah dua sudut di (b) sama besar? Berikan sebab untuk jawapan anda.'), ans: tgA(tgV(tgS(A, C)), `${tgAn(B + A + C)} dan ${tgAn(A + C + D)}`, `Ya. ${tgV(tgS(A, B))} selari dengan ${tgV(tgS(C, D))}, maka kedua-dua sudut itu ialah sudut selang-seli.`), work: [`Kedua-dua segi tiga bersudut tegak di ${tgV(B)} dan ${tgV(D)}. Sisi yang bertentangan dengan sudut 90° ialah ${tgV(tgS(A, C))}.`, `Dalam segi tiga ${tgV(A + B + C)}, ${tgV(tgS(A, B))} dan hipotenus bertemu di ${tgV(A)}.`, `Dalam segi tiga ${tgV(A + C + D)}, ${tgV(tgS(C, D))} dan hipotenus bertemu di ${tgV(C)}.`], fig: tgF({ P: { [A]: [0, 0], [B]: [w, 0], [C]: [w, h], [D]: [0, h] }, isi: [[[A, B, C, D]]], L: [[A, B], [B, C], [C, D], [D, A], [A, C]], R: [[B, A, C], [D, A, C]], V: A + B + C + D }) }; },
+  r => { const [o, a, h] = r.p([[5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [12, 16, 20]]); return { q: tgJ(`Dalam sebuah segi tiga bersudut tegak, ${tgV('x')} dan ${tgV('y')} ialah dua sudut tirus. Panjang hipotenus ialah ${h} cm dan panjang sisi bertentangan bagi sudut ${tgV('x')} ialah ${o} cm. Hitung panjang, dalam cm,`, `sisi bersebelahan bagi sudut ${tgV('x')},`, `sisi bertentangan bagi sudut ${tgV('y')}.`), ans: tgA(`${a} cm`, `${a} cm`), work: [`Guna teorem Pythagoras: ${rt(`${h}² − ${o}²`)} = ${rt(h * h - o * o)} = ${a} cm`, `Sisi bersebelahan bagi sudut ${tgV('x')} ialah sisi bertentangan bagi sudut ${tgV('y')}.`] }; },
+  r => { const [A, B, C] = r.p([['D', 'E', 'F'], ['P', 'Q', 'R'], ['K', 'L', 'M']]), [o, a, h] = r.p([[3, 4, 5], [4, 3, 5], [6, 8, 10]]); return { q: tgJ(`Lukis dan labelkan sebuah segi tiga bersudut tegak ${tgV(A + B + C)} dengan keadaan hipotenusnya ialah ${tgV(A + C)}, sisi bertentangan bagi ${tgAn(B + A + C)} ialah ${o} cm dan sisi bersebelahan bagi ${tgAn(B + A + C)} ialah ${a} cm.<br>Seterusnya, nyatakan panjang ${tgV(A + C)}.`), ans: `${tgV(A + B)} = ${a} cm, ${tgV(B + C)} = ${o} cm dan ${tgAn(A + B + C)} = 90°. Rujuk rajah.<br>${tgV(A + C)} = ${h} cm`, work: [`Hipotenus ialah ${tgV(A + C)}, maka sudut 90° berada di ${tgV(B)}.`, `Sisi bertentangan bagi ${tgAn(B + A + C)} ialah ${tgV(B + C)} = ${o} cm.`, `Sisi bersebelahan bagi ${tgAn(B + A + C)} ialah ${tgV(A + B)} = ${a} cm.`, `${tgV(A + C)} = ${rt(`${a}² + ${o}²`)} = ${h} cm`], figAns: tgTri(TGI.tan(o / a), { V: [A, B, C], opp: `${o} cm`, adj: `${a} cm`, hyp: `${h} cm` }) }; }
+];
+TG.k1 = tgDari(TGK1);
 
-/* ---------- 5.1.2 ---------- */
-const tgRatio = (fn, o, a, h) => (fn === 'sin' ? [o, h] : fn === 'kos' ? [a, h] : [o, a]);
-TG.nisbahRajah = (r, k) => {
-  const [o, a, h] = r.p(TGTRIP), fn = k == null ? r.p(TGFN) : TGFN[k % 3], [n, d] = tgRatio(fn, o, a, h), ans = tgFr(n, d);
-  const wr = fn === 'sin' ? tgFr(o, a) : fn === 'kos' ? tgFr(o, h) : tgFr(a, o);
-  const raw = `${n}/${d}`, work = [`${fn} θ = ${TGNISBAH[fn]}`, `= ${raw}`].concat(raw === ans ? [] : [`= ${ans}`]);
-  const u = r.p(['cm', 'm', 'unit']), lab = x => (u === 'unit' ? `${x}` : `${x} ${u}`);
-  return GEN_LQ('nisbahRajah', { fn, ans, wrong: wr, work }, { fig: tgTri(Object.assign({ w: a, h: o, th: 'θ', hyp: lab(h), opp: lab(o), adj: lab(a) }, tgOri(r))) });
+/* =================== 5.1.2 · Sinus, kosinus dan tangen =================== */
+const tgNH = (fn, t) => { const [n, d] = tgNis(fn, t.opp, t.adj, t.hyp); return fr(tgV(n), tgV(d)); };
+TG.nisbahHuruf = r => { const t = tgHuruf(r), z = r.i(0, 1), x = z ? { opp: t.adj, adj: t.opp, hyp: t.hyp } : t, v = z ? 'y' : 'x'; return tgQ(`Berdasarkan gambar rajah, nyatakan sin ${tgV(v)}, kos ${tgV(v)} dan tan ${tgV(v)}.`, TGFN.map(f => `${f} ${tgV(v)} = ${tgNH(f, x)}`).join(' &emsp; '), [`Bagi sudut ${tgV(v)}, sisi bertentangan ialah ${tgV(x.opp)}, sisi bersebelahan ialah ${tgV(x.adj)} dan hipotenus ialah ${tgV(x.hyp)}.`, ...TGFN.map(f => `${f} ${tgV(v)} = ${fr(...TGNM[f])} = ${tgNH(f, x)}`)], tgTri(r.p([32, 40, 50, 58]), { V: t.V, th: 'x', th2: 'y', ori: tgOri(r) })); };
+TG.nisbahNombor = (r, i) => { const [o, a, h] = r.p(TGTRIP), f = i == null ? r.p(TGFN) : TGFN[i % 3], [n, d] = tgNis(f, o, a, h); return tgQ(`Berdasarkan gambar rajah, cari nilai ${f} θ.`, `${f} θ = ${tgFr(n, d)}`, [`${f} θ = ${fr(...TGNM[f])}`, `= ${tgFrS(n, d)}`], tgTri(TGI.tan(o / a), { th: 'θ', opp: `${o} cm`, adj: `${a} cm`, hyp: `${h} cm`, ori: tgOri(r) })); };
+TG.namaNisbah = (r, i) => { const t = tgHuruf(r), f = i == null ? r.p(TGFN) : TGFN[(i + 1) % 3], z = r.i(0, 1), x = z ? { opp: t.adj, adj: t.opp, hyp: t.hyp } : t, A = z ? tgSud(t.c, t.a, t.b) : tgSud(t.a, t.b, t.c), [n, d] = tgNis(f, x.opp, x.adj, x.hyp); return tgQ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV(t.nm)}. Antara sin, kos dan tan, yang manakah sesuai bagi tempat kosong?<br>______ ${tgAn(A)} = ${fr(tgV(n), tgV(d))}`, f, [`Bagi ${tgAn(A)}, ${tgV(n)} ialah ${n === x.hyp ? 'hipotenus' : n === x.opp ? 'sisi bertentangan' : 'sisi bersebelahan'} dan ${tgV(d)} ialah ${d === x.hyp ? 'hipotenus' : 'sisi bersebelahan'}.`, `Maka, ${f} ${tgAn(A)} = ${fr(tgV(n), tgV(d))}`], tgTri(r.p([32, 40, 50, 58]), { V: t.V, ori: tgOri(r) })); };
+const TGISI2 = [
+  ['Apabila saiz sudut tirus bertambah, nilai kosinus semakin ______.', 'kecil', 'Contoh: kos 20° = 0.9397 dan kos 70° = 0.3420.'],
+  ['Apabila saiz sudut tirus bertambah, nilai sinus semakin ______.', 'besar', 'Contoh: sin 20° = 0.3420 dan sin 70° = 0.9397.'],
+  ['Nisbah sisi bertentangan kepada sisi bersebelahan bagi suatu sudut tirus dinamakan ______.', 'tangen', `tan θ = ${fr('sisi bertentangan', 'sisi bersebelahan')}`],
+  ['Nisbah sisi bersebelahan kepada hipotenus bagi suatu sudut tirus dinamakan ______.', 'kosinus', `kos θ = ${fr('sisi bersebelahan', 'hipotenus')}`],
+  ['Apabila sudut tirus menghampiri 90°, nilai sinusnya menghampiri ______.', '1', 'sin 90° = 1'],
+  ['Apabila sudut tirus menghampiri 90°, nilai kosinusnya menghampiri ______.', '0', 'kos 90° = 0']
+];
+TG.isi2 = r => { const [s, a, w] = r.p(TGISI2); return tgQ(`Isi tempat kosong dengan jawapan yang betul.<br>${s}`, a, [w, s.replace('______', `<b>${a}</b>`)]); };
+TG.hujung = r => { const L = [['sin 0°', '0'], ['kos 0°', '1'], ['tan 0°', '0'], ['sin 90°', '1'], ['kos 90°', '0']], [x, y] = tgPilih(r, L, 2), n = r.i(2, 6), v = n * x[1] + +y[1]; return tgQ(`Hitung nilai ${n} ${x[0]} + ${y[0]}.`, String(v), [`${x[0]} = ${x[1]} dan ${y[0]} = ${y[1]}`, `${n} ${x[0]} + ${y[0]} = ${n}(${x[1]}) + ${y[1]}`, `= ${v}`]); };
+TG.banding = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[(i + 1) % 3], [a, b] = r.p([[25, 60], [18, 47], [33, 72], [40, 65], [12, 38], [55, 80]]), s = r.i(0, 1), [x, y] = s ? [a, b] : [b, a], z = f === 'kos' ? Math.min(a, b) : Math.max(a, b); return tgQ(`Tanpa menggunakan kalkulator, tentukan nilai yang lebih besar antara ${f} ${x}° dengan ${f} ${y}°. Berikan sebab untuk jawapan anda.`, `${f} ${z}°, kerana nilai ${f === 'kos' ? 'kosinus semakin kecil' : (f === 'sin' ? 'sinus' : 'tangen') + ' semakin besar'} apabila saiz sudut tirus bertambah.`, [`Bandingkan saiz sudut: ${Math.min(a, b)}° < ${Math.max(a, b)}°`, `Maka, ${f} ${z}° > ${f} ${z === a ? b : a}°.`]); };
+TG.xy = r => { const [o, a, h] = r.p(TGTRIP), f = r.p([['sin', 'kos'], ['tan', 'tan'], ['sin', 'tan'], ['kos', 'sin']]), n1 = tgNis(f[0], o, a, h), n2 = tgNis(f[1], a, o, h); return tgQ(tgJ('Berdasarkan gambar rajah, cari nilai', `${f[0]} ${tgV('x')},`, `${f[1]} ${tgV('y')}.`), tgA(tgFr(...n1), tgFr(...n2)), [`Bagi sudut ${tgV('x')}: sisi bertentangan = ${o} cm, sisi bersebelahan = ${a} cm`, `${f[0]} ${tgV('x')} = ${tgFrS(...n1)}`, `Bagi sudut ${tgV('y')}: sisi bertentangan = ${a} cm, sisi bersebelahan = ${o} cm`, `${f[1]} ${tgV('y')} = ${tgFrS(...n2)}`], tgTri(TGI.tan(o / a), { th: 'x', th2: 'y', opp: `${o} cm`, adj: `${a} cm`, hyp: `${h} cm`, ori: tgOri(r) })); };
+TG.sama = (r, i) => {
+  const [[o, a, h], k, ok] = r.p([[[3, 4, 5], 2, 1], [[5, 12, 13], .5, 1], [[8, 15, 17], .5, 1], [[6, 8, 10], 1.5, 1], [[3, 4, 5], 0, 0], [[8, 15, 17], 0, 0]].filter(x => i == null || !!x[2] === (i % 2 === 0))), b = ok ? [o * k, a * k, h * k] : o === 3 ? [5, 12, 13] : [6, 8, 10], u = 1 / a, w = .72 / b[1] * (b[0] / b[1] > .3 ? 1 : 1.1), F = f => tgNis(f, o, a, h), G = f => tgNis(f, ...b), dc = x => tgD(x);
+  const fig = tgF({ P: { A: [0, 0], B: [a * u, 0], C: [a * u, o * u], D: [1.55, 0], E: [1.55 + b[1] * w, 0], F: [1.55 + b[1] * w, b[0] * w] }, isi: [['ABC'], ['DEF', 'pa']], L: [['A', 'B'], ['B', 'C'], ['A', 'C'], ['D', 'E'], ['E', 'F'], ['D', 'F']], R: [['B', 'A', 'C'], ['E', 'D', 'F']], A: [['A', 'B', 'C', 'x', 22], ['D', 'E', 'F', 'y', 22]], S: [['A', 'B', `${a} cm`, 'C'], ['B', 'C', `${o} cm`, 'A'], ['A', 'C', `${h} cm`, 'B'], ['D', 'E', `${dc(b[1])} cm`, 'F'], ['E', 'F', `${dc(b[0])} cm`, 'D'], ['D', 'F', `${dc(b[2])} cm`, 'E']], m: [22, 34] });
+  return tgQ(`Gambar rajah menunjukkan dua segi tiga bersudut tegak. Tentukan sama ada nilai sin, kos dan tan bagi sudut ${tgV('x')} dan sudut ${tgV('y')} adalah sama atau tidak. Berikan sebab untuk jawapan anda.`, ok ? 'Sama, kerana panjang sisi yang sepadan bagi kedua-dua segi tiga itu adalah berkadaran.' : 'Tidak sama, kerana panjang sisi yang sepadan bagi kedua-dua segi tiga itu tidak berkadaran.', TGFN.map(f => { const [n, d] = F(f), [p, q] = G(f); return ok ? `${f} ${tgV('x')} = ${tgFrS(n, d)}, ${f} ${tgV('y')} = ${fr(dc(p), dc(q))} = ${tgFr(n, d)}` : `${f} ${tgV('x')} = ${tgFrS(n, d)}, ${f} ${tgV('y')} = ${fr(p, q)}`; }), fig);
 };
-TG.nisbahHuruf = (r, k) => {
-  const t = tgLetTri(r), fn = k == null ? r.p(TGFN) : TGFN[k % 3], ang = tgAng(t.nA, t.nR, t.nC);
-  const [n, d] = tgRatio(fn, t.opp, t.adj, t.hyp), ans = `${n}/${d}`;
-  return GEN_LQ('nisbahHuruf', { fn, ang, ans, work: [`Bagi ${ang}: hipotenus = ${t.hyp}, bertentangan = ${t.opp}, bersebelahan = ${t.adj}.`, `${fn} ${ang} = ${TGNISBAH[fn]} = ${ans}`] }, { fig: tgTri(Object.assign({ w: 4, h: 3, V: t.V }, tgOri(r))) });
-};
-TG.sisiKetiga = r => {
-  const [o, a, h] = r.p(TGTRIP), miss = r.p(['hyp', 'opp', 'adj']), fn = r.p(TGFN.filter(f => miss === 'hyp' ? f !== 'tan' : miss === 'opp' ? f !== 'kos' : f !== 'sin'));
-  const [n, d] = tgRatio(fn, o, a, h), ans = tgFr(n, d), u = r.p(['cm', 'm']);
-  const giv = miss === 'hyp' ? `sisi bertentangan = ${o} ${u} dan sisi bersebelahan = ${a} ${u}` : miss === 'opp' ? `hipotenus = ${h} ${u} dan sisi bersebelahan = ${a} ${u}` : `hipotenus = ${h} ${u} dan sisi bertentangan = ${o} ${u}`;
-  const pyt = miss === 'hyp' ? `Hipotenus = √(${o}² + ${a}²) = √${o * o + a * a} = ${h} ${u}` : miss === 'opp' ? `Sisi bertentangan = √(${h}² − ${a}²) = √${o * o} = ${o} ${u}` : `Sisi bersebelahan = √(${h}² − ${o}²) = √${a * a} = ${a} ${u}`;
-  const raw = `${n}/${d}`;
-  return GEN_LQ('sisiKetiga', { fn, giv, ans, work: ['Guna Teorem Pythagoras untuk mencari sisi ketiga.', pyt, `${fn} θ = ${TGNISBAH[fn]} = ${raw}`].concat(raw === ans ? [] : [`= ${ans}`]) }, { fig: tgTri(Object.assign({ w: a, h: o, th: 'θ', hyp: miss === 'hyp' ? '?' : `${h} ${u}`, opp: miss === 'opp' ? '?' : `${o} ${u}`, adj: miss === 'adj' ? '?' : `${a} ${u}` }, tgOri(r))) });
-};
-TG.kesanSudut = r => {
-  const fn = r.p(TGFN); let a, b; do { a = r.i(5, 85); b = r.i(5, 85); } while (Math.abs(a - b) < 8);
-  const big = fn === 'kos' ? (a < b ? a : b) : (a > b ? a : b), small = big === a ? b : a;
-  const why = fn === 'kos' ? 'kos θ berkurang apabila θ bertambah' : `${fn} θ bertambah apabila θ bertambah`;
-  const ans = `${fn} ${big}° lebih besar, kerana ${why}`;
-  return GEN_LQ('kesanSudut', { fn, a, b, ans, work: [`Bagi sudut tirus, ${why}.`, `${big}° ${fn === 'kos' ? '&lt;' : '&gt;'} ${small}°, maka ${fn} ${big}° &gt; ${fn} ${small}°.`, `Semakan: ${fn} ${big}° = ${tg4(TGF[fn](big))}, ${fn} ${small}° = ${tg4(TGF[fn](small))}.`] });
-};
-TG.k512 = r => {
-  const [o, a, h] = r.p([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25]]), m = r.p([2, 3, 4]), H = h * m;
-  const gk = r.p(['sin', 'kos', 'tan']);
-  const g = gk === 'sin' ? { giv: `sin θ = ${tgFr(o, h)}`, f2: 'tan', sideN: 'QR', sideM: 'PQ' } : gk === 'kos' ? { giv: `kos θ = ${tgFr(a, h)}`, f2: 'tan', sideN: 'PQ', sideM: 'QR' } : { giv: `tan θ = ${tgFr(o, a)}`, f2: 'sin', sideN: 'QR', sideM: 'PQ' };
-  const O = o * m, A_ = a * m, f2v = g.f2 === 'tan' ? tgFr(o, a) : tgFr(o, h);
-  let work;
-  if (gk === 'sin') work = [`sin θ = bertentangan ÷ hipotenus → bertentangan = ${tgFr(o, h)} × ${H} = ${O} cm`, `Bersebelahan = √(${H}² − ${O}²) = √${A_ * A_} = ${A_} cm`, `tan θ = ${O}/${A_} = ${f2v}`];
-  else if (gk === 'kos') work = [`kos θ = bersebelahan ÷ hipotenus → bersebelahan = ${tgFr(a, h)} × ${H} = ${A_} cm`, `Bertentangan = √(${H}² − ${A_}²) = √${O * O} = ${O} cm`, `tan θ = ${O}/${A_} = ${f2v}`];
-  else work = [`tan θ = ${tgFr(o, a)}: katakan bertentangan = ${o}k dan bersebelahan = ${a}k, maka hipotenus = √((${o}k)² + (${a}k)²) = ${h}k.`, `${h}k = ${H} → k = ${m}, maka bertentangan = ${O} cm dan bersebelahan = ${A_} cm`, `sin θ = ${O}/${H} = ${f2v}`];
-  const ansP = gk === 'kos' ? `(a) PQ = ${A_} cm (b) QR = ${O} cm (c) tan θ = ${f2v}` : `(a) QR = ${O} cm (b) PQ = ${A_} cm (c) ${g.f2} θ = ${f2v}`;
-  return GEN_LQ('k512', { g, H, ansP, ans: `(a) ${O} cm (b) ${A_} cm (c) ${g.f2} θ = ${f2v}`, work }, { fig: tgTri({ w: a, h: o, V: ['P', 'Q', 'R'], th: 'θ', hyp: `${H} cm` }) });
-};
+TG.susun = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[(i + 1) % 3], a = tgPilih(r, r.p([[15, 38, 62, 80], [20, 45, 58, 75], [10, 33, 50, 71]]), 4), naik = r.i(0, 1), s = a.slice().sort((x, y) => x - y); if ((f === 'kos') === !!naik) s.reverse(); return tgQ(`Tanpa menggunakan kalkulator, susun nilai yang berikut mengikut tertib ${naik ? 'menaik' : 'menurun'}.<br>${a.map(x => `${f} ${x}°`).join(', ')}`, s.map(x => `${f} ${x}°`).join(', '), [`Semakin besar saiz sudut tirus, semakin ${f === 'kos' ? 'kecil' : 'besar'} nilai ${{ sin: 'sinus', kos: 'kosinus', tan: 'tangen' }[f]}.`, `Tertib ${naik ? 'menaik' : 'menurun'} bermula dengan sudut yang paling ${(f === 'kos') === !!naik ? 'besar' : 'kecil'}.`]); };
+TG.selari = r => { const [o, a, h] = r.p([[3, 4, 5], [5, 12, 13], [8, 15, 17]]), k = r.p([2, 3]), f = r.p(TGFN), [n, d] = tgNis(f, o, a, h), g = tgNis(f, o * k, a * k, h * k); return tgQ(tgJ(`Dalam gambar rajah, ${tgV('PQR')} dan ${tgV('PST')} ialah garis lurus. ${tgV('PQ')} = ${a} cm, ${tgV('QS')} = ${o} cm, ${tgV('PR')} = ${a * k} cm dan ${tgV('RT')} = ${o * k} cm.`, `Hitung ${tgV('PS')} dan ${tgV('PT')}.`, `Cari nilai ${f} ${tgAn('QPS')} dalam segi tiga ${tgV('PQS')} dan nilai ${f} ${tgAn('RPT')} dalam segi tiga ${tgV('PRT')}. Apakah kesimpulan anda?`), tgA(`${tgV('PS')} = ${h} cm, ${tgV('PT')} = ${h * k} cm`, `Kedua-duanya ${tgFr(n, d)}. Nilai ${f} bagi sudut yang sama adalah tetap walaupun saiz segi tiga berbeza.`), [`${tgV('PS')} = ${rt(`${a}² + ${o}²`)} = ${h} cm`, `${tgV('PT')} = ${rt(`${a * k}² + ${o * k}²`)} = ${h * k} cm`, `${f} ${tgAn('QPS')} = ${fr(n, d)}, ${f} ${tgAn('RPT')} = ${tgFrS(...g)}`], tgF({ P: { P: [0, 0], Q: [a, 0], R: [a * k, 0], S: [a, o], T: [a * k, o * k] }, isi: [['PRT'], ['PQS', 'pa']], L: [['P', 'R'], ['Q', 'S'], ['R', 'T'], ['P', 'T']], R: [['Q', 'P', 'S'], ['R', 'P', 'T']], V: 'PQRST', VD: { P: [-1, .2], Q: [0, 1.05], R: [.8, .7], S: [-.5, -.95], T: [.5, -.9] } })); };
+const TGBS2 = [
+  ['Jika semua sisi segi tiga bersudut tegak digandakan, nilai sin θ juga digandakan.', 0, 'Sisi bertentangan dan hipotenus digandakan dengan kadar yang sama, maka nisbahnya tidak berubah.'],
+  ['Nilai sin θ bagi sudut tirus sentiasa kurang daripada 1.', 1, 'Sisi bertentangan sentiasa lebih pendek daripada hipotenus.'],
+  ['Nilai tan θ bagi sudut tirus tidak boleh melebihi 1.', 0, 'Sisi bertentangan boleh lebih panjang daripada sisi bersebelahan. Contohnya, tan 60° > 1.'],
+  ['Nilai sin 60° ialah dua kali nilai sin 30°.', 0, 'Pertambahan nilai sinus tidak berkadaran dengan pertambahan sudut. sin 30° = 0.5 tetapi sin 60° = 0.8660.'],
+  ['Jika sin θ = kos θ, segi tiga bersudut tegak itu ialah segi tiga sama kaki.', 1, 'Sisi bertentangan dan sisi bersebelahan adalah sama panjang, maka θ = 45°.'],
+  ['Nilai kos 80° lebih besar daripada nilai kos 20°.', 0, 'Nilai kosinus semakin kecil apabila saiz sudut tirus bertambah.']
+];
+TG.bs2 = tgBS(TGBS2);
+const TGL2 = [
+  r => { const [o, a, h] = r.p([[3, 4, 5], [5, 12, 13], [8, 15, 17], [12, 5, 13]]), N = r.p(TGNAMA); return { q: `${N} menulis sin θ = ${fr(a, h)} berdasarkan gambar rajah.<br>Nyatakan kesilapan ${N}. Seterusnya, tulis nilai sin θ yang betul.`, ans: `${N} menggunakan sisi bersebelahan, bukan sisi bertentangan.<br>sin θ = ${fr(o, h)}`, work: [`Sisi bertentangan = ${o} cm, sisi bersebelahan = ${a} cm, hipotenus = ${h} cm`, `sin θ = ${fr(...TGNM.sin)} = ${fr(o, h)}`], fig: tgTri(TGI.tan(o / a), { th: 'θ', opp: `${o} cm`, adj: `${a} cm`, hyp: `${h} cm`, ori: tgOri(r) }) }; },
+  r => { const [o, a, h] = r.p([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]), N = r.p(TGNAMA); return { q: `${N} menulis tan θ = ${fr(a, o)} berdasarkan gambar rajah.<br>Nyatakan kesilapan ${N}. Seterusnya, tulis nilai tan θ yang betul.`, ans: `${N} menterbalikkan nisbah itu.<br>tan θ = ${fr(o, a)}`, work: [`Sisi bertentangan = ${o} cm, sisi bersebelahan = ${a} cm`, `tan θ = ${fr(...TGNM.tan)} = ${fr(o, a)}`], fig: tgTri(TGI.tan(o / a), { th: 'θ', opp: `${o} cm`, adj: `${a} cm`, hyp: `${h} cm`, ori: tgOri(r) }) }; }
+];
+TG.silap2 = tgDari(TGL2);
+const TGK2 = [
+  r => { const [a, x] = r.p([[35, 55], [28, 62], [41, 49], [17, 73]]), t = r.i(0, 1), f = t ? ['kos', 'sin'] : ['sin', 'kos']; return { q: tgJ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV('PQR')} dengan ${tgAn('QPR')} = ${tgV('x')} dan ${tgAn('PRQ')} = ${tgV('y')}.`, `Tulis sin ${tgV('x')} dan kos ${tgV('y')} dalam bentuk nisbah panjang sisi. Apakah hubungan antara dua nilai itu?`, `Seterusnya, tanpa menggunakan kalkulator, cari sudut tirus θ jika ${f[0]} ${a}° = ${f[1]} θ.`), ans: tgA(`sin ${tgV('x')} = ${fr(tgV('QR'), tgV('PR'))} dan kos ${tgV('y')} = ${fr(tgV('QR'), tgV('PR'))}. Nilainya sama.`, `θ = ${x}°`), work: [`${tgV('QR')} ialah sisi bertentangan bagi ${tgV('x')} dan sisi bersebelahan bagi ${tgV('y')}.`, `${tgV('x')} + ${tgV('y')} = 90°, maka sin ${tgV('x')} = kos (90° − ${tgV('x')}).`, `θ = 90° − ${a}° = ${x}°`], fig: tgTri(37, { V: ['P', 'Q', 'R'], th: 'x', th2: 'y' }) }; },
+  r => { const c = r.p([3, 4, 5]), [a, b] = r.p([[30, 60], [25, 65], [20, 50], [40, 70]]); return { q: tgJ(`Sebatang kayu sepanjang ${c} m disandarkan pada dinding tegak. Pada mulanya, kayu itu membentuk sudut ${a}° dengan lantai. Kemudian, hujung bawah kayu itu digerakkan sehingga sudutnya menjadi ${b}°.`, 'Adakah hujung atas kayu itu bergerak ke atas atau ke bawah?', 'Terangkan jawapan anda dengan menggunakan perubahan nilai sinus.'), ans: tgA('Ke atas', `Tinggi hujung atas kayu = ${c} sin θ. Nilai sinus bertambah apabila θ bertambah dari ${a}° kepada ${b}°, maka tingginya juga bertambah.`), work: [`sin θ = ${fr('tinggi hujung atas', c)}`, `sin ${b}° > sin ${a}°`, `Semak: ${c} sin ${a}° = ${tg2(c * TGF.sin(a))} m, ${c} sin ${b}° = ${tg2(c * TGF.sin(b))} m`] }; },
+  r => { const k = r.p([4, 6, 10]), v = [15, 30, 45, 60].map(d => +tgR(k * TGF.tan(d), 1)); return { q: tgJ(`Empat segi tiga bersudut tegak dilukis dengan panjang sisi bersebelahan ${k} cm bagi sudut θ. Jadual menunjukkan panjang sisi bertentangan yang diukur.`, 'Hitung nilai tan θ bagi setiap segi tiga. Berikan jawapan betul kepada dua tempat perpuluhan.', 'Adakah pertambahan nilai tan θ berkadaran dengan pertambahan nilai θ? Berikan sebab untuk jawapan anda.'), ans: tgA(v.map(x => tg2(x / k)).join(', '), 'Tidak. Setiap kali θ bertambah sebanyak 15°, pertambahan nilai tan θ tidak sama.'), work: [`tan θ = ${fr('sisi bertentangan', k)}`, ...v.map((x, i) => `θ = ${[15, 30, 45, 60][i]}°: ${fr(x.toFixed(1), k)} = ${tg2(x / k)}`), `Pertambahan: ${[0, 1, 2].map(i => tg2(+tg2(v[i + 1] / k) - +tg2(v[i] / k))).join(', ')}`], fig: tgTbl(['θ', '15°', '30°', '45°', '60°'], [['Sisi bertentangan (cm)', ...v.map(x => x.toFixed(1))]]) }; }
+];
+TG.k2 = tgDari(TGK2);
 
-/* ---------- 5.1.4 ---------- */
-TG.kalk = (r, k) => {
-  const fn = k == null ? r.p(TGFN) : TGFN[k % 3], a = r.i(1, 89), ans = tg4(TGF[fn](a));
-  return GEN_LQ('kalk', { fn, a, ans, work: ['Pastikan kalkulator dalam mod darjah (D).', `Tekan ${fn === 'kos' ? 'cos' : fn} ${a} = → ${TGF[fn](a).toFixed(7)}…`, `≈ ${ans} (4 tempat perpuluhan)`] });
+/* =================== 5.1.4 · Nilai dan sudut khas =================== */
+// nilai tepat sudut khas: [pekali, nombor di bawah tanda punca, paparan]
+const TGKH = {
+  'sin 30°': [.5, 1, fr(1, 2)], 'sin 45°': [.5, 2, fr(1, rt(2))], 'sin 60°': [.5, 3, fr(rt(3), 2)],
+  'kos 30°': [.5, 3, fr(rt(3), 2)], 'kos 45°': [.5, 2, fr(1, rt(2))], 'kos 60°': [.5, 1, fr(1, 2)],
+  'tan 30°': [1 / 3, 3, fr(1, rt(3))], 'tan 45°': [1, 1, '1'], 'tan 60°': [1, 3, rt(3)]
 };
-TG.sudutKalk = (r, k) => {
-  const fn = k == null ? r.p(TGFN) : TGFN[k % 3], v = tg4(TGF[fn](r.i(100, 850) / 10)), th = TGINV[fn](+v), ans = `θ = ${tg2(th)}°`;
-  return GEN_LQ('sudutKalk', { fn, v, ans, work: [`θ = ${fn === 'kos' ? 'kos' : fn}⁻¹ ${v}`, `Tekan SHIFT ${fn === 'kos' ? 'cos' : fn} ${v} = → ${th.toFixed(5)}…`, `θ = ${tg2(th)}°`] });
-};
-const TGKHASK = Object.keys(TGKHAS);
-TG.khas = (r, k) => {
-  const e = k == null ? r.p(TGKHASK) : TGKHASK[(k * 2 + wri(0, 8)) % 9], ans = TGKHAS[e], [fn, ang] = e.split(' ');
-  const tri = ang === '45°' ? 'segi tiga sama kaki bersudut tegak bersisi 1, 1, √2' : 'separuh segi tiga sama sisi bersisi 1, √3, 2';
-  return GEN_LQ('khas', { e, ans, work: [`Guna ${tri}.`, `${e} = ${TGNISBAH[fn]} = ${ans}`] }, { fig: tgKhasFig(ang) });
-};
-function tgKhasFig(ang) {
-  if (ang === '45°') return tgTri({ w: 1, h: 1, th: '45°', hyp: '√2', opp: '1', adj: '1', col: true });
-  if (ang === '30°') return tgTri({ w: Math.sqrt(3), h: 1, th: '30°', hyp: '2', opp: '1', adj: '√3', col: true });
-  return tgTri({ w: 1, h: Math.sqrt(3), th: '60°', hyp: '2', opp: '√3', adj: '1', col: true });
+const TGKHK = Object.keys(TGKH);
+// k√s → paparan pecahan tepat
+const tgSurd = (k, s) => { const n = Math.round(Math.abs(k) * 12), g = tgG(n, 12), a = n / g, d = 12 / g, t = s === 1 ? String(a) : (a === 1 ? '' : a) + rt(s); return d === 1 ? t : fr(t, d); };
+const tgKali = (p, q) => { let k = p[0] * q[0], s = p[1] * q[1]; [2, 3].forEach(f => { while (s % (f * f) === 0) { s /= f * f; k *= f; } }); return [k, s]; };
+// ungkapan: [[tanda, [[pekali, 'sin 30°'], …]], …]
+function tgOp(E) {
+  const T = E.map(([z, F]) => [z, F.map(([k, n]) => [k, TGKH[n]]).reduce((p, [k, v]) => tgKali(p, [k * v[0], v[1]]), [1, 1])]), J = {};
+  T.forEach(([z, [k, s]]) => { J[s] = (J[s] || 0) + z * k; });
+  const kira = Object.keys(J).map(Number).filter(s => Math.abs(J[s]) > 1e-9).sort((a, b) => a - b);
+  const ans = kira.length ? kira.map((s, i) => `${J[s] < 0 ? (i ? ' − ' : '−') : i ? ' + ' : ''}${tgSurd(J[s], s)}`).join('') : '0';
+  const tulis = f => E.map(([z, F], i) => `${i ? (z > 0 ? ' + ' : ' − ') : ''}${F.length > 1 ? F.map(x => `(${f(x)})`).join('') : f(F[0])}`).join('');
+  const q = tulis(([k, n]) => (k === 1 ? '' : k + ' ') + n), w1 = E.map(([z, F], i) => `${i ? (z > 0 ? ' + ' : ' − ') : ''}${F.map(([k, n]) => k === 1 ? (F.length > 1 ? `(${TGKH[n][2]})` : TGKH[n][2]) : `${k}(${TGKH[n][2]})`).join(' × ')}`).join('');
+  const w2 = T.map(([z, [k, s]], i) => `${i ? (z > 0 ? ' + ' : ' − ') : ''}${tgSurd(k, s)}`).join(''), nilai = kira.reduce((t, s) => t + J[s] * Math.sqrt(s), 0);
+  return { q, ans, nilai, work: [q, `= ${w1}`].concat(E.length > 1 || w2 !== ans ? [`= ${w2}`] : []).concat(w2 !== ans || E.length === 1 ? [`= ${ans}`] : []) };
 }
-TG.darjahMinit = (r, k) => {
-  const toDM = k == null ? r.f() < .5 : k % 3 !== 1;
-  if (toDM) {
-    const D = r.i(10, 85), q5 = r.i(1, 19), x = `${D}.${String(q5 * 5).padStart(2, '0')}`.replace(/0$/, ''), M = q5 * 3, ans = `${D}°${M}′`;
-    return GEN_LQ('darjahMinit', { x, toDM, ans, work: ['1° = 60′', `${x}° = ${D}° + (0.${String(q5 * 5).padStart(2, '0').replace(/0$/, '')} × 60)′`, `= ${D}°${M}′`] });
-  }
-  const D = r.i(10, 85), M = r.p([6, 12, 15, 18, 24, 30, 36, 42, 45, 48, 54]), dec = (M / 60).toFixed(2).replace(/0+$/, '').slice(1), x = `${D}°${M}′`, ans = `${D}${dec}°`;
-  return GEN_LQ('darjahMinit', { x, toDM, ans, work: ['1′ = 1/60 darjah', `${x} = ${D} + ${M}/60`, `= ${D}${dec}°`] });
-};
-TG.operasi = r => {
-  let i, j; do { i = r.i(0, TGTERM.length - 1); j = r.i(0, TGTERM.length - 1); } while (i === j || TGTERM[i][0] === TGTERM[j][0]);
-  const a = r.p([1, 1, 2, 3, 4]), b = r.p([1, 2, 2, 3]), plus = r.f() < .6, T1 = TGTERM[i], T2 = TGTERM[j];
-  const cf = c => (c === 1 ? '' : c + ' ');
-  const e = `${cf(a)}${T1[0]} ${plus ? '+' : '−'} ${cf(b)}${T2[0]}`;
-  const sub = t => (t[0].includes('×') ? `(${t[1]})` : t[1]);
-  const v1 = tgMul(T1[2], a), v2 = tgMul(T2[2], plus ? b : -b), tot = tgAdd(v1, v2), ans = tgFr(tot[0], tot[1]);
-  const show = (c, t) => (c === 1 ? sub(t) : `${c}(${t[1]})`);
-  const l2 = `${tgFr(v1[0], v1[1])} ${plus ? '+' : '−'} ${tgFr(Math.abs(v2[0]), v2[1])}`;
-  return GEN_LQ('operasi', { e, ans, work: [`= ${show(a, T1)} ${plus ? '+' : '−'} ${show(b, T2)}`, `= ${l2}`, `= ${ans}`] });
-};
-TG.khasSudut = (r, k) => {
-  const L = [['2 sin θ = 1', '30°', 'sin θ = 1/2'], ['2 kos θ = 1', '60°', 'kos θ = 1/2'], ['tan θ = √3', '60°', 'tan θ = √3'], ['√3 tan θ = 1', '30°', 'tan θ = 1/√3'], ['2 sin θ = √3', '60°', 'sin θ = √3/2'], ['2 kos θ = √3', '30°', 'kos θ = √3/2'], ['tan θ = 1', '45°', 'tan θ = 1'], ['√2 sin θ = 1', '45°', 'sin θ = 1/√2']];
-  const [eq, ans, st] = k == null ? r.p(L) : L[(k * 3 + wri(0, 7)) % L.length];
-  return GEN_LQ('khasSudut', { eq, ans: `θ = ${ans}`, work: [st, `Daripada nilai sudut khas, θ = ${ans}`] });
-};
-TG.sudutMinit = r => {
-  const fn = r.p(TGFN), v = tg4(TGF[fn](r.i(100, 850) / 10)), th = TGINV[fn](+v);
-  return GEN_LQ('sudutMinit', { fn, v, ans: `θ = ${tgDM(th)}`, work: [`θ = ${fn}⁻¹ ${v} = ${th.toFixed(4)}°`, `${(th - Math.floor(th)).toFixed(4)} × 60 = ${((th - Math.floor(th)) * 60).toFixed(2)}′`, `θ = ${tgDM(th)}`] });
-};
-TG.k514 = r => {
-  const ang = r.p([30, 45, 60]), k = r.i(2, 9);
-  let s;
-  if (ang === 45) { const mode = r.f() < .5; s = mode ? { ang, giv: `AB = ${k} cm`, f1: 'BC', f2: 'AC', ans: `BC = ${k} cm, AC = ${k}√2 cm`, work: ['tan 45° = BC/AB = 1, maka BC = AB = ' + k + ' cm', `kos 45° = AB/AC → 1/√2 = ${k}/AC`, `AC = ${k}√2 cm`], fig: { w: 1, h: 1, adj: `${k} cm`, opp: 'BC', hyp: 'AC' } } : { ang, giv: `AC = ${2 * k} cm`, f1: 'BC', f2: 'AB', ans: `BC = AB = ${k}√2 cm`, work: [`sin 45° = BC/AC → 1/√2 = BC/${2 * k}`, `BC = ${2 * k}/√2 = ${k}√2 cm`, `Segi tiga sama kaki, maka AB = BC = ${k}√2 cm`], fig: { w: 1, h: 1, hyp: `${2 * k} cm`, opp: 'BC', adj: 'AB' } }; }
-  else if (ang === 30) s = { ang, giv: `AC = ${2 * k} cm`, f1: 'BC', f2: 'AB', ans: `BC = ${k} cm, AB = ${k}√3 cm`, work: [`sin 30° = BC/AC → 1/2 = BC/${2 * k}, maka BC = ${k} cm`, `kos 30° = AB/AC → √3/2 = AB/${2 * k}`, `AB = ${k}√3 cm`], fig: { w: Math.sqrt(3), h: 1, hyp: `${2 * k} cm`, opp: 'BC', adj: 'AB' } };
-  else s = { ang, giv: `AB = ${k} cm`, f1: 'BC', f2: 'AC', ans: `BC = ${k}√3 cm, AC = ${2 * k} cm`, work: [`tan 60° = BC/AB → √3 = BC/${k}, maka BC = ${k}√3 cm`, `kos 60° = AB/AC → 1/2 = ${k}/AC`, `AC = ${2 * k} cm`], fig: { w: 1, h: Math.sqrt(3), adj: `${k} cm`, opp: 'BC', hyp: 'AC' } };
-  const v = vq('k514', { s, ans: s.ans, work: s.work });
-  return { q: v.q, ans: s.ans, work: s.work, fig: tgTri(Object.assign({ V: ['A', 'B', 'C'], th: `${ang}°` }, s.fig)) };
-};
+TG.tanSK = r => { const [o, a, h] = r.p([[3, 4, 5], [4, 3, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [12, 5, 13]]), dec = h === 5 && r.i(0, 1), x = n => dec ? tgD(n / h) : fr(n, h); return tgQ(`Diberi sin θ = ${x(o)} dan kos θ = ${x(a)}. Hitung nilai tan θ.`, `tan θ = ${tgFr(o, a)}`, [`tan θ = ${fr('sin θ', 'kos θ')}`, dec ? `= ${fr(x(o), x(a))}` : `= ${fr(o, h)} ÷ ${fr(a, h)}`, `= ${tgFr(o, a)}`]); };
+TG.kalk = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[i % 3], d = r.p([23, 34, 47, 52, 66, 71, 38.5, 25.7, 63.2, 44.9, 18.4, 73.6]); return tgQ(`Gunakan kalkulator saintifik untuk menentukan nilai ${f} ${d}°. Berikan jawapan betul kepada empat tempat perpuluhan.`, tg4(TGF[f](d)), [`Tekan ${f} ${d} =`, `${f} ${d}° = ${tg4(TGF[f](d))}`]); };
+TG.kalkMinit = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[(i + 1) % 3], a = r.i(15, 72), m = r.p([6, 12, 18, 24, 27, 36, 42, 45, 51, 54]), d = a + m / 60; return tgQ(`Gunakan kalkulator saintifik untuk menentukan nilai ${f} ${a}° ${m}′. Berikan jawapan betul kepada empat tempat perpuluhan.`, tg4(TGF[f](d)), [`${a}° ${m}′ = ${a}° + (${fr(m, 60)})° = ${tgD(d)}°`, `${f} ${a}° ${m}′ = ${tg4(TGF[f](d))}`]); };
+TG.keMinit = r => { const a = r.i(12, 84), p = r.p([1, 2, 3, 4, 5, 6, 7, 8, 9, 2.5, 7.5]) / 10; return tgQ(`Tukarkan ${tgD(a + p)}° kepada unit darjah dan minit.`, `${a}° ${Math.round(p * 60)}′`, [`${tgD(a + p)}° = ${a}° + ${tgD(p)}°`, `= ${a}° + (${tgD(p)} × 60)′`, `= ${a}° ${Math.round(p * 60)}′`]); };
+TG.keDarjah = r => { const a = r.i(12, 84), m = r.p([6, 12, 15, 18, 24, 30, 36, 42, 45, 48, 54]); return tgQ(`Tukarkan ${a}° ${m}′ kepada unit darjah.`, `${tgD(a + m / 60)}°`, [`${a}° ${m}′ = ${a}° + (${fr(m, 60)})°`, `= ${a}° + ${tgD(m / 60)}°`, `= ${tgD(a + m / 60)}°`]); };
+TG.songsang = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[i % 3], v = f === 'tan' ? r.p([0.2867, 0.5317, 0.9004, 1.4281, 1.9626, 2.7475, 3.4874]) : r.p([0.2588, 0.3584, 0.4695, 0.5446, 0.6293, 0.7314, 0.8141, 0.9063]), x = TGI[f](v); return tgQ(`Gunakan kalkulator saintifik untuk mencari nilai ${tgV('x')} jika ${f} ${tgV('x')} = ${v}. Berikan jawapan dalam unit darjah, betul kepada satu tempat perpuluhan.`, `${tgV('x')} = ${tgR(x, 1)}°`, [`${tgV('x')} = ${f}<sup>−1</sup> ${v}`, `= ${tgR(x, 1)}°`]); };
+const tgKhasFig = d => d === '45°' ? tgTri(45, { V: ['K', 'L', 'M'], th: '45°', opp: '1', adj: '1' }) : tgTri(60, { V: ['P', 'Q', 'S'], th: '60°', th2: '30°', hyp: '2', adj: '1' });
+TG.khas = (r, i) => { const n = i == null ? r.p(TGKHK) : TGKHK[(i * 4 + r.i(0, 2)) % 9], [f, d] = n.split(' '); return tgQ(`Berdasarkan gambar rajah, tentukan nilai ${n} tanpa menggunakan kalkulator.`, TGKH[n][2], d === '45°' ? [`${tgV('KM')} = ${rt('1² + 1²')} = ${rt(2)}`, `${n} = ${fr(...TGNM[f])} = ${TGKH[n][2]}`] : [`${tgV('QS')} = ${rt('2² − 1²')} = ${rt(3)}`, `${n} = ${fr(...TGNM[f])} = ${TGKH[n][2]}`], tgKhasFig(d)); };
+TG.khasSudut = (r, i) => { const n = i == null ? r.p(TGKHK) : TGKHK[(i * 4 + 1 + r.i(0, 1)) % 9], [f, d] = n.split(' '); return tgQ(`Diberi ${f} θ = ${TGKH[n][2]} dan θ ialah sudut tirus. Tanpa menggunakan kalkulator, cari nilai θ.`, `θ = ${d}`, [`Daripada nilai sudut khas, ${n} = ${TGKH[n][2]}.`, `Maka, θ = ${d}.`]); };
+TG.opM = (r, i) => { const L = [() => [[1, [[r.i(2, 6), 'kos 60°']]], [1, [[1, 'tan 45°']]]], () => [[1, [[r.i(3, 7), 'tan 45°']]], [-1, [[r.i(1, 2) * 2, 'sin 30°']]]], () => [[1, [[r.i(1, 3) * 2, 'sin 30°']]], [1, [[r.i(2, 5), 'tan 45°']]]], () => [[1, [[r.i(3, 5), 'kos 60°']]], [-1, [[r.p([1, 2, 3]), 'sin 30°']]]]]; const o = tgOp(L[i == null ? r.i(0, 3) : i % 4]()); return tgQ(`Hitung nilai ${o.q} tanpa menggunakan kalkulator.`, o.ans, o.work); };
 
-/* ---------- 5.1.7 ---------- */
-// segi tiga berangka: sudut th, satu sisi diberi, satu dicari (x)
-// mod 'atas': x di pengangka (x = sisi × nisbah); 'bawah': x di penyebut (x = sisi ÷ nisbah)
-const TGPAIR = { atas: [['hyp', 'opp', 'sin'], ['hyp', 'adj', 'kos'], ['adj', 'opp', 'tan']], bawah: [['opp', 'hyp', 'sin'], ['adj', 'hyp', 'kos'], ['opp', 'adj', 'tan']] };
-function tgNumTri(r, mode, forceFn) {
-  const th = r.i(15, 75), opts = TGPAIR[mode], pr = forceFn ? opts.find(p => p[2] === forceFn) : r.p(opts), [gv, fd, fn] = pr;
-  const L = r.p([5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 24, 25]), u = r.p(['cm', 'cm', 'm']);
-  const fv = TGF[fn](th), x = mode === 'atas' ? L * fv : L / fv;
-  const lab = { hyp: '', opp: '', adj: '' }; lab[gv] = `${L} ${u}`; lab[fd] = 'x';
-  const eqn = mode === 'atas' ? `${fn} ${th}° = x/${L}` : `${fn} ${th}° = ${L}/x`;
-  const work = [`Diberi ${TGWHAT[gv]} = ${L} ${u}, dicari ${TGWHAT[fd]} → guna ${fn}.`, eqn, mode === 'atas' ? `x = ${L} × ${fn} ${th}°` : `x = ${L} ÷ ${fn} ${th}°`, `x = ${tg2(x)} ${u}`];
-  const fig = tgTri(Object.assign({ w: Math.cos(tgRad(th)), h: Math.sin(tgRad(th)), th: `${th}°` }, lab, tgOri(r)));
-  return { mode, th, fn, L, u, x, ans: `x = ${tg2(x)} ${u}`, work, fig, wrongx: `${tg2(mode === 'atas' ? L / fv : L * fv)} ${u}`, gv, fd };
-}
-TG.cariSisi = (r, k) => { const d = tgNumTri(r, 'atas', k == null ? null : TGFN[k % 3]); return GEN_LQ('cariSisi', d, { fig: d.fig }); };
-TG.cariSisiB = (r, k) => { const d = tgNumTri(r, 'bawah', k == null ? null : TGFN[k % 3]); return GEN_LQ('cariSisiB', d, { fig: d.fig }); };
-TG.pilihNisbah = (r, k) => {
-  const d = tgNumTri(r, r.f() < .5 ? 'atas' : 'bawah', k == null ? null : TGFN[k % 3]);
-  const eqn = d.work[1];
-  return GEN_LQ('pilihNisbah', { ans: `${d.fn} ${d.th}°, kerana sisi yang terlibat ialah ${TGWHAT[d.gv]} dan ${TGWHAT[d.fd]}; ${eqn}`, work: [`Sisi diberi: ${TGWHAT[d.gv]}. Sisi dicari: ${TGWHAT[d.fd]}.`, `${d.fn} θ = ${TGNISBAH[d.fn]}`, `Persamaan: ${eqn}`] }, { fig: d.fig });
+/* ---------- sederhana ---------- */
+TG.tigaNisbah = (r, i) => { const [o, a, h] = r.p(TGTRIP), k = r.p([1, 1, 1, .1, 2]), z = i == null ? r.i(0, 2) : i % 3, u = r.p(['cm', 'm', 'mm']), S = [o, a, h].map(x => tgD(x * k)); return tgQ('Hitung nilai sin θ, kos θ dan tan θ berdasarkan gambar rajah.', TGFN.map(f => `${f} θ = ${tgFr(...tgNis(f, o, a, h))}`).join(' &emsp; '), [z === 2 ? `Hipotenus = ${rt(`${S[0]}² + ${S[1]}²`)} = ${S[2]} ${u}` : `Sisi ${z ? 'bersebelahan' : 'bertentangan'} = ${rt(`${S[2]}² − ${S[z ? 0 : 1]}²`)} = ${S[z]} ${u}`, ...TGFN.map(f => { const [n, d] = tgNis(f, o, a, h).map(x => tgD(x * k)); const e = tgFr(...tgNis(f, o, a, h)); return `${f} θ = ${fr(n, d)}${fr(n, d) === e ? '' : ' = ' + e}`; })], tgTri(TGI.tan(o / a), { th: 'θ', opp: z === 0 ? '' : `${S[0]} ${u}`, adj: z === 1 ? '' : `${S[1]} ${u}`, hyp: z === 2 ? '' : `${S[2]} ${u}`, ori: tgOri(r) })); };
+const TGSX = [[2, 3, 5], [3, 4, 7], [1, 3, 8], [2, 5, 21], [3, 7, 40], [5, 6, 11], [4, 7, 33], [1, 4, 15]];   // [bertentangan, hipotenus, bersebelahan²]
+const tgAkar = n => { let k = 1; [2, 3, 5].forEach(f => { while (n % (f * f) === 0) { n /= f * f; k *= f; } }); return (k === 1 ? '' : k) + rt(n); };
+TG.surdX = (r, i) => { const [o, h, s] = r.p(TGSX), z = i == null ? r.i(0, 2) : i % 3, A = tgAkar(s), v = [fr(o, h), fr(A, h), fr(o, A)], x = tgV('x'); return tgQ(`Diberi ${TGFN.map((f, j) => `${f} θ = ${j === z ? x : v[j]}`).join(', ')}. Hitung nilai ${x} tanpa melukis segi tiga bersudut tegak dan tanpa menggunakan teorem Pythagoras atau kalkulator.`, `${x} = ${v[z]}`, [`tan θ = ${fr('sin θ', 'kos θ')}`, ...(z === 2 ? [`${x} = ${v[0]} ÷ ${v[1]}`] : z === 0 ? [`${v[2]} = ${x} ÷ ${v[1]}`, `${x} = ${v[2]} × ${v[1]}`] : [`${v[2]} = ${v[0]} ÷ ${x}`, `${x} = ${v[0]} ÷ ${v[2]}`]), `= ${v[z]}`]); };
+TG.sisiNisbah = (r, i) => {
+  const f = i == null ? r.p(TGFN) : TGFN[i % 3], [p, q] = r.p(f === 'tan' ? [[3, 4], [5, 8], [7, 5], [2, 3], [9, 10], [4, 3]] : [[1, 3], [3, 8], [2, 5], [5, 7], [4, 9], [3, 4], [5, 9]]), k = r.p([2, 3, 4, 5, 6]), bawah = r.i(0, 1), u = r.p(['cm', 'm', 'mm']), t = tgHuruf(r), A = tgSud(t.a, t.b, t.c), x = tgV('x');
+  const [n, d] = bawah ? [`${p * k} ${u}`, 'x'] : ['x', `${q * k} ${u}`], lab = f === 'sin' ? { opp: n, hyp: d } : f === 'kos' ? { adj: n, hyp: d } : { opp: n, adj: d };
+  return tgQ(`Diberi ${f} ${tgAn(A)} = ${fr(p, q)}. Hitung nilai ${x}, dalam ${u}.`, `${x} = ${bawah ? q * k : p * k}`, [`${f} ${tgAn(A)} = ${fr(...TGNM[f])}`, bawah ? `${fr(p, q)} = ${fr(p * k, x)}` : `${fr(p, q)} = ${fr(x, q * k)}`, bawah ? `${x} = ${fr(`${p * k} × ${q}`, p)} = ${q * k}` : `${x} = ${fr(`${p} × ${q * k}`, q)} = ${p * k}`], tgTri(TGI[f](p / q), Object.assign({ V: t.V, ori: tgOri(r) }, lab)));
 };
-TG.cariSudut = (r, k) => {
-  const fn = k == null ? r.p(TGFN) : TGFN[k % 3]; let n, d;
-  do { n = r.i(3, 20); d = r.i(4, 25); } while ((fn !== 'tan' && n >= d) || n === d || tgGcd(n, d) > 2);
-  const v = n / d, th = TGINV[fn](v), u = r.p(['cm', 'm']);
-  const lab = fn === 'sin' ? { opp: `${n} ${u}`, hyp: `${d} ${u}` } : fn === 'kos' ? { adj: `${n} ${u}`, hyp: `${d} ${u}` } : { opp: `${n} ${u}`, adj: `${d} ${u}` };
-  const fig = tgTri(Object.assign({ w: Math.cos(tgRad(th)), h: Math.sin(tgRad(th)), th: 'θ' }, lab, tgOri(r)));
-  return GEN_LQ('cariSudut', { fn, ans: `θ = ${tgDM(th)}`, work: [`${fn} θ = ${TGNISBAH[fn]} = ${n}/${d}`, `θ = ${fn}⁻¹ (${n}/${d}) = ${th.toFixed(4)}°`, `θ = ${tgDM(th)}`] }, { fig });
+TG.nisbahLain = r => { const [o, a, h] = r.p([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [12, 5, 13]]), f = r.p(TGFN), L = TGFN.filter(x => x !== f), [n, d] = tgNis(f, o, a, h); return tgQ(`Diberi ${f} θ = ${fr(n, d)} dan θ ialah sudut tirus. Tanpa menggunakan kalkulator, cari nilai ${L[0]} θ dan ${L[1]} θ.`, L.map(x => `${x} θ = ${fr(...tgNis(x, o, a, h))}`).join(' &emsp; '), [`Lakar segi tiga bersudut tegak dengan ${TGNM[f][0]} ${n} unit dan ${TGNM[f][1]} ${d} unit.`, f === 'tan' ? `Hipotenus = ${rt(`${o}² + ${a}²`)} = ${h}` : `Sisi yang satu lagi = ${rt(`${h}² − ${n}²`)} = ${f === 'sin' ? a : o}`, ...L.map(x => `${x} θ = ${fr(...tgNis(x, o, a, h))}`)], '', tgTri(TGI.tan(o / a), { th: 'θ', opp: `${o}`, adj: `${a}`, hyp: `${h}` })); };
+const TGOPS = [
+  r => { const n = r.i(3, 6); return [[1, [[n, 'kos 30°']]], [-1, [[r.p([1, 2]), 'sin 60°']]]]; },
+  r => [[1, [[r.p([4, 6, 8]), 'sin 60°']]], [-1, [[r.p([1, 2]), 'tan 60°']]]],
+  r => [[1, [[r.p([2, 4]), 'tan 30°'], [r.p([1, 2, 3]), 'tan 60°']]], [1, [[r.p([2, 4]), 'sin 30°']]]],
+  r => [[1, [[r.p([2, 4, 6]), 'sin 45°'], [r.p([1, 2, 3]), 'kos 45°']]], [1, [[r.p([2, 3, 4]), 'tan 45°']]]],
+  r => [[1, [[r.p([1, 2, 3]), 'sin 45°']]], [1, [[r.p([1, 3, 5]), 'kos 45°']]]],
+  r => [[1, [[r.p([4, 6]), 'tan 45°'], [r.p([2, 3]), 'sin 60°']]], [-1, [[2, 'kos 30°'], [r.p([1, 2, 4]), 'sin 30°']]]],
+  r => [[1, [[r.p([2, 4]), 'kos 30°'], [r.p([3, 5]), 'tan 60°']]], [-1, [[r.p([2, 4]), 'kos 45°'], [r.p([1, 3]), 'sin 45°']]]]
+];
+TG.operasi = (r, i) => { const o = tgOp(TGOPS[i == null ? r.i(0, TGOPS.length - 1) : i % TGOPS.length](r)); return tgQ(`Hitung nilai ungkapan yang berikut tanpa menggunakan kalkulator.<br>${o.q}`, o.ans, o.work); };
+TG.duaPyth = (r, i) => {
+  // [PQ, TQ, PT] dan [SQ, QR, SR]; T titik tengah SQ
+  const [[pq, tq, pt], [sq, qr, sr]] = r.p([[[12, 5, 13], [10, 24, 26]], [[8, 6, 10], [12, 16, 20]], [[8, 6, 10], [12, 9, 15]], [[15, 8, 17], [16, 12, 20]]]), H = r.p(TGH5), [p, q, c, s, t] = H, z = i == null ? r.i(0, 1) : i % 2;
+  const fig = tgDuaFig(H, pq, qr, sq, tq, { S: [[p, q, `${pq} cm`, s], [s, c, `${sr} cm`, q]], T: [[s, t], [t, q]] });
+  return tgQ(tgJ(`Dalam gambar rajah, ${tgV(p + q + c)} dan ${tgV(s + t + q)} ialah garis lurus. Diberi bahawa ${tgV(tgS(s, q))} = ${sq} cm. Hitung`, `panjang ${tgV(z ? tgS(p, t) : tgS(q, c))}, dalam cm,`, z ? `sin ${tgAn(t + p + q)},` : `kos ${tgAn(q + c + s)},`, z ? `tan ${tgAn(p + t + q)}.` : `tan ${tgAn(q + s + c)}.`), z ? tgA(`${pt} cm`, tgFr(tq, pt), tgFr(pq, tq)) : tgA(`${qr} cm`, tgFr(qr, sr), tgFr(qr, sq)), z ? [`${tgV(tgS(t, q))} = ${sq} ÷ 2 = ${tq} cm`, `(a) ${tgV(tgS(p, t))} = ${rt(`${pq}² + ${tq}²`)} = ${pt} cm`, `(b) sin ${tgAn(t + p + q)} = ${tgFrS(tq, pt)}`, `(c) tan ${tgAn(p + t + q)} = ${tgFrS(pq, tq)}`] : [`(a) ${tgV(tgS(q, c))} = ${rt(`${sr}² − ${sq}²`)} = ${qr} cm`, `(b) kos ${tgAn(q + c + s)} = ${tgFrS(qr, sr)}`, `(c) tan ${tgAn(q + s + c)} = ${tgFrS(qr, sq)}`], fig);
 };
-TG.konteks = r => {
-  const kind = r.p(['tangga', 'tanjakan', 'layang', 'tiang', 'gelongsor']);
-  let c;
-  if (kind === 'tangga') {
-    const L = r.p([4, 5, 6, 7, 8]), th = r.i(55, 78), hh = L * TGF.sin(th), fi = r.f() < .5;
-    c = fi ? { q1: `Sebatang tangga sepanjang ${L} m disandarkan pada dinding tegak dan membuat sudut ${th}° dengan lantai. Hitung tinggi hujung atas tangga dari lantai.`, q2: `Tangga ${L} m bersandar pada dinding dengan sudut ${th}° di antara tangga dan lantai mengufuk. Berapakah tinggi tangga mencecah dinding?`, q3: `Seorang tukang cat menyandarkan tangga ${L} m pada dinding. Tangga itu membuat sudut ${th}° dengan lantai. Cari tinggi titik sentuhan tangga pada dinding.`, ans: `${tg2(hh)} m`, work: [`Hipotenus = ${L} m, dicari sisi bertentangan → sin`, `tinggi = ${L} × sin ${th}°`, `= ${tg2(hh)} m`], fig: tgCtxFig('tangga', th, { th: `${th}°`, hyp: `${L} m`, opp: '?' }) }
-      : { q1: `Sebatang tangga sepanjang ${L} m disandarkan pada dinding tegak dan membuat sudut ${th}° dengan lantai. Hitung jarak kaki tangga dari dinding.`, q2: `Tangga ${L} m bersandar pada dinding dengan sudut ${th}° dengan lantai. Berapa jauhkah kaki tangga dari dinding?`, q3: `Tangga ${L} m disandarkan pada dinding dan membuat sudut ${th}° dengan lantai mengufuk. Cari jarak mengufuk dari kaki tangga ke dinding.`, ans: `${tg2(L * TGF.kos(th))} m`, work: [`Hipotenus = ${L} m, dicari sisi bersebelahan → kos`, `jarak = ${L} × kos ${th}°`, `= ${tg2(L * TGF.kos(th))} m`], fig: tgCtxFig('tangga', th, { th: `${th}°`, hyp: `${L} m`, adj: '?' }) };
-  } else if (kind === 'tanjakan') {
-    const hc = r.p([30, 40, 45, 50, 60, 75, 80]), D = r.p([4, 5, 6, 8, 9]), th = TGINV.tan(hc / 100 / D);
-    c = { q1: `Sebuah tanjakan kerusi roda naik setinggi ${hc} cm bagi jarak mengufuk ${D} m. Hitung sudut tanjakan dengan tanah dalam darjah dan minit.`, q2: `Tanjakan ke pintu sebuah dewan mempunyai tinggi ${hc} cm dan jarak mengufuk ${D} m. Cari sudut di antara tanjakan dengan tanah (darjah dan minit).`, q3: `Sebuah tanjakan dibina dengan tinggi ${hc} cm dan jarak mengufuk ${D} m. Berapakah sudut kecondongan tanjakan itu? Beri jawapan dalam darjah dan minit.`, ans: `${tgDM(th)}`, work: [`Tukar unit: ${hc} cm = ${hc / 100} m`, `tan θ = ${hc / 100}/${D}`, `θ = tan⁻¹ (${hc / 100}/${D}) = ${th.toFixed(4)}° = ${tgDM(th)}`], fig: tgCtxFig('tanjakan', Math.max(th, 12), { th: 'θ', opp: `${hc} cm`, adj: `${D} m` }) };
-  } else if (kind === 'layang') {
-    const L = r.p([20, 25, 30, 40, 50]), th = r.i(30, 65), hh = L * TGF.sin(th);
-    c = { q1: `Tali sebuah layang-layang sepanjang ${L} m ditegangkan lurus dan membuat sudut ${th}° dengan tanah. Hitung tinggi layang-layang dari tanah. (Abaikan tinggi orang yang memegang tali.)`, q2: `Seorang murid menerbangkan layang-layang dengan tali lurus ${L} m. Tali itu membuat sudut ${th}° dengan tanah mengufuk. Berapakah tinggi layang-layang? (Abaikan tinggi murid.)`, q3: `Layang-layang diterbangkan dengan tali ${L} m yang membuat sudut ${th}° dengan tanah. Cari tinggi layang-layang itu, dengan andaian tali bermula dari paras tanah.`, ans: `${tg2(hh)} m`, work: ['Hipotenus = panjang tali, dicari sisi bertentangan → sin', `tinggi = ${L} × sin ${th}°`, `= ${tg2(hh)} m`], fig: tgCtxFig('layang', th, { th: `${th}°`, hyp: `${L} m`, opp: '?' }) };
-  } else if (kind === 'tiang') {
-    const D = r.p([6, 8, 10, 12, 15, 20]), th = r.i(30, 65), hh = D * TGF.tan(th);
-    c = { q1: `Seorang murid berdiri ${D} m dari kaki sebatang tiang. Sudut dari kakinya ke puncak tiang, diukur dari tanah, ialah ${th}°. Hitung tinggi tiang itu.`, q2: `Dari satu titik di tanah ${D} m dari kaki sebuah menara, sudut ke puncak menara ialah ${th}° dengan tanah. Cari tinggi menara.`, q3: `Sebuah tiang tegak berdiri di atas tanah rata. Dari titik ${D} m dari kaki tiang, garis ke puncak tiang membuat sudut ${th}° dengan tanah. Berapakah tinggi tiang?`, ans: `${tg2(hh)} m`, work: ['Bersebelahan = jarak di tanah, dicari sisi bertentangan → tan', `tinggi = ${D} × tan ${th}°`, `= ${tg2(hh)} m`], fig: tgCtxFig('tiang', th, { th: `${th}°`, adj: `${D} m`, opp: '?' }) };
-  } else {
-    const hh = r.p([2, 2.5, 3, 3.5, 4]), th = r.i(25, 50), L = hh / TGF.sin(th);
-    c = { q1: `Sebuah papan gelongsor setinggi ${hh} m membuat sudut ${th}° dengan tanah. Hitung panjang permukaan gelongsor itu.`, q2: `Permukaan sebuah gelongsor membuat sudut ${th}° dengan tanah dan puncaknya ${hh} m dari tanah. Berapakah panjang permukaan gelongsor?`, q3: `Puncak sebuah gelongsor berada ${hh} m di atas tanah. Jika permukaannya membuat sudut ${th}° dengan tanah, cari panjang permukaan itu.`, ans: `${tg2(L)} m`, work: ['Bertentangan = tinggi, dicari hipotenus → sin', `sin ${th}° = ${hh}/x → x = ${hh} ÷ sin ${th}°`, `= ${tg2(L)} m`], fig: tgCtxFig('gelongsor', th, { th: `${th}°`, opp: `${hh} m`, hyp: 'x' }) };
-  }
-  return GEN_LQ('konteks', { c, ans: c.ans, work: c.work }, { fig: c.fig });
-};
-TG.k517 = (r, k) => {
-  const typ = k == null ? r.i(0, 2) : k % 3;
-  let t;
-  if (typ === 0) {
-    const D = r.p([12, 15, 18, 20, 25]), th = r.i(28, 50), e = r.p([1.4, 1.5, 1.6]), x = D * TGF.tan(th), N = vnama();
-    t = { q: `${N} berdiri ${D} m dari sebatang pokok di atas tanah rata. Dengan menggunakan klinometer pada paras mata ${e} m dari tanah, ${N} mendapati garis penglihatan ke puncak pokok membuat sudut ${th}° dengan garis mengufuk. Hitung tinggi pokok itu.`, ans: `${tg2(x + e)} m`, work: [`tan ${th}° = x/${D}, dengan x = tinggi puncak di atas paras mata`, `x = ${D} × tan ${th}° = ${tg2(x)} m`, `Tinggi pokok = ${tg2(x)} + ${e} = ${tg2(x + e)} m`], fig: tgCtxFig('tiang', th, { th: `${th}°`, adj: `${D} m`, opp: 'x' }) };
-  } else if (typ === 1) {
-    const h = r.p([6, 8, 9, 10, 12]); let a1, a2; do { a1 = r.i(40, 70); a2 = r.i(20, 40); } while (a1 - a2 < 12);
-    const d1 = h / TGF.tan(a1), d2 = h / TGF.tan(a2), dc = d2 - d1;
-    t = { q: `Dalam ∆ABC, ∠ABC = 90°, AB = ${h} cm dan D ialah titik pada BC. Diberi ∠ADB = ${a1}° dan ∠ACB = ${a2}°. Hitung panjang DC.`, ans: `DC = ${tg2(dc)} cm`, work: [`∆ABD: tan ${a1}° = ${h}/BD → BD = ${h} ÷ tan ${a1}° = ${tg2(d1)} cm`, `∆ABC: tan ${a2}° = ${h}/BC → BC = ${h} ÷ tan ${a2}° = ${tg2(d2)} cm`, `DC = BC − BD = ${tg2(dc)} cm (guna nilai penuh kalkulator)`], fig: tgTwoFig(h, a1, a2) };
-  } else {
-    const L = r.p([4, 5, 6, 8, 10]), drop = L * TGF.sin(60) - L * TGF.sin(45);
-    t = { q: `Sebatang tangga sepanjang ${L} m bersandar pada dinding dan membuat sudut 60° dengan lantai. Kaki tangga kemudian ditarik menjauhi dinding sehingga sudut itu menjadi 45°. Berapa jauhkah hujung atas tangga turun? Beri jawapan betul kepada 2 tempat perpuluhan.`, ans: `${tg2(drop)} m`, work: [`Tinggi asal = ${L} sin 60° = ${L}(√3/2) = ${tg2(L * TGF.sin(60))} m`, `Tinggi baharu = ${L} sin 45° = ${L}(1/√2) = ${tg2(L * TGF.sin(45))} m`, `Jarak turun = ${tg2(drop)} m`], fig: tgCtxFig('tangga', 60, { th: '60°', hyp: `${L} m` }) };
-  }
-  return GEN_LQ('k517', { t, ans: t.ans }, { fig: t.fig });
-};
-// ∆ABC bersudut tegak di B, D pada BC; sudut di D dan di C
-function tgTwoFig(h, a1, a2) {
-  const d1 = h / TGF.tan(a1), d2 = h / TGF.tan(a2), s = Math.min(250 / d2, 150 / h);
-  const B = [30, 196], A = [30, 196 - h * s], D = [30 + d1 * s, 196], C = [30 + d2 * s, 196];
-  let g = `<polygon points="${A.map(n => n.toFixed(1))} ${B} ${C.map(n => n.toFixed(1))}" style="fill:var(--pu);fill-opacity:.1;stroke:none"/>`;
-  g += tgL(A, B, 'pk') + tgL(B, C, 'tx') + tgL(A, C, 'am') + tgL(A, D, 'tr') + tgRt(B, A, C);
-  g += tgArc(D, C, A, 22, `${a1}°`, 'tr') + tgArc(C, B, A, 34, `${a2}°`, 'pa');
-  g += tgT(A[0] - 12, A[1], 'A', 'tx', 18) + tgT(B[0] - 12, B[1] + 8, 'B', 'tx', 18) + tgT(D[0], D[1] + 18, 'D', 'tx', 18) + tgT(C[0] + 10, C[1] + 12, 'C', 'tx', 18);
-  g += tgT(A[0] - 8, (A[1] + B[1]) / 2, `${h} cm`, 'pk', 15, 'end');
-  return `<svg viewBox="-30 0 340 228" role="img" aria-label="Dua segi tiga bersudut tegak berkongsi sisi AB" font-family="Inter, sans-serif">${g}</svg>`;
-}
+TG.sudutRajah = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[(i + 2) % 3]; let n, d; do { n = r.i(4, 14); d = r.i(6, 18); } while (n === d || (f !== 'tan' && n > d - 2) || TGI[f](n / d) < 22 || TGI[f](n / d) > 68); const x = TGI[f](n / d), lab = f === 'sin' ? { opp: `${n} cm`, hyp: `${d} cm` } : f === 'kos' ? { adj: `${n} cm`, hyp: `${d} cm` } : { opp: `${n} cm`, adj: `${d} cm` }; return tgQ('Berdasarkan gambar rajah, hitung nilai θ dalam darjah dan minit.', `θ = ${tgDM(x)}`, [`${f} θ = ${tgFrS(n, d)}`, `θ = ${f}<sup>−1</sup> ${tgFr(n, d)}`, `= ${tg2(x)}°`, `= ${tgDM(x)}`], tgTri(x, Object.assign({ th: 'θ', ori: tgOri(r) }, lab))); };
+TG.pelengkap = r => { const [o, a, h] = r.p([[5, 12, 13], [8, 15, 17], [7, 24, 25], [12, 5, 13], [9, 12, 15], [16, 12, 20]]), f = r.p(TGFN), x = TGI.tan(o / a), t = tgHuruf(r), g = tgNis(f, a, o, h); return tgQ(tgJ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV(t.nm)}. Hitung`, 'θ dalam darjah dan minit,', `nilai ${f} (90° − θ). Berikan jawapan dalam bentuk pecahan termudah.`), tgA(tgDM(x), tgFr(...g)), [`(a) tan θ = ${tgFrS(o, a)}`, `θ = tan<sup>−1</sup> ${tgFr(o, a)} = ${tgDM(x)}`, `(b) Hipotenus = ${rt(`${o}² + ${a}²`)} = ${h} cm`, `90° − θ ialah sudut tirus di ${tgV(t.c)}.`, `${f} (90° − θ) = ${tgFrS(...g)}`], tgTri(x, { V: t.V, th: 'θ', opp: `${o} cm`, adj: `${a} cm`, ori: tgOri(r) })); };
+const TGL4 = [
+  r => { const [k, o] = r.p([[2, 1], [4, 3], [6, 1], [3, 2]]), N = r.p(TGNAMA); return { q: `${N} menghitung nilai ${k} sin 60° × kos 30° − ${o === 1 ? '' : o + ' '}tan 45° seperti yang berikut.<br>${k}(${fr(1, 2)}) × ${fr(rt(3), 2)} − ${o}<br>Nyatakan kesilapan ${N}. Seterusnya, cari jawapan yang betul.`, ans: `${N} menggunakan sin 60° = ${fr(1, 2)}. Nilai yang betul ialah sin 60° = ${fr(rt(3), 2)}.<br>Jawapan yang betul ialah ${tgSurd(k * .75 - o, 1)}.`, work: [`${k}(${fr(rt(3), 2)}) × ${fr(rt(3), 2)} − ${o}`, `= ${tgSurd(k * .75, 1)} − ${o}`, `= ${tgSurd(k * .75 - o, 1)}`] }; },
+  r => { const a = r.i(20, 70), m = r.p([15, 30, 45, 12, 36]), N = r.p(TGNAMA); return { q: `${N} menulis ${a}° ${m}′ = ${a}.${m}°. Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. 1° = 60′, maka ${m}′ = ${tgD(m / 60)}°.<br>${a}° ${m}′ = ${tgD(a + m / 60)}°`, work: [`${m}′ = (${fr(m, 60)})° = ${tgD(m / 60)}°`, `${a}° + ${tgD(m / 60)}° = ${tgD(a + m / 60)}°`] }; }
+];
+TG.silap4 = tgDari(TGL4);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* ---------- sukar ---------- */
+const TGK4 = [
+  r => { const [qr, pq, pr, rs, ps, a, b] = r.p([[12, 9, 15, 20, 25, 5, 3], [6, 8, 10, 24, 26, 13, 5], [12, 16, 20, 15, 25, 5, 4], [8, 6, 10, 24, 26, 13, 5]]), g = tgG(qr, pq), P = [0, pq], Q = [0, 0], R = [qr, 0], S = [qr + pq / pr * rs, qr / pr * rs]; return { q: tgJ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV('PQR')} dan ${tgV('PRS')}. Diberi bahawa tan θ = ${fr(qr / g, pq / g)} dan ${tgV('PS')} = ${fr(a, b)}${tgV('PR')}. Hitung panjang, dalam cm,`, tgV('PR') + ',', tgV('RS') + '.'), ans: tgA(`${pr} cm`, `${rs} cm`), work: [`tan θ = ${fr(tgV('QR'), tgV('PQ'))}, maka ${fr(qr / g, pq / g)} = ${fr(qr, tgV('PQ'))} dan ${tgV('PQ')} = ${pq} cm`, `(a) ${tgV('PR')} = ${rt(`${pq}² + ${qr}²`)} = ${pr} cm`, `(b) ${tgV('PS')} = ${fr(a, b)} × ${pr} = ${ps} cm`, `${tgV('RS')} = ${rt(`${ps}² − ${pr}²`)} = ${rs} cm`], fig: tgF({ P: { P, Q, R, S }, isi: [['PQR'], ['PRS', 'pa']], L: [['P', 'Q'], ['Q', 'R'], ['P', 'R'], ['R', 'S'], ['P', 'S']], R: [['Q', 'P', 'R'], ['R', 'P', 'S']], A: [['P', 'Q', 'R', 'θ', 30]], S: [['Q', 'R', `${qr} cm`, 'P']], V: 'PQRS', VD: { P: [-.6, -.9], Q: [-.8, .7], R: [.7, .85], S: [1, 0] } }) }; },
+  r => { const [p, q, df, k] = r.p([[5, 6, 18, 2], [3, 4, 12, 2], [2, 3, 12, 3], [4, 5, 15, 2]]), ef = p * df / q, eh = ef * k, hi = df * k, v = Math.hypot(eh, hi); return { q: tgJ(`Gambar rajah menunjukkan segi tiga bersudut tegak ${tgV('DEF')} dan ${tgV('EHI')}. ${tgV('EFH')} ialah garis lurus. Diberi bahawa tan ${tgV('x')} = ${fr(p, q)}, ${tgV('DF')} = ${df} cm dan ${tgV('EF')} : ${tgV('EH')} = 1 : ${k}.<br>Hitung panjang ${tgV('EI')}, dalam cm, betul kepada dua tempat perpuluhan.`), ans: `${tg2(v)} cm`, work: [`Dalam ∆${tgV('DEF')}: ${fr(p, q)} = ${fr(tgV('EF'), df)}, maka ${tgV('EF')} = ${ef} cm`, `${tgV('EH')} = ${k} × ${ef} = ${eh} cm`, `Dalam ∆${tgV('EHI')}: ${fr(p, q)} = ${fr(eh, tgV('HI'))}, maka ${tgV('HI')} = ${hi} cm`, `${tgV('EI')} = ${rt(`${eh}² + ${hi}²`)} = ${tg2(v)} cm`], fig: tgF({ P: { E: [0, 0], F: [0, -ef], H: [0, -eh], D: [-df, -ef], I: [hi, -eh] }, isi: [['DEF', 'pa'], ['EHI']], L: [['E', 'H'], ['D', 'F'], ['D', 'E'], ['H', 'I'], ['E', 'I']], R: [['F', 'D', 'E'], ['H', 'E', 'I']], A: [['D', 'F', 'E', 'x', 24], ['I', 'H', 'E', 'x', 28]], S: [['D', 'F', `${df} cm`, 'E']], V: 'DEFHI', VD: { E: [0, -1], F: [1, .2], H: [-.8, .7], D: [-1, .2], I: [1, .2] } }) }; },
+  r => { const [e, x, h] = r.p([[10, 3, 8], [15, 4.5, 12], [10, 4, 6], [17, 7.5, 8]]), c = TGI.tan(h / x); return { q: tgJ(`Dalam gambar rajah, ${tgV('DPF')} ialah garis lurus dan ${tgV('PE')} berserenjang dengan ${tgV('DF')}. Diberi bahawa ${tgV('PE')} = ${h} cm dan ${tgV('EF')} = ${e} cm. Hitung`, `nilai ${tgV('x')}, dalam cm,`, 'nilai θ dalam darjah dan minit.'), ans: tgA(`${tgV('x')} = ${tgD(x)}`, `θ = ${tgDM(c)}`), work: [`(a) ${tgV('PF')} = 2${tgV('x')} = ${rt(`${e}² − ${h}²`)} = ${2 * x} cm`, `${tgV('x')} = ${2 * x} ÷ 2 = ${tgD(x)}`, `(b) tan θ = ${fr(h, tgD(x))}`, `θ = tan<sup>−1</sup> ${fr(h, tgD(x))} = ${tgDM(c)}`], fig: tgF({ P: { D: [-x, 0], P: [0, 0], F: [2 * x, 0], E: [0, h] }, isi: [['DEF']], L: [['D', 'F'], ['D', 'E'], ['E', 'F'], ['P', 'E']], R: [['P', 'E', 'F']], A: [['D', 'P', 'E', 'θ', 22]], S: [['D', 'P', 'x', 'E'], ['P', 'F', '2x', 'E'], ['E', 'F', `${e} cm`, 'P'], ['P', 'E', `${h} cm`, 'D']], V: 'DPFE', VD: { D: [-1, .3], P: [0, 1.1], F: [1, .3], E: [0, -1] } }).replace('>2x<', ' font-style="italic">2x<') }; },
+  r => { const a = r.p([8, 12, 14, 16]), c = a * 1.5, v = Math.sqrt(3) * a; return { q: tgJ(`Dalam gambar rajah, ${tgV('PQR')} ialah garis lurus dan ${tgV('PQ')} = ${tgV('QS')} = ${a} cm. Diberi ${tgAn('SPQ')} = 30°. Tanpa menggunakan kalkulator, hitung`, `panjang ${tgV('QR')}, dalam cm,`, `panjang ${tgV('PS')}, dalam cm. Berikan jawapan dalam bentuk surd.`), ans: tgA(`${a / 2} cm`, `${a}${rt(3)} cm`), work: [`${tgAn('PSQ')} = 30° kerana ${tgV('PQ')} = ${tgV('QS')}`, `${tgAn('SQR')} = 30° + 30° = 60°`, `(a) kos 60° = ${fr(tgV('QR'), a)}, maka ${tgV('QR')} = ${fr(1, 2)} × ${a} = ${a / 2} cm`, `(b) ${tgV('PR')} = ${a} + ${a / 2} = ${c} cm`, `kos 30° = ${fr(tgV('PR'), tgV('PS'))}, maka ${tgV('PS')} = ${c} ÷ ${fr(rt(3), 2)} = ${fr(2 * c, rt(3))} = ${a}${rt(3)} cm`], fig: tgF({ P: { P: [0, 0], Q: [a, 0], R: [c, 0], S: [c, a * Math.sqrt(3) / 2] }, isi: [['PRS']], L: [['P', 'R'], ['R', 'S'], ['P', 'S'], ['Q', 'S']], R: [['R', 'P', 'S']], T: [['P', 'Q'], ['Q', 'S']], A: [['P', 'R', 'S', '30°', 40]], S: [['P', 'Q', `${a} cm`, 'S']], V: 'PQRS', VD: { P: [-1, .3], Q: [0, 1.1], R: [.9, .6], S: [.5, -.9] } }) }; },
+  r => { const [p, q, s] = r.p([[3, 5, 15], [2, 5, 12], [3, 7, 15], [5, 8, 20]]), pr = s * q / p, pq = pr - s, v = Math.hypot(pr, s); return { q: tgJ(`Dalam gambar rajah, ${tgV('PQR')} ialah garis lurus dan ${tgV('QR')} = ${tgV('RS')} = ${s} cm. Diberi tan θ = ${fr(p, q)}. Hitung`, `panjang ${tgV('PQ')}, dalam cm,`, `panjang ${tgV('PS')}, dalam cm, betul kepada integer yang terdekat,`, `nilai ${tgV('y')}.`), ans: tgA(`${pq} cm`, `${Math.round(v)} cm`, `${tgV('y')} = 45°`), work: [`(a) ${fr(p, q)} = ${fr(s, tgV('PR'))}, maka ${tgV('PR')} = ${pr} cm`, `${tgV('PQ')} = ${pr} − ${s} = ${pq} cm`, `(b) ${tgV('PS')} = ${rt(`${pr}² + ${s}²`)} = ${tg2(v)} cm ≈ ${Math.round(v)} cm`, `(c) tan ${tgV('y')} = ${fr(s, s)} = 1, maka ${tgV('y')} = 45°`], fig: tgF({ P: { P: [0, 0], Q: [pq, 0], R: [pr, 0], S: [pr, s] }, isi: [['PRS']], L: [['P', 'R'], ['R', 'S'], ['P', 'S'], ['Q', 'S']], R: [['R', 'P', 'S']], A: [['P', 'R', 'S', 'θ', 30], ['S', 'Q', 'R', 'y', 26]], S: [['Q', 'R', `${s} cm`, 'S'], ['R', 'S', `${s} cm`, 'P']], V: 'PQRS', VD: { P: [-1, .3], Q: [0, 1.1], R: [.9, .6], S: [.5, -.9] } }) }; },
+  r => { const [f, d, k] = r.p([['sin', 30, 2], ['kos', 60, 4], ['tan', 45, 3], ['kos', 60, 6], ['sin', 30, 8]]), c = r.p([3, 5, 7]), v = k * Math.round(TGF[f](d) * 2) / 2 + c; return { q: tgJ(`Diberi ${k} ${f} ${tgV('x')} + ${c} = ${v} dan ${tgV('x')} ialah sudut tirus.<br>Tanpa menggunakan kalkulator, cari nilai ${tgV('x')}.`), ans: `${tgV('x')} = ${d}°`, work: [`${k} ${f} ${tgV('x')} = ${v} − ${c} = ${v - c}`, `${f} ${tgV('x')} = ${tgFrS(v - c, k)}`, `${f} ${d}° = ${TGKH[`${f} ${d}°`][2]}, maka ${tgV('x')} = ${d}°`] }; }
+];
+TG.k4a = tgDari(TGK4.slice(0, 3));
+TG.k4b = tgDari(TGK4.slice(3));
+
+/* =================== 5.1.7 · Penyelesaian masalah =================== */
+const TG2P = 'Berikan jawapan betul kepada dua tempat perpuluhan.';
+const tgLbl = (f, n, d) => f === 'sin' ? { opp: n, hyp: d } : f === 'kos' ? { adj: n, hyp: d } : { opp: n, adj: d };
+TG.cariSisi = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[i % 3], d = r.p([27, 32, 35, 38, 41, 44, 48, 52, 56, 63]), L = r.p([6, 7, 8, 9, 11, 12, 14, 15, 18, 20]), v = L * TGF[f](d), x = tgV('x'); return tgQ(`Hitung nilai ${x}. ${TG2P}`, `${x} = ${tg2(v)}`, [`${f} ${d}° = ${fr(x, L)}`, `${x} = ${L} × ${f} ${d}°`, `= ${tg2(v)}`], tgTri(d, Object.assign({ th: `${d}°`, ori: tgOri(r) }, tgLbl(f, 'x cm', `${L} cm`))).replace(/>x cm</, '><tspan font-style="italic">x</tspan> cm<')); };
+TG.cariSudut = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[(i + 1) % 3]; let n, d; do { n = r.i(5, 15); d = r.i(6, 20); } while (n === d || (f !== 'tan' && n > d - 2) || TGI[f](n / d) < 24 || TGI[f](n / d) > 66); const x = TGI[f](n / d); return tgQ('Hitung nilai θ dalam darjah, betul kepada satu tempat perpuluhan.', `θ = ${tgR(x, 1)}°`, [`${f} θ = ${fr(n, d)}`, `θ = ${f}<sup>−1</sup> ${fr(n, d)}`, `= ${tgR(x, 1)}°`], tgTri(x, Object.assign({ th: 'θ', ori: tgOri(r) }, tgLbl(f, `${n} cm`, `${d} cm`)))); };
+TG.pilih = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[(i + 2) % 3], d = r.p([28, 33, 37, 42, 49, 54, 61]), L = r.i(5, 16), z = r.i(0, 1), [n, m] = z ? ['x', `${L} cm`] : [`${L} cm`, 'x'], nn = z ? tgV('x') : L, dd = z ? L : tgV('x'); return tgQ(`Antara sin, kos dan tan, nisbah yang manakah perlu digunakan untuk mencari nilai ${tgV('x')}? Tulis persamaan yang melibatkan ${tgV('x')}.`, `${f}<br>${f} ${d}° = ${fr(nn, dd)}`, [`Dua sisi yang terlibat ialah ${TGNM[f][0]} dan ${TGNM[f][1]} bagi sudut ${d}°.`, `Maka, ${f} ${d}° = ${fr(nn, dd)}`], tgTri(d, Object.assign({ th: `${d}°`, ori: tgOri(r) }, tgLbl(f, n, m)))); };
+const tgTanah = (k, mula) => Q => `<line x1="${mula ? Q[mula][0].toFixed(1) : 12}" y1="${Q[k][1].toFixed(1)}" x2="308" y2="${Q[k][1].toFixed(1)}" style="stroke:var(--mu)" stroke-width="3"/>`;
+const tgDinding = (k, atas) => Q => tgTanah(k)(Q) + `<rect x="${Q[k][0].toFixed(1)}" y="${(Q[atas][1] - 14).toFixed(1)}" width="16" height="${(Q[k][1] - Q[atas][1] + 14).toFixed(1)}" style="fill:var(--mu);fill-opacity:.35;stroke:none"/>`;
+const TGS7M = [
+  r => { const L = r.p([3, 3.5, 4, 4.5, 5]), d = r.p([65, 68, 70, 72, 74]), h = L * TGF.sin(d); return { q: tgJ(`Gambar rajah menunjukkan sebatang tangga ${tgV('PR')} yang disandarkan pada dinding tegak. Panjang tangga itu ialah ${L} m dan ${tgAn('QPR')} = ${d}°.<br>Hitung tinggi ${tgV('QR')}, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(h)} m`, work: [`sin ${d}° = ${fr(tgV('QR'), L)}`, `${tgV('QR')} = ${L} × sin ${d}°`, `= ${tg2(h)} m`], fig: tgF({ P: { P: [0, 0], Q: [TGF.kos(d), 0], R: [TGF.kos(d), TGF.sin(d)] }, latar: tgDinding('Q', 'R'), L: [['P', 'R', 0, 'am'], ['P', 'Q'], ['Q', 'R']], R: [['Q', 'P', 'R']], A: [['P', 'Q', 'R', `${d}°`, 20]], S: [['P', 'R', `${L} m`, 'Q']], V: 'PQR', VD: { P: [-1, .8], Q: [.2, 1.1], R: [-.5, -.95] }, m: [60, 34] }) }; },
+  r => { const j = r.p([8, 10, 12, 15, 18]), d = r.p([35, 40, 42, 48, 50]), h = j * TGF.tan(d); return { q: tgJ(`Panjang bayang-bayang sebatang pokok di atas tanah mengufuk ialah ${j} m. Sinar matahari membentuk sudut ${d}° dengan tanah seperti dalam gambar rajah.<br>Hitung tinggi pokok itu, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(h)} m`, work: [`tan ${d}° = ${fr('tinggi pokok', j)}`, `Tinggi pokok = ${j} × tan ${d}°`, `= ${tg2(h)} m`], fig: tgF({ P: { P: [0, 0], Q: [j, 0], R: [j, h] }, latar: tgTanah('Q'), L: [['P', 'R', 1, 'am'], ['P', 'Q'], ['Q', 'R', 0, 'gr']], R: [['Q', 'P', 'R']], A: [['P', 'Q', 'R', `${d}°`]], S: [['P', 'Q', `${j} m`, 'R'], ['Q', 'R', 'Pokok', 'P', 'gr']], m: [58, 30] }) }; },
+  r => { const L = r.p([20, 25, 30, 35, 40]), d = r.p([35, 42, 48, 52, 58]), h = L * TGF.sin(d); return { q: tgJ(`${r.p(TGNAMA)} bermain layang-layang. Tali yang tegang sepanjang ${L} m membentuk sudut ${d}° dengan garis mengufuk seperti dalam gambar rajah.<br>Hitung ${tgV('h')}, iaitu tinggi layang-layang dari garis mengufuk itu, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(h)} m`, work: [`sin ${d}° = ${fr(tgV('h'), L)}`, `${tgV('h')} = ${L} × sin ${d}°`, `= ${tg2(h)} m`], fig: tgF({ P: { P: [0, 0], Q: [TGF.kos(d), 0], R: [TGF.kos(d), TGF.sin(d)] }, L: [['P', 'R', 0, 'am'], ['P', 'Q', 1], ['Q', 'R', 1]], R: [['Q', 'P', 'R']], A: [['P', 'Q', 'R', `${d}°`]], S: [['P', 'R', `${L} m`, 'Q'], ['Q', 'R', 'h', 'P']], atas: Q => `<polygon points="${tgPt([[Q.R[0], Q.R[1] - 17], [Q.R[0] + 12, Q.R[1]], [Q.R[0], Q.R[1] + 15], [Q.R[0] - 12, Q.R[1]]])}" style="fill:var(--pk);stroke:none"/>`, m: [56, 26] }) }; }
+];
+TG.situasiM = tgDari(TGS7M);
+TG.cariSisiB = (r, i) => { const f = i == null ? r.p(TGFN) : TGFN[i % 3], d = r.p([27, 32, 35, 38, 41, 44, 48, 52, 56, 63]), L = r.p([5, 6, 7, 8, 9, 10, 12, 14, 15]), v = L / TGF[f](d), x = tgV('x'); return tgQ(`Hitung nilai ${x}. ${TG2P}`, `${x} = ${tg2(v)}`, [`${f} ${d}° = ${fr(L, x)}`, `${x} = ${fr(L, `${f} ${d}°`)}`, `= ${tg2(v)}`], tgTri(d, Object.assign({ th: `${d}°`, ori: tgOri(r) }, tgLbl(f, `${L} cm`, 'x cm'))).replace(/>x cm</, '><tspan font-style="italic">x</tspan> cm<')); };
+const TGS7 = [
+  r => { const [w, a] = r.p([[1.2, 36], [1.6, 40], [1.8, 44], [1.5, 42]]), v = w / 2 / TGF.sin(a / 2), h = w / 2 / TGF.tan(a / 2); return { q: tgJ(`Sebuah tangga lipat yang dibuka di atas lantai membentuk segi tiga sama kaki ${tgV('PQR')}. Diberi bahawa ${tgV('T')} ialah titik tengah ${tgV('PR')}, ${tgAn('PQR')} = ${a}° dan ${tgV('PR')} = ${w} m.<br>Hitung panjang ${tgV('PQ')}, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(v)} m`, work: [`${tgAn('PQT')} = ${a}° ÷ 2 = ${a / 2}°`, `${tgV('PT')} = ${w} ÷ 2 = ${tgD(w / 2)} m`, `sin ${a / 2}° = ${fr(tgD(w / 2), tgV('PQ'))}`, `${tgV('PQ')} = ${fr(tgD(w / 2), `sin ${a / 2}°`)} = ${tg2(v)} m`], fig: tgF({ P: { P: [-w / 2, 0], T: [0, 0], R: [w / 2, 0], Q: [0, h] }, latar: tgTanah('T'), L: [['P', 'Q', 0, 'am'], ['Q', 'R', 0, 'am']], A: [['Q', 'P', 'R', `${a}°`, 26]], T: [['P', 'T'], ['T', 'R']], V: 'PQRT', VD: { P: [-.9, .8], R: [.9, .8], T: [0, 1.1], Q: [0, -1] }, had: 260 }) }; },
+  r => { const [h, d] = r.p([[45, 28], [60, 32], [52, 25], [38, 24]]), v = h / TGF.tan(d); return { q: tgJ(`Gambar rajah menunjukkan sebuah rumah api dan sebuah kapal. Sudut tunduk kapal dari puncak rumah api itu ialah ${d}°. Tinggi puncak rumah api dari aras laut ialah ${h} m.<br>Hitung jarak mengufuk, ${tgV('d')}, dalam m, antara rumah api dengan kapal. Berikan jawapan betul kepada tiga angka bererti.`), ans: `${tgR(v, v >= 100 ? 0 : 1)} m`, work: [`Sudut tunduk kapal dari puncak rumah api adalah sama dengan sudut dongak puncak rumah api dari kapal, iaitu ${d}° (sudut selang-seli).`, `tan ${d}° = ${fr(h, tgV('d'))}`, `${tgV('d')} = ${fr(h, `tan ${d}°`)} = ${tgR(v, v >= 100 ? 0 : 1)} m`], fig: tgF({ P: { K: [0, 0], B: [v, 0], A: [v, h], Z: [v * .45, h] }, latar: Q => `<rect x="${(Q.B[0] - 7).toFixed(1)}" y="${Q.A[1].toFixed(1)}" width="14" height="${(Q.B[1] - Q.A[1]).toFixed(1)}" style="fill:var(--rd);fill-opacity:.3;stroke:none"/><line x1="12" y1="${Q.B[1].toFixed(1)}" x2="308" y2="${Q.B[1].toFixed(1)}" style="stroke:var(--tr)" stroke-width="3"/>`, L: [['K', 'A', 1, 'am'], ['A', 'B'], ['Z', 'A', 1]], R: [['B', 'K', 'A']], A: [['A', 'Z', 'K', `${d}°`, 40]], S: [['K', 'B', 'd', 'A'], ['A', 'B', `${h} m`, 'K']], atas: Q => `<path d="M${(Q.K[0] - 18).toFixed(1)} ${(Q.K[1] - 8).toFixed(1)}h30l-6 10h-18z" style="fill:var(--mu)"/>`, m: [54, 30] }) }; },
+  r => { const [L, d] = r.p([[64, 38], [85, 42], [120, 35], [48, 47]]), v = L * TGF.kos(d), n = v >= 100 ? 0 : 1; return { q: tgJ(`${r.p(TGNAMA)} memerhatikan hujung sebatang menara telekomunikasi. Sudut dongak hujung menara itu dari matanya ialah ${d}° dan jarak antara matanya dengan hujung menara itu ialah ${L} m.<br>Hitung jarak mengufuk, ${tgV('d')}, dalam m, betul kepada tiga angka bererti.`), ans: `${tgR(v, n)} m`, work: [`kos ${d}° = ${fr(tgV('d'), L)}`, `${tgV('d')} = ${L} × kos ${d}°`, `= ${tgR(v, n)} m`], fig: tgF({ P: { P: [0, 0], Q: [TGF.kos(d), 0], R: [TGF.kos(d), TGF.sin(d)] }, L: [['P', 'R', 1, 'am'], ['P', 'Q', 1], ['Q', 'R', 0, 'tx']], R: [['Q', 'P', 'R']], A: [['P', 'Q', 'R', `${d}°`]], S: [['P', 'R', `${L} m`, 'Q'], ['P', 'Q', 'd', 'R'], ['Q', 'R', 'Menara', 'P', 'mu']], atas: Q => `<circle cx="${Q.P[0].toFixed(1)}" cy="${Q.P[1].toFixed(1)}" r="5" style="fill:var(--am)"/>` + tgT(Q.P[0] - 9, Q.P[1] - 1, 'Mata', 'mu', 14, 'end'), m: [62, 28] }) }; },
+  r => { const [t, L] = r.p([[0.6, 7.2], [0.45, 5.4], [0.8, 6.5], [0.5, 4.8]]), x = TGI.sin(t / L); return { q: tgJ(`Sebuah tanjakan kerusi roda sepanjang ${L} m dibina di pintu masuk sebuah klinik. Hujung atas tanjakan itu berada ${t} m di atas permukaan tanah.<br>Hitung sudut antara tanjakan itu dengan permukaan tanah, dalam darjah dan minit.`), ans: tgDM(x), work: ['Katakan sudut itu ialah θ.', `sin θ = ${fr(t, L)}`, `θ = sin<sup>−1</sup> ${fr(t, L)} = ${tgDM(x)}`], fig: tgF({ P: { P: [0, 0], Q: [7, 0], R: [7, 2] }, latar: tgTanah('Q'), isi: [['PQR', 'mu']], L: [['P', 'R', 0, 'am'], ['P', 'Q'], ['Q', 'R']], R: [['Q', 'P', 'R']], S: [['P', 'R', `${L} m`, 'Q'], ['Q', 'R', `${t} m`, 'P']], A: [['P', 'Q', 'R', 'θ', 48]], atas: Q => tgT(160, Q.Q[1] + 20, 'Rajah tidak mengikut skala', 'mu', 13), m: [58, 34] }) }; },
+  r => { const [h, d] = r.p([[4.5, 52], [6, 58], [5.5, 55], [4.8, 62]]), v = h * TGF.tan(d); return { q: tgJ(`Gambar rajah menunjukkan sebuah pintu gerbang. Dua tiang tegak dihubungkan oleh sebatang palang mengufuk ${tgV('QR')} pada ketinggian ${h} m dari tanah. Tali ${tgV('PR')} membentuk sudut ${d}° dengan tiang ${tgV('PQ')}.<br>Hitung panjang palang ${tgV('QR')}, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(v)} m`, work: [`tan ${d}° = ${fr(tgV('QR'), tgV('PQ'))} = ${fr(tgV('QR'), h)}`, `${tgV('QR')} = ${h} × tan ${d}°`, `= ${tg2(v)} m`], fig: tgF({ P: { P: [0, 0], Q: [0, h], R: [v, h], S: [v, 0] }, latar: tgTanah('P'), L: [['P', 'Q'], ['Q', 'R'], ['R', 'S'], ['P', 'R', 1, 'am']], R: [['Q', 'P', 'R']], A: [['P', 'Q', 'R', `${d}°`, 26]], S: [['P', 'Q', `${h} m`, 'R']], V: 'PQR', VD: { P: [-.4, 1.1], Q: [-.7, -.8], R: [.7, -.8] }, m: [58, 34] }) }; },
+  r => { const [h, d] = r.p([[2.6, 68], [3.2, 72], [2.9, 66], [3.5, 70]]), v = h / TGF.sin(d); return { q: tgJ(`Sebatang tangga ${tgV('PR')} disandarkan pada dinding tegak. Hujung atas tangga itu mencapai ketinggian ${h} m dan ${tgAn('QPR')} = ${d}°.<br>Hitung panjang tangga itu, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(v)} m`, work: [`sin ${d}° = ${fr(h, tgV('PR'))}`, `${tgV('PR')} = ${fr(h, `sin ${d}°`)}`, `= ${tg2(v)} m`], fig: tgF({ P: { P: [0, 0], Q: [TGF.kos(d), 0], R: [TGF.kos(d), TGF.sin(d)] }, latar: tgDinding('Q', 'R'), L: [['P', 'R', 0, 'am'], ['P', 'Q'], ['Q', 'R']], R: [['Q', 'P', 'R']], A: [['P', 'Q', 'R', `${d}°`, 20]], S: [], V: 'PQR', VD: { P: [-1, .8], Q: [.2, 1.1], R: [-.5, -.95] }, atas: Q => tgT(Q.Q[0] + 22, (Q.Q[1] + Q.R[1]) / 2, `${h} m`, 'tx', 16, 'start'), m: [60, 34] }) }; }
+];
+TG.situasi = tgDari(TGS7);
+
+/* ---------- rajah pepejal ---------- */
+// kuboid: P Q R S tapak (P depan kiri), T U V W di atas P Q R S
+function tgKuboid(a, b, h, x) {
+  const e = b * .6, f = b * .3, P = { P: [0, 0], Q: [a, 0], R: [a + e, f], S: [e, f] }; [...'PQRS'].forEach((k, i) => { P['TUVW'[i]] = [P[k][0], P[k][1] + h]; });
+  const L = [['P', 'Q'], ['Q', 'R'], ['Q', 'U'], ['P', 'T'], ['R', 'V'], ['T', 'U'], ['U', 'V'], ['V', 'W'], ['W', 'T'], ['P', 'S', 1], ['S', 'R', 1], ['S', 'W', 1]];
+  return tgF(Object.assign({ P, L, V: 'PQRSTUVW', VD: { P: [-.7, .8], Q: [.3, 1.05], R: [1, .2], S: [.75, .75], T: [-1, 0], U: [-.65, -.75], V: [.8, -.7], W: [-.4, -1] } }, x));
+}
+const TGK7 = [
+  r => { const [m, j, d] = r.p([[1.5, 30, 38], [1.6, 24, 42], [1.4, 40, 35], [1.5, 18, 52]]), h = j * TGF.tan(d), T = +tg2(h) + m, N = r.p(TGNAMA); return { q: tgJ(`${N} berdiri di atas tanah mengufuk pada jarak ${j} m dari sebuah bangunan. Tinggi matanya dari tanah ialah ${m} m. Sudut dongak puncak bangunan itu dari matanya ialah ${d}°.`, 'Lakarkan gambar rajah bagi situasi itu.', 'Hitung tinggi bangunan itu, dalam m, betul kepada dua tempat perpuluhan.'), ans: tgA('Rujuk rajah.', `${tg2(T)} m`), work: [`tan ${d}° = ${fr(tgV('h'), j)}`, `${tgV('h')} = ${j} × tan ${d}° = ${tg2(h)} m`, `Tinggi bangunan = ${tg2(h)} + ${m} = ${tg2(T)} m`], figAns: tgF({ P: { A: [0, m], B: [j, m], C: [j, m + h], D: [j, 0], E: [0, 0] }, latar: tgTanah('E', 'E'), L: [['A', 'B', 1], ['A', 'C', 1, 'am'], ['C', 'D'], ['A', 'E']], R: [['B', 'A', 'C']], A: [['A', 'B', 'C', `${d}°`, 34]], S: [['B', 'C', 'h', 'A'], ['E', 'D', `${j} m`, 'C'], ['A', 'E', `${m} m`, 'B']], m: [56, 30] }) }; },
+  r => { const [j, a, b] = r.p([[30, 40, 48], [25, 45, 54], [40, 38, 45], [20, 50, 58]]), h1 = j * TGF.tan(a), h2 = j * TGF.tan(b), v = +tg2(h2) - +tg2(h1); return { q: tgJ(`Sebatang tiang bendera ${tgV('RS')} dipasang tegak di atas bumbung sebuah bangunan ${tgV('QR')}. Dari titik ${tgV('P')} di atas tanah, sudut dongak ${tgV('R')} ialah ${a}° dan sudut dongak ${tgV('S')} ialah ${b}°. Jarak ${tgV('PQ')} ialah ${j} m.<br>Hitung tinggi tiang bendera itu, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(v)} m`, work: [`${tgV('QR')} = ${j} × tan ${a}° = ${tg2(h1)} m`, `${tgV('QS')} = ${j} × tan ${b}° = ${tg2(h2)} m`, `Tinggi tiang bendera = ${tg2(h2)} − ${tg2(h1)} = ${tg2(v)} m`], fig: tgF({ P: { P: [0, 0], Q: [j, 0], R: [j, h1], S: [j, h2] }, latar: tgTanah('Q'), L: [['P', 'R', 1], ['P', 'S', 1, 'am'], ['Q', 'R'], ['R', 'S', 0, 'pk'], ['P', 'Q']], R: [['Q', 'P', 'R']], S: [['P', 'Q', `${j} m`, 'S']], V: 'PQRS', VD: { P: [-.4, 1.1], Q: [.6, 1.05], R: [1, .2], S: [1, -.3] }, m: [50, 32], had: 260 }) }; },
+  r => { const [a, b, h] = r.p([[24, 10, 20], [16, 12, 24], [12, 9, 10], [16, 12, 15]]), g = Math.hypot(a, b) / 2, s = Math.hypot(g, h), x = TGI.tan(h / g), bulat = Number.isInteger(s), e = b * .55, f = b * .4; return { q: tgJ(`Gambar rajah menunjukkan sebuah piramid tegak ${tgV('VPQRS')} dengan tapak segi empat tepat ${tgV('PQRS')}. ${tgV('W')} ialah titik tengah pepenjuru ${tgV('PR')} dan ${tgV('V')} terletak tegak di atas ${tgV('W')}. Diberi bahawa ${tgV('PQ')} = ${a} cm, ${tgV('QR')} = ${b} cm dan ${tgV('VW')} = ${h} cm. Hitung`, `panjang ${tgV('VP')}, dalam cm${bulat ? '' : ', betul kepada dua tempat perpuluhan'},`, `${tgAn('VPR')} dalam darjah dan minit.`), ans: tgA(`${bulat ? s : tg2(s)} cm`, tgDM(x)), work: [`${tgV('PR')} = ${rt(`${a}² + ${b}²`)} = ${2 * g} cm, maka ${tgV('PW')} = ${tgD(g)} cm`, `(a) ${tgV('VP')} = ${rt(`${tgD(g)}² + ${h}²`)} = ${bulat ? s : tg2(s)} cm`, `(b) tan ${tgAn('VPR')} = ${fr(h, tgD(g))}`, `${tgAn('VPR')} = tan<sup>−1</sup> ${fr(h, tgD(g))} = ${tgDM(x)}`], fig: tgF({ P: { P: [0, 0], Q: [a, 0], R: [a + e, f], S: [e, f], W: [(a + e) / 2, f / 2], V: [(a + e) / 2, f / 2 + h] }, isi: [['VPW', 'pa']], L: [['P', 'Q'], ['Q', 'R'], ['P', 'S', 1], ['S', 'R', 1], ['V', 'P'], ['V', 'Q'], ['V', 'R'], ['V', 'S', 1], ['P', 'R', 1], ['V', 'W', 1]], R: [['W', 'V', 'R']], S: [['P', 'Q', `${a} cm`, 'V'], ['Q', 'R', `${b} cm`, 'S']], V: 'PQRSVW', VD: { P: [-.9, .5], Q: [.4, 1], R: [1, 0], S: [-.8, -.6], V: [0, -1], W: [.35, .95] }, had: 280 }) }; },
+  r => { const [a, b, h] = r.p([[9, 12, 8], [12, 9, 8], [8, 15, 12], [6, 8, 10]]), g = Math.hypot(a, b), x = TGI.tan(h / g), s = Math.hypot(g, h); return { q: tgJ(`Gambar rajah menunjukkan sebuah kuboid. Diberi bahawa ${tgV('PQ')} = ${a} cm, ${tgV('QR')} = ${b} cm dan ${tgV('RV')} = ${h} cm. Hitung`, `tan ${tgAn('QPR')},`, `panjang ${tgV('PR')}, dalam cm,`, `${tgAn('RPV')} dalam darjah dan minit.`), ans: tgA(tgFr(b, a), `${g} cm`, tgDM(x)), work: [`(a) Segi tiga ${tgV('PQR')} bersudut tegak di ${tgV('Q')}. tan ${tgAn('QPR')} = ${tgFrS(b, a)}`, `(b) ${tgV('PR')} = ${rt(`${a}² + ${b}²`)} = ${g} cm`, `(c) Segi tiga ${tgV('PRV')} bersudut tegak di ${tgV('R')}. tan ${tgAn('RPV')} = ${fr(h, g)}`, `${tgAn('RPV')} = tan<sup>−1</sup> ${fr(h, g)} = ${tgDM(x)}`], fig: tgKuboid(a, b, h, { isi: [['PRV', 'pa']], L: [['P', 'Q'], ['Q', 'R'], ['Q', 'U'], ['P', 'T'], ['R', 'V'], ['T', 'U'], ['U', 'V'], ['V', 'W'], ['W', 'T'], ['P', 'S', 1], ['S', 'R', 1], ['S', 'W', 1], ['P', 'R', 1, 'pa'], ['P', 'V', 1, 'pa']], S: [['P', 'Q', `${a} cm`, 'T'], ['Q', 'R', `${b} cm`, 'P'], ['R', 'V', `${h} cm`, 'S']], m: [58, 34] }) }; },
+  r => { const s = r.p([4, 8, 10, 12]), P = {}; [...'PQRSTU'].forEach((k, i) => { const w = tgRad(240 + 60 * i); P[k] = [s * Math.cos(w), s * Math.sin(w)]; }); const v = s * Math.sqrt(3); return { q: tgJ(`Gambar rajah menunjukkan sebuah heksagon sekata ${tgV('PQRSTU')} dengan sisi ${s} cm. ${tgV('PS')} ialah pepenjuru yang melalui pusat heksagon itu. Hitung`, `${tgAn('SPT')},`, `panjang ${tgV('PT')}, dalam cm, betul kepada tiga angka bererti,`, `nisbah luas segi tiga ${tgV('PTU')} kepada luas segi tiga ${tgV('PTS')}.`), ans: tgA('30°', `${tgR(v, v >= 10 ? 1 : 2)} cm`, '1 : 2'), work: [`Sudut pedalaman heksagon sekata = 120°. Dalam ∆${tgV('PTU')}, ${tgAn('PTU')} = (180° − 120°) ÷ 2 = 30°`, `${tgAn('PTS')} = 120° − 30° = 90°`, `(a) ${tgAn('PST')} = 120° ÷ 2 = 60°, maka ${tgAn('SPT')} = 180° − 90° − 60° = 30°`, `(b) tan 60° = ${fr(tgV('PT'), s)}, maka ${tgV('PT')} = ${s} × tan 60° = ${tgR(v, v >= 10 ? 1 : 2)} cm`, `(c) Tapak sepunya ialah ${tgV('PT')}. Tinggi ∆${tgV('PTU')} = ${s} × kos 60° = ${s / 2} cm dan tinggi ∆${tgV('PTS')} = ${s} cm`, `Nisbah = ${s / 2} : ${s} = 1 : 2`], fig: tgF({ P, isi: [['PTS', 'pa']], L: [['P', 'Q'], ['Q', 'R'], ['R', 'S'], ['S', 'T'], ['T', 'U'], ['U', 'P'], ['P', 'T'], ['P', 'S']], S: [['P', 'Q', `${s} cm`, 'S']], V: 'PQRSTU' }) }; },
+  r => { const a = r.p([4, 6, 10, 12]), h = 2 * a, md = h / 4, nc = a, mn = Math.hypot(a, nc - md), x = TGI.tan(a / (nc - md)), N = r.p(TGNAMA), k = a * a + a * a / 4, akar = tgSurd2(a); return { q: tgJ(`Gambar rajah menunjukkan sebuah segi empat tepat ${tgV('ABCD')}. Diberi bahawa ${tgV('AB')} = ${a} cm, ${tgV('BC')} = 2${tgV('AB')}, ${tgV('N')} ialah titik tengah ${tgV('BC')} dan ${tgV('MD')} = ${fr(1, 4)}${tgV('AD')}.`, `Hitung panjang ${tgV('MN')}, dalam cm. Berikan jawapan dalam bentuk surd.`, 'Hitung nilai θ dalam darjah dan minit.', `${N} mengatakan bahawa luas trapezium ${tgV('ABNM')} ialah dua kali luas trapezium ${tgV('CDMN')}. Adakah ${N} betul? Berikan sebab untuk jawapan anda.`), ans: tgA(`${akar} cm`, tgDM(x), `Tidak betul. Nisbah luas ${tgV('CDMN')} kepada luas ${tgV('ABNM')} ialah 3 : 5.`), work: [`${tgV('BC')} = ${h} cm, ${tgV('NC')} = ${nc} cm, ${tgV('MD')} = ${tgD(md)} cm`, `(a) Lukis garis dari ${tgV('M')} yang berserenjang dengan ${tgV('BC')}. ${tgV('MN')} = ${rt(`${a}² + ${tgD(nc - md)}²`)} = ${rt(k)} = ${akar} cm`, `(b) tan θ = ${fr(a, tgD(nc - md))} = 2, maka θ = ${tgDM(x)}`, `(c) Luas ${tgV('CDMN')} = ${fr(1, 2)}(${tgD(md)} + ${nc})(${a}) = ${tgD((md + nc) * a / 2)} cm²`, `Luas ${tgV('ABNM')} = ${fr(1, 2)}(${tgD(h - md)} + ${nc})(${a}) = ${tgD((h - md + nc) * a / 2)} cm²`], fig: tgF({ P: { A: [0, 0], B: [a, 0], C: [a, h], D: [0, h], M: [0, h - md], N: [a, nc] }, isi: [['CDMN', 'pa']], L: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['M', 'N']], R: [['A', 'B', 'D'], ['B', 'A', 'C'], ['C', 'B', 'D'], ['D', 'A', 'C']], A: [['N', 'C', 'M', 'θ', 20]], S: [['A', 'B', `${a} cm`, 'C']], V: 'ABCDMN', had: 280 }) }; },
+  r => { const [h, a, b] = r.p([[60, 25, 40], [45, 20, 35], [80, 28, 45], [50, 22, 38]]), d1 = h / TGF.tan(a), d2 = h / TGF.tan(b), v = +tg2(d1) - +tg2(d2); return { q: tgJ(`Dari puncak ${tgV('T')} sebuah tebing setinggi ${h} m, sudut tunduk dua buah bot ${tgV('P')} dan ${tgV('Q')} masing-masing ialah ${a}° dan ${b}°. Kaki tebing ${tgV('R')}, bot ${tgV('Q')} dan bot ${tgV('P')} terletak pada satu garis lurus mengufuk.<br>Hitung jarak antara dua buah bot itu, dalam m, betul kepada dua tempat perpuluhan.`), ans: `${tg2(v)} m`, work: [`${tgAn('TPR')} = ${a}° dan ${tgAn('TQR')} = ${b}° (sudut selang-seli)`, `${tgV('PR')} = ${fr(h, `tan ${a}°`)} = ${tg2(d1)} m`, `${tgV('QR')} = ${fr(h, `tan ${b}°`)} = ${tg2(d2)} m`, `${tgV('PQ')} = ${tg2(d1)} − ${tg2(d2)} = ${tg2(v)} m`], fig: tgF({ P: { P: [0, 0], Q: [d1 - d2, 0], R: [d1, 0], T: [d1, h] }, latar: Q => `<line x1="12" y1="${Q.R[1].toFixed(1)}" x2="308" y2="${Q.R[1].toFixed(1)}" style="stroke:var(--tr)" stroke-width="3"/>`, L: [['T', 'P', 1, 'am'], ['T', 'Q', 1, 'pa'], ['T', 'R']], R: [['R', 'P', 'T']], S: [['T', 'R', `${h} m`, 'P']], V: 'PQRT', VD: { P: [-.3, 1.1], Q: [0, 1.15], R: [.4, 1.1], T: [0, -1] }, m: [56, 34] }) }; },
+  r => { const [x, z, z2] = r.p([[1.5, 9, 6], [1.6, 12, 8], [1.4, 15, 10], [1.5, 7.5, 5]]), t = z + x, y = TGI.tan(z / z2), N = r.p(TGNAMA); return { q: tgJ(`${N} menggunakan sekeping kadbod berbentuk segi tiga bersudut tegak sama kaki untuk mengukur tinggi sebatang tiang. Matanya berada ${x} m di atas tanah. Apabila hujung tiang itu kelihatan pada sudut dongak 45°, jarak mengufuk antara mata ${N} dengan tiang ialah ${z} m.`, 'Hitung tinggi tiang itu, dalam m, tanpa menggunakan kalkulator.', `Jika ${N} bergerak ke hadapan sehingga jarak mengufuk itu menjadi ${z2} m, hitung sudut dongak hujung tiang dalam darjah dan minit.`), ans: tgA(`${tgD(t)} m`, tgDM(y)), work: [`(a) tan 45° = ${fr(tgV('h'), z)} = 1, maka ${tgV('h')} = ${z} m`, `Tinggi tiang = ${z} + ${x} = ${tgD(t)} m`, `(b) tan θ = ${fr(z, z2)}`, `θ = tan<sup>−1</sup> ${fr(z, z2)} = ${tgDM(y)}`], fig: tgF({ P: { A: [0, x], B: [z, x], C: [z, x + z], D: [z, 0], E: [0, 0] }, latar: tgTanah('E', 'E'), L: [['A', 'B', 1], ['A', 'C', 1, 'am'], ['C', 'D'], ['A', 'E']], R: [['B', 'A', 'C']], A: [['A', 'B', 'C', '45°', 34]], S: [['E', 'D', `${z} m`, 'C'], ['A', 'E', `${x} m`, 'B']], m: [58, 30] }) }; },
+  r => { const [t, L, had] = r.p([[0.45, 5, 4.8], [0.7, 8.5, 4.8], [0.65, 7, 4.8], [0.5, 6.5, 4.8]]), x = TGI.sin(t / L), ok = x <= had, m = t / TGF.sin(had); return { q: tgJ(`Sebuah sekolah ingin membina tanjakan kerusi roda sepanjang ${L} m untuk mencapai lantai setinggi ${t} m. Mengikut garis panduan, sudut antara tanjakan dengan tanah tidak boleh melebihi ${had}°.`, 'Adakah tanjakan itu mematuhi garis panduan? Tunjukkan pengiraan anda.', `Hitung panjang minimum tanjakan, dalam m, yang mematuhi garis panduan itu. Berikan jawapan betul kepada dua tempat perpuluhan.`), ans: tgA(`${ok ? 'Ya' : 'Tidak'}. Sudut tanjakan itu ialah ${tgR(x, 1)}°.`, `${tg2(m)} m`), work: [`(a) sin θ = ${fr(t, L)}, maka θ = ${tgR(x, 1)}°`, `${tgR(x, 1)}° ${ok ? '<' : '>'} ${had}°`, `(b) sin ${had}° = ${fr(t, tgV('L'))}`, `${tgV('L')} = ${fr(t, `sin ${had}°`)} = ${tg2(m)} m`] }; },
+  r => { const [L, d] = r.p([[10, 60], [16, 60], [12, 60], [20, 60]]), h = L / 2; return { q: tgJ(`Gambar rajah menunjukkan sebuah kon dengan bucu ${tgV('V')} dan pusat tapak ${tgV('O')}. Diberi bahawa ${tgV('VA')} = ${L} cm dan ${tgAn('VAO')} = ${d}°. Tanpa menggunakan kalkulator, hitung`, 'diameter tapak kon itu, dalam cm,', 'tinggi kon itu, dalam cm. Berikan jawapan dalam bentuk surd.'), ans: tgA(`${L} cm`, `${L / 2}${rt(3)} cm`), work: [`(a) kos 60° = ${fr(tgV('OA'), L)}, maka ${tgV('OA')} = ${L} × ${fr(1, 2)} = ${h} cm`, `Diameter = 2 × ${h} = ${L} cm`, `(b) sin 60° = ${fr(tgV('OV'), L)}, maka ${tgV('OV')} = ${L} × ${fr(rt(3), 2)} = ${L / 2}${rt(3)} cm`], fig: tgF({ P: { O: [0, 0], A: [h, 0], B: [-h, 0], V: [0, h * Math.sqrt(3)] }, latar: Q => `<ellipse cx="${Q.O[0].toFixed(1)}" cy="${Q.O[1].toFixed(1)}" rx="${(Q.A[0] - Q.O[0]).toFixed(1)}" ry="16" style="fill:var(--pu);fill-opacity:.14;stroke:var(--tx)" stroke-width="2.4"/>`, L: [['V', 'A'], ['V', 'B'], ['V', 'O', 1], ['O', 'A', 1]], R: [['O', 'V', 'A']], A: [['A', 'O', 'V', `${d}°`, 22]], S: [['V', 'A', `${L} cm`, 'O']], V: 'VOA', VD: { O: [-.8, .2], A: [1, .2], V: [0, -1] }, m: [70, 34] }) }; },
+  r => { const [w, a, p] = r.p([[2.4, 80, 3], [2, 70, 2.5], [3, 90, 3.5], [2.8, 76, 3]]), h = w / 2 / TGF.tan(a / 2), s = w / 2 / TGF.sin(a / 2), K = 2 * +tg2(s) * p; return { q: tgJ(`Keratan rentas sebuah khemah berbentuk segi tiga sama kaki ${tgV('PQR')}. Lebar khemah, ${tgV('PR')}, ialah ${tgD(w)} m dan ${tgAn('PQR')} = ${a}°. Panjang khemah itu ialah ${p} m.`, 'Hitung tinggi khemah itu, dalam m, betul kepada dua tempat perpuluhan.', 'Dua muka condong khemah itu dibuat daripada kain kanvas. Anggarkan luas kain kanvas yang diperlukan, dalam m², betul kepada satu tempat perpuluhan.'), ans: tgA(`${tg2(h)} m`, `${tgR(K, 1)} m²`), work: [`Separuh lebar = ${tgD(w / 2)} m, separuh sudut di ${tgV('Q')} = ${a / 2}°`, `(a) tan ${a / 2}° = ${fr(tgD(w / 2), 'tinggi')}, maka tinggi = ${fr(tgD(w / 2), `tan ${a / 2}°`)} = ${tg2(h)} m`, `(b) ${tgV('PQ')} = ${fr(tgD(w / 2), `sin ${a / 2}°`)} = ${tg2(s)} m`, `Luas kain = 2 × ${tg2(s)} × ${p} = ${tgR(K, 1)} m²`], fig: tgF({ P: { P: [-w / 2, 0], R: [w / 2, 0], Q: [0, h] }, latar: tgTanah('P'), isi: [['PQR']], L: [['P', 'Q'], ['Q', 'R'], ['P', 'R']], T: [['P', 'Q'], ['Q', 'R']], A: [['Q', 'P', 'R', `${a}°`, 22]], S: [['P', 'R', `${tgD(w)} m`, 'Q']], V: 'PQR', VD: { P: [-.4, 1.1], R: [.4, 1.1], Q: [0, -1] } }) }; },
+  r => { const [q, d, m] = r.p([[40, 52, 3], [50, 48, 3.5], [30, 58, 2.5], [60, 44, 3]]), w = q * TGF.tan(d); return { q: tgJ(`Seorang juru ukur ingin mencari lebar sebatang sungai ${tgV('PR')}. Dia menandakan titik ${tgV('Q')} di tebing yang sama dengan ${tgV('P')} supaya ${tgV('PQ')} = ${q} m dan ${tgAn('QPR')} = 90°. Sudut ${tgV('PQR')} yang diukur dengan teodolit ialah ${d}°.`, 'Hitung lebar sungai itu, dalam m, betul kepada dua tempat perpuluhan.', `Kabel dipasang dari ${tgV('Q')} ke ${tgV('R')} merentasi sungai itu. Hitung panjang kabel, dalam m, betul kepada dua tempat perpuluhan.`), ans: tgA(`${tg2(w)} m`, `${tg2(q / TGF.kos(d))} m`), work: [`(a) tan ${d}° = ${fr(tgV('PR'), q)}`, `${tgV('PR')} = ${q} × tan ${d}° = ${tg2(w)} m`, `(b) kos ${d}° = ${fr(q, tgV('QR'))}`, `${tgV('QR')} = ${fr(q, `kos ${d}°`)} = ${tg2(q / TGF.kos(d))} m`], fig: tgF({ P: { P: [0, 0], Q: [-q, 0], R: [0, w] }, latar: Q => `<rect x="12" y="${Q.R[1].toFixed(1)}" width="296" height="${(Q.P[1] - Q.R[1]).toFixed(1)}" style="fill:var(--tr);fill-opacity:.12;stroke:none"/><line x1="12" y1="${Q.R[1].toFixed(1)}" x2="308" y2="${Q.R[1].toFixed(1)}" style="stroke:var(--tr)" stroke-width="2.5"/><line x1="12" y1="${Q.P[1].toFixed(1)}" x2="308" y2="${Q.P[1].toFixed(1)}" style="stroke:var(--tr)" stroke-width="2.5"/>` + tgT(52, (Q.P[1] + Q.R[1]) / 2, 'Sungai', 'tr', 15), L: [['P', 'Q'], ['P', 'R'], ['Q', 'R', 1, 'am']], R: [['P', 'Q', 'R']], A: [['Q', 'P', 'R', `${d}°`]], S: [['P', 'Q', `${q} m`, 'R']], V: 'PQR', VD: { P: [.6, .9], Q: [-.8, .8], R: [0, -1] } }) }; }
+];
+const tgSurd2 = a => (a / 2 === 1 ? '' : a / 2) + rt(5);   // √(a² + a²/4) = (a/2)√5
+TG.k7a = tgDari([TGK7[0], TGK7[1], TGK7[6], TGK7[7], TGK7[8]]);
+TG.k7b = tgDari([TGK7[2], TGK7[3], TGK7[9]]);
+TG.k7c = tgDari([TGK7[4], TGK7[5], TGK7[10], TGK7[11]]);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const tgGen = (...k) => k.map(n => () => TG[n](tgRG));
 const GEN = {
-  '5.1.1': {
-    m: [() => TG.kenalSisi(tgRG), () => TG.kenalSisi(tgRG), () => TG.kenalNama(tgRG), () => TG.bs(tgRG, TGBS1)],
-    s: [() => TG.duaSudut(tgRG), () => TG.sudutDari(tgRG)],
-    k: [() => TG.k511(tgRG)]
-  },
-  '5.1.2': {
-    m: [() => TG.nisbahRajah(tgRG), () => TG.nisbahRajah(tgRG), () => TG.nisbahHuruf(tgRG), () => TG.bs(tgRG, TGBS2)],
-    s: [() => TG.sisiKetiga(tgRG), () => TG.sisiKetiga(tgRG), () => TG.kesanSudut(tgRG)],
-    k: [() => TG.k512(tgRG)]
-  },
-  '5.1.4': {
-    m: [() => TG.kalk(tgRG), () => TG.sudutKalk(tgRG), () => TG.khas(tgRG), () => TG.darjahMinit(tgRG)],
-    s: [() => TG.operasi(tgRG), () => TG.operasi(tgRG), () => TG.khasSudut(tgRG), () => TG.sudutMinit(tgRG)],
-    k: [() => TG.k514(tgRG)]
-  },
-  '5.1.7': {
-    m: [() => TG.cariSisi(tgRG), () => TG.cariSisi(tgRG), () => TG.cariSudut(tgRG), () => TG.pilihNisbah(tgRG)],
-    s: [() => TG.cariSisiB(tgRG), () => TG.konteks(tgRG), () => TG.konteks(tgRG)],
-    k: [() => TG.k517(tgRG)]
-  }
+  '5.1.1': { m: tgGen('sisi', 'sisiTheta', 'sisiPanjang', 'isi1'), s: tgGen('duaSudut', 'sudutMana', 'duaSegi', 'bs1'), k: tgGen('k1') },
+  '5.1.2': { m: tgGen('nisbahHuruf', 'nisbahNombor', 'namaNisbah', 'isi2', 'hujung', 'banding'), s: tgGen('xy', 'sama', 'susun', 'selari', 'bs2', 'silap2'), k: tgGen('k2') },
+  '5.1.4': { m: tgGen('tanSK', 'kalk', 'kalkMinit', 'keMinit', 'keDarjah', 'songsang', 'khas', 'khasSudut', 'opM'), s: tgGen('tigaNisbah', 'surdX', 'sisiNisbah', 'nisbahLain', 'operasi', 'duaPyth', 'sudutRajah', 'pelengkap', 'silap4'), k: tgGen('k4a', 'k4b') },
+  '5.1.7': { m: tgGen('cariSisi', 'cariSudut', 'pilih', 'situasiM'), s: tgGen('cariSisiB', 'situasi'), k: tgGen('k7a', 'k7b', 'k7c') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 5.1.1
-WG.kenalSisi = i => TG.kenalSisi(tgRW, i);
-WG.kenalNama = i => TG.kenalNama(tgRW, i);
-WG.bs1 = i => TG.bs(tgRW, TGBS1, [0, 4, 6][i % 3] + wri(0, 1));
-WG.duaSudut = () => TG.duaSudut(tgRW);
-WG.sudutDari = () => TG.sudutDari(tgRW);
-WG.k511 = () => TG.k511(tgRW);
-// 5.1.2
-WG.nisbahRajah = i => TG.nisbahRajah(tgRW, i);
-WG.nisbahHuruf = i => TG.nisbahHuruf(tgRW, i);
-WG.bs2 = i => TG.bs(tgRW, TGBS2, [0, 2, 5][i % 3] + wri(0, 1) * [1, 1, 2][i % 3]);
-WG.sisiKetiga = () => TG.sisiKetiga(tgRW);
-WG.kesanSudut = () => TG.kesanSudut(tgRW);
-WG.k512 = () => TG.k512(tgRW);
-// 5.1.4
-WG.kalk = i => TG.kalk(tgRW, i);
-WG.sudutKalk = i => TG.sudutKalk(tgRW, i);
-WG.khas = i => TG.khas(tgRW, i);
-WG.darjahMinit = i => TG.darjahMinit(tgRW, i);
-WG.operasi = () => TG.operasi(tgRW);
-WG.khasSudut = i => TG.khasSudut(tgRW, i);
-WG.sudutMinit = () => TG.sudutMinit(tgRW);
-WG.k514 = () => TG.k514(tgRW);
-// 5.1.7
-WG.cariSisi = i => TG.cariSisi(tgRW, i);
-WG.cariSudut = i => TG.cariSudut(tgRW, i);
-WG.pilihNisbah = i => TG.pilihNisbah(tgRW, i);
-WG.cariSisiB = i => TG.cariSisiB(tgRW, i);
-WG.konteks = () => TG.konteks(tgRW);
-WG.k517 = i => TG.k517(tgRW, i);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(TG).forEach(n => { WG[n] = i => TG[n](tgRW, i); });
 const WSPLAN = {
-  '5.1.1': [['m', 'kenalSisi', 9], ['m', 'kenalNama', 6], ['m', 'bs1', 3], ['s', 'duaSudut', 5], ['s', 'sudutDari', 4], ['k', 'k511', 3]],
-  '5.1.2': [['m', 'nisbahRajah', 9], ['m', 'nisbahHuruf', 6], ['m', 'bs2', 3], ['s', 'sisiKetiga', 5], ['s', 'kesanSudut', 4], ['k', 'k512', 3]],
-  '5.1.4': [['m', 'kalk', 6], ['m', 'sudutKalk', 4], ['m', 'khas', 5], ['m', 'darjahMinit', 3], ['s', 'operasi', 5], ['s', 'khasSudut', 2], ['s', 'sudutMinit', 2], ['k', 'k514', 3]],
-  '5.1.7': [['m', 'cariSisi', 8], ['m', 'cariSudut', 6], ['m', 'pilihNisbah', 4], ['s', 'cariSisiB', 5], ['s', 'konteks', 4], ['k', 'k517', 3]]
+  '5.1.1': [['m', 'sisi', 2], ['m', 'sisiTheta', 3], ['m', 'sisiPanjang', 2], ['m', 'isi1', 2], ['s', 'duaSudut', 2], ['s', 'sudutMana', 2], ['s', 'duaSegi', 1], ['s', 'bs1', 2], ['k', 'k1', 3]],
+  '5.1.2': [['m', 'nisbahHuruf', 2], ['m', 'nisbahNombor', 3], ['m', 'namaNisbah', 2], ['m', 'isi2', 3], ['m', 'hujung', 1], ['m', 'banding', 2], ['s', 'xy', 2], ['s', 'sama', 2], ['s', 'susun', 2], ['s', 'selari', 1], ['s', 'bs2', 3], ['s', 'silap2', 2], ['k', 'k2', 3]],
+  '5.1.4': [['m', 'tanSK', 2], ['m', 'kalk', 3], ['m', 'kalkMinit', 3], ['m', 'keMinit', 2], ['m', 'keDarjah', 2], ['m', 'songsang', 3], ['m', 'khas', 3], ['m', 'khasSudut', 2], ['m', 'opM', 3], ['s', 'tigaNisbah', 3], ['s', 'surdX', 3], ['s', 'sisiNisbah', 4], ['s', 'nisbahLain', 2], ['s', 'operasi', 7], ['s', 'duaPyth', 2], ['s', 'sudutRajah', 3], ['s', 'pelengkap', 2], ['s', 'silap4', 2], ['k', 'k4a', 3], ['k', 'k4b', 3]],
+  '5.1.7': [['m', 'cariSisi', 3], ['m', 'cariSudut', 3], ['m', 'pilih', 2], ['m', 'situasiM', 3], ['s', 'cariSisiB', 3], ['s', 'situasi', 6], ['k', 'k7a', 5], ['k', 'k7b', 3], ['k', 'k7c', 4]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-function tgOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
+// pilihan salah = kesilapan lazim; isian automatik hanya jika kurang daripada tiga
+function tgMcq(q, fig, ans, calon, tambah) {
+  const w = []; for (const c of shuffle(calon)) if (c !== ans && c && !w.includes(c)) { w.push(c); if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 40 && tambah; k++) { const c = tambah(k); if (c !== ans && !w.includes(c)) w.push(c); }
+  const opts = shuffle([ans, ...w]); return { type: 'mcq', q, fig, opts, c: opts.indexOf(ans) };
 }
-// pilihan nombor (2 t.p.) dengan unit
-function tgOptsN(ans, cands, u) {
-  const A = `${tg2(ans)} ${u}`, seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!(c > 0) || !isFinite(c)) continue; const s = `${tg2(c)} ${u}`; if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 40; k++) { const s = `${tg2(ans * (1 + k * .13))} ${u}`; if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-const tgMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
+const tgCN = (v, calon, u) => [`${tg2(v)} ${u}`, calon.filter(x => x > 0 && isFinite(x)).map(x => `${tg2(x)} ${u}`), k => `${tg2(v * (1 + k * .15))} ${u}`];
 const CQGEN = {
-  sisi: [
-    () => {
-      const t = tgLetTri(tgRG), role = pick(['hyp', 'opp', 'adj']), w = { hyp: 'hipotenus', opp: 'sisi bertentangan', adj: 'sisi bersebelahan' }[role];
-      // pilihan ke-4: sisi palsu (huruf bukan bucu segi tiga)
-      const fake = tgSide(t.nA, pick(TGHUR3.find(h => !h.includes(t.nA)) || ['W']));
-      return tgMcq(`Apakah <b>${w}</b> bagi sudut θ?`, tgTri(Object.assign({ w: 4, h: 3, V: t.V, th: 'θ' }, tgOri(tgRG))), tgOptsT(t[role], [t.hyp, t.opp, t.adj, fake]));
-    },
-    () => {
-      const L = pick(TGHUR4), [A, B, C, D] = L, ty = ri(0, 2);
-      const fig = tgAltFig(L, ri(60, 120), ty === 2 ? 'A' : 'C');
-      const all = [tgSide(A, B), tgSide(B, C), tgSide(A, C), tgSide(B, D), tgSide(A, D), tgSide(C, D)];
-      if (ty === 0) return tgMcq(`Apakah hipotenus bagi ∆${B}${C}${D}?`, fig, tgOptsT(tgSide(B, C), all));
-      if (ty === 1) return tgMcq(`Dalam ∆${B}${C}${D}, apakah sisi bertentangan bagi ${tgAng(C, B, D)}?`, fig, tgOptsT(tgSide(B, D), all));
-      return tgMcq(`Dalam ∆${A}${B}${D}, apakah sisi bersebelahan bagi ${tgAng(A, B, D)}?`, fig, tgOptsT(tgSide(A, D), all));
-    },
-    () => {
-      const L = pick(TGHUR4), [A, B, C, D] = L, fig = tgAltFig(L, ri(60, 120), 'C');
-      const all = [tgSide(A, B), tgSide(B, C), tgSide(A, C), tgSide(B, D), tgSide(A, D), tgSide(C, D)];
-      if (Math.random() < .5) return tgMcq(`Dalam ∆${A}${B}${C}, apakah sisi bertentangan bagi ${tgAng(C, A, B)}?`, fig, tgOptsT(tgSide(A, B), all));
-      return tgMcq(`Apakah hipotenus bagi ∆${A}${B}${D}?`, fig, tgOptsT(tgSide(A, B), all));
+  sisi: L => {
+    if (L < 2) {
+      const t = tgHuruf(tgRG), all = [t.hyp, t.opp, t.adj].map(tgV), luar = tgV(tgS(t.a, pick(TGH3.find(h => !h.includes(t.a) && !h.includes(t.b))))), th = pick([32, 40, 50, 58]);
+      if (L === 0) { const k = pick(['hyp', 'opp', 'adj']); return tgMcq({ hyp: 'Namakan hipotenus.', opp: 'Namakan sisi bertentangan bagi sudut θ.', adj: 'Namakan sisi bersebelahan bagi sudut θ.' }[k], tgTri(th, { V: t.V, th: 'θ', ori: tgOri(tgRG) }), tgV(t[k]), [...all, luar]); }
+      const z = ri(0, 1), k = ri(0, 1), A = z ? tgSud(t.c, t.a, t.b) : tgSud(t.a, t.b, t.c), s = (z === 1) === (k === 1) ? t.opp : t.adj; return tgMcq(`Apakah sisi ${k ? 'bersebelahan' : 'bertentangan'} bagi ${tgAn(A)}?`, tgTri(th, { V: t.V, ori: tgOri(tgRG) }), tgV(s), [...all, luar]);
     }
-  ],
-  nisbah: [
-    () => {
-      const [o, a, h] = pick(TGTRIP), fn = pick(TGFN), [n, d] = tgRatio(fn, o, a, h);
-      return tgMcq(`Berapakah <b>${fn} θ</b>?`, tgTri(Object.assign({ w: a, h: o, th: 'θ', hyp: `${h}`, opp: `${o}`, adj: `${a}` }, tgOri(tgRG))), tgOptsT(tgFr(n, d), [tgFr(o, h), tgFr(a, h), tgFr(o, a), tgFr(a, o), tgFr(h, o), tgFr(h, a)]));
-    },
-    () => {
-      const t = tgLetTri(tgRG), fn = pick(TGFN), [n, d] = tgRatio(fn, t.opp, t.adj, t.hyp), ang = tgAng(t.nA, t.nR, t.nC);
-      return tgMcq(`${fn} ${ang} = ?`, tgTri(Object.assign({ w: 4, h: 3, V: t.V }, tgOri(tgRG))), tgOptsT(`${n}/${d}`, [`${t.opp}/${t.hyp}`, `${t.adj}/${t.hyp}`, `${t.opp}/${t.adj}`, `${t.adj}/${t.opp}`, `${t.hyp}/${t.opp}`]));
-    },
-    () => {
-      if (Math.random() < .5) {
-        const [o, a, h] = pick(TGTRIP), miss = pick(['opp', 'adj']), fn = miss === 'opp' ? 'tan' : 'kos', [n, d] = tgRatio(fn, o, a, h);
-        return tgMcq(`Cari <b>${fn} θ</b>. (Guna Teorem Pythagoras)`, tgTri(Object.assign({ w: a, h: o, th: 'θ', hyp: `${h}`, opp: miss === 'opp' ? '?' : `${o}`, adj: miss === 'adj' ? '?' : `${a}` }, tgOri(tgRG))), tgOptsT(tgFr(n, d), [tgFr(o, h), tgFr(a, h), tgFr(o, a), tgFr(a, o), tgFr(h, a), tgFr(h, o)]));
-      }
-      const fn = pick(TGFN); let a, b; do { a = ri(5, 85); b = ri(5, 85); } while (Math.abs(a - b) < 10);
-      const big = fn === 'kos' ? Math.min(a, b) : Math.max(a, b), small = big === a ? b : a;
-      const o = shuffle([`${fn} ${big}° lebih besar`, `${fn} ${small}° lebih besar`, 'Kedua-duanya sama', 'Tidak dapat ditentukan']);
-      return { type: 'mcq', q: `Bandingkan <b>${fn} ${a}°</b> dan <b>${fn} ${b}°</b>.`, fig: tgTri({ w: 4, h: 3, th: 'θ', col: true, hyp: 'hip.', opp: 'bert.', adj: 'bers.' }), opts: o, c: o.indexOf(`${fn} ${big}° lebih besar`) };
+    const H = pick(TGH5), [p, q, c, s, t] = H, [a, b, n, m] = pick([[5, 8, 9, 5], [6, 7, 8, 5], [4, 8, 7, 4]]), fig = tgDuaFig(H, a, b, n, m), W = [[p, t], [p, q], [q, t], [q, c], [c, s], [q, s]].map(x => tgV(tgS(...x)));
+    return pick([() => tgMcq(`Apakah sisi bersebelahan bagi ${tgAn(p + t + q)}?`, fig, tgV(tgS(q, t)), W), () => tgMcq(`Apakah sisi bertentangan bagi ${tgAn(q + s + c)}?`, fig, tgV(tgS(q, c)), W), () => tgMcq(`Apakah hipotenus bagi ∆${tgV(p + q + t)}?`, fig, tgV(tgS(p, t)), W), () => tgMcq(`Apakah sisi bertentangan bagi ${tgAn(q + c + s)}?`, fig, tgV(tgS(q, s)), W)])();
+  },
+  nisbah: L => {
+    const [o, a, h] = pick(TGTRIP), f = pick(TGFN), semua = [[o, h], [a, h], [o, a], [a, o], [h, o], [h, a]].map(x => tgFr(...x));
+    if (L === 0) return tgMcq(`Cari nilai ${f} θ.`, tgTri(TGI.tan(o / a), { th: 'θ', opp: `${o}`, adj: `${a}`, hyp: `${h}`, ori: tgOri(tgRG) }), tgFr(...tgNis(f, o, a, h)), semua);
+    if (L === 1) {
+      if (Math.random() < .5) { const x = pick([15, 25, 35]), v = [x, x + 15, x + 30, x + 45], z = f === 'kos' ? v[0] : v[3]; return tgMcq('Antara yang berikut, yang manakah mempunyai nilai yang paling besar?', '', `${f} ${z}°`, v.map(y => `${f} ${y}°`)); }
+      const t = tgHuruf(tgRG), A = tgSud(t.a, t.b, t.c), N = [[t.opp, t.hyp], [t.adj, t.hyp], [t.opp, t.adj], [t.adj, t.opp], [t.hyp, t.opp]].map(([n, d]) => fr(tgV(n), tgV(d))); return tgMcq(`${f} ${tgAn(A)} = ?`, tgTri(pick([32, 40, 50, 58]), { V: t.V, ori: tgOri(tgRG) }), N[TGFN.indexOf(f)], N);
     }
-  ],
-  khas: [
-    () => { const e = pick(TGKHASK); return tgMcq(`<b>${e}</b> = ?`, tgKhasFig(e.split(' ')[1]), tgOptsT(TGKHAS[e], TGKHASV)); },
-    () => {
-      const e = pick(TGKHASK), [fn, ang] = e.split(' '), v = TGKHAS[e];
-      return tgMcq(`Jika <b>${fn} θ = ${v}</b>, maka θ = ?`, tgTri({ w: 4, h: 3, th: 'θ' }), tgOptsT(ang, ['30°', '45°', '60°', '90°']));
-    },
-    () => {
-      let i, j; do { i = ri(0, TGTERM.length - 1); j = ri(0, TGTERM.length - 1); } while (i === j || TGTERM[i][0] === TGTERM[j][0]);
-      const a = pick([1, 2]), plus = Math.random() < .6, v = tgAdd(tgMul(TGTERM[i][2], a), tgMul(TGTERM[j][2], plus ? 1 : -1)), ans = tgFr(v[0], v[1]);
-      const cands = [tgFr(v[0] + v[1], v[1]), tgFr(v[0] - v[1], v[1]), tgFr(v[0] * 2, v[1]), tgFr(v[0] + 1, v[1] * 2), '1/2', '3/4', '2', '0', '1', '3/2'];
-      return tgMcq(`Hitung <b>${a === 1 ? '' : a + ' '}${TGTERM[i][0]} ${plus ? '+' : '−'} ${TGTERM[j][0]}</b>`, tgKhasFig(pick(['30°', '45°', '60°'])), tgOptsT(ans, cands));
-    }
-  ],
-  masalah: [
-    () => {
-      const d = tgNumTri(tgRG, 'atas'), fv = TGF[d.fn](d.th), other = d.fn === 'sin' ? TGF.kos(d.th) : d.fn === 'kos' ? TGF.sin(d.th) : 1 / TGF.tan(d.th);
-      return tgMcq('Cari <b><i>x</i></b> (2 t.p.)', d.fig, tgOptsN(d.x, [d.L / fv, d.L * other, d.L * TGF.tan(d.th), d.L / other], d.u));
-    },
-    () => {
-      const d = tgNumTri(tgRG, Math.random() < .5 ? 'atas' : 'bawah'), fv = TGF[d.fn](d.th);
-      return tgMcq('Cari <b><i>x</i></b> (2 t.p.)', d.fig, tgOptsN(d.x, [d.mode === 'atas' ? d.L / fv : d.L * fv, d.L * fv, d.L / fv, d.L * TGF.kos(d.th), d.L / TGF.tan(d.th)], d.u));
-    },
-    () => {
-      const fn = pick(TGFN); let n, dd; do { n = ri(3, 15); dd = ri(4, 20); } while ((fn !== 'tan' && n >= dd) || n === dd);
-      const v = n / dd, th = TGINV[fn](v), lab = fn === 'sin' ? { opp: `${n}`, hyp: `${dd}` } : fn === 'kos' ? { adj: `${n}`, hyp: `${dd}` } : { opp: `${n}`, adj: `${dd}` };
-      const fig = tgTri(Object.assign({ w: Math.cos(tgRad(th)), h: Math.sin(tgRad(th)), th: 'θ' }, lab, tgOri(tgRG)));
-      const cands = [90 - th, TGINV.tan(v), v <= 1 ? TGINV.sin(v) : 0, v <= 1 ? TGINV.kos(v) : 0, TGINV.tan(1 / v), th + 5].filter(x => x > 0 && x < 90).map(x => tgDM(x));
-      return tgMcq('Cari sudut <b>θ</b>', fig, tgOptsT(tgDM(th), cands.concat([tgDM(Math.min(89, th + 10)), tgDM(Math.max(1, th - 10))])));
-    }
-  ]
+    const z = pick(f === 'sin' ? [0] : f === 'kos' ? [1] : [0, 1]); return tgMcq(`Cari nilai ${f} θ.`, tgTri(TGI.tan(o / a), { th: 'θ', opp: z === 0 ? '' : `${o}`, adj: z === 1 ? '' : `${a}`, hyp: `${h}`, ori: tgOri(tgRG) }), tgFr(...tgNis(f, o, a, h)), semua);
+  },
+  khas: L => {
+    const n = pick(TGKHK), [f, d] = n.split(' '), nilai = ['sin 30°', 'sin 45°', 'sin 60°', 'tan 30°', 'tan 45°', 'tan 60°'].map(k => TGKH[k][2]);
+    if (L === 0) return tgMcq(`Apakah nilai ${n}?`, '', TGKH[n][2], nilai);
+    if (L === 1) return tgMcq(`Diberi ${f} θ = ${TGKH[n][2]} dan θ ialah sudut tirus. Cari θ.`, '', d, ['30°', '45°', '60°', '90°']);
+    const E = pick([() => [[1, [[pick([2, 4, 6]), 'sin 30°']]], [1, [[pick([1, 2, 3]), 'tan 45°']]]], () => [[1, [[pick([3, 5]), 'tan 45°']]], [-1, [[pick([2, 4]), 'kos 60°']]]], () => [[1, [[pick([4, 6]), 'sin 60°']]], [-1, [[1, 'tan 60°']]]], () => [[1, [[pick([2, 4, 6]), 'sin 45°'], [1, 'kos 45°']]]], () => [[1, [[2, 'kos 30°']]], [1, [[pick([1, 2]), 'tan 60°']]]]])(), o = tgOp(E), v = o.nilai, s = /class="rt"/.test(o.ans);
+    return tgMcq(`Hitung nilai ${o.q}.`, '', o.ans, s ? [rt(3), `2${rt(3)}`, `3${rt(3)}`, `4${rt(3)}`, `5${rt(3)}`, '3', '6'] : [v + 1, v - 1, v * 2, v / 2, v + 2].filter(x => x >= 0).map(x => tgSurd(x, 1)));
+  },
+  masalah: L => {
+    const d = pick([28, 32, 36, 40, 44, 48, 52, 56, 62]), f = pick(TGFN), n = pick([5, 6, 8, 9, 10, 12, 15]), lain = TGFN.filter(x => x !== f), xl = g => g.replace(/>x cm</, '><tspan font-style="italic">x</tspan> cm<');
+    if (L === 0) { const v = n * TGF[f](d); return tgMcq(`Hitung nilai ${tgV('x')}.`, xl(tgTri(d, Object.assign({ th: `${d}°`, ori: tgOri(tgRG) }, tgLbl(f, 'x cm', `${n} cm`)))), ...tgCN(v, [n / TGF[f](d), ...lain.map(g => n * TGF[g](d))], 'cm')); }
+    if (L === 1) { const v = n / TGF[f](d); return tgMcq(`Hitung nilai ${tgV('x')}.`, xl(tgTri(d, Object.assign({ th: `${d}°`, ori: tgOri(tgRG) }, tgLbl(f, `${n} cm`, 'x cm')))), ...tgCN(v, [n * TGF[f](d), ...lain.map(g => n / TGF[g](d))], 'cm')); }
+    let p, q; do { p = ri(4, 14); q = ri(6, 18); } while (p === q || (f !== 'tan' && p > q - 2) || TGI[f](p / q) < 24 || TGI[f](p / q) > 66); const x = TGI[f](p / q), k = p / q;
+    return tgMcq('Hitung nilai θ, betul kepada satu tempat perpuluhan.', tgTri(x, Object.assign({ th: 'θ', ori: tgOri(tgRG) }, tgLbl(f, `${p} cm`, `${q} cm`))), `${tgR(x, 1)}°`, [90 - x, TGI.tan(k), k < 1 ? TGI.sin(k) : 0, k < 1 ? TGI.kos(k) : 0].filter(y => y > 1).map(y => `${tgR(y, 1)}°`), j => `${tgR(x + (j % 2 ? 5 : -5) * Math.ceil(j / 2), 1)}°`);
+  }
 };
 const CQT = { sisi: 'Sisi segi tiga', nisbah: 'sin, kos & tan', khas: 'Sudut khas', masalah: 'Cari sisi & sudut' };
-function tgCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.nisbah;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['sisi', 'nisbah', 'nisbah', 'khas'] : Object.keys(CQT);
-  return tgCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return tgCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
-
-/* pecahan bertingkat & punca (25 Nov): semua soalan Latihan, Lembaran, game & kuiz melalui tgBtO */
-for (const s in GEN) for (const l in GEN[s]) GEN[s][l] = GEN[s][l].map(f => (...a) => tgBtO(f(...a)));
-if (typeof WG === 'object') for (const k in WG) { const f = WG[k]; WG[k] = (...a) => tgBtO(f(...a)); }
-{ const c0 = cq, g0 = gq; cq = (...a) => tgBtO(c0(...a)); gq = (...a) => tgBtO(g0(...a)); }
+const tgAras = L => Math.max(0, Math.min(2, L | 0));
+function gq(level) { return CQGEN[pick(level === 0 ? ['sisi', 'nisbah', 'nisbah', 'khas'] : Object.keys(CQT))](tgAras(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](tgAras(level)); }

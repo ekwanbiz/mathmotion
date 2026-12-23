@@ -1,596 +1,322 @@
 'use strict';
-/* =================== WANGKU · SOALAN BAB 3 MATEMATIK PENGGUNA (Tingkatan 3) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "mp" / "MP" supaya tidak bertembung dengan teras.
-// Peraturan kad kredit (dipermudah ikut buku teks): bayaran minimum = 5% baki atau RM50 (yang lebih tinggi);
-// caj lewat = 1% baki (min RM10, maks RM100); caj kewangan = kadar setahun ÷ 12 ke atas baki yang tidak dibayar.
+/* =================== WANGKU · SOALAN BAB 3 MATEMATIK PENGGUNA (Tingkatan 3 KSSM) =================== */
+// GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · CQGEN/gq/cq: games. Semua nama global berawalan "mp" / "MP".
+// Rumus dan peraturan sama dengan nota (slides.js):
+//   I = Prt · MV = P(1 + r/n)^(nt) · nilai pulangan pelaburan = jumlah pulangan ÷ nilai pelaburan awal × 100%
+//   kos purata seunit = jumlah pelaburan ÷ bilangan unit · A = P + Prt (faedah sama rata)
+//   bayaran minimum kad kredit = 5% daripada baki atau RM50 (yang lebih tinggi) · caj kewangan dikira ikut hari (÷ 365)
+//   caj bayaran lewat = 1% daripada (baki + caj kewangan) atau RM10 (yang lebih tinggi)
+// Masalah harian ditulis penuh satu per satu (MPS…, MPK…) bersama set nombor yang disemak.
 
-/* =================== pembantu nombor & wang =================== */
-/* =================== pecahan bertingkat & punca (25 Nov) =================== */
-// mpBt: teks soalan → a/b, ½ … menjadi pecahan bertingkat fr(); √x, √(..), ∛x menjadi rt() bergaris atas.
-// Unit (km/j, m/s, RM/kg …) dan perkataan (dan/atau) tidak diubah. Rajah (fig) tidak disentuh.
-const MPBTG = { '½': [1, 2], '⅓': [1, 3], '⅔': [2, 3], '¼': [1, 4], '¾': [3, 4], '⅕': [1, 5], '⅖': [2, 5], '⅗': [3, 5], '⅘': [4, 5], '⅙': [1, 6], '⅚': [5, 6], '⅛': [1, 8], '⅜': [3, 8], '⅝': [5, 8], '⅞': [7, 8] };
-const MPBTAT = String.raw`(?:\d+(?:\.\d+)?|[A-Za-zθαβ]|\((?:[^()]|\([^()]*\))*\)|\u0004[^\u0006]*\u0006|\u0001[^\u0003]*\u0003)[²³]?`;
-const MPBTRE = new RegExp(String.raw`(?<![\w.>\u0003\u0006])((?:${MPBTAT})+)( ?)\/\2((?:${MPBTAT})+)(?![\w]|\.\d)`);
-const MPBTUN = /^(?:km|m|cm|mm|RM|kg|g|l|ml|sen|kWj|unit|orang|liter)$/, MPBTUD = /^(?:j|jam|s|min|saat|minit|hari|kg|g|m|m²|m³|cm|cm²|cm³|km|l|L|unit|liter|kWj|minggu|bulan|tahun|orang|kotak)$/;
-const mpBtP = x => (/^\((?:[^()]|\([^()]*\))*\)$/.test(x) ? x.slice(1, -1) : x);
-function mpBtTok(s) {
-  s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, c => '\u0001' + MPBTG[c][0] + '\u0002' + MPBTG[c][1] + '\u0003');
-  s = s.replace(/([√∛∜])(\((?:[^()]|\([^()]*\))*\)|\d+(?:\.\d+)?|[A-Za-zθ](?![A-Za-z]))/g, (m, r, x) => '\u0004' + ({ '∛': 3, '∜': 4 }[r] || '') + '\u0005' + mpBtP(x) + '\u0006');
-  let k = 0, m, skip = '';
-  while (k++ < 30 && (m = s.match(MPBTRE))) {
-    const a = m[1], b = m[3];
-    if ((/^[A-Za-z]{3,}$/.test(a) && /^[A-Za-z]{3,}$/.test(b)) || (MPBTUN.test(a) && MPBTUD.test(b)) || (/^[A-Za-z]{2,}$/.test(a) || /^RM/.test(a)) && MPBTUD.test(b)) {
-      skip += s.slice(0, m.index + m[0].length).replace(/\//g, '\u0007'); s = s.slice(m.index + m[0].length); continue;
-    }
-    s = s.slice(0, m.index) + '\u0001' + mpBtP(a) + '\u0002' + mpBtP(b) + '\u0003' + s.slice(m.index + m[0].length);
-  }
-  return (skip + s).replace(/\u0007/g, '/');
-}
-function mpBt(s) {
-  if (typeof s !== 'string' || !/[\/½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞√∛∜]/.test(s)) return s;
-  s = mpBtTok(s);
-  for (let k = 0; k < 12 && /[\u0001\u0004]/.test(s); k++)
-    s = s.replace(/\u0001([^\u0001-\u0006]*)\u0002([^\u0001-\u0006]*)\u0003/g, (m, a, b) => fr(a, b))
-      .replace(/\u0004([^\u0001-\u0006]*)\u0005([^\u0001-\u0006]*)\u0006/g, (m, n, x) => rt(x, n));
-  return s;
-}
-// mpBtSvg: teks rajah SVG dengan pecahan bertingkat & punca; y = garis tengah, st = gaya isi (cth 'style="fill:var(--tx)"')
-function mpBtTree(s) {
-  let i = 0;
-  const run = stop => {
-    const out = []; let buf = '';
-    const fl = () => { if (buf) out.push({ t: 's', v: buf }); buf = ''; };
-    while (i < s.length) {
-      const c = s[i];
-      if (stop.includes(c)) break;
-      if (c === '\u0001') { fl(); i++; const a = run('\u0002'); i++; const b = run('\u0003'); i++; out.push({ t: 'f', a, b }); }
-      else if (c === '\u0004') { fl(); i++; const n = run('\u0005'); i++; const k = run('\u0006'); i++; out.push({ t: 'r', n, k }); }
-      else { buf += c; i++; }
-    }
-    fl(); return out;
-  };
-  return run('');
-}
-const mpBtCW = ch => (ch === ' ' ? .27 : /[()[\].,:;'|]/.test(ch) ? .34 : ch === '1' ? .5 : /\d/.test(ch) ? .6 : /[mwMW]/.test(ch) ? .86 : /[−+=×÷<>≤≥]/.test(ch) ? .64 : /[ijlrtf]/.test(ch) ? .32 : /[A-Z]/.test(ch) ? .68 : ch === '°' ? .4 : .57);
-function mpBtMeas(L, z) {
-  let w = 0, up = z * .5, dn = z * .5;
-  L.forEach(n => {
-    if (n.t === 's') n.w = [...n.v].reduce((a, ch) => a + z * mpBtCW(ch), 0);
-    else if (n.t === 'f') { const z2 = z * .8, A = mpBtMeas(n.a, z2), B = mpBtMeas(n.b, z2); n.A = A; n.B = B; n.w = Math.max(A.w, B.w) + z * .24; up = Math.max(up, A.up + A.dn + z * .12); dn = Math.max(dn, B.up + B.dn + z * .12); }
-    else { const K = mpBtMeas(n.k, z), N = mpBtMeas(n.n, z * .5); n.K = K; n.ix = n.n.length ? Math.max(0, N.w - z * .25) : 0; n.w = K.w + z * .76 + n.ix; up = Math.max(up, K.up + z * .14); }
-    w += n.w;
-  });
-  return { w, up, dn };
-}
-function mpBtDraw(L, x, y, z, st, fw) {
-  let o = '';
-  const r = v => +v.toFixed(1), col = (st.match(/var\(--[\w-]+\)|#[0-9a-fA-F]{3,8}/) || ['currentColor'])[0];
-  L.forEach(n => {
-    if (n.t === 's') o += `<text x="${r(x)}" y="${r(y)}" ${st} font-size="${r(z)}" font-weight="${fw}" dominant-baseline="central">${n.v.replace(/ /g, ' ')}</text>`;
-    else if (n.t === 'f') {
-      o += mpBtDraw(n.a, x + (n.w - n.A.w) / 2, y - z * .12 - n.A.dn, z * .8, st, fw) + mpBtDraw(n.b, x + (n.w - n.B.w) / 2, y + z * .12 + n.B.up, z * .8, st, fw);
-      o += `<line x1="${r(x + z * .06)}" y1="${r(y)}" x2="${r(x + n.w - z * .06)}" y2="${r(y)}" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 14))}"/>`;
-    } else {
-      const x0 = x + n.ix, rw = z * .62, top = y - n.K.up - z * .1;
-      if (n.n.length) o += mpBtDraw(n.n, x, y - z * .38, z * .5, st, fw);
-      o += `<path d="M${r(x0)} ${r(y + z * .05)} L${r(x0 + rw * .3)} ${r(y - z * .05)} L${r(x0 + rw * .6)} ${r(y + z * .5)} L${r(x0 + rw)} ${r(top)} L${r(x + n.w)} ${r(top)}" fill="none" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 13))}" stroke-linejoin="round"/>`;
-      o += mpBtDraw(n.k, x0 + rw + z * .06, y, z, st, fw);
-    }
-    x += n.w;
-  });
-  return o;
-}
-const mpBtW = (t, z) => mpBtMeas(mpBtTree(mpBtTok(String(t))), z).w;
-function mpBtSvg(x, y, t, st, z, anchor = 'middle', fw = 700) {
-  const L = mpBtTree(mpBtTok(String(t))), m = mpBtMeas(L, z), x0 = anchor === 'start' ? x : anchor === 'end' ? x - m.w : x - m.w / 2;
-  return `<g>${mpBtDraw(L, x0, y, z, st, fw)}</g>`;
-}
-function mpBtO(o) {
-  if (typeof o === 'string') return mpBt(o);
-  if (Array.isArray(o)) return o.map(mpBtO);
-  if (o && typeof o === 'object') for (const k in o) if (!/fig|svg|img|^type$|^id$|^key$/i.test(k)) o[k] = mpBtO(o[k]);
-  return o;
-}
+const mpR2 = x => Math.round((x + 1e-9) * 100) / 100;
+const mpG = s => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const mpD = x => String(+(+x).toFixed(6));                                   // 0.035
+const mpN = x => { x = mpR2(x); if (Number.isInteger(x)) return mpG(x); const [a, b] = x.toFixed(2).split('.'); return mpG(a) + '.' + b; };
+const mpRM = x => 'RM' + mpN(x);                                              // RM250 atau RM250.50
+const mpRS = x => { const [a, b] = mpR2(x).toFixed(2).split('.'); return 'RM' + mpG(a) + '.' + b; };   // sentiasa dua tempat perpuluhan
+const mpPc = x => mpD(mpR2(x)) + '%';
+const mpSen = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;            // tepat kepada sen
+const mpRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const mpRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const mpPilih = (r, a, n) => { a = a.slice(); const o = []; while (o.length < n && a.length) o.push(a.splice(r.i(0, a.length - 1), 1)[0]); return o; };
+const mpDan = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a[0];
+const mpJ = (cerita, ...b) => `<span class="qj">${cerita}${b.map((x, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${x}</span>`).join('')}</span>`;
+const mpA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const mpTbl = (kepala, baris) => { const s = kepala.length > 3 ? ' style="padding:10px 4px"' : ''; return `<table class="jd"${s ? ' style="font-size:min(18px,3.9vw)"' : ''}><thead><tr>${kepala.map(k => `<th${s}>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td${s}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
+const QV = { n: [d => ({ q: d.q })] };
+const mpQ = (q, ans, work, fig, figAns) => GEN_LQ('n', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const mpO = o => mpQ(o.q, o.ans, o.work, o.fig, o.figAns);
+const mpDari = L => (r, i) => mpO(L[i == null ? r.i(0, L.length - 1) : i % L.length](r));
 
-const mpR2 = x => Math.round((x + (x >= 0 ? 1e-9 : -1e-9)) * 100) / 100;
-const mpGrp = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-// nombor: bulat tanpa perpuluhan, jika tidak 2 t.p. (f = paksa 2 t.p.)
-const mpN = (x, f) => { x = mpR2(x); const neg = x < 0; x = Math.abs(x); let s; if (Number.isInteger(x) && !f) s = mpGrp(String(x)); else { const [a, b] = x.toFixed(2).split('.'); s = mpGrp(a) + '.' + b; } return (neg ? '−' : '') + s; };
-const mpRM = (x, f) => { x = mpR2(x); return (x < 0 ? '−' : '') + 'RM' + mpN(Math.abs(x), f); };
-const mpRMf = x => mpRM(x, !Number.isInteger(mpR2(x)));            // 2 t.p. jika ada sen
-const mpD = x => String(+(+x).toFixed(6));                          // perpuluhan kemas (0.035)
-const mpPc = r => mpD(r) + '%';
-const mpRn = (r, n) => { const v = r / 100 / n; return Math.abs(v * 1e5 - Math.round(v * 1e5)) < 1e-6 ? mpD(v) : `${mpD(r / 100)}/${n}`; };  // r/n kemas
-const mpSen = c => (c < 100 ? `${c} sen` : mpRM(c / 100, true));     // c dalam sen
-// rawak: mpRG untuk Latihan Kelas / games, mpRW (berbenih) untuk Lembaran Kerja
-const mpRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
-const mpRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
+/* =================== rumus =================== */
+const mpI = (P, r, t) => mpR2(P * r * t / 100);
+const mpMV = (P, r, n, t) => mpR2(P * Math.pow(1 + r / 100 / n, n * t));
+const mpHari = (B, r, h) => mpR2(B * r / 100 * h / 365);
+const mpMin = B => Math.max(mpR2(B * 0.05), 50);
+const mpLewat = B => Math.max(mpR2(B * 0.01), 10);
+const MPI = '<i>I</i>', MPP = '<i>P</i>', MPR = '<i>r</i>', MPT = '<i>t</i>', MPNN = '<i>n</i>';
+const MPRUMUS = `<i>MV</i> = ${MPP}(1 + ${fr(MPR, MPNN)})<sup><i>nt</i></sup>`;
+const mpMVt = (P, r, n, t) => `${mpRM(P)}(1 + ${fr(mpD(r / 100), n)})<sup>(${n})(${t})</sup>`;
+const mpIt = (P, r, t) => `${mpRM(P)} × ${fr(mpD(r), 100)} × ${t}`;
+const mpROI = (a, b) => `Nilai pulangan pelaburan = ${fr(mpRM(a), mpRM(b))} × 100% = ${mpPc(a / b * 100)}`;
+const MPKK = [[1, 'setahun sekali'], [2, 'setiap 6 bulan'], [4, 'setiap 3 bulan'], [12, 'setiap bulan']];
+const MPKP = Object.fromEntries(MPKK);
+const MPNM = ['Encik Faizal', 'Puan Rohana', 'Encik Tan', 'Puan Kavitha', 'Cik Mei Yee', 'Encik Suresh', 'Puan Jelita', 'Encik Kelvin', 'Cik Nadia', 'Puan Lim', 'Encik Arumugam', 'Puan Salmah'];
+const MPMD = ['Aiman', 'Xin Yi', 'Kumar', 'Farhana', 'Jia Wei', 'Priya', 'Hakim', 'Melissa'];
+const MP2 = 'Berikan jawapan betul kepada dua tempat perpuluhan.';
 
-/* =================== peraturan & rumus =================== */
-const mpSimple = (P, r, t) => mpR2(P * r / 100 * t);
-const mpComp = (P, r, n, t) => mpR2(P * Math.pow(1 + r / 100 / n, n * t));
-const mpMin = B => (B <= 50 ? B : Math.max(mpR2(B * 0.05), 50));
-const mpLate = B => Math.min(Math.max(mpR2(B * 0.01), 10), 100);
-const mpFC = (sisa, r) => mpR2(sisa * r / 100 / 12);
-const MPKOMP = [[1, 'setiap tahun', 'tahunan'], [2, 'setiap 6 bulan', 'setengah tahunan'], [4, 'setiap suku tahun', 'suku tahunan'], [12, 'setiap bulan', 'bulanan']];
-const MPBANK = ['Bank Delima', 'Bank Cempaka', 'Bank Teratai', 'Bank Melur', 'Bank Kenanga', 'Bank Seroja'];
-const MPSAHAM = ['Syarikat Maju Jaya', 'Syarikat Sinar Timur', 'Syarikat Bumi Hijau', 'Syarikat Teknologi Cerdas', 'Syarikat Kelapa Emas'];
-const MPDANA = ['Dana Amanah Wawasan', 'Dana Bestari', 'Dana Mutiara', 'Dana Harapan'];
-
-/* =================== data bersama =================== */
-// set purata kos seringgit yang kemas: [jumlah sebulan, [harga dalam sen × 3]]
-const MPPKS = (() => {
-  const out = [], A = [120, 150, 200, 240, 300, 360, 400, 450, 480, 500, 600];
-  for (const a of A) for (let p1 = 50; p1 <= 300; p1 += 5) for (let p2 = 50; p2 <= 300; p2 += 5) for (let p3 = 50; p3 <= 300; p3 += 5) {
-    if (p1 === p2 || p2 === p3 || p1 === p3) continue;
-    const c = a * 100; if (c % p1 || c % p2 || c % p3) continue;
-    const u = [c / p1, c / p2, c / p3], su = u[0] + u[1] + u[2];
-    if ((3 * c) % su) continue;
-    const avg = 3 * c / su, mean = (p1 + p2 + p3) / 3;
-    if (Math.abs(mean - avg) < 2 || Math.max(...u) > 1500) continue;
-    out.push([a, [p1, p2, p3]]);
-  }
-  return out;
-})();
-const MPBS1 = [
-  ['Simpanan ialah wang lebihan yang disimpan untuk kegunaan masa hadapan.', true, 'Simpanan ialah wang lebihan yang disimpan di institusi kewangan untuk kegunaan masa hadapan.'],
-  ['Pelaburan saham tidak mempunyai sebarang risiko.', false, 'Harga saham boleh turun, jadi pelaburan saham berisiko tinggi.'],
-  ['Akaun simpanan mempunyai kecairan yang tinggi.', true, 'Wang dalam akaun simpanan boleh dikeluarkan dengan mudah dan cepat.'],
-  ['Hartanah mempunyai kecairan yang tinggi kerana mudah dijual dengan segera.', false, 'Hartanah mengambil masa yang lama untuk dijual, maka kecairannya rendah.'],
-  ['Biasanya, pelaburan yang berpotensi memberi pulangan tinggi mempunyai risiko yang tinggi.', true, 'Pulangan tinggi biasanya datang bersama risiko tinggi.'],
-  ['Faedah mudah dikira ke atas prinsipal dan faedah terkumpul.', false, 'Faedah mudah dikira ke atas prinsipal sahaja; faedah kompaun dikira ke atas prinsipal dan faedah terkumpul.'],
-  ['Bagi faedah yang dikompaun setiap suku tahun, nilai n ialah 4.', true, 'Setahun ada 4 suku tahun, maka n = 4.'],
-  ['Dividen ialah salah satu bentuk pulangan pelaburan saham.', true, 'Pulangan saham boleh berupa dividen dan keuntungan modal.'],
-  ['Strategi purata kos seringgit bermaksud membeli unit saham dalam bilangan yang sama setiap bulan.', false, 'Strategi ini melabur jumlah wang yang sama secara berkala, jadi bilangan unit berubah mengikut harga.'],
-  ['Simpanan tetap memberi kadar faedah yang lebih tinggi daripada akaun simpanan biasa.', true, 'Wang simpanan tetap disimpan untuk tempoh tertentu, maka kadar faedahnya biasanya lebih tinggi.']
-];
-const MPBS2 = [
-  ['Kredit membolehkan pengguna mendapatkan barang sekarang dan membayarnya kemudian.', true, 'Itulah maksud kredit.'],
-  ['Pemegang kad kredit yang membayar baki penuh sebelum tarikh akhir tidak dikenakan caj kewangan.', true, 'Caj kewangan hanya dikenakan ke atas baki yang tidak dibayar.'],
-  ['Membuat bayaran minimum akan menghapuskan semua caj kewangan.', false, 'Bayaran minimum hanya mengelakkan caj lewat bayaran; baki yang tidak dibayar masih dikenakan caj kewangan.'],
-  ['Caj lewat bayaran dikenakan jika bayaran minimum tidak dibuat sebelum tarikh akhir.', true, 'Caj lewat bayaran dikenakan apabila bayaran minimum lewat atau tidak dibuat.'],
-  ['Tempoh pinjaman yang lebih panjang menghasilkan jumlah faedah yang lebih rendah.', false, 'Faedah = Prt. Semakin besar t, semakin besar jumlah faedah.'],
-  ['Tempoh pinjaman yang lebih panjang menghasilkan ansuran bulanan yang lebih rendah.', true, 'Jumlah bayaran balik dibahagi dengan lebih banyak bulan, maka ansuran lebih rendah (walaupun faedah lebih tinggi).'],
-  ['Pengguna yang bijak berbelanja menggunakan kad kredit sehingga had kredit setiap bulan.', false, 'Pengguna bijak berbelanja mengikut kemampuan dan tidak menggunakan kad sehingga had kredit.'],
-  ['Hutang ialah jumlah wang yang wajib dibayar balik kepada pemberi pinjaman.', true, 'Hutang perlu dibayar balik, biasanya bersama faedah.'],
-  ['Wang pendahuluan mengurangkan jumlah pinjaman kereta.', true, 'Pinjaman = harga − wang pendahuluan.'],
-  ['Bayaran minimum kad kredit ialah 5% daripada baki tertunggak walaupun nilainya kurang daripada RM50.', false, 'Bayaran minimum ialah 5% atau RM50, yang mana lebih tinggi.']
-];
-
-/* =================== rajah (SVG ikut tema: var(--…)) =================== */
-const mpT = (x, y, t, c = 'tx', sz = 16, a = 'middle', w = 700) => `<text x="${+(+x).toFixed(1)}" y="${+(+y).toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Inter, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const mpRect = (x, y, w, h, c, op = .18, rx = 10, sw = 2) => `<rect x="${+(+x).toFixed(1)}" y="${+(+y).toFixed(1)}" width="${+Math.max(1, w).toFixed(1)}" height="${+Math.max(1, h).toFixed(1)}" rx="${rx}" style="fill:var(--${c});fill-opacity:${op};stroke:var(--${c})" stroke-width="${sw}"/>`;
-const mpSvg = (w, h, s, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="Inter, sans-serif">${s}</svg>`;
-// penyata / kad maklumat: rows = [[label, nilai, warna]]
-function mpFigKad(title, rows, c = 'pa') {
-  const H = 58 + rows.length * 36;
-  let s = `<rect x="2" y="2" width="336" height="${H - 4}" rx="16" style="fill:var(--surf);stroke:var(--${c})" stroke-width="2.5"/>`;
-  s += mpT(170, 28, title, c, 16, 'middle', 800) + `<line x1="18" y1="46" x2="322" y2="46" style="stroke:var(--bd)" stroke-width="2"/>`;
-  rows.forEach(([l, v, cl], i) => { s += mpT(20, 66 + i * 36, l, 'mu', 15, 'start', 600) + mpT(320, 66 + i * 36, v, cl || 'tx', 16, 'end', 800); });
-  return mpSvg(340, H, s, title);
-}
-// jadual: head[], rows[][]
-function mpFigJadual(head, rows, c = 'gr') {
-  const n = head.length, cw = 340 / n, H = 42 + rows.length * 34 + 6;
-  let s = `<rect x="2" y="2" width="336" height="${H - 4}" rx="14" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>`;
-  head.forEach((h, j) => { s += mpT(cw * j + cw / 2, 24, h, c, 14, 'middle', 800); });
-  s += `<line x1="10" y1="42" x2="330" y2="42" style="stroke:var(--bd)" stroke-width="2"/>`;
-  rows.forEach((r, i) => r.forEach((v, j) => { s += mpT(cw * j + cw / 2, 60 + i * 34, v, i === rows.length - 1 && r[0] === 'Jumlah' ? c : 'tx', 15, 'middle', 700); }));
-  return mpSvg(340, H, s, 'Jadual');
-}
-// carta bar ringkas: bars = [[label, nilai, warna, teks]]
-function mpFigBar(bars, title) {
-  const W = 340, H = 230, L = 20, R = 320, Bt = 186, Tp = 40, mx = Math.max(...bars.map(b => b[1])) || 1, bw = (R - L) / bars.length;
-  let s = title ? mpT(W / 2, 16, title, 'mu', 14, 'middle', 700) : '';
-  bars.forEach(([l, v, c, t], i) => { const h = (Bt - Tp) * v / mx, x = L + i * bw + bw * .18; s += mpRect(x, Bt - h, bw * .64, h, c, .3, 6, 2.5) + mpT(x + bw * .32, Bt - h - 12, t, c, 14, 'middle', 800) + mpT(x + bw * .32, Bt + 18, l, 'mu', 13, 'middle', 700); });
-  s += `<line x1="${L}" y1="${Bt}" x2="${R}" y2="${Bt}" style="stroke:var(--mu)" stroke-width="2"/>`;
-  return mpSvg(W, H, s, title || 'Carta bar');
-}
-// ikon tema (untuk games)
-function mpIkon(kind, big) {
-  let s = '';
-  if (kind === 'tabung') {
-    s = `<ellipse cx="150" cy="150" rx="92" ry="66" style="fill:var(--gr);fill-opacity:.2;stroke:var(--gr)" stroke-width="5"/><rect x="122" y="80" width="56" height="10" rx="4" style="fill:var(--gr)"/><line x1="92" y1="208" x2="92" y2="232" style="stroke:var(--gr)" stroke-width="12" stroke-linecap="round"/><line x1="208" y1="208" x2="208" y2="232" style="stroke:var(--gr)" stroke-width="12" stroke-linecap="round"/><circle cx="200" cy="138" r="7" style="fill:var(--gr)"/><circle cx="150" cy="46" r="24" style="fill:var(--am);fill-opacity:.25;stroke:var(--am)" stroke-width="4"/>` + mpT(150, 47, 'RM', 'am', 17, 'middle', 800);
-  } else if (kind === 'saham') {
-    s = [60, 95, 75, 130].map((h, i) => mpRect(50 + i * 52, 230 - h, 36, h, 'am', .3, 6, 3)).join('') + `<polyline points="60,170 112,130 164,150 236,70" style="fill:none;stroke:var(--pk)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="214,66 238,68 236,92" style="fill:none;stroke:var(--pk)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="36" y1="232" x2="264" y2="232" style="stroke:var(--mu)" stroke-width="3"/>`;
-  } else if (kind === 'kad') {
-    s = `<rect x="30" y="70" width="240" height="152" rx="18" style="fill:var(--pa);fill-opacity:.2;stroke:var(--pa)" stroke-width="5"/>` + mpRect(56, 104, 46, 34, 'am', .35, 6, 3) + mpT(56, 172, '•••• •••• •••• 2026', 'tx', 19, 'start', 800) + `<circle cx="218" cy="198" r="15" style="fill:var(--rd);fill-opacity:.6"/><circle cx="236" cy="198" r="15" style="fill:var(--am);fill-opacity:.6"/>`;
-  } else if (kind === 'kereta') {
-    s = `<path d="M24 190 L44 150 L96 140 L124 100 L196 100 L228 140 L270 150 L278 190 Z" style="fill:var(--tr);fill-opacity:.2;stroke:var(--tr)" stroke-width="5" stroke-linejoin="round"/><path d="M130 108 L104 140 L158 140 L158 108 Z M168 108 L168 140 L216 140 L192 108 Z" style="fill:var(--tr);fill-opacity:.4"/><circle cx="84" cy="192" r="24" style="fill:var(--surf);stroke:var(--mu)" stroke-width="6"/><circle cx="220" cy="192" r="24" style="fill:var(--surf);stroke:var(--mu)" stroke-width="6"/>`;
-  } else {
-    s = `<path d="M40 140 L150 56 L260 140" style="fill:none;stroke:var(--pu)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` + mpRect(66, 136, 168, 100, 'pu', .2, 6, 5) + mpRect(132, 170, 38, 66, 'pu', .45, 4, 3);
-  }
-  return mpSvg(300, 260, s, 'Ikon ' + kind);
-}
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 3.1 Simpanan & Pelaburan ---------- */
-  faedahMudah: [
-    ({ P, r, t }) => ({ q: `Hitung faedah mudah bagi prinsipal RM${mpN(P)} pada kadar ${mpPc(r)} setahun selama ${t} tahun.` }),
-    ({ P, r, t, B }) => ({ q: `${vnama()} menyimpan RM${mpN(P)} dalam akaun simpanan tetap di ${B} yang menawarkan faedah mudah ${mpPc(r)} setahun. Berapakah faedah yang diperoleh selepas ${t} tahun?` }),
-    ({ P, r, t }) => ({ q: `Sebuah koperasi sekolah menyimpan RM${mpN(P)} dengan kadar faedah mudah ${mpPc(r)} setahun. Cari jumlah faedah selepas ${t} tahun.` }),
-    ({ P, r, t, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mengira faedah mudah bagi RM${mpN(P)} pada kadar ${mpPc(r)} setahun selama ${t} tahun sebagai RM${mpN(P * r * t)}. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak menukar ${mpPc(r)} kepada ${mpD(r / 100)}.`)); },
-    ({ P, r, t }) => ({ q: `Lengkapkan: I = Prt = ${mpN(P)} × ${mpD(r / 100)} × ${t} = ___` })
-  ],
-  nilaiMatang: [
-    ({ P, r, t }) => ({ q: `RM${mpN(P)} disimpan dengan kadar faedah mudah ${mpPc(r)} setahun selama ${t} tahun. Hitung nilai matang simpanan itu.` }),
-    ({ P, r, t, B }) => ({ q: `${vnama()} melabur RM${mpN(P)} dalam simpanan tetap di ${B} pada kadar faedah mudah ${mpPc(r)} setahun. Berapakah jumlah wangnya selepas ${t} tahun?` }),
-    ({ P, r, t }) => ({ q: `Cari nilai matang bagi simpanan RM${mpN(P)} yang memperoleh faedah mudah ${mpPc(r)} setahun selama ${t} tahun.` }),
-    ({ P, r, t, I, ans }) => { const N = vnama(); return Object.assign({ q: `Simpanan RM${mpN(P)} memperoleh faedah mudah ${mpPc(r)} setahun selama ${t} tahun. ${N} berkata nilai matangnya ialah ${mpRMf(I)}. Adakah ${N} betul?` }, salah(N, ans, `${mpRMf(I)} ialah faedah sahaja. Nilai matang = prinsipal + faedah.`)); }
-  ],
-  tempohBulan: [
-    ({ P, r, m }) => ({ q: `Hitung faedah mudah bagi RM${mpN(P)} pada kadar ${mpPc(r)} setahun selama ${m} bulan.` }),
-    ({ P, r, m }) => ({ q: `${vnama()} menyimpan RM${mpN(P)} dalam simpanan tetap ${m} bulan dengan kadar faedah mudah ${mpPc(r)} setahun. Berapakah faedah yang diterimanya?` }),
-    ({ P, r, m }) => ({ q: `Wang RM${mpN(P)} disimpan selama ${m} bulan pada kadar faedah mudah ${mpPc(r)} setahun. Cari faedahnya.` }),
-    ({ P, r, m, ans }) => { const N = vnama(); return Object.assign({ q: `Bagi simpanan RM${mpN(P)} pada ${mpPc(r)} setahun selama ${m} bulan, ${N} menulis I = ${mpN(P)} × ${mpD(r / 100)} × ${m}. Adakah ${N} betul?` }, salah(N, ans, `Tempoh mesti dalam tahun: ${m} bulan = ${m}/12 tahun.`)); }
-  ],
-  nKompaun: [
-    ({ r, kl, t }) => ({ q: `Faedah ${mpPc(r)} setahun dikompaun ${kl} selama ${t} tahun. Nyatakan nilai n dan nilai nt dalam rumus MV = P(1 + r/n)<sup>nt</sup>.` }),
-    ({ r, kl, t }) => ({ q: `Sebuah bank menawarkan faedah ${mpPc(r)} setahun yang dikompaun ${kl}. Bagi simpanan selama ${t} tahun, berapakah nilai n dan nt?` }),
-    ({ r, kl, t, n }) => ({ q: `Faedah ${mpPc(r)} setahun dikompaun ${kl} selama ${t} tahun. Nyatakan nilai r/n dan nt.`, ans: `r/n = ${mpRn(r, n)}, nt = ${n * t}` }),
-    ({ r, kl, t, n }) => ({ q: `Lengkapkan bagi faedah ${mpPc(r)} setahun dikompaun ${kl} selama ${t} tahun: MV = P(1 + ___)<sup>___</sup>`, ans: `MV = P(1 + ${mpD(r / 100)}/${n})<sup>${n * t}</sup>` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  kompaun: [
-    ({ P, r, kl, t }) => ({ q: `RM${mpN(P)} disimpan dengan kadar faedah ${mpPc(r)} setahun dikompaun ${kl}. Hitung nilai matang selepas ${t} tahun.` }),
-    ({ P, r, kl, t, B }) => ({ q: `${vnama()} menyimpan RM${mpN(P)} di ${B} yang menawarkan faedah ${mpPc(r)} setahun dikompaun ${kl}. Berapakah nilai simpanannya selepas ${t} tahun?` }),
-    ({ P, r, kl, t }) => ({ q: `Cari nilai matang bagi pelaburan RM${mpN(P)} selama ${t} tahun pada kadar ${mpPc(r)} setahun yang dikompaun ${kl}. Beri jawapan betul kepada sen terdekat.` }),
-    ({ P, r, n, t }) => ({ q: `Lengkapkan: MV = ${mpN(P)}(1 + ${mpD(r / 100)}/${n})<sup>${n * t}</sup> = ___` })
-  ],
-  faedahKompaun: [
-    ({ P, r, kl, t }) => ({ q: `Hitung faedah kompaun yang diperoleh daripada simpanan RM${mpN(P)} pada kadar ${mpPc(r)} setahun dikompaun ${kl} selama ${t} tahun.` }),
-    ({ P, r, kl, t }) => ({ q: `${vnama()} menyimpan RM${mpN(P)} selama ${t} tahun. Faedah ${mpPc(r)} setahun dikompaun ${kl}. Berapakah jumlah faedah yang diterimanya?` }),
-    ({ P, r, kl, t, MV, ans }) => { const N = vnama(); return Object.assign({ q: `Simpanan RM${mpN(P)} memperoleh faedah ${mpPc(r)} setahun dikompaun ${kl} selama ${t} tahun. ${N} berkata faedahnya ialah ${mpRM(MV, true)}. Adakah ${N} betul?` }, salah(N, ans, `${mpRM(MV, true)} ialah nilai matang. Faedah = MV − P.`)); }
-  ],
-  roi: [
-    ({ u, b, d, j, Sy }) => ({ q: `${vnama()} membeli ${mpN(u)} unit saham ${Sy} pada harga ${mpSen(b)} seunit. Dia menerima dividen ${mpSen(d)} seunit dan kemudian menjual semua saham itu pada harga ${mpSen(j)} seunit. Hitung pulangan pelaburannya dalam peratus.` }),
-    ({ u, b, d, j }) => ({ q: `Sebanyak ${mpN(u)} unit saham dibeli pada ${mpSen(b)} seunit. Selepas setahun, dividen ${mpSen(d)} seunit dibayar dan saham dijual pada ${mpSen(j)} seunit. Berapakah pulangan pelaburan (ROI)?` }),
-    ({ u, b, d, j }) => ({ q: `Seorang pelabur membeli ${mpN(u)} unit saham pada ${mpSen(b)} seunit, menerima dividen ${mpSen(d)} seunit, lalu menjualnya pada ${mpSen(j)} seunit. Tentukan pulangan pelaburan.` }),
-    ({ u, b, d, j, Sy }) => ({ q: `Jadual di bawah menunjukkan pelaburan dalam saham ${Sy}. Hitung pulangan pelaburan.`, rev: false })
-  ],
-  purataKos: [
-    ({ a, Dn }) => ({ q: `${vnama()} melabur RM${mpN(a)} setiap bulan dalam ${Dn} menggunakan strategi purata kos seringgit. Harga seunit bagi tiga bulan ditunjukkan dalam jadual. Hitung purata kos seunit.` }),
-    ({ a }) => ({ q: `Seorang pelabur membeli unit amanah saham bernilai RM${mpN(a)} setiap bulan selama tiga bulan pada harga seperti dalam jadual. Berapakah purata kos seunit?` }),
-    ({ a }) => ({ q: `Berdasarkan jadual, RM${mpN(a)} dilaburkan setiap bulan. Cari jumlah unit yang dibeli dan purata kos seunit.` }),
-    ({ a, mean, ans }) => { const N = vnama(); return Object.assign({ q: `RM${mpN(a)} dilaburkan setiap bulan pada harga seperti dalam jadual. ${N} berkata purata kos seunit ialah ${mpRM(mean / 100, true)}, iaitu purata tiga harga itu. Adakah ${N} betul?` }, salah(N, ans, 'Purata kos seunit = jumlah wang dilaburkan ÷ jumlah unit, bukan purata harga.')); }
-  ],
-  cariPrt: [
-    ({ P, r, t, I, find }) => find === 't' ? { q: `Simpanan RM${mpN(P)} pada kadar faedah mudah ${mpPc(r)} setahun memperoleh faedah ${mpRMf(I)}. Berapa tahunkah tempoh simpanan itu?` }
-      : find === 'r' ? { q: `Simpanan RM${mpN(P)} memperoleh faedah mudah ${mpRMf(I)} selepas ${t} tahun. Cari kadar faedah setahun.` } : { q: `Cari prinsipal yang memperoleh faedah mudah ${mpRMf(I)} pada kadar ${mpPc(r)} setahun selama ${t} tahun.` },
-    ({ P, r, t, I, find }) => find === 't' ? { q: `Berapa lamakah RM${mpN(P)} perlu disimpan pada kadar faedah mudah ${mpPc(r)} setahun untuk memperoleh faedah ${mpRMf(I)}?` }
-      : find === 'r' ? { q: `RM${mpN(P)} disimpan selama ${t} tahun dan memperoleh faedah mudah ${mpRMf(I)}. Hitung kadar faedah setahun.` } : { q: `Berapakah wang yang perlu disimpan selama ${t} tahun pada kadar faedah mudah ${mpPc(r)} setahun untuk memperoleh faedah ${mpRMf(I)}?` },
-    ({ P, r, t, I, find }) => find === 't' ? { q: `${vnama()} menyimpan RM${mpN(P)} dengan faedah mudah ${mpPc(r)} setahun dan menerima faedah ${mpRMf(I)}. Cari tempoh simpanan.` }
-      : find === 'r' ? { q: `Faedah mudah bagi RM${mpN(P)} selama ${t} tahun ialah ${mpRMf(I)}. Berapakah kadar faedah setahun?` } : { q: `${vnama()} menerima faedah mudah ${mpRMf(I)} selepas menyimpan selama ${t} tahun pada ${mpPc(r)} setahun. Berapakah wang yang disimpannya?` }
-  ],
-  k31: [
-    ({ bk }) => ({ q: `${bk.N} mempunyai RM${mpN(bk.P)} untuk disimpan selama ${bk.t} tahun. ${bk.A} menawarkan faedah mudah ${mpPc(bk.r1)} setahun, manakala ${bk.Bn} menawarkan faedah ${mpPc(bk.r2)} setahun dikompaun ${bk.kl}. (a) Hitung nilai matang bagi setiap tawaran. (b) Tawaran manakah lebih menguntungkan dan berapakah bezanya?`, ans: `(a) ${bk.A}: ${mpRMf(bk.m1)}; ${bk.Bn}: ${mpRM(bk.m2, true)} (b) ${bk.best}, beza ${mpRM(Math.abs(bk.m2 - bk.m1), true)}`, work: [`${bk.A}: MV = ${mpN(bk.P)} + ${mpN(bk.P)} × ${mpD(bk.r1 / 100)} × ${bk.t} = ${mpRMf(bk.m1)}`, `${bk.Bn}: MV = ${mpN(bk.P)}(1 + ${mpD(bk.r2 / 100)}/${bk.n})<sup>${bk.n * bk.t}</sup> = ${mpRM(bk.m2, true)}`, `Beza = ${mpRM(Math.abs(bk.m2 - bk.m1), true)}, maka ${bk.best} lebih menguntungkan.`] }),
-    ({ hr }) => ({ q: `${hr.N} membeli sebuah rumah berharga RM${mpN(hr.H)} dan menyewakannya pada RM${mpN(hr.sw)} sebulan selama ${hr.y} tahun. Sepanjang tempoh itu, kos penyelenggaraan dan cukai berjumlah RM${mpN(hr.kos)}. Rumah itu kemudian dijual pada harga RM${mpN(hr.J)}. Hitung pulangan pelaburannya.`, ans: `${mpD(hr.roi)}%`, work: [`Sewa = ${mpN(hr.sw)} × ${12 * hr.y} = ${mpRM(hr.sw * 12 * hr.y)}`, `Keuntungan modal = ${mpN(hr.J)} − ${mpN(hr.H)} = ${mpRM(hr.J - hr.H)}`, `Jumlah pulangan = ${mpN(hr.sw * 12 * hr.y)} + ${mpN(hr.J - hr.H)} − ${mpN(hr.kos)} = ${mpRM(hr.ret)}`, `ROI = ${mpN(hr.ret)} ÷ ${mpN(hr.H)} × 100% = ${mpD(hr.roi)}%`] }),
-    ({ pk }) => ({ q: `${pk.N} melabur RM${mpN(pk.a)} setiap bulan dalam ${pk.Dn} selama tiga bulan. Harga seunit ialah ${pk.p.map(c => mpRM(c / 100, true)).join(', ')}. (a) Hitung purata kos seunit. (b) Jika dia melabur kesemua RM${mpN(3 * pk.a)} pada bulan pertama, berapakah unit yang diperolehnya? (c) Strategi manakah memberi lebih banyak unit?`, ans: `(a) ${mpRM(pk.avg / 100, true)} (b) ${mpN(pk.lump)} unit (c) ${pk.lump > pk.su ? 'Melabur sekali gus pada bulan pertama' : 'Purata kos seringgit'}`, work: [`Unit = ${pk.u.map(x => mpN(x)).join(' + ')} = ${mpN(pk.su)}`, `(a) Purata kos seunit = ${mpN(3 * pk.a)} ÷ ${mpN(pk.su)} = ${mpRM(pk.avg / 100, true)}`, `(b) ${mpN(3 * pk.a)} ÷ ${mpRM(pk.p[0] / 100, true)} = ${mpN(pk.lump)} unit`, `(c) ${mpN(pk.su)} unit berbanding ${mpN(pk.lump)} unit.`] }),
-    ({ sg }) => ({ q: `${sg.N} menyimpan RM${mpN(sg.P)} pada kadar faedah ${mpPc(sg.r)} setahun dikompaun setiap tahun. Selepas berapa tahun penuh simpanan itu mula melebihi RM${mpN(sg.X)}?`, ans: `${sg.t} tahun`, work: sg.rows.map(([k, v]) => `Tahun ${k}: ${mpN(sg.P)}(1 + ${mpD(sg.r / 100)})<sup>${k}</sup> = ${mpRM(v, true)}`).concat([`Maka selepas ${sg.t} tahun, simpanan melebihi RM${mpN(sg.X)}.`]) })
-  ],
-
-  /* ---------- 3.2 Kredit & Hutang ---------- */
-  bayarMin: [
-    ({ B }) => ({ q: `Baki tertunggak kad kredit ${vnama()} ialah RM${mpN(B)}. Bayaran minimum ialah 5% daripada baki tertunggak atau RM50, yang mana lebih tinggi. Hitung bayaran minimum.` }),
-    ({ B }) => ({ q: `Penyata kad kredit menunjukkan baki tertunggak RM${mpN(B)}. Berapakah bayaran minimum? (5% atau RM50, yang lebih tinggi)` }),
-    () => ({ q: 'Berdasarkan penyata kad kredit di bawah, hitung bayaran minimum yang perlu dibuat. (5% atau RM50, yang lebih tinggi)' }),
-    ({ B, ans }) => { const N = vnama(); return Object.assign({ q: `Baki tertunggak kad kredit ialah RM${mpN(B)}. ${N} berkata bayaran minimumnya ialah ${mpRMf(B * 0.05)}. Adakah ${N} betul? (5% atau RM50, yang lebih tinggi)` }, salah(N, ans, `5% × ${mpN(B)} = ${mpRMf(B * 0.05)}, iaitu kurang daripada RM50. Ambil nilai yang lebih tinggi.`)); }
-  ],
-  cajLewat: [
-    ({ B }) => ({ q: `Baki tertunggak kad kredit ialah RM${mpN(B)}. Bayaran minimum tidak dibuat sebelum tarikh akhir. Hitung caj lewat bayaran jika kadarnya 1% daripada baki tertunggak (minimum RM10, maksimum RM100).` }),
-    ({ B }) => ({ q: `${vnama()} terlupa membuat bayaran kad kredit sebelum tarikh akhir. Baki tertunggak ialah RM${mpN(B)}. Caj lewat bayaran ialah 1% daripada baki tertunggak, minimum RM10 dan maksimum RM100. Berapakah caj lewat yang dikenakan?` }),
-    () => ({ q: 'Pemegang kad dalam penyata di bawah tidak membuat sebarang bayaran sebelum tarikh akhir. Hitung caj lewat bayaran. (1%, minimum RM10, maksimum RM100)' }),
-    ({ B }) => ({ q: `Lengkapkan: Caj lewat = 1% × RM${mpN(B)} = ${mpRMf(B * 0.01)} → caj lewat yang dikenakan = ___ (minimum RM10, maksimum RM100)` })
-  ],
-  faedahPinjam: [
-    ({ P, r, t }) => ({ q: `Hitung jumlah faedah bagi pinjaman RM${mpN(P)} pada kadar faedah ${mpPc(r)} setahun selama ${t} tahun.` }),
-    ({ P, r, t, B }) => ({ q: `${vnama()} meminjam RM${mpN(P)} daripada ${B} pada kadar ${mpPc(r)} setahun untuk tempoh ${t} tahun. Berapakah faedah yang perlu dibayarnya?` }),
-    ({ P, r, t }) => ({ q: `Sebuah pinjaman peribadi RM${mpN(P)} dikenakan faedah kadar rata ${mpPc(r)} setahun. Cari jumlah faedah bagi tempoh ${t} tahun.` }),
-    ({ P, r, t }) => ({ q: `Lengkapkan: Faedah = Prt = ${mpN(P)} × ${mpD(r / 100)} × ${t} = ___` })
-  ],
-  jumlahBayar: [
-    ({ P, r, t }) => ({ q: `Hitung jumlah bayaran balik bagi pinjaman RM${mpN(P)} pada kadar faedah ${mpPc(r)} setahun selama ${t} tahun.` }),
-    ({ P, r, t, B }) => ({ q: `${vnama()} mengambil pinjaman peribadi RM${mpN(P)} daripada ${B}. Kadar faedah ialah ${mpPc(r)} setahun selama ${t} tahun. Berapakah jumlah yang perlu dibayar balik?` }),
-    ({ P, r, t }) => ({ q: `Cari jumlah bayaran balik, A, bagi pinjaman RM${mpN(P)} dengan kadar ${mpPc(r)} setahun untuk ${t} tahun.` }),
-    ({ P, r, t, I, ans }) => { const N = vnama(); return Object.assign({ q: `Bagi pinjaman RM${mpN(P)} pada ${mpPc(r)} setahun selama ${t} tahun, ${N} berkata jumlah bayaran balik ialah ${mpRMf(I)}. Adakah ${N} betul?` }, salah(N, ans, `${mpRMf(I)} ialah faedah sahaja. A = P + Prt.`)); }
-  ],
-  ansuran: [
-    ({ P, r, t }) => ({ q: `Pinjaman RM${mpN(P)} dikenakan faedah ${mpPc(r)} setahun selama ${t} tahun. Hitung ansuran bulanan.` }),
-    ({ P, r, t, B }) => ({ q: `${vnama()} meminjam RM${mpN(P)} daripada ${B} untuk membeli komputer riba. Kadar faedah ialah ${mpPc(r)} setahun dan tempoh pinjaman ${t} tahun. Berapakah ansuran bulanannya?` }),
-    ({ P, r, t }) => ({ q: `Cari bayaran ansuran bulanan bagi pinjaman peribadi RM${mpN(P)} pada kadar faedah ${mpPc(r)} setahun yang dibayar dalam tempoh ${t} tahun.` }),
-    ({ P, r, t, ans }) => { const N = vnama(); return Object.assign({ q: `Bagi pinjaman RM${mpN(P)} pada ${mpPc(r)} setahun selama ${t} tahun, ${N} mengira ansuran bulanan sebagai ${mpRMf(P / (12 * t))}. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa menambah faedah. Ansuran = (P + Prt) ÷ bilangan bulan.`)); }
-  ],
-  cajKewangan: [
-    ({ B, pay, r }) => ({ q: `Baki tertunggak kad kredit ialah RM${mpN(B)}. Pemegang kad membayar RM${mpN(pay)} sebelum tarikh akhir. Caj kewangan ${mpPc(r)} setahun dikenakan ke atas baki yang tidak dibayar. Hitung (a) caj kewangan bagi bulan itu, (b) baki bulan berikutnya.` }),
-    ({ B, pay, r }) => ({ q: `${vnama()} mempunyai baki kad kredit RM${mpN(B)} dan hanya membayar RM${mpN(pay)}. Jika caj kewangan ialah ${mpPc(r)} setahun, berapakah caj kewangan sebulan dan baki baharunya?` }),
-    ({ r }) => ({ q: `Berdasarkan penyata di bawah, caj kewangan ${mpPc(r)} setahun dikenakan ke atas baki yang tidak dibayar. Hitung caj kewangan bagi sebulan dan baki bulan berikutnya.` })
-  ],
-  pinjamKereta: [
-    ({ H, d, r, t }) => ({ q: `Harga sebuah kereta ialah RM${mpN(H)}. ${vnama()} membayar wang pendahuluan ${d}% dan membuat pinjaman bagi bakinya pada kadar ${mpPc(r)} setahun selama ${t} tahun. Hitung ansuran bulanan.` }),
-    ({ H, d, r, t }) => ({ q: `Sebuah kereta terpakai berharga RM${mpN(H)} dibeli dengan wang pendahuluan ${d}%. Baki dibiayai dengan pinjaman ${mpPc(r)} setahun selama ${t} tahun. Berapakah bayaran bulanannya?` }),
-    ({ H, d, r, t }) => ({ q: `Seorang guru membeli kereta RM${mpN(H)}. Wang pendahuluan ialah ${d}% daripada harga kereta. Kadar faedah pinjaman ${mpPc(r)} setahun untuk ${t} tahun. Cari (a) jumlah pinjaman, (b) ansuran bulanan.` })
-  ],
-  cariKadar: [
-    ({ P, t, m }) => ({ q: `Pinjaman RM${mpN(P)} dibayar balik dengan ansuran ${mpRMf(m)} sebulan selama ${t} tahun. Hitung kadar faedah setahun.` }),
-    ({ P, t, m }) => ({ q: `${vnama()} meminjam RM${mpN(P)} dan membayar ${mpRMf(m)} sebulan selama ${t} tahun. Berapakah kadar faedah setahun bagi pinjaman itu?` }),
-    ({ P, t, m }) => ({ q: `Sebuah syarikat kewangan menawarkan pinjaman RM${mpN(P)} dengan ansuran ${mpRMf(m)} sebulan selama ${12 * t} bulan. Cari kadar faedah setahun.` })
-  ],
-  k32: [
-    ({ kk }) => ({ q: `Baki tertunggak kad kredit ${kk.N} pada bulan Mac ialah RM${mpN(kk.B)}. Dia membuat bayaran minimum sebelum tarikh akhir dan tidak berbelanja lagi. Pada bulan April, dia tidak membuat sebarang bayaran sebelum tarikh akhir. Caj kewangan ialah 18% setahun. Hitung (a) bayaran minimum bulan Mac, (b) baki bulan April, (c) baki bulan Mei.`, ans: `(a) ${mpRMf(kk.m)} (b) ${mpRM(kk.B2, true)} (c) ${mpRM(kk.B3, true)}`, work: [`(a) 5% × ${mpN(kk.B)} = ${mpRMf(kk.B * 0.05)} → bayaran minimum = ${mpRMf(kk.m)}`, `(b) Caj kewangan = (${mpN(kk.B)} − ${mpN(kk.m)}) × 1.5% = ${mpRM(kk.f1, true)}; baki April = ${mpRM(kk.B2, true)}`, `(c) Caj lewat = 1% × ${mpN(kk.B2, true)} → ${mpRM(kk.late, true)}; caj kewangan = ${mpN(kk.B2, true)} × 1.5% = ${mpRM(kk.f2, true)}`, `Baki Mei = ${mpN(kk.B2, true)} + ${mpN(kk.late, true)} + ${mpN(kk.f2, true)} = ${mpRM(kk.B3, true)}`] }),
-    ({ dt }) => ({ q: `${dt.N} ingin meminjam RM${mpN(dt.P)}. ${dt.A} menawarkan kadar ${mpPc(dt.r1)} setahun selama ${dt.t1} tahun, manakala ${dt.Bn} menawarkan kadar ${mpPc(dt.r2)} setahun selama ${dt.t2} tahun. (a) Hitung ansuran bulanan bagi setiap tawaran. (b) Tawaran manakah mempunyai jumlah faedah lebih rendah? Berapakah bezanya?`, ans: `(a) ${dt.A}: ${mpRMf(dt.m1)}; ${dt.Bn}: ${mpRMf(dt.m2)} (b) ${dt.low}, beza ${mpRMf(Math.abs(dt.I1 - dt.I2))}`, work: [`${dt.A}: faedah = ${mpN(dt.P)} × ${mpD(dt.r1 / 100)} × ${dt.t1} = ${mpRMf(dt.I1)}; ansuran = ${mpN(dt.P + dt.I1)} ÷ ${12 * dt.t1} = ${mpRMf(dt.m1)}`, `${dt.Bn}: faedah = ${mpN(dt.P)} × ${mpD(dt.r2 / 100)} × ${dt.t2} = ${mpRMf(dt.I2)}; ansuran = ${mpN(dt.P + dt.I2)} ÷ ${12 * dt.t2} = ${mpRMf(dt.m2)}`, `Beza faedah = ${mpRMf(Math.abs(dt.I1 - dt.I2))}, maka ${dt.low} lebih rendah.`] }),
-    ({ bj }) => ({ q: `${bj.N} ingin membeli kereta berharga RM${mpN(bj.H)} dengan wang pendahuluan ${bj.d}%. Kadar faedah pinjaman ialah ${mpPc(bj.r)} setahun. Dia hanya mampu membayar ansuran tidak melebihi RM${mpN(bj.max)} sebulan. Cari tempoh pinjaman paling singkat (dalam tahun penuh) yang sesuai.`, ans: `${bj.t} tahun (ansuran ${mpRMf(bj.m)})`, work: [`Pinjaman = ${mpN(bj.H)} − ${bj.d}% × ${mpN(bj.H)} = ${mpRM(bj.P)}`].concat(bj.rows.map(([t, m]) => `${t} tahun: (${mpN(bj.P)} + ${mpN(bj.P)} × ${mpD(bj.r / 100)} × ${t}) ÷ ${12 * t} = ${mpRMf(m)}`), [`Tempoh ${bj.t} tahun ialah yang paling singkat dengan ansuran ≤ RM${mpN(bj.max)}.`]) }),
-    ({ ch }) => ({ q: `${ch.N} membayar ansuran ${mpRMf(ch.m)} sebulan selama ${ch.t} tahun bagi pinjaman kereta pada kadar faedah ${mpPc(ch.r)} setahun. Dia telah membayar wang pendahuluan ${ch.d}%. Cari (a) jumlah pinjaman, (b) harga kereta itu.`, ans: `(a) ${mpRM(ch.P)} (b) ${mpRM(ch.H)}`, work: [`A = ${mpN(ch.m, !Number.isInteger(ch.m))} × ${12 * ch.t} = ${mpRM(ch.A)}`, `A = P(1 + rt) → P = ${mpN(ch.A)} ÷ (1 + ${mpD(ch.r / 100)} × ${ch.t}) = ${mpRM(ch.P)}`, `Pinjaman = ${100 - ch.d}% daripada harga → harga = ${mpN(ch.P)} ÷ ${mpD((100 - ch.d) / 100)} = ${mpRM(ch.H)}`] })
-  ]
-};
-
-/* =================== pembina soalan (r = mpRG atau mpRW) =================== */
+/* =================== 3.1 · mudah =================== */
 const MP = {};
-const mpPRT = (r, Ps, rs, ts) => [r.p(Ps), r.p(rs), r.p(ts)];
-/* ---------- 3.1 ---------- */
-MP.faedahMudah = r => {
-  const [P, rr, t] = mpPRT(r, [1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000], [2, 2.5, 3, 3.5, 4, 4.5, 5, 6], [2, 3, 4, 5, 6, 8, 10]);
-  const I = mpSimple(P, rr, t), ans = mpRMf(I);
-  return GEN_LQ('faedahMudah', { P, r: rr, t, B: r.p(MPBANK), ans, work: ['I = Prt', `= ${mpN(P)} × ${mpD(rr / 100)} × ${t}`, `= ${ans}`] });
+const MPSIT = [
+  ['Akaun simpanan', ['Encik Idris menyimpan RM400 di bank dan boleh mengeluarkannya pada bila-bila masa dengan kad debit.', 'Hui Ling memasukkan RM50 setiap bulan ke dalam akaun bank dan mengeluarkan wang melalui mesin ATM apabila perlu.']],
+  ['Akaun simpanan tetap', ['Puan Suhaila menyimpan RM15 000 di bank selama 12 bulan dan tidak mengeluarkan wang itu sehingga tempoh matang.', 'Encik Gopal menerima sijil simpanan selepas menyimpan RM10 000 di bank untuk tempoh 9 bulan.']],
+  ['Akaun semasa', ['Cik Wong, seorang peniaga, membayar pembekalnya dengan menggunakan cek.', 'Syarikat Encik Azhar menggunakan cek dan kemudahan overdraf untuk urusan perniagaan.']],
+  ['Saham', ['Encik Danial membeli 3 000 unit saham sebuah syarikat di Bursa Malaysia.', 'Puan Letchumi menjadi salah seorang pemilik sebuah syarikat awam dengan membeli saham syarikat itu.']],
+  ['Amanah saham', ['Cik Aida membeli 2 000 unit dana yang diuruskan oleh pengurus profesional sebuah syarikat unit amanah.', 'Encik Chua menyerahkan wangnya kepada sebuah syarikat unit amanah untuk dilaburkan dalam pelbagai syarikat.']],
+  ['Hartanah', ['Puan Noraini membeli sebuah rumah kedai dan menyewakannya kepada orang lain.', 'Encik Bala membeli sebidang tanah kerana harga tanah di kawasan itu dijangka meningkat.']]
+];
+MP.jenis = r => { const s = mpPilih(r, MPSIT, 3), v = s.map(x => r.p(x[1])); return mpQ(mpJ('Nyatakan jenis simpanan atau pelaburan bagi setiap situasi yang berikut.', ...v), mpA(...s.map(x => x[0])), ['Kenal pasti ciri simpanan atau pelaburan dalam setiap situasi.', ...s.map((x, i) => `(${'abc'[i]}) ${{ 'Akaun simpanan': 'Wang boleh dikeluarkan pada bila-bila masa', 'Akaun simpanan tetap': 'Wang disimpan untuk satu tempoh tertentu sehingga matang', 'Akaun semasa': 'Bayaran dibuat dengan menggunakan cek', 'Saham': 'Pembeli saham ialah pemilik syarikat', 'Amanah saham': 'Wang pelabur diuruskan oleh pengurus profesional', 'Hartanah': 'Rumah, kedai dan tanah ialah aset tidak alih' }[x[0]]}: ${x[0].toLowerCase()}`)]); };
+const MPISI1 = [
+  ['Pemegang akaun ______ boleh membuat pembayaran kepada pihak lain melalui cek.', 'semasa', 'Akaun semasa menyediakan buku cek kepada pemegangnya.'],
+  ['Kadar faedah bagi akaun simpanan tetap biasanya lebih ______ daripada kadar faedah bagi akaun simpanan.', 'tinggi', 'Wang dalam akaun simpanan tetap disimpan sehingga tempoh matang.'],
+  ['Pemegang saham menerima pulangan dalam bentuk ______ dan keuntungan modal.', 'dividen', 'Dividen ialah sebahagian daripada keuntungan syarikat yang dibayar kepada pemegang saham.'],
+  ['Pelaburan hartanah memberikan pulangan dalam bentuk ______ dan keuntungan modal.', 'sewa', 'Pemilik hartanah menerima sewa apabila hartanah itu disewakan.'],
+  ['Faedah ______ dihitung berdasarkan prinsipal asal dan juga faedah yang telah terkumpul.', 'kompaun', 'Faedah mudah pula dihitung berdasarkan prinsipal asal sahaja.'],
+  ['Hibah ialah hadiah yang diberikan oleh bank ______ kepada penyimpan.', 'Islam', 'Kadar hibah tidak ditetapkan pada awal tempoh simpanan.'],
+  ['Aspek ______ berkaitan dengan seberapa segera sesuatu simpanan atau pelaburan boleh ditunaikan.', 'kecairan', 'Akaun simpanan mempunyai tahap kecairan yang tinggi.'],
+  ['Melabur dengan amaun yang tetap pada setiap bulan tanpa mengambil kira harga saham dinamakan strategi ______.', 'pemurataan', 'Strategi pemurataan membantu pelabur mengurangkan kos purata seunit saham.']
+];
+MP.isi1 = r => { const [s, a, w] = r.p(MPISI1); return mpQ(`Isi tempat kosong dengan jawapan yang betul.<br>${s}`, a, [w, s.replace('______', `<b>${a}</b>`)]); };
+const MPCIRI = [['Simpanan tetap', 'Bebas risiko', 'Rendah', 'Tinggi'], ['Saham syarikat', 'Tinggi', 'Tinggi', 'Sederhana'], ['Hartanah', 'Rendah', 'Tinggi', 'Rendah'], ['Unit amanah', 'Rendah', 'Sederhana', 'Tinggi']];
+MP.ciri = r => {
+  const b = mpPilih(r, MPCIRI, 3), k = b.map(() => r.i(1, 3)), h = ['p', 'q', 's'], H = ['Jenis', 'Risiko', 'Pulangan', 'Kecairan'];
+  return mpQ('Jadual menunjukkan tahap risiko, tahap pulangan dan tahap kecairan bagi tiga jenis simpanan dan pelaburan. Nyatakan <i>p</i>, <i>q</i> dan <i>s</i>.', b.map((x, i) => `<i>${h[i]}</i>: ${x[k[i]]}`).join('<br>'), b.map(x => `${x[0]}: ${x[1] === 'Bebas risiko' ? 'bebas risiko' : 'risiko ' + x[1].toLowerCase()}, pulangan ${x[2].toLowerCase()}, kecairan ${x[3].toLowerCase()}`),
+    mpTbl(H, b.map((x, i) => x.map((c, j) => j === k[i] ? `<i>${h[i]}</i>` : c))));
 };
-MP.nilaiMatang = r => {
-  const [P, rr, t] = mpPRT(r, [1000, 2000, 2500, 3000, 4000, 5000, 6000, 7500, 8000, 10000, 12000, 16000], [2, 3, 3.5, 4, 4.5, 5, 5.5, 6], [2, 3, 4, 5, 6]);
-  const I = mpSimple(P, rr, t), ans = mpRMf(P + I);
-  return GEN_LQ('nilaiMatang', { P, r: rr, t, I, B: r.p(MPBANK), ans, work: [`I = ${mpN(P)} × ${mpD(rr / 100)} × ${t} = ${mpRMf(I)}`, `MV = P + I = ${mpN(P)} + ${mpN(I)}`, `= ${ans}`] },
-    { fig: mpFigBar([['Prinsipal', P, 'tr', mpRM(P)], ['Faedah', I, 'gr', '?'], ['Nilai matang', P + I, 'am', '?']], `${mpPc(rr)} setahun, ${t} tahun`) });
-};
-MP.tempohBulan = r => {
-  let P, rr, m, I; do { P = r.p([1200, 2000, 2400, 3000, 3600, 4000, 4800, 6000, 8000, 9000, 10000, 12000]); rr = r.p([2, 2.5, 3, 3.5, 4, 4.5, 5, 6]); m = r.p([3, 4, 6, 8, 9, 15, 18, 30]); I = P * rr / 100 * m / 12; } while (Math.abs(I * 100 - Math.round(I * 100)) > 1e-6);
-  const ans = mpRMf(I);
-  return GEN_LQ('tempohBulan', { P, r: rr, m, ans, work: [`t = ${m} bulan = ${m}/12 tahun`, `I = ${mpN(P)} × ${mpD(rr / 100)} × ${m}/12`, `= ${ans}`] });
-};
-MP.nKompaun = (r, k) => {
-  const [n, kl] = k == null ? r.p(MPKOMP) : MPKOMP[k % 4], rr = r.p([3, 4, 5, 6, 8, 12]), t = r.p([2, 3, 4, 5, 6, 10]);
-  return GEN_LQ('nKompaun', { r: rr, kl, t, n, ans: `n = ${n}, nt = ${n * t}`, work: [`Dikompaun ${kl} → ${n} kali setahun, maka n = ${n}.`, `nt = ${n} × ${t} = ${n * t}`, `r/n = ${mpD(rr / 100)} ÷ ${n}${mpRn(rr, n).includes('/') ? '' : ' = ' + mpRn(rr, n)}`] });
-};
-MP.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-function mpKompData(r) {
-  const P = r.p([1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000]), kk = r.p(MPKOMP.slice(0, 3).concat([MPKOMP[0], MPKOMP[1]])), rr = r.p([3, 4, 5, 6, 8]), t = r.p([2, 3, 4, 5]);
-  return { P, r: rr, n: kk[0], kl: kk[1], t, MV: mpComp(P, rr, kk[0], t) };
-}
-MP.kompaun = r => {
-  const d = mpKompData(r), ans = mpRM(d.MV, true);
-  return GEN_LQ('kompaun', Object.assign(d, { B: r.p(MPBANK), ans, work: ['MV = P(1 + r/n)<sup>nt</sup>', `= ${mpN(d.P)}(1 + ${mpD(d.r / 100)}/${d.n})<sup>${d.n} × ${d.t}</sup>`, `= ${mpN(d.P)}(${mpD(1 + d.r / 100 / d.n)})<sup>${d.n * d.t}</sup>`, `= ${ans}`] }));
-};
-MP.faedahKompaun = r => {
-  const d = mpKompData(r), I = mpR2(d.MV - d.P), ans = mpRM(I, true);
-  return GEN_LQ('faedahKompaun', Object.assign(d, { ans, work: [`MV = ${mpN(d.P)}(1 + ${mpD(d.r / 100)}/${d.n})<sup>${d.n * d.t}</sup> = ${mpRM(d.MV, true)}`, `Faedah kompaun = MV − P = ${mpN(d.MV, true)} − ${mpN(d.P)}`, `= ${ans}`] }));
-};
-function mpRoiData(r) {
-  let u, b, d, j, roi, k = 0;
-  do { u = r.p([500, 1000, 1500, 2000, 2500, 3000, 4000, 5000]); b = r.i(16, 100) * 5; d = r.i(2, 20); j = b + r.i(-6, 16) * 5; roi = (d + j - b) * 100 / b; k++; }
-  while ((j <= 0 || roi <= 0 || Math.abs(roi * 100 - Math.round(roi * 100)) > 1e-6 || j === b) && k < 400);
-  if (k >= 400) { u = 2000; b = 150; d = 9; j = 180; roi = 26; }
-  const modal = u * b / 100, dv = u * d / 100, um = u * (j - b) / 100;
-  return { u, b, d, j, roi: mpR2(roi), modal, dv, um, tot: dv + um };
-}
-MP.roi = r => {
-  const D_ = mpRoiData(r), Sy = r.p(MPSAHAM);
-  const fig = mpFigJadual(['Perkara', 'Nilai seunit'], [['Harga beli', mpSen(D_.b)], ['Dividen', mpSen(D_.d)], ['Harga jual', mpSen(D_.j)]], 'am');
-  const rsign = D_.um < 0 ? `kerugian modal = ${mpN(D_.u)} × (${mpN(D_.j / 100, true)} − ${mpN(D_.b / 100, true)}) = ${mpRMf(D_.um)}` : `keuntungan modal = ${mpN(D_.u)} × (${mpN(D_.j / 100, true)} − ${mpN(D_.b / 100, true)}) = ${mpRMf(D_.um)}`;
-  return GEN_LQ('roi', Object.assign({ Sy, ans: `${mpD(D_.roi)}%`, work: [`Modal = ${mpN(D_.u)} × RM${mpN(D_.b / 100, true)} = ${mpRMf(D_.modal)}`, `Dividen = ${mpN(D_.u)} × RM${mpN(D_.d / 100, true)} = ${mpRMf(D_.dv)}; ${rsign}`, `Jumlah pulangan = ${mpRMf(D_.tot)}`, `ROI = ${mpN(D_.tot)} ÷ ${mpN(D_.modal)} × 100% = ${mpD(D_.roi)}%`] }, D_), { fig });
-};
-function mpPksData(r) {
-  const [a, p] = r.p(MPPKS), u = p.map(c => a * 100 / c), su = u[0] + u[1] + u[2];
-  return { a, p, u, su, avg: 3 * a * 100 / su, mean: mpR2((p[0] + p[1] + p[2]) / 3), lump: 3 * a * 100 / p[0] };
-}
-MP.purataKos = r => {
-  const d = mpPksData(r), ans = mpRM(d.avg / 100, true);
-  const fig = mpFigJadual(['Bulan', 'Pelaburan', 'Harga seunit'], ['Januari', 'Februari', 'Mac'].map((b, i) => [b, mpRM(d.a), mpRM(d.p[i] / 100, true)]), 'pu');
-  const figAns = mpFigJadual(['Bulan', 'Pelaburan', 'Unit'], ['Januari', 'Februari', 'Mac'].map((b, i) => [b, mpRM(d.a), mpN(d.u[i])]).concat([['Jumlah', mpRM(3 * d.a), mpN(d.su)]]), 'pu');
-  return GEN_LQ('purataKos', Object.assign(d, { Dn: r.p(MPDANA), ans: `${ans} (jumlah unit ${mpN(d.su)})`, work: [`Unit = ${d.u.map((x, i) => `${mpN(d.a)} ÷ ${mpN(d.p[i] / 100, true)}`).join(', ')} = ${d.u.map(x => mpN(x)).join(', ')}`, `Jumlah unit = ${mpN(d.su)}; jumlah pelaburan = ${mpRM(3 * d.a)}`, `Purata kos seunit = ${mpN(3 * d.a)} ÷ ${mpN(d.su)} = ${ans}`] }), { fig, figAns });
-};
-MP.cariPrt = (r, find) => {
-  find = find || r.p(['t', 'r', 'P']);
-  const P = r.p([1000, 2000, 2500, 4000, 5000, 6000, 8000, 10000, 12000]), rr = r.p([2, 2.5, 3, 4, 5, 6]), t = r.p([2, 3, 4, 5, 6, 8]), I = mpSimple(P, rr, t);
-  const ans = find === 't' ? `${t} tahun` : find === 'r' ? `${mpD(rr)}% setahun` : mpRM(P);
-  const work = find === 't' ? ['I = Prt → t = I ÷ (P × r)', `t = ${mpN(I)} ÷ (${mpN(P)} × ${mpD(rr / 100)})`, `= ${t} tahun`]
-    : find === 'r' ? ['I = Prt → r = I ÷ (P × t)', `r = ${mpN(I)} ÷ (${mpN(P)} × ${t}) = ${mpD(rr / 100)}`, `= ${mpD(rr)}% setahun`]
-    : ['I = Prt → P = I ÷ (r × t)', `P = ${mpN(I)} ÷ (${mpD(rr / 100)} × ${t})`, `= ${mpRM(P)}`];
-  return GEN_LQ('cariPrt', { P, r: rr, t, I, find, ans, work });
-};
-MP.k31 = r => {
-  const N = vnama();
-  // (1) mudah vs kompaun
-  let bk; do {
-    const P = r.p([5000, 8000, 10000, 12000, 20000]), t = r.p([3, 4, 5]), r1 = r.p([3.5, 4, 4.5, 5]), r2 = r1 - r.p([0, 0.5]), kk = r.p(MPKOMP.slice(1, 4)), [A, Bn] = gdShufMP(r, MPBANK).slice(0, 2);
-    const m1 = mpR2(P + mpSimple(P, r1, t)), m2 = mpComp(P, r2, kk[0], t);
-    bk = { N, P, t, r1, r2, n: kk[0], kl: kk[1], A, Bn, m1, m2, best: m2 > m1 ? Bn : A };
-  } while (Math.abs(bk.m2 - bk.m1) < 1);
-  // (2) hartanah
-  let hr; do { const H = r.p([200, 250, 300, 350, 400, 450, 500]) * 1000, sw = r.p([800, 1000, 1200, 1500, 1800]), y = r.p([2, 3, 4, 5]), J = H + r.p([10, 20, 25, 30, 40, 50]) * 1000, kos = r.p([3, 4, 5, 6, 8, 10]) * 1000, ret = sw * 12 * y + J - H - kos; hr = { N, H, sw, y, J, kos, ret, roi: mpR2(ret * 100 / H) }; } while (Math.abs(hr.roi * 100 - Math.round(hr.roi * 100)) > 1e-6 || hr.ret <= 0 || (hr.ret * 10000) % hr.H);
-  // (3) purata kos vs sekali gus
-  const pd = mpPksData(r), pk = Object.assign({ N, Dn: r.p(MPDANA) }, pd);
-  // (4) sasaran simpanan
-  const P4 = r.p([1000, 2000, 5000, 10000]), r4 = r.p([4, 5, 6, 8]), t4 = r.p([3, 4, 5]), lo = P4 * Math.pow(1 + r4 / 100, t4 - 1), hi = P4 * Math.pow(1 + r4 / 100, t4);
-  const X = Math.ceil((lo + (hi - lo) * 0.4) / 100) * 100, tt = (() => { let k = 0; while (mpComp(P4, r4, 1, k) <= X) k++; return k; })();
-  const rows = []; for (let k = 1; k <= tt; k++) rows.push([k, mpComp(P4, r4, 1, k)]);
-  const sg = { N, P: P4, r: r4, X, t: tt, rows };
-  const v = vq('k31', { bk, hr, pk, sg });
-  return { q: v.q, ans: v.ans, work: v.work };
-};
-function gdShufMP(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-/* ---------- 3.2 ---------- */
-MP.bayarMin = (r, k) => {
-  const low = k == null ? r.f() < .4 : k % 3 === 2, B = low ? r.i(8, 19) * 50 : r.i(11, 120) * 50, m = mpMin(B), ans = mpRMf(m);
-  const fig = mpFigKad('PENYATA KAD KREDIT', [['Baki tertunggak', mpRM(B, true)], ['Tarikh akhir bayaran', `${r.i(10, 28)} ${r.p(['Januari', 'Mac', 'Mei', 'Julai', 'Oktober'])}`, 'mu'], ['Bayaran minimum', '?', 'pa']]);
-  return GEN_LQ('bayarMin', { B, ans, work: [`5% × ${mpN(B)} = ${mpRMf(B * 0.05)}`, `Bandingkan dengan RM50: ${mpRMf(B * 0.05)} ${B * 0.05 >= 50 ? '≥' : '<'} RM50`, `Bayaran minimum = ${ans}`] }, { fig });
-};
-MP.cajLewat = (r, k) => {
-  const z = k == null ? r.i(0, 2) : k % 3, B = z === 0 ? r.i(3, 9) * 100 : z === 1 ? r.i(11, 98) * 100 + r.p([0, 50]) : r.i(105, 300) * 100, c = mpLate(B), ans = mpRMf(c);
-  const fig = mpFigKad('PENYATA KAD KREDIT', [['Baki tertunggak', mpRM(B, true)], ['Bayaran diterima', 'RM0.00', 'rd'], ['Caj lewat bayaran', '?', 'pa']]);
-  return GEN_LQ('cajLewat', { B, ans, work: [`1% × ${mpN(B)} = ${mpRMf(B * 0.01)}`, B * 0.01 < 10 ? 'Kurang daripada minimum RM10, maka caj lewat = RM10.' : B * 0.01 > 100 ? 'Melebihi maksimum RM100, maka caj lewat = RM100.' : 'Nilai ini antara RM10 dan RM100.', `Caj lewat bayaran = ${ans}`] }, { fig });
-};
-function mpLoanData(r, clean) {
-  let P, rr, t, I, A, m, k = 0;
-  do { P = r.p([3000, 5000, 6000, 8000, 10000, 12000, 15000, 18000, 20000, 24000, 30000, 36000, 40000, 50000]); rr = r.p([3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]); t = r.p([2, 3, 4, 5, 6, 7]); I = mpSimple(P, rr, t); A = P + I; m = A / (12 * t); k++; }
-  while (clean && Math.abs(m * 100 - Math.round(m * 100)) > 1e-6 && k < 300);
-  return { P, r: rr, t, I, A: mpR2(A), m: mpR2(m) };
-}
-MP.faedahPinjam = r => { const d = mpLoanData(r), ans = mpRMf(d.I); return GEN_LQ('faedahPinjam', Object.assign(d, { B: r.p(MPBANK), ans, work: ['Faedah = Prt', `= ${mpN(d.P)} × ${mpD(d.r / 100)} × ${d.t}`, `= ${ans}`] })); };
-MP.jumlahBayar = r => { const d = mpLoanData(r), ans = mpRMf(d.A); return GEN_LQ('jumlahBayar', Object.assign(d, { B: r.p(MPBANK), ans, work: [`Faedah = ${mpN(d.P)} × ${mpD(d.r / 100)} × ${d.t} = ${mpRMf(d.I)}`, `A = P + Prt = ${mpN(d.P)} + ${mpN(d.I)}`, `= ${ans}`] })); };
-MP.ansuran = r => {
-  const d = mpLoanData(r, true), ans = mpRMf(d.m);
-  return GEN_LQ('ansuran', Object.assign(d, { B: r.p(MPBANK), ans, work: [`Faedah = ${mpN(d.P)} × ${mpD(d.r / 100)} × ${d.t} = ${mpRMf(d.I)}`, `A = ${mpN(d.P)} + ${mpN(d.I)} = ${mpRMf(d.A)}`, `Ansuran = ${mpN(d.A)} ÷ ${12 * d.t} = ${ans}`] }));
-};
-MP.cajKewangan = r => {
-  const B = r.i(10, 80) * 100, rr = r.p([15, 18]), pay = Math.max(mpMin(B), r.p([1, 2, 3, 4, 5]) * 100), sisa = B - pay, f = mpFC(sisa, rr), nb = mpR2(sisa + f);
-  const fig = mpFigKad('PENYATA KAD KREDIT', [['Baki tertunggak', mpRM(B, true)], ['Bayaran (sebelum tarikh akhir)', mpRM(pay, true), 'gr'], ['Caj kewangan setahun', mpPc(rr), 'rd']]);
-  return GEN_LQ('cajKewangan', { B, pay, r: rr, ans: `(a) ${mpRM(f, true)} (b) ${mpRM(nb, true)}`, work: [`Baki tidak dibayar = ${mpN(B)} − ${mpN(pay)} = ${mpRM(sisa)}`, `(a) Caj kewangan = ${mpN(sisa)} × ${mpPc(rr)} ÷ 12 = ${mpRM(f, true)}`, `(b) Baki baharu = ${mpN(sisa)} + ${mpN(f, true)} = ${mpRM(nb, true)}`] }, { fig });
-};
-MP.pinjamKereta = r => {
-  let H, d, rr, t, P, I, m, k = 0;
-  do { H = r.p([20, 24, 30, 36, 40, 45, 48, 50, 54, 60, 72, 80, 90, 96, 100, 120]) * 1000; d = r.p([10, 15, 20]); rr = r.p([2.5, 3, 3.5, 4, 4.5, 5]); t = r.p([3, 4, 5, 6, 7, 9]); P = H * (100 - d) / 100; I = mpSimple(P, rr, t); m = (P + I) / (12 * t); k++; }
-  while ((Math.abs(m * 100 - Math.round(m * 100)) > 1e-6 || H < 5000) && k < 400);
-  const ans = mpRMf(m);
-  return GEN_LQ('pinjamKereta', { H, d, r: rr, t, ans: `Pinjaman ${mpRM(P)}, ansuran ${ans}`, work: [`Pendahuluan = ${d}% × ${mpN(H)} = ${mpRM(H * d / 100)}`, `Pinjaman = ${mpN(H)} − ${mpN(H * d / 100)} = ${mpRM(P)}`, `Faedah = ${mpN(P)} × ${mpD(rr / 100)} × ${t} = ${mpRMf(I)}`, `Ansuran = (${mpN(P)} + ${mpN(I)}) ÷ ${12 * t} = ${ans}`] });
-};
-MP.cariKadar = r => {
-  let d, k = 0; do { d = mpLoanData(r, true); k++; } while (k < 50 && Math.abs(d.m * 100 - Math.round(d.m * 100)) > 1e-6);
-  const A = mpR2(d.m * 12 * d.t);
-  return GEN_LQ('cariKadar', { P: d.P, t: d.t, m: d.m, ans: `${mpD(d.r)}% setahun`, work: [`A = ${mpN(d.m, !Number.isInteger(d.m))} × ${12 * d.t} = ${mpRMf(A)}`, `Faedah = ${mpN(A)} − ${mpN(d.P)} = ${mpRMf(A - d.P)}`, `r = ${mpN(A - d.P)} ÷ (${mpN(d.P)} × ${d.t}) = ${mpD(d.r / 100)} = ${mpD(d.r)}% setahun`] });
-};
-MP.k32 = r => {
-  const N = vnama();
-  // (1) kad kredit dua bulan
-  const B = r.i(15, 80) * 100, m = mpMin(B), f1 = mpFC(B - m, 18), B2 = mpR2(B - m + f1), late = mpLate(B2), f2 = mpFC(B2, 18), kk = { N, B, m, f1, B2, late, f2, B3: mpR2(B2 + late + f2) };
-  // (2) dua tawaran pinjaman
-  let dt, c = 0; do {
-    const P = r.p([10000, 12000, 15000, 18000, 20000, 24000, 30000]), [A, Bn] = gdShufMP(r, MPBANK).slice(0, 2), r1 = r.p([4, 4.5, 5, 5.5, 6]), r2 = r1 - r.p([0.5, 1]), t1 = r.p([2, 3, 4]), t2 = t1 + r.p([1, 2]);
-    const I1 = mpSimple(P, r1, t1), I2 = mpSimple(P, r2, t2); dt = { N, P, A, Bn, r1, r2, t1, t2, I1, I2, m1: mpR2((P + I1) / (12 * t1)), m2: mpR2((P + I2) / (12 * t2)), low: I1 < I2 ? A : Bn }; c++;
-  } while ((dt.I1 === dt.I2 || [dt.m1, dt.m2].some((m, i) => Math.abs(m * 12 * [dt.t1, dt.t2][i] - (dt.P + [dt.I1, dt.I2][i])) > 1e-6)) && c < 300);
-  // (3) tempoh paling singkat
-  let bj; c = 0; do {
-    const H = r.p([40, 45, 50, 60, 72, 80, 90]) * 1000, d = r.p([10, 20]), rr = r.p([3, 3.5, 4]), P = H * (100 - d) / 100, tt = r.i(4, 7);
-    const mm = t => mpR2((P + P * rr / 100 * t) / (12 * t)), max = Math.ceil(mm(tt) / 50) * 50;
-    let t = 1; while (t < 9 && mm(t) > max) t++;
-    const rows = []; for (let k = Math.max(1, t - 2); k <= t; k++) rows.push([k, mm(k)]);
-    bj = { N, H, d, r: rr, P, max, t, m: mm(t), rows }; c++;
-  } while ((bj.t < 2 || bj.m > bj.max) && c < 100);
-  // (4) cari harga kereta
-  let ch; c = 0; do {
-    const H = r.p([36, 40, 45, 48, 50, 54, 60, 72, 80]) * 1000, d = r.p([10, 20]), rr = r.p([2.5, 3, 4, 5]), t = r.p([4, 5, 6, 8, 9]), P = H * (100 - d) / 100, A = P + P * rr / 100 * t, m = A / (12 * t);
-    ch = { N, H, d, r: rr, t, P, A, m: mpR2(m) }; c++;
-  } while (Math.abs(ch.m * 100 - Math.round(ch.m * 100)) > 1e-6 && c < 300);
-  const v = vq('k32', { kk, dt, bj, ch });
-  return { q: v.q, ans: v.ans, work: v.work };
-};
+MP.mudah = r => { const N = r.p(MPNM), P = r.p([2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 12000, 15000]), k = r.p([2, 2.5, 3, 3.5, 4]), t = r.p([2, 3, 4, 5]), I = mpI(P, k, t); return mpQ(`${N} menyimpan sebanyak ${mpRM(P)} di bank dengan kadar faedah mudah ${mpD(k)}% setahun. Hitung jumlah faedah yang diperoleh selepas ${t} tahun.`, mpRM(I), [`${MPP} = ${mpG(P)}, ${MPR} = ${fr(mpD(k), 100)}, ${MPT} = ${t}`, `${MPI} = <i>Prt</i>`, `= ${mpIt(P, k, t)}`, `= ${mpRM(I)}`]); };
+MP.bulan = r => { let P, k, b; do { P = r.p([3000, 4000, 5000, 6000, 8000, 10000, 12000, 16000, 20000]); k = r.p([2.4, 2.5, 3, 3.2, 3.5, 3.6, 4]); b = r.p([3, 4, 6, 8, 9]); } while (!mpSen(P * k * b / 1200)); const I = P * k * b / 1200; return mpQ(`${r.p(MPNM)} menyimpan sebanyak ${mpRM(P)} dalam akaun simpanan tetap dengan kadar faedah ${mpD(k)}% setahun. Hitung jumlah faedah yang diperoleh selepas ${b} bulan.`, mpRM(I), [`${b} bulan = ${fr(b, 12)} tahun`, `${MPI} = <i>Prt</i>`, `= ${mpRM(P)} × ${fr(mpD(k), 100)} × ${fr(b, 12)}`, `= ${mpRM(I)}`]); };
+MP.jumlah = r => { const P = r.p([1500, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000]), k = r.p([2, 2.5, 3, 3.5, 4]), t = r.p([2, 3, 4, 5, 6]), I = mpI(P, k, t), N = r.p(MPNM); return mpQ(`${N} menyimpan sebanyak ${mpRM(P)} di sebuah bank yang memberikan faedah mudah pada kadar ${mpD(k)}% setahun. Berapakah jumlah simpanan ${N} pada akhir tahun ${MPKE[t]}?`, mpRM(P + I), [`Faedah = ${mpIt(P, k, t)} = ${mpRM(I)}`, `Jumlah simpanan = ${mpRM(P)} + ${mpRM(I)}`, `= ${mpRM(P + I)}`]); };
+const MPKE = { 1: 'pertama', 2: 'kedua', 3: 'ketiga', 4: 'keempat', 5: 'kelima', 6: 'keenam', 7: 'ketujuh', 8: 'kelapan', 10: 'kesepuluh' };
+MP.nilaiN = (r, i) => { const P = r.p([2000, 3000, 5000, 6000, 8000, 10000]), k = r.p([2, 3, 3.5, 4]), [n, kk] = i == null ? r.p(MPKK) : MPKK[(i + 1) % 4], t = r.p([2, 3, 4, 5]); return mpQ(`Sejumlah ${mpRM(P)} disimpan selama ${t} tahun dengan kadar faedah ${mpD(k)}% setahun yang dikompaun ${kk}.<br>Nyatakan nilai ${MPP}, ${MPR}, ${MPNN} dan ${MPT} yang perlu digantikan ke dalam rumus ${MPRUMUS}.`, `${MPP} = ${mpG(P)}, ${MPR} = ${mpD(k / 100)}, ${MPNN} = ${n}, ${MPT} = ${t}`, [`${MPR} = ${fr(mpD(k), 100)} = ${mpD(k / 100)}`, `Faedah dikompaun ${kk}, iaitu ${n} kali dalam setahun. Maka, ${MPNN} = ${n}.`, `<i>MV</i> = ${mpMVt(P, k, n, t)}`]); };
+MP.dividen = r => { const u = r.p([2000, 3000, 4000, 5000, 6000, 8000, 10000]), h = r.p([1, 1, 1.2, 1.5]), d = r.p([4, 4.5, 5, 5.5, 6]), D = u * h * d / 100, N = r.p(MPNM); return mpQ(`${N} melabur dalam amanah saham sebanyak ${mpG(u)} unit yang bernilai ${mpRS(h)} seunit. Pada akhir tahun kewangan, amanah saham itu membayar dividen sebanyak ${mpD(d)}%.<br>Berapakah dividen yang diterima oleh ${N}?`, mpRM(D), [`Nilai pelaburan = ${mpG(u)} × ${mpRS(h)} = ${mpRM(u * h)}`, `Dividen = ${fr(mpD(d), 100)} × ${mpRM(u * h)}`, `= ${mpRM(D)}`]); };
+MP.hibah = r => { const P = r.p([8000, 12000, 15000, 16000, 18000, 24000, 30000]), k = r.p([1.5, 2, 2.5, 3]), H = P * k / 100, N = r.p(['Encik Osman', 'Puan Hidayah', 'Cik Syafiqah', 'Encik Lau', 'Puan Rohani']); return mpQ(`${N} menyimpan ${mpRM(P)} dalam akaun simpanan di sebuah bank Islam mengikut prinsip wadiah. Pada akhir tahun, jumlah simpanannya menjadi ${mpRM(P + H)}.<br>Hitung peratus hibah yang diterima oleh ${N}.`, `${mpD(k)}%`, [`Hibah = ${mpRM(P + H)} − ${mpRM(P)} = ${mpRM(H)}`, `Peratus hibah = ${fr(mpRM(H), mpRM(P))} × 100%`, `= ${mpD(k)}%`]); };
+MP.roiM = (r, i) => { const P = r.p([4000, 5000, 6000, 8000, 10000, 12000, 20000]), k = r.p([4, 4.5, 5, 6, 7.5, 8, 9, 12]), rugi = i == null ? r.i(0, 4) === 0 : i % 3 === 2, J = P * k / 100, N = r.p(MPNM); return rugi
+  ? mpQ(`${N} membeli saham yang bernilai ${mpRM(P)}. Kemudian, semua saham itu dijual dengan harga ${mpRM(P - J)}. ${N} tidak menerima sebarang dividen.<br>Hitung peratus kerugian bagi pelaburan itu.`, `${mpD(k)}%`, [`Kerugian = ${mpRM(P)} − ${mpRM(P - J)} = ${mpRM(J)}`, `Peratus kerugian = ${fr(mpRM(J), mpRM(P))} × 100%`, `= ${mpD(k)}%`])
+  : mpQ(`${N} melabur sebanyak ${mpRM(P)} dalam amanah saham. Selepas setahun, jumlah pulangan yang diterima ialah ${mpRM(J)}.<br>Hitung nilai pulangan pelaburan itu.`, `${mpD(k)}%`, [`Nilai pulangan pelaburan = ${fr('Jumlah pulangan', 'Nilai pelaburan awal')} × 100%`, `= ${fr(mpRM(J), mpRM(P))} × 100%`, `= ${mpD(k)}%`]); };
+MP.kosM = r => { const [T, u] = r.p([[6000, 4000], [9000, 5000], [12000, 8000], [6000, 2500], [14400, 8000], [7200, 4500], [9600, 6000], [10800, 4500], [4800, 6000], [15000, 12000]]), N = r.p(MPNM); return mpQ(`${N} melabur dalam saham sebuah syarikat mengikut strategi pemurataan. Selepas setahun, jumlah pelaburannya ialah ${mpRM(T)} dan bilangan unit saham yang dimiliki ialah ${mpG(u)} unit.<br>Hitung kos purata seunit saham itu.`, mpRS(T / u), [`Kos purata seunit = ${fr('Jumlah pelaburan', 'Bilangan unit saham')}`, `= ${fr(mpRM(T), mpG(u))}`, `= ${mpRS(T / u)}`]); };
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 3.1 · sederhana =================== */
+const mpKom = (r, i) => ({ P: r.p([3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000]), k: r.p([2, 2.5, 3, 3.5, 4]), nk: i == null ? r.p(MPKK) : MPKK[(i + 1) % 4], t: r.p([2, 3, 4, 5]) });
+MP.kompaun = (r, i) => { const { P, k, nk: [n, kk], t } = mpKom(r, i), M = mpMV(P, k, n, t), N = r.p(MPNM); return mpQ(`${N} menyimpan ${mpRM(P)} dalam akaun simpanan dengan kadar faedah ${mpD(k)}% setahun dan dikompaun ${kk}. Berapakah jumlah wang simpanan ${N} pada akhir tahun ${MPKE[t]}? ${MP2}`, mpRS(M), [`${MPP} = ${mpG(P)}, ${MPR} = ${mpD(k / 100)}, ${MPNN} = ${n}, ${MPT} = ${t}`, MPRUMUS, `= ${mpMVt(P, k, n, t)}`, `= ${mpRS(M)}`]); };
+MP.faedahK = (r, i) => { const { P, k, nk: [n, kk], t } = mpKom(r, i), M = mpMV(P, k, n, t); return mpQ(`${r.p(MPNM)} menyimpan sebanyak ${mpRM(P)} dalam akaun simpanan tetap dengan kadar faedah ${mpD(k)}% setahun yang dikompaun ${kk}. Hitung jumlah faedah yang terkumpul selepas ${t} tahun. ${MP2}`, mpRS(M - P), [`<i>MV</i> = ${mpMVt(P, k, n, t)} = ${mpRS(M)}`, `Jumlah faedah = ${mpRS(M)} − ${mpRM(P)}`, `= ${mpRS(M - P)}`]); };
+MP.jadual = (r, i0) => {
+  const [P, k, t] = [mpPilih(r, [3000, 4000, 5000, 6000, 8000, 10000], 3), mpPilih(r, [2, 2.5, 3, 3.5, 4], 3), mpPilih(r, [2, 3, 4, 5, 6], 3)], I = P.map((p, i) => mpI(p, k[i], t[i])), h = ['x', 'y', 'z'].map(c => `<i>${c}</i>`);
+  const POLA = [[3, 1, 2], [0, 2, 1], [3, 0, 2], [0, 1, 3]], isi = i0 == null ? r.p(POLA) : POLA[i0 % 4], B = P.map((p, i) => [mpG(p), mpD(k[i]) + '%', t[i], mpG(I[i])]), J = (i, j) => [mpRM(P[i]), mpD(k[i]) + '%', `${t[i]} tahun`, mpRM(I[i])][j];
+  const W = (i, j) => j === 3 ? `${h[i]} = ${mpIt(P[i], k[i], t[i])} = ${J(i, 3)}` : j === 2 ? `${h[i]} = ${mpG(I[i])} ÷ (${mpG(P[i])} × ${fr(mpD(k[i]), 100)}) = ${J(i, 2)}` : j === 1 ? `${h[i]} = ${fr(mpG(I[i]), `${mpG(P[i])} × ${t[i]}`)} × 100% = ${J(i, 1)}` : `${h[i]} = ${mpG(I[i])} ÷ (${fr(mpD(k[i]), 100)} × ${t[i]}) = ${J(i, 0)}`;
+  return mpQ('Jadual menunjukkan tiga simpanan yang memperoleh faedah mudah. Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>.', isi.map((j, i) => `${h[i]} = ${J(i, j).replace(' tahun', '').replace(/^RM/, '').replace(/%$/, j === 1 ? '%' : '')}`).join('<br>'), [`${MPI} = <i>Prt</i>`, ...isi.map((j, i) => W(i, j))], mpTbl(['Simpanan (RM)', 'Kadar setahun', 'Tempoh (tahun)', 'Faedah (RM)'], B.map((b, i) => b.map((c, j) => j === isi[i] ? h[i] : c))));
+};
+MP.bezaMK = r => { const { P, k, t } = mpKom(r), [n, kk] = r.p(MPKK.slice(0, 3)), I = mpI(P, k, t), M = mpMV(P, k, n, t); return mpQ(mpJ(`${r.p(MPNM)} ingin menyimpan ${mpRM(P)} selama ${t} tahun pada kadar faedah ${mpD(k)}% setahun. Hitung jumlah faedah yang diperoleh jika bank memberikan`, 'faedah mudah,', `faedah yang dikompaun ${kk}.`) + `<span class="qj">Seterusnya, cari beza antara dua jumlah faedah itu.</span>`, `${mpA(mpRM(I), mpRS(M - P))}<br>Beza = ${mpRS(M - P - I)}`, [`(a) ${MPI} = ${mpIt(P, k, t)} = ${mpRM(I)}`, `(b) <i>MV</i> = ${mpMVt(P, k, n, t)} = ${mpRS(M)}`, `Faedah = ${mpRS(M)} − ${mpRM(P)} = ${mpRS(M - P)}`, `Beza = ${mpRS(M - P)} − ${mpRM(I)} = ${mpRS(M - P - I)}`]); };
+MP.kesan = (r, i) => {
+  const j = i == null ? r.i(0, 2) : i % 3, N = r.p(MPNM), P = r.p([6000, 8000, 10000, 12000, 15000, 20000]);
+  if (j === 0) { const k = r.p([3, 3.5, 4]), t = r.p([2, 3, 5]), [a, b] = r.p([[0, 1], [0, 3], [1, 3], [0, 2]]).map(x => MPKK[x]), A = mpMV(P, k, a[0], t), B = mpMV(P, k, b[0], t); return mpQ(mpJ(`${N} menyimpan ${mpRM(P)} selama ${t} tahun dengan kadar faedah ${mpD(k)}% setahun.`, `Hitung nilai matang simpanan itu jika faedah dikompaun<br>(i) ${a[1]}, (ii) ${b[1]}.`, 'Apakah kesan terhadap nilai matang apabila kekerapan pengkompaunan bertambah?'), mpA(`(i) ${mpRS(A)} (ii) ${mpRS(B)}`, 'Nilai matang juga bertambah.'), [`(i) <i>MV</i> = ${mpMVt(P, k, a[0], t)} = ${mpRS(A)}`, `(ii) <i>MV</i> = ${mpMVt(P, k, b[0], t)} = ${mpRS(B)}`, `${mpRS(B)} > ${mpRS(A)}`]); }
+  if (j === 1) { const [a, b] = r.p([[2, 3], [2.5, 3.5], [3, 4], [2, 3.5]]), t = r.p([2, 3, 4]), A = mpI(P, a, t), B = mpI(P, b, t); return mpQ(mpJ(`${N} mempunyai ${mpRM(P)} untuk disimpan selama ${t} tahun. Bank <i>A</i> menawarkan faedah mudah ${mpD(a)}% setahun manakala Bank <i>B</i> menawarkan faedah mudah ${mpD(b)}% setahun.`, 'Hitung jumlah faedah yang diperoleh daripada setiap bank.', 'Apakah kesan kenaikan kadar faedah terhadap jumlah faedah yang diperoleh?'), mpA(`Bank <i>A</i>: ${mpRM(A)}, Bank <i>B</i>: ${mpRM(B)}`, 'Semakin tinggi kadar faedah, semakin tinggi jumlah faedah yang diperoleh.'), [`Bank <i>A</i>: ${mpIt(P, a, t)} = ${mpRM(A)}`, `Bank <i>B</i>: ${mpIt(P, b, t)} = ${mpRM(B)}`, `Beza = ${mpRM(B - A)}`]); }
+  const k = r.p([2.5, 3, 4]), [a, b] = r.p([[2, 4], [3, 5], [2, 5], [3, 6]]), A = P + mpI(P, k, a), B = P + mpI(P, k, b); return mpQ(mpJ(`${N} menyimpan ${mpRM(P)} dengan kadar faedah mudah ${mpD(k)}% setahun.`, `Hitung jumlah simpanan selepas<br>(i) ${a} tahun, (ii) ${b} tahun.`, 'Apakah kesan terhadap jumlah simpanan apabila tempoh simpanan bertambah?'), mpA(`(i) ${mpRM(A)} (ii) ${mpRM(B)}`, 'Jumlah simpanan juga bertambah.'), [`(i) ${mpRM(P)} + ${mpIt(P, k, a)} = ${mpRM(A)}`, `(ii) ${mpRM(P)} + ${mpIt(P, k, b)} = ${mpRM(B)}`, 'Semakin lama tempoh simpanan, semakin tinggi jumlah faedah.']);
+};
+MP.roiSaham = (r, i) => { const Z = [[5000, 1, 5, 1.08], [4000, 1.5, 4, 1.62], [3000, 2, 6, 2.1], [6000, 1.2, 5, 1.35], [2000, 2.5, 4, 2.8], [8000, 1, 4.5, 1.06], [5000, 1.6, 5, 1.72], [2500, 2, 5.5, 1.96]], [u, b, d, j] = i == null ? r.p(Z) : Z[(i * 3 + 1) % Z.length], N = r.p(MPNM), M = u * b, D = mpR2(M * d / 100), K = mpR2(u * (j - b)), T = mpR2(D + K); return mpQ(mpJ(`Pada awal tahun, ${N} melabur dalam amanah saham sebanyak ${mpG(u)} unit yang bernilai ${mpRS(b)} seunit. Pada akhir tahun kewangan, dividen sebanyak ${mpD(d)}% dibayar. Kemudian, beliau menjual semua unit itu dengan harga ${mpRS(j)} seunit.<br>Hitung nilai pulangan pelaburan bagi ${N}.`), mpPc(T / M * 100), [`Modal awal = ${mpG(u)} × ${mpRS(b)} = ${mpRM(M)}`, `Dividen = ${fr(mpD(d), 100)} × ${mpRM(M)} = ${mpRM(D)}`, K > 0 ? `Keuntungan modal = (${mpRS(j)} − ${mpRS(b)}) × ${mpG(u)} = ${mpRM(K)}` : `Kerugian modal = (${mpRS(b)} − ${mpRS(j)}) × ${mpG(u)} = ${mpRM(-K)}`, `Jumlah pulangan = ${mpRM(D)} ${K > 0 ? '+' : '−'} ${mpRM(Math.abs(K))} = ${mpRM(T)}`, mpROI(T, M)]); };
+MP.roiSen = r => { const [u, b, s, j] = r.p([[2000, 1.5, 6, 1.65], [3000, 2, 10, 2.2], [1000, 4, 16, 4.4], [5000, 0.8, 4, 0.9], [4000, 1.25, 5, 1.4], [2000, 3, 12, 3.3], [1000, 5, 25, 5.5], [6000, 0.5, 2, 0.56]]), N = r.p(MPNM), M = u * b, D = u * s / 100, K = mpR2(u * (j - b)), T = mpR2(D + K); return mpQ(mpJ(`${N} membeli ${mpG(u)} unit saham sebuah syarikat pada harga ${mpRS(b)} seunit. Pada akhir tahun, syarikat itu membayar dividen sebanyak ${s} sen seunit. Pada tahun berikutnya, beliau menjual semua saham itu apabila harganya meningkat kepada ${mpRS(j)} seunit.`, 'Hitung jumlah pulangan yang diterima.', 'Hitung nilai pulangan pelaburan.'), mpA(mpRM(T), mpPc(T / M * 100)), [`Dividen = ${mpG(u)} × ${s} sen = ${mpRM(D)}`, `Keuntungan modal = ${mpG(u)} × (${mpRS(j)} − ${mpRS(b)}) = ${mpRM(K)}`, `Jumlah pulangan = ${mpRM(D)} + ${mpRM(K)} = ${mpRM(T)}`, `Nilai pelaburan awal = ${mpG(u)} × ${mpRS(b)} = ${mpRM(M)}`, mpROI(T, M)]); };
+MP.bonus = r => { const [u, d, b] = r.p([[4000, 5, 4], [5000, 4, 5], [6000, 5, 3], [8000, 4.5, 4], [3000, 6, 2], [9000, 4, 3], [10000, 3.5, 5]]), h = r.p([1, 1.5, 2]), N = r.p(MPNM); return mpQ(mpJ(`${N} memiliki ${mpG(u)} unit saham sebuah syarikat yang bernilai ${mpRS(h)} seunit. Syarikat itu mengisytiharkan dividen sebanyak ${mpD(d)}% dan memberikan bonus pada kadar 1 unit saham baharu bagi setiap ${b} unit saham yang dimiliki. Hitung`, `jumlah dividen yang diterima oleh ${N},`, `bilangan unit saham yang dimiliki oleh ${N} selepas menerima bonus.`), mpA(mpRM(u * h * d / 100), `${mpG(u + u / b)} unit`), [`(a) Dividen = ${fr(mpD(d), 100)} × (${mpG(u)} × ${mpRS(h)}) = ${mpRM(u * h * d / 100)}`, `(b) Saham bonus = ${mpG(u)} ÷ ${b} = ${mpG(u / b)} unit`, `Jumlah saham = ${mpG(u)} + ${mpG(u / b)} = ${mpG(u + u / b)} unit`]); };
+const MPBLN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+const MPPKS = [[600, [1.5, 1.2, 1]], [1200, [2, 1.6, 1.5]], [900, [1.8, 1.5, 2]], [1000, [1.25, 1, 0.8]], [1200, [2.4, 2, 2.5]], [1800, [1.2, 1, 1.5]], [600, [0.5, 0.4, 0.6]], [2400, [3, 2.5, 2.4]], [1500, [2.5, 2, 3]], [2000, [1.6, 2, 1.25]]];
+MP.purata = (r, i) => { const [a, p] = i == null ? r.p(MPPKS) : MPPKS[(i * 3 + r.i(0, 2)) % MPPKS.length], u = p.map(x => Math.round(a / x)), U = u.reduce((x, y) => x + y), m = r.i(0, 9), N = r.p(MPNM), B = [0, 1, 2].map(i => MPBLN[m + i]); return mpQ(mpJ(`${N} melabur sebanyak ${mpRM(a)} setiap bulan dalam saham sebuah syarikat mengikut strategi pemurataan. Jadual menunjukkan harga saham itu bagi tiga bulan.`, 'Hitung jumlah unit saham yang dibeli.', `Hitung kos purata seunit saham. ${mpSen(3 * a / U) ? '' : MP2}`), mpA(`${mpG(U)} unit`, mpRS(3 * a / U)), [...B.map((b, i) => `${b}: ${mpG(a)} ÷ ${p[i].toFixed(2)} = ${mpG(u[i])} unit`), `Jumlah unit = ${u.map(mpG).join(' + ')} = ${mpG(U)} unit`, `Kos purata seunit = ${fr(mpRM(3 * a), mpG(U))} = ${mpRS(3 * a / U)}`], mpTbl(['Bulan', ...B], [['Harga seunit (RM)', ...p.map(x => x.toFixed(2))]])); };
+MP.kadar = r => { const K = r.p([[2, 2.25, 2.5, 2.6, 2.75], [2.2, 2.4, 2.6, 2.8, 3], [2.5, 2.75, 3, 3.2, 3.4]]), b = [1, 3, 6, 9, 12]; let P, j; do { P = r.p([6000, 8000, 10000, 12000, 16000, 20000]); j = r.i(1, 3); } while (!mpSen(P * K[j] * b[j] / 1200)); const I = P * K[j] * b[j] / 1200, N = r.p(MPNM); return mpQ(`Jadual menunjukkan kadar faedah simpanan tetap yang ditawarkan oleh sebuah bank. ${N} ingin menyimpan ${mpRM(P)} selama ${b[j]} bulan.<br>Hitung jumlah faedah yang akan diterima oleh ${N}.`, mpRM(I), [`Kadar faedah bagi tempoh ${b[j]} bulan ialah ${mpD(K[j])}% setahun.`, `${MPT} = ${fr(b[j], 12)}`, `${MPI} = ${mpRM(P)} × ${fr(mpD(K[j]), 100)} × ${fr(b[j], 12)}`, `= ${mpRM(I)}`], mpTbl(['Tempoh', 'Kadar faedah setahun (%)'], b.map((x, i) => [`${x} bulan`, K[i].toFixed(2)]))); };
+MP.inap = r => { const [H, s, h, J] = r.p([[250000, 120, 15, 262000], [280000, 150, 14, 290000], [300000, 160, 12, 312000], [320000, 180, 15, 330000], [240000, 110, 18, 250000]]), N = r.p(MPNM), S = s * h, T = S * 12 + J - H; return mpQ(mpJ(`Pada 1 Januari, ${N} membeli sebuah inap desa dengan harga ${mpRM(H)}. Kadar sewanya ialah ${mpRM(s)} sehari. Secara purata, inap desa itu disewa selama ${h} hari dalam sebulan.`, 'Hitung sewa yang diterima dalam sebulan.', `Jika inap desa itu dijual dengan harga ${mpRM(J)} pada akhir tahun, hitung jumlah pulangan pelaburan bagi tahun itu.`), mpA(mpRM(S), mpRM(T)), [`(a) Sewa sebulan = ${mpRM(s)} × ${h} = ${mpRM(S)}`, `(b) Sewa setahun = ${mpRM(S)} × 12 = ${mpRM(S * 12)}`, `Keuntungan modal = ${mpRM(J)} − ${mpRM(H)} = ${mpRM(J - H)}`, `Jumlah pulangan = ${mpRM(S * 12)} + ${mpRM(J - H)} = ${mpRM(T)}`]); };
+const MPBS1 = [
+  ['Wang dalam akaun simpanan tetap boleh dikeluarkan pada bila-bila masa tanpa menjejaskan faedah.', 0, 'Jika wang dikeluarkan sebelum tempoh matang, faedah yang sepatutnya diterima akan dikurangkan atau dibatalkan.'],
+  ['Hartanah mempunyai tahap kecairan yang rendah.', 1, 'Hartanah mengambil masa untuk dijual sebelum dapat ditukar kepada wang tunai.'],
+  ['Pelaburan dalam saham syarikat mempunyai risiko yang lebih tinggi daripada simpanan tetap.', 1, 'Harga saham boleh turun, manakala simpanan tetap di bank adalah bebas risiko.'],
+  ['Faedah mudah pada tahun kedua lebih banyak daripada faedah mudah pada tahun pertama.', 0, 'Faedah mudah dihitung berdasarkan prinsipal asal sahaja, jadi jumlahnya sama pada setiap tahun.'],
+  ['Kadar hibah yang diterima pada tahun ini pasti sama pada tahun hadapan.', 0, 'Kadar hibah tidak tetap. Kadar itu hanya sebagai rujukan.'],
+  ['Apabila harga saham rendah, lebih banyak unit saham dapat dibeli dengan amaun yang sama.', 1, 'Bilangan unit saham = jumlah pelaburan ÷ harga seunit.'],
+  ['Amanah saham sesuai untuk pelabur yang kurang pengetahuan tentang pembelian saham.', 1, 'Wang pelabur diuruskan oleh pengurus profesional yang bertauliah.'],
+  ['Sesuatu pelaburan tetap menguntungkan walaupun jumlah pulangan dan nilai semasanya kurang daripada nilai pelaburan asal.', 0, 'Pelaburan itu tidak menguntungkan kerana pelabur menerima kurang daripada wang yang dilaburkan.']
+];
+const mpBS = L => (r, i) => { const [s, ok, w] = i == null ? r.p(L) : L[(i * 3 + r.i(0, 2)) % L.length]; return mpQ(`Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>${s}`, `${ok ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+MP.bs1 = mpBS(MPBS1);
+const MPSEBAB1 = [
+  ['Mengapakah kebanyakan peniaga membuka akaun semasa?', 'Peniaga dapat membuat pembayaran dalam amaun yang besar melalui cek tanpa membawa wang tunai yang banyak.', ['Akaun semasa membolehkan pembayaran dibuat melalui cek.']],
+  ['Jelaskan hubungan antara risiko dengan pulangan dalam pelaburan.', 'Biasanya, semakin tinggi risiko sesuatu pelaburan, semakin tinggi pulangan yang mungkin diperoleh.', ['Contoh: saham syarikat mempunyai risiko dan pulangan yang tinggi.', 'Simpanan di bank bebas risiko tetapi pulangannya rendah.']],
+  ['Mengapakah simpanan di bank dianggap bebas risiko?', 'Wang simpanan di bank dilindungi dan nilainya tidak berkurang mengikut harga pasaran.', ['Nilai saham boleh turun, tetapi prinsipal simpanan di bank kekal.', 'Simpanan itu dilindungi sehingga had yang ditetapkan oleh undang-undang.']],
+  ['Nyatakan dua faktor yang boleh meningkatkan harga sebuah rumah.', 'Contoh jawapan: lokasi yang strategik dan keadaan ekonomi negara yang baik.', ['Rumah yang berdekatan dengan pusat bandar mendapat permintaan yang tinggi.', 'Permintaan terhadap hartanah meningkat apabila ekonomi berkembang.']],
+  ['Nyatakan dua kelebihan strategi pemurataan kepada seorang pelabur.', 'Contoh jawapan: kos purata seunit saham dapat dikurangkan dan risiko kerugian dapat dikurangkan.', ['Lebih banyak unit dapat dibeli apabila harga saham rendah.', 'Pelabur melabur secara konsisten tanpa dipengaruhi oleh emosi.']],
+  ['Pengurus dana melaburkan wang amanah saham dalam pelbagai syarikat, bukan sebuah syarikat sahaja. Apakah kelebihan cara ini?', 'Risiko dapat dikurangkan kerana kerugian dalam satu syarikat boleh diimbangi oleh keuntungan dalam syarikat lain.', ['Cara ini dinamakan mempelbagaikan portfolio pelaburan.']]
+];
+MP.sebab1 = (r, i) => { const [q, a, w] = i == null ? r.p(MPSEBAB1) : MPSEBAB1[(i * 2 + r.i(0, 1)) % MPSEBAB1.length]; return mpQ(q, a, w); };
+const MPL1 = [
+  r => { const [P, k, b] = r.p([[8000, 3, 6], [6000, 4, 9], [12000, 2.5, 6], [10000, 3, 8]]), s = P * k * b / 100, I = P * k * b / 1200, N = r.p(MPMD); return { q: `${N} menghitung faedah mudah bagi simpanan ${mpRM(P)} pada kadar ${mpD(k)}% setahun selama ${b} bulan seperti yang berikut.<br>${MPI} = ${mpIt(P, k, b)} = ${mpRM(s)}<br>Nyatakan kesilapan ${N}. Seterusnya, cari jawapan yang betul.`, ans: `${N} tidak menukar ${b} bulan kepada tahun.<br>${MPI} = ${mpRM(I)}`, work: [`${MPT} = ${fr(b, 12)} tahun`, `${MPI} = ${mpRM(P)} × ${fr(mpD(k), 100)} × ${fr(b, 12)}`, `= ${mpRM(I)}`] }; },
+  r => { const [P, k, n, t] = r.p([[5000, 4, 4, 2], [8000, 3, 12, 1], [10000, 4, 2, 3], [6000, 3, 4, 2]]), M = mpMV(P, k, n, t), N = r.p(MPMD); return { q: `Sejumlah ${mpRM(P)} disimpan selama ${t} tahun dengan kadar faedah ${k}% setahun dan dikompaun ${MPKP[n]}. ${N} menulis<br><i>MV</i> = ${mpRM(P)}(1 + ${mpD(k / 100)})<sup>(${n})(${t})</sup>.<br>Nyatakan kesilapan ${N}. Seterusnya, hitung nilai matang yang betul. ${MP2}`, ans: `${N} tidak membahagikan kadar faedah dengan ${n}.<br><i>MV</i> = ${mpRS(M)}`, work: [`Faedah dikompaun ${n} kali setahun, maka ${MPNN} = ${n}.`, `<i>MV</i> = ${mpMVt(P, k, n, t)}`, `= ${mpRS(M)}`] }; },
+  r => { const [a, p] = r.p([[600, [1.5, 1.2, 1]], [1200, [2, 1.6, 1.5]], [1500, [2.5, 2, 3]]]), u = p.map(x => Math.round(a / x)), U = u[0] + u[1] + u[2], N = r.p(MPMD); return { q: `Seorang pelabur membeli saham bernilai ${mpRM(a)} setiap bulan selama tiga bulan. Harga seunit saham pada tiga bulan itu ialah ${mpDan(p.map(mpRS))}. ${N} mendapati kos purata seunit saham ialah<br>${fr(p.map(x => x.toFixed(2)).join(' + '), 3)} = ${mpRS((p[0] + p[1] + p[2]) / 3)}.<br>Adakah cara ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. Kos purata seunit ialah jumlah pelaburan dibahagi dengan bilangan unit, iaitu ${mpRS(3 * a / U)}.`, work: [`Bilangan unit = ${u.map(mpG).join(' + ')} = ${mpG(U)}`, `Kos purata seunit = ${fr(mpRM(3 * a), mpG(U))} = ${mpRS(3 * a / U)}${mpSen(3 * a / U) ? '' : ' (betul kepada dua tempat perpuluhan)'}`] }; }
+];
+MP.silap1 = mpDari(MPL1);
+
+/* =================== 3.1 · sukar (setiap situasi ditulis penuh) =================== */
+const MPK1 = [
+  r => { const [P, x, n, t] = r.p([[12000, 3.6, 2, 5], [8000, 4, 4, 3], [15000, 3.5, 2, 4], [20000, 3, 12, 2]]), M = mpMV(P, x, n, t), N = r.p(MPNM); return { q: mpJ(`${N} menyimpan ${mpRM(P)} di sebuah bank. Pada akhir tahun ${MPKE[t]}, jumlah wang yang terkumpul ialah ${mpRS(M)}. Bank itu membayar faedah sebanyak <i>x</i>% setahun yang dikompaun ${MPKP[n]}.<br>Hitung nilai <i>x</i>, betul kepada satu tempat perpuluhan.`), ans: `<i>x</i> = ${x.toFixed(1)}`, work: [`${mpRM(P)}(1 + ${fr('<i>r</i>', n)})<sup>(${n})(${t})</sup> = ${mpRS(M)}`, `(1 + ${fr('<i>r</i>', n)})<sup>${n * t}</sup> = ${fr(mpN(M), mpG(P))}`, `1 + ${fr('<i>r</i>', n)} = ${rt(fr(mpN(M), mpG(P)), n * t)} = ${(1 + x / 100 / n).toFixed(5).replace(/0+$/, '')}`, `<i>r</i> = ${mpD(x / 100 / n)} × ${n} = ${mpD(x / 100)}`, `Maka, <i>x</i> = ${x.toFixed(1)}`] }; },
+  r => { const [P, k, n, t] = r.p([[5000, 2, 4, 5], [9000, 3, 2, 4], [7500, 4, 4, 3], [12000, 3, 12, 2]]), M = mpMV(P, k, n, t), N = r.p(MPNM); return { q: mpJ(`${N} mendepositkan sejumlah wang ke dalam akaun simpanan yang memberikan kadar faedah ${k}% setahun dan dikompaun ${MPKP[n]}. Pada akhir tahun ${MPKE[t]}, jumlah wang yang terkumpul ialah ${mpRS(M)}.<br>Berapakah wang yang didepositkan oleh ${N}? Berikan jawapan betul kepada ringgit yang terdekat.`), ans: mpRM(P), work: [`${mpRS(M)} = ${MPP}(1 + ${fr(mpD(k / 100), n)})<sup>(${n})(${t})</sup>`, `${MPP} = ${mpRS(M)} ÷ (1 + ${fr(mpD(k / 100), n)})<sup>${n * t}</sup>`, `= ${mpRM(P)}`] }; },
+  r => { const [H, J, L, A, S, C] = r.p([[400000, 620000, 280000, 216000, 180000, 29000], [500000, 760000, 350000, 270000, 216000, 32000], [300000, 450000, 210000, 162000, 132000, 22000], [600000, 900000, 420000, 324000, 264000, 38000]]), D = H / 10, K = J - L - D - A - C, N = r.p(MPNM); return { q: mpJ(`Sepuluh tahun yang lalu, ${N} membeli sebuah lot kedai dengan harga ${mpRM(H)}. Beliau membayar wang pendahuluan sebanyak 10% dan membuat pinjaman bank bagi bakinya. Lot kedai itu disewakan. Kini, lot kedai itu dijual dengan harga ${mpRM(J)}. Jadual menunjukkan amaun lain yang terlibat.`, 'Hitung keuntungan modal yang diperoleh.', `Hitung nilai pulangan pelaburan bagi ${N}. ${Number.isInteger((S + K) / H * 10000) ? '' : MP2}`), ans: mpA(mpRM(K), mpPc((S + K) / H * 100)), work: [`Wang pendahuluan = 10% × ${mpRM(H)} = ${mpRM(D)}`, `Keuntungan modal = ${mpRM(J)} − ${mpRM(L)} − ${mpRM(D)} − ${mpRM(A)} − ${mpRM(C)} = ${mpRM(K)}`, `Jumlah pulangan = ${mpRM(S)} + ${mpRM(K)} = ${mpRM(S + K)}`, mpROI(S + K, H)], fig: mpTbl(['Perkara', 'Amaun'], [['Baki pinjaman yang masih terhutang', mpRM(L)], ['Jumlah ansuran yang telah dibayar', mpRM(A)], ['Jumlah sewa yang diterima', mpRM(S)], ['Kos guaman, duti setem dan komisen ejen', mpRM(C)]]) }; },
+  r => { const [H, s, y, C, J, g] = r.p([[250000, 1100, 5, 14000, 285000, 35], [320000, 1400, 5, 18000, 352000, 30], [200000, 1000, 4, 9000, 215000, 30], [300000, 1300, 6, 15600, 330000, 35]]), S = s * 12 * y, T = S + J - H - C, R = mpR2(T / H * 100), N = r.p(MPNM); return { q: mpJ(`${N} membeli sebuah rumah teres secara tunai dengan harga ${mpRM(H)} dan menyewakannya dengan kadar ${mpRM(s)} sebulan. Selepas ${y} tahun, rumah itu dijual dengan harga ${mpRM(J)}. Sepanjang tempoh itu, kos penyelenggaraan dan cukai ialah ${mpRM(C)}. ${N} mengharapkan pulangan sekurang-kurangnya ${g}%.<br>Adakah harapan ${N} tercapai? Tunjukkan pengiraan anda.`), ans: `${R >= g ? 'Ya, harapan itu tercapai' : 'Tidak tercapai'}. Nilai pulangan pelaburan ialah ${mpPc(R)}.`, work: [`Jumlah sewa = ${mpRM(s)} × 12 × ${y} = ${mpRM(S)}`, `Keuntungan modal = ${mpRM(J)} − ${mpRM(H)} − ${mpRM(C)} = ${J - H - C < 0 ? '−' : ''}${mpRM(Math.abs(J - H - C))}`, `Jumlah pulangan = ${mpRM(T)}`, mpROI(T, H), `${mpPc(R)} ${R >= g ? '>' : '<'} ${g}%`] }; },
+  r => { const [a, p] = r.p([[2400, [2, 1.6, 1.5, 1.2, 2.4]], [3600, [1.8, 1.5, 1.6, 2, 1.2]], [1200, [1, 0.8, 0.75, 0.6, 0.96]], [6000, [2, 2.5, 2.4, 3, 2.5]]]), u = p.map(x => Math.round(a / x)), U = u.reduce((x, y) => x + y), T = 5 * a, u1 = T / p[0], k = T / U, B = ['Januari', 'Mac', 'Mei', 'Julai', 'September'], [A, C] = mpPilih(r, MPNM, 2), M = k < p[0] ? C : A; return { q: mpJ(`${A} dan ${C} masing-masing melabur ${mpRM(T)} dalam saham syarikat yang sama. ${A} melabur sekali gus pada bulan Januari. ${C} pula melabur ${mpRM(a)} pada setiap bulan yang ditunjukkan dalam jadual.`, `Hitung bilangan unit saham yang dimiliki oleh setiap pelabur.`, `Pelabur manakah yang memperoleh kos purata seunit yang lebih rendah? Tunjukkan pengiraan anda.`), ans: mpA(`${A}: ${mpG(u1)} unit, ${C}: ${mpG(U)} unit`, `${M}. Kos purata seunit: ${A} ${mpRS(p[0])}, ${C} ${mpRS(k)}`), work: [`${A}: ${mpG(T)} ÷ ${p[0].toFixed(2)} = ${mpG(u1)} unit, kos purata seunit = ${mpRS(p[0])}`, `${C}: ${u.map(mpG).join(' + ')} = ${mpG(U)} unit`, `Kos purata seunit = ${fr(mpRM(T), mpG(U))} = ${mpRS(k)} (betul kepada dua tempat perpuluhan)`, k < p[0] ? 'Harga saham turun selepas bulan Januari, maka strategi pemurataan memberikan lebih banyak unit.' : 'Harga saham naik selepas bulan Januari, maka pembelian sekali gus memberikan lebih banyak unit.'], fig: mpTbl(['Bulan', 'Harga seunit (RM)'], B.map((b, i) => [b, p[i].toFixed(2)])) }; },
+  r => { const [T, H, s, k, d, a, b] = r.p([[240000, 150000, 750, 3, 5, 1, 3.2], [360000, 240000, 1100, 3, 4.5, 0.5, 3], [400000, 280000, 1300, 3.5, 5, 1, 3.4], [200000, 120000, 700, 2.5, 6, 0.8, 3]]), R1 = s * 12 + (T - H) * k / 100, R2 = T * d / 100, R3 = T / 2 * (a + b) / 100, R = [R1, R2, R3].map(x => mpR2(x / T * 100)), N = ['Encik Rahman', 'Puan Lee', 'Encik Maniam'], m = R.indexOf(Math.max(...R)); return { q: mpJ(`Encik Rahman, Puan Lee dan Encik Maniam masing-masing menerima wang persaraan sebanyak ${mpRM(T)}. Jadual menunjukkan cara mereka melabur dalam tahun pertama.`, 'Hitung nilai pulangan pelaburan bagi setiap orang pada tahun itu. Berikan jawapan betul kepada dua tempat perpuluhan jika perlu.', 'Siapakah yang memperoleh nilai pulangan pelaburan yang paling tinggi? Nyatakan tahap risiko pelaburannya.'), ans: mpA(N.map((x, i) => `${x}: ${mpPc(R[i])}`).join(', '), `${N[m]}. ${['Tahap risiko hartanah dan simpanan tetap adalah rendah.', 'Tahap risiko saham adalah tinggi.', 'Simpanan adalah bebas risiko.'][m]}`), work: [`Encik Rahman: sewa = ${mpRM(s)} × 12 = ${mpRM(s * 12)}, faedah = ${fr(mpD(k), 100)} × ${mpRM(T - H)} = ${mpRM((T - H) * k / 100)}`, mpROI(R1, T), `Puan Lee: dividen = ${fr(mpD(d), 100)} × ${mpRM(T)} = ${mpRM(R2)}`, mpROI(R2, T), `Encik Maniam: faedah = ${mpRM(T / 2 * a / 100)} + ${mpRM(T / 2 * b / 100)} = ${mpRM(R3)}`, mpROI(R3, T)], fig: mpTbl(['Pelabur', 'Cara melabur'], [['Encik Rahman', `Membeli pangsapuri berharga ${mpRM(H)} dan menyewakannya ${mpRM(s)} sebulan. Baki wang disimpan dalam simpanan tetap pada kadar faedah ${mpD(k)}% setahun.`], ['Puan Lee', `Membeli saham bernilai ${mpRM(T)}. Syarikat itu membayar dividen sebanyak ${mpD(d)}%.`], ['Encik Maniam', `Menyimpan separuh dalam akaun simpanan pada kadar ${mpD(a)}% setahun dan separuh lagi dalam simpanan tetap pada kadar ${mpD(b)}% setahun.`]]) }; },
+  r => { const [P, k, X] = r.p([[10000, 4, 12000], [20000, 3, 22500], [8000, 3.5, 9500], [15000, 4, 18000]]), a = []; let t = 0, v; do { t++; v = mpMV(P, k, 1, t); a.push([t, v]); } while (v <= X); const N = r.p(MPNM); return { q: mpJ(`${N} menyimpan ${mpRM(P)} dalam akaun simpanan tetap untuk membiayai pendidikan anaknya. Kadar faedah ialah ${mpD(k)}% setahun yang dikompaun setahun sekali. Beliau tidak menambah atau mengeluarkan wang simpanan itu.<br>Selepas berapa tahunkah jumlah simpanan itu akan melebihi ${mpRM(X)} buat kali pertama?`), ans: `${t} tahun`, work: [`Jumlah simpanan selepas ${MPT} tahun = ${mpRM(P)}(1 + ${mpD(k / 100)})<sup><i>t</i></sup>`, ...a.slice(-3).map(([y, w]) => `<i>t</i> = ${y}: ${mpRS(w)}`), `Maka, jumlah simpanan melebihi ${mpRM(X)} selepas ${t} tahun.`] }; },
+  r => { const [P, t, a, b, n] = r.p([[20000, 3, 3.6, 3.5, 4], [15000, 5, 3.8, 3.5, 2], [12000, 4, 3.2, 3, 12], [25000, 2, 3.5, 3.4, 12]]), A = P + mpI(P, a, t), B = mpMV(P, b, n, t), N = r.p(MPNM); return { q: mpJ(`${N} ingin menyimpan ${mpRM(P)} selama ${t} tahun. Bank Cempaka menawarkan faedah mudah pada kadar ${mpD(a)}% setahun. Bank Seroja pula menawarkan kadar faedah ${mpD(b)}% setahun yang dikompaun ${MPKP[n]}.`, 'Hitung jumlah simpanan pada akhir tempoh itu bagi setiap bank.', `Bank yang manakah patut dipilih oleh ${N}? Berikan sebab untuk jawapan anda.`), ans: mpA(`Bank Cempaka: ${mpRM(A)}, Bank Seroja: ${mpRS(B)}`, `${A > B ? 'Bank Cempaka' : 'Bank Seroja'}, kerana jumlah simpanannya lebih tinggi sebanyak ${mpRS(Math.abs(A - B))}.`), work: [`Bank Cempaka: ${mpRM(P)} + ${mpIt(P, a, t)} = ${mpRM(A)}`, `Bank Seroja: ${mpMVt(P, b, n, t)} = ${mpRS(B)}`, `Beza = ${mpRS(Math.abs(A - B))}`] }; },
+  r => { const [P, a, b] = r.p([[10000, 3.2, 3.6], [20000, 3, 3.5], [15000, 2.8, 3.2], [24000, 3, 3.4]]), I = P * a / 200, M = P + I, J = mpR2(M * b / 200), N = r.p(MPNM); return { q: mpJ(`${N} menyimpan ${mpRM(P)} dalam akaun simpanan tetap selama 6 bulan dengan kadar faedah ${mpD(a)}% setahun. Pada tarikh matang, prinsipal bersama-sama faedahnya disimpan semula selama 6 bulan lagi dengan kadar faedah ${mpD(b)}% setahun.`, 'Hitung jumlah simpanan pada akhir 6 bulan yang pertama.', `Hitung jumlah faedah yang diperoleh dalam masa setahun.`), ans: mpA(mpRM(M), mpRM(I + J)), work: [`(a) Faedah = ${mpRM(P)} × ${fr(mpD(a), 100)} × ${fr(6, 12)} = ${mpRM(I)}`, `Jumlah simpanan = ${mpRM(P)} + ${mpRM(I)} = ${mpRM(M)}`, `(b) Faedah bagi 6 bulan yang kedua = ${mpRM(M)} × ${fr(mpD(b), 100)} × ${fr(6, 12)} = ${mpRM(J)}`, `Jumlah faedah = ${mpRM(I)} + ${mpRM(J)} = ${mpRM(I + J)}`] }; },
+  r => { const [T, e, k, t] = r.p([[24000, 6000, 3, 5], [30000, 10000, 3.5, 4], [18000, 5000, 3, 3], [40000, 12000, 3.2, 5]]), N = r.p(MPNM), P = T - e; return { q: mpJ(`${N} mempunyai wang sebanyak ${mpRM(T)}. Beliau mungkin memerlukan ${mpRM(e)} pada bila-bila masa untuk kecemasan. Baki wang itu tidak akan digunakan selama ${t} tahun.`, 'Cadangkan jenis simpanan yang sesuai bagi wang kecemasan dan bagi baki wang itu. Berikan sebab untuk jawapan anda.', `Jika baki wang itu memperoleh faedah mudah pada kadar ${mpD(k)}% setahun, hitung jumlah faedah selepas ${t} tahun.`), ans: mpA('Wang kecemasan: akaun simpanan, kerana wang boleh dikeluarkan pada bila-bila masa. Baki wang: akaun simpanan tetap, kerana kadar faedahnya lebih tinggi.', mpRM(mpI(P, k, t))), work: [`Baki wang = ${mpRM(T)} − ${mpRM(e)} = ${mpRM(P)}`, `Faedah = ${mpIt(P, k, t)}`, `= ${mpRM(mpI(P, k, t))}`] }; },
+  r => { const [T, x, a, b] = r.p([[20000, 8000, 2, 3.5], [30000, 12000, 2.5, 4], [25000, 10000, 2, 3], [18000, 6000, 1.5, 3]]), I = x * a / 100 + (T - x) * b / 100, N = r.p(MPNM); return { q: mpJ(`${N} menyimpan ${mpRM(T)} di dua buah bank. Bank <i>P</i> memberikan faedah mudah ${mpD(a)}% setahun dan Bank <i>Q</i> memberikan faedah mudah ${mpD(b)}% setahun. Selepas setahun, jumlah faedah daripada kedua-dua bank ialah ${mpRM(I)}.<br>Berapakah wang yang disimpan di setiap bank?`), ans: `Bank <i>P</i>: ${mpRM(x)}, Bank <i>Q</i>: ${mpRM(T - x)}`, work: [`Katakan wang yang disimpan di Bank <i>P</i> ialah RM<i>x</i>.`, `${mpD(a / 100)}<i>x</i> + ${mpD(b / 100)}(${mpG(T)} − <i>x</i>) = ${mpN(I)}`, `${mpN(T * b / 100)} − ${mpD((b - a) / 100)}<i>x</i> = ${mpN(I)}`, `<i>x</i> = ${mpN(T * b / 100 - I)} ÷ ${mpD((b - a) / 100)} = ${mpG(x)}`, `Bank <i>Q</i>: ${mpRM(T)} − ${mpRM(x)} = ${mpRM(T - x)}`] }; },
+  r => { const [u, b, d, g] = r.p([[5000, 2, 4, 14], [4000, 1.5, 6, 20], [8000, 1.25, 4, 12], [3000, 4, 5, 15]]), M = u * b, T = M * g / 100, D = M * d / 100, j = b + (T - D) / u, N = r.p(MPNM); return { q: mpJ(`${N} membeli ${mpG(u)} unit saham dengan harga ${mpRS(b)} seunit. Selepas setahun, beliau menerima dividen sebanyak ${d}% daripada nilai pelaburannya. Beliau ingin menjual semua saham itu supaya nilai pulangan pelaburannya ialah ${g}%.<br>Berapakah harga jualan seunit saham itu?`), ans: mpRS(j), work: [`Nilai pelaburan awal = ${mpG(u)} × ${mpRS(b)} = ${mpRM(M)}`, `Jumlah pulangan = ${g}% × ${mpRM(M)} = ${mpRM(T)}`, `Dividen = ${d}% × ${mpRM(M)} = ${mpRM(D)}`, `Keuntungan modal = ${mpRM(T)} − ${mpRM(D)} = ${mpRM(T - D)}`, `Harga jualan seunit = ${mpRS(b)} + ${fr(mpRM(T - D), mpG(u))} = ${mpRS(j)}`] }; },
+  r => { const [u, b, d, n, j] = r.p([[5000, 2, 5, 5, 1.9], [6000, 1.5, 4, 3, 1.25], [4000, 2.5, 4, 4, 2.2], [8000, 1, 5, 4, 0.9]]), M = u * b, D = M * d / 100, V = u + u / n, J = mpR2(V * j), T = mpR2(D + J - M), N = r.p(MPNM); return { q: mpJ(`${N} membeli ${mpG(u)} unit saham dengan harga ${mpRS(b)} seunit. Syarikat itu membayar dividen sebanyak ${d}% dan memberikan bonus 1 unit saham baharu bagi setiap ${n} unit saham yang dimiliki. Selepas menerima saham bonus, beliau menjual semua saham itu dengan harga ${mpRS(j)} seunit.`, 'Hitung jumlah wang yang diterima daripada jualan saham.', `Walaupun harga saham turun, ${N} masih memperoleh keuntungan. Tunjukkan bahawa pernyataan ini benar dengan menghitung nilai pulangan pelaburannya.`), ans: mpA(mpRM(J), `Nilai pulangan pelaburan ialah ${mpPc(T / M * 100)}, maka pelaburan itu menguntungkan.`), work: [`Jumlah saham = ${mpG(u)} + (${mpG(u)} ÷ ${n}) = ${mpG(V)} unit`, `Hasil jualan = ${mpG(V)} × ${mpRS(j)} = ${mpRM(J)}`, `Modal awal = ${mpG(u)} × ${mpRS(b)} = ${mpRM(M)}, dividen = ${mpRM(D)}`, `Jumlah pulangan = ${mpRM(D)} + (${mpRM(J)} − ${mpRM(M)}) = ${mpRM(T)}`, mpROI(T, M)] }; }
+];
+MP.k31a = (r, i) => mpDari(MPK1.slice(0, 5))(r, i);
+MP.k31b = (r, i) => mpDari(MPK1.slice(5, 9))(r, i);
+MP.k31c = (r, i) => mpDari(MPK1.slice(9))(r, i);
+
+/* =================== 3.2 · mudah =================== */
+const MPISI2 = [
+  ['Jumlah wang yang telah dipinjam tetapi belum dilunaskan dinamakan ______.', 'hutang', 'Pinjaman yang belum dibayar balik ialah hutang.'],
+  ['Kemudahan menangguhkan bayaran yang diberikan oleh bank kepada pengguna dinamakan ______.', 'kredit', 'Contoh kredit ialah kad kredit dan pinjaman.'],
+  ['Jumlah wang maksimum yang boleh dibelanjakan dengan sekeping kad kredit dinamakan ______ kredit.', 'had', 'Pemilik kad tidak boleh berbelanja melebihi had kreditnya.'],
+  ['Caj ______ dikenakan ke atas baki kad kredit yang belum dijelaskan selepas tamat tempoh tanpa faedah.', 'kewangan', 'Caj kewangan juga dikenali sebagai faedah.'],
+  ['Bayaran tetap yang dibuat setiap bulan untuk menjelaskan pinjaman dinamakan ______ bulanan.', 'ansuran', 'Ansuran bulanan = jumlah bayaran balik ÷ bilangan bulan'],
+  ['Dalam kaedah faedah ______, faedah dikira berdasarkan jumlah pinjaman asal sepanjang tempoh pinjaman.', 'sama rata', 'Jumlah faedah pada setiap bulan adalah tetap.'],
+  ['Dalam kaedah faedah atas ______, jumlah faedah berkurangan apabila pinjaman dibayar secara ansuran.', 'baki', 'Faedah dikira berdasarkan baki pinjaman pada bulan itu.'],
+  ['Anggaran pendapatan dan perbelanjaan seseorang bagi satu tempoh tertentu dinamakan ______ peribadi.', 'belanjawan', 'Belanjawan peribadi membantu seseorang merancang perbelanjaan.']
+];
+MP.isi2 = r => { const [s, a, w] = r.p(MPISI2); return mpQ(`Isi tempat kosong dengan jawapan yang betul.<br>${s}`, a, [w, s.replace('______', `<b>${a}</b>`)]); };
+const MPKL = [['Pemilik kad menerima rebat tunai', 1], ['Pemilik kad boleh membeli barang secara atas talian', 1], ['Pemilik kad tidak perlu membawa wang tunai yang banyak', 1], ['Pemilik kad dapat mengumpul mata ganjaran', 1], ['Yuran tahunan dikenakan', 0], ['Pemilik kad mungkin berbelanja melebihi kemampuan', 0], ['Caj bayaran lewat dikenakan jika bayaran tidak dibuat', 0], ['Sesetengah kedai tidak menerima kad kredit', 0]];
+MP.lebihKurang = r => { const a = mpPilih(r, MPKL.filter(x => x[1]), 2), b = mpPilih(r, MPKL.filter(x => !x[1]), 2), S = mpPilih(r, a.concat(b), 4); return mpQ(mpJ('Tentukan sama ada setiap yang berikut ialah kelebihan atau kekurangan kad kredit.', ...S.map(x => x[0] + '.')), mpA(...S.map(x => x[1] ? 'Kelebihan' : 'Kekurangan')), ['Kelebihan memudahkan atau menguntungkan pemilik kad.', 'Kekurangan membebankan pemilik kad dengan caj atau hutang.']); };
+MP.layak = r => { const [u, g] = r.p([[23, 1900], [20, 2600], [25, 2100], [22, 1950], [30, 2400], [19, 2200], [24, 2000]]), N = r.p(['Hazim', 'Li Ting', 'Shalini', 'Rosli', 'Brenda']), ok = u >= 21 && g * 12 >= 24000; return mpQ(`Pemohon kad kredit mesti berumur 21 tahun ke atas dan mempunyai pendapatan minimum RM24${'\u00a0'}000 setahun. ${N} berumur ${u} tahun dan berpendapatan ${mpRM(g)} sebulan.<br>Adakah ${N} memenuhi kedua-dua syarat itu? Berikan sebab untuk jawapan anda.`, ok ? `Ya. ${N} berumur 21 tahun ke atas dan pendapatannya ialah ${mpRM(g * 12)} setahun.` : u < 21 ? `Tidak. Umur ${N} kurang daripada 21 tahun.` : `Tidak. Pendapatannya hanya ${mpRM(g * 12)} setahun.`, [`Pendapatan setahun = ${mpRM(g)} × 12 = ${mpRM(g * 12)}`, `Umur: ${u} tahun ${u >= 21 ? '(memenuhi syarat)' : '(tidak memenuhi syarat)'}`]); };
+MP.had = r => { const H = r.p([5000, 6000, 8000, 10000]), a = r.p([1250, 1480, 1899, 2160]), b = r.p([320, 455, 560, 785]), N = r.p(MPNM); return mpQ(`Had kad kredit ${N} ialah ${mpRM(H)}. Beliau menggunakan kad itu untuk membeli sebuah komputer riba berharga ${mpRM(a)} dan membayar insurans sebanyak ${mpRM(b)}.<br>Berapakah baki kredit yang masih boleh digunakan?`, mpRM(H - a - b), [`Jumlah perbelanjaan = ${mpRM(a)} + ${mpRM(b)} = ${mpRM(a + b)}`, `Baki kredit = ${mpRM(H)} − ${mpRM(a + b)}`, `= ${mpRM(H - a - b)}`]); };
+const MPMINN = 'Bayaran minimum ialah 5% daripada baki tertunggak atau RM50, mengikut nilai yang lebih tinggi.';
+MP.bayarMin = (r, i) => { const kecil = i == null ? r.i(0, 2) === 0 : i % 3 === 2, B = kecil ? r.p([360, 480, 540, 620, 750, 880, 940]) : r.p([1400, 1860, 2300, 2750, 3200, 3640, 4500, 5800, 6200]), m = mpMin(B), N = r.p(MPNM); return mpQ(`Baki tertunggak dalam penyata kad kredit ${N} ialah ${mpRM(B)}. ${MPMINN}<br>Berapakah bayaran minimum yang perlu dibuat oleh ${N}?`, mpRM(m), [`5% daripada baki tertunggak = ${fr(5, 100)} × ${mpRM(B)} = ${mpRM(B * 0.05)}`, B * 0.05 > 50 ? `Jumlah ini melebihi RM50.` : 'Jumlah ini kurang daripada RM50.', `Maka, bayaran minimum ialah ${mpRM(m)}.`]); };
+MP.caj = r => { const B = r.p([1200, 1500, 2000, 2400, 3000, 3650, 4000, 5000, 7300]), k = r.p([15, 17, 18]), h = r.p([10, 15, 20, 30]), c = mpHari(B, k, h); return mpQ(`Baki kad kredit yang belum dijelaskan ialah ${mpRM(B)}. Bank mengenakan caj kewangan pada kadar ${k}% setahun ke atas baki itu.<br>Hitung caj kewangan bagi tempoh ${h} hari. ${MP2}`, mpRS(c), [`${h} hari = ${fr(h, 365)} tahun`, `Caj kewangan = ${mpRM(B)} × ${fr(k, 100)} × ${fr(h, 365)}`, `= ${mpRS(c)}`]); };
+MP.lewat = (r, i) => { const kecil = i == null ? r.i(0, 2) === 0 : i % 2, B = kecil ? r.p([450, 620, 780, 860, 940]) : r.p([1350, 2480, 3260, 4120, 5075, 6340]), c = mpLewat(B); return mpQ(`${r.p(MPNM)} tidak membuat sebarang bayaran kad kredit dalam tempoh tanpa faedah. Jumlah baki yang belum dijelaskan ialah ${mpRM(B)}. Caj bayaran lewat ialah 1% daripada baki itu atau RM10, mengikut nilai yang lebih tinggi.<br>Berapakah caj bayaran lewat yang dikenakan?`, mpRM(c), [`1% daripada baki = ${fr(1, 100)} × ${mpRM(B)} = ${mpRM(B / 100)}`, B > 1000 ? 'Jumlah ini melebihi RM10.' : 'Jumlah ini kurang daripada RM10.', `Maka, caj bayaran lewat ialah ${mpRM(c)}.`]); };
+const mpPin = r => { let P, k, t; do { P = r.p([5000, 6000, 8000, 10000, 12000, 15000, 18000, 20000]); k = r.p([4, 4.5, 5, 5.5, 6, 7]); t = r.p([2, 3, 4, 5, 6]); } while (!mpSen((P + P * k * t / 100) / (12 * t))); const I = mpI(P, k, t); return { P, k, t, I, A: P + I, m: (P + I) / (12 * t) }; };
+const MPTUJ = ['mengubah suai rumah', 'membiayai pengajian anaknya', 'memulakan perniagaan kecil', 'membeli peralatan kedai jahit', 'membaik pulih rumah ibu bapanya'];
+MP.faedahP = r => { const { P, k, t, I } = mpPin(r), N = r.p(MPNM); return mpQ(`${N} meminjam ${mpRM(P)} dari sebuah bank untuk ${r.p(MPTUJ)}. Bank mengenakan faedah sama rata pada kadar ${mpD(k)}% setahun bagi tempoh ${t} tahun.<br>Berapakah jumlah faedah yang perlu dibayar oleh ${N}?`, mpRM(I), [`Faedah = <i>Prt</i>`, `= ${mpIt(P, k, t)}`, `= ${mpRM(I)}`]); };
+MP.balik = r => { const { P, k, t, I, A } = mpPin(r); return mpQ(`${r.p(MPNM)} membuat pinjaman peribadi sebanyak ${mpRM(P)} dengan kadar faedah sama rata ${mpD(k)}% setahun. Tempoh bayaran balik ialah ${t} tahun.<br>Hitung jumlah bayaran balik pinjaman itu.`, mpRM(A), [`<i>A</i> = ${MPP} + <i>Prt</i>`, `= ${mpRM(P)} + (${mpIt(P, k, t)})`, `= ${mpRM(P)} + ${mpRM(I)}`, `= ${mpRM(A)}`]); };
+MP.bulanan = r => { const { A, t, m } = mpPin(r); return mpQ(`Jumlah bayaran balik bagi suatu pinjaman ialah ${mpRM(A)}. Pinjaman itu dibayar secara ansuran selama ${t} tahun.<br>Hitung ansuran bulanan.`, mpRM(m), [`${t} tahun = ${t} × 12 = ${12 * t} bulan`, `Ansuran bulanan = ${fr(mpRM(A), 12 * t)}`, `= ${mpRM(m)}`]); };
+MP.dahulu = r => { const [B, H] = r.p([['kereta', 48000], ['kereta', 65000], ['kereta', 72000], ['kereta', 85000], ['motosikal', 9500], ['motosikal', 12000], ['kereta terpakai', 28000]]), d = r.p([10, 15, 20]), N = r.p(MPNM); return mpQ(`Harga sebuah ${B} ialah ${mpRM(H)}. ${N} membayar wang pendahuluan sebanyak ${d}% dan membuat pinjaman bagi bakinya.<br>Berapakah jumlah pinjaman ${N}?`, mpRM(H * (100 - d) / 100), [`Wang pendahuluan = ${fr(d, 100)} × ${mpRM(H)} = ${mpRM(H * d / 100)}`, `Jumlah pinjaman = ${mpRM(H)} − ${mpRM(H * d / 100)}`, `= ${mpRM(H * (100 - d) / 100)}`]); };
+const MPWANG = [['SGD', 0.32, 'sebuah beg sandang', [48, 64, 80, 112]], ['USD', 0.25, 'sepasang kasut sukan', [45, 60, 75, 90]], ['AUD', 0.36, 'sehelai jaket', [54, 72, 90, 126]], ['EUR', 0.2, 'seutas jam tangan', [55, 80, 120, 150]]];
+MP.tukar = r => { const [w, k, b, H] = r.p(MPWANG), h = r.p(H); return mpQ(`Harga ${b} di sebuah laman web luar negara ialah ${w}${h}. Andaikan kadar pertukaran mata wang ialah RM1 = ${w}${k.toFixed(2)}.<br>Hitung harga barang itu dalam ringgit Malaysia.`, mpRM(h / k), [`${w}${k.toFixed(2)} = RM1`, `${w}${h} = ${h} ÷ ${k.toFixed(2)}`, `= ${mpRM(h / k)}`]); };
+
+/* =================== 3.2 · sederhana =================== */
+const MPKAD = [[4200, 18, 15], [3600, 18, 10], [2800, 15, 20], [5400, 17, 15], [6000, 18, 12], [1800, 15, 15], [7200, 18, 14], [3200, 17, 20]];
+MP.kadMin = r => { const [B, k, h] = r.p(MPKAD), N = r.p(MPNM), m = mpMin(B), s = B - m, c = mpHari(s, k, h); return mpQ(mpJ(`Penyata kad kredit ${N} bagi bulan Mei menunjukkan baki tertunggak sebanyak ${mpRM(B)}. Beliau hanya membuat bayaran minimum sebanyak 5% dan tidak menggunakan kad itu lagi. Caj kewangan pada kadar ${k}% setahun dikenakan ke atas baki yang belum dijelaskan bagi tempoh ${h} hari. Hitung`, 'bayaran minimum yang dibuat,', 'baki tertunggak dalam penyata bulan Jun.'), mpA(mpRM(m), mpRS(s + c)), [`(a) ${fr(5, 100)} × ${mpRM(B)} = ${mpRM(m)}`, `(b) Baki belum dijelaskan = ${mpRM(B)} − ${mpRM(m)} = ${mpRM(s)}`, `Caj kewangan = ${mpRM(s)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(c)}`, `Baki tertunggak = ${mpRM(s)} + ${mpRS(c)} = ${mpRS(s + c)}`]); };
+MP.kadLewat = r => { const [B, k, h] = r.p(MPKAD), N = r.p(MPNM), c = mpHari(B, k, h), l = mpLewat(mpR2(B + c)); return mpQ(mpJ(`Jadual menunjukkan maklumat kad kredit ${N}. Beliau terlupa membuat sebarang bayaran bagi bulan Ogos dan tidak menggunakan kad itu lagi.<br>Hitung baki tertunggak dalam penyata bulan September.`), mpRS(B + c + l), [`Caj kewangan = ${mpRM(B)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(c)}`, `Caj bayaran lewat = ${fr(1, 100)} × (${mpRM(B)} + ${mpRS(c)}) = ${mpRS(l)}`, `Baki tertunggak = ${mpRM(B)} + ${mpRS(c)} + ${mpRS(l)}`, `= ${mpRS(B + c + l)}`], mpTbl(['Perkara', 'Butiran'], [['Baki tertunggak bulan Ogos', mpRM(B)], ['Kadar caj kewangan', `${k}% setahun`], ['Tempoh caj kewangan', `${h} hari`], ['Caj bayaran lewat', '1% daripada jumlah baki dan caj kewangan']])); };
+MP.ansuran = r => { const { P, k, t, I, A, m } = mpPin(r), N = r.p(MPNM); return mpQ(`${N} membuat pinjaman peribadi sebanyak ${mpRM(P)} dari Bank Melur dengan kadar faedah sama rata ${mpD(k)}% setahun. Tempoh bayaran balik ialah ${t} tahun.<br>Berapakah ansuran bulanan yang perlu dibayar oleh ${N}?`, mpRM(m), [`Jumlah bayaran balik, <i>A</i> = ${MPP} + <i>Prt</i>`, `= ${mpRM(P)} + (${mpIt(P, k, t)}) = ${mpRM(A)}`, `Ansuran bulanan = ${fr(mpRM(A), 12 * t)} = ${mpRM(m)}`]); };
+MP.kereta = r => { const [H, d, k, t] = r.p([[50000, 10, 3, 5], [60000, 10, 3, 9], [80000, 10, 3.5, 6], [72000, 10, 2.5, 6], [64000, 25, 3, 8], [90000, 20, 3, 5], [48000, 10, 3.5, 5], [100000, 10, 2.8, 9], [40000, 10, 4, 5]]), P = H * (100 - d) / 100, I = mpI(P, k, t), A = P + I, m = A / (12 * t), N = r.p(MPNM); return mpQ(mpJ(`${N} membeli sebuah kereta yang berharga ${mpRM(H)}. Beliau membayar wang pendahuluan sebanyak ${d}% dan bakinya dibayar secara ansuran selama ${t} tahun. Bank mengenakan faedah sama rata pada kadar ${mpD(k)}% setahun. Hitung`, 'jumlah bayaran balik kepada bank,', `ansuran bulanan yang perlu dibayar${mpSen(m) ? '' : ', betul kepada dua tempat perpuluhan'}.`), mpA(mpRM(A), mpRM(m)), [`Jumlah pinjaman = ${mpRM(H)} − (${fr(d, 100)} × ${mpRM(H)}) = ${mpRM(P)}`, `(a) <i>A</i> = ${mpRM(P)} + (${mpIt(P, k, t)}) = ${mpRM(A)}`, `(b) Ansuran bulanan = ${fr(mpRM(A), 12 * t)} = ${mpRM(m)}`]); };
+MP.bezaF = r => { const P = r.p([10000, 14000, 16000, 20000, 25000]), [a, b] = r.p([[4, 5.5], [4.5, 6], [3.5, 5], [5, 7]]), t = r.p([3, 4, 5, 6]), [A, B] = mpPilih(r, MPNM, 2); return mpQ(`${A} meminjam ${mpRM(P)} dengan kadar faedah sama rata ${mpD(a)}% setahun. ${B} meminjam amaun yang sama dari bank lain dengan kadar faedah sama rata ${mpD(b)}% setahun. Tempoh kedua-dua pinjaman itu ialah ${t} tahun.<br>Cari beza antara jumlah faedah yang dibayar oleh ${A} dengan ${B}.`, mpRM(mpI(P, b - a, t)), [`Faedah ${A} = ${mpIt(P, a, t)} = ${mpRM(mpI(P, a, t))}`, `Faedah ${B} = ${mpIt(P, b, t)} = ${mpRM(mpI(P, b, t))}`, `Beza = ${mpRM(mpI(P, b, t))} − ${mpRM(mpI(P, a, t))} = ${mpRM(mpI(P, b - a, t))}`]); };
+MP.kadarP = r => { const { P, k, t, I, A, m } = mpPin(r), N = r.p(MPNM); return mpQ(`${N} meminjam ${mpRM(P)} dari sebuah bank. Beliau membayar balik pinjaman itu dalam tempoh ${t} tahun dengan ansuran bulanan sebanyak ${mpRM(m)}.<br>Hitung kadar faedah sama rata setahun yang dikenakan oleh bank itu.`, `${mpD(k)}% setahun`, [`Jumlah bayaran balik = ${mpRM(m)} × ${12 * t} = ${mpRM(A)}`, `Jumlah faedah = ${mpRM(A)} − ${mpRM(P)} = ${mpRM(I)}`, `Kadar faedah = ${fr(mpRM(I), `${mpRM(P)} × ${t}`)} × 100% = ${mpD(k)}%`]); };
+MP.cariP = r => { const { P, k, t, A, m } = mpPin(r), N = r.p(MPNM); return mpQ(`${N} membuat pinjaman peribadi dengan kadar faedah sama rata ${mpD(k)}% setahun. Beliau membayar ansuran sebanyak ${mpRM(m)} sebulan selama ${t} tahun.<br>Berapakah jumlah wang yang dipinjam oleh ${N}?`, mpRM(P), [`Jumlah bayaran balik = ${mpRM(m)} × ${12 * t} = ${mpRM(A)}`, `${MPP} + (${MPP} × ${fr(mpD(k), 100)} × ${t}) = ${mpG(A)}`, `${mpD(1 + k * t / 100)}${MPP} = ${mpG(A)}`, `${MPP} = ${mpG(A)} ÷ ${mpD(1 + k * t / 100)} = ${mpG(P)}`]); };
+const mpBakiR = (P, k, a, n) => { const R = []; let b = P; for (let i = 0; i < n; i++) { const f = mpR2(b * k / 1200), e = mpR2(b + f - a); R.push([b, f, e]); b = e; } return R; };
+const MPAB = [[8000, 6, 250], [12000, 5, 300], [15000, 6, 400], [6000, 4, 200], [20000, 4.5, 500], [9000, 5, 280], [18000, 6, 450]];
+MP.atasBaki = r => { const [P, k, a] = r.p(MPAB), R = mpBakiR(P, k, a, 2), F = R[0][1] + R[1][1], N = r.p(MPNM); return mpQ(`${N} membuat pinjaman peribadi sebanyak ${mpRM(P)} dengan kadar faedah ${mpD(k)}% setahun atas baki. Ansuran bulanan ialah ${mpRM(a)}.<br>Hitung jumlah faedah yang perlu dibayar oleh ${N} dalam dua bulan yang pertama. ${MP2}`, mpRS(F), R.flatMap(([b, f, e], i) => [`Faedah bulan ${MPKE[i + 1]} = ${mpRM(b)} × ${fr(mpD(k), 100)} × ${fr(1, 12)} = ${mpRS(f)}`].concat(i ? [] : [`Baki selepas ansuran = ${mpRM(b)} + ${mpRS(f)} − ${mpRM(a)} = ${mpRS(e)}`])).concat([`Jumlah faedah = ${mpRS(R[0][1])} + ${mpRS(R[1][1])} = ${mpRS(F)}`])); };
+MP.tunai = r => { const [B, H, a, n] = r.p([['Televisyen', 2400, 76, 36], ['Mesin basuh', 1800, 84, 24], ['Peti sejuk', 3000, 95, 36], ['Komputer riba', 3600, 165, 24], ['Set sofa', 2500, 125, 24], ['Penyaman udara', 2000, 188, 12]]), T = a * n, F = T - H, t = n / 12, k = F / H / t * 100; return mpQ(mpJ(`Jadual menunjukkan harga ${B.toLowerCase()} di sebuah kedai perabot dan barangan elektrik. Jika barang itu dibeli secara ansuran, hitung`, 'jumlah faedah yang dibayar,', `kadar faedah sama rata setahun${mpSen(k) ? '' : ', betul kepada dua tempat perpuluhan'}.`), mpA(mpRM(F), mpPc(k)), [`Jumlah bayaran secara ansuran = ${mpRM(a)} × ${n} = ${mpRM(T)}`, `(a) Jumlah faedah = ${mpRM(T)} − ${mpRM(H)} = ${mpRM(F)}`, `(b) ${n} bulan = ${t} tahun`, `Kadar faedah = ${fr(mpRM(F), t === 1 ? mpRM(H) : `${mpRM(H)} × ${t}`)} × 100% = ${mpPc(k)}`], mpTbl(['Barang', 'Harga tunai', 'Bayaran secara ansuran'], [[B, mpRM(H), `${mpRM(a)} × ${n} bulan`]])); };
+const MPBS2 = [
+  ['Pemilik kad kredit yang membayar jumlah penuh dalam tempoh tanpa faedah tidak dikenakan caj kewangan.', 1, 'Caj kewangan dikenakan ke atas baki yang belum dijelaskan sahaja.'],
+  ['Pemilik kad kredit yang membuat bayaran minimum setiap bulan tidak akan dikenakan sebarang caj.', 0, 'Caj kewangan tetap dikenakan ke atas baki yang belum dijelaskan.'],
+  ['Bagi pinjaman dengan faedah sama rata, tempoh yang lebih panjang mengurangkan jumlah faedah.', 0, 'Faedah = <i>Prt</i>. Semakin panjang tempoh pinjaman, semakin tinggi jumlah faedah.'],
+  ['Bagi jumlah pinjaman dan kadar faedah sama rata yang sama, tempoh pinjaman yang lebih panjang mengurangkan ansuran bulanan.', 1, 'Bayaran balik dibahagikan kepada bilangan bulan yang lebih banyak, tetapi jumlah faedahnya lebih tinggi.'],
+  ['Wang pendahuluan yang lebih tinggi mengurangkan jumlah pinjaman kereta.', 1, 'Jumlah pinjaman = harga kereta − wang pendahuluan'],
+  ['Nombor pin perlu dicatatkan di belakang kad kredit supaya tidak lupa.', 0, 'Orang lain boleh menggunakan kad itu jika kad itu hilang atau dicuri.'],
+  ['Dalam kaedah faedah atas baki, jumlah faedah pada setiap bulan adalah sama.', 0, 'Baki pinjaman berkurangan setiap bulan, maka faedahnya juga berkurangan.'],
+  ['Transaksi dengan kad kredit perlu disemak dalam penyata setiap bulan.', 1, 'Pemilik kad dapat mengesan transaksi yang salah atau yang tidak dilakukan olehnya.']
+];
+MP.bs2 = mpBS(MPBS2);
+const MPSEBAB2 = [
+  ['Seorang pekerja sering menggunakan kad kredit sehingga had kreditnya dan hanya membuat bayaran minimum setiap bulan. Nyatakan dua nasihat supaya hutangnya dapat dikurangkan.', 'Contoh jawapan: menyediakan belanjawan peribadi dan membayar baki tertunggak sepenuhnya atau melebihi bayaran minimum.', ['Baki yang belum dijelaskan akan dikenakan caj kewangan setiap bulan.', 'Belanjawan membantu seseorang berbelanja mengikut kemampuan.']],
+  ['Mengapakah kita tidak patut meminjam wang daripada pemberi pinjaman wang yang tidak berlesen?', 'Contoh jawapan: kadar faedahnya sangat tinggi dan keselamatan peminjam serta keluarganya mungkin terancam.', ['Pinjaman dibuat mengikut syarat pemberi pinjaman itu sendiri.', 'Faedah biasanya dikompaun setiap hari, maka hutang meningkat dengan cepat.']],
+  ['Nyatakan satu kelebihan dan satu kekurangan membeli kereta dengan pinjaman bank.', 'Contoh jawapan:<br>Kelebihan: pembeli tidak perlu membayar harga kereta sekali gus.<br>Kekurangan: jumlah bayaran balik lebih tinggi daripada harga kereta kerana faedah dikenakan.', ['Kereta juga boleh ditarik balik jika ansuran tidak dibayar.']],
+  ['Seorang pembeli kekurangan wang sebanyak RM900 untuk membeli peti sejuk. Dia akan menerima gaji 10 hari lagi. Mengapakah kad kredit lebih sesuai digunakan daripada pinjaman peribadi?', 'Dia dapat membayar baki kad kredit sepenuhnya dalam tempoh tanpa faedah, maka tiada caj kewangan dikenakan.', ['Tempoh tanpa faedah biasanya ialah 20 hari dari tarikh penyata.', 'Pinjaman peribadi pula dikenakan faedah dari tarikh pinjaman dibuat.']],
+  ['Nyatakan dua langkah keselamatan yang perlu diambil oleh seorang pemilik kad kredit.', 'Contoh jawapan: menandatangani kad sebaik sahaja diterima dan tidak memberikan butiran kad kepada orang yang tidak dikenali.', ['Nombor pin juga perlu dihafal dan tidak dicatatkan pada kad.']]
+];
+MP.sebab2 = (r, i) => { const [q, a, w] = i == null ? r.p(MPSEBAB2) : MPSEBAB2[(i * 2 + r.i(0, 1)) % MPSEBAB2.length]; return mpQ(q, a, w); };
+const MPL2 = [
+  r => { const [P, k, t] = r.p([[12000, 5, 4], [10000, 6, 5], [18000, 4, 3], [15000, 4, 5]]), A = P + mpI(P, k, t), N = r.p(MPMD); return { q: `Suatu pinjaman sebanyak ${mpRM(P)} dikenakan faedah sama rata ${k}% setahun selama ${t} tahun. ${N} menghitung ansuran bulanan seperti yang berikut.<br>${fr(mpRM(P), 12 * t)} = ${mpRM(P / 12 / t)}<br>Nyatakan kesilapan ${N}. Seterusnya, cari ansuran bulanan yang betul.`, ans: `${N} tidak menambah faedah kepada jumlah pinjaman.<br>Ansuran bulanan = ${mpRM(A / 12 / t)}`, work: [`<i>A</i> = ${mpRM(P)} + (${mpIt(P, k, t)}) = ${mpRM(A)}`, `Ansuran bulanan = ${fr(mpRM(A), 12 * t)} = ${mpRM(A / 12 / t)}`] }; },
+  r => { const B = r.p([480, 640, 720, 860]), N = r.p(MPMD); return { q: `Baki tertunggak dalam penyata kad kredit ialah ${mpRM(B)}. ${MPMINN}<br>${N} mengatakan bahawa bayaran minimum bagi kad itu ialah ${mpRM(B * 0.05)}. Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. ${mpRM(B * 0.05)} kurang daripada RM50, maka bayaran minimum ialah RM50.`, work: [`5% × ${mpRM(B)} = ${mpRM(B * 0.05)}`, `${mpRM(B * 0.05)} < RM50`] }; },
+  r => { const [B, k, h] = r.p([[3000, 18, 15], [4000, 15, 20], [2500, 18, 10], [5000, 17, 15]]), m = B * 0.05, N = r.p(MPMD), s = B - m; return { q: `Baki tertunggak kad kredit ialah ${mpRM(B)}. Pemilik kad membuat bayaran minimum sebanyak ${mpRM(m)}. ${N} menghitung caj kewangan pada kadar ${k}% setahun bagi tempoh ${h} hari seperti yang berikut.<br>${mpRM(B)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(mpHari(B, k, h))}<br>Nyatakan kesilapan ${N}. Seterusnya, cari caj kewangan yang betul. ${MP2}`, ans: `${N} tidak menolak bayaran minimum daripada baki tertunggak.<br>Caj kewangan = ${mpRS(mpHari(s, k, h))}`, work: [`Baki belum dijelaskan = ${mpRM(B)} − ${mpRM(m)} = ${mpRM(s)}`, `Caj kewangan = ${mpRM(s)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(mpHari(s, k, h))}`] }; }
+];
+MP.silap2 = mpDari(MPL2);
+
+/* =================== 3.2 · sukar =================== */
+const MPK2 = [
+  r => { const [b, w, n, k, h, p, L] = r.p([['sebuah beg galas', 'SGD', 'Singapura', 0.32, 144, 24, 520], ['sepasang kasut larian', 'USD', 'Amerika Syarikat', 0.25, 95, 20, 469], ['sehelai jaket', 'AUD', 'Australia', 0.36, 117, 27, 395], ['seutas jam tangan', 'EUR', 'Jerman', 0.2, 98, 12, 565]]), H = h / k, C = p / k, X = mpR2(H * 0.01), T = mpR2(H + C + X), N = r.p(MPNM); return { q: mpJ(`${N} ingin membeli ${b} secara atas talian dengan menggunakan kad kredit. Jadual menunjukkan tawaran daripada dua buah syarikat. Bagi pembelian dari luar negara, bank mengenakan caj tambahan sebanyak 1% daripada harga promosi. Andaikan kadar pertukaran mata wang ialah RM1 = ${w}${k.toFixed(2)}.<br>Tawaran yang manakah patut dipilih oleh ${N}? Berikan justifikasi anda.`), ans: `${T < L ? 'Syarikat <i>L</i>' : 'Syarikat <i>M</i>'}, kerana ${N} dapat berjimat sebanyak ${mpRM(Math.abs(T - L))}.`, work: [`Syarikat <i>L</i>: harga promosi = ${h} ÷ ${k.toFixed(2)} = ${mpRM(H)}`, `Caj penghantaran = ${p} ÷ ${k.toFixed(2)} = ${mpRM(C)}`, `Caj tambahan bank = ${fr(1, 100)} × ${mpRM(H)} = ${mpRM(X)}`, `Jumlah bayaran = ${mpRM(H)} + ${mpRM(C)} + ${mpRM(X)} = ${mpRM(T)}`, `Syarikat <i>M</i>: ${mpRM(L)}`, `Beza = ${mpRM(Math.abs(T - L))}`], fig: mpTbl(['', 'Syarikat <i>L</i>', 'Syarikat <i>M</i>'], [['Lokasi', n, 'Malaysia'], ['Harga promosi', `${w}${h}`, mpRM(L)], ['Caj penghantaran', `${w}${p}`, 'Percuma']]) }; },
+  r => { const [P, t1, k1, t2, k2, g, b] = r.p([[45000, 9, 3.2, 5, 2.8, 3200, 2400], [60000, 9, 3, 6, 2.5, 4000, 2700], [36000, 8, 3.5, 5, 3, 2600, 2000], [54000, 9, 3, 5, 2.6, 4200, 2900]]), I1 = mpI(P, k1, t1), I2 = mpI(P, k2, t2), m1 = (P + I1) / 12 / t1, m2 = (P + I2) / 12 / t2, L = g - b, N = r.p(MPNM), mam = m2 <= L; return { q: mpJ(`${N} ingin membuat pinjaman sebanyak ${mpRM(P)} untuk membeli sebuah kereta. Pendapatan bulanannya ialah ${mpRM(g)} dan perbelanjaan lain ialah ${mpRM(b)} sebulan. Jadual menunjukkan tawaran daripada dua buah bank.`, 'Hitung ansuran bulanan bagi setiap bank. Berikan jawapan betul kepada dua tempat perpuluhan jika perlu.', `Bank yang manakah sesuai untuk ${N}? Berikan sebab untuk jawapan anda.`), ans: mpA(`Bank <i>A</i>: ${mpRM(m1)}, Bank <i>B</i>: ${mpRM(m2)}`, mam ? `Bank <i>B</i>, kerana ${N} mampu membayar ansuran itu dan jumlah faedahnya lebih rendah sebanyak ${mpRM(I1 - I2)}.` : `Bank <i>A</i>, kerana ansuran Bank <i>B</i> melebihi baki pendapatan bulanan ${N}, iaitu ${mpRM(L)}.`), work: [`Bank <i>A</i>: <i>A</i> = ${mpRM(P)} + (${mpIt(P, k1, t1)}) = ${mpRM(P + I1)}`, `Ansuran bulanan = ${fr(mpRM(P + I1), 12 * t1)} = ${mpRM(m1)}`, `Bank <i>B</i>: <i>A</i> = ${mpRM(P)} + (${mpIt(P, k2, t2)}) = ${mpRM(P + I2)}`, `Ansuran bulanan = ${fr(mpRM(P + I2), 12 * t2)} = ${mpRM(m2)}`, `Baki pendapatan bulanan = ${mpRM(g)} − ${mpRM(b)} = ${mpRM(L)}`], fig: mpTbl(['', 'Bank <i>A</i>', 'Bank <i>B</i>'], [['Tempoh pinjaman', `${t1} tahun`, `${t2} tahun`], ['Kadar faedah sama rata setahun', mpD(k1) + '%', mpD(k2) + '%']]) }; },
+  r => { const [B, k, h] = r.p([[4600, 18, 15], [5200, 15, 20], [3800, 18, 12], [6400, 17, 15]]), s = B * 0.95, c = mpHari(s, k, h), c2 = mpHari(B, k, h), l = mpLewat(mpR2(B + c2)), N = r.p(MPNM), J1 = c, J2 = mpR2(c2 + l); return { q: mpJ(`Baki tertunggak kad kredit ${N} ialah ${mpRM(B)}. Caj kewangan sebanyak ${k}% setahun dikenakan selama ${h} hari ke atas baki yang belum dijelaskan. Jika tiada bayaran dibuat, caj bayaran lewat sebanyak 1% daripada jumlah baki dan caj kewangan turut dikenakan. Hitung jumlah caj yang dikenakan jika ${N}`, 'membuat bayaran minimum sebanyak 5%,', 'tidak membuat sebarang bayaran.') + `<span class="qj">Seterusnya, nyatakan cara terbaik untuk mengelakkan semua caj itu.</span>`, ans: `${mpA(mpRS(J1), mpRS(J2))}<br>Cara terbaik: membayar baki tertunggak sepenuhnya dalam tempoh tanpa faedah.`, work: [`(a) Baki belum dijelaskan = ${mpRM(B)} − ${mpRM(B * 0.05)} = ${mpRM(s)}`, `Caj kewangan = ${mpRM(s)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(c)}`, `(b) Caj kewangan = ${mpRM(B)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(c2)}`, `Caj bayaran lewat = ${fr(1, 100)} × ${mpRS(B + c2)} = ${mpRS(l)}`, `Jumlah caj = ${mpRS(c2)} + ${mpRS(l)} = ${mpRS(J2)}`] }; },
+  r => { const [H, d, k, X] = r.p([[60000, 10, 3, 1000], [50000, 10, 3.5, 900], [80000, 10, 3, 1400], [70000, 20, 2.5, 1100]]), P = H * (100 - d) / 100, m = t => mpR2(P * (1 + k * t / 100) / 12 / t); let t = 1; while (m(t) > X) t++; const N = r.p(MPNM); return { q: mpJ(`${N} ingin membeli sebuah kereta yang berharga ${mpRM(H)} dengan membayar wang pendahuluan sebanyak ${d}%. Bank mengenakan faedah sama rata pada kadar ${mpD(k)}% setahun ke atas baki harga kereta itu. ${N} hanya mampu membayar ansuran yang tidak melebihi ${mpRM(X)} sebulan.<br>Cari tempoh pinjaman yang paling singkat, dalam tahun, yang boleh dipilih oleh ${N}.`), ans: `${t} tahun`, work: [`Jumlah pinjaman = ${mpRM(H)} − ${mpRM(H * d / 100)} = ${mpRM(P)}`, ...[t - 1, t].map(y => `${y} tahun: (${mpRM(P)} + ${mpRM(mpI(P, k, y))}) ÷ ${12 * y} = ${mpRM(m(y))}`), `${mpRM(m(t - 1))} > ${mpRM(X)}, tetapi ${mpRM(m(t))} < ${mpRM(X)}.`, `Maka, tempoh yang paling singkat ialah ${t} tahun.`] }; },
+  r => { const [H, d, k, t] = r.p([[60000, 10, 3, 5], [50000, 10, 4, 5], [80000, 10, 3, 5], [45000, 20, 3, 5]]), P = H * (100 - d) / 100, A = P * (1 + k * t / 100), m = A / 12 / t, N = r.p(MPNM); return { q: mpJ(`${N} membayar wang pendahuluan sebanyak ${d}% daripada harga sebuah kereta. Bakinya dibayar secara ansuran sebanyak ${mpRM(m)} sebulan selama ${t} tahun. Kadar faedah sama rata yang dikenakan ialah ${mpD(k)}% setahun.`, 'Hitung jumlah pinjaman kereta itu.', 'Berapakah harga kereta itu?'), ans: mpA(mpRM(P), mpRM(H)), work: [`Jumlah bayaran balik = ${mpRM(m)} × ${12 * t} = ${mpRM(A)}`, `${MPP} + (${MPP} × ${fr(mpD(k), 100)} × ${t}) = ${mpG(A)}`, `${MPP} = ${mpG(A)} ÷ ${mpD(1 + k * t / 100)} = ${mpG(P)}`, `Jumlah pinjaman ialah ${100 - d}% daripada harga kereta.`, `Harga kereta = ${mpRM(P)} ÷ ${mpD((100 - d) / 100)} = ${mpRM(H)}`] }; },
+  r => { const [P, k, a] = r.p([[12000, 6, 400], [10000, 6, 350], [18000, 5, 550], [15000, 4, 450]]), R = mpBakiR(P, k, a, 3), F = mpR2(R[0][1] + R[1][1] + R[2][1]), S = mpR2(P * k / 400), N = r.p(MPNM); return { q: mpJ(`${N} ingin meminjam ${mpRM(P)} dengan ansuran bulanan sebanyak ${mpRM(a)}. Bank <i>X</i> mengenakan faedah ${k}% setahun atas baki manakala Bank <i>Y</i> mengenakan faedah sama rata ${k}% setahun.`, 'Hitung jumlah faedah dalam tiga bulan yang pertama bagi setiap bank. Berikan jawapan betul kepada dua tempat perpuluhan.', 'Bank yang manakah mengenakan faedah yang lebih rendah? Berikan sebab untuk jawapan anda.'), ans: mpA(`Bank <i>X</i>: ${mpRS(F)}, Bank <i>Y</i>: ${mpRS(S)}`, 'Bank <i>X</i>, kerana faedahnya dikira berdasarkan baki pinjaman yang semakin berkurangan.'), work: [...R.map(([b, f, e], i) => `Bulan ${MPKE[i + 1]}: ${mpRM(b)} × ${fr(k, 100)} × ${fr(1, 12)} = ${mpRS(f)}${i < 2 ? `, baki = ${mpRM(b)} + ${mpRS(f)} − ${mpRM(a)} = ${mpRS(e)}` : ''}`), `Bank <i>X</i>: ${R.map(x => mpRS(x[1])).join(' + ')} = ${mpRS(F)}`, `Bank <i>Y</i>: ${mpRM(P)} × ${fr(k, 100)} × ${fr(3, 12)} = ${mpRS(S)}`] }; },
+  r => { const [g, a1, a2, P, k, t] = r.p([[4500, 750, 220, 15000, 5, 3], [3800, 540, 180, 12000, 6, 4], [5200, 880, 250, 20000, 5, 4], [6000, 900, 300, 24000, 5, 5]]), had = g * 0.3, m = P * (1 + k * t / 100) / 12 / t, J = mpR2(a1 + a2 + m), N = r.p(MPNM); return { q: mpJ(`Gaji bulanan ${N} ialah ${mpRM(g)}. Beliau menetapkan bahawa jumlah semua ansuran bulanannya tidak boleh melebihi 30% daripada gaji. Pada masa ini, beliau membayar ansuran kereta sebanyak ${mpRM(a1)} dan ansuran perabot sebanyak ${mpRM(a2)} sebulan. ${N} ingin membuat pinjaman peribadi sebanyak ${mpRM(P)} dengan kadar faedah sama rata ${k}% setahun selama ${t} tahun.<br>Patutkah ${N} membuat pinjaman itu? Tunjukkan pengiraan anda.`), ans: J <= had ? `Ya. Jumlah ansuran ialah ${mpRM(J)}, iaitu tidak melebihi had ${mpRM(had)}.` : `Tidak. Jumlah ansuran ialah ${mpRM(J)}, iaitu melebihi had ${mpRM(had)}.`, work: [`Had ansuran = ${fr(30, 100)} × ${mpRM(g)} = ${mpRM(had)}`, `Jumlah bayaran balik = ${mpRM(P)} + (${mpIt(P, k, t)}) = ${mpRM(P * (1 + k * t / 100))}`, `Ansuran pinjaman peribadi = ${fr(mpRM(P * (1 + k * t / 100)), 12 * t)} = ${mpRM(m)}${mpSen(m) ? '' : ' (betul kepada dua tempat perpuluhan)'}`, `Jumlah ansuran = ${mpRM(a1)} + ${mpRM(a2)} + ${mpRM(m)} = ${mpRM(J)}`] }; },
+  r => { const [B, a, k, h, b] = r.p([[4000, 1000, 18, 30, 650], [3500, 1500, 15, 30, 420], [5000, 2000, 18, 25, 780], [2800, 800, 17, 20, 560]]), s = B - a, c = mpHari(s, k, h), J = mpR2(s + c + b), m = mpMin(J), N = r.p(MPNM); return { q: mpJ(`Baki tertunggak kad kredit ${N} pada bulan Mac ialah ${mpRM(B)}. Beliau membayar ${mpRM(a)} dalam tempoh tanpa faedah. Caj kewangan sebanyak ${k}% setahun dikenakan ke atas baki yang belum dijelaskan bagi tempoh ${h} hari. Selepas itu, beliau membeli barang dapur sebanyak ${mpRM(b)} dengan kad yang sama.`, 'Hitung baki tertunggak dalam penyata bulan April.', `Berapakah bayaran minimum bagi bulan April? ${MPMINN}`), ans: mpA(mpRS(J), mpRS(m)), work: [`Baki belum dijelaskan = ${mpRM(B)} − ${mpRM(a)} = ${mpRM(s)}`, `Caj kewangan = ${mpRM(s)} × ${fr(k, 100)} × ${fr(h, 365)} = ${mpRS(c)}`, `(a) Baki bulan April = ${mpRM(s)} + ${mpRS(c)} + ${mpRM(b)} = ${mpRS(J)}`, `(b) ${fr(5, 100)} × ${mpRS(J)} = ${mpRS(J * 0.05)}`, `Jumlah ini melebihi RM50, maka bayaran minimum ialah ${mpRS(m)}.`] }; },
+  r => { const [P, j, n, k] = r.p([[2000, 10, 6, 6], [3000, 8, 6, 5], [1500, 10, 12, 6], [5000, 6, 12, 5]]), M = mpMV(P, j * 12, 12, n / 12), I = mpR2(P * k * n / 1200), N = r.p(MPNM); return { q: mpJ(`${N} memerlukan ${mpRM(P)} dengan segera. Seorang pemberi pinjaman wang yang tidak berlesen mengenakan faedah sebanyak ${j}% sebulan yang dikompaun setiap bulan. Sebuah bank pula mengenakan faedah sama rata pada kadar ${k}% setahun. ${N} bercadang membayar balik pinjaman itu sekali gus selepas ${n} bulan.`, 'Hitung jumlah faedah yang perlu dibayar kepada setiap pemberi pinjaman. Berikan jawapan betul kepada dua tempat perpuluhan.', `Apakah nasihat anda kepada ${N}? Berikan sebab untuk jawapan anda.`), ans: mpA(`Pemberi pinjaman tidak berlesen: ${mpRS(M - P)}, bank: ${mpRS(I)}`, `Contoh jawapan: meminjam dari bank, kerana faedahnya lebih rendah sebanyak ${mpRS(M - P - I)} dan pinjaman itu lebih selamat.`), work: [`Hutang selepas ${n} bulan = ${mpRM(P)}(1 + ${mpD(j / 100)})<sup>${n}</sup> = ${mpRS(M)}`, `Faedah = ${mpRS(M)} − ${mpRM(P)} = ${mpRS(M - P)}`, `Faedah bank = ${mpRM(P)} × ${fr(k, 100)} × ${fr(n, 12)} = ${mpRS(I)}`, `Beza = ${mpRS(M - P)} − ${mpRS(I)} = ${mpRS(M - P - I)}`] }; },
+  r => { const [H, w, k, n, c, h] = r.p([[3200, 1200, 6, 12, 18, 30], [2800, 1000, 5, 12, 15, 30], [3600, 1100, 6, 24, 18, 30], [4500, 2000, 5, 24, 17, 30]]), P = H - w, I = mpR2(P * k * n / 1200), C = mpHari(P, c, h), N = r.p(MPNM); return { q: mpJ(`${N} ingin membeli sebuah peti sejuk yang berharga ${mpRM(H)} tetapi hanya mempunyai wang tunai sebanyak ${mpRM(w)}. Beliau boleh menggunakan kad kredit atau membuat pinjaman kedai dengan kadar faedah sama rata ${k}% setahun selama ${n} bulan.`, 'Hitung jumlah faedah bagi pinjaman kedai itu.', `Baki kad kredit yang tidak dijelaskan dalam tempoh tanpa faedah dikenakan caj kewangan sebanyak ${c}% setahun. ${N} pasti dapat melunaskan hutang itu dalam tempoh tanpa faedah. Kemudahan kredit yang manakah patut dipilih? Berikan sebab untuk jawapan anda.`), ans: mpA(mpRM(I), `Kad kredit, kerana tiada caj kewangan dikenakan. ${N} dapat berjimat ${mpRM(I)}.`), work: [`Kekurangan wang = ${mpRM(H)} − ${mpRM(w)} = ${mpRM(P)}`, `(a) Faedah = ${mpRM(P)} × ${fr(k, 100)} × ${fr(n, 12)} = ${mpRM(I)}`, '(b) Jika baki dibayar sepenuhnya dalam tempoh tanpa faedah, caj kewangan ialah RM0.', `Jika hutang itu lewat dilunaskan selama ${h} hari, caj kewangan ialah ${mpRM(P)} × ${fr(c, 100)} × ${fr(h, 365)} = ${mpRS(C)}.`] }; }
+];
+MP.k32a = (r, i) => mpDari([MPK2[0], MPK2[2], MPK2[7], MPK2[9]])(r, i);
+MP.k32b = (r, i) => mpDari([MPK2[1], MPK2[3], MPK2[4]])(r, i);
+MP.k32c = (r, i) => mpDari([MPK2[5], MPK2[6], MPK2[8]])(r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const mpGen = (...k) => k.map(n => () => MP[n](mpRG));
 const GEN = {
-  '3.1': {
-    m: [() => MP.faedahMudah(mpRG), () => MP.nilaiMatang(mpRG), () => MP.tempohBulan(mpRG), () => MP.nKompaun(mpRG), () => MP.bs(mpRG, MPBS1)],
-    s: [() => MP.kompaun(mpRG), () => MP.faedahKompaun(mpRG), () => MP.roi(mpRG), () => MP.purataKos(mpRG), () => MP.cariPrt(mpRG)],
-    k: [() => MP.k31(mpRG)]
-  },
-  '3.2': {
-    m: [() => MP.bayarMin(mpRG), () => MP.cajLewat(mpRG), () => MP.faedahPinjam(mpRG), () => MP.jumlahBayar(mpRG), () => MP.bs(mpRG, MPBS2)],
-    s: [() => MP.ansuran(mpRG), () => MP.cajKewangan(mpRG), () => MP.pinjamKereta(mpRG), () => MP.cariKadar(mpRG)],
-    k: [() => MP.k32(mpRG)]
-  }
+  '3.1': { m: mpGen('jenis', 'isi1', 'ciri', 'mudah', 'bulan', 'jumlah', 'nilaiN', 'dividen', 'hibah', 'roiM', 'kosM'), s: mpGen('kompaun', 'faedahK', 'jadual', 'bezaMK', 'kesan', 'roiSaham', 'roiSen', 'bonus', 'purata', 'kadar', 'inap', 'bs1', 'sebab1', 'silap1'), k: mpGen('k31a', 'k31b', 'k31c') },
+  '3.2': { m: mpGen('isi2', 'lebihKurang', 'layak', 'had', 'bayarMin', 'caj', 'lewat', 'faedahP', 'balik', 'bulanan', 'dahulu', 'tukar'), s: mpGen('kadMin', 'kadLewat', 'ansuran', 'kereta', 'bezaF', 'kadarP', 'cariP', 'atasBaki', 'tunai', 'bs2', 'sebab2', 'silap2'), k: mpGen('k32a', 'k32b', 'k32c') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 3.1
-WG.faedahMudah = () => MP.faedahMudah(mpRW);
-WG.nilaiMatang = () => MP.nilaiMatang(mpRW);
-WG.tempohBulan = () => MP.tempohBulan(mpRW);
-WG.nKompaun = i => MP.nKompaun(mpRW, i + 1);
-WG.bs1 = i => MP.bs(mpRW, MPBS1, [1, 3][i % 2] + wri(0, 2) * 2);
-WG.kompaun = () => MP.kompaun(mpRW);
-WG.faedahKompaun = () => MP.faedahKompaun(mpRW);
-WG.roi = () => MP.roi(mpRW);
-WG.purataKos = () => MP.purataKos(mpRW);
-WG.cariPrt = i => MP.cariPrt(mpRW, ['t', 'r', 'P'][i % 3]);
-WG.k31 = () => MP.k31(mpRW);
-// 3.2
-WG.bayarMin = i => MP.bayarMin(mpRW, i);
-WG.cajLewat = i => MP.cajLewat(mpRW, i);
-WG.faedahPinjam = () => MP.faedahPinjam(mpRW);
-WG.jumlahBayar = () => MP.jumlahBayar(mpRW);
-WG.bs2 = i => MP.bs(mpRW, MPBS2, [2, 4][i % 2] + wri(0, 2) * 2);
-WG.ansuran = () => MP.ansuran(mpRW);
-WG.cajKewangan = () => MP.cajKewangan(mpRW);
-WG.pinjamKereta = () => MP.pinjamKereta(mpRW);
-WG.cariKadar = () => MP.cariKadar(mpRW);
-WG.k32 = () => MP.k32(mpRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(MP).forEach(n => { WG[n] = i => MP[n](mpRW, i); });
 const WSPLAN = {
-  '3.1': [['m', 'faedahMudah', 5], ['m', 'nilaiMatang', 5], ['m', 'tempohBulan', 3], ['m', 'nKompaun', 3], ['m', 'bs1', 2],
-    ['s', 'kompaun', 2], ['s', 'faedahKompaun', 2], ['s', 'roi', 2], ['s', 'purataKos', 2], ['s', 'cariPrt', 1], ['k', 'k31', 3]],
-  '3.2': [['m', 'bayarMin', 5], ['m', 'cajLewat', 4], ['m', 'faedahPinjam', 3], ['m', 'jumlahBayar', 4], ['m', 'bs2', 2],
-    ['s', 'ansuran', 3], ['s', 'cajKewangan', 2], ['s', 'pinjamKereta', 2], ['s', 'cariKadar', 2], ['k', 'k32', 3]]
+  '3.1': [['m', 'jenis', 2], ['m', 'isi1', 4], ['m', 'ciri', 2], ['m', 'mudah', 4], ['m', 'bulan', 3], ['m', 'jumlah', 3], ['m', 'nilaiN', 3], ['m', 'dividen', 2], ['m', 'hibah', 2], ['m', 'roiM', 3], ['m', 'kosM', 2],
+    ['s', 'kompaun', 4], ['s', 'faedahK', 2], ['s', 'jadual', 2], ['s', 'bezaMK', 2], ['s', 'kesan', 3], ['s', 'roiSaham', 2], ['s', 'roiSen', 2], ['s', 'bonus', 2], ['s', 'purata', 3], ['s', 'kadar', 2], ['s', 'inap', 1], ['s', 'bs1', 2], ['s', 'sebab1', 3], ['s', 'silap1', 3], ['k', 'k31a', 5], ['k', 'k31b', 4], ['k', 'k31c', 4]],
+  '3.2': [['m', 'isi2', 4], ['m', 'lebihKurang', 2], ['m', 'layak', 2], ['m', 'had', 2], ['m', 'bayarMin', 3], ['m', 'caj', 3], ['m', 'lewat', 2], ['m', 'faedahP', 2], ['m', 'balik', 3], ['m', 'bulanan', 2], ['m', 'dahulu', 2], ['m', 'tukar', 2],
+    ['s', 'kadMin', 2], ['s', 'kadLewat', 2], ['s', 'ansuran', 3], ['s', 'kereta', 3], ['s', 'bezaF', 2], ['s', 'kadarP', 2], ['s', 'cariP', 2], ['s', 'atasBaki', 2], ['s', 'tunai', 2], ['s', 'bs2', 2], ['s', 'sebab2', 2], ['s', 'silap2', 3], ['k', 'k32a', 4], ['k', 'k32b', 3], ['k', 'k32c', 3]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan unik: jawapan + calon kesilapan biasa, dipaparkan dengan fungsi f
-function mpOpts(ans, cands, f, step) {
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!(c > 0) || !isFinite(c)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (step || 1); if (v <= 0) continue; const s = f(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
+// pilihan salah = kesilapan lazim; isian automatik hanya jika kurang daripada tiga
+function mpMcq(q, ans, calon, f, langkah) {
+  f = f || String; const A = f(ans), seen = new Set([A]), w = [];
+  for (const c of shuffle(calon)) { if (typeof c === 'number' && !(c > 0)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (langkah || Math.max(1, Math.round(ans / 10))); if (!(v > 0)) continue; const s = f(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: '', opts, c: opts.indexOf(A) };
 }
-function mpOptsT(ans, cands) { const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]); return { opts, c: opts.indexOf(ans) }; }
-const mpMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const mpStep = v => (v >= 1000 ? 100 : v >= 100 ? 10 : 1);
 const CQGEN = {
-  faedah: [
-    () => { const P = pick([1000, 2000, 4000, 5000, 8000, 10000]), r = pick([2, 3, 4, 5, 6]), t = pick([2, 3, 4, 5]), I = mpSimple(P, r, t);
-      return mpMcq(`Faedah mudah bagi RM${mpN(P)} pada ${r}% setahun selama ${t} tahun ialah`, mpIkon('tabung'), mpOpts(I, [P * r * t, mpSimple(P, r, 1), P + I, I * 2, mpSimple(P, r, t + 1)], mpRMf, mpStep(I))); },
-    () => { if (Math.random() < .5) { const P = pick([2000, 4000, 5000, 6000, 10000]), r = pick([3, 4, 5, 6]), t = pick([2, 3, 4]), I = mpSimple(P, r, t);
-        return mpMcq(`Nilai matang bagi RM${mpN(P)} dengan faedah mudah ${r}% setahun selama ${t} tahun ialah`, mpIkon('tabung'), mpOpts(P + I, [I, P + mpSimple(P, r, 1), P + 2 * I, mpComp(P, r, 1, t)], mpRMf, mpStep(P))); }
-      const [n, kl] = pick(MPKOMP), t = pick([2, 3, 5]); return mpMcq(`Faedah dikompaun ${kl} selama ${t} tahun. Nilai nt ialah`, mpIkon('tabung'), mpOpts(n * t, [t, n, n + t, 2 * n * t, 12 * t], v => String(v))); },
-    () => { const d = mpKompData(mpRG); return mpMcq(`RM${mpN(d.P)} disimpan pada ${d.r}% setahun dikompaun ${d.kl} selama ${d.t} tahun. Nilai matangnya ialah`, mpIkon('tabung'), mpOpts(d.MV, [mpR2(d.P + mpSimple(d.P, d.r, d.t)), mpComp(d.P, d.r * d.n, d.n, d.t), mpR2(d.MV - d.P), mpComp(d.P, d.r, 1, d.t * d.n)], v => mpRM(v, true), mpStep(d.MV))); }
-  ],
-  labur: [
-    () => { if (Math.random() < .5) { const d = pick([['Akaun simpanan', 'Tinggi'], ['Hartanah', 'Rendah']]); return mpMcq(`Kecairan bagi <b>${d[0].toLowerCase()}</b> ialah`, mpIkon(d[0] === 'Hartanah' ? 'rumah' : 'tabung'), mpOptsT(d[1], ['Tinggi', 'Rendah', 'Sederhana', 'Tiada'])); }
-      const it = pick([['Saham', 'Pelaburan'], ['Amanah saham', 'Pelaburan'], ['Hartanah', 'Pelaburan'], ['Simpanan tetap', 'Simpanan'], ['Akaun semasa', 'Simpanan'], ['Akaun simpanan', 'Simpanan']]);
-      return mpMcq(`<b>${it[0]}</b> ialah sejenis`, mpIkon(it[1] === 'Simpanan' ? 'tabung' : 'saham'), mpOptsT(it[1], ['Simpanan', 'Pelaburan', 'Kredit', 'Hutang'])); },
-    () => { const d = mpRoiData(mpRG); return mpMcq(`${mpN(d.u)} unit saham dibeli pada ${mpSen(d.b)}, dividen ${mpSen(d.d)} seunit, dijual pada ${mpSen(d.j)}. Pulangan pelaburan ialah`, mpIkon('saham'), mpOpts(d.roi, [mpR2((d.j - d.b) * 100 / d.b), mpR2(d.d * 100 / d.b), mpR2((d.d + d.j - d.b) * 100 / d.j), mpR2(d.roi * 2)], v => `${mpD(mpR2(v))}%`)); },
-    () => { const d = mpPksData(mpRG); return mpMcq(`RM${mpN(d.a)} dilaburkan setiap bulan pada harga ${d.p.map(c => mpRM(c / 100, true)).join(', ')}. Purata kos seunit ialah`, mpIkon('saham'), mpOpts(d.avg / 100, [d.mean / 100, d.p[0] / 100, d.p[2] / 100, mpR2(d.avg / 100 + 0.05)], v => mpRM(v, true), 0.01)); }
-  ],
-  kad: [
-    () => { const B = Math.random() < .4 ? ri(8, 19) * 50 : ri(11, 120) * 50, m = mpMin(B); return mpMcq(`Baki tertunggak kad kredit ${mpRM(B)}. Bayaran minimum (5% atau RM50, yang lebih tinggi) ialah`, mpIkon('kad'), mpOpts(m, [mpR2(B * 0.05), 50, mpR2(B * 0.1), mpR2(B * 0.01), mpR2(B * 0.05) + 50], mpRMf, 5)); },
-    () => { const B = pick([ri(3, 9) * 100, ri(11, 98) * 100, ri(105, 300) * 100]), c = mpLate(B); return mpMcq(`Baki tertunggak ${mpRM(B)} dan bayaran lewat. Caj lewat (1%, min RM10, maks RM100) ialah`, mpIkon('kad'), mpOpts(c, [mpR2(B * 0.01), 10, 100, mpR2(B * 0.05)], mpRMf, 5)); },
-    () => { const s = ri(4, 60) * 100, rr = pick([15, 18]), f = mpFC(s, rr); return mpMcq(`Baki tidak dibayar ${mpRM(s)}, caj kewangan ${rr}% setahun. Caj kewangan sebulan ialah`, mpIkon('kad'), mpOpts(f, [mpR2(s * rr / 100), mpR2(f * 2), mpR2(s * 0.01), mpR2(s * rr / 100 / 365)], v => mpRM(v, true), 1)); }
-  ],
-  pinjam: [
-    () => { const d = mpLoanData(mpRG); return mpMcq(`Faedah bagi pinjaman ${mpRM(d.P)} pada ${mpPc(d.r)} setahun selama ${d.t} tahun ialah`, mpIkon('kereta'), mpOpts(d.I, [d.A, mpSimple(d.P, d.r, 1), d.P * d.r * d.t, mpR2(d.I / 12)], mpRMf, mpStep(d.I))); },
-    () => { if (Math.random() < .5) { const H = pick([40, 50, 60, 80, 90, 100, 120]) * 1000, dd = pick([10, 15, 20]), P = H * (100 - dd) / 100; return mpMcq(`Kereta ${mpRM(H)} dengan wang pendahuluan ${dd}%. Jumlah pinjaman ialah`, mpIkon('kereta'), mpOpts(P, [H * dd / 100, H, H + H * dd / 100, H - dd * 100], mpRMf, 1000)); }
-      const d = mpLoanData(mpRG); return mpMcq(`Jumlah bayaran balik bagi pinjaman ${mpRM(d.P)} pada ${mpPc(d.r)} setahun selama ${d.t} tahun ialah`, mpIkon('kereta'), mpOpts(d.A, [d.I, mpR2(d.P + mpSimple(d.P, d.r, 1)), mpR2(d.P + 2 * d.I), mpComp(d.P, d.r, 1, d.t)], mpRMf, mpStep(d.A))); },
-    () => { const d = mpLoanData(mpRG, true); return mpMcq(`Ansuran bulanan bagi pinjaman ${mpRM(d.P)} pada ${mpPc(d.r)} setahun selama ${d.t} tahun ialah`, mpIkon('kereta'), mpOpts(d.m, [mpR2(d.P / (12 * d.t)), mpR2(d.A / d.t), mpR2(d.A / 12), mpR2((d.P + mpSimple(d.P, d.r, 1)) / (12 * d.t))], mpRMf, 10)); }
-  ]
+  faedah: L => {
+    const P = pick([1000, 2000, 3000, 4000, 5000, 8000, 10000]), k = pick([2, 3, 4, 5]), t = pick([2, 3, 4, 5]), I = mpI(P, k, t);
+    if (L === 0) return mpMcq(`Hitung faedah mudah bagi ${mpRM(P)} pada kadar ${k}% setahun selama ${t} tahun.`, I, [mpI(P, k, 1), P + I, I * 10, I / 10], mpRM);
+    if (L === 1) {
+      const j = ri(0, 2);
+      if (j === 0) return mpMcq(`${mpRM(P)} disimpan pada kadar faedah mudah ${k}% setahun. Berapakah jumlah simpanan selepas ${t} tahun?`, P + I, [I, P + mpI(P, k, 1), P + 2 * I, P - I], mpRM);
+      if (j === 1) { const b = pick([3, 6, 9]), Q = pick([4000, 8000, 12000, 20000]), J = Q * k * b / 1200; return mpMcq(`Hitung faedah mudah bagi ${mpRM(Q)} pada kadar ${k}% setahun selama ${b} bulan.`, J, [Q * k / 100, Q * k * b / 100, Q + J, J * 2], mpRM); }
+      const [n, kk] = pick(MPKK), y = pick([2, 3, 5]); return mpMcq(`Faedah dikompaun ${kk} selama ${y} tahun. Apakah nilai <i>nt</i> dalam rumus nilai matang?`, n * y, [y, n, n + y, 12 * y, 2 * n * y], String, 1);
+    }
+    const [n, kk] = pick(MPKK.slice(0, 3)), M = mpMV(P, k, n, t); return mpMcq(`${mpRM(P)} disimpan selama ${t} tahun pada kadar ${k}% setahun, dikompaun ${kk}. Hitung nilai matang.`, M, [P + I, mpR2(M - P), mpMV(P, k * n, n, t), mpMV(P, k, n, 1), mpMV(P, k, 1, t + 1)], mpRS);
+  },
+  labur: L => {
+    if (L === 0) {
+      if (Math.random() < .4) { return pick([
+        () => mpMcq('Antara yang berikut, yang manakah mempunyai tahap kecairan yang rendah?', 'Hartanah', ['Akaun simpanan', 'Saham syarikat', 'Unit amanah']),
+        () => mpMcq('Antara yang berikut, yang manakah mempunyai tahap risiko yang paling tinggi?', 'Saham syarikat', ['Akaun simpanan', 'Simpanan tetap', 'Unit amanah']),
+        () => mpMcq('Pemilik hartanah yang menyewakan rumahnya menerima pulangan dalam bentuk', 'Sewa', ['Dividen', 'Hibah', 'Saham bonus']),
+        () => mpMcq('Pemegang saham menerima sebahagian daripada keuntungan syarikat dalam bentuk', 'Dividen', ['Sewa', 'Faedah', 'Komisen']),
+        () => mpMcq('Akaun yang manakah membolehkan pembayaran dibuat melalui cek?', 'Akaun semasa', ['Akaun simpanan', 'Akaun simpanan tetap', 'Amanah saham'])])(); }
+      const P = pick([2000, 4000, 5000, 8000, 10000]), k = pick([4, 5, 6, 8, 10, 12]); return mpMcq(`Pelaburan ${mpRM(P)} memberikan jumlah pulangan ${mpRM(P * k / 100)}. Hitung nilai pulangan pelaburan.`, k, [100 - k, k * 2, k / 2, k + 10], mpPc);
+    }
+    if (L === 1) {
+      if (Math.random() < .5) { const u = pick([1000, 2000, 3000, 4000, 5000]), h = pick([1, 1.5, 2]), d = pick([4, 5, 6]), D = u * h * d / 100; return mpMcq(`${mpG(u)} unit saham bernilai ${mpRS(h)} seunit. Dividen ialah ${d}%. Berapakah dividen yang diterima?`, D, [D * 10, D / 10, u * h + D, u * d / 100 * (h === 1 ? 2 : 1), D * 2], mpRM); }
+      const [T, u] = pick([[6000, 4000], [9000, 5000], [12000, 8000], [6000, 2500], [14400, 8000], [7200, 4500], [9600, 6000], [10800, 4500]]), k = T / u; return mpMcq(`Jumlah pelaburan ${mpRM(T)} memberikan ${mpG(u)} unit saham. Hitung kos purata seunit.`, k, [u / T, k + 0.1, k * 2, k / 2], mpRS, 0.1);
+    }
+    if (Math.random() < .5) { const [u, b, d, j] = pick([[1000, 2, 0.1, 2.2], [2000, 1, 0.05, 1.1], [1000, 4, 0.2, 4.4], [5000, 2, 0.06, 2.1], [2000, 5, 0.2, 5.5], [4000, 1, 0.04, 1.16]]), R = mpR2((d + j - b) / b * 100); return mpMcq(`Saham dibeli pada harga ${mpRS(b)} seunit dan dijual pada harga ${mpRS(j)} seunit. Dividen ialah ${mpD(d * 100)} sen seunit. Hitung nilai pulangan pelaburan.`, R, [mpR2((j - b) / b * 100), mpR2(d / b * 100), mpR2((d + j - b) / j * 100), R * 2], mpPc); }
+    const [a, p] = pick([[600, [1.5, 1.2, 1]], [1200, [2, 1.6, 1.5]], [900, [1.8, 1.5, 2]], [1200, [2.4, 2, 2.5]], [600, [0.5, 0.4, 0.6]], [1500, [2.5, 2, 3]]]), U = p.reduce((s, x) => s + a / x, 0), k = mpR2(3 * a / U); return mpMcq(`${mpRM(a)} dilaburkan setiap bulan pada harga ${mpDan(p.map(mpRS))} seunit. Hitung kos purata seunit.`, k, [mpR2((p[0] + p[1] + p[2]) / 3), p[0], Math.max(...p), mpR2(a / U)], mpRS, 0.1);
+  },
+  kad: L => {
+    if (L === 0) { const B = pick([1200, 1600, 2000, 2400, 3000, 4000, 5000, 6000]), m = B / 20; return mpMcq(`Baki tertunggak kad kredit ialah ${mpRM(B)}. Berapakah bayaran minimum jika kadarnya 5%?`, m, [B / 100, B / 10, B / 2, B - m], mpRM); }
+    if (L === 1) {
+      const j = ri(0, 2);
+      if (j === 0) { const B = pick([300, 400, 500, 600, 700, 800, 900]); return mpMcq(`Baki tertunggak ialah ${mpRM(B)}. Bayaran minimum ialah 5% atau RM50, mengikut nilai yang lebih tinggi. Berapakah bayaran minimum?`, 50, [B / 20, B / 10, B / 100, B / 20 + 50], mpRM); }
+      if (j === 1) { const B = pick([400, 600, 800, 900, 1500, 2300, 3400, 4700]), c = mpLewat(B); return mpMcq(`Baki belum dijelaskan ialah ${mpRM(B)}. Caj bayaran lewat ialah 1% atau RM10, mengikut nilai yang lebih tinggi. Berapakah caj itu?`, c, [B / 100, 10, B / 20, B / 10, B / 100 + 10], mpRM); }
+      const B = pick([1200, 2000, 2800, 3600, 4000]), m = B / 20; return mpMcq(`Baki tertunggak ialah ${mpRM(B)}. Bayaran minimum 5% telah dibuat. Berapakah baki yang belum dijelaskan?`, B - m, [m, B + m, B - B / 10, B - B / 100], mpRM);
+    }
+    const B = pick([1460, 2190, 2920, 3650, 4380, 5475, 7300]), k = pick([15, 18]), h = pick([10, 15, 20, 30]), c = mpHari(B, k, h); return mpMcq(`Baki belum dijelaskan ialah ${mpRM(B)}. Caj kewangan ialah ${k}% setahun. Hitung caj bagi tempoh ${h} hari.`, c, [B * k / 100, mpR2(B * k / 1200), mpR2(B * k * h / 36500 * 2), mpR2(B * h / 36500), mpR2(c * 10)], mpRS);
+  },
+  pinjam: L => {
+    if (L === 0) {
+      if (Math.random() < .4) { const H = pick([40000, 50000, 60000, 80000, 90000]), d = pick([10, 20]); return mpMcq(`Harga sebuah kereta ialah ${mpRM(H)}. Wang pendahuluan ialah ${d}%. Berapakah jumlah pinjaman?`, H * (100 - d) / 100, [H * d / 100, H + H * d / 100, H - H * d / 1000, H], mpRM); }
+      const P = pick([5000, 8000, 10000, 12000, 20000]), k = pick([4, 5, 6]), t = pick([2, 3, 4, 5]), I = mpI(P, k, t); return mpMcq(`Hitung faedah sama rata bagi pinjaman ${mpRM(P)} pada kadar ${k}% setahun selama ${t} tahun.`, I, [mpI(P, k, 1), P + I, I / 12, I * 10], mpRM);
+    }
+    if (L === 1) { const { P, k, t, I, A } = mpPin(mpRG); return mpMcq(`Pinjaman ${mpRM(P)} dikenakan faedah sama rata ${mpD(k)}% setahun selama ${t} tahun. Hitung jumlah bayaran balik.`, A, [I, P + mpI(P, k, 1), P - I, P + 2 * I], mpRM); }
+    const { P, k, t, A, m } = mpPin(mpRG); return Math.random() < .6
+      ? mpMcq(`Pinjaman ${mpRM(P)} dikenakan faedah sama rata ${mpD(k)}% setahun selama ${t} tahun. Hitung ansuran bulanan.`, m, [mpR2(P / 12 / t), mpR2(A / 12), mpR2((P + mpI(P, k, 1)) / 12 / t), mpR2(A / t)], mpRM)
+      : mpMcq(`Pinjaman ${mpRM(P)} dibayar balik sebanyak ${mpRM(A)} dalam ${t} tahun. Hitung kadar faedah sama rata setahun.`, k, [k * t, k + 1, mpR2((A - P) / A * 100), k / 2], mpPc);
+  }
 };
 const CQT = { faedah: 'Faedah mudah & kompaun', labur: 'Pelaburan & purata kos', kad: 'Kad kredit', pinjam: 'Pinjaman & ansuran' };
-function mpCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.faedah;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['faedah', 'faedah', 'labur', 'kad', 'pinjam'] : Object.keys(CQT);
-  return mpCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return mpCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
-
-/* pecahan bertingkat & punca (25 Nov): semua soalan Latihan, Lembaran, game & kuiz melalui mpBtO */
-for (const s in GEN) for (const l in GEN[s]) GEN[s][l] = GEN[s][l].map(f => (...a) => mpBtO(f(...a)));
-if (typeof WG === 'object') for (const k in WG) { const f = WG[k]; WG[k] = (...a) => mpBtO(f(...a)); }
-{ const c0 = cq, g0 = gq; cq = (...a) => mpBtO(c0(...a)); gq = (...a) => mpBtO(g0(...a)); }
+const mpAras = L => Math.max(0, Math.min(2, L | 0));
+function gq(level) { return CQGEN[pick(level === 0 ? ['faedah', 'faedah', 'labur', 'kad', 'pinjam'] : Object.keys(CQT))](mpAras(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](mpAras(level)); }
