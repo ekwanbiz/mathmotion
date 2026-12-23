@@ -36,12 +36,14 @@ const bsJam = t => { const h = Math.floor(t / 60), m = Math.round(t % 60); retur
 const bsF = v => +(+v).toFixed(1);
 const bsLen = t => String(t).replace(/<[^>]*>/g, '').length;
 const bsIn = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+// saiz sebenar semasa dicetak: cm = bilangan piksel rajah bagi 1 cm. Skrin tidak terjejas; dilangkau jika rajah tidak muat pada A4
+const bsCtk = (w, h, cm) => (cm && w / cm <= 17.4 && h / cm <= 22.3 ? [` class="skp" style="--sk:${(w / cm * 10).toFixed(1)}mm"`, '<style>@media print{.wsfig:not(.small) svg.skp{width:var(--sk);box-sizing:content-box}}</style>'] : ['', '']);
 function bsKanvas() {
   const K = { s: '', b: [1e9, 1e9, -1e9, -1e9] };
   K.k = (x, y) => { K.b = [Math.min(K.b[0], x), Math.min(K.b[1], y), Math.max(K.b[2], x), Math.max(K.b[3], y)]; };
   K.t = (x, y, t, c = 'tx', sz = 16, a = 'middle') => { const w = bsLen(t) * sz * .58, x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; K.k(x0, y - sz * .62); K.k(x0 + w, y + sz * .62); K.s += `<text x="${bsF(x)}" y="${bsF(y)}" style="fill:var(--${c});paint-order:stroke;stroke:var(--diag);stroke-width:4px;stroke-linejoin:round" font-size="${sz}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`; };
   K.l = (a, b, c = 'tx', w = 2.5, dash) => { K.k(...a); K.k(...b); K.s += `<line x1="${bsF(a[0])}" y1="${bsF(a[1])}" x2="${bsF(b[0])}" y2="${bsF(b[1])}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="${dash ? 'butt' : 'round'}"${dash ? ` stroke-dasharray="${dash === true ? '7 5' : dash}"` : ''}/>`; };
-  K.svg = (label, minW = 340) => { let [x0, y0, x1, y1] = K.b; x0 -= 12; y0 -= 12; x1 += 12; y1 += 12; if (x1 - x0 < minW) { const d = (minW - x1 + x0) / 2; x0 -= d; x1 += d; } return `<svg viewBox="${bsF(x0)} ${bsF(y0)} ${bsF(x1 - x0)} ${bsF(y1 - y0)}" role="img" aria-label="${esc(label || 'Gambar rajah')}" font-family="Inter, sans-serif">${K.s}</svg>`; };
+  K.svg = (label, minW = 340) => { let [x0, y0, x1, y1] = K.b; x0 -= 12; y0 -= 12; x1 += 12; y1 += 12; if (x1 - x0 < minW) { const d = (minW - x1 + x0) / 2; x0 -= d; x1 += d; } const [at, gy] = bsCtk(x1 - x0, y1 - y0, K.cm); return `<svg viewBox="${bsF(x0)} ${bsF(y0)} ${bsF(x1 - x0)} ${bsF(y1 - y0)}"${at} role="img" aria-label="${esc(label || 'Gambar rajah')}" font-family="Inter, sans-serif">${gy}${K.s}</svg>`; };
   return K;
 }
 function bsItem(K, it, X, Y, u) {
@@ -68,13 +70,13 @@ function bsItem(K, it, X, Y, u) {
 function bsUk(items, o = {}) {
   const pts = items.flatMap(it => it.p || it.l || it.uk || (it.o ? [[it.o[0] - it.o[2], it.o[1] - it.o[2]], [it.o[0] + it.o[2], it.o[1] + it.o[2]]] : [])).concat(o.pts || []);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0 || 1, h = y1 - Math.min(...ys) || 1;
-  const u = o.u || Math.min((o.W || 320) / w, (o.H || 220) / h), K = bsKanvas();
+  const u = o.u || Math.min((o.W || 320) / w, (o.H || 220) / h), K = bsKanvas(); if (o.cm) K.cm = u;
   items.forEach(it => bsItem(K, it, x => (x - x0) * u, y => (y1 - y) * u, u));
   return K.svg(o.label, o.min);
 }
 // panel grid: {g:[lajur, baris], u:px sepetak, d:[item], t:tajuk, tc, sz:'1 cm' (penanda saiz petak)}; tegak = susun menegak
 function bsPan(panels, label, tegak) {
-  const K = bsKanvas(); let ox = 0, oy = 0;
+  const K = bsKanvas(), s1 = panels.find(p => p.sz); let ox = 0, oy = 0; if (s1) K.cm = s1.u / parseFloat(s1.sz);
   panels.forEach(p => {
     const [m, n] = p.g, u = p.u, top = oy + (p.t ? 26 : 0) + (p.sz ? 26 : 0), X = x => ox + x * u, Y = y => top + (n - y) * u;
     for (let i = 0; i <= m; i++) K.s += `<line x1="${bsF(X(i))}" y1="${bsF(Y(0))}" x2="${bsF(X(i))}" y2="${bsF(Y(n))}" style="stroke:var(--dim)" stroke-width="1.2"/>`;
@@ -92,7 +94,7 @@ const bsWH = p => [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]
 const bsPr = a => a.map(x => x + '′');
 const bsSeg = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 
-const bsNb = t => String(t).replace(/(\d) : (?=[\d<])/g, '$1\u00a0:\u00a0').replace(/(\d) (mm|cm²|cm³|cm|km\/j|km|m²|m³|m)(?![\w])/g, '$1\u00a0$2');   // skala dan unit tidak terputus baris
+const bsNb = t => String(t).replace(/(\d) : (?=[\d<])/g, '$1\u00a0:\u00a0').replace(/(\d) (mm|cm²|cm³|cm|km\/j|km|m²|m³|m)(?![\w])/g, '$1\u00a0$2').replace(/1\u00a0:\u00a0<span class="fr"><span>[^<]*<\/span><span>[^<]*<\/span><\/span>[.,]?/g, '<span style="white-space:nowrap">$&</span>');   // skala dan unit tidak terputus baris
 const BS1 = d => ({ q: d.q });
 const QV = { maksud: [BS1], skala: [BS1], ukuran: [BS1], lukis: [BS1], masalah: [BS1], cerita: [BS1] };
 const bsQ = (key, q, ans, work, fig, figAns) => GEN_LQ(key, { q: bsNb(q), ans: bsNb(ans), work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
@@ -249,7 +251,7 @@ const BSSLP = [
 BS.silap = (r, i) => { const N = r.p(BSNAMA), [q, k, s, b, w] = BSSLP[i == null ? r.i(0, 3) : i % 4](r, N); return bsQ('skala', `<span class="qj">${q}${bsKj(k)}Kenal pasti kesilapan ${N} dan nyatakan jawapan yang betul.</span>`, `${s} ${b}`, w); };
 BS.garis = r => {
   const [c, km, d] = r.p([[2, 5, 6], [2, 10, 7], [1, 4, 5.5], [2, 3, 5], [1, 2, 6.5], [2, 1, 7], [1, 5, 6]]), n = km * 1e5 / c, V = ['P', 'Q'], h = 1.4, dx = Math.sqrt(d * d - h * h), it = v => `<tspan font-style="italic">${v}</tspan>`;
-  const fig = bsUk([{ p: [[-.7, -.2], [7.6, -.2], [7.6, 4.2], [-.7, 4.2]], c: 'gr', op: .08, w: 1.5 }, { l: [[0, 1.7], [dx, 1.7 + h]], c: 'am', dash: true }, { o: [0, 1.7, .1], c: 'pk', op: 1 }, { o: [dx, 1.7 + h, .1], c: 'pk', op: 1 }, { tx: [0, 2.1, it('P')] }, { tx: [dx, 2.15 + h, it('Q')] }, { tx: [dx / 2 - .1, 2.05 + h / 2 + .1, `${bsN(d)} cm`, 'am'] }, { l: [[0, .45], [c, .45]], w: 4, c: 'tx' }, { l: [[0, .3], [0, .6]], c: 'tx' }, { l: [[c, .3], [c, .6]], c: 'tx' }, { tx: [0, .9, '0', 'tx', 'middle', 14] }, { tx: [c, .9, `${km} km`, 'tx', 'middle', 14] }], { W: 400, H: 300 });
+  const fig = bsUk([{ p: [[-.7, -.2], [7.6, -.2], [7.6, 4.2], [-.7, 4.2]], c: 'gr', op: .08, w: 1.5 }, { l: [[0, 1.7], [dx, 1.7 + h]], c: 'am', dash: true }, { o: [0, 1.7, .1], c: 'pk', op: 1 }, { o: [dx, 1.7 + h, .1], c: 'pk', op: 1 }, { tx: [0, 2.1, it('P')] }, { tx: [dx, 2.15 + h, it('Q')] }, { tx: [dx / 2 - .1, 2.05 + h / 2 + .1, `${bsN(d)} cm`, 'am'] }, { l: [[0, .45], [c, .45]], w: 4, c: 'tx' }, { l: [[0, .3], [0, .6]], c: 'tx' }, { l: [[c, .3], [c, .6]], c: 'tx' }, { tx: [0, .9, '0', 'tx', 'middle', 14] }, { tx: [c, .9, `${km} km`, 'tx', 'middle', 14] }], { W: 400, H: 300, cm: 1 });
   return bsQ('skala', bsJ(`Gambar rajah menunjukkan kedudukan dua buah pekan, <i>P</i> dan <i>Q</i>, pada sebuah peta. Garis skala sepanjang ${c} cm pada peta itu mewakili ${km} km.`, `Tuliskan skala peta itu dalam bentuk ${BSN1}.`, 'Hitung jarak sebenar, dalam km, di antara <i>P</i> dengan <i>Q</i>.'), bsA(`1 : ${bsN(n)}`, `${bsN(d * km / c)} km`), [`${c} cm : ${km} km = ${c} cm : ${bsN(km * 1e5)} cm = 1 : ${bsN(n)}`, `1 cm mewakili ${bsN(km / c)} km`, `Jarak sebenar = ${bsN(d)} × ${bsN(km / c)} = ${bsN(d * km / c)} km`], fig);
 };
 BS.jadual = r => {
@@ -299,7 +301,7 @@ BS.gridL = r => {
 const bsG1 = (g, d, o = {}) => ({ g, u: Math.min(28, 400 / g[0]), sz: '1 cm', t: o.t, tc: o.tc, d });
 // objek berukuran di atas, grid 1 cm di bawah
 function bsTindih(ob, g, j) {
-  const K = bsKanvas(), pts = ob.flatMap(it => it.p || it.l || it.uk || (it.o ? [[it.o[0] - it.o[2], it.o[1] - it.o[2]], [it.o[0] + it.o[2], it.o[1] + it.o[2]]] : [])), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0, h = y1 - Math.min(...ys), GU = Math.min(28, 400 / g[0]), u = Math.min(230 / w, 150 / h), off = (g[0] * GU - w * u) / 2;
+  const K = bsKanvas(), pts = ob.flatMap(it => it.p || it.l || it.uk || (it.o ? [[it.o[0] - it.o[2], it.o[1] - it.o[2]], [it.o[0] + it.o[2], it.o[1] + it.o[2]]] : [])), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0, h = y1 - Math.min(...ys), GU = Math.min(28, 400 / g[0]), u = Math.min(230 / w, 150 / h), off = (g[0] * GU - w * u) / 2; K.cm = GU;
   K.t(g[0] * GU / 2, -34, 'Objek', 'tr', 15);
   ob.forEach(it => bsItem(K, it, x => off + (x - x0) * u, y => (y1 - y) * u, u));
   const top = K.b[3] + 46, X = x => x * GU, Y = y => top + (g[1] - y) * GU;

@@ -101,9 +101,11 @@ function wsDocHTML() {
   const head = `<header class="wshead"><h1>Lembaran Kerja · Bab ${BAB.no}: ${BAB.tajuk}</h1>
     <div class="wsfields"><span>Nama: <i></i></span><span>Kelas: <i></i></span><span>Tarikh: <i></i></span></div></header>`;
   const body = qs.map((q, i) => {
-    const luk = q.kind === 'lukis', kira = !luk || /class="bh"|Tentukan|Hitung|Nyatakan/.test(q.q);   // soalan melukis tanpa rajah perlu kotak kosong; bahagian (a), (b) perlu ruang kira
-    const kotak = luk && (!/<svg/.test(q.fig) || /Lukis (satu|dua|tiga) (subgraf|pokok)/.test(q.q));
-    const sp = (kotak ? '<div class="wslukis"></div>' : '') + (kira ? `<div class="wspace sp-${luk ? 'm' : q.lvl}"></div>` : '');
+    // soalan melukis: kotak kosong jika tiada grid/rajah untuk dilukis; ruang kira hanya jika ada bahagian yang perlu dijawab
+    const luk = q.kind === 'lukis', kira = !luk || /\b(Tentukan|Hitung|Nyatakan|Namakan|Huraikan|Jelaskan|Terangkan|Berikan|Berapa|Adakah|Bolehkah|Cari |Cadangkan|Calculate|State|Find|Determine|Name|Describe|Explain)/i.test(q.q);
+    const penuh = luk && /Lukis dengan skala penuh/i.test(q.q) && !/Pada grid/i.test(q.q);
+    const kotak = penuh || luk && (!/<svg/.test(q.fig) || /Lukis (satu|dua|tiga) (subgraf|pokok)|Lakar(kan)? (bentuk|objek)/i.test(q.q));
+    const sp = (kotak ? `<div class="wslukis${penuh ? ' penuh' : ''}"></div>` : '') + (kira ? `<div class="wspace sp-${luk ? 'm' : q.lvl}"></div>` : '');
     return `<section class="wsq"><div class="wsqh"><b>${i + 1}.</b><span class="wsqt">${q.q}</span><span class="wslv">[${LVLN[q.lvl][0]}]</span></div>
       ${q.fig ? `<div class="wsfig${q.kind === 'lukis' ? ' big' : ''}">${q.fig}</div>` : ''}
       ${sp}${kira ? '<div class="wsans">Jawapan: <i></i></div>' : ''}</section>`;
