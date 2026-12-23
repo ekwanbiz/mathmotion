@@ -79,7 +79,7 @@ S(s, 'KONSEP', 'Menilai kedudukan kewangan dan mewujudkan pelan kewangan',
   + note('Sebagai panduan am, simpan wang untuk keperluan asas sekurang-kurangnya enam bulan.', 'Tip:'),
   stack(table(['', 'Jenis', 'Contoh'], [['Pendapatan<br>(aliran tunai masuk)', 'Aktif', 'Gaji, elaun, komisen'], ['', 'Pasif', 'Sewa yang diterima, faedah, dividen'],
                                         ['Perbelanjaan<br>(aliran tunai keluar)', 'Tetap', 'Sewa rumah, insurans, ansuran rumah dan kereta, bayaran kad kredit'], ['', 'Tidak tetap', 'Petrol, barangan dapur, bil elektrik, bil air']], c, 15, False),
-        bul(s, ['Aliran tunai positif wujud jika jumlah pendapatan melebihi jumlah perbelanjaan.', 'Aliran tunai negatif wujud jika jumlah pendapatan kurang daripada jumlah perbelanjaan.'])))
+        bul(s, ['Aliran tunai positif wujud jika baki pendapatan melebihi jumlah perbelanjaan.', 'Aliran tunai negatif wujud jika baki pendapatan kurang daripada jumlah perbelanjaan.'])))
 
 # =====================================================================
 # 10.1.2 PELAN KEWANGAN DAN ALIRAN TUNAI
@@ -97,12 +97,12 @@ S(s, 'KONSEP', 'Langkah-langkah sebelum mewujudkan pelan kewangan',
 inc2, ex2 = 3200 + 800, 1500 + 700
 assert inc2 - ex2 == 1800 and 3200 - ex2 * 1.6 == -320 and 3800 + 900 + 700 - 1300 - 650 == 3450
 S(s, 'CONTOH 2', 'Menghitung aliran tunai bulanan',
-  p('<b>CONTOH 2</b> Encik Derrick menerima pendapatan aktif sebanyak RM3 200 dan pendapatan pasif sebanyak RM800 dalam sebulan. Beliau juga mempunyai perbelanjaan tetap sebanyak RM1 500 dan perbelanjaan tidak tetap sebanyak RM700 sebulan. (a) Hitung aliran tunai bulanan Encik Derrick. Jelaskan jawapan anda. (b) Jelaskan aliran tunai Encik Derrick jika pendapatan pasif tidak wujud dan jumlah perbelanjaan meningkat sebanyak 60%.')
-  + work([('Penyelesaian', ['(a) Jumlah pendapatan − Jumlah perbelanjaan = RM3 200 + RM800 − RM1 500 − RM700 = RM1 800 (Aliran tunai positif)',
+  p('<b>CONTOH 2</b> Encik Derrick menerima pendapatan aktif RM3 200 dan pendapatan pasif RM800 sebulan. Simpanan bulanannya ialah RM400, perbelanjaan tetapnya RM1 500 dan perbelanjaan tidak tetapnya RM700. (a) Hitung aliran tunai bulanan Encik Derrick. Jelaskan jawapan anda. (b) Jelaskan aliran tunai Encik Derrick jika tiada pendapatan pasif dan simpanan, serta jumlah perbelanjaan meningkat 60%.')
+  + work([('Penyelesaian', ['(a) Baki pendapatan = (RM3 200 + RM800) − RM400 = RM3 600', 'Aliran tunai = RM3 600 − (RM1 500 + RM700) = RM1 400 (Aliran tunai positif)',
                             'Aliran tunai positif adalah baik kerana Encik Derrick mempunyai lebihan untuk melabur atau menghadapi situasi kecemasan.',
-                            '(b) Jumlah perbelanjaan baharu = RM2 200 × 1.6 = RM3 520', 'RM3 200 − RM3 520 = −RM320 (Aliran tunai negatif)', 'Aliran tunai negatif akan membebankan Encik Derrick dan mungkin menyebabkan beliau menggunakan kemudahan kad kredit.'])], s, 1, 14),
-  stack(p('<b>CONTOH 3</b> Cik Janani bekerja sebagai seorang guru swasta dengan pendapatan RM3 800. Beliau juga mengajar tuisyen dan memperoleh RM900, dan menyewakan rumahnya sebanyak RM700 sebulan. Perbelanjaan tetap beliau RM1 300 dan perbelanjaan tidak tetap RM650 sebulan. Hitung aliran tunai bulanan Cik Janani. Jelaskan jawapan anda.'),
-        work([('Penyelesaian', ['RM3 800 + RM900 + RM700 − RM1 300 − RM650 = RM3 450 (Aliran tunai positif)', 'Aliran tunai positif adalah baik kerana Cik Janani boleh menyimpan wang tersebut di bank dan menikmati faedah. Faedah ini merupakan pendapatan pasif.'])], s, 1, 15)))
+                            '(b) Jumlah perbelanjaan baharu = RM2 200 × 1.6 = RM3 520', 'Aliran tunai = RM3 200 − RM3 520 = −RM320 (Aliran tunai negatif)', 'Aliran tunai negatif akan membebankan Encik Derrick dan mungkin menyebabkan beliau menggunakan kemudahan kad kredit.'])], s, 1, 14),
+  stack(p('<b>CONTOH 3</b> Cik Janani bekerja sebagai seorang guru swasta dengan pendapatan RM3 800. Beliau juga mengajar tuisyen dan memperoleh RM900, dan menyewakan rumahnya sebanyak RM700 sebulan. Perbelanjaan tetap beliau RM1 300 dan perbelanjaan tidak tetap RM650 sebulan serta simpanan RM400. Hitung aliran tunai bulanan Cik Janani. Jelaskan jawapan anda.'),
+        work([('Penyelesaian', ['Baki pendapatan = (RM3 800 + RM900 + RM700) − RM400 = RM5 000', 'Aliran tunai = RM5 000 − (RM1 300 + RM650) = RM3 050 (Aliran tunai positif)', 'Aliran tunai positif adalah baik kerana Cik Janani boleh menyimpan wang tersebut di bank dan menikmati faedah. Faedah ini merupakan pendapatan pasif.'])], s, 1, 15)))
 
 S(s, 'KONSEP', 'Melaksanakan pelan kewangan',
   p('Pelaksanaan pelan kewangan menukarkan perancangan kewangan kepada tindakan yang boleh dilaksanakan.')
