@@ -7,8 +7,8 @@
 const stRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
 const stRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
 const stI = t => String(t).replace(/_([^_<>]+)_/g, '<i>$1</i>');
-const stN = v => { const s = String(Math.round(v * 1e4) / 1e4).split('.'); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (s[1] ? '.' + s[1] : ''); };
-const stD2 = v => { const s = (Math.round(v * 100 + 1e-7) / 100).toFixed(2).split('.'); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '.' + s[1]; };
+const stN = v => { const s = String(Math.round(v * 1e4) / 1e4).split('.'); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (s[1] ? '.' + s[1] : ''); };
+const stD2 = v => { const s = (Math.round(v * 100 + 1e-7) / 100).toFixed(2).split('.'); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '.' + s[1]; };
 const stRM = v => 'RM' + (Math.abs(v - Math.round(v)) < 1e-9 ? stN(Math.round(v)) : stD2(v));
 const stList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : '' + a[0];
 const stBulat = v => Math.abs(v - Math.round(v)) < 1e-9;

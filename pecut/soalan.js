@@ -4,7 +4,7 @@
 // Setiap situasi ditulis penuh satu per satu bersama set nombor yang dipilih supaya munasabah (tiada ayat bercantum rawak).
 
 /* =================== pembantu nombor, unit & masa =================== */
-const pcN = x => { let v = Math.round(x * 100 + (x < 0 ? -1e-7 : 1e-7)) / 100; if (v === 0) v = 0; const [a, b] = String(Math.abs(v)).split('.'), g = a.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (v < 0 ? '−' : '') + g + (b ? '.' + b : ''); };
+const pcN = x => { let v = Math.round(x * 100 + (x < 0 ? -1e-7 : 1e-7)) / 100; if (v === 0) v = 0; const [a, b] = String(Math.abs(v)).split('.'), g = a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); return (v < 0 ? '−' : '') + g + (b ? '.' + b : ''); };
 const pcEx = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;
 const pcTP = x => (pcEx(x) ? '' : ' Berikan jawapan betul kepada dua tempat perpuluhan.');
 const pcGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };

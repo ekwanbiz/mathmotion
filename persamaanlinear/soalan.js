@@ -8,7 +8,7 @@ const plRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
 const plNZ = (r, a, b) => { let v; do v = r.i(a, b); while (v === 0); return v; };
 const plG = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 const plBul = v => Math.round(v * 1000) / 1000;
-const plNum = v => String(plBul(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ' ');
+const plNum = v => String(plBul(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, '\u00a0');
 const plM = v => (v < 0 ? '−' : '') + plNum(v);
 const plRM = v => 'RM' + (Number.isInteger(plBul(v)) ? plNum(v) : plBul(v).toFixed(2));
 const plI = v => `<i>${v}</i>`;

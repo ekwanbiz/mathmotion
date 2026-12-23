@@ -6,7 +6,7 @@
 /* =================== nombor dan teks =================== */
 const koN = v => { v = Math.round(v * 1000) / 1000; return fmt(Object.is(v, -0) ? 0 : v); };
 const koPr = v => (v < 0 ? `(${koN(v)})` : koN(v));
-const koRb = s => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const koRb = s => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 const koP = (x, y) => `(${koN(x)},\u00a0${koN(y)})`;
 const koT = (L, x, y) => `*${L}*${koP(x, y)}`;                       // titik berlabel dalam teks
 const koBulat = n => { const s = Math.round(Math.sqrt(n)); return s * s === n; };

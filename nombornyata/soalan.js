@@ -17,7 +17,7 @@ const nnDp = a => { let k = 0, d = 1; while (k < 9 && !Number.isInteger(a.n * d 
 
 /* ---------- paparan nombor ---------- */
 const nnM = s => String(s).replace(/-/g, '−');
-const nnRb = s => String(s).replace(/^(-?\d+)/, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
+const nnRb = s => String(s).replace(/^(-?\d+)/, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'));
 const nnD = x => nnM(nnRb(String(Math.round(x * 1e6) / 1e6)));                    // 12 500, −3.25
 const nnP = x => (x < 0 ? `(${nnD(x)})` : nnD(x));                                // berkurung jika negatif
 const nnRM = v => (Number.isInteger(v) ? 'RM' + nnRb(v) : 'RM' + nnRb(v.toFixed(2)));

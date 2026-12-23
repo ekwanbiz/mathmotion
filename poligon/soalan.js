@@ -7,7 +7,7 @@
 /* =================== pembantu nombor & teks =================== */
 const pgJum = n => (n - 2) * 180;                       // hasil tambah sudut pedalaman
 const pgPed = n => 180 - 360 / n;                       // sudut pedalaman poligon sekata
-const pgN = v => String(Math.round(v * 100) / 100).replace(/^(\d+)/, x => x.replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
+const pgN = v => String(Math.round(v * 100) / 100).replace(/^(\d+)/, x => x.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'));
 const pgD = v => `${pgN(v)}°`;
 const pgE = h => `<i>${h}</i>`;
 const PGNAMA = { 3: 'segi tiga', 4: 'segi empat', 5: 'pentagon', 6: 'heksagon', 7: 'heptagon', 8: 'oktagon', 9: 'nonagon', 10: 'dekagon' };

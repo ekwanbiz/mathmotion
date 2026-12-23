@@ -24,7 +24,7 @@ function ruM(s) {
 }
 const ruX = s => String(s).replace(/\$([^$]+)\$/g, (_, m) => (m.includes('=') && m.length < 26 ? `<span style="white-space:nowrap">${ruM(m)}</span>` : ruM(m)));
 const ruG = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-const ruN = v => { v = Math.round(v * 1e4) / 1e4; const [b, p] = String(Math.abs(v)).split('.'); return (v < 0 ? '-' : '') + b.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (p ? '.' + p : ''); };
+const ruN = v => { v = Math.round(v * 1e4) / 1e4; const [b, p] = String(Math.abs(v)).split('.'); return (v < 0 ? '-' : '') + b.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (p ? '.' + p : ''); };
 const ruRM = v => 'RM' + (Math.abs(v - Math.round(v)) < 1e-9 ? ruN(Math.round(v)) : v.toFixed(2));
 const ruSg = k => (k < 0 ? '- ' : '+ ') + ruN(Math.abs(k));                 // "+ 5" / "- 5"
 const ruTol = k => (k < 0 ? '+ ' : '- ') + ruN(Math.abs(k));                // tolak k

@@ -4,7 +4,7 @@
 // Masalah harian ditulis penuh satu per satu (BLK1–BLK3) bersama set nombor yang disemak. *AB* dalam teks menjadi huruf condong.
 
 /* =================== nombor, π dan teks =================== */
-const blRibu = s => { const [a, b] = s.split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (b ? '.' + b : ''); };
+const blRibu = s => { const [a, b] = s.split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? '.' + b : ''); };
 const bn = x => blRibu(String(Math.round(x * 1e4) / 1e4));   // ≤ 4 t.p., ribuan dengan ruang
 const b2 = x => blRibu((Math.round(x * 100 + 1e-7) / 100).toFixed(2));
 const blDp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;

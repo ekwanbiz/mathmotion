@@ -7,7 +7,7 @@ const nkG = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
 const nkGs = a => a.reduce(nkG);
 const nkL = (a, b) => a / nkG(a, b) * b;
 const nkB = v => +(+v).toFixed(6);
-const nkN = v => { const [a, b] = String(nkB(v)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (b ? '.' + b : ''); };
+const nkN = v => { const [a, b] = String(nkB(v)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? '.' + b : ''); };
 const nkRM = v => 'RM' + (Number.isInteger(nkB(v)) ? nkN(v) : (([a, b]) => nkN(+a) + '.' + b)(nkB(v).toFixed(2).split('.')));
 const nkR = a => a.map(v => typeof v === 'number' ? nkN(v) : v).join(' : ');
 const nkSimp = a => { const g = nkGs(a); return a.map(v => v / g); };

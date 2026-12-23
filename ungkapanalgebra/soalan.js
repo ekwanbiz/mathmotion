@@ -8,7 +8,7 @@ const uaRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
 const uaNZ = (r, a, b) => { let v; do v = r.i(a, b); while (v === 0); return v; };
 const uaG = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
 const uaM = s => String(s).replace(/-/g, '−');
-const uaN = v => { const [a, b] = String(+(+v).toFixed(6)).split('.'); return uaM(a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (b ? '.' + b : '')); };
+const uaN = v => { const [a, b] = String(+(+v).toFixed(6)).split('.'); return uaM(a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? '.' + b : '')); };
 const uaV = s => s.replace(/[a-z]+/gi, '<i>$&</i>');
 // pekali: nombor atau pecahan [a, b]; sebutan: [pekali, 'x²y']; ungkapan: senarai sebutan
 const uaQ = c => { if (!Array.isArray(c)) return [c, 1]; const g = uaG(c[0], c[1]); return [c[0] / g, c[1] / g]; };

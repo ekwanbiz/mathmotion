@@ -1,609 +1,489 @@
 'use strict';
 /* =================== POLA · SOALAN BAB 1 POLA DAN JUJUKAN (Tingkatan 2) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "pl" / "PL" supaya tidak bertembung dengan teras.
+// GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
+// Dimuat selepas teras/asas.js. Semua nama global berawalan "pl" / "PL". Satu kemahiran = satu ayat arahan.
+// Masalah harian ditulis penuh satu per satu bersama set nombor yang disemak (lihat alat/nota/PANDUAN-AYAT-SOALAN.md).
 
-/* =================== pembantu nombor & rawak =================== */
-// plRG untuk Latihan Kelas / games, plRW (berbenih) untuk Lembaran Kerja
-const plRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
-const plRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
-const plShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const plLs = (a, dots = true) => a.map(v => (typeof v === 'number' ? fmt(v) : v)).join(', ') + (dots ? ', …' : '');
-const plDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-const plSub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
-const plT = k => `T${plSub(k)}`;
-const plArit = (a, d, n) => Array.from({ length: n }, (_, i) => a + d * i);
-const plGeom = (a, r, n) => Array.from({ length: n }, (_, i) => a * Math.pow(r, i));
+/* =================== pembantu =================== */
+const plRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const plRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const plShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r.i(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plRd = v => Math.round(v * 1e6) / 1e6;
+// nombor: tanda tolak betul, ribuan dengan ruang
+const plN = v => { if (typeof v !== 'number') return v; v = plRd(v); const [b, p] = String(Math.abs(v)).split('.'); return (v < 0 ? '−' : '') + (b.length > 3 ? b.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : b) + (p ? '.' + p : ''); };
+const plP = v => (v < 0 ? `(${plN(v)})` : plN(v));
+const plDan = a => (a.length < 2 ? '' + a[0] : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+const plLs = a => a.map(plN).join(', ') + ', …';
+const plArit = (a, d, n) => Array.from({ length: n }, (_, i) => plRd(a + d * i));
+const plGeom = (a, k, n) => Array.from({ length: n }, (_, i) => plRd(a * Math.pow(k, i)));
 const plFib = (a, b, n) => { const s = [a, b]; while (s.length < n) s.push(s[s.length - 1] + s[s.length - 2]); return s.slice(0, n); };
 const plPascal = R => { const o = [[1]]; for (let r = 1; r <= R; r++) { const p = o[r - 1]; o.push([1, ...p.slice(1).map((v, i) => p[i] + v), 1]); } return o; };
 const plSum = a => a.reduce((s, v) => s + v, 0);
-// ungkapan Tn = a n + b (teks)
-const plTnE = (a, b) => {
-  const an = a === 1 ? 'n' : a === -1 ? '−n' : `${fmt(a)}n`;
-  if (a < 0 && b > 0) return `${b} − ${a === -1 ? '' : -a}n`;
-  if (b === 0) return an;
-  return `${an} ${b > 0 ? '+' : '−'} ${Math.abs(b)}`;
-};
-const plTn = (a, b) => `Tₙ = ${plTnE(a, b)}`;
-// gantian: a(k) + b
-const plGanti = (a, b, k) => (a < 0 && b > 0 ? `${b} − ${-a === 1 ? '' : -a}(${k})` : `${a === 1 ? '' : a === -1 ? '−' : fmt(a)}(${k})${b ? ` ${b > 0 ? '+' : '−'} ${Math.abs(b)}` : ''}`);
+const plGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+// pecahan n/d dalam bentuk termudah
+const plFr = (n, d) => { const g = plGcd(n, d) || 1; n /= g; d /= g; return d === 1 ? plN(n) : (n < 0 ? '−' : '') + fr(Math.abs(n), d); };
+const plV = s => `<i>${s}</i>`;
+const plTk = k => `<i>T</i><sub>${k}</sub>`;
+// ungkapan: a + dn (n = 0, 1, 2, …) dan dn + b (n = 1, 2, 3, …)
+const plDn = d => `${Math.abs(d) === 1 ? '' : plN(Math.abs(d))}<i>n</i>`;
+const plE0 = (a, d) => (a === 0 ? (d < 0 ? '−' : '') + plDn(d) : `${plN(a)} ${d < 0 ? '−' : '+'} ${plDn(d)}`);
+const plE1 = (d, b) => (b === 0 ? (d < 0 ? '−' : '') + plDn(d) : d < 0 && b > 0 ? `${plN(b)} − ${plDn(d)}` : `${d < 0 ? '−' : ''}${plDn(d)} ${b < 0 ? '−' : '+'} ${plN(Math.abs(b))}`);
+const PLN0 = '<i>n</i> = 0, 1, 2, 3, …', PLN1 = '<i>n</i> = 1, 2, 3, 4, …';
+const plKira = (a, d, k) => `${plN(a)} ${d < 0 ? '−' : '+'} ${plN(Math.abs(d))}(${k})`;
+const PLKE = ['', 'pertama', 'kedua', 'ketiga', 'keempat', 'kelima', 'keenam', 'ketujuh', 'kelapan', 'kesembilan', 'kesepuluh', 'kesebelas', 'kedua belas'];
+const plJam = t => { t = ((t % 1440) + 1440) % 1440; const h = Math.floor(t / 60), m = t % 60; if (!t) return '12:00 tengah malam'; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'pagi' : h < 13 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'}`; };
+const plMasa = m => { const j = Math.floor(m / 60), s = m % 60; return [j ? `${j} jam` : '', s ? `${s} minit` : ''].filter(Boolean).join(' '); };
+// soalan panjang dan bahagian (a), (b), …
+const plJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const plA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const plTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const PLNAMA = ['Aina', 'Hafiz', 'Mei Ling', 'Kumar', 'Farah', 'Jason', 'Nurul', 'Devi'];
 
-/* ---------- jenis pola: tambah / tolak / darab / bahagi ---------- */
+const QV = { soalan: [d => ({ q: d.q })] };
+const plQ = (q, ans, work, fig, figAns, lebih) => GEN_LQ('soalan', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, lebih || {}));
+
+/* ---------- pola: tambah / tolak / darab / bahagi ---------- */
 const PLOP = {
-  add: k => `Tambah ${k} kepada nombor sebelumnya`,
-  sub: k => `Tolak ${k} daripada nombor sebelumnya`,
-  mul: k => `Darab nombor sebelumnya dengan ${k}`,
-  div: k => `Bahagi nombor sebelumnya dengan ${k}`
+  add: k => `Menambah ${plN(k)} kepada nombor sebelumnya`,
+  sub: k => `Menolak ${plN(k)} daripada nombor sebelumnya`,
+  mul: k => `Mendarab nombor sebelumnya dengan ${plN(k)}`,
+  div: k => `Membahagi nombor sebelumnya dengan ${plN(k)}`
 };
 const PLSYM = { add: '+', sub: '−', mul: '×', div: '÷' };
-// jujukan rawak: { seq, kind, k, desc, next }
-function plSeq(r, kind, len, neg) {
-  kind = kind || r.p(['add', 'add', 'sub', 'sub', 'mul', 'div']);
-  len = len || 5;
-  let seq, k;
-  if (kind === 'add') { k = r.i(2, 12); const a = neg && r.f() < .5 ? -r.i(2, 4) * k + r.i(0, k - 1) : r.i(1, 30); seq = plArit(a, k, len + 1); }
-  else if (kind === 'sub') { k = r.i(2, 9); const a = neg && r.f() < .5 ? r.i(1, 3) * k + r.i(1, k - 1) : k * len + r.i(2, 40); seq = plArit(a, -k, len + 1); }
-  else if (kind === 'mul') { k = r.p([2, 2, 3, 3, 4, 5]); const L = k >= 4 ? 4 : len; let a; do a = r.i(1, k === 2 ? 9 : 4); while (a * Math.pow(k, L) > 2000); seq = plGeom(a, k, L + 1); len = L; }
-  else { k = r.p([2, 2, 3, 3, 4, 5]); const L = k >= 4 ? 4 : len; const c = r.i(1, k === 2 ? 9 : 3); seq = plGeom(c, k, L + 1).reverse(); len = L; }
-  return { seq: seq.slice(0, len), next: seq[len], kind, k, desc: PLOP[kind](k) };
+const plTeks = d => PLOP[d.kind](d.k);
+const plDa = d => (d > 0 ? { kind: 'add', k: d } : { kind: 'sub', k: -d });
+const plLangkah = (s, d, i) => `${plN(s[i])} ${PLSYM[d.kind]} ${plN(d.k)} = ${plN(s[i + 1])}`;
+const plKerja = (s, d, n = 3) => Array.from({ length: Math.min(n, s.length - 1) }, (_, i) => plLangkah(s, d, i)).join(', ');
+// urutan rawak n nombor; neg = benarkan nombor negatif
+function plSeq(r, kind, n, neg) {
+  let s, k;
+  if (kind === 'add') { k = r.i(3, 15); s = plArit(neg ? -r.i(1, 25) : r.i(1, 30), k, n); }
+  else if (kind === 'sub') { k = r.i(3, 14); s = plArit(neg ? r.i(-9, k + 5) : k * n + r.i(1, 40), -k, n); }
+  else {
+    k = r.p(n > 5 ? [2, 2, 3] : [2, 3, 3, 4, 5]); let a; do a = r.i(1, 9); while (a * Math.pow(k, n - 1) > 2600);
+    s = plGeom(neg ? -a : a, k, n); if (kind === 'div') s = s.reverse();
+  }
+  return { s, kind, k };
 }
-// huraian salah yang munasabah (untuk soalan "Adakah ... betul?")
-const plWrongDesc = d => {
-  if (d.kind === 'add') return PLOP.sub(d.k);
-  if (d.kind === 'sub') return PLOP.add(d.k);
-  if (d.kind === 'mul') return PLOP.add(d.seq[1] - d.seq[0]);
-  return PLOP.sub(d.seq[0] - d.seq[1]);
-};
-const plOpW = d => { const s = d.seq; return [`${fmt(s[0])} ${PLSYM[d.kind]} ${d.k} = ${fmt(s[1])}, ${fmt(s[1])} ${PLSYM[d.kind]} ${d.k} = ${fmt(s[2])}, …`]; };
+const PLK4 = ['add', 'sub', 'mul', 'div'];
+const plPilih = (r, i, a) => a[i == null ? r.i(0, a.length - 1) : i % a.length];
 
 /* =================== rajah (var(--…) supaya ikut tema) =================== */
-const plTx = (x, y, t, c = 'tx', sz = 18, a = 'middle', w = 700) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-// sebaris kotak nombor; o = { blank:[i], hi:[i], ops:[teks], subs:[teks], c }
+const plTx = (x, y, t, c = 'tx', sz = 18, w = 700, x2 = '') => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central"${x2}>${t}</text>`;
+const plSvg = (w, h, s, label) => `<svg viewBox="0 0 ${Math.round(w)} ${Math.round(h)}" role="img" aria-label="${esc(label)}">${s}</svg>`;
+// sebaris kotak nombor (games)
 function plRowFig(vals, o = {}) {
-  const n = vals.length, w = vals.some(v => String(typeof v === 'number' ? fmt(v) : v).length > 3) ? 64 : 54, gap = 14, top = o.ops ? 44 : 10;
-  const Wd = n * w + (n - 1) * gap + 24, Hd = top + 52 + (o.subs ? 30 : 10);
+  const n = vals.length, w = vals.some(v => String(plN(v)).length > 3) ? 66 : 54, gap = 12, hd = 70 + (o.subs ? 26 : 0);
   let s = '';
   vals.forEach((v, i) => {
-    const x = 12 + i * (w + gap), bl = (o.blank || []).includes(i), hi = (o.hi || []).includes(i);
-    const c = bl ? 'tr' : hi ? (o.c || 'gr') : 'bd';
-    s += `<rect x="${x}" y="${top}" width="${w}" height="50" rx="11" style="fill:${bl || hi ? `color-mix(in srgb,var(--${bl ? 'tr' : o.c || 'gr'}) 16%,transparent)` : 'var(--surf)'};stroke:var(--${c})" stroke-width="2.2"${bl ? ' stroke-dasharray="6 4"' : ''}/>`;
-    s += plTx(x + w / 2, top + 26, typeof v === 'number' ? fmt(v) : v, bl ? 'tr' : hi ? (o.c || 'gr') : 'tx', String(v).length > 4 ? 16 : 20);
-    if (o.subs) s += plTx(x + w / 2, top + 70, o.subs[i], 'mu', 19, 'middle', 600);
+    const x = 12 + i * (w + gap), t = v === '?' || v === 'x' || v === 'y';
+    s += `<rect x="${x}" y="10" width="${w}" height="50" rx="8" style="fill:${t ? 'color-mix(in srgb,var(--tr) 16%,transparent)' : 'var(--surf)'};stroke:var(--${t ? 'tr' : 'bd'})" stroke-width="2.2"${t ? ' stroke-dasharray="6 4"' : ''}/>`;
+    s += plTx(x + w / 2, 36, plN(v), t ? 'tr' : 'tx', String(plN(v)).length > 4 ? 16 : 20, 700, v === 'x' || v === 'y' ? ' font-style="italic"' : '');
+    if (o.subs) s += plTx(x + w / 2, 78, o.subs[i], 'mu', 15, 600);
   });
-  (o.ops || []).forEach((t, i) => {
-    if (!t) return;
-    const a = 12 + i * (w + gap) + w / 2 + 6, b = a + w + gap - 12, m = (a + b) / 2;
-    s += `<path d="M${a} ${top - 3} Q${m} ${top - 30} ${b} ${top - 3}" style="fill:none;stroke:var(--pu)" stroke-width="2.4" stroke-linecap="round"/>`;
-    s += plTx(m, top - 26, t, 'pu', 14);
-  });
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${esc(o.label || 'Senarai nombor')}" font-family="Inter, sans-serif">${s}</svg>`;
+  return plSvg(n * w + (n - 1) * gap + 24, hd, s, 'Senarai nombor');
 }
-// segi tiga Pascal baris 0..R; o = { hide:[r,k], hi:[[r,k]…] }
+// Segi Tiga Pascal baris 0..R; o.ganti = { 'r,k': teks }, o.kosong = bilangan baris terakhir yang dikosongkan
 function plPascalFig(R, o = {}) {
-  const P = plPascal(R), dx = 46, dy = 42, Wd = (R + 1) * dx + 24, Hd = (R + 1) * dy + 18;
+  const P = plPascal(R), dx = 48, dy = 42, W = Math.max((R + 1) * dx + 24, 260), g = o.ganti || {};
   let s = '';
   P.forEach((row, r) => row.forEach((v, k) => {
-    const x = Wd / 2 + (k - r / 2) * dx, y = 30 + r * dy, hid = o.hide && o.hide[0] === r && o.hide[1] === k, hi = (o.hi || []).some(([a, b]) => a === r && b === k);
-    s += `<circle cx="${+x.toFixed(1)}" cy="${y}" r="19" style="fill:${hid || hi ? `color-mix(in srgb,var(--${hid ? 'tr' : 'pu'}) 18%,transparent)` : 'var(--surf)'};stroke:var(--${hid ? 'tr' : hi ? 'pu' : k === 0 || k === r ? 'am' : 'bd'})" stroke-width="2"${hid ? ' stroke-dasharray="5 4"' : ''}/>`;
-    s += plTx(x, y + 1, hid ? '?' : v, hid ? 'tr' : hi ? 'pu' : 'tx', v >= 100 ? 13 : v >= 10 ? 15 : 17);
+    const x = W / 2 + (k - r / 2) * dx, y = 28 + r * dy, t = g[`${r},${k}`], kos = o.kosong && r > R - o.kosong && !(k === 0 || k === r);
+    s += `<rect x="${+(x - 22).toFixed(1)}" y="${y - 18}" width="44" height="36" rx="5" style="fill:${t !== undefined || kos ? 'color-mix(in srgb,var(--tr) 16%,transparent)' : 'var(--surf)'};stroke:var(--${t !== undefined || kos ? 'tr' : 'bd'})" stroke-width="2"/>`;
+    if (!kos) s += plTx(x, y + 1, t !== undefined ? t : v, t !== undefined ? 'tr' : 'tx', 17, 700, t !== undefined && isNaN(t) ? ' font-style="italic"' : '');
   }));
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Segi tiga Pascal" font-family="Inter, sans-serif">${s}</svg>`;
+  return plSvg(W, (R + 1) * dy + 14, s, 'Segi Tiga Pascal');
 }
-/* ---------- pola objek: batang mancis & titik ---------- */
+
+/* ---------- corak objek ---------- */
+const plBatang = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), a = [p[0] + dx / L * 3, p[1] + dy / L * 3], b = [q[0] - dx / L * 3, q[1] - dy / L * 3]; return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" style="stroke:var(--am)" stroke-width="4" stroke-linecap="round"/><circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="3.4" style="fill:var(--rd)"/>`; };
+const plTitik = (x, y, c = 'tr') => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" style="fill:var(--${c})"/>`;
+// jubin hitam / putih: warna tetap supaya betul dalam mod gelap, cerah dan cetakan
+const plJubin = (x, y, u, hitam) => `<rect x="${x}" y="${y}" width="${u}" height="${u}" fill="${hitam ? '#1b1b1b' : '#ffffff'}" stroke="#7a7a7a" stroke-width="1.6"/>`;
+const plPetak = (x, y, u) => `<rect x="${x}" y="${y}" width="${u}" height="${u}" style="fill:color-mix(in srgb,var(--pu) 28%,transparent);stroke:var(--tx)" stroke-width="1.6"/>`;
+const plButang = (x, y) => `<circle cx="${x}" cy="${y}" r="9" style="fill:color-mix(in srgb,var(--pk) 45%,transparent);stroke:var(--pk)" stroke-width="1.8"/>${[[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="1.3" style="fill:var(--tx)"/>`).join('')}`;
+// setiap jenis: f(n) = bilangan, u = unit jawapan, b = nama benda, d(n) = { s, w, h }, t = pola
 const PLOBJ = {
-  sq: { a: 3, b: 1, unit: 'batang mancis', nama: 'petak sebaris yang dibina daripada batang mancis' },
-  tri: { a: 2, b: 1, unit: 'batang mancis', nama: 'segi tiga sebaris yang dibina daripada batang mancis' },
-  dL: { a: 2, b: -1, unit: 'titik', nama: 'susunan titik berbentuk huruf L' },
-  dP: { a: 2, b: 2, unit: 'titik', nama: 'dua baris titik' },
-  dSq: { sq: true, unit: 'titik', nama: 'susunan titik berbentuk segi empat sama' },
-  dTri: { trin: true, unit: 'titik', nama: 'susunan titik berbentuk segi tiga' }
+  petak: { a: 3, b: 1, f: n => 3 * n + 1, u: 'batang mancis', nm: 'batang mancis', d: n => { const u = 26; let s = ''; for (let i = 0; i < n; i++) s += plBatang([i * u, 0], [i * u + u, 0]) + plBatang([i * u, u], [i * u + u, u]); for (let i = 0; i <= n; i++) s += plBatang([i * u, u], [i * u, 0]); return { s, w: n * u, h: u }; } },
+  segi3: { a: 2, b: 1, f: n => 2 * n + 1, u: 'batang mancis', nm: 'batang mancis', d: n => { const u = 30, h = u * .866, B = j => [j * u, h], T = j => [u / 2 + j * u, 0], E = {}; let s = ''; for (let i = 0; i < n; i++) { const t = i % 2 ? [T((i - 1) / 2), T((i + 1) / 2), B((i + 1) / 2)] : [B(i / 2), B(i / 2 + 1), T(i / 2)]; [[0, 1], [1, 2], [2, 0]].forEach(([a, b]) => { const k = [t[a], t[b]].map(p => p.map(v => v.toFixed(1)).join(',')).sort().join('|'); if (!E[k]) { E[k] = 1; s += plBatang(t[a], t[b]); } }); } return { s, w: (n + 1) / 2 * u, h }; } },
+  heks: { a: 5, b: 1, f: n => 5 * n + 1, u: 'batang mancis', nm: 'batang mancis', d: n => { const L = 20, w = L * 1.732; let s = ''; for (let i = 0; i < n; i++) { const x = i * w; s += plBatang([x, L / 2], [x + w / 2, 0]) + plBatang([x + w / 2, 0], [x + w, L / 2]) + plBatang([x, L * 1.5], [x + w / 2, 2 * L]) + plBatang([x + w / 2, 2 * L], [x + w, L * 1.5]); } for (let i = 0; i <= n; i++) s += plBatang([i * w, L * 1.5], [i * w, L / 2]); return { s, w: n * w, h: 2 * L }; } },
+  silang: { a: 4, b: -3, f: n => 4 * n - 3, u: 'buah segi empat sama', nm: 'segi empat sama', d: n => { const u = 15, m = n - 1; let s = plPetak(m * u, m * u, u); for (let i = 1; i <= m; i++) s += plPetak((m - i) * u, m * u, u) + plPetak((m + i) * u, m * u, u) + plPetak(m * u, (m - i) * u, u) + plPetak(m * u, (m + i) * u, u); return { s, w: (2 * n - 1) * u, h: (2 * n - 1) * u }; } },
+  butang: { a: 6, b: 0, f: n => 6 * n, u: 'biji butang', nm: 'butang', d: n => { let s = ''; for (let i = 0; i < 2 * n; i++) for (let j = 0; j < 3; j++) s += plButang(10 + i * 21, 10 + j * 21); return { s, w: (2 * n - 1) * 21 + 20, h: 62 }; } },
+  titikL: { a: 2, b: -1, f: n => 2 * n - 1, u: 'titik', nm: 'titik', d: n => { const g = 15; let s = ''; for (let i = 0; i < n; i++) s += plTitik(0, i * g); for (let i = 1; i < n; i++) s += plTitik(i * g, (n - 1) * g); return { s, w: (n - 1) * g, h: (n - 1) * g }; } },
+  titikV: { a: 2, b: 1, f: n => 2 * n + 1, u: 'titik', nm: 'titik', d: n => { const g = 13; let s = plTitik(n * g, n * g, 'gr'); for (let i = 1; i <= n; i++) s += plTitik((n - i) * g, (n - i) * g, 'gr') + plTitik((n + i) * g, (n - i) * g, 'gr'); return { s, w: 2 * n * g, h: n * g }; } },
+  jubin: { a: 2, b: 6, f: n => 2 * n + 6, u: 'keping jubin putih', nm: 'jubin putih', d: n => { const u = 17; let s = ''; for (let i = 0; i < n + 2; i++) for (let j = 0; j < 3; j++) s += plJubin(i * u, j * u, u, j === 1 && i > 0 && i <= n); return { s, w: (n + 2) * u, h: 3 * u }; } },
+  tangga: { f: n => n * (n + 1) / 2, u: 'buah kotak', nm: 'kotak', d: n => { const u = 18; let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) s += plPetak(i * u, (n - 1 - j) * u, u); return { s, w: n * u, h: n * u }; } },
+  tigaT: { f: n => n * (n + 1) / 2, u: 'titik', nm: 'titik', d: n => { const g = 16; let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) s += plTitik((j - i / 2) * g + (n - 1) * g / 2, i * g, 'pu'); return { s, w: (n - 1) * g, h: (n - 1) * g }; } },
+  empatT: { f: n => n * n, u: 'titik', nm: 'titik', d: n => { const g = 15; let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += plTitik(j * g, i * g, 'pk'); return { s, w: (n - 1) * g, h: (n - 1) * g }; } },
+  meja: { a: 2, b: 2, f: n => 2 * n + 2, u: 'buah kerusi', nm: 'kerusi', d: n => { const u = 30; let s = ''; for (let i = 0; i < n; i++) s += `<rect x="${12 + i * u}" y="12" width="${u}" height="${u}" style="fill:color-mix(in srgb,var(--am) 30%,transparent);stroke:var(--am)" stroke-width="2"/>${plTitik(12 + i * u + u / 2, 4, 'tx')}${plTitik(12 + i * u + u / 2, u + 20, 'tx')}`; s += plTitik(4, 12 + u / 2, 'tx') + plTitik(n * u + 20, 12 + u / 2, 'tx'); return { s, w: n * u + 24, h: u + 24 }; } },
+  poli: { f: n => n + 2, u: 'sisi', nm: 'sisi', d: n => { const R = 26, m = n + 2, p = Array.from({ length: m }, (_, i) => { const t = -Math.PI / 2 + (m % 2 ? 0 : Math.PI / m) + 2 * Math.PI * i / m; return `${(R + R * Math.cos(t)).toFixed(1)},${(R + R * Math.sin(t)).toFixed(1)}`; }).join(' '); return { s: `<polygon points="${p}" style="fill:color-mix(in srgb,var(--pk) 24%,transparent);stroke:var(--tx)" stroke-width="2"/>`, w: 2 * R, h: 2 * R }; } }
 };
-const plObjN = (kind, n) => { const o = PLOBJ[kind]; return o.sq ? n * n : o.trin ? n * (n + 1) / 2 : o.a * n + o.b; };
-const plStick = (p, q) => `<line x1="${+p[0].toFixed(1)}" y1="${+p[1].toFixed(1)}" x2="${+q[0].toFixed(1)}" y2="${+q[1].toFixed(1)}" style="stroke:var(--am)" stroke-width="4" stroke-linecap="round"/><circle cx="${+q[0].toFixed(1)}" cy="${+q[1].toFixed(1)}" r="3.6" style="fill:var(--rd)"/>`;
-const plDot = (x, y, c = 'tr') => `<circle cx="${+x.toFixed(1)}" cy="${+y.toFixed(1)}" r="5.5" style="fill:var(--${c})"/>`;
-// lukis satu rajah objek; pulangkan { s, w, h, cnt }
-function plObjDraw(kind, n, x0, y0) {
-  let s = '', cnt = 0;
-  const u = 26, sh = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); s += plStick([p[0] + dx / L * 3, p[1] + dy / L * 3], [q[0] - dx / L * 3, q[1] - dy / L * 3]); cnt++; };
-  if (kind === 'sq') {
-    for (let i = 0; i < n; i++) { sh([x0 + i * u, y0], [x0 + (i + 1) * u, y0]); sh([x0 + i * u, y0 + u], [x0 + (i + 1) * u, y0 + u]); }
-    for (let i = 0; i <= n; i++) sh([x0 + i * u, y0 + u], [x0 + i * u, y0]);
-    return { s, w: n * u, h: u, cnt };
-  }
-  if (kind === 'tri') {
-    const h = u * .866, B = j => [x0 + j * u, y0 + h], T = j => [x0 + u / 2 + j * u, y0], E = [];
-    for (let i = 0; i < n; i++) {
-      const t = i % 2 === 0 ? [B(i / 2), B(i / 2 + 1), T(i / 2)] : [T((i - 1) / 2), T((i + 1) / 2), B((i + 1) / 2)];
-      [[0, 1], [1, 2], [2, 0]].forEach(([a, b]) => { const k = [t[a], t[b]].map(p => p.join(',')).sort().join('|'); if (!E.includes(k)) { E.push(k); sh(t[a], t[b]); } });
-    }
-    return { s, w: (Math.ceil(n / 2) + (n % 2 ? 0 : .5)) * u, h, cnt };
-  }
-  const g = 15;
-  if (kind === 'dL') { for (let i = 0; i < n; i++) { s += plDot(x0, y0 + i * g); cnt++; } for (let i = 1; i < n; i++) { s += plDot(x0 + i * g, y0 + (n - 1) * g); cnt++; } return { s, w: (n - 1) * g, h: (n - 1) * g, cnt }; }
-  if (kind === 'dP') { for (let i = 0; i <= n; i++) { s += plDot(x0 + i * g, y0, 'gr') + plDot(x0 + i * g, y0 + g, 'gr'); cnt += 2; } return { s, w: n * g, h: g, cnt }; }
-  if (kind === 'dSq') { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { s += plDot(x0 + j * g, y0 + i * g, 'pk'); cnt++; } return { s, w: (n - 1) * g, h: (n - 1) * g, cnt }; }
-  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { s += plDot(x0 + (j - i / 2) * g + (n - 1) * g / 2, y0 + i * g, 'pu'); cnt++; }
-  return { s, w: (n - 1) * g, h: (n - 1) * g, cnt };
-}
-function plObjFig(kind, ns) {
-  ns = ns || [1, 2, 3];
-  let x = 14, s = '', H = 0;
-  const parts = ns.map(n => { const d = plObjDraw(kind, n, 0, 0); H = Math.max(H, d.h); return d; });
-  parts.forEach((d, i) => {
-    const pw = Math.max(d.w, 60), dd = plObjDraw(kind, ns[i], x + (pw - d.w) / 2, 12 + (H - d.h));
-    s += dd.s + plTx(x + pw / 2, H + 42, `Rajah ${ns[i]}`, 'mu', 14, 'middle', 600);
-    x += pw + 30;
-  });
-  return `<svg viewBox="0 0 ${Math.round(x - 16)} ${Math.round(H + 58)}" role="img" aria-label="Pola objek Rajah ${ns.join(', ')}" font-family="Inter, sans-serif">${s}</svg>`;
+function plCorak(kind, ns, nama = 'Corak') {
+  const o = PLOBJ[kind], D = ns.map(n => o.d(n)), H = Math.max(...D.map(d => d.h)), g = 30;
+  let x = 18, s = '';
+  D.forEach((d, i) => { const pw = Math.max(d.w, 62); s += `<g transform="translate(${(x + (pw - d.w) / 2).toFixed(1)} ${(16 + H - d.h).toFixed(1)})">${d.s}</g>` + plTx(x + pw / 2, H + 42, `${nama} ${ns[i]}`, 'mu', 14, 600); x += pw + g; });
+  return plSvg(x - g + 18, H + 58, s, `${nama} ${ns.join(', ')}`);
 }
 
-/* =================== data bersama =================== */
-const PLBS1 = [
-  ['Setiap baris segi tiga Pascal bermula dan berakhir dengan nombor 1.', true, 'Nombor di hujung setiap baris segi tiga Pascal ialah 1.'],
-  ['Dalam segi tiga Pascal, setiap nombor ialah hasil darab dua nombor di atasnya.', false, 'Setiap nombor ialah hasil TAMBAH dua nombor di atasnya.'],
-  ['Nombor Fibonacci selepas 8 ialah 13.', true, 'Nombor sebelum 8 ialah 5, maka 5 + 8 = 13.'],
-  ['Semua nombor yang berakhir dengan digit 5 ialah nombor genap.', false, 'Nombor yang berakhir dengan 5 tidak boleh dibahagi tepat dengan 2, maka ia nombor ganjil.'],
-  ['Pola nombor genap dan nombor ganjil ialah tambah 2 kepada nombor sebelumnya.', true, '2, 4, 6, … dan 1, 3, 5, … kedua-duanya bertambah 2.'],
-  ['Hasil tambah dua nombor ganjil ialah nombor ganjil.', false, 'Contoh: 3 + 5 = 8 ialah nombor genap.'],
-  ['Nombor Fibonacci diperoleh dengan menambah dua nombor sebelumnya.', true, '0, 1, 1, 2, 3, 5, … : setiap nombor = hasil tambah dua nombor sebelumnya.'],
-  ['Hasil tambah nombor dalam setiap baris segi tiga Pascal ialah 1, 2, 4, 8, 16, …', true, 'Jumlah setiap baris didarab dengan 2.']
-];
-const PLBS2 = [
-  ['Jujukan ialah set nombor atau objek yang disusun mengikut suatu pola.', true, 'Itulah maksud jujukan.'],
-  ['2, 5, 9, 11, … ialah satu jujukan.', false, 'Bezanya 3, 4, 2 – tidak mengikut pola yang tetap.'],
-  ['Pola bagi jujukan 40, 36, 32, 28, … ialah tolak 4 daripada nombor sebelumnya.', true, '40 − 4 = 36, 36 − 4 = 32, 32 − 4 = 28.'],
-  ['Pola bagi jujukan 3, 6, 12, 24, … ialah tambah 3 kepada nombor sebelumnya.', false, '6 + 3 = 9, bukan 12. Polanya ialah darab nombor sebelumnya dengan 2.'],
-  ['Sebutan seterusnya bagi jujukan 81, 27, 9, … ialah 3.', true, 'Pola: bahagi dengan 3, maka 9 ÷ 3 = 3.'],
-  ['Jujukan tidak boleh mengandungi nombor negatif.', false, 'Contoh: −8, −5, −2, 1, … ialah jujukan (tambah 3).'],
-  ['Setiap nombor dalam suatu jujukan dipanggil sebutan.', true, 'Nombor dalam jujukan dipanggil sebutan.'],
-  ['1, 4, 7, 10, … dan 10, 7, 4, 1, … mempunyai pola yang sama.', false, 'Jujukan pertama tambah 3, jujukan kedua tolak 3.']
-];
-const PLNAMA2 = ['Aina', 'Hafiz', 'Kumar', 'Mei Ling', 'Farah', 'Jason'];
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 1.1 Pola ---------- */
-  huraiPola: [
-    ({ ls }) => ({ q: `Huraikan pola bagi senarai nombor berikut: ${ls}` }),
-    ({ ls }) => ({ q: `Nyatakan peraturan pola nombor ${ls}` }),
-    ({ ls }) => ({ q: `Perhatikan senarai nombor ${ls} Apakah pola senarai nombor ini?` }),
-    ({ ls, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata pola bagi ${ls} ialah "${wrong.toLowerCase()}". Adakah ${N} betul?` }, salah(N, ans, 'Semak hubungan antara setiap nombor dengan nombor sebelumnya.')); }
-  ],
-  seterusnya: [
-    ({ ls }) => ({ q: `Nyatakan nombor seterusnya bagi pola ${ls}` }),
-    ({ ls }) => ({ q: `Berdasarkan pola ${ls} apakah nombor yang berikutnya?` }),
-    ({ ls, n }) => ({ q: `Senarai nombor ${ls} mengikut satu pola. Cari nombor ke-${n + 1}.` }),
-    ({ ls }) => ({ q: `Lengkapkan pola: ${ls.replace(', …', '')}, ___` })
-  ],
-  genap: [
-    ({ jenis, a, b }) => ({ q: `Senaraikan semua nombor ${jenis} di antara ${a} dan ${b}.` }),
-    ({ jenis, a, b }) => ({ q: `Tulis semua nombor ${jenis} yang lebih besar daripada ${a} dan kurang daripada ${b}.` }),
-    ({ jenis, a, b }) => ({ q: `Nyatakan nombor ${jenis} yang terletak di antara ${a} dengan ${b}.` })
-  ],
-  pilihGenap: [
-    ({ jenis, ls }) => ({ q: `Antara nombor berikut, yang manakah nombor ${jenis}? ${ls}` }),
-    ({ jenis, ls }) => ({ q: `Bulatkan semua nombor ${jenis}: ${ls}` }),
-    ({ jenis, ls }) => ({ q: `Kenal pasti nombor ${jenis} dalam senarai ${ls}` })
-  ],
-  pascal: [
-    () => ({ q: 'Rajah di bawah menunjukkan sebahagian daripada segi tiga Pascal. Cari nombor yang diwakili oleh ?.' }),
-    () => ({ q: 'Lengkapkan segi tiga Pascal di bawah dengan mencari nilai ?.' }),
-    () => ({ q: 'Berdasarkan pola segi tiga Pascal di bawah, apakah nombor yang tersembunyi?' }),
-    ({ wrongV, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata nombor ? dalam segi tiga Pascal di bawah ialah ${wrongV}. Adakah ${N} betul?` }, salah(N, ans, `${N} mendarab dua nombor di atasnya. Sepatutnya tambah.`)); }
-  ],
-  fibo: [
-    ({ ls }) => ({ q: `Lengkapkan nombor Fibonacci berikut: ${ls}` }),
-    ({ ls }) => ({ q: `Senarai berikut ialah nombor Fibonacci. Cari nombor yang tertinggal: ${ls}` }),
-    ({ ls }) => ({ q: `Isi tempat kosong dalam pola Fibonacci ${ls}` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  polaObjek: [
-    ({ nama, unit, m }) => ({ q: `Rajah di bawah menunjukkan pola ${nama}. Berapakah bilangan ${unit} dalam Rajah ${m}?` }),
-    ({ unit, m }) => ({ q: `Perhatikan pola di bawah. Hitung bilangan ${unit} yang diperlukan untuk Rajah ${m}.` }),
-    ({ unit, m }) => ({ q: `Pola di bawah berterusan. Nyatakan bilangan ${unit} dalam Rajah ${m}.` }),
-    ({ nama, unit, m }) => ({ q: `Rajah 1, 2 dan 3 menunjukkan ${nama}. Jika pola ini diteruskan, berapakah ${unit} dalam Rajah ${m}?` })
-  ],
-  pascalJum: [
-    ({ ls }) => ({ q: `Hitung hasil tambah semua nombor dalam baris segi tiga Pascal yang bermula dengan ${ls}` }),
-    ({ ls }) => ({ q: `Satu baris segi tiga Pascal bermula dengan ${ls} Cari jumlah semua nombor dalam baris itu.` }),
-    ({ ls }) => ({ q: `Berapakah jumlah nombor dalam baris segi tiga Pascal yang bermula dengan ${ls}?` })
-  ],
-  pascalBaris: [
-    ({ row }) => ({ q: `Satu baris segi tiga Pascal ialah ${row}. Tulis baris seterusnya.` }),
-    ({ row }) => ({ q: `Diberi baris segi tiga Pascal ${row}. Apakah baris di bawahnya?` }),
-    ({ row }) => ({ q: `Lengkapkan baris seterusnya bagi segi tiga Pascal selepas baris ${row}.` })
-  ],
-  polaBeza: [
-    ({ ls }) => ({ q: `Senarai nombor ${ls} mempunyai pola. Cari dua nombor seterusnya.` }),
-    ({ ls }) => ({ q: `Perhatikan beza antara nombor dalam ${ls} Tulis dua nombor yang berikutnya.` }),
-    ({ ls }) => ({ q: `Nyatakan dua nombor seterusnya bagi pola ${ls}` })
-  ],
-  k11: [
-    ({ a, b, m, val, list }) => ({ q: `Satu pola bermula dengan ${a} dan ${b}. Setiap nombor seterusnya ialah hasil tambah dua nombor sebelumnya. Cari nombor ke-${m} dalam pola ini.`, ans: `${val}`, work: [`Tambah dua nombor sebelumnya: ${list}`, `Nombor ke-${m} = ${val}`] }),
-    ({ S, o1, o2, o3 }) => ({ q: `Hasil tambah tiga nombor ganjil berturutan ialah ${S}. Cari ketiga-tiga nombor itu.`, ans: `${o1}, ${o2} dan ${o3}`, work: ['Nombor ganjil berturutan berbeza 2. Nombor tengah = jumlah ÷ 3.', `Nombor tengah = ${S} ÷ 3 = ${o2}`, `Nombor itu: ${o2} − 2 = ${o1}, ${o2} dan ${o2} + 2 = ${o3}`] }),
-    ({ row, nx, nx2, js }) => ({ q: `Satu baris segi tiga Pascal ialah ${row}. Tulis dua baris seterusnya dan hitung hasil tambah nombor dalam baris yang terakhir.`, ans: `${nx}; ${nx2}; jumlah = ${js}`, work: ['Setiap nombor = hasil tambah dua nombor di atasnya, hujung = 1.', `Baris seterusnya: ${nx}`, `Baris berikutnya: ${nx2}`, `Jumlah = ${js}`] }),
-    ({ c0, m2, val2, lst }) => ({ q: `Sebuah pola petak dibina daripada batang mancis: Rajah 1 ada ${c0} batang dan setiap rajah seterusnya memerlukan 3 batang lagi. Berapakah bilangan batang mancis dalam Rajah ${m2}?`, ans: `${val2} batang`, work: ['Pola: tambah 3 kepada nombor sebelumnya.', lst, `Rajah ${m2} = ${val2} batang`] }),
-    ({ E, e1, e2, e3, e4 }) => ({ q: `Hasil tambah empat nombor genap berturutan ialah ${E}. Cari nombor genap yang terbesar.`, ans: `${e4}`, work: ['Nombor genap berturutan berbeza 2: x, x + 2, x + 4, x + 6.', `4x + 12 = ${E} → x = ${e1}`, `Nombor: ${e1}, ${e2}, ${e3}, ${e4}. Terbesar = ${e4}`] })
-  ],
-
-  /* ---------- 1.2 Jujukan ---------- */
-  kenalJuj: [
-    ({ ls }) => ({ q: `Tentukan sama ada ${ls.replace(', …', '')} ialah satu jujukan. Beri sebab.` }),
-    ({ ls }) => ({ q: `Adakah set nombor ${ls.replace(', …', '')} satu jujukan? Jelaskan.` }),
-    ({ ls }) => ({ q: `Set nombor ${ls.replace(', …', '')}. Adakah set nombor ini mengikut suatu pola?` }),
-    ({ ls, isSeq, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata ${ls.replace(', …', '')} ${isSeq ? 'bukan' : 'ialah'} satu jujukan. Adakah ${N} betul?` }, salah(N, ans, isSeq ? 'Semua sebutan mengikut pola yang sama.' : 'Pola antara sebutan tidak tetap.')); }
-  ],
-  lengkap: [
-    ({ ls }) => ({ q: `Lengkapkan jujukan berikut: ${ls}` }),
-    ({ ls }) => ({ q: `Isi tempat kosong dalam jujukan ${ls}` }),
-    ({ ls }) => ({ q: `Cari sebutan yang tertinggal dalam jujukan ${ls}` }),
-    ({ ls }) => ({ q: `Jujukan ${ls} mempunyai dua tempat kosong. Nyatakan nombor-nombor itu.` })
-  ],
-  perkataan: [
-    ({ ls }) => ({ q: `Huraikan pola jujukan ${ls} dengan perkataan.` }),
-    ({ ls }) => ({ q: `Terangkan pola bagi jujukan ${ls} menggunakan perkataan.` }),
-    ({ ls }) => ({ q: `Tulis pola jujukan ${ls} dalam bentuk perkataan.` }),
-    ({ ls, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menghuraikan pola jujukan ${ls} sebagai "${wrong.toLowerCase()}". Adakah ${N} betul?` }, salah(N, ans, 'Bandingkan setiap sebutan dengan sebutan sebelumnya.')); }
-  ],
-  duaLagi: [
-    ({ ls }) => ({ q: `Tulis dua sebutan seterusnya bagi jujukan ${ls}` }),
-    ({ ls }) => ({ q: `Panjangkan jujukan ${ls} dengan dua sebutan lagi.` }),
-    ({ ls }) => ({ q: `Jujukan ${ls} berterusan mengikut polanya. Nyatakan dua sebutan yang berikutnya.` }),
-    ({ ls, d1, d2 }) => { const N = vnama(); return { q: `${N} berkata dua sebutan seterusnya bagi jujukan ${ls} ialah ${d1} dan ${d2}. Adakah ${N} betul?` }; }
-  ],
-  lengkapTengah: [
-    ({ ls }) => ({ q: `Jujukan ${ls} mempunyai pola tambah atau tolak nombor yang sama. Lengkapkan jujukan itu.` }),
-    ({ ls }) => ({ q: `Sebutan-sebutan jujukan ${ls} berbeza dengan nombor yang sama. Cari nombor yang tertinggal.` }),
-    ({ ls }) => ({ q: `Lengkapkan jujukan ${ls} dan huraikan polanya.` })
-  ],
-  jujObjek: [
-    ({ nama, unit }) => ({ q: `Rajah di bawah menunjukkan ${nama}. Tulis jujukan bilangan ${unit} bagi empat rajah pertama dan huraikan polanya.` }),
-    ({ unit }) => ({ q: `Bilangan ${unit} dalam rajah di bawah membentuk satu jujukan. Tulis empat sebutan pertama dan huraikan polanya.` }),
-    ({ nama, unit }) => ({ q: `Berdasarkan ${nama} di bawah, bentukkan jujukan bilangan ${unit} (empat sebutan) dan nyatakan polanya.` })
-  ],
-  k12: [
-    ({ a, b, x, y, d }) => ({ q: `Jujukan ${a}, p, q, ${b}, … mempunyai pola tambah nombor yang sama. Cari nilai p dan q.`, ans: `p = ${x}, q = ${y}`, work: [`Dari ${a} ke ${b} ada 3 langkah: beza = (${b} − ${a}) ÷ 3 = ${d}`, `p = ${a} + ${d} = ${x}`, `q = ${x} + ${d} = ${y}`] }),
-    ({ H, k, v, lst }) => ({ q: `Sebiji bola dijatuhkan dari ketinggian ${H} cm. Selepas setiap lantunan, ketinggian bola menjadi separuh daripada ketinggian sebelumnya. Berapakah ketinggian bola selepas lantunan ke-${k}?`, ans: `${v} cm`, work: ['Pola: bahagi ketinggian sebelumnya dengan 2.', lst, `Selepas lantunan ke-${k}: ${v} cm`] }),
-    ({ N, s0, d2, X, w, lst2 }) => ({ q: `${N} menyimpan RM${s0} pada minggu pertama. Setiap minggu dia menambah simpanannya sebanyak RM${d2}. Pada minggu keberapakah jumlah simpanannya menjadi RM${X}?`, ans: `Minggu ke-${w}`, work: [`Jujukan jumlah simpanan: ${lst2}`, `Pola: tambah ${d2} kepada nombor sebelumnya.`, `RM${X} dicapai pada minggu ke-${w}.`] }),
-    ({ a0, r, c, b2 }) => ({ q: `Jujukan ${a0}, ${b2}, x, ${c * r}, … mempunyai pola darab nombor sebelumnya dengan nombor yang sama. Cari nilai x dan sebutan seterusnya selepas ${c * r}.`, ans: `x = ${c}; sebutan seterusnya = ${c * r * r}`, work: [`Pola: ${b2} ÷ ${a0} = ${r}, iaitu darab nombor sebelumnya dengan ${r}.`, `x = ${b2} × ${r} = ${c}`, `Sebutan seterusnya = ${c * r} × ${r} = ${c * r * r}`] })
-  ],
-
-  /* ---------- 1.3 Pola dan Jujukan ---------- */
-  sebutTn: [
-    ({ e, k }) => ({ q: `Diberi ${e}. Cari ${plT(k)}.` }),
-    ({ e, k }) => ({ q: `Sebutan ke-n suatu jujukan ialah ${e}. Hitung sebutan ke-${k}.` }),
-    ({ e, k }) => ({ q: `Jika ${e}, apakah nilai sebutan ke-${k}?` }),
-    ({ e, k, wrongV, ans }) => { const N = vnama(); return Object.assign({ q: `Diberi ${e}. ${N} berkata ${plT(k)} = ${wrongV}. Adakah ${N} betul?` }, salah(N, ans, 'Ganti n dengan nombor kedudukan dalam ungkapan dan hitung dengan teliti.')); }
-  ],
-  nyata: [
-    ({ ls, k1, k2 }) => ({ q: `Bagi jujukan ${ls} nyatakan ${plT(k1)} dan ${plT(k2)}.` }),
-    ({ ls, k1, k2 }) => ({ q: `Jujukan ${ls} Tulis nilai sebutan ke-${k1} dan sebutan ke-${k2}.` }),
-    ({ ls, k1, k2 }) => ({ q: `Daripada jujukan ${ls} kenal pasti ${plT(k1)} dan ${plT(k2)}.` })
-  ],
-  cariTn: [
-    ({ ls }) => ({ q: `Tentukan ungkapan algebra bagi sebutan ke-n, Tₙ, untuk jujukan ${ls}` }),
-    ({ ls }) => ({ q: `Cari Tₙ bagi jujukan ${ls}` }),
-    ({ ls }) => ({ q: `Tulis pola jujukan ${ls} dalam bentuk ungkapan algebra Tₙ.` }),
-    ({ ls, wrongE, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata sebutan ke-n bagi jujukan ${ls} ialah ${wrongE}. Adakah ${N} betul?` }, salah(N, ans, `Semak ungkapan dengan sebutan pertama: ganti n = 1.`)); }
-  ],
-  tulis4: [
-    ({ e }) => ({ q: `Tulis empat sebutan pertama bagi jujukan dengan ${e}.` }),
-    ({ e }) => ({ q: `Diberi ${e}. Senaraikan T₁, T₂, T₃ dan T₄.` }),
-    ({ e }) => ({ q: `Bentukkan empat sebutan pertama jujukan jika sebutan ke-n ialah ${e}.` })
-  ],
-  cariN: [
-    ({ e, v }) => ({ q: `Diberi ${e}. Sebutan keberapakah bernilai ${fmt(v)}?` }),
-    ({ e, v }) => ({ q: `Sebutan ke-n suatu jujukan ialah ${e}. Cari nilai n apabila Tₙ = ${fmt(v)}.` }),
-    ({ e, v }) => ({ q: `Jika ${e}, tentukan kedudukan sebutan yang bernilai ${fmt(v)}.` }),
-    ({ ls, v }) => ({ q: `${fmt(v)} ialah satu sebutan dalam jujukan ${ls} Sebutan keberapakah ${fmt(v)}?` })
-  ],
-  adakah: [
-    ({ e, v }) => ({ q: `Diberi ${e}. Adakah ${fmt(v)} satu sebutan dalam jujukan ini? Tunjukkan kerja.` }),
-    ({ e, v }) => ({ q: `Tentukan sama ada ${fmt(v)} ialah sebutan bagi jujukan ${e}.` }),
-    ({ ls, v }) => ({ q: `Adakah ${fmt(v)} satu sebutan dalam jujukan ${ls}? Beri sebab.` })
-  ],
-  tnObjek: [
-    ({ nama, unit }) => ({ q: `Rajah di bawah menunjukkan ${nama}. Cari ungkapan algebra Tₙ bagi bilangan ${unit} dalam Rajah n.` }),
-    ({ unit }) => ({ q: `Berdasarkan pola di bawah, tentukan Tₙ, iaitu bilangan ${unit} dalam Rajah n.` }),
-    ({ unit, m }) => ({ q: `Bina ungkapan algebra Tₙ bagi bilangan ${unit} dalam pola di bawah, kemudian cari bilangan ${unit} dalam Rajah ${m}.` })
-  ],
-  k13: [
-    ({ c1, d, k, ck, X, nX }) => ({ q: `Dalam sebuah dewan, baris pertama ada ${c1} buah kerusi dan setiap baris seterusnya ada ${d} buah kerusi lebih daripada baris sebelumnya. (a) Tulis Tₙ bagi bilangan kerusi dalam baris ke-n. (b) Berapakah kerusi dalam baris ke-${k}? (c) Baris keberapakah ada ${X} buah kerusi?`, ans: `(a) ${plTn(d, c1 - d)} (b) ${ck} buah (c) Baris ke-${nX}`, work: [`Jujukan: ${plLs(plArit(c1, d, 4))} → beza ${d}`, `(a) ${plTn(d, c1 - d)}`, `(b) ${plT(k)} = ${plGanti(d, c1 - d, k)} = ${ck}`, `(c) ${plTnE(d, c1 - d)} = ${X} → n = ${nX}`] }),
-    ({ a, b, c, e, n, v }) => ({ q: `Dua jujukan mempunyai sebutan ke-n Tₙ = ${plTnE(a, b)} dan Uₙ = ${plTnE(c, e)}. Pada sebutan keberapakah kedua-dua jujukan mempunyai nilai yang sama? Nyatakan nilai itu.`, ans: `Sebutan ke-${n}, nilainya ${v}`, work: [`${plTnE(a, b)} = ${plTnE(c, e)}`, `${fmt(b - e)} = ${c - a}n → n = ${n}`, `${plT(n)} = ${plGanti(a, b, n)} = ${v}`] }),
-    ({ M, nmax, sisa }) => ({ q: `Petak sebaris dibina dengan batang mancis mengikut pola Tₙ = 3n + 1 (n ialah bilangan petak). Sani ada ${M} batang mancis. Berapakah bilangan petak terbanyak yang dapat dibina dan berapa batang yang tinggal?`, ans: `${nmax} petak, baki ${sisa} batang`, work: [`3n + 1 ≤ ${M} → 3n ≤ ${M - 1} → n ≤ ${(Math.round((M - 1) / 3 * 100) / 100)}`, `Bilangan petak terbanyak = ${nmax}`, `Batang digunakan = 3(${nmax}) + 1 = ${3 * nmax + 1}; baki = ${M} − ${3 * nmax + 1} = ${sisa}`] }),
-    ({ f, h, jam, kos, B, jB }) => ({ q: `Bayaran sewa sebuah basikal ialah RM${f} untuk jam pertama dan RM${h} bagi setiap jam tambahan. (a) Tulis Tₙ bagi bayaran untuk n jam. (b) Hitung bayaran untuk ${jam} jam. (c) Berapa jamkah basikal disewa jika bayarannya RM${B}?`, ans: `(a) ${plTn(h, f - h)} (b) RM${kos} (c) ${jB} jam`, work: [`Jujukan bayaran: ${plLs(plArit(f, h, 4))} → beza ${h}`, `(a) ${plTn(h, f - h)}`, `(b) ${plT(jam)} = ${plGanti(h, f - h, jam)} = ${kos}`, `(c) ${plTnE(h, f - h)} = ${B} → n = ${jB}`] })
-  ]
-};
-
-/* =================== pembina soalan (r = plRG atau plRW) =================== */
+/* =================== 1.1 · mudah =================== */
 const PL = {};
-/* ---------- 1.1 ---------- */
-PL.huraiPola = (r, kind) => {
-  const d = plSeq(r, kind), ls = plLs(d.seq);
-  return GEN_LQ('huraiPola', { ls, wrong: plWrongDesc(d), ans: d.desc, work: plOpW(d).concat([d.desc + '.']) }, { fig: plRowFig(d.seq.concat(['…']), { label: 'Pola nombor' }), figAns: plRowFig(d.seq, { ops: d.seq.slice(1).map(() => PLSYM[d.kind] + d.k) }) });
+PL.nyataPola = (r, i) => {
+  const kind = plPilih(r, i, PLK4), d = plSeq(r, kind, 4, (i == null ? r.i(0, 9) : i) % 5 > 2);
+  return plQ(`Nyatakan pola bagi urutan nombor berikut.<br>${plLs(d.s)}`, `${plTeks(d)}.`, [`${plKerja(d.s, d)}`, `Maka, pola ialah ${plTeks(d).toLowerCase()}.`]);
 };
-PL.seterusnya = (r, kind) => {
-  const d = plSeq(r, kind), ls = plLs(d.seq);
-  return GEN_LQ('seterusnya', { ls, n: d.seq.length, ans: fmt(d.next), work: [d.desc + '.', `${fmt(d.seq[d.seq.length - 1])} ${PLSYM[d.kind]} ${d.k} = ${fmt(d.next)}`] }, { figAns: plRowFig(d.seq.concat([d.next]), { ops: d.seq.map(() => PLSYM[d.kind] + d.k), hi: [d.seq.length] }) });
+PL.nyataPola2 = (r, i) => {
+  if (plPilih(r, i, [0, 1])) {
+    const q = r.p([2, 3, 4, 5]), a = r.i(1, q + 2), turun = r.i(0, 1), n = [0, 1, 2, 3].map(j => (turun ? a + 1 - j : a + j)), t = n.map(v => plFr(v, q)), k = fr(1, q);
+    return plQ(`Nyatakan pola bagi urutan nombor berikut.<br>${t.join(', ')}, …`, turun ? `Menolak ${k} daripada nombor sebelumnya.` : `Menambah ${k} kepada nombor sebelumnya.`, [`Samakan penyebut: ${n.map(v => (v < 0 ? '−' : '') + fr(Math.abs(v), q)).join(', ')}`, `Pola ialah ${turun ? '−' : '+'}${k}.`]);
+  }
+  const k = r.p([2, 3, 4, 5, 6, 7, 8, 12, 15]) / 10, kind = r.p(['add', 'sub']), a = r.i(-35, 60) / 10, s = plArit(a, kind === 'add' ? k : -k, 4), d = { kind, k };
+  return plQ(`Nyatakan pola bagi urutan nombor berikut.<br>${plLs(s)}`, `${plTeks(d)}.`, [plKerja(s, d), `Maka, pola ialah ${plTeks(d).toLowerCase()}.`]);
 };
-PL.genap = (r, k) => {
-  const jenis = (k == null ? r.f() < .5 : k % 2 === 0) ? 'genap' : 'ganjil';
-  const a = r.i(11, 380), b = a + r.i(7, 11), list = [];
-  for (let v = a + 1; v < b; v++) if ((v % 2 === 0) === (jenis === 'genap')) list.push(v);
-  return GEN_LQ('genap', { jenis, a, b, ans: list.join(', '), work: [`Nombor ${jenis} ${jenis === 'genap' ? 'berakhir dengan 0, 2, 4, 6 atau 8' : 'berakhir dengan 1, 3, 5, 7 atau 9'}.`, `Pola: tambah 2 → ${list.join(', ')}`] });
-};
-PL.pilihGenap = (r, k) => {
-  const jenis = (k == null ? r.f() < .5 : k % 2 === 0) ? 'genap' : 'ganjil';
-  let nums, ok;
-  do { nums = Array.from({ length: 6 }, () => r.i(10, 999)); ok = nums.filter(v => (v % 2 === 0) === (jenis === 'genap')); } while (ok.length < 2 || ok.length > 4 || new Set(nums).size < 6);
-  return GEN_LQ('pilihGenap', { jenis, ls: nums.join(', '), ans: ok.join(', '), work: [`Semak digit terakhir setiap nombor.`, `Nombor ${jenis}: ${ok.join(', ')}`] });
+PL.kelas = r => {
+  let v, g; do { v = Array.from({ length: 7 }, () => r.i(11, 999)); g = v.filter(x => x % 2 === 0); } while (new Set(v).size < 7 || g.length < 2 || g.length > 5);
+  const j = v.filter(x => x % 2);
+  return plQ(`Kelaskan nombor berikut kepada nombor genap dan nombor ganjil.<br>${v.join(', ')}`, `Nombor genap: ${plDan(g)}<br>Nombor ganjil: ${plDan(j)}`, ['Nombor genap boleh dibahagi tepat dengan 2. Digit terakhirnya ialah 0, 2, 4, 6 atau 8.', 'Nombor ganjil tidak boleh dibahagi tepat dengan 2. Digit terakhirnya ialah 1, 3, 5, 7 atau 9.']);
 };
 PL.pascal = r => {
-  const R = r.i(4, 7), rr = r.i(3, R), kk = r.i(1, rr - 1), P = plPascal(R), v = P[rr][kk], a = P[rr - 1][kk - 1], b = P[rr - 1][kk];
-  return GEN_LQ('pascal', { wrongV: a * b === v ? a * b + 1 : a * b, ans: `${v}`, work: [`Nombor ? = hasil tambah dua nombor di atasnya.`, `? = ${a} + ${b} = ${v}`] }, { fig: plPascalFig(R, { hide: [rr, kk], hi: [[rr - 1, kk - 1], [rr - 1, kk]] }) });
+  const R = r.i(5, 6), P = plPascal(R), a = r.p([3, 4, 4, R - 1]), k = r.i(1, a - 1), m = r.i(1, R - 1);
+  return plQ(`Gambar rajah menunjukkan sebahagian daripada Segi Tiga Pascal.<br>Cari nilai ${plV('p')} dan nilai ${plV('q')}.`, `${plV('p')} = ${P[a][k]}, ${plV('q')} = ${P[R][m]}`, ['Setiap nombor diperoleh dengan menambah dua nombor pada baris sebelumnya.', `${plV('p')} = ${P[a - 1][k - 1]} + ${P[a - 1][k]} = ${P[a][k]}`, `${plV('q')} = ${P[R - 1][m - 1]} + ${P[R - 1][m]} = ${P[R][m]}`], plPascalFig(R, { ganti: { [`${a},${k}`]: 'p', [`${R},${m}`]: 'q' } }), plPascalFig(R, { ganti: { [`${a},${k}`]: '' + P[a][k], [`${R},${m}`]: '' + P[R][m] } }));
 };
+// lengkapkan: jawapan penuh dengan tempat kosong bergaris
+const plKosong = (s, b, f = plN) => s.map((v, i) => (b.includes(i) ? '___' : f(v))).join(', ') + ', …';
+const plIsi = (s, b, f = plN) => s.map((v, i) => (b.includes(i) ? `<u>${f(v)}</u>` : f(v))).join(', ') + ', …';
 PL.fibo = r => {
-  const F = plFib(0, 1, 16), st = r.i(0, 7), len = 7, seg = F.slice(st, st + len);
-  let i1 = r.i(2, len - 1), i2;
-  do i2 = r.i(2, len - 1); while (i2 === i1 || Math.abs(i2 - i1) < 2);
-  if (i1 > i2) [i1, i2] = [i2, i1];
-  const shown = seg.map((v, i) => (i === i1 || i === i2 ? '___' : v));
-  return GEN_LQ('fibo', { ls: plLs(shown), ans: `${seg[i1]} dan ${seg[i2]}`, work: ['Setiap nombor = hasil tambah dua nombor sebelumnya.', `${seg[i1 - 2]} + ${seg[i1 - 1]} = ${seg[i1]}`, `${seg[i2 - 2]} + ${seg[i2 - 1]} = ${seg[i2]}`] }, { figAns: plRowFig(seg, { hi: [i1, i2] }) });
+  const st = r.i(0, 6), s = plFib(0, 1, 15).slice(st, st + 7), b = r.p([[2, 3, 6], [2, 4, 5], [3, 4, 6], [2, 5, 6], [3, 5, 6]]);
+  return plQ(`Lengkapkan urutan Nombor Fibonacci berikut.<br>${plKosong(s, b)}`, plIsi(s, b), ['Setiap nombor diperoleh dengan menambah dua nombor sebelumnya.', b.map(i => `${s[i - 2]} + ${s[i - 1]} = ${s[i]}`).join(', ')]);
 };
-PL.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-PL.polaObjek = (r, kind) => {
-  kind = kind || r.p(['sq', 'tri', 'dL', 'dP', 'dSq', 'dTri']);
-  const o = PLOBJ[kind], m = r.i(4, 6), c = [1, 2, 3, 4, 5, 6].map(n => plObjN(kind, n)), dif = c.slice(1).map((v, i) => v - c[i]);
-  const constD = dif.every(x => x === dif[0]);
-  const work = [`Bilangan ${o.unit}: ${c.slice(0, 3).join(', ')}, …`, constD ? `Pola: tambah ${dif[0]} kepada nombor sebelumnya.` : `Beza: ${dif.slice(0, 2).join(', ')}, … (beza bertambah ${dif[1] - dif[0]})`, `Teruskan: ${c.slice(0, m).join(', ')}`, `Rajah ${m} = ${c[m - 1]} ${o.unit}`];
-  return GEN_LQ('polaObjek', { nama: o.nama, unit: o.unit, m, ans: `${c[m - 1]} ${o.unit}`, work }, { fig: plObjFig(kind) });
+const plPolaObj = o => (o.a ? `Menambah ${o.a} ${o.nm} kepada corak sebelumnya` : '');
+PL.lukis = (r, i) => {
+  const kind = plPilih(r, i, ['silang', 'poli', 'titikV', 'petak', 'titikL', 'segi3']), o = PLOBJ[kind], poli = kind === 'poli', NP = ['', 'segi tiga', 'segi empat', 'pentagon', 'heksagon', 'heptagon'], st = i == null && !poli ? r.i(1, 2) : 1, ns = [st, st + 1, st + 2];
+  return plQ('Lukis corak seterusnya bagi gambar rajah berikut dan nyatakan polanya.', poli ? 'Corak 4 ialah sebuah heksagon.<br>Pola: Menambah satu sisi kepada corak sebelumnya.' : `Corak ${st + 3} mempunyai ${o.f(st + 3)} ${o.u}.<br>Pola: ${plPolaObj(o)}.`, poli ? [`Bilangan sisi: ${ns.map(o.f).join(', ')}, …`, `Corak 4 mempunyai 5 + 1 = 6 sisi, iaitu ${NP[4]}.`] : [`Bilangan ${o.nm}: ${ns.map(o.f).join(', ')}, …`, `Corak ${st + 3}: ${o.f(st + 2)} + ${o.a} = ${o.f(st + 3)}`], plCorak(kind, ns), plCorak(kind, [st + 3]), { kind: 'lukis' });
 };
-PL.pascalJum = r => {
-  const R = r.i(5, 10), row = plPascal(R)[R], js = plSum(row);
-  if (r.f() < .5) return GEN_LQ('pascalJum', { ls: `1, ${R}, …`, ans: `${js}`, work: [`Baris itu: ${row.join(', ')}`, `Jumlah = ${row.join(' + ')} = ${js}`, `(Jumlah baris didarab 2 setiap kali: 1, 2, 4, 8, …)`] });
-  const pr = plPascal(R - 1)[R - 1];
-  return GEN_LQ('pascalBaris', { row: pr.join(', '), ans: row.join(', '), work: ['Hujung baris = 1.', 'Nombor lain = hasil tambah dua nombor di atasnya: ' + pr.slice(1).map((v, i) => `${pr[i]} + ${v} = ${pr[i] + v}`).join(', ')] });
+const PLISTILAH = [
+  ['Nombor genap', 'Nombor yang boleh dibahagi tepat dengan 2.'], ['Nombor ganjil', 'Nombor yang tidak boleh dibahagi tepat dengan 2.'],
+  ['Nombor Fibonacci', 'Urutan yang bermula dengan 0, 1, 1. Nombor seterusnya diperoleh dengan menambah dua nombor sebelumnya.'],
+  ['Segi Tiga Pascal', 'Setiap baris bermula dan berakhir dengan 1. Nombor lain diperoleh dengan menambah dua nombor pada baris sebelumnya.'],
+  ['Pola', 'Aturan atau corak tertentu dalam senarai nombor atau objek.']
+];
+PL.padan = r => {
+  const L = plShuf(r, PLISTILAH).slice(0, 4), T = plShuf(r, L);
+  return plQ('Padankan setiap istilah dengan pernyataan yang betul.', L.map((x, i) => `${i + 1} → ${'ABCD'[T.indexOf(x)]}`).join('<br>'), L.map(x => `${x[0]}: ${x[1]}`), plTbl(['Istilah', 'Pernyataan'], L.map((x, i) => [`${i + 1}. ${x[0]}`, `<b>${'ABCD'[i]}</b> · ${T[i][1]}`])));
 };
-PL.polaBeza = r => {
-  let a, d0, s, L;
-  do { a = r.i(1, 20); d0 = r.i(1, 5); s = r.p([1, 2, 3]); L = Array.from({ length: 7 }, (_, i) => a + i * d0 + s * i * (i - 1) / 2); } while (L[2] === L[0] + L[1]);
-  const show = L.slice(0, 5), dif = L.slice(1).map((v, i) => v - L[i]);
-  return GEN_LQ('polaBeza', { ls: plLs(show), ans: `${L[5]} dan ${L[6]}`, work: [`Beza: ${dif.slice(0, 4).join(', ')} → beza bertambah ${s} setiap kali.`, `Beza seterusnya: ${dif[4]} dan ${dif[5]}`, `${L[4]} + ${dif[4]} = ${L[5]}, ${L[5]} + ${dif[5]} = ${L[6]}`] }, { fig: plRowFig(show.concat(['?', '?']), { blank: [5, 6] }) });
+
+/* =================== 1.1 · sederhana =================== */
+PL.genapGanjil = r => {
+  const k = r.p([3, 5, 7, 9, 11, 13]), a = r.i(2, 40), n = r.i(9, 12), s = plArit(a, k, n), j = s.filter(v => v % 2), g = s.filter(v => v % 2 === 0), t = `Menambah ${2 * k} kepada nombor sebelumnya`;
+  return plQ(plJ(`Diberi urutan nombor ${s.slice(0, 5).join(', ')}, …, ${s[n - 1]}.<br>Kenal pasti dan nyatakan pola bagi`, 'nombor ganjil,', 'nombor genap.'), plA(`${plDan(j)}<br>Pola: ${t}.`, `${plDan(g)}<br>Pola: ${t}.`), [`Urutan penuh: ${s.join(', ')}`, `Ganjil: ${j[0]} + ${2 * k} = ${j[1]}, ${j[1]} + ${2 * k} = ${j[2]}, …`, `Genap: ${g[0]} + ${2 * k} = ${g[1]}, ${g[1]} + ${2 * k} = ${g[2]}, …`]);
 };
-PL.k11 = r => {
-  const a = r.i(1, 6), b = r.i(a + 1, a + 6), m = r.i(7, 9), FL = plFib(a, b, m);
-  const o2 = 2 * r.i(5, 40) + 1, S = 3 * o2;
-  const R = r.i(4, 7), PR = plPascal(R + 2);
-  const c0 = 4, mm = r.i(8, 15), cl = plArit(4, 3, mm);
-  const e1 = 2 * r.i(3, 30), E = 4 * e1 + 12;
-  return GEN_LQ('k11', { a, b, m, val: FL[m - 1], list: FL.join(', '), S, o1: o2 - 2, o2, o3: o2 + 2, row: PR[R].join(', '), nx: PR[R + 1].join(', '), nx2: PR[R + 2].join(', '), js: plSum(PR[R + 2]), c0, m2: mm, val2: cl[mm - 1], lst: cl.join(', '), E, e1, e2: e1 + 2, e3: e1 + 4, e4: e1 + 6 });
+PL.cabang = r => {
+  const m = r.i(1, 12), N = 8 * m, v = [m, 3 * m, 3 * m, m], P = [[150, 26], [100, 76], [200, 76], [50, 126], [150, 126], [250, 126]];
+  const gb = buka => { let s = ''; const ln = (a, b) => `<line x1="${a[0]}" y1="${a[1] + 14}" x2="${b[0]}" y2="${b[1] - 14}" style="stroke:var(--mu)" stroke-width="2.5"/>`; [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 5]].forEach(([a, b]) => { s += ln(P[a], P[b]); }); [[3, 0], [3, 1], [4, 1], [4, 2], [5, 2], [5, 3]].forEach(([a, j]) => { s += ln(P[a], [30 + j * 80, 184]); });
+    s += plTx(150, 26, N) + plTx(100, 76, N / 2) + plTx(200, 76, N / 2) + plTx(50, 126, buka ? 2 * m : '', 'mu') + plTx(150, 126, buka ? 4 * m : '', 'mu') + plTx(250, 126, buka ? 2 * m : '', 'mu');
+    [3, 4, 5].forEach(a => { if (!buka) s += `<circle cx="${P[a][0]}" cy="${P[a][1]}" r="6" style="fill:var(--mu)"/>`; });
+    'PQRS'.split('').forEach((h, j) => { s += `<rect x="${4 + j * 80}" y="172" width="52" height="36" rx="5" style="fill:color-mix(in srgb,var(--tr) 16%,transparent);stroke:var(--tr)" stroke-width="2"/>` + plTx(30 + j * 80, 191, buka ? v[j] : h, 'tr', 18, 700, buka ? '' : ' font-style="italic"'); });
+    return plSvg(300, 216, s, 'Laluan bercabang'); };
+  return plQ(plJ(`Sebanyak ${N} biji guli dijatuhkan melalui laluan bercabang seperti dalam gambar rajah. Pada setiap cabang, separuh daripada guli bergerak ke kiri dan separuh lagi bergerak ke kanan.<br>Cari bilangan guli dalam petak ${plV('P')}, ${plV('Q')}, ${plV('R')} dan ${plV('S')}.`), `${plV('P')} = ${v[0]}, ${plV('Q')} = ${v[1]}, ${plV('R')} = ${v[2]}, ${plV('S')} = ${v[3]}`, [`Baris kedua: ${N / 2}, ${N / 2}`, `Baris ketiga: ${2 * m}, ${2 * m} + ${2 * m} = ${4 * m}, ${2 * m}`, `Petak: ${m}, ${m} + ${2 * m} = ${3 * m}, ${2 * m} + ${m} = ${3 * m}, ${m}`, `Semak: ${v.join(' + ')} = ${N}`], gb(false), gb(true));
 };
-/* ---------- 1.2 ---------- */
-// data: jujukan (ya) atau set nombor tanpa pola tetap (tidak)
-function plKenal(r, yes) {
-  if (yes) { const d = plSeq(r, r.p(['add', 'sub', 'mul', 'div', 'add']), 5); return { seq: d.seq, yes, d }; }
-  let seq, ok;
-  do {
-    const a = r.i(1, 30), k = r.i(2, 9), j = r.i(1, 3), e = r.n(-3, 3);
-    seq = plArit(a, k, 5); seq[j] += e;
-    const df = seq.slice(1).map((v, i) => v - seq[i]), d2 = df.slice(1).map((v, i) => v - df[i]);
-    const ratio = seq.slice(1).every((v, i) => v * seq[0] === seq[1] * seq[i]);
-    ok = !df.every(x => x === df[0]) && !d2.every(x => x === d2[0]) && !ratio && seq.every(v => v > 0) && !(seq[2] === seq[0] + seq[1] && seq[3] === seq[1] + seq[2]);
-  } while (!ok);
-  return { seq, yes };
+PL.barisPascal = (r, i) => {
+  const R = plPilih(r, i, [3, 4, 5, 6]), P = plPascal(R + 2), a = r.i(0, 1);
+  return plQ(`Baris ${PLKE[R + 1]} Segi Tiga Pascal ialah ${P[R].join(', ')}.<br>Tulis ${a ? `baris ${PLKE[R + 2]} dan baris ${PLKE[R + 3]}` : `baris ${PLKE[R + 2]} dan nyatakan cara baris itu diperoleh`}.`, a ? `Baris ${PLKE[R + 2]}: ${P[R + 1].join(', ')}<br>Baris ${PLKE[R + 3]}: ${P[R + 2].join(', ')}` : `${P[R + 1].join(', ')}<br>Tulis 1 di kedua-dua hujung. Nombor lain diperoleh dengan menambah dua nombor yang bersebelahan pada baris ${PLKE[R + 1]}.`, [`Baris ${PLKE[R + 2]}: 1, ${P[R].slice(1).map((v, j) => `${P[R][j]} + ${v}`).join(', ')}, 1`].concat(a ? [`Baris ${PLKE[R + 3]}: 1, ${P[R + 1].slice(1).map((v, j) => `${P[R + 1][j]} + ${v}`).join(', ')}, 1`] : [`= ${P[R + 1].join(', ')}`]));
+};
+PL.duaSebelum = r => {
+  let a, b; do { a = r.i(1, 9); b = r.i(2, 12); } while (a === b || (a === 1 && b === 2)); const s = plFib(a, b, 7), bl = r.p([[2, 3, 5], [3, 4, 6], [2, 4, 6]]);
+  return plQ(`Setiap nombor dalam urutan berikut diperoleh dengan menambah dua nombor sebelumnya. Lengkapkan urutan itu.<br>${plKosong(s, bl)}`, plIsi(s, bl), [bl.map(j => `${s[j - 2]} + ${s[j - 1]} = ${s[j]}`).join(', ')]);
+};
+PL.bezaUbah = r => {
+  let s, b0, t; do { const a = r.i(1, 12); b0 = r.i(1, 6); t = r.i(1, 3); s = [a]; for (let j = 0; j < 6; j++) s.push(s[j] + b0 + t * j); } while (s[2] === s[0] + s[1] || s[1] / s[0] === s[2] / s[1]);
+  const b = s.slice(1).map((v, j) => v - s[j]);
+  return plQ(`Tentukan dua nombor yang berikutnya bagi urutan nombor berikut.<br>${plLs(s.slice(0, 5))}`, `${s[5]} dan ${s[6]}`, [`Beza antara dua nombor berturutan: ${b.slice(0, 4).map(v => '+' + v).join(', ')}`, `Beza itu bertambah ${t} setiap kali. Beza seterusnya ialah +${b[4]} dan +${b[5]}.`, `${s[4]} + ${b[4]} = ${s[5]}, ${s[5]} + ${b[5]} = ${s[6]}`]);
+};
+PL.silapPola = (r, i) => {
+  const N = r.p(PLNAMA), betul = (i == null ? r.i(0, 3) : i) % 3 === 2, d = plSeq(r, r.p(['mul', 'div', 'mul']), 4, false), s = d.s, b = s[1] - s[0], salahT = b > 0 ? PLOP.add(b) : PLOP.sub(-b);
+  return plQ(`${N} menyatakan bahawa pola bagi urutan nombor ${plLs(s)} ialah “${(betul ? plTeks(d) : salahT).toLowerCase()}”.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, betul ? `Betul. ${plKerja(s, d)}.` : `Tidak betul. ${plN(s[1])} ${b > 0 ? '+' : '−'} ${plN(Math.abs(b))} = ${plN(s[1] + b)}, bukan ${plN(s[2])}.<br>Pola: ${plTeks(d)}.`, [plKerja(s, d), `Pola mesti benar bagi semua nombor dalam urutan itu, bukan dua nombor pertama sahaja.`]);
+};
+PL.jadualCorak = (r, i) => {
+  const kind = plPilih(r, i, ['heks', 'silang', 'jubin', 'butang', 'petak']), o = PLOBJ[kind], m = r.i(7, 10);
+  return plQ(plJ(`Gambar rajah menunjukkan tiga corak pertama yang dibentuk dengan ${o.nm === 'jubin putih' ? 'jubin hitam dan jubin putih' : o.nm}.`, `Nyatakan pola bagi bilangan ${o.nm}.`, `Berapakah bilangan ${o.nm} dalam Corak 5 dan Corak ${m}?`), plA(`${plPolaObj(o)}.`, `Corak 5: ${o.f(5)} ${o.u}<br>Corak ${m}: ${o.f(m)} ${o.u}`), [`Bilangan ${o.nm}: ${[1, 2, 3].map(o.f).join(', ')}, …`, `Teruskan urutan: ${Array.from({ length: m }, (_, j) => o.f(j + 1)).join(', ')}`], plCorak(kind, [1, 2, 3]));
+};
+
+/* =================== 1.1 · sukar =================== */
+function plKalendar(c, D, nama, hi) { // c = lajur hari pertama (0 = Ahad)
+  let s = plTx(154, 20, nama, 'tx', 16); 'AHD ISN SEL RAB KHA JUM SAB'.split(' ').forEach((h, j) => { s += plTx(28 + j * 42, 48, h, 'mu', 12); });
+  for (let d = 1; d <= D; d++) { const p = c + d - 1, x = 7 + (p % 7) * 42, y = 62 + Math.floor(p / 7) * 32; s += `<rect x="${x}" y="${y}" width="42" height="32" style="fill:${hi && hi.includes(d) ? 'color-mix(in srgb,var(--tr) 30%,transparent)' : 'none'};stroke:var(--bd)" stroke-width="1.5"/>` + plTx(x + 21, y + 17, d, 'tx', 15, 600); }
+  return plSvg(308, 70 + Math.ceil((c + D) / 7) * 32, s, 'Kalendar ' + nama);
 }
-PL.kenalJuj = (r, yes) => {
-  yes = yes == null ? r.f() < .5 : yes;
-  const K = plKenal(r, yes), seq = K.seq;
-  let ans, work;
-  if (yes) { ans = `Ya, jujukan. Pola: ${K.d.desc.toLowerCase()}`; work = plOpW(K.d).concat(['Semua sebutan mengikut pola yang sama.']); }
-  else {
-    const df = seq.slice(1).map((v, i) => v - seq[i]);
-    ans = 'Bukan jujukan, kerana tiada pola yang tetap';
-    work = [`Beza: ${df.map(fmt).join(', ')} – tidak sama.`, 'Tiada pola tambah, tolak, darab atau bahagi yang tetap.'];
-  }
-  return GEN_LQ('kenalJuj', { ls: plLs(seq), isSeq: yes, ans, work });
+function plFibPetak(n, k) { // segi empat sama bersisi Nombor Fibonacci × k
+  const u = 24, S = [[0, 0, 1]]; let x0 = 0, y0 = 0, x1 = 1, y1 = 1, s = '';
+  for (let i = 1; i < n; i++) { const W = x1 - x0, H = y1 - y0; if (i % 4 === 1) { S.push([x1, y0, H]); x1 += H; } else if (i % 4 === 2) { S.push([x0, y1, W]); y1 += W; } else if (i % 4 === 3) { S.push([x0 - H, y0, H]); x0 -= H; } else { S.push([x0, y0 - W, W]); y0 -= W; } }
+  S.forEach(([x, y, a]) => { const X = 12 + (x - x0) * u, Y = 12 + (y - y0) * u; s += `<rect x="${X}" y="${Y}" width="${a * u}" height="${a * u}" style="fill:color-mix(in srgb,var(--pu) 14%,transparent);stroke:var(--tx)" stroke-width="2"/>` + plTx(X + a * u / 2, Y + a * u / 2, a * k, 'tx', a === 1 ? 13 : 18); });
+  return plSvg((x1 - x0) * u + 24, (y1 - y0) * u + 24, s, 'Susunan segi empat sama');
+}
+const PLK11A = [
+  r => { const n = r.p([5, 6]), k = r.p([1, 2, 3, 5]), F = plFib(1, 1, n + 2).map(v => v * k), a = F[n], b = F[n + 1]; return [plJ(`Gambar rajah menunjukkan ${n === 5 ? 'lima' : 'enam'} buah segi empat sama yang disusun rapat. Nombor di dalam setiap segi empat sama mewakili panjang sisinya, dalam cm. Segi empat sama ${PLKE[n + 1]} akan ditambah mengikut pola yang sama.`, `Berapakah panjang sisi segi empat sama ${PLKE[n + 1]} itu?`, `Hitung perimeter segi empat tepat yang terbentuk selepas segi empat sama ${PLKE[n + 1]} ditambah.`), plA(`${a} cm`, `${2 * (a + b)} cm`), [`Panjang sisi: ${F.slice(0, n).join(', ')}, …`, `Setiap panjang sisi diperoleh dengan menambah dua panjang sisi sebelumnya: ${F[n - 2]} + ${F[n - 1]} = ${a}`, `Lebar segi empat tepat = ${a} cm, panjang = ${F[n - 1]} + ${a} = ${b} cm`, `Perimeter = 2 × (${b} + ${a}) = ${2 * (a + b)} cm`], plFibPetak(n, k)]; },
+  r => { const [nm, c, D, x] = r.p([['Mac', 1, 31, 9], ['Jun', 2, 30, 16], ['Ogos', 0, 31, 12], ['November', 1, 30, 17], ['April', 4, 30, 7]]), v = [x, x + 1, x + 7, x + 8], N = r.p(PLNAMA); return [plJ(`Gambar rajah menunjukkan kalendar bagi bulan ${nm}. ${N} memilih empat tarikh yang membentuk petak 2 × 2 pada kalendar itu. Hasil tambah empat tarikh tersebut ialah ${plSum(v)}.`, 'Nyatakan pola bagi tarikh dalam setiap lajur, dari atas ke bawah.', 'Cari empat tarikh tersebut.'), plA('Menambah 7 kepada nombor sebelumnya.', plDan(v)), [`Katakan tarikh yang paling awal ialah ${plV('x')}. Tarikh lain ialah ${plV('x')} + 1, ${plV('x')} + 7 dan ${plV('x')} + 8.`, `4${plV('x')} + 16 = ${plSum(v)}`, `4${plV('x')} = ${4 * x}, maka ${plV('x')} = ${x}`, `Semak: ${v.join(' + ')} = ${plSum(v)}`], plKalendar(c, D, nm), plKalendar(c, D, nm, v)]; },
+  r => { const m = r.p([8, 9, 10, 11]); return [plJ('Gambar rajah menunjukkan lima baris pertama Segi Tiga Pascal.', 'Hitung hasil tambah nombor dalam setiap baris.', 'Nyatakan pola bagi hasil tambah itu.', `Seterusnya, cari hasil tambah nombor dalam baris ke-${m}.`), plA('1, 2, 4, 8, 16', 'Mendarab nombor sebelumnya dengan 2.', plN(2 ** (m - 1))), ['1, 1 + 1 = 2, 1 + 2 + 1 = 4, 1 + 3 + 3 + 1 = 8, 1 + 4 + 6 + 4 + 1 = 16', `Teruskan pola: ${Array.from({ length: m }, (_, j) => plN(2 ** j)).join(', ')}`], plPascalFig(4)]; },
+  r => { const [b, d, t, h, sbb] = r.p([
+    [['1 × 1 = 1', '11 × 11 = 121', '111 × 111 = 12 321'], '1 111 × 1 111 = 1 234 321', '111 111 × 111 111', '12 345 654 321', 'Digit hasil darab menaik daripada 1 hingga bilangan digit 1, kemudian menurun semula kepada 1.'],
+    [['9 × 9 + 7 = 88', '98 × 9 + 6 = 888', '987 × 9 + 5 = 8 888'], '9 876 × 9 + 4 = 88 888', '987 654 × 9 + 2', '8 888 888', 'Setiap baris mempunyai satu digit 8 lebih banyak daripada baris sebelumnya.'],
+    [['1 × 8 + 1 = 9', '12 × 8 + 2 = 98', '123 × 8 + 3 = 987'], '1 234 × 8 + 4 = 9 876', '123 456 × 8 + 6', '987 654', 'Jawapan bermula dengan digit 9 dan setiap digit seterusnya berkurang 1.'],
+    [['1 × 9 + 2 = 11', '12 × 9 + 3 = 111', '123 × 9 + 4 = 1 111'], '1 234 × 9 + 5 = 11 111', '123 456 × 9 + 7', '1 111 111', 'Bilangan digit 1 dalam jawapan sama dengan nombor yang ditambah.']]);
+    return [plJ(`Perhatikan pengiraan berikut.<br>${b.join('<br>')}`, 'Tulis baris yang seterusnya mengikut pola yang sama.', `Tanpa melakukan pendaraban, nyatakan nilai bagi ${t}.`), plA(d, h), [sbb, d, `${t} = ${h}`]]; }
+];
+const PLK11B = [
+  r => { const [a, b, p, q] = r.p([[7, 5, 1, 1], [3, 40, 4, 5], [2, 30, 3, 2], [10, 1, 5, 2], [50, 6, 10, 3], [4, 25, 6, 4]]), tb = a === 50 ? -p : p, A = plArit(a, tb, 5), B = plArit(b, a === 10 || a === 50 ? q : -q, 5), s = []; for (let j = 0; j < 5; j++) s.push(A[j], B[j]); const da = plDa(tb), db = plDa(B[1] - B[0]); return [plJ(`Satu urutan nombor adalah seperti yang berikut.<br>${plLs(s.slice(0, 7))}`, 'Nyatakan pola bagi nombor pertama, ketiga, kelima dan seterusnya.', 'Nyatakan pola bagi nombor kedua, keempat, keenam dan seterusnya.', 'Cari dua nombor yang berikutnya.'), plA(`${da.kind === 'add' ? 'Menambah' : 'Menolak'} ${da.k}.`, `${db.kind === 'add' ? 'Menambah' : 'Menolak'} ${db.k}.`, `${plN(s[7])} dan ${plN(s[8])}`), [`Nombor pertama, ketiga, …: ${plLs(A.slice(0, 4))}`, `Nombor kedua, keempat, …: ${plLs(B.slice(0, 3))}`, `${plLangkah(B, db, 2)} dan ${plLangkah(A, da, 3)}`]]; },
+  r => { const [g, h, jl] = r.p([[57, 64, 'Melur'], [71, 58, 'Kenanga'], [45, 52, 'Cempaka'], [83, 90, 'Dahlia']]), a = (g + 1) / 2, b = h / 2; return [plJ(`Rumah di sebelah kiri Jalan ${jl} diberi nombor ganjil bermula dengan 1. Rumah di sebelah kanan pula diberi nombor genap bermula dengan 2. Nombor rumah yang terakhir di sebelah kiri ialah ${g} dan nombor rumah yang terakhir di sebelah kanan ialah ${h}.`, 'Nyatakan pola bagi nombor rumah di setiap sebelah jalan.', `Berapakah jumlah rumah di Jalan ${jl}?`), plA('Menambah 2 kepada nombor sebelumnya.', `${a + b} buah rumah`), [`Sebelah kiri: 1, 3, 5, …, ${g}. Bilangan rumah = (${g} + 1) ÷ 2 = ${a}`, `Sebelah kanan: 2, 4, 6, …, ${h}. Bilangan rumah = ${h} ÷ 2 = ${b}`, `Jumlah rumah = ${a} + ${b} = ${a + b}`]]; },
+  r => { const [M, n] = r.p([[['bunga', 'daun', 'pucuk rebung'], 50], [['bunga raya', 'daun', 'rama-rama', 'daun'], 62], [['bintang', 'bulan', 'awan larat', 'bunga', 'bulan'], 73], [['daun', 'bunga', 'kunang-kunang', 'awan larat'], 45]]), p = M.length, h = Math.floor(n / p), b = n % p, m0 = M[0], jum = h + (b > 0 ? 1 : 0); return [plJ(`Puan Rohana mencetak motif pada tepi sehelai kain batik. Motif itu berulang mengikut susunan ${plDan(M)}.`, `Apakah motif yang ke-${n}?`, `Berapakah bilangan motif ${m0} dalam ${n} motif yang pertama?`), plA(`${wcap(M[(n - 1) % p])}`, `${jum} motif`), [`Satu set lengkap mempunyai ${p} motif.`, `${n} ÷ ${p} = ${h} baki ${b}`, `Motif ke-${n} ialah motif ${PLKE[b]} dalam set, iaitu ${M[b - 1]}.`, `Setiap set mempunyai satu motif ${m0}: ${h} + 1 = ${jum}`]]; }
+];
+const PLK11C = [
+  r => { const g = r.i(0, 1), t = r.i(8, 30) * 2 + g, v = [t - 2, t, t + 2], jn = g ? 'ganjil' : 'genap'; return [plJ(`Hasil tambah tiga nombor ${jn} yang berturutan ialah ${3 * t}.<br>Cari tiga nombor tersebut.`), plDan(v), [`Nombor ${jn} yang berturutan mempunyai beza 2.`, `Nombor di tengah = ${3 * t} ÷ 3 = ${t}`, `Nombor lain ialah ${t} − 2 = ${t - 2} dan ${t} + 2 = ${t + 2}.`]]; },
+  r => { const [syarat, c, k] = r.p([['bermula dengan 20 dan semua nombornya ialah nombor genap', [20, 16, 12, 8, 4], ['sub', 4]], ['bermula dengan 3 dan nombor kelimanya lebih besar daripada 200', [3, 12, 48, 192, 768], ['mul', 4]], ['bermula dengan 5 dan mempunyai nombor negatif', [5, 2, -1, -4, -7], ['sub', 3]], ['bermula dengan 80 dan nombor kelimanya ialah 5', [80, 40, 20, 10, 5], ['div', 2]], ['bermula dengan 7 dan nombor kelimanya ialah 35', [7, 14, 21, 28, 35], ['add', 7]], ['mempunyai nombor ganjil dan nombor genap yang berselang-seli', [4, 9, 14, 19, 24], ['add', 5]]]), d = { kind: k[0], k: k[1] }; return [plJ(`Bina satu urutan yang terdiri daripada lima nombor. Urutan itu mesti ${syarat}.<br>Kemudian, nyatakan pola bagi urutan anda.`), `Contoh jawapan: ${c.map(plN).join(', ')}<br>Pola: ${plTeks(d)}.`, [`Pilih satu pola, contohnya ${plTeks(d).toLowerCase()}.`, plKerja(c, d, 4), 'Semak bahawa semua syarat dipenuhi. Jawapan lain yang memenuhi syarat juga diterima.']]; },
+  r => { const m = r.p([12, 15, 20, 25]), h = m - 3; return [plJ('Gambar rajah menunjukkan jubin hitam yang dikelilingi oleh jubin putih.', 'Nyatakan pola bagi bilangan jubin putih.', `Encik Osman menggunakan ${m} keping jubin hitam mengikut corak yang sama. Berapakah bilangan jubin putih yang diperlukannya?`), plA('Menambah 2 jubin putih kepada corak sebelumnya.', `${2 * m + 6} keping`), ['Bilangan jubin putih: 8, 10, 12, …', `Bilangan jubin hitam bertambah daripada 3 kepada ${m}, iaitu sebanyak ${h}.`, `Bilangan jubin putih = 12 + ${h} × 2 = ${2 * m + 6}`], plCorak('jubin', [1, 2, 3])]; }
+];
+const plKes = L => (r, i) => { const o = plPilih(r, i, L)(r); return plQ(...o); };
+PL.k11a = plKes(PLK11A); PL.k11b = plKes(PLK11B); PL.k11c = plKes(PLK11C);
+
+/* =================== 1.2 · mudah =================== */
+PL.jujukan = (r, i) => {
+  const ya = (i == null ? r.i(0, 1) : i % 2) === 0, k = r.i(4, 16), naik = r.i(0, 1), s = plArit(r.i(-20, 40), naik ? k : -k, 5), d = { kind: naik ? 'add' : 'sub', k };
+  if (!ya) s[2] += r.p([1, -1]) * r.i(1, k - 2);
+  const b = s.slice(1).map((v, j) => v - s[j]), bt = b.map(v => (v < 0 ? '−' : '+') + Math.abs(v)).join(', ');
+  return plQ(`Tentukan sama ada urutan nombor berikut ialah suatu jujukan atau bukan. Berikan sebab untuk jawapan anda.<br>${plLs(s)}`, ya ? `Ya. Urutan itu mengikut pola ${plTeks(d).toLowerCase()}.` : 'Bukan. Urutan itu tidak mengikut suatu pola.', [`Beza antara dua nombor berturutan: ${bt}`, ya ? 'Semua beza adalah sama, maka urutan nombor ini ialah jujukan.' : 'Beza itu tidak mengikut suatu pola, maka urutan nombor ini bukan jujukan.']);
 };
-PL.lengkap = (r, kind) => {
-  kind = kind || r.p(['add', 'sub', 'mul', 'div']);
-  const geo = kind === 'mul' || kind === 'div', d = plSeq(r, kind, geo ? 5 : 6), seq = d.seq.concat([d.next]).slice(0, geo ? 5 : 6);
-  const [b1, b2] = r.p(geo ? [[2, 4], [3, 4], [1, 4]] : [[2, 5], [1, 4], [2, 4], [3, 5]]), len = seq.length;
-  const show = seq.map((v, i) => (i === b1 || i === b2 ? '___' : v));
-  return GEN_LQ('lengkap', { ls: plLs(show, false), ans: `${fmt(seq[b1])} dan ${fmt(seq[b2])}`, work: [`Pola: ${d.desc.toLowerCase()}.`, `${fmt(seq[b1 - 1])} ${PLSYM[d.kind]} ${d.k} = ${fmt(seq[b1])}`, `${fmt(seq[b2 - 1])} ${PLSYM[d.kind]} ${d.k} = ${fmt(seq[b2])}`] }, { fig: plRowFig(seq.map((v, i) => (i === b1 || i === b2 ? '?' : v)), { blank: [b1, b2] }), figAns: plRowFig(seq, { hi: [b1, b2], ops: seq.slice(1).map(() => PLSYM[d.kind] + d.k) }) });
+PL.lengkap = (r, i) => {
+  const d = plSeq(r, plPilih(r, i, ['add', 'sub']), 6, (i == null ? r.i(0, 3) : i) % 3 === 2), b = r.p([[2, 4, 5], [1, 4, 5], [2, 3, 5], [0, 3, 5], [0, 1, 4]]), bk = { add: 'sub', sub: 'add' };
+  let t = 0; while (b.includes(t) || b.includes(t + 1)) t++;
+  return plQ(`Lengkapkan jujukan nombor berikut.<br>${plKosong(d.s, b)}`, plIsi(d.s, b), [`${plLangkah(d.s, d, t)}, maka pola ialah ${plTeks(d).toLowerCase()}.`].concat(b.map(j => (j < t ? null : plLangkah(d.s, d, j - 1))).filter(Boolean), b.filter(j => j < t).reverse().map(j => `Kira ke belakang: ${plN(d.s[j + 1])} ${PLSYM[bk[d.kind]]} ${d.k} = ${plN(d.s[j])}`)));
 };
-PL.perkataan = (r, kind) => {
-  const d = plSeq(r, kind, 5, true), ls = plLs(d.seq);
-  return GEN_LQ('perkataan', { ls, wrong: plWrongDesc(d), ans: d.desc, work: plOpW(d).concat([d.desc + '.']) }, { figAns: plRowFig(d.seq, { ops: d.seq.slice(1).map(() => PLSYM[d.kind] + d.k) }) });
+PL.ikutPola = (r, i) => {
+  const kind = plPilih(r, i, PLK4); let d;
+  if (kind === 'div') { const k = r.p([2, 4, 5]), a = r.p(k === 2 ? [48, 80, 96, 112, 160] : k === 4 ? [512, 256, 768] : [500, 1250, 250, 750]); d = { kind, k, s: plGeom(a, 1 / k, 6) }; }
+  else if (kind === 'sub' && r.i(0, 1)) { const k = r.i(3, 9); d = { kind, k, s: plArit(r.i(120, 260) / 10, -k, 6) }; }
+  else d = plSeq(r, kind, 6, kind === 'add' && r.i(0, 1));
+  return plQ(`Lengkapkan jujukan nombor berikut berdasarkan pola yang diberikan.<br>${plTeks(d)}.<br>${plN(d.s[0])}, ___, ___, ___, ___, ___, …`, plIsi(d.s, [1, 2, 3, 4, 5]), [0, 1, 2, 3, 4].map(j => plLangkah(d.s, d, j)));
 };
-PL.duaLagi = (r, kind) => {
-  const d = plSeq(r, kind || r.p(['add', 'sub', 'add', 'mul']), 4, true);
-  const n2 = d.kind === 'add' ? d.next + d.k : d.kind === 'sub' ? d.next - d.k : d.kind === 'mul' ? d.next * d.k : d.next / d.k;
-  const ans = `${fmt(d.next)} dan ${fmt(n2)}`, last = d.seq[d.seq.length - 1];
-  const v = vq('duaLagi', { ls: plLs(d.seq), d1: fmt(d.next), d2: fmt(n2 + (d.kind === 'mul' ? d.k : d.kind === 'sub' ? -1 : 1)) });
-  const work = [`Pola: ${d.desc.toLowerCase()}.`, `${fmt(last)} ${PLSYM[d.kind]} ${d.k} = ${fmt(d.next)}`, `${fmt(d.next)} ${PLSYM[d.kind]} ${d.k} = ${fmt(n2)}`];
-  const isN = v.q.includes('Adakah');
-  return { q: v.q, ans: isN ? `Tidak betul. Jawapan yang betul: ${ans}` : ans, work, figAns: plRowFig(d.seq.concat([d.next, n2]), { hi: [d.seq.length, d.seq.length + 1], ops: d.seq.concat([d.next]).map(() => PLSYM[d.kind] + d.k) }) };
+PL.duaLagi = (r, i) => {
+  const d = plSeq(r, plPilih(r, i, ['add', 'sub', 'mul', 'sub']), 6, (i == null ? r.i(0, 1) : i % 4 === 3)), n = 4;
+  return plQ(`Tulis dua sebutan yang seterusnya bagi jujukan ${plLs(d.s.slice(0, n))}`, `${plN(d.s[4])} dan ${plN(d.s[5])}`, [`Pola: ${plTeks(d)}.`, plLangkah(d.s, d, 3), plLangkah(d.s, d, 4)]);
 };
-PL.lengkapTengah = r => {
-  let a, d; do { a = r.i(-10, 40); d = r.n(-9, 12); } while (Math.abs(d) < 2 || a + 4 * d < -20);
-  const s = plArit(a, d, 5), show = s.map((v, i) => (i % 2 ? '___' : v));
-  const op = d > 0 ? PLOP.add(d) : PLOP.sub(-d);
-  return GEN_LQ('lengkapTengah', { ls: plLs(show, false), ans: `${fmt(s[1])} dan ${fmt(s[3])}; ${op.toLowerCase()}`, work: [`Dari ${fmt(s[0])} ke ${fmt(s[2])} ada 2 langkah: (${fmt(s[2])} − ${par(s[0])}) ÷ 2 = ${fmt(d)}`, `${fmt(s[0])} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${fmt(s[1])}, ${fmt(s[2])} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${fmt(s[3])}`, `Pola: ${op.toLowerCase()}.`] }, { fig: plRowFig(s.map((v, i) => (i % 2 ? '?' : v)), { blank: [1, 3] }) });
-};
-PL.jujObjek = (r, kind) => {
-  kind = kind || r.p(['sq', 'tri', 'dL', 'dP']);
-  const o = PLOBJ[kind], c = [1, 2, 3, 4].map(n => plObjN(kind, n));
-  return GEN_LQ('jujObjek', { nama: o.nama, unit: o.unit, ans: `${c.join(', ')}; ${PLOP.add(o.a).toLowerCase()}`, work: [`Kira: Rajah 1 = ${c[0]}, Rajah 2 = ${c[1]}, Rajah 3 = ${c[2]}.`, `Beza = ${o.a}, maka Rajah 4 = ${c[2]} + ${o.a} = ${c[3]}.`, `Pola: ${PLOP.add(o.a).toLowerCase()}.`] }, { fig: plObjFig(kind) });
-};
-PL.k12 = r => {
-  const a = r.i(2, 30), d = r.i(2, 15), x = a + d, y = a + 2 * d, b = a + 3 * d;
-  const H = r.p([64, 128, 96, 160, 192, 320, 256]), k = r.i(3, 5), hs = plGeom(H, .5, k + 1);
-  const ok = Number.isInteger(hs[k]) ? k : 3;
-  const N = r.p(PLNAMA2), s0 = r.i(5, 20), dd = r.i(2, 6), w = r.i(6, 12), sv_ = plArit(s0, dd, w);
-  const rr = r.p([2, 3]), a0 = r.i(1, rr === 2 ? 6 : 3), b2 = a0 * rr, c = b2 * rr;
-  return GEN_LQ('k12', { a, b, x, y, d, H, k: ok, v: hs[ok], lst: plGeom(H, .5, ok + 1).map(v => `${v}`).join(' → '), N, s0, d2: dd, X: sv_[w - 1], w, lst2: sv_.map(v => `RM${v}`).join(', '), a0, r: rr, c, b2 });
-};
-/* ---------- 1.3 ---------- */
-const plAB = (r, neg) => {
-  let a, b;
-  do { a = neg && r.f() < .25 ? -r.i(2, 6) : r.i(2, 9); b = a < 0 ? r.i(40, 90) : r.i(-9, 12); } while (a + b === 0 || (a < 0 && a * 12 + b < -20));
-  return [a, b];
-};
-PL.sebutTn = r => {
-  const [a, b] = plAB(r, true), k = r.i(a < 0 ? 6 : 8, a < 0 ? 15 : 40), v = a * k + b;
-  const wrongV = a * k + b + (r.f() < .5 ? a : -a);
-  return GEN_LQ('sebutTn', { e: plTn(a, b), k, wrongV: fmt(wrongV), ans: fmt(v), work: [`Ganti n = ${k}.`, `${plT(k)} = ${plGanti(a, b, k)}`, `= ${fmt(v)}`] });
-};
-PL.nyata = r => {
-  const d = plSeq(r, r.p(['add', 'sub', 'mul']), 5), k1 = r.i(1, 3), k2 = r.i(k1 + 1, d.seq.length);
-  return GEN_LQ('nyata', { ls: plLs(d.seq), k1, k2, ans: `${plT(k1)} = ${fmt(d.seq[k1 - 1])}, ${plT(k2)} = ${fmt(d.seq[k2 - 1])}`, work: [`T₁ ialah sebutan pertama, T₂ sebutan kedua, dan seterusnya.`, `${plT(k1)} = sebutan ke-${k1} = ${fmt(d.seq[k1 - 1])}`, `${plT(k2)} = sebutan ke-${k2} = ${fmt(d.seq[k2 - 1])}`] }, { fig: plRowFig(d.seq, { subs: d.seq.map((_, i) => plT(i + 1)) }) });
-};
-PL.cariTn = r => {
-  const [a, b] = plAB(r, true), s = [1, 2, 3, 4].map(n => a * n + b);
-  const wrongE = r.f() < .5 ? plTn(a, 0) : plTn(a, s[0]);
-  return GEN_LQ('cariTn', { ls: plLs(s), wrongE, ans: plTn(a, b), work: [`Beza sepunya = ${fmt(s[1])} − ${par(s[0])} = ${fmt(a)}, maka ada ${plTnE(a, 0)}.`, `Bandingkan: ${plTnE(a, 0)} = ${[1, 2, 3, 4].map(n => fmt(a * n)).join(', ')}; Tₙ − (${plTnE(a, 0)}) = ${fmt(b)}`, plTn(a, b), `Semak: T₁ = ${plGanti(a, b, 1)} = ${fmt(s[0])} ✓`] });
-};
-PL.tulis4 = r => {
-  const [a, b] = plAB(r, true), s = [1, 2, 3, 4].map(n => a * n + b);
-  return GEN_LQ('tulis4', { e: plTn(a, b), ans: s.map(fmt).join(', '), work: [1, 2, 3, 4].map(n => `${plT(n)} = ${plGanti(a, b, n)} = ${fmt(s[n - 1])}`) });
-};
-PL.cariN = r => {
-  const [a, b] = plAB(r, false), n = r.i(6, 45), v = a * n + b, s = [1, 2, 3, 4].map(k => a * k + b);
-  return GEN_LQ('cariN', { e: plTn(a, b), v, ls: plLs(s), ans: `n = ${n} (sebutan ke-${n})`, work: [`Tₙ = ${plTnE(a, b)}`, `${plTnE(a, b)} = ${fmt(v)}`, `${fmt(a)}n = ${fmt(v - b)}`, `n = ${fmt(v - b)} ÷ ${a} = ${n}`] });
-};
-PL.adakah = (r, yes) => {
-  yes = yes == null ? r.f() < .5 : yes;
-  const [a, b] = plAB(r, false), n = r.i(8, 40), v = yes ? a * n + b : a * n + b + r.i(1, a - 1), s = [1, 2, 3, 4].map(k => a * k + b);
-  const q = (v - b) / a, qs = Number.isInteger(q) ? `${q}` : `${Math.round(q * 100) / 100}`;
-  return GEN_LQ('adakah', { e: plTn(a, b), v, ls: plLs(s), ans: yes ? `Ya, ${fmt(v)} ialah sebutan ke-${n}` : `Bukan, kerana n bukan nombor bulat`, work: [`${plTnE(a, b)} = ${fmt(v)}`, `${fmt(a)}n = ${fmt(v - b)}`, `n = ${fmt(v - b)} ÷ ${a} = ${Number.isInteger(q) ? qs : `${qs}…`}`, yes ? 'n ialah nombor bulat positif, maka ya.' : 'n bukan nombor bulat, maka bukan sebutan.'] });
-};
-PL.tnObjek = (r, kind) => {
-  kind = kind || r.p(['sq', 'tri', 'dL', 'dP']);
-  const o = PLOBJ[kind], c = [1, 2, 3].map(n => plObjN(kind, n)), m = r.i(10, 30);
-  const v = vq('tnObjek', { nama: o.nama, unit: o.unit, m });
-  const withM = v.q.includes(`Rajah ${m}`);
-  const work = [`Jujukan: ${c.join(', ')}, … → beza ${o.a}`, `${plTnE(o.a, 0)}: ${[1, 2, 3].map(n => o.a * n).join(', ')} → ${o.b > 0 ? 'tambah' : 'tolak'} ${Math.abs(o.b)}`, plTn(o.a, o.b)].concat(withM ? [`${plT(m)} = ${plGanti(o.a, o.b, m)} = ${o.a * m + o.b}`] : []);
-  return { q: v.q, ans: plTn(o.a, o.b) + (withM ? `; Rajah ${m}: ${o.a * m + o.b} ${o.unit}` : ''), work, fig: plObjFig(kind) };
-};
-PL.k13 = r => {
-  const c1 = r.i(8, 20), d = r.i(2, 5), k = r.i(12, 30), nX = r.i(6, 25);
-  let a, b, c, e, n; do { a = r.i(2, 6); c = r.i(a + 1, a + 5); n = r.i(3, 12); b = r.i(-5, 15); e = b + (a - c) * n; } while (e === 0 || Math.abs(e) > 60);
-  const nmax = r.i(10, 40), sisa = r.i(0, 2), M = 3 * nmax + 1 + sisa;
-  const f = r.i(4, 10), h = r.i(2, 5), jam = r.i(4, 9), jB = r.i(3, 10);
-  return GEN_LQ('k13', { c1, d, k, ck: c1 + d * (k - 1), X: c1 + d * (nX - 1), nX, a, b, c, e, n, v: a * n + b, M, nmax, sisa, f, h, jam, kos: f + h * (jam - 1), B: f + h * (jB - 1), jB });
+const PLBS = [
+  ['Jujukan ialah suatu set nombor atau objek yang disusun mengikut suatu pola.', 1, 'Setiap jujukan mesti mengikut suatu pola.'],
+  ['Semua urutan nombor ialah jujukan.', 0, 'Urutan nombor yang tidak mengikut suatu pola bukan jujukan, contohnya 4, 5, −7, 10, …'],
+  ['Jujukan 5, 10, 15, 20, … dan jujukan 20, 15, 10, 5, … mempunyai pola yang sama.', 0, 'Pola jujukan pertama ialah menambah 5 manakala pola jujukan kedua ialah menolak 5.'],
+  ['Bilangan titik dalam susunan berbentuk segi tiga membentuk jujukan 1, 3, 6, 10, …', 1, 'Beza antara sebutannya ialah 2, 3, 4, … dan bertambah 1 setiap kali.'],
+  ['Pola bagi jujukan 2, 4, 8, 16, … ialah menambah 2 kepada nombor sebelumnya.', 0, '4 + 2 = 6, bukan 8. Polanya ialah mendarab nombor sebelumnya dengan 2.'],
+  ['Suatu jujukan boleh mempunyai sebutan yang bernilai negatif.', 1, 'Contohnya, −9, −4, 1, 6, … mengikut pola menambah 5.'],
+  ['Nombor Fibonacci bukan jujukan kerana beza antara nombornya tidak sama.', 0, 'Nombor Fibonacci mengikut pola menambah dua nombor sebelumnya, maka urutan itu ialah jujukan.'],
+  ['Sebutan yang seterusnya bagi jujukan 90, 30, 10, … bukan nombor bulat.', 1, `Pola: Membahagi nombor sebelumnya dengan 3. Sebutan seterusnya ialah ${fr(10, 3)}.`]
+];
+PL.betulSalah = (r, i) => { const [s, ok, sb] = plPilih(r, i, PLBS); return plQ(`Tentukan sama ada pernyataan berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>“${s}”`, `${ok ? 'Betul' : 'Salah'}. ${sb}`, [sb]); };
+PL.jujObjek = (r, i) => {
+  const kind = plPilih(r, i, ['tigaT', 'empatT', 'petak', 'tangga', 'butang', 'segi3', 'heks']), o = PLOBJ[kind], s = [1, 2, 3, 4, 5].map(o.f), b = s.slice(1).map((v, j) => v - s[j]);
+  return plQ(`Gambar rajah menunjukkan tiga corak pertama yang dibentuk dengan ${o.nm}.<br>Tulis jujukan bilangan ${o.nm} bagi lima corak yang pertama.`, s.join(', '), [`Kira bilangan ${o.nm}: Corak 1 = ${s[0]}, Corak 2 = ${s[1]}, Corak 3 = ${s[2]}`, o.a ? `Pola: ${PLOP.add(o.a)}.` : `Beza antara sebutan ialah ${b[0]}, ${b[1]}, …, iaitu bertambah ${b[1] - b[0]} setiap kali.`, `Corak 4 = ${s[2]} + ${b[2]} = ${s[3]}, Corak 5 = ${s[3]} + ${b[3]} = ${s[4]}`], plCorak(kind, [1, 2, 3]));
 };
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 1.2 · sederhana =================== */
+PL.lengkapDarab = (r, i) => {
+  const [a, k, kind] = plPilih(r, i, [() => [r.p([128, 160, 192, 96, 320]), .5, 'div', 2], () => [r.p([.02, .03, .05, .1, .3]), 4, 'mul', 4], () => [r.p([.2, .3, .4, .5]), r.p([11, 12]), 'mul'], () => [-r.p([400, 250, 750, 500]), .2, 'div', 5], () => [r.p([2, 3, 4, 5]), -r.p([2, 3]), 'mul'], () => [r.p([10, 20, 30, 50]), r.p([.2, .3, .1]), 'mul']])();
+  const n = k === 11 || k === 12 ? 5 : 6, s = plGeom(a, k, n), d = { kind, k: kind === 'div' ? Math.round(1 / k) : k }, b = n === 5 ? [3, 4] : r.p([[1, 3, 5], [0, 3, 5], [2, 4, 5]]);
+  let t = 0; while (b.includes(t) || b.includes(t + 1)) { t++; if (t > n - 2) break; }
+  const L = (j) => (d.k < 0 ? `${plN(s[j])} × (${plN(d.k)}) = ${plN(s[j + 1])}` : plLangkah(s, d, j)), op = kind === 'mul' ? 'Mendarab' : 'Membahagi';
+  const u = t > n - 2 ? 0 : t, tk = t > n - 2;
+  return plQ(`Lengkapkan jujukan nombor berikut.<br>${plKosong(s, b)}`, plIsi(s, b), [tk ? `Pola: ${op} nombor sebelumnya dengan ${plN(d.k)}.` : `Pola: ${op} nombor sebelumnya dengan ${plN(d.k)}, kerana ${L(u)}.`].concat(b.filter(j => j > 0).map(j => L(j - 1)), b.includes(0) ? [`Sebutan pertama = ${plN(s[1])} ${kind === 'div' ? '×' : '÷'} ${plP(d.k)} = ${plN(s[0])}`] : []));
+};
+PL.lengkapPecahan = r => {
+  const q = r.p([3, 4, 5, 6, 8, 10, 12]), h = r.p([1, 1, 2]), a = r.i(1, 5), turun = r.i(0, 1), v = [0, 1, 2, 3, 4, 5].map(j => (turun ? a + 2 * h - j * h : a + j * h)), b = r.p([[0, 3, 5], [2, 3, 5], [2, 4, 5], [0, 4, 5]]);
+  let t = 0; while (b.includes(t) || b.includes(t + 1)) t++;
+  const f = x => plFr(x, q), m = x => (x < 0 ? '−' : '') + fr(Math.abs(x), q);
+  return plQ(`Lengkapkan jujukan nombor berikut.<br>${plKosong(v, b, f)}`, plIsi(v, b, f), [`Samakan penyebut: ${m(v[t])} dan ${m(v[t + 1])}. Pola ialah ${turun ? '−' : '+'}${plFr(h, q)}.`, `Jujukan dengan penyebut ${q}: ${v.map(m).join(', ')}, …`, 'Tulis setiap pecahan dalam bentuk termudah.']);
+};
+PL.lengkapJauh = r => {
+  const g = r.p([2, 3]), k = r.i(4, 35), d = r.i(0, 1) ? k : -k, a = d > 0 ? r.i(-30, 60) : r.i(60, 290), s = plArit(a, d, 6), b = g === 2 ? [1, 3, 5] : [1, 2, 4], t = g === 2 ? [0, 2] : [0, 3];
+  return plQ(`Lengkapkan jujukan nombor berikut.<br>${plKosong(s, b)}`, plIsi(s, b), [`Dari ${plN(s[t[0]])} kepada ${plN(s[t[1]])}, pola digunakan sebanyak ${g} kali.`, `Pola = (${plN(s[t[1]])} − ${plP(s[t[0]])}) ÷ ${g} = ${plN(d)}, iaitu ${plTeks(plDa(d)).toLowerCase()}.`, b.map(j => plLangkah(s, plDa(d), j - 1)).join(', ')]);
+};
+PL.cariX = r => {
+  const d = r.p([1, -1]) * r.i(4, 15), a = r.i(-15, 30), s = plArit(a, d, 4), j = r.i(1, 2), t = j === 1 ? 2 : 0;
+  return plQ(plJ(`Empat sebutan pertama bagi suatu jujukan ialah ${s.map((v, m) => (m === j ? plV('x') : plN(v))).join(', ')}, …`, `Hitung nilai ${plV('x')}.`, 'Nyatakan pola jujukan itu.'), plA(`${plV('x')} = ${plN(s[j])}`, `${plTeks(plDa(d))}.`), [`${plN(s[t])} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${plN(s[t + 1])}, maka pola ialah ${plTeks(plDa(d)).toLowerCase()}.`, `${plV('x')} = ${plN(s[j - 1])} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${plN(s[j])}`]);
+};
+PL.salahSalin = r => {
+  const d = plSeq(r, r.p(['add', 'sub', 'mul']), 6, false), j = r.i(2, 4), t = d.s.slice(); t[j] += r.p([1, -1, 2, -2]); const N = r.p(PLNAMA);
+  return plQ(`${N} menyalin suatu jujukan seperti yang berikut.<br>${plLs(t)}<br>Satu sebutan telah disalin dengan salah. Kenal pasti sebutan itu dan betulkannya.`, `${plN(t[j])} sepatutnya ${plN(d.s[j])}.`, [`Pola: ${plTeks(d)}.`, `${plLangkah(d.s, d, j - 1)}, bukan ${plN(t[j])}.`, `Semak: ${plLangkah(d.s, d, j)}`]);
+};
+PL.susun = r => {
+  const g = r.i(0, 3) === 0, d = g ? plSeq(r, 'mul', 5, false) : plSeq(r, 'add', 5, r.i(0, 1)); let m; do m = plShuf(r, d.s); while (m.every((v, j) => v === d.s[j]) || m.every((v, j) => v === d.s[4 - j]));
+  return plQ(`Susun nombor berikut mengikut tertib menaik supaya membentuk satu jujukan. Kemudian, nyatakan polanya.<br>${m.map(plN).join(', ')}`, `${plLs(d.s)}<br>Pola: ${plTeks(d)}.`, [`Tertib menaik: ${d.s.map(plN).join(', ')}`, plKerja(d.s, d, 4)]);
+};
+const PLS12 = [
+  r => { const [a, k] = r.p([[27, 3], [25, 4], [28, 5], [30, 6]]), s = plArit(a, -k, 6); return [plJ('Jadual menunjukkan suhu di dalam sebuah peti sejuk beku yang direkodkan setiap 10 minit selepas dihidupkan. Suhu itu menurun mengikut suatu pola.', `Cari nilai ${plV('p')} dan nilai ${plV('q')}.`, 'Nyatakan pola bagi suhu itu.'), plA(`${plV('p')} = ${plN(s[2])}, ${plV('q')} = ${plN(s[4])}`, `Menolak ${k} daripada suhu sebelumnya.`), [`${a} − ${k} = ${s[1]}, maka pola ialah menolak ${k}.`, `${plV('p')} = ${s[1]} − ${k} = ${plN(s[2])}`, `${plV('q')} = ${plN(s[3])} − ${k} = ${plN(s[4])}`], plTbl(['Masa (minit)', 'Suhu (°C)'], s.slice(0, 5).map((v, j) => [j * 10, j === 2 ? plV('p') : j === 4 ? plV('q') : plN(v)]))]; },
+  r => { const [a, k, m] = r.p([[2.4, .3, 8], [1.8, .4, 7], [3.2, .5, 6], [4.5, .6, 7]]), s = plArit(a, k, m); return [plJ(`Tinggi sebatang anak pokok kacang diukur pada setiap hari. Tinggi pada empat hari yang pertama ialah ${s.slice(0, 4).map(v => plN(v) + ' cm').join(', ')}. Pokok itu terus membesar mengikut pola yang sama.<br>Berapakah tinggi pokok itu pada hari ${PLKE[m]}?`), `${plN(s[m - 1])} cm`, [`Pola: ${PLOP.add(k)}.`, `Tinggi (cm): ${s.map(plN).join(', ')}`]]; },
+  r => { const [a, k] = r.p([[640, 2], [480, 2], [800, 2], [560, 2]]), s = plGeom(a, 1 / k, 5); return [plJ(`Sebuah kedai pakaian mempunyai ${a} helai baju lama. Pada setiap bulan, separuh daripada baju yang tinggal terjual.<br>Tulis jujukan bilangan baju yang tinggal bagi empat bulan yang pertama.`), s.slice(1).join(', '), ['Pola: Membahagi nombor sebelumnya dengan 2.', [0, 1, 2, 3].map(j => `${s[j]} ÷ 2 = ${s[j + 1]}`).join(', ')]]; }
+];
+PL.situasi12 = plKes(PLS12);
+
+/* =================== 1.2 · sukar =================== */
+const PLK12A = [
+  r => { const [H, k] = r.p([[160, 5], [256, 6], [320, 6], [192, 5]]), s = plGeom(H, .5, k + 1), n = s.filter(v => v > 15).length - 1; return [plJ(`Sebiji bola dijatuhkan dari ketinggian ${H} cm. Selepas setiap lantunan, bola itu mencapai separuh daripada ketinggian sebelumnya.`, 'Tulis tinggi lantunan bagi empat lantunan yang pertama.', 'Selepas lantunan yang keberapakah tinggi lantunan bola itu kurang daripada 15 cm buat kali pertama?'), plA(`${s.slice(1, 5).map(plN).join(' cm, ')} cm`, `Lantunan ${PLKE[n + 1]}`), ['Pola: Membahagi nombor sebelumnya dengan 2.', `Tinggi lantunan (cm): ${s.slice(1, n + 2).map(plN).join(', ')}`, `${plN(s[n + 1])} cm < 15 cm, iaitu pada lantunan ${PLKE[n + 1]}.`]]; },
+  r => { const [L, m] = r.p([[6, 48], [7, 60], [8, 50], [9, 80]]), T = n => n * (n + 1) / 2, k = [...Array(20).keys()].filter(n => T(n) <= m).pop(); return [plJ('Tin susu disusun seperti dalam gambar rajah di sebuah pasar mini.', `Berapakah bilangan tin yang diperlukan untuk membina susunan yang mempunyai ${L} aras?`, `Pekerja pasar mini itu mempunyai ${m} tin. Berapakah bilangan aras yang paling banyak boleh dibina, dan berapakah bilangan tin yang tinggal?`), plA(`${T(L)} tin`, `${k} aras, ${m - T(k)} tin tinggal`), ['Bilangan tin: 1, 3, 6, … Beza antara sebutan ialah 2, 3, 4, …', `Teruskan jujukan: ${Array.from({ length: Math.max(L, k + 1) }, (_, j) => T(j + 1)).join(', ')}`, `(a) Sebutan ${PLKE[L]} ialah ${T(L)}.`, `(b) ${T(k)} ${T(k) === m ? '=' : '<'} ${m} < ${T(k + 1)}, maka ${m} − ${T(k)} = ${m - T(k)}`], plTin([1, 2, 3])]; },
+  r => { const [a, m, b, t] = r.p([[50, 20, 3000, 540], [30, 30, 1000, 480], [25, 15, 1500, 600], [40, 20, 5000, 510]]), s = [a]; while (s[s.length - 1] <= b) s.push(s[s.length - 1] * 2); const n = s.length - 1; return [plJ(`Pada pukul ${plJam(t)}, sebuah piring makmal mengandungi ${a} sel bakteria. Bilangan sel itu menjadi dua kali ganda setiap ${m} minit.`, `Tulis lima sebutan pertama bagi jujukan bilangan sel bakteria.`, `Bilangan sel dikira setiap ${m} minit. Pada pukul berapakah bilangan sel yang dikira melebihi ${plN(b)} buat kali pertama?`), plA(s.slice(0, 5).join(', '), `Pukul ${plJam(t + n * m)}`), ['Pola: Mendarab nombor sebelumnya dengan 2.', `Jujukan: ${s.map(plN).join(', ')}`, `Bilangan sel melebihi ${plN(b)} selepas digandakan ${n} kali.`, `Masa = ${n} × ${m} minit = ${plMasa(n * m)} selepas pukul ${plJam(t)}`]]; },
+  r => { const [n, L] = r.p([[5, 640], [6, 640], [4, 624], [5, 480]]), s = plGeom(1, 2, n + 1), l = plGeom(L, .5, n + 1); return [plJ(`Sehelai kertas mempunyai luas ${L} cm². Kertas itu dilipat dua berulang kali. Setiap kali dilipat, bilangan lapisan kertas menjadi dua kali ganda dan luas permukaan atasnya menjadi separuh.`, `Berapakah bilangan lapisan kertas selepas ${n} kali lipatan?`, `Berapakah luas permukaan atas, dalam cm², selepas ${n} kali lipatan?`, 'Apakah yang anda perhatikan tentang hasil darab bilangan lapisan dan luas permukaan atas?'), plA(`${s[n]} lapisan`, `${plN(l[n])} cm²`, `Hasil darabnya sentiasa ${L}, iaitu luas asal kertas.`), [`Bilangan lapisan: ${s.join(', ')}`, `Luas (cm²): ${l.map(plN).join(', ')}`, `${s[n]} × ${plN(l[n])} = ${L}`]]; }
+];
+const PLK12B = [
+  r => { const [a, p, b, q] = r.p([[4, 3, 5, 5], [2, 5, 3, 4], [6, 4, 1, 7], [1, 6, 5, 4], [3, 5, 2, 3]]), A = plArit(a, p, 40), B = plArit(b, q, 60), c = A.filter(v => B.includes(v)).slice(0, 3); return [plJ(`Diberi dua jujukan.<br>Jujukan ${plV('P')}: ${plLs(A.slice(0, 4))}<br>Jujukan ${plV('Q')}: ${plLs(B.slice(0, 4))}`, 'Cari dua nombor terkecil yang terdapat dalam kedua-dua jujukan itu.', 'Seterusnya, cari nombor ketiga yang terdapat dalam kedua-dua jujukan tanpa menyenaraikan semua sebutan.'), plA(plDan(c.slice(0, 2)), `${c[2]}`), [`Jujukan P: ${A.slice(0, A.indexOf(c[1]) + 1).join(', ')}, …`, `Jujukan Q: ${B.slice(0, B.indexOf(c[1]) + 1).join(', ')}, …`, `Nombor yang sama bertambah ${c[1] - c[0]} setiap kali: ${c[1]} + ${c[1] - c[0]} = ${c[2]}`]]; },
+  r => { const [a, c, d, k] = r.p([[4, 36, 16, 3], [2, 50, 24, 5], [5, 45, 20, 3], [4, 64, 30, 4], [3, 75, 36, 5]]); return [plJ(`Sebutan pertama bagi suatu jujukan ialah ${a} dan sebutan ketiganya ialah ${c}. ${r.p(['Hana', 'Wei Jian', 'Sanjay'])} mendapati bahawa jujukan itu boleh dibentuk dengan lebih daripada satu pola.<br>Tulis dua jujukan yang berbeza sehingga sebutan keempat dan nyatakan pola setiap jujukan.`), `Contoh jawapan:<br>${plLs(plArit(a, d, 4))} (menambah ${d})<br>${plLs(plGeom(a, k, 4))} (mendarab dengan ${k})`, [`Pola menambah: (${c} − ${a}) ÷ 2 = ${d}`, `Pola mendarab: ${c} ÷ ${a} = ${k * k} = ${k} × ${k}`, `Sebutan kedua ialah ${a + d} atau ${a * k}. Jawapan lain yang munasabah juga diterima.`]]; },
+  r => { const [a, d, n] = r.p([[5, 7, 3], [12, 9, 3], [40, -6, 4], [8, 11, 4], [50, -8, 3]]), s = plArit(a, d, n + 1), v = ['p', 'q', 'r'].slice(0, n - 1), h = plSum(s.slice(1, n)); return [plJ(`Jujukan ${plN(a)}, ${v.map(plV).join(', ')}, ${plN(s[n])}, … dibentuk dengan ${d > 0 ? 'menambah nombor yang sama kepada' : 'menolak nombor yang sama daripada'} sebutan sebelumnya.<br>Cari nilai ${v.map(plV).join(' + ')}.`), `${h}`, [`Pola digunakan sebanyak ${n} kali dari ${a} kepada ${s[n]}.`, `(${s[n]} − ${a}) ÷ ${n} = ${plN(d)}`, `${v.map((x, j) => `${plV(x)} = ${s[j + 1]}`).join(', ')}`, `${s.slice(1, n).join(' + ')} = ${h}`]]; },
+  r => { const [V, k, m, had] = r.p([[90, 7, 5, 30], [120, 9, 10, 40], [75, 6, 10, 20], [100, 8, 5, 25]]), s = []; for (let x = V; ; x -= k) { s.push(x); if (x < had) break; } const n = s.length - 1; return [plJ(`Sebuah tangki berisi ${V} ${plV('l')} air. Tangki itu bocor dan isi padu airnya direkodkan setiap ${m} minit seperti dalam jadual.`, `Cari nilai ${plV('x')}.`, `Penggera akan berbunyi apabila isi padu air yang direkodkan kurang daripada ${had} ${plV('l')}. Selepas berapa minitkah penggera itu akan berbunyi?`), plA(`${plV('x')} = ${s[3]}`, `${n * m} minit`), [`Pola: ${PLOP.sub(k)}.`, `${plV('x')} = ${s[2]} − ${k} = ${s[3]}`, `Isi padu air (<i>l</i>): ${s.join(', ')}`, `Isi padu kurang daripada ${had} <i>l</i> selepas ${n} × ${m} = ${n * m} minit.`], plTbl(['Masa (minit)', `Isi padu air (${plV('l')})`], [0, 1, 2, 3].map(j => [j * m, j === 3 ? plV('x') : s[j]]))]; }
+];
+function plTin(ns) {
+  let x = 16, s = ''; const u = 22, h = 26, H = Math.max(...ns) * h;
+  ns.forEach(n => { const w = Math.max(n * u, 60); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { const X = x + w / 2 + (j - (i + 1) / 2) * u, Y = 14 + H - (n - i) * h; s += `<rect x="${X + 1}" y="${Y}" width="${u - 2}" height="${h - 1}" rx="3" style="fill:color-mix(in srgb,var(--tr) 22%,transparent);stroke:var(--tr)" stroke-width="1.6"/><path d="M${X + 1} ${Y + 7}h${u - 2}M${X + 1} ${Y + 18}h${u - 2}" style="stroke:var(--tr)" stroke-width="1.2"/>`; } s += plTx(x + w / 2, H + 36, `${n} aras`, 'mu', 14, 600); x += w + 30; });
+  return plSvg(x - 14, H + 52, s, 'Susunan tin');
+}
+PL.k12a = plKes(PLK12A); PL.k12b = plKes(PLK12B);
+PL.k12c = r => {
+  const a = r.i(2, 15), d = r.i(3, 9), s = plArit(a, d, 5), h = s[0] + s[4], m = s[2];
+  return plQ(plJ(`Lima sebutan pertama bagi suatu jujukan ialah ${a}, ${plV('p')}, ${plV('q')}, ${plV('r')}, ${plV('s')}. Jujukan itu dibentuk dengan menambah nombor yang sama. Hasil tambah sebutan pertama dan sebutan kelima ialah ${h}.`, `Cari nilai ${plV('s')}.`, `Seterusnya, cari nilai ${plV('p')}, ${plV('q')} dan ${plV('r')}.`), plA(`${plV('s')} = ${s[4]}`, `${plV('p')} = ${s[1]}, ${plV('q')} = ${m}, ${plV('r')} = ${s[3]}`), [`${plV('s')} = ${h} − ${a} = ${s[4]}`, `Pola = (${s[4]} − ${a}) ÷ 4 = ${d}, iaitu menambah ${d}.`, plKerja(s, { kind: 'add', k: d }, 4)]);
+};
+
+/* =================== 1.3 · mudah =================== */
+const plAD = (r, neg) => { const d = neg ? -r.i(2, 9) : r.i(2, 12); return [neg ? r.i(3, 60) : r.i(-6, 25) || 4, d]; };
+PL.tigaCara1 = (r, i) => {
+  const d = plSeq(r, plPilih(r, i, PLK4), 5, false);
+  return plQ(plJ(`Nyatakan pola bagi jujukan nombor ${plLs(d.s)} menggunakan`, 'nombor,', 'perkataan.'), plA(`${PLSYM[d.kind]}${plN(d.k)}`, `${plTeks(d)}.`), [plKerja(d.s, d, 4)]);
+};
+PL.ungkapan = (r, i) => {
+  const [a, d] = plAD(r, plPilih(r, i, [0, 0, 1])), s = plArit(a, d, 4), g = d < 0 ? '−' : '+';
+  return plQ(`Nyatakan pola bagi jujukan nombor ${plLs(s)} menggunakan ungkapan algebra.`, `${plE0(a, d)}, ${PLN0}`, [`Pola: ${plTeks(plDa(d))}.`, s.map((v, j) => `${plN(v)} = ${plKira(a, d, j)}`).join('<br>'), `Maka, pola jujukan itu ialah ${plE0(a, d)} dengan keadaan ${PLN0}`]);
+};
+PL.nyataT = r => {
+  const d = plSeq(r, r.p(['add', 'sub', 'mul']), 6, r.i(0, 1)), [a, b] = r.p([[1, 4], [2, 5], [3, 5], [2, 6], [3, 6], [4, 6]]);
+  return plQ(`Berdasarkan jujukan ${plLs(d.s)}, nyatakan nilai ${plTk(a)} dan nilai ${plTk(b)}.`.replace(', …,', ', …'), `${plTk(a)} = ${plN(d.s[a - 1])}, ${plTk(b)} = ${plN(d.s[b - 1])}`, [`${plTk(a)} ialah sebutan ${PLKE[a]} dan ${plTk(b)} ialah sebutan ${PLKE[b]}.`, d.s.map((v, j) => `${plTk(j + 1)} = ${plN(v)}`).join(', ')]);
+};
+PL.sebutanKe = (r, i) => {
+  const d = plSeq(r, plPilih(r, i, ['add', 'sub', 'add', 'mul']), 7, (i == null ? r.i(0, 1) : i % 4 === 2)), k = d.kind === 'mul' ? r.p([5, 6]) : r.p([5, 6, 7]);
+  return plQ(`Nyatakan sebutan ${PLKE[k]} bagi jujukan nombor ${plLs(d.s.slice(0, 3))}`, plN(d.s[k - 1]), [`Pola: ${plTeks(d)}.`, d.s.slice(0, k).map((v, j) => `${plTk(j + 1)} = ${plN(v)}`).join(', '), `Maka, sebutan ${PLKE[k]} ialah ${plN(d.s[k - 1])}.`]);
+};
+PL.janaT = (r, i) => {
+  const [a, d] = plAD(r, plPilih(r, i, [0, 1])), s = plArit(a, d, 5);
+  return plQ(`Pola bagi suatu jujukan ialah ${plE0(a, d)} dengan keadaan ${PLN0}<br>Senaraikan lima sebutan pertama bagi jujukan itu.`, s.map(plN).join(', '), s.map((v, j) => `<i>n</i> = ${j}: ${plKira(a, d, j)} = ${plN(v)}`));
+};
+PL.keberapa = (r, i) => {
+  const d = plSeq(r, plPilih(r, i, ['sub', 'add', 'sub', 'add']), 9, (i == null ? r.i(0, 1) : i % 4 > 1)), k = r.i(6, 9);
+  return plQ(`Diberi jujukan nombor ${plLs(d.s.slice(0, 4))}<br>Nombor ${plN(d.s[k - 1])} ialah sebutan yang keberapa dalam jujukan itu?`, `Sebutan ke-${k}`, [`Pola: ${plTeks(d)}.`, d.s.slice(0, k).map((v, j) => `${plTk(j + 1)} = ${plN(v)}`).join(', '), `Maka, ${plN(d.s[k - 1])} ialah sebutan ke-${k}.`]);
+};
+
+/* =================== 1.3 · sederhana =================== */
+PL.sebutanJauh = (r, i) => {
+  const [a, d] = plAD(r, plPilih(r, i, [0, 0, 1])), k = r.p([15, 18, 20, 24, 25, 30, 36, 40]);
+  return plQ(`Diberi jujukan nombor ${plLs(plArit(a, d, 4))}<br>Cari nilai ${plTk(k)}.`, `${plTk(k)} = ${plN(a + d * (k - 1))}`, [`Pola: ${plE0(a, d)}, ${PLN0}`, `${plTk(1)} diperoleh apabila <i>n</i> = 0, maka ${plTk(k)} diperoleh apabila <i>n</i> = ${k - 1}.`, `${plTk(k)} = ${plKira(a, d, k - 1)} = ${plN(a + d * (k - 1))}`]);
+};
+PL.jadual3 = (r, i) => {
+  const g = plPilih(r, i, [0, 1, 0]), k = g ? r.p([2, 5]) : 0, a = g ? 0 : r.i(-4, 20) || 3, d = g ? 0 : r.p([2, 3, 4, 5, 6, 7, 8, -2, -3, -4, -5, -6]), s = g ? [1, 2, 3, 4].map(j => k * j) : plArit(a, d, 4), dd = g ? { kind: 'add', k } : plDa(d);
+  const ug = g ? `${plDn(k)}, ${PLN1}` : `${plE0(a, d)}, ${PLN0}`, B = (x, y, z) => plTbl(['Jujukan', plLs(s)], [['Nombor', x], ['Perkataan', y], ['Ungkapan algebra', z]]);
+  return plQ('Lengkapkan jadual bagi pola jujukan berikut.', `Nombor: ${PLSYM[dd.kind]}${dd.k}<br>Perkataan: ${plTeks(dd)}.<br>Ungkapan algebra: ${ug}`, [plKerja(s, dd), g ? s.map((v, j) => `${v} = ${k} × ${j + 1}`).join(', ') : s.map((v, j) => `${plN(v)} = ${plKira(a, d, j)}`).join('<br>')], B('', '', ''), B(`${PLSYM[dd.kind]}${dd.k}`, plTeks(dd), ug));
+};
+PL.xDanT = r => {
+  const d = r.p([1, -1]) * r.i(4, 13), a = r.i(-10, 30), s = plArit(a, d, 4), k = r.p([10, 12, 15, 20]);
+  return plQ(plJ(`Empat sebutan pertama bagi suatu jujukan ialah ${plN(s[0])}, ${plV('x')}, ${plN(s[2])}, ${plN(s[3])}, …`, `Hitung nilai ${plV('x')}.`, `Cari sebutan ke-${k}, ${plTk(k)}.`), plA(`${plV('x')} = ${plN(s[1])}`, `${plTk(k)} = ${plN(a + d * (k - 1))}`), [`${plN(s[2])} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${plN(s[3])}, maka pola ialah ${plTeks(plDa(d)).toLowerCase()}.`, `${plV('x')} = ${plN(s[0])} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${plN(s[1])}`, `Pola: ${plE0(a, d)}, ${PLN0}`, `${plTk(k)} = ${plKira(a, d, k - 1)} = ${plN(a + d * (k - 1))}`]);
+};
+PL.keberapaJauh = (r, i) => {
+  const [a, d] = plAD(r, plPilih(r, i, [0, 1])), k = r.i(14, 40), v = a + d * (k - 1);
+  return plQ(`Diberi jujukan nombor ${plLs(plArit(a, d, 4))}<br>Sebutan yang keberapakah bernilai ${plN(v)}?`, `Sebutan ke-${k}`, [`Pola: ${plTeks(plDa(d))}.`, `Beza antara ${plN(v)} dan sebutan pertama = ${plN(v)} − ${plP(a)} = ${plN(v - a)}`, `Bilangan kali pola digunakan = ${plN(v - a)} ÷ ${plP(d)} = ${k - 1}`, `Kedudukan sebutan = ${k - 1} + 1 = ${k}`]);
+};
+PL.adakah = (r, i) => {
+  const ya = plPilih(r, i, [0, 1]), a = r.i(-5, 20), d = r.i(3, 9), k = r.i(12, 35), v = a + d * (k - 1) + (ya ? 0 : r.i(1, d - 1)), h = Math.floor((v - a) / d);
+  return plQ(`Adakah ${v} satu sebutan dalam jujukan ${plLs(plArit(a, d, 4))}? Berikan sebab untuk jawapan anda.`, ya ? `Ya. ${v} ialah sebutan ke-${k}.` : `Bukan. Beza antara ${v} dan sebutan pertama tidak boleh dibahagi tepat dengan ${d}.`, [`Pola: ${PLOP.add(d)}.`, `${v} − ${plP(a)} = ${v - a}`, ya ? `${v - a} ÷ ${d} = ${h}, maka ${v} ialah sebutan ke-(${h} + 1), iaitu ke-${k}.` : `${v - a} ÷ ${d} = ${h} baki ${v - a - d * h}`]);
+};
+PL.corakT = (r, i) => {
+  const kind = plPilih(r, i, ['butang', 'petak', 'silang', 'segi3', 'heks', 'titikV']), o = PLOBJ[kind], N = r.p(['Nina', 'Ravi', 'Siew Lan', 'Danish', 'Alia']), k = r.p([10, 12, 15, 20, 25]);
+  return plQ(plJ(`${N} menyusun ${o.nm} seperti dalam gambar rajah.`, `Nyatakan jujukan bilangan ${o.nm} dan polanya.`, `Tulis satu ungkapan algebra bagi bilangan ${o.nm} dalam Corak ${plV('n')}.`, `Hitung bilangan ${o.nm} dalam Corak ${k}.`), plA(`${[1, 2, 3].map(o.f).join(', ')}, …<br>Pola: ${PLOP.add(o.a)}.`, `${plE1(o.a, o.b)}`, `${o.f(k)} ${o.u}`), [`Setiap corak bertambah ${o.a} ${o.nm}, maka ungkapan itu mengandungi ${plDn(o.a)}.`, `Corak 1: ${o.a}(1)${o.b ? ` ${o.b > 0 ? '+' : '−'} ${Math.abs(o.b)}` : ''} = ${o.f(1)}`, `Corak ${k}: ${o.a}(${k})${o.b ? ` ${o.b > 0 ? '+' : '−'} ${Math.abs(o.b)}` : ''} = ${o.f(k)}`], plCorak(kind, [1, 2, 3]));
+};
+PL.silapT = (r, i) => {
+  const betul = plPilih(r, i, [0, 0, 1]), a = r.i(2, 15), d = r.i(3, 9), k = r.p([12, 15, 20, 25]), N = r.p(PLNAMA), v = a + d * (k - 1), w = a + d * k;
+  return plQ(`${N} mengira sebutan ke-${k} bagi jujukan ${plLs(plArit(a, d, 4))} seperti yang berikut.<br>${plTk(k)} = ${a} + ${betul ? k - 1 : k} × ${d} = ${betul ? v : w}<br>Adakah pengiraan ${N} betul? Berikan sebab untuk jawapan anda.`, betul ? `Betul. Dari sebutan pertama ke sebutan ke-${k}, ${d} ditambah sebanyak ${k - 1} kali.` : `Tidak betul. Dari sebutan pertama ke sebutan ke-${k}, ${d} ditambah sebanyak ${k - 1} kali sahaja.<br>${plTk(k)} = ${v}`, [`${plTk(2)} = ${a} + 1 × ${d}, ${plTk(3)} = ${a} + 2 × ${d}, ${plTk(4)} = ${a} + 3 × ${d}`, `${plTk(k)} = ${a} + ${k - 1} × ${d} = ${v}`]);
+};
+PL.duaSebutan = (r, i) => {
+  const p = plPilih(r, i, [0, 1, 2]), [x, y] = r.p([[7, 11], [6, 10], [8, 12], [7, 10]]);
+  if (p === 1) { const q = r.p([2, 3, 4]), h = r.p([1, q + 1, 2 * q - 1]), a = r.i(1, 5) * q, S = k => plFr(a + h * (k - 1), q); return plQ(`Hitung sebutan ${PLKE[x]} dan sebutan ${PLKE[y]} bagi jujukan nombor ${[1, 2, 3].map(S).join(', ')}, …`, `${plTk(x)} = ${S(x)}, ${plTk(y)} = ${S(y)}`, [`Pola: Menambah ${plFr(h, q)} kepada nombor sebelumnya.`, `${plTk(x)} = ${plFr(a, q)} + ${x - 1} × ${plFr(h, q)} = ${S(x)}`, `${plTk(y)} = ${plFr(a, q)} + ${y - 1} × ${plFr(h, q)} = ${S(y)}`]); }
+  const a = p ? -r.i(12, 48) / 10 : r.i(-9, 12), d = p ? -r.p([3, 4, 6, 7, 8]) / 10 : r.i(3, 12), S = k => plN(a + d * (k - 1));
+  return plQ(`Hitung sebutan ${PLKE[x]} dan sebutan ${PLKE[y]} bagi jujukan nombor ${[1, 2, 3].map(S).join(', ')}, …`, `${plTk(x)} = ${S(x)}, ${plTk(y)} = ${S(y)}`, [`Pola: ${plTeks(plDa(d))}.`, `${plTk(x)} = ${plKira(a, d, x - 1)} = ${S(x)}`, `${plTk(y)} = ${plKira(a, d, y - 1)} = ${S(y)}`]);
+};
+PL.kuasa = (r, i) => {
+  if (plPilih(r, i, [0, 1])) { const [a, k] = r.p([[100, 2], [200, 2], [400, 2], [81, 3], [162, 3], [1000, 10], [500, 5]]), s = plGeom(a, 1 / k, 4); return plQ(`Nyatakan pola bagi jujukan nombor ${plLs(s)} menggunakan perkataan dan ungkapan algebra.`, `${PLOP.div(k)}.<br>${fr(plN(a), `${k}<sup>${plV('n')}</sup>`)}, ${PLN0}`, [`${plN(a)} = ${plN(a)} ÷ ${k}<sup>0</sup>`, `${plN(s[1])} = ${plN(a)} ÷ ${k}<sup>1</sup>, ${plN(s[2])} = ${plN(a)} ÷ ${k}<sup>2</sup>, ${plN(s[3])} = ${plN(a)} ÷ ${k}<sup>3</sup>`]); }
+  const k = r.p([2, 3, 4, 5, 6, 10]), s = plGeom(k, k, 4);
+  return plQ(`Nyatakan pola bagi jujukan nombor ${plLs(s)} menggunakan perkataan dan ungkapan algebra.`, `${PLOP.mul(k)}.<br>${k}<sup>${plV('n')}</sup>, ${PLN1}`, [s.map((v, j) => `${plN(v)} = ${k}<sup>${j + 1}</sup>`).join(', ')]);
+};
+PL.jadualBas = r => {
+  const [dr, ke, jam] = r.p([['Kuala Lumpur', 'Pulau Pinang', 300], ['Klang', 'Kuantan', 270], ['Ipoh', 'Johor Bahru', 390], ['Seremban', 'Kota Bharu', 480], ['Melaka', 'Alor Setar', 420]]), t = r.p([420, 435, 450, 480, 510]), s = r.p([20, 25, 30, 40, 45]), k = r.p(['E', 'F', 'G']), n = 'ABCDEFG'.indexOf(k), w = t + n * s;
+  return plQ(plJ(`Jadual menunjukkan masa bertolak bagi beberapa buah bas dari ${dr} ke ${ke}. Selang masa antara dua buah bas adalah sama.`, 'Hitung selang masa bertolak antara dua buah bas.', `Pada pukul berapakah Bas ${plV(k)} akan bertolak?`, `Perjalanan ke ${ke} mengambil masa ${plMasa(jam)}. Pada pukul berapakah Bas ${plV(k)} akan tiba?`), plA(`${s} minit`, `Pukul ${plJam(w)}`, `Pukul ${plJam(w + jam)}`), [`${plJam(t)} hingga ${plJam(t + s)} ialah ${s} minit.`, `Bas ${k} ialah bas ${PLKE[n + 1]}. ${n} × ${s} minit = ${plMasa(n * s)} selepas pukul ${plJam(t)}`, `${plMasa(jam)} selepas pukul ${plJam(w)} ialah pukul ${plJam(w + jam)}.`], plTbl(['Bas', 'Masa bertolak'], [0, 1, 2].map(j => [plV('ABC'[j]), plJam(t + j * s)])));
+};
+
+/* =================== 1.3 · sukar =================== */
+const plTreler = (n = 4) => { const u = 60, h = 52; let s = ''; const B = j => [30 + j * u, 24 + h], T = j => [60 + j * u, 24], P = []; for (let j = 0; j < 3; j++) P.push(B(j)); for (let j = 0; j < 2; j++) P.push(T(j)); const L = (a, b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:var(--mu)" stroke-width="2" stroke-dasharray="5 4"/>`; s += L(B(0), B(1)) + L(B(1), B(2)) + L(T(0), T(1)) + L(B(0), T(0)) + L(T(0), B(1)) + L(B(1), T(1)) + L(T(1), B(2)); return [s, P]; };
+const PLK13A = [
+  r => { const [N, h, k, t] = r.p([['Puan Salina', 'kucing', 3, 390], ['Encik Goh', 'ikan', 4, 465], ['Kavin', 'arnab', 3, 435], ['Encik Rosli', 'ayam', 4, 405]]), s = 1440 / k, m = r.p([5, 6, 7]); return [plJ(`${N} menggunakan mesin automatik untuk memberi ${h} peliharaannya makan ${k} kali sehari pada selang masa yang sama. Mesin itu memberikan makanan buat kali pertama pada pukul ${plJam(t)} hari Isnin.`, `Pada pukul berapakah ${h} itu diberi makan buat kali ketiga?`, `Nyatakan hari dan waktu ${h} itu diberi makan buat kali ${PLKE[m]}.`), plA(`Pukul ${plJam(t + 2 * s)}`, `${['Isnin', 'Selasa', 'Rabu'][Math.floor((t + (m - 1) * s) / 1440)]}, pukul ${plJam(t + (m - 1) * s)}`), [`Selang masa = 24 jam ÷ ${k} = ${s / 60} jam`, `${plTk(1)} = ${plJam(t)}, ${plTk(2)} = ${plJam(t + s)}, ${plTk(3)} = ${plJam(t + 2 * s)}`, `Kali ${PLKE[m]}: ${m - 1} × ${s / 60} jam = ${(m - 1) * s / 60} jam selepas pukul ${plJam(t)} hari Isnin`]]; },
+  r => { const t = r.p([420, 450, 480, 510]), N = r.p(['Raiyan', 'Li Wen', 'Shalini']), B = [['Ubat demam', 3], ['Antibiotik', 2], ['Ubat selesema', 1]]; const isi = b => B.map(([n, k]) => [n].concat([0, 1, 2].map(j => (j >= k ? '–' : b || j === 0 ? plJam(t + j * 1440 / k) : '')))); return [plJ(`Doktor memberikan tiga jenis ubat kepada ${N}. Ubat demam perlu dimakan 3 kali sehari, antibiotik 2 kali sehari dan ubat selesema 1 kali sehari pada selang masa yang sama. ${N} mula makan semua ubat itu pada pukul ${plJam(t)}.`, `Lengkapkan jadual pemakanan ubat ${N}.`, 'Selepas berapa jamkah ubat demam dan antibiotik akan dimakan pada waktu yang sama sekali lagi?'), plA(`Ubat demam: ${[0, 1, 2].map(j => plJam(t + j * 480)).join(', ')}<br>Antibiotik: ${[0, 1].map(j => plJam(t + j * 720)).join(', ')}<br>Ubat selesema: ${plJam(t)}`, '24 jam'), ['Ubat demam: 24 ÷ 3 = 8 jam sekali', 'Antibiotik: 24 ÷ 2 = 12 jam sekali', 'Gandaan bagi 8: 8, 16, 24, … Gandaan bagi 12: 12, 24, … Gandaan sepunya terkecil ialah 24.'], plTbl(['Ubat', '1', '2', '3'], isi(false)), plTbl(['Ubat', '1', '2', '3'], isi(true))]; },
+  r => { const [t, s, k] = r.p([[380, 35, 8], [365, 25, 12], [410, 40, 9], [395, 45, 7]]), c = t + s * (k - 1), tm = 720, ada = (tm - t) % s === 0, n = Math.floor((tm - t) / s) + 1; return [plJ(`Bas pertama ke bandar bertolak dari sebuah perhentian pada pukul ${plJam(t)}. Bas seterusnya bertolak setiap ${s} minit.`, `Pada pukul berapakah bas ke-${k} bertolak?`, `${r.p(['Balqis', 'Jun Hao', 'Prakash'])} tiba di perhentian itu pada pukul 12:00 tengah hari. Berapa minitkah dia perlu menunggu bas yang seterusnya?`), plA(`Pukul ${plJam(c)}`, `${ada ? 0 : t + s * n - tm} minit`), [`(a) ${k - 1} × ${s} minit = ${plMasa((k - 1) * s)} selepas pukul ${plJam(t)}`, `(b) Dari ${plJam(t)} hingga 12:00 tengah hari ialah ${tm - t} minit. ${tm - t} ÷ ${s} = ${n - 1} baki ${(tm - t) % s}`, `Bas seterusnya bertolak pada pukul ${plJam(t + s * n)}. Masa menunggu = ${s} − ${(tm - t) % s} = ${t + s * n - tm} minit`]]; }
+];
+const PLK13B = [
+  r => { const [a, d, k, n] = r.p([[12, 3, 15, 21], [10, 4, 12, 18], [16, 2, 20, 26], [14, 5, 10, 14]]), x = a + d * (n - 1); return [plJ(`Di dalam sebuah dewan, baris pertama mempunyai ${a} buah kerusi. Setiap baris seterusnya mempunyai ${d} buah kerusi lebih banyak daripada baris di hadapannya.`, `Tulis satu ungkapan algebra bagi bilangan kerusi dalam baris ke-${plV('n')}.`, `Berapakah bilangan kerusi dalam baris ke-${k}?`, `Baris terakhir mempunyai ${x} buah kerusi. Berapakah bilangan baris kerusi di dalam dewan itu?`), plA(plE1(d, a - d), `${a + d * (k - 1)} buah kerusi`, `${n} baris`), [`Jujukan: ${plLs(plArit(a, d, 4))} Pola ialah +${d}.`, `(a) Baris 1: ${d}(1) + ${a - d} = ${a}, maka ungkapannya ialah ${plE1(d, a - d)}.`, `(b) ${d}(${k}) + ${a - d} = ${a + d * (k - 1)}`, `(c) ${plE1(d, a - d)} = ${x}, ${plDn(d)} = ${x - a + d}, <i>n</i> = ${n}`]]; },
+  r => { const [o, m, nm] = r.p([['petak', 50, 'segi empat sama'], ['petak', 75, 'segi empat sama'], ['segi3', 40, 'segi tiga'], ['heks', 60, 'heksagon'], ['heks', 88, 'heksagon']]), O = PLOBJ[o], n = Math.floor((m - O.b) / O.a), N = r.p(['Sofea', 'Kai Wen', 'Dinesh']); return [plJ(`${N} menggunakan batang mancis untuk membentuk ${nm} yang bersambung seperti dalam gambar rajah.`, `Tulis satu ungkapan algebra bagi bilangan batang mancis untuk membentuk ${plV('n')} buah ${nm}.`, `${N} mempunyai ${m} batang mancis. Berapakah bilangan ${nm} yang paling banyak boleh dibentuk dalam satu baris?`), plA(plE1(O.a, O.b), `${n} buah ${nm}`), [`Jujukan: ${[1, 2, 3].map(O.f).join(', ')}, … Pola ialah +${O.a}.`, `${O.f(n)} batang mancis membentuk ${n} buah ${nm}.`, `${O.f(n + 1)} batang mancis diperlukan untuk ${n + 1} buah, iaitu melebihi ${m} batang.`, `Baki batang mancis = ${m} − ${O.f(n)} = ${m - O.f(n)}`], plCorak(o, [1, 2, 3])]; },
+  r => { const [p, b] = r.p([[30, 5], [38, 4], [26, 3], [44, 6]]), n = (p - 2) / 2; return [plJ('Gambar rajah menunjukkan susunan meja dan kerusi di sebuah kantin. Meja disambung dalam satu baris apabila bilangan tetamu bertambah.', `Tulis satu ungkapan algebra bagi bilangan kerusi untuk ${plV('n')} buah meja yang disambung.`, `Berapakah bilangan meja yang perlu disambung untuk ${p} orang tetamu?`, `Jika ${n} buah meja itu tidak disambung, berapakah bilangan tetamu tambahan yang boleh duduk?`), plA(plE1(2, 2), `${n} buah meja`, `${4 * n - p} orang`), ['Bilangan kerusi: 4, 6, 8, … Pola ialah +2.', `2<i>n</i> + 2 = ${p}, 2<i>n</i> = ${p - 2}, <i>n</i> = ${n}`, `Meja yang tidak disambung: ${n} × 4 = ${4 * n} buah kerusi`, `${4 * n} − ${p} = ${4 * n - p}`], plCorak('meja', [1, 2, 3], 'Susunan')]; },
+  r => { const [j, m] = r.p([[9, 16], [8, 20], [9, 24], [7, 18]]), [s, P] = plTreler(), g = plSvg(180, 104, s + P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:var(--gr)"/>`).join('') + plTx(60, 92, `${j} m`, 'tx', 14), 'Pokok kelapa sawit'); return [plJ(`Encik Hamid menanam pokok kelapa sawit dalam dua baris seperti dalam gambar rajah. Setiap tiga batang pokok yang berdekatan membentuk segi tiga sama sisi dengan sisi ${j} m. Pagar dipasang mengelilingi kawasan itu melalui pokok di bahagian tepi.`, 'Berapakah panjang pagar jika terdapat 3, 4 dan 5 batang pokok?', `Cari panjang pagar jika Encik Hamid menanam ${m} batang pokok.`), plA(`${3 * j} m, ${4 * j} m, ${5 * j} m`, `${m * j} m`), [`3 batang pokok membentuk satu segi tiga: 3 × ${j} = ${3 * j} m`, `Setiap pokok yang ditambah menambah panjang pagar sebanyak ${j} m.`, `Panjang pagar bagi ${m} batang pokok = ${m} × ${j} = ${m * j} m`], g]; }
+];
+const PLK13C = [
+  r => { const [a, d, w, X] = r.p([[5, 2, 8, 25], [10, 3, 6, 40], [4, 1.5, 9, 22], [8, 2.5, 7, 33]]), s = plArit(a, d, w), n = (X - a) / d + 1, R = v => 'RM' + (Number.isInteger(v) ? v : v.toFixed(2)), N = r.p(['Izzati', 'Chong Wei', 'Thivya']); return [plJ(`${N} menyimpan ${R(a)} pada minggu pertama. Pada setiap minggu berikutnya, dia menyimpan ${R(d)} lebih banyak daripada minggu sebelumnya.`, `Pada minggu yang keberapakah ${N} menyimpan ${R(X)}?`, `Hitung jumlah simpanan ${N} selepas ${w} minggu.`), plA(`Minggu ke-${n}`, R(plSum(s))), [`Simpanan setiap minggu: ${s.slice(0, 4).map(R).join(', ')}, …`, `(a) (${plN(X)} − ${a}) ÷ ${d} = ${n - 1}, maka minggu ke-(${n - 1} + 1) = minggu ke-${n}`, `(b) ${s.map(plN).join(' + ')} = ${plN(plSum(s))}`]]; },
+  r => { const [a, b, c, d] = r.p([[14, 3, 5, 6], [20, 4, 8, 6], [18, 2, 6, 4], [25, 5, 10, 8]]), n = (a - c) / (d - b) + 1, k = n + 3, P = a + b * (k - 1), Q = c + d * (k - 1); return [plJ(`Kedai ${plV('P')} dan Kedai ${plV('Q')} menyewakan khemah. Kedai ${plV('P')} mengenakan bayaran RM${a} bagi hari pertama dan RM${b} bagi setiap hari tambahan. Kedai ${plV('Q')} pula mengenakan bayaran RM${c} bagi hari pertama dan RM${d} bagi setiap hari tambahan.`, 'Untuk sewaan berapa harikah bayaran di kedua-dua kedai adalah sama?', `Kedai yang manakah lebih murah untuk sewaan selama ${k} hari? Tunjukkan pengiraan anda.`), plA(`${n} hari`, `Kedai ${plV('P')}, kerana bayarannya RM${P} manakala bayaran di Kedai ${plV('Q')} ialah RM${Q}.`), [`Kedai P (RM): ${plLs(plArit(a, b, n))}`, `Kedai Q (RM): ${plLs(plArit(c, d, n))}`, `Bayaran adalah sama pada hari ke-${n}, iaitu RM${a + b * (n - 1)}.`, `Kedai P: ${a} + ${k - 1} × ${b} = ${P}, Kedai Q: ${c} + ${k - 1} × ${d} = ${Q}`]]; },
+  r => { const [a, d, k, X] = r.p([[2, .5, 9, 10], [1.5, .3, 11, 6], [3, .4, 8, 7], [2.4, .6, 6, 9]]), n = Math.round((X - a) / d * 1e6) / 1e6, m = Math.ceil(n) + 1, N = r.p(['Amirul', 'Zhi Yong', 'Ganesh']); return [plJ(`Untuk menyertai larian amal sejauh ${X} km, ${N} berlatih berlari setiap minggu. Dia berlari sejauh ${a} km pada minggu pertama dan menambah jarak lariannya sebanyak ${d} km pada setiap minggu berikutnya.`, `Berapakah jarak larian ${N} pada minggu ke-${k}?`, `Pada minggu yang keberapakah jarak lariannya mencapai atau melebihi ${X} km buat kali pertama?`), plA(`${plN(a + d * (k - 1))} km`, `Minggu ke-${m}`), [`(a) ${a} + ${k - 1} × ${d} = ${plN(a + d * (k - 1))}`, `(b) (${X} − ${a}) ÷ ${d} = ${Number.isInteger(n) ? n : 'kira-kira ' + n.toFixed(1)}, maka tambahan dibuat sebanyak ${m - 1} kali.`, `Jarak pada minggu ke-${m} = ${a} + ${m - 1} × ${d} = ${plN(a + d * (m - 1))} km`]]; },
+  r => { const [a, p, b, q] = r.p([[3, 4, 24, 1], [5, 6, 40, 1], [2, 5, 34, 1], [60, -3, 10, 2]]), n = (b - a) / (p - q) + 1, v = a + p * (n - 1); return [plJ(`Dua jujukan nombor adalah seperti yang berikut.<br>Jujukan ${plV('A')}: ${plLs(plArit(a, p, 4))}<br>Jujukan ${plV('B')}: ${plLs(plArit(b, q, 4))}`, `Nyatakan pola bagi setiap jujukan menggunakan ungkapan algebra.`, 'Sebutan yang keberapakah mempunyai nilai yang sama dalam kedua-dua jujukan? Nyatakan nilai itu.'), plA(`${plV('A')}: ${plE0(a, p)}, ${plV('B')}: ${plE0(b, q)} dengan keadaan ${PLN0}`, `Sebutan ke-${n}, nilainya ialah ${v}.`), [`${plE0(a, p)} = ${plE0(b, q)}`, p > q ? `${plDn(p - q)} = ${b - a}, maka <i>n</i> = ${n - 1}` : `${plDn(q - p)} = ${a - b}, maka <i>n</i> = ${n - 1}`, `Apabila <i>n</i> = ${n - 1}, sebutan itu ialah sebutan ke-${n}: ${plKira(a, p, n - 1)} = ${v}`]]; }
+];
+PL.k13a = plKes(PLK13A); PL.k13b = plKes(PLK13B); PL.k13c = plKes(PLK13C);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const plGen = (...k) => k.map(n => () => PL[n](plRG));
 const GEN = {
-  '1.1': {
-    m: [() => PL.huraiPola(plRG), () => PL.seterusnya(plRG), () => PL.genap(plRG), () => PL.pilihGenap(plRG), () => PL.pascal(plRG), () => PL.fibo(plRG), () => PL.bs(plRG, PLBS1)],
-    s: [() => PL.polaObjek(plRG), () => PL.pascalJum(plRG), () => PL.polaBeza(plRG)],
-    k: [() => PL.k11(plRG)]
-  },
-  '1.2': {
-    m: [() => PL.kenalJuj(plRG), () => PL.lengkap(plRG), () => PL.perkataan(plRG), () => PL.duaLagi(plRG), () => PL.bs(plRG, PLBS2)],
-    s: [() => PL.lengkapTengah(plRG), () => PL.jujObjek(plRG), () => PL.lengkap(plRG, 'mul')],
-    k: [() => PL.k12(plRG)]
-  },
-  '1.3': {
-    m: [() => PL.sebutTn(plRG), () => PL.nyata(plRG), () => PL.cariTn(plRG), () => PL.tulis4(plRG)],
-    s: [() => PL.cariN(plRG), () => PL.adakah(plRG), () => PL.tnObjek(plRG)],
-    k: [() => PL.k13(plRG)]
-  }
+  '1.1': { m: plGen('nyataPola', 'nyataPola2', 'kelas', 'pascal', 'fibo', 'lukis', 'padan'), s: plGen('genapGanjil', 'cabang', 'barisPascal', 'duaSebelum', 'bezaUbah', 'silapPola', 'jadualCorak'), k: plGen('k11a', 'k11b', 'k11c') },
+  '1.2': { m: plGen('jujukan', 'lengkap', 'ikutPola', 'duaLagi', 'betulSalah', 'jujObjek'), s: plGen('lengkapDarab', 'lengkapPecahan', 'lengkapJauh', 'cariX', 'salahSalin', 'susun', 'situasi12'), k: plGen('k12a', 'k12b', 'k12c') },
+  '1.3': { m: plGen('tigaCara1', 'ungkapan', 'nyataT', 'sebutanKe', 'janaT', 'keberapa'), s: plGen('sebutanJauh', 'jadual3', 'xDanT', 'keberapaJauh', 'adakah', 'corakT', 'silapT', 'duaSebutan', 'kuasa', 'jadualBas'), k: plGen('k13a', 'k13b', 'k13c') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-const PLK4 = ['add', 'sub', 'mul', 'div'];
-// 1.1
-WG.huraiPola = i => PL.huraiPola(plRW, PLK4[i % 4]);
-WG.seterusnya = i => PL.seterusnya(plRW, PLK4[(i + 1) % 4]);
-WG.genap = i => PL.genap(plRW, i);
-WG.pilihGenap = i => PL.pilihGenap(plRW, i + 1);
-WG.pascal = () => PL.pascal(plRW);
-WG.fibo = () => PL.fibo(plRW);
-WG.bs1 = i => PL.bs(plRW, PLBS1, [0, 3, 5, 6][i % 4] + wri(0, 1));
-WG.polaObjek = i => PL.polaObjek(plRW, ['sq', 'tri', 'dL', 'dP', 'dSq', 'dTri'][i % 6]);
-WG.pascalJum = () => PL.pascalJum(plRW);
-WG.polaBeza = () => PL.polaBeza(plRW);
-WG.k11 = () => PL.k11(plRW);
-// 1.2
-WG.kenalJuj = i => PL.kenalJuj(plRW, i % 2 === 0);
-WG.lengkap = i => PL.lengkap(plRW, PLK4[i % 4]);
-WG.perkataan = i => PL.perkataan(plRW, PLK4[(i + 2) % 4]);
-WG.duaLagi = i => PL.duaLagi(plRW, ['add', 'sub', 'mul'][i % 3]);
-WG.bs2 = i => PL.bs(plRW, PLBS2, [1, 3, 5][i % 3] + wri(0, 1) * [1, 1, 2][i % 3]);
-WG.lengkapTengah = () => PL.lengkapTengah(plRW);
-WG.jujObjek = i => PL.jujObjek(plRW, ['sq', 'tri', 'dL', 'dP'][i % 4]);
-WG.k12 = () => PL.k12(plRW);
-// 1.3
-WG.sebutTn = () => PL.sebutTn(plRW);
-WG.nyata = () => PL.nyata(plRW);
-WG.cariTn = () => PL.cariTn(plRW);
-WG.tulis4 = () => PL.tulis4(plRW);
-WG.cariN = () => PL.cariN(plRW);
-WG.adakah = i => PL.adakah(plRW, i % 2 === 0);
-WG.tnObjek = i => PL.tnObjek(plRW, ['sq', 'tri', 'dL', 'dP'][i % 4]);
-WG.k13 = () => PL.k13(plRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(PL).forEach(n => { WG[n] = i => PL[n](plRW, i); });
 const WSPLAN = {
-  '1.1': [['m', 'huraiPola', 4], ['m', 'seterusnya', 4], ['m', 'genap', 2], ['m', 'pilihGenap', 2], ['m', 'pascal', 3], ['m', 'fibo', 2], ['m', 'bs1', 1], ['s', 'polaObjek', 4], ['s', 'pascalJum', 3], ['s', 'polaBeza', 2], ['k', 'k11', 3]],
-  '1.2': [['m', 'kenalJuj', 4], ['m', 'lengkap', 4], ['m', 'perkataan', 4], ['m', 'duaLagi', 4], ['m', 'bs2', 2], ['s', 'lengkapTengah', 3], ['s', 'jujObjek', 4], ['s', 'lengkap', 2], ['k', 'k12', 3]],
-  '1.3': [['m', 'sebutTn', 5], ['m', 'nyata', 4], ['m', 'cariTn', 5], ['m', 'tulis4', 4], ['s', 'cariN', 3], ['s', 'adakah', 3], ['s', 'tnObjek', 3], ['k', 'k13', 3]]
+  '1.1': [['m', 'nyataPola', 5], ['m', 'nyataPola2', 4], ['m', 'kelas', 2], ['m', 'pascal', 4], ['m', 'fibo', 3], ['m', 'lukis', 5], ['m', 'padan', 2], ['s', 'genapGanjil', 3], ['s', 'cabang', 2], ['s', 'barisPascal', 2], ['s', 'duaSebelum', 2], ['s', 'bezaUbah', 2], ['s', 'silapPola', 2], ['s', 'jadualCorak', 3], ['k', 'k11a', 4], ['k', 'k11b', 3], ['k', 'k11c', 3]],
+  '1.2': [['m', 'jujukan', 5], ['m', 'lengkap', 5], ['m', 'ikutPola', 4], ['m', 'duaLagi', 4], ['m', 'betulSalah', 4], ['m', 'jujObjek', 3], ['s', 'lengkapDarab', 5], ['s', 'lengkapPecahan', 3], ['s', 'lengkapJauh', 2], ['s', 'cariX', 2], ['s', 'salahSalin', 2], ['s', 'susun', 2], ['s', 'situasi12', 3], ['k', 'k12a', 4], ['k', 'k12b', 4], ['k', 'k12c', 1]],
+  '1.3': [['m', 'tigaCara1', 4], ['m', 'ungkapan', 5], ['m', 'nyataT', 4], ['m', 'sebutanKe', 5], ['m', 'janaT', 4], ['m', 'keberapa', 4], ['s', 'sebutanJauh', 3], ['s', 'jadual3', 3], ['s', 'xDanT', 2], ['s', 'keberapaJauh', 2], ['s', 'adakah', 2], ['s', 'corakT', 3], ['s', 'silapT', 2], ['s', 'duaSebutan', 3], ['s', 'kuasa', 2], ['s', 'jadualBas', 2], ['k', 'k13a', 3], ['k', 'k13b', 4], ['k', 'k13c', 4]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-function plOptsN(ans, cands, f) {
-  f = f || fmt;
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!Number.isInteger(c)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const s = f(ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2)); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
+// pilihan salah = kesilapan lazim; tambahan dijana hanya jika kurang daripada tiga
+function plMcq(q, fig, ans, salahP, lebih) {
+  const f = v => (typeof v === 'number' ? plN(v) : String(v)), A = f(ans), seen = new Set([A]), w = [];
+  for (const c of salahP) { const s = f(c); if (seen.has(s)) continue; seen.add(s); w.push(s); if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const s = f(lebih ? lebih(k) : ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2)); if (!seen.has(s)) { seen.add(s); w.push(s); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig, opts, c: opts.indexOf(A) };
 }
-function plOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const plMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
 const CQGEN = {
-  pola: [
-    () => { const d = plSeq(plRG, pick(['add', 'sub'])); return plMcq(`Apakah nombor seterusnya?`, plRowFig(d.seq.concat(['?']), { blank: [d.seq.length] }), plOptsN(d.next, [d.next + 1, d.next - 1, d.seq[d.seq.length - 1] + (d.kind === 'add' ? -d.k : d.k), d.next + d.k, d.next - d.k])); },
-    () => { const d = plSeq(plRG), opts = [PLOP.add, PLOP.sub, PLOP.mul, PLOP.div].map(f => f(d.k)); if (d.kind === 'mul') opts.push(PLOP.add(d.seq[1] - d.seq[0])); return plMcq('Apakah pola senarai nombor ini?', plRowFig(d.seq.concat(['…'])), plOptsT(d.desc, opts.concat([PLOP.add(d.k + 1), PLOP.sub(d.k + 1)]))); },
-    () => { let a, d0, s, L; do { a = ri(1, 20); d0 = ri(1, 5); s = pick([1, 2, 3]); L = Array.from({ length: 6 }, (_, i) => a + i * d0 + s * i * (i - 1) / 2); } while (L[2] === L[0] + L[1]); const v = L[5], dl = L[4] - L[3]; return plMcq('Beza antara nombor bertambah. Apakah nombor seterusnya?', plRowFig(L.slice(0, 5).concat(['?']), { blank: [5] }), plOptsN(v, [L[4] + dl, v + s, v - s, L[4] + d0, v + 1])); }
-  ],
-  istimewa: [
-    () => { const jenis = Math.random() < .5 ? 'genap' : 'ganjil', want = jenis === 'genap' ? 0 : 1; let ns; do { ns = [ri(10, 99), ri(100, 999), ri(10, 999), ri(10, 999)]; } while (ns.filter(v => v % 2 === want).length !== 1 || new Set(ns).size < 4); const A = ns.find(v => v % 2 === want); return plMcq(`Yang manakah nombor <b>${jenis}</b>?`, plRowFig(shuffle(ns)), plOptsT(`${A}`, ns.map(String))); },
-    () => { const R = ri(4, 6), rr = ri(3, R), kk = ri(1, rr - 1), P = plPascal(R), v = P[rr][kk], a = P[rr - 1][kk - 1], b = P[rr - 1][kk]; return plMcq('Segi tiga Pascal: apakah nombor ?', plPascalFig(R, { hide: [rr, kk] }), plOptsN(v, [a * b, v + 1, v - 1, a + b + 1, Math.max(a, b)])); },
-    () => { if (Math.random() < .5) { const F = plFib(0, 1, 14), i = ri(5, 13), seg = F.slice(i - 5, i); return plMcq('Nombor Fibonacci seterusnya ialah …', plRowFig(seg.concat(['?']), { blank: [5] }), plOptsN(F[i], [F[i] + 1, F[i] - 1, seg[4] * 2, seg[4] + seg[2], F[i + 1]])); } const R = ri(5, 9), row = plPascal(R)[R]; return plMcq(`Jumlah semua nombor dalam baris segi tiga Pascal yang bermula 1, ${R}, … ialah`, plRowFig([1, R, '…']), plOptsN(Math.pow(2, R), [Math.pow(2, R - 1), Math.pow(2, R + 1), R * R, 2 * R, plSum(row) + 2])); }
-  ],
-  jujukan: [
-    () => { const d = plSeq(plRG, pick(['add', 'sub', 'mul'])), i = ri(1, d.seq.length - 2), v = d.seq[i]; return plMcq('Lengkapkan jujukan ini.', plRowFig(d.seq.map((x, j) => (j === i ? '?' : x)), { blank: [i] }), plOptsN(v, [v + 1, v - 1, v + d.k, v - d.k, d.seq[i - 1] + 1])); },
-    () => { const K = plKenal(plRG, Math.random() < .5); return plMcq('Adakah set nombor ini satu jujukan?', plRowFig(K.seq), plOptsT(K.yes ? 'Ya, ada pola tetap' : 'Bukan, tiada pola tetap', ['Ya, ada pola tetap', 'Bukan, tiada pola tetap', 'Ya, kerana semua nombor positif', 'Bukan, kerana nombornya besar'])); },
-    () => { let a, d; do { a = ri(-10, 40); d = nz(-9, 12); } while (Math.abs(d) < 2); const s = plArit(a, d, 5); return plMcq('Cari nombor yang diwakili oleh ?.', plRowFig([s[0], '…', s[2], '?', s[4]], { blank: [3] }), plOptsN(s[3], [s[3] + d, s[3] - d, s[3] + 1, (s[2] + s[4]) / 2 + 1, s[4] + d])); }
-  ],
-  sebutan: [
-    () => { const [a, b] = plAB(plRG, false), k = ri(5, 20), v = a * k + b; return plMcq(`Diberi ${plTn(a, b)}. Cari ${plT(k)}.`, plRowFig([1, 2, 3].map(n => a * n + b).concat(['…']), { subs: ['T₁', 'T₂', 'T₃', ''] }), plOptsN(v, [a * k, v + a, v - a, a + b + k, k * (a + b)])); },
-    () => { const [a, b] = plAB(plRG, true), s = [1, 2, 3, 4].map(n => a * n + b), A = plTn(a, b); return plMcq('Apakah sebutan ke-n bagi jujukan ini?', plRowFig(s.concat(['…'])), plOptsT(A, [plTn(a, 0), plTn(a, s[0]), plTn(a, b + (b > 0 ? -2 : 2)), a + 1 !== 0 ? plTn(a + 1, b - 1) : plTn(a, b + 3), plTn(-a, b)].filter(x => x !== A))); },
-    () => { const [a, b] = plAB(plRG, false), n = ri(6, 30), v = a * n + b; return plMcq(`Diberi ${plTn(a, b)}. Sebutan keberapakah bernilai ${fmt(v)}?`, plRowFig([1, 2, 3].map(k => a * k + b).concat(['…', v]), { hi: [4] }), plOptsN(n, [n + 1, n - 1, Math.round(v / a), n + 2], x => `ke-${x}`)); }
-  ]
+  pola: L => {
+    if (L === 0) { const d = plSeq(plRG, pick(['add', 'sub']), 5, false), s = d.s; return plMcq('Apakah nombor yang seterusnya?', plRowFig(s.slice(0, 4).concat('?')), s[4], [s[3] + (d.kind === 'add' ? -d.k : d.k), s[4] + 1, s[4] + (d.kind === 'add' ? d.k : -d.k)]); }
+    if (L === 1) { const d = plSeq(plRG, pick(['mul', 'div']), 4, false), s = d.s, b = s[1] - s[0], lain = d.kind === 'mul' ? 'div' : 'mul'; return plMcq('Apakah pola bagi urutan nombor ini?', plRowFig(s.concat('…')), plTeks(d), [b > 0 ? PLOP.add(b) : PLOP.sub(-b), PLOP[lain](d.k), PLOP[d.kind](d.k + 1)], k => PLOP[d.kind](d.k + 1 + k)); }
+    let a, b, s; do { a = ri(1, 15); b = ri(1, 5); const t = ri(1, 3); s = [a]; for (let j = 0; j < 5; j++) s.push(s[j] + b + t * j); } while (s[2] === s[0] + s[1]); const e = s[4] - s[3]; return plMcq('Apakah nombor yang seterusnya?', plRowFig(s.slice(0, 5).concat('?')), s[5], [s[4] + e, s[4] + b, s[5] + 1]);
+  },
+  istimewa: L => {
+    if (L === 0) { const g = ri(0, 1), A = ri(6, 49) * 2 + g, w = []; while (w.length < 3) { const v = ri(6, 49) * 2 + 1 - g; if (!w.includes(v)) w.push(v); } return plMcq(`Antara berikut, yang manakah nombor ${g ? 'ganjil' : 'genap'}?`, '', '' + A, w.map(String)); }
+    if (L === 1) { const i = ri(5, 12), F = plFib(0, 1, 15); return plMcq('Apakah Nombor Fibonacci yang seterusnya?', plRowFig(F.slice(i - 4, i).concat('?')), F[i], [2 * F[i - 1], F[i - 1] + F[i - 3], F[i] + 1]); }
+    const R = ri(5, 7), k = ri(2, R - 2), P = plPascal(R), a = P[R - 1][k - 1], b = P[R - 1][k]; return plMcq(`Cari nilai ${plV('p')} dalam Segi Tiga Pascal ini.`, plPascalFig(R, { ganti: { [`${R},${k}`]: 'p' } }), a + b, [P[R - 1][k - 1] + 1, a + b + 1, Math.max(a, b) + P[R - 1][Math.min(1, R)], a + b - 1]);
+  },
+  jujukan: L => {
+    if (L === 0) { const d = plSeq(plRG, pick(['add', 'sub']), 5, false), i = ri(1, 3), t = d.kind === 'add' ? d.k : -d.k; return plMcq('Lengkapkan jujukan ini.', plRowFig(d.s.map((v, j) => (j === i ? '?' : v))), d.s[i], [d.s[i] + 1, d.s[i - 1] - t, d.s[i] - 1]); }
+    if (L === 1) { const k = ri(3, 12), a = ri(1, 30), s = plArit(a, pick([k, -k]), 5), T = s[1] - s[0]; return plMcq('Lengkapkan jujukan ini.', plRowFig([s[0], s[1], s[2], s[3], '?']), s[4], [s[3] - T, s[4] + T, -s[4] || 1, s[4] + 1]); }
+    const d = ri(3, 12) * pick([1, -1]), a = ri(-10, 40), s = plArit(a, d, 4); return plMcq('Jujukan ini dibentuk dengan menambah atau menolak nombor yang sama. Cari nilai <i>x</i>.', plRowFig([s[0], 'x', 'y', s[3]]), s[1], [s[1] + (d > 0 ? 1 : -1), s[2], s[0] - d]);
+  },
+  sebutan: L => {
+    if (L === 0) { const d = plSeq(plRG, pick(['add', 'sub', 'mul']), 5, false), k = ri(2, 4); return plMcq(`Nyatakan nilai ${plTk(k)}.`, plRowFig(d.s), d.s[k - 1], [d.s[k], d.s[k - 2], k, d.s[4]]); }
+    if (L === 1) { const a = ri(2, 15), d = ri(2, 9), k = pick([10, 11, 12, 20, 21]), v = a + d * (k - 1); return plMcq(`Cari nilai ${plTk(k)} bagi jujukan ini.`, plRowFig(plArit(a, d, 4).concat('…')), v, [v + d, v - d, d * k]); }
+    const a = ri(2, 15), d = pick([2, 3, 4, 5, 6, 7, -2, -3, -4, -5]), E = (x, y) => plE0(x, y); return plMcq('Apakah pola bagi jujukan ini, jika <i>n</i> = 0, 1, 2, 3, …?', plRowFig(plArit(a, d, 4).concat('…')), E(a, d), [d === a ? E(a + 1, d) : E(d, a), E(a, -d), E(a + d, d)], k => E(a + k, d));
+  }
 };
 const CQT = { pola: 'Pola nombor', istimewa: 'Genap, ganjil, Pascal & Fibonacci', jujukan: 'Jujukan', sebutan: 'Sebutan ke-n' };
-function plCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.pola;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['pola', 'pola', 'istimewa', 'jujukan', 'sebutan'] : Object.keys(CQT);
-  return plCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return plCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const plLv = l => Math.max(0, Math.min(2, l | 0));
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](plLv(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](plLv(level)); }

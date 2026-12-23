@@ -6,7 +6,7 @@
 const pdRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
 const pdRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
 const pdS = (r, a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = r.i(0, i); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const pdN = (v, dp) => { const [a, b] = (dp ? (+v).toFixed(dp) : String(v)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (b ? '.' + b : ''); };
+const pdN = (v, dp) => { const [a, b] = (dp ? (+v).toFixed(dp) : String(v)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? '.' + b : ''); };
 const pdRM = v => 'RM' + pdN(v, Number.isInteger(v) ? 0 : 2);
 const pdSum = a => a.reduce((x, y) => x + y, 0);
 const pdG = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };

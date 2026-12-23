@@ -6,7 +6,7 @@
 
 /* =================== pembantu nombor & rawak =================== */
 // maksimum 2 t.p., tiada sifar mengekor, ruang ribuan (1 540)
-const b3n = x => { let v = Math.round(x * 100 + 1e-7) / 100; if (Math.abs(v) < 1e-9) v = 0; const [a, b] = v.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').split('.'); const g = a.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return b ? g + '.' + b : g; };
+const b3n = x => { let v = Math.round(x * 100 + 1e-7) / 100; if (Math.abs(v) < 1e-9) v = 0; const [a, b] = v.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').split('.'); const g = a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); return b ? g + '.' + b : g; };
 const b3ex = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;
 const b3RG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
 const b3RW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
@@ -18,7 +18,7 @@ const B3TP = ' Berikan jawapan betul kepada dua tempat perpuluhan.';
 const B3G = `<span style="white-space:nowrap">(Guna π = ${B3P})</span>`;
 const b3Gn = (...v) => `${v.every(b3ex) ? '' : B3TP} ${B3G}`;
 const B3NM = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
-const b3RM = v => 'RM' + (Number.isInteger(Math.round(v * 100) / 100) ? b3n(v) : v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d)\.)/g, ' '));
+const b3RM = v => 'RM' + (Number.isInteger(Math.round(v * 100) / 100) ? b3n(v) : v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d)\.)/g, '\u00a0'));
 const b3J = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
 const b3A = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
 const b3Tbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;

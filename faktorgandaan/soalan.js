@@ -15,7 +15,7 @@ const fgRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
 const fgRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
 const fgList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : '' + a[0];
 const fgPfS = n => fgPf(n).join(' × ');
-const fgNum = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const fgNum = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 const FGRM = v => 'RM' + fgNum(v);
 const fgTime = t => { const h = Math.floor(t / 60) % 24, m = t % 60; return `${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')} ${h < 12 ? 'pagi' : h < 13 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'}`; };
 // soalan panjang: ayat situasi, kemudian bahagian (a), (b), …

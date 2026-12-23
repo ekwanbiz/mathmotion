@@ -1,701 +1,297 @@
 'use strict';
 /* =================== GRADIEN · SOALAN BAB 10 KECERUNAN GARIS LURUS (Tingkatan 2) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "gd" / "GD" supaya tidak bertembung dengan teras.
+// Semua nama global berawalan "gd" / "GD". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah harian ditulis penuh satu per satu dalam GDK1 / GDK2 / GDK3 bersama set nombor yang disemak.
 
-/* =================== pembantu nombor & pecahan =================== */
-/* =================== pecahan bertingkat & punca (25 Nov) =================== */
-// gdBt: teks soalan → a/b, ½ … menjadi pecahan bertingkat fr(); √x, √(..), ∛x menjadi rt() bergaris atas.
-// Unit (km/j, m/s, RM/kg …) dan perkataan (dan/atau) tidak diubah. Rajah (fig) tidak disentuh.
-const GDBTG = { '½': [1, 2], '⅓': [1, 3], '⅔': [2, 3], '¼': [1, 4], '¾': [3, 4], '⅕': [1, 5], '⅖': [2, 5], '⅗': [3, 5], '⅘': [4, 5], '⅙': [1, 6], '⅚': [5, 6], '⅛': [1, 8], '⅜': [3, 8], '⅝': [5, 8], '⅞': [7, 8] };
-const GDBTAT = String.raw`(?:\d+(?:\.\d+)?|[A-Za-zθαβ]|\((?:[^()]|\([^()]*\))*\)|\u0004[^\u0006]*\u0006|\u0001[^\u0003]*\u0003)[²³]?`;
-const GDBTRE = new RegExp(String.raw`(?<![\w.>\u0003\u0006])((?:${GDBTAT})+)( ?)\/\2((?:${GDBTAT})+)(?![\w]|\.\d)`);
-const GDBTUN = /^(?:km|m|cm|mm|RM|kg|g|l|ml|sen|kWj|unit|orang|liter)$/, GDBTUD = /^(?:j|jam|s|min|saat|minit|hari|kg|g|m|m²|m³|cm|cm²|cm³|km|l|L|unit|liter|kWj|minggu|bulan|tahun|orang|kotak)$/;
-const gdBtP = x => (/^\((?:[^()]|\([^()]*\))*\)$/.test(x) ? x.slice(1, -1) : x);
-function gdBtTok(s) {
-  s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, c => '\u0001' + GDBTG[c][0] + '\u0002' + GDBTG[c][1] + '\u0003');
-  s = s.replace(/([√∛∜])(\((?:[^()]|\([^()]*\))*\)|\d+(?:\.\d+)?|[A-Za-zθ](?![A-Za-z]))/g, (m, r, x) => '\u0004' + ({ '∛': 3, '∜': 4 }[r] || '') + '\u0005' + gdBtP(x) + '\u0006');
-  let k = 0, m, skip = '';
-  while (k++ < 30 && (m = s.match(GDBTRE))) {
-    const a = m[1], b = m[3];
-    if ((/^[A-Za-z]{3,}$/.test(a) && /^[A-Za-z]{3,}$/.test(b)) || (GDBTUN.test(a) && GDBTUD.test(b)) || (/^[A-Za-z]{2,}$/.test(a) || /^RM/.test(a)) && GDBTUD.test(b)) {
-      skip += s.slice(0, m.index + m[0].length).replace(/\//g, '\u0007'); s = s.slice(m.index + m[0].length); continue;
-    }
-    s = s.slice(0, m.index) + '\u0001' + gdBtP(a) + '\u0002' + gdBtP(b) + '\u0003' + s.slice(m.index + m[0].length);
-  }
-  return (skip + s).replace(/\u0007/g, '/');
-}
-function gdBt(s) {
-  if (typeof s !== 'string' || !/[\/½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞√∛∜]/.test(s)) return s;
-  s = gdBtTok(s);
-  for (let k = 0; k < 12 && /[\u0001\u0004]/.test(s); k++)
-    s = s.replace(/\u0001([^\u0001-\u0006]*)\u0002([^\u0001-\u0006]*)\u0003/g, (m, a, b) => fr(a, b))
-      .replace(/\u0004([^\u0001-\u0006]*)\u0005([^\u0001-\u0006]*)\u0006/g, (m, n, x) => rt(x, n));
-  return s;
-}
-// gdBtSvg: teks rajah SVG dengan pecahan bertingkat & punca; y = garis tengah, st = gaya isi (cth 'style="fill:var(--tx)"')
-function gdBtTree(s) {
-  let i = 0;
-  const run = stop => {
-    const out = []; let buf = '';
-    const fl = () => { if (buf) out.push({ t: 's', v: buf }); buf = ''; };
-    while (i < s.length) {
-      const c = s[i];
-      if (stop.includes(c)) break;
-      if (c === '\u0001') { fl(); i++; const a = run('\u0002'); i++; const b = run('\u0003'); i++; out.push({ t: 'f', a, b }); }
-      else if (c === '\u0004') { fl(); i++; const n = run('\u0005'); i++; const k = run('\u0006'); i++; out.push({ t: 'r', n, k }); }
-      else { buf += c; i++; }
-    }
-    fl(); return out;
-  };
-  return run('');
-}
-const gdBtCW = ch => (ch === ' ' ? .27 : /[()[\].,:;'|]/.test(ch) ? .34 : ch === '1' ? .5 : /\d/.test(ch) ? .6 : /[mwMW]/.test(ch) ? .86 : /[−+=×÷<>≤≥]/.test(ch) ? .64 : /[ijlrtf]/.test(ch) ? .32 : /[A-Z]/.test(ch) ? .68 : ch === '°' ? .4 : .57);
-function gdBtMeas(L, z) {
-  let w = 0, up = z * .5, dn = z * .5;
-  L.forEach(n => {
-    if (n.t === 's') n.w = [...n.v].reduce((a, ch) => a + z * gdBtCW(ch), 0);
-    else if (n.t === 'f') { const z2 = z * .8, A = gdBtMeas(n.a, z2), B = gdBtMeas(n.b, z2); n.A = A; n.B = B; n.w = Math.max(A.w, B.w) + z * .24; up = Math.max(up, A.up + A.dn + z * .12); dn = Math.max(dn, B.up + B.dn + z * .12); }
-    else { const K = gdBtMeas(n.k, z), N = gdBtMeas(n.n, z * .5); n.K = K; n.ix = n.n.length ? Math.max(0, N.w - z * .25) : 0; n.w = K.w + z * .76 + n.ix; up = Math.max(up, K.up + z * .14); }
-    w += n.w;
-  });
-  return { w, up, dn };
-}
-function gdBtDraw(L, x, y, z, st, fw) {
-  let o = '';
-  const r = v => +v.toFixed(1), col = (st.match(/var\(--[\w-]+\)|#[0-9a-fA-F]{3,8}/) || ['currentColor'])[0];
-  L.forEach(n => {
-    if (n.t === 's') o += `<text x="${r(x)}" y="${r(y)}" ${st} font-size="${r(z)}" font-weight="${fw}" dominant-baseline="central">${n.v.replace(/ /g, ' ')}</text>`;
-    else if (n.t === 'f') {
-      o += gdBtDraw(n.a, x + (n.w - n.A.w) / 2, y - z * .12 - n.A.dn, z * .8, st, fw) + gdBtDraw(n.b, x + (n.w - n.B.w) / 2, y + z * .12 + n.B.up, z * .8, st, fw);
-      o += `<line x1="${r(x + z * .06)}" y1="${r(y)}" x2="${r(x + n.w - z * .06)}" y2="${r(y)}" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 14))}"/>`;
-    } else {
-      const x0 = x + n.ix, rw = z * .62, top = y - n.K.up - z * .1;
-      if (n.n.length) o += gdBtDraw(n.n, x, y - z * .38, z * .5, st, fw);
-      o += `<path d="M${r(x0)} ${r(y + z * .05)} L${r(x0 + rw * .3)} ${r(y - z * .05)} L${r(x0 + rw * .6)} ${r(y + z * .5)} L${r(x0 + rw)} ${r(top)} L${r(x + n.w)} ${r(top)}" fill="none" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 13))}" stroke-linejoin="round"/>`;
-      o += gdBtDraw(n.k, x0 + rw + z * .06, y, z, st, fw);
-    }
-    x += n.w;
-  });
-  return o;
-}
-const gdBtW = (t, z) => gdBtMeas(gdBtTree(gdBtTok(String(t))), z).w;
-function gdBtSvg(x, y, t, st, z, anchor = 'middle', fw = 700) {
-  const L = gdBtTree(gdBtTok(String(t))), m = gdBtMeas(L, z), x0 = anchor === 'start' ? x : anchor === 'end' ? x - m.w : x - m.w / 2;
-  return `<g>${gdBtDraw(L, x0, y, z, st, fw)}</g>`;
-}
-function gdBtO(o) {
-  if (typeof o === 'string') return gdBt(o);
-  if (Array.isArray(o)) return o.map(gdBtO);
-  if (o && typeof o === 'object') for (const k in o) if (!/fig|svg|img|^type$|^id$|^key$/i.test(k)) o[k] = gdBtO(o[k]);
-  return o;
-}
-
+/* =================== pembantu =================== */
+const gdN = x => { let v = Math.round(x * 1e4) / 1e4; if (v === 0) v = 0; const s = String(Math.abs(v)).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); return (v < 0 ? '−' : '') + s.join('.'); };
+const gdK = x => (x < 0 ? `(${gdN(x)})` : gdN(x));                       // kurungan bagi nilai negatif
+const gdP = (x, y) => `(${gdN(x)}, ${gdN(y)})`;
+const gdI = t => `<i>${t}</i>`, gdV = t => `<tspan font-style="italic">${t}</tspan>`;
 const gdGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-// pecahan termudah dengan tanda tolak sebenar (−); penyebut 0 → "tidak tertakrif"
-const gdFr = (n, d) => {
-  if (d === 0) return 'tidak tertakrif';
-  if (d < 0) { n = -n; d = -d; }
-  const g = gdGcd(n, d) || 1; n /= g; d /= g;
-  return (n < 0 ? '−' : '') + Math.abs(n) + (d === 1 ? '' : '/' + d);
-};
-const gdPm = s => (s[0] === '−' ? `(${s})` : s);              // kurungan bagi nilai negatif
-const gdCoef = c => (c === 1 ? '' : c === -1 ? '−' : fmt(c));    // pekali bagi h
-const gdNum = x => String(Math.round(x * 1000) / 1000);
-// rawak: gdRG untuk Latihan Kelas / games, gdRW (berbenih) untuk Lembaran Kerja
-const gdRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
-const gdRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
+const gdR = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gdGcd(n, d) || 1; return [n / g, d / g]; };
+// pecahan termudah; penyebut 0 → tidak tertakrif
+const gdF = (n, d = 1) => { if (d === 0) return 'tidak tertakrif'; const [a, b] = gdR(n, d); return b === 1 ? gdN(a) : (a < 0 ? '−' : '') + fr(gdN(Math.abs(a)), gdN(b)); };
+const gdRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
+const gdRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
+const gdNz = (r, a, b) => { let v; do v = r.i(a, b); while (v === 0); return v; };
 const gdShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const gdDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-
-/* =================== data bersama =================== */
-const GDFR = [[1, 2], [1, 3], [2, 3], [3, 4], [1, 4], [2, 5], [3, 5], [4, 3], [3, 2], [5, 2], [2, 1], [3, 1], [1, 5], [5, 4], [4, 5], [5, 3]];
-const GDABS = [[1, 3], [1, 2], [2, 3], [3, 4], [1, 1], [4, 3], [3, 2], [2, 1], [5, 2], [3, 1], [4, 1]];
-const GDTRI = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20], [15, 20, 25], [20, 21, 29]];
-const GDHUR3 = [['A', 'B', 'C'], ['P', 'Q', 'R'], ['K', 'L', 'M'], ['D', 'E', 'F'], ['S', 'T', 'U'], ['X', 'Y', 'Z']];
-const GDHUR2 = [['A', 'B'], ['P', 'Q'], ['M', 'N'], ['R', 'S'], ['C', 'D'], ['E', 'F'], ['K', 'L'], ['G', 'H']];
-const GDJENIS = {
-  pos: ['Positif', 'naik dari kiri ke kanan', 'Garis lurus itu naik dari kiri ke kanan, maka kecerunannya positif.', 'Naik dari kiri ke kanan'],
-  neg: ['Negatif', 'turun dari kiri ke kanan', 'Garis lurus itu turun dari kiri ke kanan, maka kecerunannya negatif.', 'Turun dari kiri ke kanan'],
-  zero: ['Sifar', 'mengufuk (selari dengan paksi-x)', 'Garis lurus itu mengufuk (selari dengan paksi-x): jarak mencancang = 0, maka kecerunan = 0.', 'Mengufuk'],
-  und: ['Tidak tertakrif', 'mencancang (selari dengan paksi-y)', 'Garis lurus itu mencancang (selari dengan paksi-y): jarak mengufuk = 0, maka kecerunan tidak tertakrif.', 'Mencancang']
-};
-const GDJK = ['pos', 'neg', 'zero', 'und'];
-const GDCLAIM = { pos: 'neg', neg: 'pos', zero: 'und', und: 'zero' };
-const GDBS1 = [
-  ['Kecerunan sebuah cerun ialah nisbah jarak mencancang kepada jarak mengufuk.', true, 'Kecerunan = jarak mencancang ÷ jarak mengufuk.'],
-  ['Kecerunan = jarak mengufuk ÷ jarak mencancang.', false, 'Rumus yang betul: kecerunan = jarak mencancang ÷ jarak mengufuk.'],
-  ['Semakin besar nilai kecerunan, semakin curam sesuatu cerun.', true, 'Nilai kecerunan yang lebih besar bermaksud kenaikan yang lebih tinggi bagi jarak mengufuk yang sama.'],
-  ['Dua cerun yang mempunyai jarak mencancang yang sama sentiasa sama curam.', false, 'Kecuraman bergantung pada nisbah jarak mencancang kepada jarak mengufuk, bukan jarak mencancang sahaja.'],
-  ['Panjang permukaan cerun digunakan sebagai penyebut dalam rumus kecerunan.', false, 'Penyebut ialah jarak mengufuk, bukan panjang permukaan cerun.'],
-  ['Jika jarak mencancang ialah 3 m dan jarak mengufuk ialah 6 m, maka kecerunannya ialah 1/2.', true, 'Kecerunan = 3 ÷ 6 = 1/2.'],
-  ['Cerun dengan kecerunan 1/4 lebih curam daripada cerun dengan kecerunan 1/2.', false, '1/4 lebih kecil daripada 1/2, jadi cerun berkecerunan 1/2 lebih curam.'],
-  ['Jarak mencancang diukur secara tegak, manakala jarak mengufuk diukur secara melintang.', true, 'Mencancang = tegak (atas–bawah); mengufuk = melintang (kiri–kanan).']
-];
-const GDBS3 = [
-  ['Garis lurus yang mengufuk mempunyai kecerunan sifar.', true, 'Jarak mencancang = 0, maka kecerunan = 0.'],
-  ['Garis lurus yang mencancang mempunyai kecerunan tidak tertakrif.', true, 'Jarak mengufuk = 0 dan pembahagian dengan sifar tidak tertakrif.'],
-  ['Garis lurus yang naik dari kiri ke kanan mempunyai kecerunan positif.', true, 'Kecerunan positif: garis naik dari kiri ke kanan.'],
-  ['Garis lurus dengan kecerunan −3 lebih curam daripada garis lurus dengan kecerunan 2.', true, 'Tanpa mengambil kira tanda, 3 > 2, maka garis berkecerunan −3 lebih curam.'],
-  ['Kecerunan paksi-x ialah sifar.', true, 'Paksi-x ialah garis mengufuk, maka kecerunannya sifar.'],
-  ['Garis lurus yang turun dari kiri ke kanan mempunyai kecerunan positif.', false, 'Garis yang turun dari kiri ke kanan mempunyai kecerunan negatif.'],
-  ['Kecerunan paksi-y ialah sifar.', false, 'Paksi-y ialah garis mencancang, maka kecerunannya tidak tertakrif.'],
-  ['Garis lurus dengan kecerunan 1/2 lebih curam daripada garis lurus dengan kecerunan 2.', false, '2 lebih besar daripada 1/2, maka garis berkecerunan 2 lebih curam.'],
-  ['Garis lurus dengan kecerunan negatif sentiasa kurang curam daripada garis lurus dengan kecerunan positif.', false, 'Tanda hanya menunjukkan arah. Kecuraman dibandingkan tanpa mengambil kira tanda.']
-];
+const GDNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey', 'Suria', 'Daniel'];
+const gdJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const gdA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const GDM = '<i>m</i>', GDPX = 'pintasan-<i>x</i>', GDPY = 'pintasan-<i>y</i>';
+const GDJM = fr('jarak mencancang', 'jarak mengufuk'), GDRM = fr('<i>y</i>₂ − <i>y</i>₁', '<i>x</i>₂ − <i>x</i>₁'), GDRP = `−${fr(GDPY, GDPX)}`;
+const gdSama = (n, d) => { const [a, b] = gdR(n, d); return a === n && b === d && b !== 1; };       // sudah termudah
+// jalan kerja: nisbah jarak, dua titik, pintasan
+const gdBg = (p, q) => (p > 0 ? gdF(p, q) : `(${gdF(p, q)})`), gdNg = (p, q) => `−${gdBg(p, q)}`;      // ÷ m dan −m dengan kurungan jika negatif
+const gdWJ = (v, h, u) => { const [a, b] = gdR(v, h); return `Kecerunan = ${GDJM} = ${fr(gdN(v), gdN(h))}${a === v && b === h ? '' : ` = ${gdF(v, h)}`}`; };
+const gdW2 = (A, B) => { const dy = B[1] - A[1], dx = B[0] - A[0], L = `${GDM} = ${GDRM} = ${fr(`${gdN(B[1])} − ${gdK(A[1])}`, `${gdN(B[0])} − ${gdK(A[0])}`)} = ${fr(gdN(dy), gdN(dx))}`; return dx === 0 ? `${L}, tidak tertakrif` : gdSama(dy, dx) ? L : `${L} = ${gdF(dy, dx)}`; };
+const gdWP = (px, py) => `${GDM} = ${GDRP} = −${fr(gdK(py), gdK(px))}${px > 0 && py > 0 && gdSama(py, px) ? '' : ` = ${gdF(-py, px)}`}`;
 
 /* =================== rajah =================== */
-const gdT = (x, y, t, c = 'tx', sz = 17, a = 'middle') => /[\u0001\u0004]/.test(gdBtTok(String(t))) ? gdBtSvg(x, y, t, `style="fill:var(--${c})" font-family="Space Grotesk, sans-serif"`, sz, a) : `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const gdL = (p, q, c, w = 3.5, dash) => `<line x1="${+p[0].toFixed(1)}" y1="${+p[1].toFixed(1)}" x2="${+q[0].toFixed(1)}" y2="${+q[1].toFixed(1)}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="7 6"' : ''}/>`;
-// segi tiga cerun: o = { v, h, up, L:[kaki, sudut tegak, puncak], vl, hl, sl, plain }
-function gdTriFig(o) {
-  const { v, h } = o, up = o.up !== false, rt = v / h;
-  let w, hh;
-  if (rt * 220 <= 150) { w = 220; hh = Math.max(26, 220 * rt); } else { hh = 150; w = Math.max(36, 150 / rt); }
-  const y0 = 178, x0 = up ? 40 : 280 - w;
-  const B = up ? [x0, y0] : [x0 + w, y0], R = up ? [x0 + w, y0] : [x0, y0], T = up ? [x0 + w, y0 - hh] : [x0, y0 - hh];
-  const cv = o.plain ? 'mu' : 'tr', ch = o.plain ? 'mu' : 'pk';
-  let s = `<polygon points="${B.join(',')} ${R.join(',')} ${T.join(',')}" style="fill:var(--am);fill-opacity:.14;stroke:none"/>`;
-  s += gdL(B, R, ch, 3.5) + gdL(R, T, cv, 3.5) + gdL(B, T, 'am', 5);
-  const sx = up ? -12 : 12;
-  s += `<polyline points="${R[0] + sx},${R[1]} ${R[0] + sx},${R[1] - 12} ${R[0]},${R[1] - 12}" style="fill:none;stroke:var(--tx)" stroke-width="1.8"/>`;
-  if (o.vl) s += gdT(R[0] + (up ? 12 : -12), (R[1] + T[1]) / 2, o.vl, cv, 17, up ? 'start' : 'end');
-  if (o.hl) s += gdT((B[0] + R[0]) / 2, y0 + 24, o.hl, ch, 17);
-  if (o.sl) {
-    const dx = T[0] - B[0], dy = T[1] - B[1], ln = Math.hypot(dx, dy);
-    let nx = dy / ln, ny = -dx / ln; if (ny > 0) { nx = -nx; ny = -ny; }
-    s += gdT((B[0] + T[0]) / 2 + nx * 14, (B[1] + T[1]) / 2 + ny * 14, o.sl, 'am', 17, nx < 0 ? 'end' : 'start');
+const gdT = (x, y, t, c = 'tx', sz = 17, a = 'middle') => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="700" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
+const gdL = (p, q, c, w = 3, dash) => `<line x1="${+p[0].toFixed(1)}" y1="${+p[1].toFixed(1)}" x2="${+q[0].toFixed(1)}" y2="${+q[1].toFixed(1)}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="7 6"' : ''}/>`;
+const gdSvg = (s, label, vb) => `<svg viewBox="${vb}" role="img" aria-label="${esc(label)}" font-family="Inter, sans-serif">${s}</svg>`;
+const gdPanah = (a, b, c = 'tx') => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, f = p => +p.toFixed(1); return gdL(a, [b[0] - 7 * ux, b[1] - 7 * uy], c, 2.2) + `<polygon points="${f(b[0])},${f(b[1])} ${f(b[0] - 11 * ux - 5 * uy)},${f(b[1] - 11 * uy + 5 * ux)} ${f(b[0] - 11 * ux + 5 * uy)},${f(b[1] - 11 * uy - 5 * ux)}" style="fill:var(--${c})"/>`; };
+// segi tiga cerun ikut nisbah sebenar: { v, h, up, L:[kaki, sudut tegak, puncak], vl, hl, sl }
+function gdTri(o) {
+  const { v, h } = o, up = o.up !== false, rt = v / h; let w, hh;
+  if (rt * 220 <= 150) { w = 220; hh = 220 * rt; } else { hh = 150; w = 150 / rt; }
+  const y0 = 182, x0 = up ? 50 + (220 - w) / 2 : 50 + (220 - w) / 2, B = up ? [x0, y0] : [x0 + w, y0], R = up ? [x0 + w, y0] : [x0, y0], T = [R[0], y0 - hh];
+  let s = `<polygon points="${[B, R, T].map(p => p.map(q => q.toFixed(1)).join(',')).join(' ')}" style="fill:var(--am);fill-opacity:.14"/>` + gdL(B, R, 'pk', 3) + gdL(R, T, 'tr', 3) + gdL(B, T, 'am', 4.5);
+  const k = Math.min(12, w / 2.5, hh / 2), sx = up ? -k : k; s += `<polyline points="${R[0] + sx},${R[1]} ${R[0] + sx},${R[1] - k} ${R[0]},${R[1] - k}" style="fill:none;stroke:var(--tx)" stroke-width="1.6"/>`;
+  if (o.vl) s += gdT(R[0] + (up ? 12 : -12), (R[1] + T[1]) / 2, o.vl, 'tr', 17, up ? 'start' : 'end');
+  if (o.hl) s += gdT((B[0] + R[0]) / 2, y0 + 22, o.hl, 'pk', 17);
+  if (o.sl) { const dx = T[0] - B[0], dy = T[1] - B[1], ln = Math.hypot(dx, dy); s += gdT((B[0] + T[0]) / 2 + (up ? 1 : -1) * dy / ln * 14, (B[1] + T[1]) / 2 - Math.abs(dx) / ln * 16, o.sl, 'am', 17, up ? 'end' : 'start'); }
+  if (o.L) { const d = up ? 1 : -1; [[B, -15 * d, 4], [R, 15 * d, 6], [T, 4 * d, -16]].forEach(([p, a, b], i) => { if (o.L[i]) s += gdT(p[0] + a, p[1] + b, gdV(o.L[i]), 'tx', 19); }); }
+  return gdSvg(s, 'Segi tiga bersudut tegak', '-10 0 345 222');
+}
+const gdJauh = (p, q) => (Math.abs(p - q) < 16 ? q - 26 : p);           // elak label jatuh di atas paksi
+/* satah Cartes. Skala sama pada kedua-dua paksi melainkan sit (graf situasi).
+   o: x0,x1,y0,y1 · lx,ly,gx,gy · seg:[{a,b,c,l:[la,lb],pj,dash}] (pj: garis dipanjangkan) · pts:[{x,y,c,l}] · kaki:[{a,b}] jarak mencancang & mengufuk
+      kosong: tanpa grid dan tanpa skala · tx/ty:[[nilai, label]] tanda pada paksi · xl,yl nama paksi · only: unsur tambahan (reveal) */
+function gdG(o) {
+  let { x0, x1, y0, y1 } = o; const lx = o.lx || 1, ly = o.ly || 1, gx = o.gx || lx, gy = o.gy || ly, sit = !!o.yl;
+  let W = 340, H = o.H || 270; if (!sit && !o.H) { const u = Math.min(340 / (x1 - x0), 320 / (y1 - y0)); W = u * (x1 - x0); H = u * (y1 - y0); }
+  const kiri = x0 < 0 ? 30 : 50, L = kiri + (340 - W) / 2, T = 40, ax = x0 <= 0 && 0 <= x1 ? 0 : x0, ay = y0 <= 0 && 0 <= y1 ? 0 : y0;
+  const sx = x => +(L + (x - x0) / (x1 - x0) * W).toFixed(1), sy = y => +(T + (y1 - y) / (y1 - y0) * H).toFixed(1), S = p => [sx(p[0]), sy(p[1])];
+  let s = '', e = '';
+  if (!o.only) {
+    const kuat = (v, l) => (Math.abs(v / l - Math.round(v / l)) < 1e-6 ? .42 : .2);
+    if (!o.kosong) {
+      for (let k = Math.ceil(x0 / gx - 1e-9); k * gx <= x1 + 1e-9; k++) s += `<line x1="${sx(k * gx)}" y1="${T}" x2="${sx(k * gx)}" y2="${T + H}" style="stroke:var(--mu)" stroke-opacity="${kuat(k * gx, lx)}" stroke-width="1"/>`;
+      for (let k = Math.ceil(y0 / gy - 1e-9); k * gy <= y1 + 1e-9; k++) s += `<line x1="${L}" y1="${sy(k * gy)}" x2="${L + W}" y2="${sy(k * gy)}" style="stroke:var(--mu)" stroke-opacity="${kuat(k * gy, ly)}" stroke-width="1"/>`;
+    }
+    s += gdPanah([L, sy(ay)], [L + W + 16, sy(ay)]) + gdPanah([sx(ax), T + H], [sx(ax), T - 16]);
+    const LX = o.tx || (o.kosong ? [] : Array.from({ length: Math.floor(x1 / lx + 1e-9) - Math.ceil(x0 / lx - 1e-9) + 1 }, (_, i) => { const v = (Math.ceil(x0 / lx - 1e-9) + i) * lx; return [v, gdN(v)]; }).filter(v => Math.abs(v[0] - ax) > 1e-9));
+    const LY = o.ty || (o.kosong ? [] : Array.from({ length: Math.floor(y1 / ly + 1e-9) - Math.ceil(y0 / ly - 1e-9) + 1 }, (_, i) => { const v = (Math.ceil(y0 / ly - 1e-9) + i) * ly; return [v, gdN(v)]; }).filter(v => Math.abs(v[0] - ay) > 1e-9));
+    const fz = o.kosong ? 17 : 13;
+    LX.forEach(([v, t, d, e]) => { s += gdL([sx(v), sy(ay) - 4], [sx(v), sy(ay) + 4], 'tx', 1.6) + gdT(sx(v) + (d || 0), sy(ay) + (e || (o.kosong ? 19 : 14)), t, 'tx', fz); });
+    LY.forEach(([v, t, d, e = 0]) => { s += gdL([sx(ax) - 4, sy(v)], [sx(ax) + 4, sy(v)], 'tx', 1.6) + (o.kosong && d ? gdT(sx(ax) + 10, sy(v) + e, t, 'tx', fz, 'start') : gdT(sx(ax) - 8, sy(v) + e, t, 'tx', fz, 'end')); });
+    s += gdT(sx(ax) - 10, sy(ay) + (o.O || (y0 < 0 && !o.kosong && sy(0) - sy(ly) < 30 ? -10 : 13)), gdV('O'), 'tx', 14);
+    s += sit ? gdT(8, T - 28, o.yl, 'tx', 14, 'start') + gdT(L + W + 14, T + H + 36, o.xl, 'tx', 14, 'end') : gdT(L + W + 25, sy(ay), gdV('x'), 'tx', 17) + gdT(sx(ax) + 14, T - 15, gdV('y'), 'tx', 17);
   }
-  if (o.L) {
-    const c = [(B[0] + R[0] + T[0]) / 3, (B[1] + R[1] + T[1]) / 3];
-    [B, R, T].forEach((p, i) => { const dx = p[0] - c[0], dy = p[1] - c[1], ln = Math.hypot(dx, dy) || 1; s += gdT(p[0] + dx / ln * 17, p[1] + dy / ln * 17, o.L[i], 'tx', 19); });
+  for (const g of o.seg || []) {
+    let [p, q] = [g.a, g.b];
+    if (g.pj) { const dx = q[0] - p[0], dy = q[1] - p[1]; let t0 = -1e9, t1 = 1e9; const lim = (d, c, lo, hi) => { if (!d) return; const m = (lo - c) / d, n = (hi - c) / d; t0 = Math.max(t0, Math.min(m, n)); t1 = Math.min(t1, Math.max(m, n)); }; lim(dx, p[0], x0, x1); lim(dy, p[1], y0, y1); [p, q] = [[g.a[0] + t0 * dx, g.a[1] + t0 * dy], [g.a[0] + t1 * dx, g.a[1] + t1 * dy]]; }
+    e += gdL(S(p), S(q), g.c || 'am', 3.2, g.dash);
+    if (g.l) { const [P, Q] = [S(p), S(q)], n = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1, u = [(Q[0] - P[0]) / n, (Q[1] - P[1]) / n], k = g.jk || 13, tin = (p, d, t) => t ? gdT(Math.min(Math.max(p[0] + d * u[0] * k, 9), L + W + 20), p[1] + d * u[1] * k, gdV(t), g.c || 'am', 17) : ''; e += tin(P, -1, g.l[0]) + tin(Q, 1, g.l[1]); }
   }
-  return `<svg viewBox="0 0 320 214" role="img" aria-label="${esc(o.label || 'Segi tiga cerun')}" font-family="Inter, sans-serif">${s}</svg>`;
+  for (const { a, b } of o.kaki || []) { const c = [b[0], a[1]]; e += gdL(S(a), S(c), 'pk', 2.6, 1) + gdL(S(c), S(b), 'tr', 2.6, 1) + gdT(gdJauh((sx(a[0]) + sx(b[0])) / 2, sx(ax)), sy(a[1]) + (b[1] > a[1] ? 13 : -13), gdN(Math.abs(b[0] - a[0])), 'pk', 15) + gdT(sx(b[0]) + (b[0] > a[0] ? 8 : -8), gdJauh((sy(a[1]) + sy(b[1])) / 2, sy(ay)), gdN(Math.abs(b[1] - a[1])), 'tr', 15, b[0] > a[0] ? 'start' : 'end'); }
+  for (const p of o.pts || []) { const X = sx(p.x), Y = sy(p.y), kn = p.kn ?? p.x > (x0 + x1) / 2; e += `<circle cx="${X}" cy="${Y}" r="4.8" style="fill:var(--${p.c || 'am'})"/>` + (p.l ? gdT(X + (p.dx ?? (kn ? -9 : 9)), Y + (p.dy ?? -14), p.l, p.c || 'am', 15, p.dx === 0 ? 'middle' : kn ? 'end' : 'start') : ''); }
+  if (o.only) return e;
+  return gdSvg(s + e, sit ? 'Graf' : 'Satah Cartes', `0 0 ${kiri + 374} ${(T + H + (sit ? 50 : 24)).toFixed(1)}`);
 }
-// satah Cartes (plot teras)
-function gdBox(xs, ys) {
-  let x0 = Math.min(0, ...xs) - 1, x1 = Math.max(0, ...xs) + 1, y0 = Math.min(0, ...ys) - 1, y1 = Math.max(0, ...ys) + 1;
-  while (x1 - x0 < 8) { x0--; if (x1 - x0 < 8) x1++; }
-  while (y1 - y0 < 6) { y0--; if (y1 - y0 < 6) y1++; }
-  return { x0, x1, y0, y1 };
-}
-function gdClip(p, q, b) {
-  const dx = q[0] - p[0], dy = q[1] - p[1]; let t0 = -Infinity, t1 = Infinity;
-  const lim = (d, s, lo, hi) => { if (d === 0) return; let a = (lo - s) / d, c = (hi - s) / d; if (a > c) [a, c] = [c, a]; t0 = Math.max(t0, a); t1 = Math.min(t1, c); };
-  lim(dx, p[0], b.x0, b.x1); lim(dy, p[1], b.y0, b.y1);
-  return [[+(p[0] + t0 * dx).toFixed(3), +(p[1] + t0 * dy).toFixed(3)], [+(p[0] + t1 * dx).toFixed(3), +(p[1] + t1 * dy).toFixed(3)]];
-}
-function gdPlane(o) {
-  const xs = [], ys = [];
-  (o.pts || []).forEach(p => { xs.push(p.x); ys.push(p.y); });
-  (o.lines || []).forEach(l => { if (l.seg) { xs.push(l.a[0], l.b[0]); ys.push(l.a[1], l.b[1]); } });
-  const b = o.box || gdBox(xs.length ? xs : [0], ys.length ? ys : [0]), items = [];
-  (o.lines || []).forEach(l => { const [p, q] = l.seg ? [l.a, l.b] : gdClip(l.a, l.b, b); items.push({ t: 'line', a: p, b: q, c: l.c || 'am', w: l.w || 4, dash: l.dash }); });
-  (o.texts || []).forEach(t => items.push(Object.assign({ t: 'text' }, t)));
-  (o.pts || []).forEach(p => {
-    const right = p.x > (b.x0 + b.x1) / 2, top = p.y >= b.y1 - .6;
-    items.push({ t: 'pt', x: p.x, y: p.y, c: p.c || 'tx', l: p.l, dx: right ? -12 : 12, dy: top ? 28 : -12, anchor: right ? 'end' : 'start' });
-  });
-  return plot(Object.assign({}, b, { items, label: o.label || 'Satah Cartes' }));
-}
-// kaki mencancang & mengufuk antara dua titik (untuk figAns)
-const gdLegs = (x1, y1, x2, y2) => ({
-  lines: [{ a: [x1, y1], b: [x2, y1], c: 'pk', w: 3, dash: true, seg: true }, { a: [x2, y1], b: [x2, y2], c: 'tr', w: 3, dash: true, seg: true }],
-  texts: [{ x: (x1 + x2) / 2, y: y1 + (y2 > y1 ? -.45 : .3), s: fmt(x2 - x1), c: 'pk', size: 17 }, { x: x2 + (x2 > x1 ? .5 : -.5), y: (y1 + y2) / 2, s: fmt(y2 - y1), c: 'tr', size: 17 }]
-});
-function gdTwoPt(A, B, x1, y1, x2, y2, coords, legs) {
-  const pts = [{ x: x1, y: y1, l: coords ? `${A}${P(x1, y1)}` : A, c: 'am' }, { x: x2, y: y2, l: coords ? `${B}${P(x2, y2)}` : B, c: 'pk' }];
-  const o = { pts, lines: [{ a: [x1, y1], b: [x2, y2], c: 'am', w: 3.5 }], label: `Garis lurus ${A}${B}` };
-  if (legs) { const g = gdLegs(x1, y1, x2, y2); o.lines = o.lines.concat(g.lines); o.texts = g.texts; }
-  return gdPlane(o);
-}
-// graf dengan paksi bernama (situasi harian)
-function gdAxFig(yl, xl, Y, X) {
-  let s = `<line x1="56" y1="186" x2="292" y2="186" style="stroke:var(--mu)" stroke-width="2.5"/><line x1="56" y1="186" x2="56" y2="18" style="stroke:var(--mu)" stroke-width="2.5"/>`;
-  s += gdL([56, 40], [250, 186], 'am', 5) + `<circle cx="56" cy="40" r="6" style="fill:var(--tr)"/><circle cx="250" cy="186" r="6" style="fill:var(--pk)"/>`;
-  s += gdT(48, 40, Y, 'tr', 16, 'end') + gdT(250, 204, X, 'pk', 16) + gdT(48, 194, 'O', 'mu', 15, 'end') + gdT(64, 14, yl, 'tx', 15, 'start') + gdT(300, 168, xl, 'tx', 15, 'end');
-  return `<svg viewBox="0 0 320 214" role="img" aria-label="Graf garis lurus" font-family="Inter, sans-serif">${s}</svg>`;
-}
-// rajah games (gSvg teras, R = 6)
-const GDR = 6, GDGB = { x0: -GDR, x1: GDR, y0: -GDR, y1: GDR };
-const gdGFig = (pts, lines, label) => gSvg(GDR, (lines || []).map(([a, b, c]) => { const [p, q] = gdClip(a, b, GDGB); return gLine(p, q, c || 'am', .13); }).join('') + (pts || []).map(([x, y, c, l]) => gPt(x, y, c, l)).join(''), label || 'Satah Cartes');
-const gdGTxt = (x, y, t, c) => `<text x="${x}" y="${-y}" font-size=".55" font-weight="700" text-anchor="middle" dominant-baseline="central" style="fill:var(--${c})">${t}</text>`;
-const gdGLegs = (x1, y1, x2, y2) => gLine([x1, y1], [x2, y1], 'pk', .09, true) + gLine([x2, y1], [x2, y2], 'tr', .09, true) + gdGTxt((x1 + x2) / 2, y1 + (y2 > y1 ? -.45 : .45), fmt(x2 - x1), 'pk') + gdGTxt(x2 + (x2 > x1 ? .55 : -.55), (y1 + y2) / 2, fmt(y2 - y1), 'tr');
+// julat paksi daripada titik (sekurang-kurangnya 8 × 6 unit)
+function gdBox(P, m = 1) { let x0 = Math.min(0, ...P.map(p => p[0])) - m, x1 = Math.max(0, ...P.map(p => p[0])) + m, y0 = Math.min(0, ...P.map(p => p[1])) - m, y1 = Math.max(0, ...P.map(p => p[1])) + m; while (x1 - x0 < 8) { if (x1 - x0 < 8) x1++; if (x1 - x0 < 8) x0--; } while (y1 - y0 < 6) { if (y1 - y0 < 6) y1++; if (y1 - y0 < 6) y0--; } const b = Math.max(x1 - x0, y1 - y0) > 13; if (b) { [x0, y0] = [x0, y0].map(v => v - (v % 2 ? 1 : 0)); [x1, y1] = [x1, y1].map(v => v + (v % 2 ? 1 : 0)); } return Object.assign({ x0, x1, y0, y1 }, b ? { lx: 2, ly: 2, gx: 1, gy: 1 } : {}); }
+const gdAB = (A, B, n, o) => gdG(Object.assign(gdBox([A, B]), { seg: [{ a: A, b: B }], pts: [{ x: A[0], y: A[1], l: gdV(n[0]) + gdP(...A) }, { x: B[0], y: B[1], l: gdV(n[1]) + gdP(...B) }] }, o || {}));
+const GDH2 = [['A', 'B'], ['P', 'Q'], ['M', 'N'], ['R', 'S'], ['C', 'D'], ['E', 'F'], ['K', 'L'], ['G', 'H']];
 
-/* =================== jalan kerja bersama =================== */
-const gdW2 = (x1, y1, x2, y2) => {
-  const raw = `${fmt(y2 - y1)}/${par(x2 - x1)}`, m = gdFr(y2 - y1, x2 - x1);
-  return ['m = (y₂ − y₁) / (x₂ − x₁)', `= (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)})`, `= ${raw}`].concat(raw === m ? [] : [`= ${m}`]);
-};
-const gdNeg = b => (b < 0 ? `−(${fmt(b)})` : `−${b}`);
-const gdWPin = (a, b) => ['m = −(pintasan-y) / (pintasan-x)', `= ${gdNeg(b)} / ${par(a)}`, `= ${gdFr(-b, a)}`];
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 10.1.1 Kecerunan & Jarak ---------- */
-  kenalJarak: [
-    ({ what, slope, tri }) => ({ q: `Rajah di bawah menunjukkan sebuah cerun ${slope} yang membentuk segi tiga bersudut tegak ${tri}. Namakan sisi yang mewakili jarak ${what}.` }),
-    ({ what, slope }) => ({ q: `Berdasarkan rajah di bawah, sisi manakah ialah jarak ${what} bagi cerun ${slope}?` }),
-    ({ what, slope }) => ({ q: `Dalam rajah di bawah, ${slope} ialah sebuah tanjakan. Nyatakan sisi yang mewakili jarak ${what} tanjakan itu.` }),
-    ({ what, other, otherWhat, slope, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata sisi ${other} dalam rajah di bawah ialah jarak ${what} bagi cerun ${slope}. Adakah ${N} betul?` }, salah(N, ans, `${other} ialah jarak ${otherWhat}.`)); }
-  ],
-  kecJarak: [
-    ({ v, h }) => ({ q: `Jarak mencancang sebuah cerun ialah ${v} m dan jarak mengufuknya ialah ${h} m. Hitung kecerunan cerun itu.` }),
-    ({ v, h }) => ({ q: `Sekeping papan disandarkan pada sebuah tembok. Hujung atas papan berada ${v} m dari tanah dan hujung bawahnya berada ${h} m dari tembok. Cari kecerunan papan itu.` }),
-    ({ v, h }) => ({ q: `Sebatang jalan menaik setinggi ${v} m bagi jarak mengufuk sejauh ${h} m. Berapakah kecerunan jalan itu?` }),
-    ({ v, h }) => ({ q: `Bumbung sebuah pondok naik ${v} m secara mencancang bagi setiap ${h} m secara mengufuk. Tentukan kecerunan bumbung itu.` }),
-    ({ v, h, ans }) => { const N = vnama(); return Object.assign({ q: `Sebuah papan gelongsor mempunyai jarak mencancang ${v} m dan jarak mengufuk ${h} m. ${N} berkata kecerunannya ialah ${gdFr(h, v)}. Adakah ${N} betul?` }, salah(N, ans, `${N} membahagikan jarak mengufuk dengan jarak mencancang. Sepatutnya jarak mencancang ÷ jarak mengufuk.`)); },
-    ({ v, h }) => ({ q: `Lengkapkan: Kecerunan = jarak mencancang ÷ jarak mengufuk = ${v} ÷ ${h} = ___` })
-  ],
-  kecRajah: [
-    ({ slope }) => ({ q: `Rajah di bawah menunjukkan sebuah cerun ${slope}. Hitung kecerunan ${slope}.` }),
-    ({ slope }) => ({ q: `Berdasarkan ukuran dalam rajah di bawah, cari kecerunan garis ${slope}.` }),
-    ({ slope, v, c, ans }) => { const N = vnama(); return Object.assign({ q: `Rajah di bawah menunjukkan sebuah cerun ${slope}. ${N} mengira kecerunannya sebagai ${gdFr(v, c)} dengan membahagikan jarak mencancang dengan panjang cerun. Adakah ${N} betul?` }, salah(N, ans, `Penyebut mestilah jarak mengufuk, bukan panjang cerun ${slope}.`)); },
-    ({ slope }) => ({ q: `Rajah di bawah menunjukkan sebuah tanjakan kerusi roda ${slope}. Berapakah kecerunan tanjakan itu?` })
-  ],
-  cariV: [
-    ({ m, h }) => ({ q: `Kecerunan sebuah cerun ialah ${m}. Jika jarak mengufuknya ${h} m, cari jarak mencancangnya.` }),
-    ({ m, h }) => ({ q: `Sebatang jalan mempunyai kecerunan ${m}. Seorang penunggang basikal bergerak sejauh ${h} m secara mengufuk di sepanjang jalan itu. Berapakah ketinggian yang dinaikinya?` }),
-    ({ m, h }) => ({ q: `Bumbung sebuah pondok mempunyai kecerunan ${m} dan jarak mengufuk ${h} m. Hitung tinggi bumbung itu.` }),
-    ({ m, h, p, q, ans }) => { const N = vnama(); return Object.assign({ q: `Kecerunan sebuah cerun ialah ${m} dan jarak mengufuknya ${h} m. ${N} berkata jarak mencancangnya ialah ${gdFr(h * q, p)} m. Adakah ${N} betul?` }, salah(N, ans, `${N} membahagikan jarak mengufuk dengan kecerunan. Sepatutnya jarak mencancang = kecerunan × jarak mengufuk.`)); }
-  ],
-  cariH: [
-    ({ m, v }) => ({ q: `Kecerunan sebuah cerun ialah ${m} dan jarak mencancangnya ialah ${v} m. Cari jarak mengufuk cerun itu.` }),
-    ({ m, v }) => ({ q: `Sebatang jalan bukit mempunyai kecerunan ${m}. Jalan itu naik setinggi ${v} m. Berapakah jarak mengufuk jalan itu?` }),
-    ({ m, v }) => ({ q: `Sebuah tanjakan setinggi ${v} m mempunyai kecerunan ${m}. Berapakah jarak mengufuk tanjakan itu?` }),
-    ({ m, v }) => ({ q: `Lengkapkan: Jarak mengufuk = jarak mencancang ÷ kecerunan = ${v} ÷ ${m} = ___ m` })
-  ],
-  banding: [
-    ({ X, Y, v1, h1, v2, h2, S, mS, mW }) => ({ q: `Cerun ${X} mempunyai jarak mencancang ${v1} m dan jarak mengufuk ${h1} m. Cerun ${Y} mempunyai jarak mencancang ${v2} m dan jarak mengufuk ${h2} m. Cerun manakah lebih curam?`, ans: `Cerun ${S}, kerana kecerunannya (${mS}) lebih besar daripada ${mW}` }),
-    ({ X, Y, v1, h1, v2, h2, S, mS, mW }) => ({ q: `Dua batang jalan, ${X} dan ${Y}, menaik ke sebuah bukit. Jalan ${X} naik ${v1} m bagi jarak mengufuk ${h1} m, manakala jalan ${Y} naik ${v2} m bagi jarak mengufuk ${h2} m. Jalan manakah lebih curam? Beri sebab.`, ans: `Jalan ${S}, kerana kecerunannya (${mS}) lebih besar daripada ${mW}` }),
-    ({ X, Y, v1, h1, v2, h2, S, W, mS, mW }) => { const N = vnama(); return { q: `Gelongsor ${X} setinggi ${v1} m dengan jarak mengufuk ${h1} m, manakala gelongsor ${Y} setinggi ${v2} m dengan jarak mengufuk ${h2} m. ${N} berkata gelongsor ${W} lebih curam. Adakah ${N} betul?`, ans: `Tidak betul. Gelongsor ${S} lebih curam kerana ${mS} > ${mW}` }; },
-    ({ X, Y, v1, h1, v2, h2, S, mS, mW }) => ({ q: `Antara tanjakan ${X} (tinggi ${v1} m, jarak mengufuk ${h1} m) dan tanjakan ${Y} (tinggi ${v2} m, jarak mengufuk ${h2} m), yang manakah lebih curam?`, ans: `Tanjakan ${S}, kerana kecerunannya (${mS}) lebih besar daripada ${mW}` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  k111: [
-    ({ ta, tb, tc }) => ({ q: `Sebatang tangga sepanjang ${tc} m disandarkan pada dinding tegak di atas lantai mengufuk. Kaki tangga berada ${tb} m dari dinding. Hitung kecerunan tangga itu.`, ans: gdFr(ta, tb), work: ['Tangga, dinding dan lantai membentuk segi tiga bersudut tegak.', `Jarak mencancang = √(${tc}² − ${tb}²) = √${tc * tc - tb * tb} = ${ta} m`, `Kecerunan = ${ta} ÷ ${tb} = ${gdFr(ta, tb)}`] }),
-    ({ vc, hm }) => ({ q: `Sebatang jalan menaik ${vc} cm bagi setiap ${hm} m jarak mengufuk. Cari kecerunan jalan itu.`, ans: gdFr(vc, hm * 100), work: [`Tukar kepada unit yang sama: ${hm} m = ${hm * 100} cm.`, `Kecerunan = ${vc} ÷ ${hm * 100}`, `= ${gdFr(vc, hm * 100)}`] }),
-    ({ bm, H, x, hk, Dt, rem }) => ({ q: `Sebuah bukit mempunyai cerun lurus dengan kecerunan ${bm}. Puncak bukit itu ${H} m lebih tinggi daripada kakinya. Seorang pendaki telah berjalan sejauh ${x} m secara mengufuk dari kaki bukit. (a) Berapakah ketinggian pendaki itu sekarang? (b) Berapakah lagi jarak mengufuk ke puncak?`, ans: `(a) ${hk} m (b) ${rem} m`, work: [`(a) Jarak mencancang = ${bm} × ${x} = ${hk} m`, `(b) Jumlah jarak mengufuk ke puncak = ${H} ÷ ${bm} = ${Dt} m`, `Baki = ${Dt} − ${x} = ${rem} m`] }),
-    ({ W, Tb }) => ({ q: `Bumbung sebuah rumah berbentuk segi tiga sama kaki. Lebar bumbung ialah ${W} m dan puncaknya ${Tb} m di atas alang mengufuk. Hitung kecerunan sebelah bumbung itu.`, ans: gdFr(Tb, W / 2), work: [`Puncak berada di tengah-tengah, jadi jarak mengufuk sebelah bumbung = ${W} ÷ 2 = ${W / 2} m.`, `Kecerunan = ${Tb} ÷ ${W / 2} = ${gdFr(Tb, W / 2)}`] }),
-    ({ vr }) => ({ q: `Kecerunan maksimum bagi sebuah tanjakan kerusi roda ialah 1/12. Lantai pintu masuk sebuah dewan berada ${vr} cm lebih tinggi daripada tanah. Berapakah jarak mengufuk minimum bagi tanjakan itu? Beri jawapan dalam meter.`, ans: `${gdNum(12 * vr / 100)} m`, work: ['Kecerunan = jarak mencancang ÷ jarak mengufuk', `1/12 = ${vr} ÷ jarak mengufuk`, `Jarak mengufuk = ${vr} × 12 = ${12 * vr} cm = ${gdNum(12 * vr / 100)} m`] })
-  ],
-
-  /* ---------- 10.1.2 Rumus Dua Titik ---------- */
-  duaTitik: [
-    ({ A, B, x1, y1, x2, y2 }) => ({ q: `Hitung kecerunan garis lurus yang melalui titik ${A}${P(x1, y1)} dan titik ${B}${P(x2, y2)}.` }),
-    ({ A, B, x1, y1, x2, y2 }) => ({ q: `Cari kecerunan garis lurus ${A}${B}, dengan ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}.` }),
-    ({ A, B, x1, y1, x2, y2 }) => ({ q: `Titik ${A}${P(x1, y1)} dan ${B}${P(x2, y2)} terletak pada satu garis lurus. Apakah kecerunan garis itu?` }),
-    ({ A, B, x1, y1, x2, y2, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mengira kecerunan garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}${P(x2, y2)} sebagai (${fmt(y2)} − ${par(y1)}) / (${fmt(x1)} − ${par(x2)}) = ${gdFr(y2 - y1, x1 - x2)}. Adakah ${N} betul?` }, salah(N, ans, `${N} menolak koordinat-x mengikut susunan yang berbeza. Susunan titik mesti sama pada pengangka dan penyebut.`)); },
-    ({ x1, y1, x2, y2 }) => ({ q: `Lengkapkan: m = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ___` }),
-    ({ x1, y1, x2, y2 }) => ({ q: `Pada sebuah peta bergrid, sekolah terletak di ${P(x1, y1)} dan perpustakaan di ${P(x2, y2)}. Cari kecerunan jalan lurus yang menghubungkan kedua-dua tempat itu.` })
-  ],
-  bacaRajah: [
-    ({ A, B }) => ({ q: `Rajah di bawah menunjukkan garis lurus ${A}${B} pada satah Cartes. Cari kecerunan ${A}${B}.` }),
-    ({ A, B, x1, y1, x2, y2, m }) => ({ q: `Berdasarkan rajah di bawah, nyatakan koordinat titik ${A} dan ${B}, seterusnya hitung kecerunan garis lurus ${A}${B}.`, ans: `${A}${P(x1, y1)}, ${B}${P(x2, y2)}; m = ${m}` }),
-    ({ A, B }) => ({ q: `Dua titik, ${A} dan ${B}, ditandakan pada satah Cartes di bawah. Apakah kecerunan garis lurus yang melalui kedua-dua titik itu?` }),
-    ({ A, B }) => ({ q: `Sebuah dron terbang lurus dari titik ${A} ke titik ${B} seperti dalam rajah di bawah. Cari kecerunan laluan dron itu.` })
-  ],
-  koordY: [
-    ({ A, B, x1, y1, x2, m }) => ({ q: `Kecerunan garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}(${fmt(x2)}, k) ialah ${m}. Cari nilai k.` }),
-    ({ A, B, x1, y1, x2, m }) => ({ q: `Garis lurus ${A}${B} mempunyai kecerunan ${m}. Diberi ${A}${P(x1, y1)} dan ${B}(${fmt(x2)}, k), hitung nilai k.` }),
-    ({ x1, y1, x2, m }) => ({ q: `Lengkapkan: (k − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${m}, maka k = ___` }),
-    ({ x1, y1, x2, m }) => ({ q: `Seekor semut merayap di sepanjang satu garis lurus berkecerunan ${m} dari titik ${P(x1, y1)} ke titik (${fmt(x2)}, k). Cari nilai k.` })
-  ],
-  koordX: [
-    ({ A, B, x1, y1, y2, m }) => ({ q: `Kecerunan garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}(h, ${fmt(y2)}) ialah ${m}. Cari nilai h.` }),
-    ({ A, B, x1, y1, y2, m }) => ({ q: `Garis lurus ${A}${B} berkecerunan ${m}. Diberi ${A}${P(x1, y1)} dan ${B}(h, ${fmt(y2)}), hitung nilai h.` }),
-    ({ x1, y1, y2, m }) => ({ q: `Lengkapkan: (${fmt(y2)} − ${par(y1)}) / (h − ${par(x1)}) = ${m}, maka h = ___` }),
-    ({ A, B, x1, y1, y2, m }) => ({ q: `Sebuah kereta kawalan jauh bergerak lurus dari ${A}${P(x1, y1)} ke ${B}(h, ${fmt(y2)}) di atas lantai bergrid. Kecerunan laluannya ialah ${m}. Cari nilai h.` })
-  ],
-  k112: [
-    ({ s }) => ({ q: `Titik A${P(s.x1, s.y1)}, B${P(s.x2, s.y2)} dan C(${fmt(s.x3)}, k) terletak pada garis lurus yang sama. Cari nilai k.`, ans: `k = ${fmt(s.k)}`, work: [`m<sub>AB</sub> = (${fmt(s.y2)} − ${par(s.y1)}) / (${fmt(s.x2)} − ${par(s.x1)}) = ${s.m}`, 'A, B dan C segaris, maka m<sub>BC</sub> = m<sub>AB</sub>.', `(k − ${par(s.y2)}) / (${fmt(s.x3)} − ${par(s.x2)}) = ${s.m}`, `k − ${par(s.y2)} = ${gdPm(s.m)} × ${par(s.x3 - s.x2)} = ${fmt(s.k - s.y2)}`, `k = ${fmt(s.k)}`] }),
-    ({ g }) => { const am = Math.abs(g.m); return { q: `Garis lurus yang melalui titik A(h, ${fmt(g.a)}) dan B(${fmt(g.b)}, h) mempunyai kecerunan ${fmt(g.m)}. Cari nilai h.`, ans: `h = ${fmt(g.h)}`, work: [`(h − ${par(g.a)}) / (${fmt(g.b)} − h) = ${fmt(g.m)}`, `h − ${par(g.a)} = ${fmt(g.m)}(${fmt(g.b)} − h)`, `h − ${par(g.a)} = ${fmt(g.m * g.b)} ${g.m > 0 ? '−' : '+'} ${am === 1 ? '' : am}h`, `h ${g.m > 0 ? '+' : '−'} ${am === 1 ? '' : am}h = ${fmt(g.m * g.b)} + ${par(g.a)}`, `${gdCoef(1 + g.m)}h = ${fmt(g.m * g.b + g.a)}`, `h = ${fmt(g.h)}`] }; },
-    ({ c }) => ({ q: `Diberi A${P(c.x1, c.y1)}, B${P(c.x2, c.y2)} dan C${P(c.x3, c.y3)}. Tentukan sama ada titik C terletak pada garis lurus AB. Tunjukkan pengiraan anda.`, ans: c.on ? `Ya, kerana m<sub>AB</sub> = m<sub>AC</sub> = ${c.m}` : `Tidak, kerana m<sub>AB</sub> = ${c.m} tetapi m<sub>AC</sub> = ${c.mAC}`, work: [`m<sub>AB</sub> = (${fmt(c.y2)} − ${par(c.y1)}) / (${fmt(c.x2)} − ${par(c.x1)}) = ${c.m}`, `m<sub>AC</sub> = (${fmt(c.y3)} − ${par(c.y1)}) / (${fmt(c.x3)} − ${par(c.x1)}) = ${c.mAC}`, c.on ? 'Kecerunan sama dan berkongsi titik A, maka C terletak pada garis AB.' : 'Kecerunan berbeza, maka C tidak terletak pada garis AB.'] }),
-    ({ kc }) => ({ q: `Sebuah kereta kabel bergerak di sepanjang kabel lurus dari stesen bawah S(0, ${kc.y0}) ke stesen atas T(${kc.X}, ${kc.YT}). Semua ukuran dalam meter. (a) Hitung kecerunan kabel itu. (b) Berapakah ketinggian kereta kabel apabila jarak mengufuknya ${kc.d} m dari stesen bawah?`, ans: `(a) ${kc.m} (b) ${kc.y0 + kc.rise} m`, work: [`(a) m = (${kc.YT} − ${kc.y0}) / (${kc.X} − 0) = ${kc.YT - kc.y0}/${kc.X} = ${kc.m}`, `(b) Kenaikan = ${kc.m} × ${kc.d} = ${kc.rise} m`, `Ketinggian = ${kc.y0} + ${kc.rise} = ${kc.y0 + kc.rise} m`] })
-  ],
-
-  /* ---------- 10.1.3 Arah & Pintasan ---------- */
-  jenisRajah: [
-    ({ L }) => ({ q: `Nyatakan sama ada kecerunan garis lurus ${L} dalam rajah di bawah adalah positif, negatif, sifar atau tidak tertakrif.` }),
-    ({ L }) => ({ q: `Rajah di bawah menunjukkan garis lurus ${L} pada satah Cartes. Apakah jenis kecerunan ${L}?` }),
-    ({ L }) => ({ q: `Perhatikan arah kecondongan garis lurus ${L} dalam rajah di bawah. Adakah kecerunannya positif, negatif, sifar atau tidak tertakrif?` }),
-    ({ L, ans, claim, claimDesc }) => { const N = vnama(); return Object.assign({ q: `${N} berkata kecerunan garis lurus ${L} dalam rajah di bawah ialah ${claim.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, `Kecerunan ${claim.toLowerCase()} adalah bagi garis lurus yang ${claimDesc}.`)); }
-  ],
-  jenisTitik: [
-    ({ A, B, x1, y1, x2, y2 }) => ({ q: `Tentukan jenis kecerunan (positif, negatif, sifar atau tidak tertakrif) bagi garis lurus yang melalui ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}.` }),
-    ({ A, B, x1, y1, x2, y2 }) => ({ q: `Garis lurus ${A}${B} melalui ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}. Adakah kecerunan ${A}${B} positif, negatif, sifar atau tidak tertakrif?` }),
-    ({ A, B, x1, y1, x2, y2, dir, ans }) => ({ q: `Tanpa melukis, nyatakan sama ada garis lurus yang menyambungkan ${A}${P(x1, y1)} dan ${B}${P(x2, y2)} naik dari kiri ke kanan, turun dari kiri ke kanan, mengufuk atau mencancang. Seterusnya nyatakan jenis kecerunannya.`, ans: `${dir}; kecerunan ${ans[0].toLowerCase() + ans.slice(1)}` }),
-    ({ x1, y1, x2, y2 }) => ({ q: `Sebuah kapal terbang kertas meluncur lurus dari titik ${P(x1, y1)} ke titik ${P(x2, y2)} pada satah Cartes. Apakah jenis kecerunan laluannya?` })
-  ],
-  pintasan: [
-    ({ a, b }) => ({ q: `Sebuah garis lurus mempunyai pintasan-x ${fmt(a)} dan pintasan-y ${fmt(b)}. Hitung kecerunan garis lurus itu.` }),
-    ({ L, a, b }) => ({ q: `Garis lurus ${L} memotong paksi-x pada ${P(a, 0)} dan memotong paksi-y pada ${P(0, b)}. Cari kecerunan ${L}.` }),
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah garis lurus. Dengan menggunakan pintasan-x dan pintasan-y, hitung kecerunannya.' }),
-    ({ a, b, ans }) => { const N = vnama(); return Object.assign({ q: `Sebuah garis lurus mempunyai pintasan-x ${fmt(a)} dan pintasan-y ${fmt(b)}. ${N} berkata kecerunannya ialah ${gdFr(b, a)}. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa tanda negatif dalam rumus m = −(pintasan-y)/(pintasan-x).`)); },
-    ({ a, b }) => ({ q: `Lengkapkan: m = −(pintasan-y) / (pintasan-x) = ${gdNeg(b)} / ${par(a)} = ___` })
-  ],
-  curam: [
-    ({ n, ms }) => ({ q: `Kecerunan garis lurus ${gdDan(n)} masing-masing ialah ${gdDan(ms)}. Garis lurus manakah paling curam?` }),
-    ({ n, ms, S }) => ({ q: `Tiga batang jalan lurus, ${gdDan(n)}, masing-masing mempunyai kecerunan ${gdDan(ms)}. Jalan manakah paling curam?`, ans: `Jalan ${S}` }),
-    ({ n, ms, S, claim, big }) => { const N = vnama(); return Object.assign({ q: `Garis lurus ${gdDan(n)} masing-masing mempunyai kecerunan ${gdDan(ms)}. ${N} berkata garis ${claim} paling curam${big ? ' kerana nilai kecerunannya paling besar' : ''}. Adakah ${N} betul?` }, salah(N, `Garis ${S}`, 'Tanda positif atau negatif hanya menunjukkan arah; kecuraman bergantung pada nilai kecerunan tanpa tanda.')); },
-    ({ n, ms, order }) => ({ q: `Susun garis lurus ${gdDan(n.map((x, i) => `${x} (m = ${ms[i]})`))} mengikut tertib kecuraman, bermula dengan yang paling curam.`, ans: order.join(', ') })
-  ],
-  cariPinY: [
-    ({ m, a }) => ({ q: `Sebuah garis lurus mempunyai kecerunan ${m} dan pintasan-x ${fmt(a)}. Cari pintasan-y garis lurus itu.` }),
-    ({ L, m, a, b }) => ({ q: `Garis lurus ${L} berkecerunan ${m} memotong paksi-x pada titik ${P(a, 0)}. Nyatakan koordinat titik ${L} memotong paksi-y.`, ans: P(0, b) }),
-    ({ m, a }) => ({ q: `Lengkapkan: ${m} = −(pintasan-y) / ${par(a)}, maka pintasan-y = ___` }),
-    ({ m, a, b, ans }) => { const N = vnama(); return Object.assign({ q: `Kecerunan sebuah garis lurus ialah ${m} dan pintasan-x ialah ${fmt(a)}. ${N} mendapati pintasan-y ialah ${fmt(-b)}. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa tanda negatif dalam rumus m = −(pintasan-y)/(pintasan-x).`)); }
-  ],
-  cariPinX: [
-    ({ m, b }) => ({ q: `Sebuah garis lurus mempunyai kecerunan ${m} dan pintasan-y ${fmt(b)}. Cari pintasan-x garis lurus itu.` }),
-    ({ L, m, a, b }) => ({ q: `Garis lurus ${L} berkecerunan ${m} memotong paksi-y pada titik ${P(0, b)}. Nyatakan koordinat titik ${L} memotong paksi-x.`, ans: P(a, 0) }),
-    ({ m, b }) => ({ q: `Lengkapkan: ${m} = −(${fmt(b)}) / (pintasan-x), maka pintasan-x = ___` }),
-    ({ m, b }) => ({ q: `Sebatang paip lurus dilukis pada satah Cartes dengan kecerunan ${m}. Paip itu memotong paksi-y pada ${fmt(b)}. Pada nilai x berapakah paip itu memotong paksi-x?` })
-  ],
-  pinRajah: [
-    ({ L }) => ({ q: `Rajah di bawah menunjukkan garis lurus ${L}. Nyatakan pintasan-x dan pintasan-y, kemudian hitung kecerunan ${L}.` }),
-    ({ m }) => ({ q: 'Berdasarkan rajah di bawah, cari kecerunan garis lurus itu dengan menggunakan pintasannya.', ans: `m = ${m}` }),
-    ({ m }) => ({ q: 'Garis lurus dalam rajah di bawah memotong paksi-x dan paksi-y. Tentukan kecerunannya dan nyatakan sama ada garis itu naik atau turun dari kiri ke kanan.', ans: `m = ${m}; garis ${m[0] === '−' ? 'turun' : 'naik'} dari kiri ke kanan` })
-  ],
-  k113: [
-    ({ tk }) => ({ q: `Graf garis lurus bagi isi padu air, V liter, dalam sebuah tangki melawan masa, t minit, memotong paksi-V pada ${tk.V0} dan paksi-t pada ${tk.T}. (a) Hitung kecerunan graf itu. (b) Tafsirkan maksud kecerunan tersebut.`, ans: `(a) −${tk.rate} (b) Isi padu air dalam tangki berkurang ${tk.rate} liter setiap minit`, work: ['m = −(pintasan-y) / (pintasan-x)', `= −${tk.V0} / ${tk.T} = −${tk.rate}`, `Kecerunan negatif bermaksud isi padu air semakin berkurang, iaitu ${tk.rate} liter bagi setiap minit.`] }),
-    ({ tp }) => ({ q: `Garis lurus ${tp.L} melalui titik ${P(tp.x1, tp.y1)} dan mempunyai pintasan-y ${fmt(tp.c)}. Cari (a) kecerunan ${tp.L}, (b) pintasan-x ${tp.L}.`, ans: `(a) ${tp.m} (b) ${fmt(tp.a)}`, work: [`Pintasan-y ${fmt(tp.c)} bermaksud garis melalui ${P(0, tp.c)}.`, `(a) m = (${fmt(tp.y1)} − ${par(tp.c)}) / (${fmt(tp.x1)} − 0) = ${tp.m}`, `(b) pintasan-x = −(pintasan-y) ÷ m = −(${fmt(tp.c)}) ÷ ${gdPm(tp.m)} = ${fmt(tp.a)}`] }),
-    ({ kk }) => ({ q: `Pintasan-y sebuah garis lurus ialah ${kk.K} kali pintasan-x, dan kedua-dua pintasan itu positif. Garis lurus itu melalui titik ${P(kk.x1, kk.y1)}. Cari (a) kecerunan garis lurus itu, (b) pintasan-x dan pintasan-y.`, ans: `(a) −${kk.K} (b) pintasan-x = ${kk.h}, pintasan-y = ${kk.K * kk.h}`, work: [`Katakan pintasan-x = h, maka pintasan-y = ${kk.K}h.`, `(a) m = −(${kk.K}h) / h = −${kk.K}`, `(b) Guna titik (h, 0) dan ${P(kk.x1, kk.y1)}: (${fmt(kk.y1)} − 0) / (${fmt(kk.x1)} − h) = −${kk.K}`, `${fmt(kk.y1)} = −${kk.K}(${fmt(kk.x1)} − h), maka h = ${kk.h}`, `Pintasan-x = ${kk.h}, pintasan-y = ${kk.K} × ${kk.h} = ${kk.K * kk.h}`] }),
-    ({ dg }) => ({ q: `Garis lurus AB melalui A${P(dg.a[0], dg.a[1])} dan B${P(dg.b[0], dg.b[1])}, manakala garis lurus CD melalui C${P(dg.c[0], dg.c[1])} dan D${P(dg.d[0], dg.d[1])}. (a) Nyatakan jenis kecerunan setiap garis. (b) Garis manakah lebih curam?`, ans: `(a) AB: ${dg.t1} (m = ${dg.m1}); CD: ${dg.t2} (m = ${dg.m2}) (b) ${dg.S}`, work: [`m<sub>AB</sub> = (${fmt(dg.b[1])} − ${par(dg.a[1])}) / (${fmt(dg.b[0])} − ${par(dg.a[0])}) = ${dg.m1}, iaitu ${dg.t1.toLowerCase()}.`, `m<sub>CD</sub> = (${fmt(dg.d[1])} − ${par(dg.c[1])}) / (${fmt(dg.d[0])} − ${par(dg.c[0])}) = ${dg.m2}, iaitu ${dg.t2.toLowerCase()}.`, `Bandingkan tanpa tanda: ${dg.u1} dan ${dg.u2}. Maka ${dg.S} lebih curam.`] })
-  ]
-};
-
-/* =================== pembina soalan (r = gdRG atau gdRW) =================== */
+/* =================== QV =================== */
+const GD1 = d => ({ q: d.q });
+const QV = { jarak: [GD1], rumus: [GD1], garis: [GD1], cerita: [GD1] };
+const gdQ = (key, q, ans, work, fig, figAns, kind) => GEN_LQ(key, { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, kind ? { kind } : {}));
+const gdCerita = (A, r, i) => { const o = A[i == null ? r.i(0, A.length - 1) : i % A.length](r); return gdQ('cerita', o.q, o.ans, o.work, o.fig, o.figAns, o.kind); };
 const GD = {};
-/* ---------- 10.1.1 ---------- */
-GD.kenalJarak = (r, k) => {
-  const L = r.p(GDHUR3), up = r.f() < .5, [lB, lR, lT] = L;
-  const what = (k == null ? r.f() < .5 : k % 2 === 0) ? 'mencancang' : 'mengufuk', otherWhat = what === 'mencancang' ? 'mengufuk' : 'mencancang';
-  const srt = (a, b) => [a, b].sort().join(''), vert = srt(lR, lT), hor = srt(lB, lR), slope = srt(lB, lT);
-  const ans = what === 'mencancang' ? vert : hor, other = what === 'mencancang' ? hor : vert;
-  const work = ['Jarak mencancang ialah jarak tegak (atas–bawah).', 'Jarak mengufuk ialah jarak melintang (kiri–kanan).', `Maka jarak ${what} bagi cerun ${slope} ialah ${ans}.`];
-  return GEN_LQ('kenalJarak', { what, otherWhat, ans, other, slope, tri: L.join(''), work }, { fig: gdTriFig({ v: r.i(3, 7), h: r.i(5, 9), up, L, plain: true }) });
+const gdDua = (v, h, u = '') => `Jarak mencancang = ${gdN(v)}${u}<br>Jarak mengufuk = ${gdN(h)}${u}`;
+
+/* =================== 10.1.1 · mudah =================== */
+const GDJT = [['sebuah eskalator', [[4, 6], [5, 8], [6, 9]]], ['sebuah papan gelongsor', [[2, 3], [3, 4], [2, 5]]], ['seutas wayar yang menyokong sebatang tiang', [[12, 5], [9, 4], [10, 3]]], ['sebuah tanjakan untuk pengguna kerusi roda', [[1, 12], [1, 14], [1, 13]]], ['sebuah tangga yang bersandar pada dinding', [[4, 2], [5, 2], [6, 3]]]];
+GD.jarakTri = r => { const [n, S] = r.p(GDJT), [v, h] = r.p(S), up = r.i(0, 1) === 1; return gdQ('jarak', `Gambar rajah menunjukkan ${n}.<br>Nyatakan jarak mencancang dan jarak mengufuk di antara titik <i>P</i> dengan titik <i>Q</i>.`, gdDua(v, h, ' m'), ['Jarak mencancang diukur secara tegak.', 'Jarak mengufuk diukur secara mendatar.'], gdTri({ v, h, up, L: ['Q', '', 'P'], vl: `${v} m`, hl: `${h} m` })); };
+GD.jarakSatah = r => {
+  let S; const ok = S => { for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const [a, b] = S[i], [c, d] = S[j], o = (p, q, t) => Math.sign((q[0] - p[0]) * (t[1] - p[1]) - (q[1] - p[1]) * (t[0] - p[0])); if (o(a, b, c) !== o(a, b, d) && o(c, d, a) !== o(c, d, b)) return false; for (const p of S[i]) for (const q of S[j]) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.6) return false; } return true; };
+  do S = [[-5, -2], [1, 3], [4, 6]].map(([lo, hi]) => { let a, b; do { a = [r.i(lo, hi), r.i(-4, 5)]; b = [r.i(lo, hi), r.i(-4, 5)]; } while (a[0] >= b[0] || !a[1] || !b[1] || Math.abs(a[1] - b[1]) < 2); return [a, b]; }); while (!ok(S));
+  const n = [['A', 'B'], ['C', 'D'], ['P', 'Q']], c = ['am', 'tr', 'pk'], D = S.map(([a, b]) => [Math.abs(b[1] - a[1]), b[0] - a[0]]);
+  return gdQ('jarak', 'Tentukan jarak mencancang dan jarak mengufuk bagi garis lurus <i>AB</i>, <i>CD</i> dan <i>PQ</i> pada satah Cartes.', D.map(([v, h], i) => `<i>${n[i].join('')}</i>: jarak mencancang = ${v} unit, jarak mengufuk = ${h} unit`).join('<br>'), ['Kira bilangan petak secara tegak untuk jarak mencancang.', 'Kira bilangan petak secara mendatar untuk jarak mengufuk.'], ...[0, 1].map(k => gdG({ x0: -6, x1: 7, y0: -5, y1: 6, seg: S.map(([a, b], i) => ({ a, b, c: c[i], l: n[i] })), kaki: k ? S.map(([a, b]) => ({ a, b })) : [] })));
 };
-GD.kecJarak = r => {
-  let v, h; do { v = r.i(1, 12); h = r.i(2, 15); } while (v === h || (gdGcd(v, h) === 1 && r.f() < .4));
-  const ans = gdFr(v, h);
-  return GEN_LQ('kecJarak', { v, h, ans, work: ['Kecerunan = jarak mencancang ÷ jarak mengufuk', `= ${v} ÷ ${h}`, `= ${ans}`] }, { fig: gdTriFig({ v, h, vl: `${v} m`, hl: `${h} m` }) });
-};
-GD.kecRajah = r => {
-  const [a, b, c] = r.p(GDTRI), sw = r.f() < .5, v = sw ? a : b, h = sw ? b : a, L = r.p(GDHUR3), slope = L[0] + L[2], ans = gdFr(v, h);
-  return GEN_LQ('kecRajah', { v, h, c, slope, ans, work: [`Jarak mencancang = ${L[1]}${L[2]} = ${v} m, jarak mengufuk = ${L[0]}${L[1]} = ${h} m.`, `Panjang cerun ${slope} = ${c} m tidak digunakan.`, `Kecerunan = ${v} ÷ ${h} = ${ans}`] }, { fig: gdTriFig({ v, h, vl: `${v} m`, hl: `${h} m`, sl: `${c} m`, L }) });
-};
-GD.cariJarak = (r, find) => {
-  find = find || (r.f() < .5 ? 'v' : 'h');
-  let p, q, k; do { [p, q] = r.p(GDFR); k = r.i(1, 6); } while (p * k > 30 || q * k > 30 || (p * k === 1 && q * k === 1));
-  const v = p * k, h = q * k, m = gdFr(p, q);
-  if (find === 'v') return GEN_LQ('cariV', { m, v, h, p, q, ans: `${v} m`, work: ['Kecerunan = jarak mencancang ÷ jarak mengufuk', `${m} = jarak mencancang ÷ ${h}`, `Jarak mencancang = ${m} × ${h} = ${v} m`] }, { fig: gdTriFig({ v, h, vl: '?', hl: `${h} m`, sl: `m = ${m}` }) });
-  return GEN_LQ('cariH', { m, v, h, p, q, ans: `${h} m`, work: ['Kecerunan = jarak mencancang ÷ jarak mengufuk', `${m} = ${v} ÷ jarak mengufuk`, `Jarak mengufuk = ${v} ÷ ${m} = ${h} m`] }, { fig: gdTriFig({ v, h, vl: `${v} m`, hl: '?', sl: `m = ${m}` }) });
-};
-GD.banding = r => {
-  let v1, h1, v2, h2; do { v1 = r.i(2, 12); h1 = r.i(2, 15); v2 = r.i(2, 12); h2 = r.i(2, 15); } while (v1 * h2 === v2 * h1 || v1 === h1 || v2 === h2 || (v1 === v2 && h1 === h2));
-  const [X, Y] = r.p(GDHUR2), m1 = gdFr(v1, h1), m2 = gdFr(v2, h2), first = v1 * h2 > v2 * h1;
-  const S = first ? X : Y, W = first ? Y : X, mS = first ? m1 : m2, mW = first ? m2 : m1;
-  return GEN_LQ('banding', { X, Y, v1, h1, v2, h2, S, W, mS, mW, work: [`Kecerunan ${X} = ${v1} ÷ ${h1} = ${m1}`, `Kecerunan ${Y} = ${v2} ÷ ${h2} = ${m2}`, `Samakan penyebut: ${m1} = ${v1 * h2}/${h1 * h2} dan ${m2} = ${v2 * h1}/${h1 * h2}`, `${mS} > ${mW}, maka ${S} lebih curam.`] });
-};
-GD.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-GD.k111 = r => {
-  const [x, y, tc] = r.p(GDTRI.slice(0, 3)), ta = Math.max(x, y), tb = Math.min(x, y);
-  const vc = r.p([20, 25, 30, 40, 50, 60, 75, 80]), hm = r.p([2, 3, 4, 5, 6, 8, 10]);
-  const [p, q] = r.p([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [1, 3]]), K = r.i(3, 6), k1 = r.i(1, K - 1), sc = r.p([2, 3, 4, 5]);
-  const H = p * K * sc, Dt = q * K * sc, xx = q * k1 * sc, hk = p * k1 * sc, rem = Dt - xx;
-  let W, Tb; do { W = r.p([6, 8, 10, 12, 14, 16]); Tb = r.i(2, 6); } while (Tb * 2 === W);
-  const vr = r.p([30, 45, 50, 60, 75, 90, 100]);
-  return GEN_LQ('k111', { ta, tb, tc, vc, hm, bm: gdFr(p, q), H, x: xx, hk, Dt, rem, W, Tb, vr });
+const gdDuaTitik = (r, lo, hi, c) => { let a, b; do { a = [r.i(lo, hi), r.i(lo, hi)]; b = [r.i(lo, hi), r.i(lo, hi)]; } while (a[0] === b[0] || a[1] === b[1] || (c && !c(a, b))); return [a, b]; };
+GD.jarakTitik = r => { const [a, b] = gdDuaTitik(r, 0, 9), [c, d] = gdDuaTitik(r, -6, 7, (p, q) => Math.min(...p, ...q) < 0), J = (p, q) => [Math.abs(q[1] - p[1]), Math.abs(q[0] - p[0])], w = (p, q) => `Jarak mencancang = ${Math.max(p[1], q[1])} − ${gdK(Math.min(p[1], q[1]))} = ${J(p, q)[0]} unit, jarak mengufuk = ${gdN(Math.max(p[0], q[0]))} − ${gdK(Math.min(p[0], q[0]))} = ${J(p, q)[1]} unit`.replace(/= -/g, '= −'); return gdQ('jarak', gdJ('Nyatakan jarak mencancang dan jarak mengufuk bagi setiap pasangan titik yang berikut.', `${gdP(...a)} dan ${gdP(...b)}`, `${gdP(...c)} dan ${gdP(...d)}`), gdA(...[[a, b], [c, d]].map(p => { const [v, h] = J(...p); return `Jarak mencancang = ${v} unit, jarak mengufuk = ${h} unit`; })), ['Jarak mencancang ialah beza koordinat-<i>y</i>. Jarak mengufuk ialah beza koordinat-<i>x</i>.', `(a) ${w(a, b)}`, `(b) ${w(c, d).replace(/= -/g, '= −').replace(/ -(\d)/g, ' −$1')}`]); };
+GD.kecTri = r => { const u = r.p(['cm', 'm', 'unit']), [v, h] = r.p(u === 'cm' ? [[100, 40], [12, 4], [60, 80], [45, 30], [15, 25], [90, 20], [24, 36]] : u === 'm' ? [[5, 4], [3, 9], [6, 8], [10, 4], [9, 6], [2, 7], [12, 3]] : [[3, 7], [4, 6], [5, 2], [8, 5], [6, 3], [2, 9], [7, 4]]); return gdQ('jarak', 'Hitung kecerunan garis lurus <i>PQ</i> dalam gambar rajah.', `Kecerunan <i>PQ</i> = ${gdF(v, h)}`, [`Jarak mencancang = ${v} ${u}, jarak mengufuk = ${h} ${u}`, gdWJ(v, h)], gdTri({ v, h, L: ['P', '', 'Q'], vl: `${v} ${u}`, hl: `${h} ${u}` })); };
+const GDKA = [
+  r => { const [v, h] = r.p([[2, 8], [3, 12], [2, 10], [4, 18]]); return [`Sebatang jalan naik setinggi ${v} m bagi jarak mengufuk ${h} m. Hitung kecerunan jalan itu.`, v, h]; },
+  r => { const [v, h] = r.p([[3, 5], [2, 4], [4, 6], [3, 6]]); return [`Sebuah papan gelongsor mempunyai ketinggian ${v} m. Jarak mengufuk dari kaki tangga ke hujung papan gelongsor itu ialah ${h} m. Hitung kecerunan papan gelongsor itu.`, v, h]; },
+  r => { const [v, h] = r.p([[6, 2], [5, 2], [4, 1], [9, 4]]); return [`Sebuah tangga bersandar pada dinding. Hujung atas tangga itu berada ${v} m dari lantai dan kakinya berada ${h} m dari dinding. Hitung kecerunan tangga itu.`, v, h]; },
+  r => { const [v, h] = r.p([[30, 360], [20, 280], [25, 300], [40, 600]]); return [`Sebuah tanjakan dibina di hadapan sebuah klinik. Tinggi tanjakan itu ialah ${v} cm dan jarak mengufuknya ialah ${h} cm. Hitung kecerunan tanjakan itu.`, v, h]; },
+  r => { const [v, h] = r.p([[90, 150], [120, 200], [80, 240], [60, 210]]); return [`Seorang pendaki bergerak dari kaki bukit ke puncak bukit. Tinggi bukit itu ialah ${v} m dan jarak mengufuk yang dilaluinya ialah ${h} m. Hitung kecerunan bukit itu.`, v, h]; }];
+GD.kecAyat = (r, i) => { const [q, v, h] = GDKA[i == null ? r.i(0, 4) : i % 5](r); return gdQ('jarak', q, gdF(v, h), [`Jarak mencancang = ${v} ${v > 12 && h > 250 ? 'cm' : 'm'}, jarak mengufuk = ${h} ${v > 12 && h > 250 ? 'cm' : 'm'}`, gdWJ(v, h)]); };
+GD.curam2 = (r, i) => {
+  const [a, b] = r.p([[[3, 4], [2, 5]], [[1, 2], [3, 4]], [[2, 3], [4, 3]], [[5, 4], [3, 5]], [[1, 4], [2, 3]], [[3, 2], [5, 2]], [[2, 1], [5, 4]]]), sd = i == null ? r.i(0, 1) : i % 2;
+  if (sd) { const [s, t] = r.p([[25, 40], [35, 20], [30, 50], [45, 28], [38, 60]]), tn = x => Math.tan(x * Math.PI / 180), f = (x, L, ox) => { const w = 105, h = Math.min(w * tn(x), 145), ww = h / tn(x); return gdL([ox, 190], [ox + ww, 190], 'mu', 2.5) + gdL([ox + ww, 190], [ox + ww, 190 - h], 'mu', 2.5) + gdL([ox, 190], [ox + ww, 190 - h], 'am', 4) + gdT(ox - 6, 204, gdV(L[0])) + gdT(ox + ww + 4, 190 - h - 14, gdV(L[1])) + gdT(ox + 42, 180, x + '°', 'tr', 14); }; return gdQ('jarak', gdJ('Gambar rajah menunjukkan garis lurus <i>KL</i> dan garis lurus <i>MN</i>.', 'Garis lurus yang manakah lebih curam? Berikan sebab untuk jawapan anda.', 'Garis lurus yang manakah mempunyai nilai kecerunan yang lebih besar?'), gdA(`${s > t ? '<i>KL</i>' : '<i>MN</i>'}, kerana sudut yang dibentuk dengan garis mengufuk lebih besar.`, s > t ? '<i>KL</i>' : '<i>MN</i>'), [`${Math.max(s, t)}° > ${Math.min(s, t)}°`, 'Semakin besar sudut, semakin curam garis lurus itu dan semakin besar nilai kecerunannya.'], gdSvg(f(s, 'KL', 30) + f(t, 'MN', 190), 'Dua garis lurus', '0 0 320 222')); }
+  const T = Math.max(a[0] / a[1], b[0] / b[1]) > 1 ? 'tangga' : 'bukit', A = `<i>P</i>`, B = '<i>Q</i>', g = a[0] / a[1] > b[0] / b[1], d = a[1] * b[1] / gdGcd(a[1], b[1]); return gdQ('jarak', `Kecerunan ${T} ${A} ialah ${gdF(...a)} dan kecerunan ${T} ${B} ialah ${gdF(...b)}.<br>${wcap(T)} yang manakah lebih curam? Berikan sebab untuk jawapan anda.`, `${wcap(T)} ${g ? A : B}, kerana nilai kecerunannya lebih besar.`, [`${gdF(...a)}${a[1] === d ? '' : ` = ${fr(a[0] * d / a[1], d)}`} dan ${gdF(...b)}${b[1] === d ? '' : ` = ${fr(b[0] * d / b[1], d)}`}`, `Semakin besar nilai kecerunan, semakin curam ${T} itu.`]);
 };
 
-/* ---------- 10.1.2 ---------- */
-GD.duaTitik = (r, neg) => {
-  let x1, y1, x2, y2;
-  do {
-    if (neg) { x1 = r.i(-6, 6); y1 = r.i(-6, 6); x2 = r.i(-6, 6); y2 = r.i(-6, 6); }
-    else { x1 = r.i(0, 9); y1 = r.i(0, 9); x2 = r.i(0, 9); y2 = r.i(0, 9); }
-  } while (x1 === x2 || y1 === y2 || (neg && Math.min(x1, y1, x2, y2) >= 0) || Math.abs(x2 - x1) > 9);
-  const [A, B] = r.p(GDHUR2), ans = gdFr(y2 - y1, x2 - x1);
-  return GEN_LQ('duaTitik', { A, B, x1, y1, x2, y2, ans, work: gdW2(x1, y1, x2, y2) }, { fig: gdTwoPt(A, B, x1, y1, x2, y2, true) });
+/* =================== 10.1.1 · sederhana =================== */
+GD.tangga = r => {
+  const [n, w, t] = r.p([[4, 25, 15], [5, 30, 18], [6, 28, 14], [5, 24, 16], [4, 30, 20], [6, 25, 20]]), k = 34 * w / 30, tt = 34 * t / 30, u = Math.min(220 / (n * k), 150 / (n * tt)), a = k * u, b = tt * u, x0 = 50, y0 = 190; let d = `M${x0} ${y0}`; for (let i = 0; i < n; i++) d += `v${(-b).toFixed(2)}h${a.toFixed(2)}`; d += `V${y0}Z`;
+  const tn = [x0 + n * a, y0 - n * b], fig = gdSvg(`<path d="${d}" style="fill:var(--am);fill-opacity:.16;stroke:var(--am)" stroke-width="3" stroke-linejoin="round"/>` + gdT(x0 - 14, y0, gdV('P'), 'tx', 19) + gdT(tn[0] + 14, tn[1] - 6, gdV('Q'), 'tx', 19) + gdT(tn[0] - a / 2, tn[1] - 13, `${w} cm`, 'pk', 13) + gdT(x0 - 6, y0 - b / 2 - (b < 24 ? 6 : 0), `${t} cm`, 'tr', 13, 'end'), 'Anak tangga', '0 0 320 214');
+  return gdQ('jarak', gdJ(`Gambar rajah menunjukkan ${n} anak tangga yang sama saiz. Lebar setiap anak tangga ialah ${w} cm dan tingginya ialah ${t} cm.`, 'Hitung jarak mencancang dan jarak mengufuk, dalam m, di antara titik <i>P</i> dengan titik <i>Q</i>.', 'Hitung kecerunan garis lurus <i>PQ</i>.'), gdA(`Jarak mencancang = ${gdN(n * t / 100)} m, jarak mengufuk = ${gdN(n * w / 100)} m`, gdF(t, w)), [`Jarak mencancang = ${n} × ${t} cm = ${n * t} cm = ${gdN(n * t / 100)} m`, `Jarak mengufuk = ${n} × ${w} cm = ${n * w} cm = ${gdN(n * w / 100)} m`, gdWJ(n * t, n * w)], fig);
 };
-GD.bacaRajah = r => {
-  let x1, y1, x2, y2; do { x1 = r.i(-5, 5); y1 = r.i(-5, 5); x2 = r.i(-5, 5); y2 = r.i(-5, 5); } while (x1 === x2 || y1 === y2 || Math.abs(x2 - x1) < 2);
-  const [A, B] = r.p(GDHUR2), m = gdFr(y2 - y1, x2 - x1);
-  return GEN_LQ('bacaRajah', { A, B, x1, y1, x2, y2, m, ans: m, work: [`Dari rajah: ${A}${P(x1, y1)} dan ${B}${P(x2, y2)}.`].concat(gdW2(x1, y1, x2, y2)) }, { fig: gdTwoPt(A, B, x1, y1, x2, y2, false), figAns: gdTwoPt(A, B, x1, y1, x2, y2, true, true) });
+const GDSG = [
+  r => { const [p, q, h] = r.p([[2, 3, 9], [3, 5, 10], [1, 2, 8], [3, 4, 12]]); return [`Kecerunan sebuah papan gelongsor ialah ${fr(p, q)}. Jarak mengufuknya ialah ${h} m. Hitung tinggi papan gelongsor itu.`, p, q, null, h]; },
+  r => { const [p, q, v] = r.p([[1, 12, 50], [1, 15, 40], [1, 14, 30], [2, 25, 60]]); return [`Sebuah tanjakan perlu dibina dengan kecerunan ${fr(p, q)}. Tinggi tanjakan itu ialah ${v} cm. Hitung jarak mengufuk, dalam cm, tanjakan itu.`, p, q, v, null, 'cm']; },
+  r => { const [p, q, v] = r.p([[3, 1, 12], [4, 1, 6], [5, 2, 10], [7, 2, 7]]); return [`Seutas wayar diikat dari puncak sebatang tiang ke tanah. Tinggi tiang itu ialah ${v} m dan kecerunan wayar itu ialah ${gdF(p, q)}. Hitung jarak, dalam m, dari kaki tiang ke hujung wayar di tanah.`, p, q, v, null]; },
+  r => { const [p, q, h] = r.p([[1, 5, 250], [3, 20, 400], [1, 8, 320], [2, 25, 500]]); return [`Sebatang jalan di Cameron Highlands mempunyai kecerunan ${fr(p, q)}. Berapakah kenaikan tinggi, dalam m, bagi jarak mengufuk ${h} m?`, p, q, null, h]; }];
+GD.songsang = (r, i) => { const [q, p, d, v, h, u = 'm'] = GDSG[i == null ? r.i(0, 3) : i % 4](r); return v == null ? gdQ('jarak', q, `${h * p / d} ${u}`, [`Kecerunan = ${GDJM}`, `${gdF(p, d)} = ${fr('tinggi', h)}`, `Tinggi = ${gdF(p, d)} × ${h} = ${h * p / d} ${u}`]) : gdQ('jarak', q, `${v * d / p} ${u}`, [`Kecerunan = ${GDJM}`, `${gdF(p, d)} = ${fr(v, 'jarak mengufuk')}`, `Jarak mengufuk = ${v} ÷ ${gdF(p, d)} = ${v * d / p} ${u}`]); };
+GD.susun = r => {
+  const S = r.p([[[2, 8], [3, 4], [5, 10], [6, 6]], [[3, 9], [4, 6], [6, 5], [2, 10]], [[1, 5], [6, 8], [9, 6], [3, 6]], [[4, 10], [8, 6], [5, 5], [2, 12]], [[7, 14], [9, 12], [2, 3], [10, 8]]]), K = gdShuf(r, S), n = ['P', 'Q', 'R', 'S'], o = [0, 1, 2, 3].sort((a, b) => K[a][0] / K[a][1] - K[b][0] / K[b][1]);
+  return gdQ('jarak', gdJ('Jadual menunjukkan ukuran empat buah cerun.', 'Hitung kecerunan setiap cerun.', 'Susun cerun itu daripada yang paling landai kepada yang paling curam.'), gdA(K.map((k, i) => `<i>${n[i]}</i>: ${gdF(...k)}`).join(', &nbsp;'), o.map(i => `<i>${n[i]}</i>`).join(', ')), [...K.map((k, i) => `Kecerunan <i>${n[i]}</i> = ${fr(k[0], k[1])}${gdSama(...k) ? '' : ` = ${gdF(...k)}`}`), 'Semakin besar nilai kecerunan, semakin curam cerun itu.'], `<table class="jd"><thead><tr><th>Cerun</th><th>Jarak mencancang (m)</th><th>Jarak mengufuk (m)</th></tr></thead><tbody>${K.map((k, i) => `<tr><td><i>${n[i]}</i></td><td>${k[0]}</td><td>${k[1]}</td></tr>`).join('')}</tbody></table>`);
 };
-// m = sp/q, dx = q·t, dy = sp·t
-function gdKoordData(r) {
-  let p, q, sg, t, x1, y1;
-  do { [p, q] = r.p(GDFR); sg = r.f() < .5 ? 1 : -1; t = r.n(-2, 2); x1 = r.i(-4, 4); y1 = r.i(-4, 4); } while (Math.abs(q * t) > 8 || Math.abs(p * t) > 10 || !x1 || !y1);
-  return { p, q, sg, x1, y1, x2: x1 + q * t, y2: y1 + sg * p * t, m: gdFr(sg * p, q) };
-}
-GD.koord = (r, kind) => {
-  kind = kind || (r.f() < .5 ? 'y' : 'x');
-  const d = gdKoordData(r), [A, B] = r.p(GDHUR2), { x1, y1, x2, y2, m } = d, dx = x2 - x1, dy = y2 - y1;
-  if (kind === 'y') return GEN_LQ('koordY', { A, B, x1, y1, x2, m, ans: `k = ${fmt(y2)}`, work: [`(k − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${m}`, `(k − ${par(y1)}) / ${par(dx)} = ${m}`, `k − ${par(y1)} = ${gdPm(m)} × ${par(dx)} = ${fmt(dy)}`, `k = ${fmt(dy)} + ${par(y1)} = ${fmt(y2)}`] });
-  return GEN_LQ('koordX', { A, B, x1, y1, y2, m, ans: `h = ${fmt(x2)}`, work: [`(${fmt(y2)} − ${par(y1)}) / (h − ${par(x1)}) = ${m}`, `${fmt(dy)} / (h − ${par(x1)}) = ${m}`, `h − ${par(x1)} = ${fmt(dy)} ÷ ${gdPm(m)} = ${fmt(dx)}`, `h = ${fmt(dx)} + ${par(x1)} = ${fmt(x2)}`] });
+GD.silapJ = (r, i) => {
+  const t = i == null ? r.i(0, 2) : i % 3, N = r.p(GDNAMA);
+  if (t === 1) { const [v, h, s] = r.p([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [9, 12, 15]]); return gdQ('jarak', `${N} mengira kecerunan cerun dalam gambar rajah sebagai ${fr(v, s)}. Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. ${N} menggunakan panjang permukaan cerun, bukan jarak mengufuk. Kecerunan = ${gdF(v, h)}`, [`Jarak mencancang = ${v} m, jarak mengufuk = ${h} m`, gdWJ(v, h)], gdTri({ v, h, vl: `${v} m`, hl: `${h} m`, sl: `${s} m` })); }
+  if (t === 2) { const [v, a, b] = r.p([[3, 5, 8], [4, 6, 9], [2, 7, 5], [5, 8, 12]]), c = a < b ? 'A' : 'B'; return gdQ('jarak', `Cerun <i>A</i> dan cerun <i>B</i> masing-masing setinggi ${v} m. Jarak mengufuk cerun <i>A</i> ialah ${a} m dan jarak mengufuk cerun <i>B</i> ialah ${b} m.<br>${N} mengatakan kedua-dua cerun itu sama curam kerana tingginya sama. Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Kecerunan <i>A</i> ialah ${gdF(v, a)} dan kecerunan <i>B</i> ialah ${gdF(v, b)}. Cerun <i>${c}</i> lebih curam.`, ['Kecuraman bergantung pada nisbah jarak mencancang kepada jarak mengufuk.', `Kecerunan <i>A</i> = ${gdF(v, a)}, kecerunan <i>B</i> = ${gdF(v, b)}`, `${gdF(v, Math.min(a, b))} > ${gdF(v, Math.max(a, b))}`]); }
+  const [v, h] = r.p([[2, 6], [3, 8], [4, 10], [9, 3], [5, 7], [8, 12]]); return gdQ('jarak', `Jarak mencancang sebuah cerun ialah ${v} m dan jarak mengufuknya ialah ${h} m. ${N} mengira kecerunan cerun itu seperti berikut.<br>Kecerunan = ${fr(h, v)}${gdSama(h, v) ? '' : ` = ${gdF(h, v)}`}<br>Apakah kesilapan ${N}? Tulis jawapan yang betul.`, `${N} membahagikan jarak mengufuk dengan jarak mencancang. Kecerunan = ${gdF(v, h)}`, ['Kecerunan ialah nisbah jarak mencancang kepada jarak mengufuk.', gdWJ(v, h)]);
 };
-GD.k112 = r => {
-  // (1) tiga titik segaris
-  let s; do {
-    const [p, q] = r.p(GDFR.slice(0, 11)), sg = r.f() < .5 ? 1 : -1, t1 = r.n(-2, 2), t2 = r.n(-2, 2), x1 = r.i(-4, 4), y1 = r.i(-4, 4);
-    s = { m: gdFr(sg * p, q), x1, y1, x2: x1 + q * t1, y2: y1 + sg * p * t1 }; s.x3 = s.x2 + q * t2; s.k = s.y2 + sg * p * t2; s.ok = t1 + t2 !== 0 && Math.abs(s.x3) <= 12 && Math.abs(s.k) <= 15 && Math.abs(s.x2) <= 12 && Math.abs(s.y2) <= 15;
-  } while (!s.ok);
-  // (2) A(h, a), B(b, h)
-  let g; do { const m = r.p([1, 2, 3, 4, -2, -3, -4]), h = r.i(-4, 6), b = h + r.n(-4, 4); g = { m, h, b, a: h - m * (b - h) }; } while (Math.abs(g.a) > 20 || Math.abs(g.b) > 12);
-  // (3) adakah C pada garis AB?
-  let c; do {
-    const [p, q] = r.p(GDFR.slice(0, 11)), sg = r.f() < .5 ? 1 : -1, x1 = r.i(-3, 3), y1 = r.i(-3, 3), t1 = r.n(-2, 2), t2 = r.n(-3, 3), on = r.f() < .5;
-    c = { x1, y1, x2: x1 + q * t1, y2: y1 + sg * p * t1, x3: x1 + q * t2, y3: y1 + sg * p * t2 + (on ? 0 : r.p([-1, 1])), on, m: gdFr(sg * p, q) };
-    c.mAC = gdFr(c.y3 - c.y1, c.x3 - c.x1); c.ok = t1 !== t2 && Math.abs(c.x2) <= 12 && Math.abs(c.x3) <= 12 && Math.abs(c.y2) <= 15 && Math.abs(c.y3) <= 15;
-  } while (!c.ok);
-  // (4) kereta kabel
-  const [p, q] = r.p([[1, 2], [2, 5], [3, 5], [3, 4], [1, 3], [2, 3]]), u = r.p([100, 120, 200]), y0 = r.p([50, 80, 100, 120, 150]), sd = u / r.p([2, 4, 5]);
-  const kc = { m: gdFr(p, q), X: q * u, YT: y0 + p * u, y0, d: q * sd, rise: p * sd };
-  return GEN_LQ('k112', { s, g, c, kc });
+GD.kecSatah = r => {
+  const M = [[1, 2], [1, 3], [2, 3], [3, 4], [1, 1], [2, 1], [3, 1], [3, 2], [4, 3], [5, 2]]; let a, b; do { a = r.p(M); b = r.p(M); } while (a[0] * b[1] === b[0] * a[1]);
+  const k = a[1] < 3 && a[0] < 3 ? 2 : 1, l = b[1] < 3 && b[0] < 3 ? 2 : 1, A = [1, 1], B = [1 + k * a[1], 1 + k * a[0]], C = [7, 1], D = [7 + l * b[1], 1 + l * b[0]], g = a[0] / a[1] > b[0] / b[1] ? 'PQ' : 'BC';
+  return gdQ('jarak', gdJ('Gambar rajah menunjukkan garis lurus <i>PQ</i> dan <i>BC</i> pada satah Cartes.', 'Tentukan kecerunan <i>PQ</i> dan kecerunan <i>BC</i>.', 'Garis lurus yang manakah lebih curam?'), gdA(`Kecerunan <i>PQ</i> = ${gdF(...a)}, kecerunan <i>BC</i> = ${gdF(...b)}`, `<i>${g}</i>`), [`<i>PQ</i>: ${gdWJ(k * a[0], k * a[1])}`, `<i>BC</i>: ${gdWJ(l * b[0], l * b[1])}`, `Kecerunan <i>${g}</i> lebih besar, maka <i>${g}</i> lebih curam.`], ...[0, 1].map(z => gdG({ x0: 0, x1: 12, y0: 0, y1: 7, seg: [{ a: A, b: B, l: ['P', 'Q'] }, { a: C, b: D, c: 'tr', l: ['B', 'C'] }], kaki: z ? [{ a: A, b: B }, { a: C, b: D }] : [] })));
 };
+/* =================== 10.1.1 · sukar =================== */
+function gdBumbung(w, h) { const u = Math.min(230 / w, 110 / h), W = w * u, H = h * u, x = 165 - W / 2, y = 150; return gdSvg(`<rect x="${x + 14}" y="${y}" width="${W - 28}" height="62" style="fill:var(--tr);fill-opacity:.1;stroke:var(--mu)" stroke-width="2"/><polygon points="${x},${y} ${x + W},${y} ${x + W / 2},${y - H}" style="fill:var(--am);fill-opacity:.16;stroke:var(--am)" stroke-width="4" stroke-linejoin="round"/>` + gdL([x + W / 2, y], [x + W / 2, y - H], 'tr', 2.4, 1) + gdT(x + W / 2 + 8, y - H * .35, `${h} m`, 'tr', 16, 'start') + gdL([x, y + 76], [x + W, y + 76], 'pk', 2) + gdL([x, y + 70], [x, y + 82], 'pk', 2) + gdL([x + W, y + 70], [x + W, y + 82], 'pk', 2) + gdT(165, y + 94, `${w} m`, 'pk', 16) + gdT(x - 12, y - 4, gdV('P'), 'tx', 18) + gdT(x + W / 2, y - H - 14, gdV('Q'), 'tx', 18), 'Pandangan hadapan bumbung', '0 0 330 262'); }
+function gdBukit(a, b, c, d) { const u = Math.min(230 / (a + c), 150 / d), X = v => 40 + v * u, Y = v => 200 - v * u, S = [X(0), Y(0)], R = [X(a), Y(b)], H = [X(a + c), Y(d)]; return gdSvg(`<polygon points="${S} ${R} ${H} ${X(a + c)},${Y(0)}" style="fill:var(--gr);fill-opacity:.12"/>` + gdL(S, [X(a + c), Y(0)], 'mu', 2) + gdL(S, R, 'am', 4) + gdL(R, H, 'am', 4) + gdL(R, [X(a), Y(0)], 'tr', 2.2, 1) + gdL(H, [X(a + c), Y(0)], 'tr', 2.2, 1) + (c * u > 40 ? gdT(X(a) + 5, Y(b * .42), `${b} m`, 'tr', 14, 'start') : gdT(X(a) - 6, Y(b * .3), `${b} m`, 'tr', 14, 'end')) + gdT(X(a + c) + 7, Y(d / 2), `${d} m`, 'tr', 14, 'start') + gdT(X(a / 2), 216, `${a} m`, 'pk', 14) + gdT(X(a + c / 2), 216, `${c} m`, 'pk', 14) + gdT(S[0] - 6, S[1] - 14, 'Sungai', 'tx', 14) + gdT(R[0] - 8, R[1] - 12, 'Rumah', 'tx', 14, 'end') + gdT(H[0], H[1] - 14, 'Dusun', 'tx', 14), 'Keratan rentas bukit', '0 0 330 232'); }
+const GDK1 = [
+  r => { const [w, h, s, p] = r.p([[16, 6, 10, 12], [24, 5, 13, 15], [18, 12, 15, 10], [30, 8, 17, 20]]), a = w / 2; return { q: gdJ(`Gambar rajah menunjukkan pandangan hadapan bumbung sebuah dewan yang berbentuk segi tiga sama kaki. Lebar bumbung itu ialah ${w} m dan tingginya ialah ${h} m.`, 'Hitung kecerunan <i>PQ</i>.', 'Hitung panjang permukaan sendeng <i>PQ</i>.', `Panjang dewan itu ialah ${p} m. Hitung jumlah luas kedua-dua permukaan sendeng bumbung itu.`), ans: gdA(gdF(h, a), `${s} m`, `${2 * s * p} m²`), work: [`Jarak mengufuk = ${w} ÷ 2 = ${a} m`, gdWJ(h, a), `<i>PQ</i>² = ${a}² + ${h}² = ${s * s}, maka <i>PQ</i> = ${s} m`, `Jumlah luas = 2 × ${s} × ${p} = ${2 * s * p} m²`], fig: gdBumbung(w, h) }; },
+  r => { const [h, e] = r.p([[50, 540], [40, 500], [60, 650], [30, 400]]), m = 12 * h; return { q: gdJ(`Sebuah tanjakan untuk pengguna kerusi roda mesti mempunyai kecerunan yang tidak melebihi ${fr(1, 12)}. Tinggi pintu masuk sebuah perpustakaan ialah ${h} cm dari tanah.`, 'Hitung jarak mengufuk minimum, dalam m, bagi tanjakan di pintu masuk itu.', `Jarak mengufuk tanjakan yang sedia ada ialah ${gdN(e / 100)} m. Adakah tanjakan itu memenuhi syarat? Tunjukkan pengiraan anda.`), ans: gdA(`${gdN(m / 100)} m`, e >= m ? `Ya. Kecerunannya ${gdF(h, e)}, iaitu kurang daripada ${fr(1, 12)}.` : `Tidak. Kecerunannya ${gdF(h, e)}, iaitu lebih daripada ${fr(1, 12)}.`), work: [`${fr(h, 'jarak mengufuk')} = ${fr(1, 12)}`, `Jarak mengufuk = ${h} × 12 = ${m} cm = ${gdN(m / 100)} m`, `Tanjakan sedia ada: kecerunan = ${fr(h, e)} = ${gdF(h, e)}`, `${gdN(e / 100)} m ${e >= m ? 'lebih' : 'kurang'} daripada ${gdN(m / 100)} m.`] }; },
+  r => { const [a, b, c, d] = r.p([[40, 20, 10, 50], [60, 20, 15, 50], [50, 30, 20, 70], [45, 15, 20, 65]]); return { q: gdJ(`${r.p(['Pak Mat', 'Encik Jawa', 'Encik Samy'])} berjalan dari sungai ke rumahnya, kemudian ke dusun durian di atas bukit. Gambar rajah menunjukkan ketinggian rumah dan dusun itu dari paras sungai.`, 'Hitung kecerunan laluan dari sungai ke rumah.', 'Hitung kecerunan laluan dari rumah ke dusun.', 'Laluan yang manakah lebih sukar didaki? Berikan sebab untuk jawapan anda.'), ans: gdA(gdF(b, a), gdF(d - b, c), 'Laluan dari rumah ke dusun, kerana kecerunannya lebih besar dan laluan itu lebih curam.'), work: [gdWJ(b, a), `Jarak mencancang dari rumah ke dusun = ${d} − ${b} = ${d - b} m`, gdWJ(d - b, c), `${gdF(d - b, c)} > ${gdF(b, a)}`], fig: gdBukit(a, b, c, d) }; },
+  r => { const [L, h, b, s, w] = r.p([[24, 6, 8, 10, 2], [30, 5, 12, 13, 3], [54, 9, 12, 15, 2], [24, 8, 6, 10, 3]]); return { q: gdJ(`Keratan rentas sebuah tembok batu berbentuk segi tiga bersudut tegak. Luas keratan rentas itu ialah ${L} m² dan tingginya ialah ${h} m.`, 'Hitung panjang tapak keratan rentas itu.', 'Hitung kecerunan permukaan condong tembok itu.', `Lebar tembok itu ialah ${w} m. Hitung luas permukaan condongnya.`), ans: gdA(`${b} m`, gdF(h, b), `${s * w} m²`), work: [`${fr(1, 2)} × tapak × ${h} = ${L}, maka tapak = ${b} m`, gdWJ(h, b), `Panjang permukaan condong = √(${b}² + ${h}²) = ${s} m`, `Luas permukaan condong = ${s} × ${w} = ${s * w} m²`], fig: gdTri({ v: h, h: b, vl: `${h} m` }) }; },
+  r => { const [L, a, v, b, u] = r.p([[5, 3, 4, 4, 3], [10, 6, 8, 8, 6], [13, 5, 12, 12, 5], [15, 9, 12, 12, 9]]); return { q: gdJ(`Sebuah tangga sepanjang ${L} m bersandar pada dinding. Kaki tangga itu berada ${a} m dari dinding.`, 'Hitung kecerunan tangga itu.', `Kaki tangga itu kemudian ditarik sehingga berada ${b} m dari dinding. Hitung kecerunannya yang baharu.`, 'Adakah tangga itu menjadi lebih curam atau lebih landai? Berikan sebab untuk jawapan anda.'), ans: gdA(gdF(v, a), gdF(u, b), 'Lebih landai, kerana nilai kecerunannya berkurang.'), work: [`Tinggi hujung tangga = √(${L}² − ${a}²) = ${v} m`, gdWJ(v, a), `Selepas ditarik, tinggi hujung tangga = √(${L}² − ${b}²) = ${u} m`, gdWJ(u, b)], fig: gdTri({ v, h: a, sl: `${L} m`, hl: `${a} m` }) }; },
+  r => { const [a, b, c, d] = r.p([[120, 1.5, 90, 900], [150, 2, 100, 800], [240, 2, 90, 1000], [200, 2.5, 180, 1500]]), k = b * 1000, g = a / k < c / d; return { q: gdJ(`Jadual menunjukkan dua laluan basikal ke puncak sebuah bukit rekreasi. ${r.p(GDNAMA)} ingin memilih laluan yang lebih landai.`, 'Hitung kecerunan setiap laluan.', 'Laluan yang manakah patut dipilih? Berikan sebab untuk jawapan anda.'), ans: gdA(`Laluan <i>A</i>: ${gdF(a, k)}, Laluan <i>B</i>: ${gdF(c, d)}`, `Laluan <i>${g ? 'A' : 'B'}</i>, kerana nilai kecerunannya lebih kecil.`), work: [`Laluan <i>A</i>: ${b} km = ${gdN(k)} m`, `Kecerunan <i>A</i> = ${fr(a, gdN(k))} = ${gdF(a, k)} = ${gdN(a / k)}`, `Kecerunan <i>B</i> = ${fr(c, gdN(d))} = ${gdF(c, d)} = ${gdN(c / d)}`], fig: `<table class="jd"><thead><tr><th>Laluan</th><th>Jarak mencancang</th><th>Jarak mengufuk</th></tr></thead><tbody><tr><td><i>A</i></td><td>${a} m</td><td>${b} km</td></tr><tr><td><i>B</i></td><td>${c} m</td><td>${gdN(d)} m</td></tr></tbody></table>` }; },
+  r => { const [p, a, q, b] = r.p([[5, 200, 10, 300], [4, 120, 8, 160], [6, 180, 10, 200], [5, 150, 20, 200]]), v = a / p, w = b / q; return { q: gdJ(`Sebatang jalan ke puncak bukit terdiri daripada dua bahagian. Bahagian pertama mempunyai kecerunan ${fr(1, p)} dan jarak mengufuk ${a} m. Bahagian kedua mempunyai kecerunan ${fr(1, q)} dan jarak mengufuk ${b} m.`, 'Hitung jumlah kenaikan tinggi, dalam m, dari permulaan hingga penghujung jalan itu.', 'Hitung kecerunan garis lurus yang menyambungkan titik permulaan dengan titik penghujung jalan itu.'), ans: gdA(`${v + w} m`, gdF(v + w, a + b)), work: [`Bahagian pertama: ${fr(1, p)} × ${a} = ${v} m`, `Bahagian kedua: ${fr(1, q)} × ${b} = ${w} m`, `Jumlah kenaikan = ${v} + ${w} = ${v + w} m`, `Jumlah jarak mengufuk = ${a} + ${b} = ${a + b} m`, gdWJ(v + w, a + b)] }; },
+  r => { const [v, p, q, c] = r.p([[1, 8, 5, 6], [2, 6, 4, 10], [1.5, 10, 6, 12], [3, 5, 3, 10]]), [n, d] = gdR(v * 2, c * 2); return { q: gdJ(`Sebuah taman permainan akan dilengkapi dengan laluan condong setinggi ${v} m. Kecerunan laluan itu mesti lebih daripada ${fr(1, p)} tetapi kurang daripada ${fr(1, q)}.`, 'Cadangkan satu jarak mengufuk, dalam m, yang sesuai bagi laluan itu.', 'Tunjukkan bahawa cadangan anda memenuhi syarat tersebut.'), ans: gdA(`Contoh: ${c} m<br>(Terima mana-mana jarak antara ${v * q} m dengan ${v * p} m.)`, `Kecerunan = ${fr(n, d)}, iaitu lebih daripada ${fr(1, p)} dan kurang daripada ${fr(1, q)}.`), work: [`Jika kecerunan ialah ${fr(1, p)}, jarak mengufuk = ${v} × ${p} = ${v * p} m.`, `Jika kecerunan ialah ${fr(1, q)}, jarak mengufuk = ${v} × ${q} = ${v * q} m.`, `Maka, jarak mengufuk mesti lebih daripada ${v * q} m tetapi kurang daripada ${v * p} m.`] }; }
+];
+GD.k111 = (r, i) => gdCerita(GDK1, r, i);
 
-/* ---------- 10.1.3 ---------- */
-function gdJenisLine(r, kind) {
-  if (kind === 'und') { const x = r.n(-4, 4), y1 = r.i(-4, -1), y2 = r.i(1, 4); return [x, y1, x, y2]; }
-  if (kind === 'zero') { const y = r.n(-4, 4), x1 = r.i(-4, -1), x2 = r.i(1, 4); return [x1, y, x2, y]; }
-  let x1, y1, dx, dy;
-  do { const [p, q] = r.p([[1, 2], [1, 1], [2, 1], [3, 1], [1, 3], [2, 3], [3, 2]]), t = r.p([1, 2]); dx = q * t; dy = (kind === 'pos' ? 1 : -1) * p * t; x1 = r.i(-4, 3); y1 = r.i(-4, 4); } while (Math.abs(x1 + dx) > 4 || Math.abs(y1 + dy) > 4 || (x1 === 0 && y1 === 0));
-  return [x1, y1, x1 + dx, y1 + dy];
-}
-GD.jenisRajah = (r, k) => {
-  const kind = k == null ? r.p(GDJK) : GDJK[k % 4], [A, B] = r.p(GDHUR2), [x1, y1, x2, y2] = gdJenisLine(r, kind), J = GDJENIS[kind], cl = GDJENIS[GDCLAIM[kind]];
-  const fig = gdPlane({ box: { x0: -5, x1: 5, y0: -5, y1: 5 }, pts: [{ x: x1, y: y1, l: A, c: 'am' }, { x: x2, y: y2, l: B, c: 'am' }], lines: [{ a: [x1, y1], b: [x2, y2], c: 'am', w: 4 }], label: `Garis lurus ${A}${B}` });
-  return GEN_LQ('jenisRajah', { L: A + B, ans: J[0], claim: cl[0], claimDesc: cl[1], work: [J[2]] }, { fig });
-};
-GD.jenisTitik = (r, k) => {
-  const kind = k == null ? r.p(GDJK) : GDJK[k % 4], [A, B] = r.p(GDHUR2), J = GDJENIS[kind];
-  let x1, y1, x2, y2;
-  do { x1 = r.i(-8, 8); y1 = r.i(-8, 8); x2 = r.i(-8, 8); y2 = r.i(-8, 8); if (kind === 'und') x2 = x1; if (kind === 'zero') y2 = y1; }
-  while ((kind === 'und' ? y1 === y2 : x1 === x2) || (kind === 'pos' && (y2 - y1) * (x2 - x1) <= 0) || (kind === 'neg' && (y2 - y1) * (x2 - x1) >= 0));
-  let ans, work;
-  if (kind === 'und') { ans = J[0]; work = [`m = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${fmt(y2 - y1)}/0`, 'Pembahagian dengan sifar tidak tertakrif.', J[2]]; }
-  else { const m = gdFr(y2 - y1, x2 - x1); ans = `${J[0]} (m = ${m})`; work = gdW2(x1, y1, x2, y2).concat([J[2]]); }
-  return GEN_LQ('jenisTitik', { A, B, x1, y1, x2, y2, dir: J[3], ans, work });
-};
-GD.pintasan = r => {
-  const a = r.n(-6, 6), b = r.n(-6, 6), [A, B] = r.p(GDHUR2), ans = gdFr(-b, a);
-  const fig = gdPlane({ pts: [{ x: a, y: 0, l: `${P(a, 0)}`, c: 'pk' }, { x: 0, y: b, l: `${P(0, b)}`, c: 'tr' }], lines: [{ a: [a, 0], b: [0, b], c: 'am', w: 4 }], label: 'Garis lurus dengan pintasan-x dan pintasan-y' });
-  return GEN_LQ('pintasan', { L: A + B, a, b, ans, work: gdWPin(a, b) }, { fig });
-};
-GD.curam = r => {
-  const n = r.p([['P', 'Q', 'R'], ['K', 'L', 'M'], ['A', 'B', 'C'], ['U', 'V', 'W']]);
-  let vals; do { vals = gdShuf(r, GDABS).slice(0, 3).map(([p, q]) => [(r.f() < .5 ? -1 : 1) * p, q]); } while (vals.every(v => v[0] > 0));
-  const ms = vals.map(([p, q]) => gdFr(p, q)), ab = vals.map(([p, q]) => Math.abs(p) / q), sv = vals.map(([p, q]) => p / q);
-  const idx = [0, 1, 2].sort((i, j) => ab[j] - ab[i]), S = n[idx[0]], order = idx.map(i => n[i]);
-  const bigI = [0, 1, 2].sort((i, j) => sv[j] - sv[i])[0], big = bigI !== idx[0], claim = big ? n[bigI] : n[idx[2]];
-  const cols = ['am', 'pk', 'tr'], items = vals.map(([p, q], i) => ({ a: [0, 0], b: [q, p], c: cols[i], w: 4 }));
-  const box = { x0: -4, x1: 4, y0: -4, y1: 4 };
-  const texts = vals.map(([p, q], i) => { const [, e] = gdClip([0, 0], [q, p], box); return { x: e[0] * .8 + (e[0] > 0 ? .1 : -.1), y: e[1] * .8 + .3, s: n[i], c: cols[i], size: 19 }; });
-  const figAns = gdPlane({ box, lines: items, texts, label: 'Tiga garis lurus melalui asalan' });
-  return GEN_LQ('curam', { n, ms, S, claim, big, order, ans: `Garis ${S}`, work: ['Kecuraman dibandingkan menggunakan nilai kecerunan tanpa tanda (positif atau negatif).', `Tanpa tanda: ${n.map((x, i) => `${x} → ${gdFr(Math.abs(vals[i][0]), vals[i][1])}`).join(', ')}`, `Nilai terbesar ialah bagi ${S}, maka garis ${S} paling curam.`] }, { figAns });
-};
-function gdPinData(r) {
-  let p, q, sg, t; do { [p, q] = r.p(GDFR); sg = r.f() < .5 ? 1 : -1; t = r.n(-3, 3); } while (Math.abs(q * t) > 9 || Math.abs(p * t) > 12);
-  const a = q * t, b = -sg * p * t;
-  return { m: gdFr(sg * p, q), a, b };
-}
-GD.cariPin = (r, kind) => {
-  kind = kind || (r.f() < .5 ? 'y' : 'x');
-  const { m, a, b } = gdPinData(r), L = r.p(GDHUR2).join('');
-  if (kind === 'y') return GEN_LQ('cariPinY', { L, m, a, b, ans: fmt(b), work: ['m = −(pintasan-y) / (pintasan-x)', `${m} = −(pintasan-y) / ${par(a)}`, `pintasan-y = −${gdPm(m)} × ${par(a)} = ${fmt(b)}`] });
-  return GEN_LQ('cariPinX', { L, m, a, b, ans: fmt(a), work: ['m = −(pintasan-y) / (pintasan-x)', `${m} = −(${fmt(b)}) / (pintasan-x)`, `pintasan-x = −(${fmt(b)}) ÷ ${gdPm(m)} = ${fmt(a)}`] });
-};
-GD.pinRajah = r => {
-  let a, b; do { a = r.n(-6, 6); b = r.n(-6, 6); } while (Math.abs(a) < 2 && Math.abs(b) < 2);
-  const L = r.p(GDHUR2).join(''), m = gdFr(-b, a);
-  const base = { lines: [{ a: [a, 0], b: [0, b], c: 'am', w: 4 }], label: `Garis lurus ${L}` };
-  const fig = gdPlane(Object.assign({ pts: [{ x: a, y: 0, c: 'pk' }, { x: 0, y: b, c: 'tr' }] }, base));
-  const figAns = gdPlane(Object.assign({ pts: [{ x: a, y: 0, l: `x = ${fmt(a)}`, c: 'pk' }, { x: 0, y: b, l: `y = ${fmt(b)}`, c: 'tr' }] }, base));
-  return GEN_LQ('pinRajah', { L, m, ans: `Pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}, m = ${m}`, work: [`Garis memotong paksi-x pada ${fmt(a)} dan paksi-y pada ${fmt(b)}.`].concat(gdWPin(a, b)) }, { fig, figAns });
-};
-GD.k113 = r => {
-  // (1) tangki air
-  let tk; do { const V0 = r.p([120, 150, 180, 200, 240, 300, 360]), rate = r.p([2, 3, 4, 5, 6, 10, 12, 15, 20, 30]); tk = { V0, rate, T: V0 / rate }; } while (tk.V0 % tk.rate || tk.T > 120 || tk.T < 6);
-  // (2) titik + pintasan-y
-  let tp; do {
-    const a = r.n(-8, 8), c = r.n(-8, 8), g = gdGcd(a, c), qd = Math.abs(a / g), x1 = qd * r.n(-3, 3), y1 = c - c * x1 / a;
-    tp = { a, c, x1, y1, m: gdFr(-c, a), L: r.p(GDHUR2).join('') };
-  } while (tp.x1 === tp.a || Math.abs(tp.x1) > 12 || Math.abs(tp.y1) > 15);
-  // (3) pintasan-y = K × pintasan-x
-  let kk; do { const K = r.p([2, 3]), h = r.i(2, 5), x1 = r.i(1, h + 2); kk = { K, h, x1, y1: K * (h - x1) }; } while (kk.x1 === kk.h);
-  // (4) dua garis
-  let dg; do {
-    const pr2 = gdShuf(r, GDABS).slice(0, 2), sgn = r.f() < .5 ? [1, -1] : [-1, 1];
-    const mk = ([p, q], sg) => { const x = r.i(-4, 3), y = r.i(-4, 4), t = r.p([1, 2]); return [[x, y], [x + q * t, y + sg * p * t]]; };
-    const [a, b] = mk(pr2[0], sgn[0]), [c, d] = mk(pr2[1], sgn[1]);
-    const v1 = Math.abs(pr2[0][0]) / pr2[0][1], v2 = Math.abs(pr2[1][0]) / pr2[1][1];
-    dg = { a, b, c, d, m1: gdFr(sgn[0] * pr2[0][0], pr2[0][1]), m2: gdFr(sgn[1] * pr2[1][0], pr2[1][1]), t1: sgn[0] > 0 ? 'Positif' : 'Negatif', t2: sgn[1] > 0 ? 'Positif' : 'Negatif', u1: gdFr(pr2[0][0], pr2[0][1]), u2: gdFr(pr2[1][0], pr2[1][1]), S: v1 > v2 ? 'AB' : 'CD' };
-  } while ([dg.a, dg.b, dg.c, dg.d].some(p => Math.abs(p[0]) > 10 || Math.abs(p[1]) > 12));
-  const v = vq('k113', { tk, tp, kk, dg });
-  return Object.assign({ q: v.q, ans: v.ans, work: v.work }, v.q.includes('isi padu air') ? { fig: gdAxFig('V (liter)', 't (minit)', tk.V0, tk.T) } : {});
-};
+/* =================== 10.1.2 · mudah =================== */
+const gdMudah = (a, b) => { const [n, d] = gdR(b[1] - a[1], b[0] - a[0]); return Math.abs(n) <= 9 && d <= 7; };
+GD.duaTitik = r => { const [m, n] = gdShuf(r, GDH2).slice(0, 2), [a, b] = gdDuaTitik(r, 0, 9, gdMudah), [c, d] = gdDuaTitik(r, -7, 8, (p, q) => Math.min(...p, ...q) < 0 && gdMudah(p, q)), nm = (n, p, q) => `<i>${n[0]}</i>${gdP(...p)} dan <i>${n[1]}</i>${gdP(...q)}`; return gdQ('rumus', gdJ('Hitung kecerunan garis lurus yang melalui setiap pasangan titik yang berikut.', nm(m, a, b), nm(n, c, d)), gdA(gdF(b[1] - a[1], b[0] - a[0]), gdF(d[1] - c[1], d[0] - c[0])), [`(a) ${gdW2(a, b)}`, `(b) ${gdW2(c, d)}`]); };
+GD.asalan = (r, i) => { const [sx, sy] = [[1, 1], [-1, 1], [1, -1], [-1, -1]][i == null ? r.i(0, 3) : i % 4], [x, y] = r.p([[3, 6], [8, 4], [6, 5], [7, 4], [4, 7], [6, 2], [5, 5], [2, 6], [6, 4], [3, 7]]), A = [sx * x, sy * y], n = r.p(['A', 'B', 'C', 'D', 'P']); return gdQ('rumus', `Hitung kecerunan garis lurus <i>O${n}</i> dalam gambar rajah.`, gdF(A[1], A[0]), [`Titik asalan ialah <i>O</i>(0, 0).`, gdW2([0, 0], A)], (v => gdG({ x0: sx > 0 ? -2 : -v, x1: sx > 0 ? v : 2, y0: sy > 0 ? -1.4 : -v + .4, y1: sy > 0 ? v - .4 : 1.4, kosong: 1, O: sy > 0 ? 13 : -12, seg: [{ a: [0, 0], b: A }, { a: [A[0], 0], b: A, c: 'mu', dash: 1 }, { a: [0, A[1]], b: A, c: 'mu', dash: 1 }], pts: [{ x: A[0], y: A[1], l: gdV(n) + gdP(...A), dx: 0, dy: sy > 0 ? -16 : 18 }] }))(8.6)); };
+GD.isiRumus = r => { const [a, b] = gdDuaTitik(r, -4, 9, gdMudah), [n, m] = r.p(GDH2), dy = b[1] - a[1], dx = b[0] - a[0], K = '<b>___</b>'; return gdQ('rumus', `Garis lurus <i>${n}${m}</i> melalui titik <i>${n}</i>${gdP(...a)} dan titik <i>${m}</i>${gdP(...b)}. Lengkapkan pengiraan yang berikut.<br>Kecerunan <i>${n}${m}</i> = ${fr(`${gdN(b[1])} − ${K}`, `${K} − ${gdK(a[0])}`)} = ${fr(K, K)}`, `Kecerunan <i>${n}${m}</i> = ${fr(`${gdN(b[1])} − ${gdK(a[1])}`, `${gdN(b[0])} − ${gdK(a[0])}`)} = ${fr(gdN(dy), gdN(dx))}${gdSama(dy, dx) ? '' : ` = ${gdF(dy, dx)}`}`, [`(<i>x</i>₁, <i>y</i>₁) = ${gdP(...a)} dan (<i>x</i>₂, <i>y</i>₂) = ${gdP(...b)}`, gdW2(a, b)]); };
+GD.bacaGraf = r => { const [a, b] = gdDuaTitik(r, -5, 6, (p, q) => gdMudah(p, q) && Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) > 4 && p[0] * p[1] && q[0] * q[1]), n = r.p(GDH2), o = { x0: -6, x1: 7, y0: -6, y1: 7, seg: [{ a, b, l: n }], pts: [{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }] }; return gdQ('rumus', gdJ(`Gambar rajah menunjukkan garis lurus <i>${n.join('')}</i> pada satah Cartes.`, `Nyatakan koordinat titik <i>${n[0]}</i> dan titik <i>${n[1]}</i>.`, `Hitung kecerunan garis lurus <i>${n.join('')}</i>.`), gdA(`<i>${n[0]}</i>${gdP(...a)}, <i>${n[1]}</i>${gdP(...b)}`, gdF(b[1] - a[1], b[0] - a[0])), [gdW2(a, b)], gdG(o), gdG(Object.assign({ kaki: [{ a, b }] }, o))); };
+GD.selari = (r, i) => { const m = i == null ? r.i(0, 1) : i % 2, k = gdNz(r, -7, 8), a = r.i(-6, 1), b = a + r.i(3, 8), A = m ? [a, k] : [k, a], B = m ? [b, k] : [k, b], [n, p] = r.p(GDH2); return gdQ('rumus', gdJ(`Garis lurus <i>${n}${p}</i> melalui titik <i>${n}</i>${gdP(...A)} dan titik <i>${p}</i>${gdP(...B)}.`, 'Adakah garis lurus itu selari dengan paksi-<i>x</i> atau paksi-<i>y</i>?', 'Tentukan kecerunan garis lurus itu.'), gdA(`Selari dengan paksi-<i>${m ? 'x' : 'y'}</i>`, m ? '0' : 'Tidak tertakrif'), [m ? `Koordinat-<i>y</i> bagi kedua-dua titik adalah sama, iaitu ${gdN(k)}.` : `Koordinat-<i>x</i> bagi kedua-dua titik adalah sama, iaitu ${gdN(k)}.`, m ? `${GDM} = ${fr('0', b - a)} = 0` : `${GDM} = ${fr(b - a, '0')}. Pembahagian dengan sifar tidak tertakrif.`]); };
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 10.1.2 · sederhana =================== */
+GD.cariK = (r, i) => {
+  const [p, q] = r.p([[2, 1], [-2, 1], [3, 1], [-3, 1], [1, 2], [-1, 2], [2, 3], [-3, 2], [3, 4], [-4, 3], [-1, 1]]), t = r.p(q === 1 ? [-4, -3, -2, 2, 3, 4] : [-2, -1, 1, 2]), a = [r.i(-5, 5), r.i(-6, 6)], b = [a[0] + t * q, a[1] + t * p], cx = i == null ? r.i(0, 2) === 0 : i % 3 === 2, [n, m] = r.p(GDH2.slice(0, 6));
+  if (cx) return gdQ('rumus', `Kecerunan garis lurus yang melalui <i>${n}</i>(<i>h</i>, ${gdN(b[1])}) dan <i>${m}</i>${gdP(...a)} ialah ${gdF(p, q)}. Hitung nilai <i>h</i>.`, `<i>h</i> = ${gdN(b[0])}`, [`${fr(`${gdN(b[1])} − ${gdK(a[1])}`, `<i>h</i> − ${gdK(a[0])}`)} = ${gdF(p, q)}`, `<i>h</i> − ${gdK(a[0])} = ${gdN(t * p)} ÷ ${gdBg(p, q)} = ${gdN(t * q)}`, `<i>h</i> = ${gdN(t * q)} + ${gdK(a[0])} = ${gdN(b[0])}`]);
+  return gdQ('rumus', `Diberi kecerunan garis lurus yang melalui <i>${n}</i>(${gdN(b[0])}, <i>k</i>) dan <i>${m}</i>${gdP(...a)} ialah ${gdF(p, q)}. Hitung nilai <i>k</i>.`, `<i>k</i> = ${gdN(b[1])}`, [`${fr(`<i>k</i> − ${gdK(a[1])}`, `${gdN(b[0])} − ${gdK(a[0])}`)} = ${gdF(p, q)}`, `<i>k</i> − ${gdK(a[1])} = ${q === 1 ? gdN(p) : gdF(p, q)} × ${gdK(t * q)} = ${gdN(t * p)}`, `<i>k</i> = ${gdN(t * p)} + ${gdK(a[1])} = ${gdN(b[1])}`]);
+};
+GD.silapR = (r, i) => {
+  const t = i == null ? r.i(0, 2) : i % 3, N = r.p(GDNAMA), [a, b] = gdDuaTitik(r, t === 1 ? -5 : 1, 8, (p, q) => gdMudah(p, q) && (t !== 1 || (p[1] < 0 && q[1] > 0 && p[0] > 0 && q[0] > 0 && q[1] + p[1] !== 0))), dy = b[1] - a[1], dx = b[0] - a[0], tt = `titik <i>A</i>${gdP(...a)} dan titik <i>B</i>${gdP(...b)}`;
+  if (t === 2) return gdQ('rumus', `Kecerunan garis lurus yang melalui ${tt} dikira dengan dua cara.<br>Cara 1: ${fr(`${gdN(b[1])} − ${gdN(a[1])}`, `${gdN(b[0])} − ${gdN(a[0])}`)} &nbsp; Cara 2: ${fr(`${gdN(a[1])} − ${gdN(b[1])}`, `${gdN(a[0])} − ${gdN(b[0])}`)}<br>Adakah kedua-dua cara memberikan jawapan yang sama? Tunjukkan pengiraan anda.`, `Ya. Kedua-dua cara memberikan kecerunan ${gdF(dy, dx)}.`, [`Cara 1: ${fr(gdN(dy), gdN(dx))} = ${gdF(dy, dx)}`, `Cara 2: ${fr(gdN(-dy), gdN(-dx))} = ${gdF(dy, dx)}`, 'Mana-mana titik boleh dipilih sebagai titik pertama, asalkan susunan pada pengangka dan penyebut sama.']);
+  const s = t === 0 ? [fr(`${b[1]} − ${a[1]}`, `${a[0]} − ${b[0]}`), gdF(dy, -dx), `${N} tidak menggunakan susunan titik yang sama pada pengangka dan penyebut.`] : [fr(`${b[1]} − ${-a[1]}`, `${b[0]} − ${a[0]}`), gdF(b[1] + a[1], dx), `${N} tidak menggunakan tanda negatif bagi koordinat-<i>y</i> titik <i>A</i>.`];
+  return gdQ('rumus', `${N} mengira kecerunan garis lurus yang melalui ${tt} seperti berikut.<br>Kecerunan = ${s[0]} = ${s[1]}<br>Apakah kesilapan ${N}? Tulis pengiraan yang betul.`, `${s[2]}<br>Kecerunan = ${gdF(dy, dx)}`, [gdW2(a, b)]);
+};
+const GDB3 = [[[[1, 4], [3, 8]], [[4, 3], [5, 1]], [[6, 2], [7, 8]], [[8, 1], [11, 4]]], [[[1, 1], [2, 6]], [[3, 6], [6, 2]], [[5, 7], [9, 8]], [[8, 5], [10, 1]]], [[[1, 7], [3, 1]], [[4, 2], [6, 7]], [[7, 1], [11, 3]], [[8, 8], [11, 5]]], [[[1, 2], [4, 4]], [[2, 8], [4, 5]], [[6, 1], [7, 5]], [[8, 7], [11, 1]]]];
+GD.banding4 = r => { const S = r.p(GDB3), m = S.map(([a, b]) => [b[1] - a[1], b[0] - a[0]]), n = ['AB', 'CD', 'EF', 'GH'], w = m.reduce((k, v, i) => (Math.abs(v[0] / v[1]) > Math.abs(m[k][0] / m[k][1]) ? i : k), 0), c = ['am', 'tr', 'pk', 'gr']; return gdQ('rumus', gdJ('Gambar rajah menunjukkan empat garis lurus pada satah Cartes.', 'Hitung kecerunan setiap garis lurus.', 'Garis lurus yang manakah paling curam?'), gdA(m.map((v, i) => `<i>${n[i]}</i>: ${gdF(...v)}`).join(', &nbsp;'), `<i>${n[w]}</i>`), [...S.map(([a, b], i) => `<i>${n[i]}</i>: ${gdW2(a, b)}`), `Nilai mutlak kecerunan <i>${n[w]}</i> paling besar. Maka, <i>${n[w]}</i> paling curam.`], gdG({ x0: 0, x1: 12, y0: 0, y1: 9, seg: S.map(([a, b], i) => ({ a, b, c: c[i], l: [...n[i]] })) })); };
+GD.koordQ = r => { const [p, q] = r.p([[-1, 1], [2, 1], [-2, 1], [1, 2], [-3, 2], [3, 1]]), k = q === 2 ? r.p([2, 4]) : r.i(1, 4), kr = r.i(0, 1), x = kr ? -k : k, d = r.p(q === 2 ? [2, 4] : [2, 3, 4, 5]) * (kr ? 1 : -1), P = [x + d, r.i(-4, 5)], y = P[1] - p * d / q; return gdQ('rumus', `Kecerunan garis lurus <i>PQ</i> ialah ${gdF(p, q)}. Koordinat <i>P</i> ialah ${gdP(...P)} dan titik <i>Q</i> terletak ${k} unit ke ${kr ? 'kiri' : 'kanan'} paksi-<i>y</i>. Tentukan koordinat <i>Q</i>.`, `<i>Q</i>${gdP(x, y)}`, [`Titik <i>Q</i> terletak ${k} unit ke ${kr ? 'kiri' : 'kanan'} paksi-<i>y</i>, maka koordinat-<i>x</i> bagi <i>Q</i> ialah ${gdN(x)}.`, `Katakan <i>Q</i>(${gdN(x)}, <i>y</i>). ${fr(`<i>y</i> − ${gdK(P[1])}`, `${gdN(x)} − ${gdK(P[0])}`)} = ${gdF(p, q)}`, `<i>y</i> − ${gdK(P[1])} = ${gdF(p, q)} × ${gdK(-d)} = ${gdN(-p * d / q)}`, `<i>y</i> = ${gdN(y)}`]); };
+GD.segiTiga = r => { let P, Q; do { P = [r.i(-6, -2), r.i(-5, -1)]; Q = [r.i(2, 6), r.i(2, 8)]; } while (!gdMudah(P, Q)); const R = [Q[0], P[1]], o = Object.assign(gdBox([P, Q], 2), { kosong: 1, seg: [{ a: P, b: Q }, { a: P, b: R, c: 'mu' }, { a: R, b: Q, c: 'mu' }] }), l = z => [{ x: P[0], y: P[1], l: gdV('P') + gdP(...P), dx: 0, dy: 18 }, { x: Q[0], y: Q[1], l: gdV('Q') + gdP(...Q), dx: 0, dy: -16 }, { x: R[0], y: R[1], c: 'tx', l: gdV('R') + (z ? gdP(...R) : ''), dx: 0, dy: 18 }]; return gdQ('rumus', gdJ('Dalam gambar rajah, <i>PR</i> selari dengan paksi-<i>x</i> dan <i>RQ</i> selari dengan paksi-<i>y</i>.', 'Nyatakan koordinat <i>R</i>.', 'Hitung panjang <i>PR</i> dan panjang <i>RQ</i>.', 'Seterusnya, tentukan kecerunan <i>PQ</i>.'), gdA(gdP(...R), `<i>PR</i> = ${Q[0] - P[0]} unit, <i>RQ</i> = ${Q[1] - P[1]} unit`, gdF(Q[1] - P[1], Q[0] - P[0])), [`Koordinat-<i>x</i> bagi <i>R</i> sama dengan <i>Q</i> dan koordinat-<i>y</i> bagi <i>R</i> sama dengan <i>P</i>.`, `<i>PR</i> = ${Q[0]} − ${gdK(P[0])} = ${Q[0] - P[0]} unit, <i>RQ</i> = ${Q[1]} − ${gdK(P[1])} = ${Q[1] - P[1]} unit`, gdWJ(Q[1] - P[1], Q[0] - P[0])], gdG(Object.assign({ pts: l(0) }, o)), gdG(Object.assign({ pts: l(1) }, o))); };
+/* =================== 10.1.2 · sukar =================== */
+const GDK2 = [
+  r => { const [A, B, C, D, s] = r.p([[[-4, -2], [-2, 2], [3, 3], [1, -1], 1], [[-3, -2], [-1, 2], [2, 4], [1, 2], 0], [[-2, -3], [0, 3], [5, 4], [3, -2], 1], [[-4, -2], [-2, 2], [3, 2], [5, -2], 0]]), m = (p, q) => gdF(q[1] - p[1], q[0] - p[0]), [ab, bc, dc, ad] = [m(A, B), m(B, C), m(D, C), m(A, D)], abdc = ab === dc, bx = gdBox([A, B, C, D]); return { q: gdJ(`<i>A</i>${gdP(...A)}, <i>B</i>${gdP(...B)}, <i>C</i>${gdP(...C)} dan <i>D</i>${gdP(...D)} ialah bucu sebuah sisi empat.`, 'Hitung kecerunan <i>AB</i>, <i>BC</i>, <i>DC</i> dan <i>AD</i>.', 'Seterusnya, tentukan jenis sisi empat <i>ABCD</i>. Berikan sebab untuk jawapan anda.'), ans: gdA(`<i>AB</i>: ${ab}, &nbsp;<i>BC</i>: ${bc}, &nbsp;<i>DC</i>: ${dc}, &nbsp;<i>AD</i>: ${ad}`, s ? 'Segi empat selari, kerana <i>AB</i> selari dengan <i>DC</i> dan <i>BC</i> selari dengan <i>AD</i>.' : `Trapezium, kerana hanya ${abdc ? '<i>AB</i> dan <i>DC</i>' : '<i>BC</i> dan <i>AD</i>'} yang selari.`), work: [`<i>AB</i>: ${gdW2(A, B)}`, `<i>BC</i>: ${gdW2(B, C)}`, `<i>DC</i>: ${gdW2(D, C)}`, `<i>AD</i>: ${gdW2(A, D)}`, 'Garis lurus yang selari mempunyai kecerunan yang sama.'], figAns: gdG(Object.assign({ seg: [[A, B], [B, C], [C, D], [D, A]].map(([a, b]) => ({ a, b })), pts: [[A, 'A'], [B, 'B'], [C, 'C'], [D, 'D']].map(([p, n]) => ({ x: p[0], y: p[1], l: gdV(n), dx: 0, dy: n === 'A' || n === 'D' ? 16 : -14 })) }, bx)) }; },
+  r => { const [P, Q, R] = r.p([[[1, 2], [3, 6], [7, 14]], [[-2, 9], [1, 3], [4, -3]], [[-4, -1], [2, 2], [6, 4]], [[-3, 5], [0, 3], [6, -1]]]), m = gdF(R[1] - P[1], R[0] - P[0]), d = Q[1] - P[1]; return { q: gdJ(`Titik <i>P</i>${gdP(...P)}, titik <i>Q</i>(${gdN(Q[0])}, <i>k</i>) dan titik <i>R</i>${gdP(...R)} terletak pada garis lurus yang sama.`, 'Hitung kecerunan garis lurus itu.', 'Seterusnya, cari nilai <i>k</i>.'), ans: gdA(m, `<i>k</i> = ${gdN(Q[1])}`), work: [gdW2(P, R), `Kecerunan <i>PQ</i> sama dengan kecerunan <i>PR</i>.`, `${fr(`<i>k</i> − ${gdK(P[1])}`, `${gdN(Q[0])} − ${gdK(P[0])}`)} = ${m}`, `<i>k</i> − ${gdK(P[1])} = ${m} × ${Q[0] - P[0]} = ${gdN(d)}`, `<i>k</i> = ${gdN(Q[1])}`] }; },
+  r => { const [A, B, C, x, y] = r.p([[[1, 2], [5, 4], [2, 6], 8, 9], [[0, 1], [6, 5], [1, 4], 7, 8], [[1, 7], [5, 4], [2, 10], 10, 4], [[-3, -1], [1, 5], [2, 0], 6, 6]]), m = gdF(B[1] - A[1], B[0] - A[0]); return { q: gdJ(`Pelan sebuah kampung dilukis pada satah Cartes. Sebatang jalan lurus menghubungkan sekolah di <i>A</i>${gdP(...A)} dengan masjid di <i>B</i>${gdP(...B)}. Sebatang jalan baharu yang selari dengan jalan <i>AB</i> akan dibina dari klinik di <i>C</i>${gdP(...C)} ke pasar di <i>D</i>(${x}, <i>k</i>).`, 'Hitung kecerunan jalan <i>AB</i>.', 'Cari nilai <i>k</i>.'), ans: gdA(m, `<i>k</i> = ${y}`), work: [gdW2(A, B), 'Jalan <i>CD</i> selari dengan jalan <i>AB</i>, maka kecerunannya sama.', `${fr(`<i>k</i> − ${gdK(C[1])}`, `${x} − ${gdK(C[0])}`)} = ${m}`, `<i>k</i> − ${gdK(C[1])} = ${m} × ${x - C[0]} = ${gdN(y - C[1])}`, `<i>k</i> = ${y}`], figAns: gdG(Object.assign({ seg: [{ a: A, b: B, l: ['A', 'B'] }, { a: C, b: [x, y], c: 'tr', l: ['C', 'D'] }] }, gdBox([A, B, C, [x, y]]))) }; },
+  r => { const [a, b, c, d, x] = r.p([[2, 15, 6, 23, 10], [1, 12, 5, 24, 8], [3, 20, 7, 26, 9], [2, 18, 8, 21, 12]]), m = (d - b) / (c - a), y = b + m * (x - a), y1 = 40, o = { x0: 0, x1: 14, y0: 0, y1, lx: 2, gx: 1, ly: 5, gy: 1, xl: 'Jisim (kg)', yl: 'Panjang spring (cm)', seg: [{ a: [0, b - m * a], b: (x => [x, b + m * (x - a)])(Math.min(13, a + (40 - b) / m)) }], pts: [{ x: a, y: b, l: gdP(a, b), kn: false, dx: 6, dy: 17 }, { x: c, y: d, l: gdP(c, d), kn: false, dx: 6, dy: 17 }] }; return { q: gdJ('Graf garis lurus menunjukkan panjang sebuah spring apabila beban digantung pada hujungnya.', 'Hitung kecerunan garis lurus itu.', 'Apakah maksud nilai kecerunan itu?', `Hitung panjang spring apabila jisim beban ialah ${x} kg.`), ans: gdA(gdF(d - b, c - a), `Panjang spring bertambah sebanyak ${gdN(m)} cm apabila jisim beban bertambah sebanyak 1 kg.`, `${gdN(y)} cm`), work: [gdW2([a, b], [c, d]), `Dari ${a} kg ke ${x} kg, jisim bertambah sebanyak ${x - a} kg.`, `Pertambahan panjang = ${gdF(d - b, c - a)} × ${x - a} = ${gdN(m * (x - a))} cm`, `Panjang spring = ${b} + ${gdN(m * (x - a))} = ${gdN(y)} cm`], fig: gdG(o) }; },
+  r => { const [A, B, x, y] = r.p([[[1, 2], [3, 10], 7, 18], [[0, 1], [2, 7], 6, 13], [[-2, 5], [0, 1], 5, -4], [[-1, -3], [2, 9], 5, 15]]), n = B[1] - A[1], d = B[0] - A[0]; return { q: `Diberi titik <i>A</i>${gdP(...A)}, titik <i>B</i>${gdP(...B)} dan titik <i>C</i>(${x}, <i>k</i>). Kecerunan garis lurus <i>AB</i> ialah dua kali kecerunan garis lurus <i>BC</i>.<br>Hitung nilai <i>k</i>.`, ans: `<i>k</i> = ${gdN(y)}`, work: [`<i>AB</i>: ${gdW2(A, B)}`, `Kecerunan <i>BC</i> = ${gdN(n / d)} ÷ 2 = ${gdF(n, 2 * d)}`, `${fr(`<i>k</i> − ${gdK(B[1])}`, `${x} − ${gdK(B[0])}`)} = ${gdF(n, 2 * d)}`, `<i>k</i> − ${gdK(B[1])} = ${gdF(n, 2 * d)} × ${x - B[0]} = ${gdN(y - B[1])}`, `<i>k</i> = ${gdN(y)}`] }; },
+  r => { const [p, q] = r.p([[[2, 9, 6, 21], [1, 8, 5, 16]], [[1, 6, 5, 12], [2, 5, 6, 15]], [[2, 10, 8, 22], [1, 4, 5, 16]]]), m = [[p[3] - p[1], p[2] - p[0]], [q[3] - q[1], q[2] - q[0]]], g = m[0][0] / m[0][1] > m[1][0] / m[1][1] ? 0 : 1, n = ['P', 'Q'], N = r.p(GDNAMA); return { q: gdJ(`${N} mengukur tinggi dua batang anak pokok, <i>P</i> dan <i>Q</i>. Graf tinggi melawan masa bagi setiap anak pokok ialah garis lurus. Jadual menunjukkan dua bacaan bagi setiap anak pokok.`, 'Hitung kecerunan garis lurus bagi setiap anak pokok.', 'Anak pokok yang manakah tumbuh lebih cepat? Berikan sebab untuk jawapan anda.'), ans: gdA(`<i>P</i>: ${gdF(...m[0])}, <i>Q</i>: ${gdF(...m[1])}`, `<i>${n[g]}</i>, kerana kecerunannya lebih besar. Tingginya bertambah ${gdN(m[g][0] / m[g][1])} cm setiap minggu.`), work: [`<i>P</i>: ${gdW2([p[0], p[1]], [p[2], p[3]])}`, `<i>Q</i>: ${gdW2([q[0], q[1]], [q[2], q[3]])}`, 'Kecerunan menunjukkan pertambahan tinggi, dalam cm, bagi setiap minggu.'], fig: `<table class="jd"><thead><tr><th>Anak pokok</th><th>Masa (minggu)</th><th>Tinggi (cm)</th></tr></thead><tbody>${[p, q].map((v, i) => `<tr><td rowspan="2"><i>${n[i]}</i></td><td>${v[0]}</td><td>${v[1]}</td></tr><tr><td>${v[2]}</td><td>${v[3]}</td></tr>`).join('')}</tbody></table>` }; },
+  r => { const [A, p, q] = r.p([[[1, 2], 3, 2], [[-2, 1], 2, 3], [[3, -1], -4, 3], [[0, 4], -1, 2]]), B = [A[0] + q, A[1] + p], C = [A[0] - q, A[1] - p]; return { q: gdJ(`Satu garis lurus melalui titik <i>A</i>${gdP(...A)} dan mempunyai kecerunan ${gdF(p, q)}.`, 'Nyatakan koordinat dua titik lain yang terletak pada garis lurus itu.', 'Semak jawapan anda dengan menghitung kecerunan garis lurus yang melalui dua titik tersebut.'), ans: gdA(`Contoh: ${gdP(...B)} dan ${gdP(...C)}<br>(Terima jawapan lain yang betul.)`, `Kecerunan = ${gdF(p, q)}`), work: [`Bagi setiap ${q} unit ke kanan, garis itu ${p > 0 ? 'naik' : 'turun'} ${Math.abs(p)} unit.`, `Dari <i>A</i>, gerak ${q} unit ke kanan dan ${Math.abs(p)} unit ke ${p > 0 ? 'atas' : 'bawah'}: ${gdP(...B)}`, `Dari <i>A</i>, gerak ${q} unit ke kiri dan ${Math.abs(p)} unit ke ${p > 0 ? 'bawah' : 'atas'}: ${gdP(...C)}`, gdW2(C, B)], figAns: gdG(Object.assign({ seg: [{ a: C, b: B, pj: 1 }], pts: [A, B, C].map((v, i) => ({ x: v[0], y: v[1], l: i ? gdP(...v) : gdV('A'), kn: false, dy: p > 0 ? 13 : -13 })) }, gdBox([A, B, C]))) }; }
+];
+GD.k112 = (r, i) => gdCerita(GDK2, r, i);
+
+/* =================== 10.1.3 · mudah =================== */
+const GDJN = { pos: ['Positif', 'condong ke kanan'], neg: ['Negatif', 'condong ke kiri'], zero: ['Sifar', 'selari dengan paksi-<i>x</i>'], und: ['Tidak tertakrif', 'selari dengan paksi-<i>y</i>'] }, GDJK = ['pos', 'neg', 'zero', 'und'];
+GD.jenis4 = r => { const js = gdShuf(r, GDJK), n = ['AB', 'CD', 'EF', 'GH'], c = ['am', 'tr', 'pk', 'gr'], K = [[-6, 1], [1, 1], [-6, -5], [1, -5]], S = js.map((j, i) => { const [x, y] = K[i], a = r.i(0, 1), h = r.i(2, 4), w = i % 2 ? r.i(2, 4) : r.i(2, 3); return j === 'pos' ? [[x + a, y], [x + a + w, y + h]] : j === 'neg' ? [[x + a, y + h], [x + a + w, y]] : j === 'zero' ? [[x + a, y + 2], [x + a + 4, y + 2]] : [[x + 2 + a, y], [x + 2 + a, y + 4]]; }); return gdQ('garis', 'Nyatakan sama ada kecerunan garis lurus <i>AB</i>, <i>CD</i>, <i>EF</i> dan <i>GH</i> ialah positif, negatif, sifar atau tidak tertakrif. Berikan sebab untuk jawapan anda.', js.map((j, i) => `<i>${n[i]}</i>: ${GDJN[j][0].toLowerCase()}, kerana ${GDJN[j][1]}`).join('<br>'), ['Condong ke kanan: kecerunan positif. Condong ke kiri: kecerunan negatif.', 'Selari dengan paksi-<i>x</i>: jarak mencancang ialah 0, maka kecerunan ialah 0.', 'Selari dengan paksi-<i>y</i>: jarak mengufuk ialah 0, maka kecerunan tidak tertakrif.'], gdG({ x0: -7, x1: 7, y0: -6, y1: 6, kosong: 1, seg: S.map(([a, b], i) => ({ a, b, c: c[i], l: [...n[i]] })) })); };
+GD.patah = r => { const [P, n] = r.p([[[[1, 5], [2, 2], [4, 8], [7, 5], [9, 1]], 'LMNPQ'], [[[1, 2], [3, 7], [5, 4], [7, 4], [10, 8]], 'ABCDE'], [[[1, 8], [3, 3], [6, 3], [8, 7], [10, 5]], 'KLMNP'], [[[1, 1], [4, 6], [6, 6], [8, 2], [10, 4]], 'PQRST']]), S = [0, 1, 2, 3].map(i => [P[i], P[i + 1]]), j = S.map(([a, b]) => (b[1] > a[1] ? 'pos' : b[1] < a[1] ? 'neg' : 'zero')); return gdQ('garis', gdJ(`Berdasarkan gambar rajah, nyatakan sama ada kecerunan garis lurus berikut ialah positif, negatif atau sifar.`, ...[0, 1, 2, 3].map(i => `<i>${n[i]}${n[i + 1]}</i>`)), gdA(...j.map(k => GDJN[k][0])), S.map((s, i) => `<i>${n[i]}${n[i + 1]}</i> ${GDJN[j[i]][1]}. Kecerunannya ${j[i] === 'zero' ? 'ialah sifar' : GDJN[j[i]][0].toLowerCase()}.`), gdG({ x0: 0, x1: 11, y0: 0, y1: 9, seg: S.map(([a, b]) => ({ a, b })), pts: P.map((p, i) => { const at = (i && P[i - 1][1] > p[1] || i < 4 && P[i + 1][1] > p[1]) && !(i && P[i - 1][1] < p[1]) && !(i < 4 && P[i + 1][1] < p[1]); return { x: p[0], y: p[1], l: gdV(n[i]), dx: 0, dy: at ? 17 : -15 }; }) })); };
+const gdPin = (px, py, tx, ty, l, o) => { const M = Math.max(Math.abs(px), Math.abs(py)), u = 3, X = Math.sign(px) * u * Math.max(.45, Math.abs(px) / M), Y = Math.sign(py) * u * Math.max(.45, Math.abs(py) / M), g = [[X * 1.28, -Y * .28], [-X * .28, Y * 1.28]]; return gdG(Object.assign({ x0: Math.min(-1.5, X * 1.28 - .6), x1: Math.max(1.5, X * 1.28 + .6), y0: Math.min(-1.4, Y * 1.28 - .5), y1: Math.max(1.4, Y * 1.28 + .5), kosong: 1, H: 250, O: Y > 0 ? 14 : -13, tx: [[X, tx ?? gdN(px), X > 0 ? -12 : 12, Y > 0 ? 19 : -17]], ty: [[Y, ty ?? gdN(py), X < 0 ? 1 : 0, Y > 0 ? 9 : -9]], seg: [{ a: g[0], b: g[1], l: l || ['', ''] }] }, o || {})); };
+GD.bacaPin = (r, i) => { const [sx, sy] = [[1, 1], [1, -1], [-1, 1], [-1, -1]][i == null ? r.i(0, 3) : i % 4], a = sx * r.i(1, 9), b = sy * r.i(2, 9); return gdQ('garis', `Nyatakan nilai ${GDPX} dan nilai ${GDPY} bagi garis lurus <i>AB</i>.`, `Pintasan-<i>x</i> = ${gdN(a)}<br>Pintasan-<i>y</i> = ${gdN(b)}`, [`Garis lurus <i>AB</i> memotong paksi-<i>x</i> di (${gdN(a)}, 0).`, `Garis lurus <i>AB</i> memotong paksi-<i>y</i> di (0, ${gdN(b)}).`], gdPin(a, b, null, null, ['A', 'B'])); };
+GD.kecPin = r => { const g = () => { let a, b; do { a = gdNz(r, -9, 9); b = gdNz(r, -12, 12); } while (gdR(b, a)[1] > 7); return [a, b]; }, [a, b] = g(); let c; do c = g(); while (c[0] === a || Math.sign(c[0] * c[1]) === Math.sign(a * b)); return gdQ('garis', gdJ('Hitung kecerunan garis lurus yang mempunyai pintasan berikut.', `Pintasan-<i>x</i> = ${gdN(a)}, pintasan-<i>y</i> = ${gdN(b)}`, `Pintasan-<i>x</i> = ${gdN(c[0])}, pintasan-<i>y</i> = ${gdN(c[1])}`), gdA(gdF(-b, a), gdF(-c[1], c[0])), [`(a) ${gdWP(a, b)}`, `(b) ${gdWP(c[0], c[1])}`]); };
+GD.kecPinRajah = (r, i) => { const [sx, sy] = [[-1, 1], [1, 1], [1, -1], [-1, -1]][i == null ? r.i(0, 3) : i % 4], a = sx * r.i(2, 9), b = sy * r.i(2, 9); return gdQ('garis', 'Tentukan kecerunan garis lurus dalam gambar rajah.', gdF(-b, a), [`Pintasan-<i>x</i> = ${gdN(a)}, pintasan-<i>y</i> = ${gdN(b)}`, gdWP(a, b), a * b < 0 ? 'Semak: garis itu condong ke kanan, maka kecerunannya positif.' : 'Semak: garis itu condong ke kiri, maka kecerunannya negatif.'], gdPin(a, b)); };
+const GDBS = [
+  ['Garis lurus yang selari dengan paksi-<i>x</i> mempunyai kecerunan sifar.', 1, 'Jarak mencancangnya ialah 0.'], ['Kecerunan paksi-<i>y</i> ialah sifar.', 0, 'Jarak mengufuknya ialah 0, maka kecerunannya tidak tertakrif.'],
+  [`Garis lurus dengan kecerunan −3 lebih curam daripada garis lurus dengan kecerunan 2.`, 1, 'Nilai mutlak −3 ialah 3, iaitu lebih besar daripada 2.'], ['Garis lurus dengan kecerunan negatif sentiasa kurang curam daripada garis lurus dengan kecerunan positif.', 0, 'Tanda negatif hanya menunjukkan arah kecondongan. Kecuraman ditentukan oleh nilai mutlak kecerunan.'],
+  ['Garis lurus yang condong ke kiri mempunyai kecerunan negatif.', 1, 'Nilai <i>y</i> berkurang apabila nilai <i>x</i> bertambah.'], [`Garis lurus dengan kecerunan ${fr(1, 4)} lebih curam daripada garis lurus dengan kecerunan ${fr(1, 2)}.`, 0, `${fr(1, 2)} lebih besar daripada ${fr(1, 4)}, maka garis lurus dengan kecerunan ${fr(1, 2)} lebih curam.`],
+  ['Dua garis lurus dengan kecerunan 4 dan −4 adalah sama curam.', 1, 'Nilai mutlak kedua-dua kecerunan ialah 4. Hanya arah kecondongannya berbeza.'], ['Titik pada pintasan-<i>y</i> mempunyai koordinat-<i>y</i> sifar.', 0, 'Titik pada pintasan-<i>y</i> terletak pada paksi-<i>y</i>, maka koordinat-<i>x</i> yang bernilai sifar.']];
+GD.betulSalah = (r, i) => { const [s, y, w] = i == null ? r.p(GDBS) : GDBS[[2, 1, 6, 3][i % 4]]; return gdQ('garis', `Tentukan sama ada pernyataan berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>“${s}”`, `${y ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+GD.terbesar = r => { const M = gdShuf(r, r.p([[[1, 3], [1, 1], [4, 1]], [[1, 2], [3, 2], [5, 1]], [[1, 4], [2, 3], [3, 1]], [[2, 5], [4, 3], [6, 1]]])), n = ['AB', 'CD', 'EF'], c = ['am', 'tr', 'pk'], S = M.map(([p, q], i) => { const x = [-4, 3.2, 7.8][i], t = Math.atan2(p, q), L = 2; return [[x - L * Math.cos(t), 3.1 - L * Math.sin(t)], [x + L * Math.cos(t), 3.1 + L * Math.sin(t)]]; }), v = M.map(m => m[0] / m[1]), b = v.indexOf(Math.max(...v)), k = v.indexOf(Math.min(...v)); return gdQ('garis', 'Kenal pasti garis lurus yang mempunyai kecerunan terbesar dan garis lurus yang mempunyai kecerunan terkecil dalam gambar rajah. Berikan sebab untuk jawapan anda.', `Terbesar: <i>${n[b]}</i>, kerana paling hampir dengan keadaan mencancang.<br>Terkecil: <i>${n[k]}</i>, kerana paling hampir dengan keadaan mengufuk.`, ['Ketiga-tiga garis lurus condong ke kanan, maka semua kecerunannya positif.', 'Semakin curam garis lurus itu, semakin besar nilai kecerunannya.'], gdG({ x0: -7, x1: 10.5, y0: -1.2, y1: 6.2, kosong: 1, seg: S.map(([a, b], i) => ({ a, b, c: c[i], l: [...n[i]] })) })); };
+
+/* =================== 10.1.3 · sederhana =================== */
+GD.jadualPin = r => {
+  const g = () => { const [p, q] = r.p([[2, 1], [-3, 1], [1, 2], [-3, 2], [4, 1], [-1, 1], [3, 4], [-2, 1], [2, 3]]), x = gdNz(r, -4, 4) * q; return [x, -p * x / q, p, q]; }, B = [g(), g(), g()], k = [1, 0, 2], n = ['P', 'Q', 'R'], tb = z => `<table class="jd" style="font-size:16px"><thead><tr><th style="padding:8px 6px">Garis lurus</th><th style="padding:8px 6px">Pintasan-<i>x</i></th><th style="padding:8px 6px">Pintasan-<i>y</i></th><th style="padding:8px 6px">Kecerunan</th></tr></thead><tbody>${B.map((b, i) => `<tr><td><i>${n[i]}</i></td>${[gdN(b[0]), gdN(b[1]), gdF(b[2], b[3])].map((t, j) => `<td>${j === k[i] ? (z ? `<b style="color:var(--gr)">${t}</b>` : '&nbsp;') : t}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return gdQ('garis', 'Lengkapkan tempat kosong dalam jadual.', `<i>P</i>: pintasan-<i>y</i> = ${gdN(B[0][1])}<br><i>Q</i>: pintasan-<i>x</i> = ${gdN(B[1][0])}<br><i>R</i>: kecerunan = ${gdF(B[2][2], B[2][3])}`, [`<i>P</i>: ${GDPY} = −${GDM} × ${GDPX} = ${gdNg(B[0][2], B[0][3])} × ${gdK(B[0][0])} = ${gdN(B[0][1])}`, `<i>Q</i>: ${GDPX} = −${fr(GDPY, GDM)} = −${gdK(B[1][1])} ÷ ${gdBg(B[1][2], B[1][3])} = ${gdN(B[1][0])}`, `<i>R</i>: ${gdWP(B[2][0], B[2][1])}`], tb(0), tb(1));
+};
+GD.cariPin = (r, i) => {
+  const [p, q] = r.p([[2, 1], [-2, 1], [3, 1], [-3, 1], [1, 2], [-1, 3], [2, 3], [-3, 2], [4, 3], [-3, 4], [5, 1]]), x = gdNz(r, -4, 4) * q, y = -p * x / q, X = i == null ? r.i(0, 1) : 1 - i % 2, N = r.p(['A', 'P', 'Q', 'K']);
+  if (X) return gdQ('garis', `Satu garis lurus melalui titik <i>${N}</i>(0, ${gdN(y)}) dan mempunyai kecerunan ${gdF(p, q)}. Tentukan ${GDPX} bagi garis lurus itu.`, `Pintasan-<i>x</i> = ${gdN(x)}`, [`Pintasan-<i>y</i> = ${gdN(y)}`, `Pintasan-<i>x</i> = −${fr(GDPY, GDM)} = −${gdK(y)} ÷ ${gdBg(p, q)} = ${gdN(x)}`]);
+  return gdQ('garis', `Satu garis lurus dengan kecerunan ${gdF(p, q)} memotong paksi-<i>x</i> di titik <i>${N}</i>(${gdN(x)}, 0). Tentukan koordinat titik persilangan garis lurus itu dengan paksi-<i>y</i>.`, `(0, ${gdN(y)})`, [`Pintasan-<i>x</i> = ${gdN(x)}`, `Pintasan-<i>y</i> = −${GDM} × ${GDPX} = ${gdNg(p, q)} × ${gdK(x)} = ${gdN(y)}`]);
+};
+GD.cariV = (r, i) => { const [p, q] = r.p([[2, 1], [3, 1], [-2, 1], [-3, 1], [4, 1], [3, 2], [-3, 2], [4, 3], [-4, 3], [1, 2]]), x = gdNz(r, -3, 3) * q, y = -p * x / q, X = i == null ? r.i(0, 1) : i % 2; return gdQ('garis', `Kecerunan garis lurus dalam gambar rajah ialah ${gdF(p, q)}. Hitung nilai <i>v</i>.`, `<i>v</i> = ${gdN(X ? x : y)}`, X ? [`<i>v</i> ialah ${GDPX}. ${wcap('pintasan')}-<i>y</i> = ${gdN(y)}`, `<i>v</i> = −${fr(GDPY, GDM)} = −${gdK(y)} ÷ ${gdBg(p, q)} = ${gdN(x)}`] : [`<i>v</i> ialah ${GDPY}. Pintasan-<i>x</i> = ${gdN(x)}`, `<i>v</i> = −${GDM} × ${GDPX} = ${gdNg(p, q)} × ${gdK(x)} = ${gdN(y)}`], gdPin(x, y, X ? gdV('v') : null, X ? null : gdV('v'))); };
+GD.susunM = (r, i) => { const S = gdShuf(r, (a => (i == null ? r.p(a) : a[i % a.length]))([[[-4, 1], [1, 2], [3, 1], [-2, 1]], [[5, 1], [-3, 1], [2, 3], [-1, 2]], [[-5, 2], [1, 1], [3, 1], [-1, 4]], [[2, 1], [-6, 1], [3, 4], [-3, 2]]])), o = S.slice().sort((a, b) => Math.abs(b[0] / b[1]) - Math.abs(a[0] / a[1])), kr = S.filter(s => s[0] < 0); return gdQ('garis', gdJ(`Kecerunan bagi empat garis lurus ialah ${gdDan(S.map(s => gdF(...s)))}.`, 'Nyatakan kecerunan bagi garis lurus yang condong ke kiri.', 'Susun kecerunan itu mengikut kecuraman, daripada garis lurus yang paling curam kepada yang paling landai.'), gdA(gdDan(kr.map(s => gdF(...s))), o.map(s => gdF(...s)).join(', &nbsp;')), ['Garis lurus yang condong ke kiri mempunyai kecerunan negatif.', 'Bandingkan nilai mutlak kecerunan. Semakin besar nilai mutlak kecerunan, semakin curam garis lurus itu.', `Nilai mutlak: ${o.map(s => gdF(Math.abs(s[0]), s[1])).join(', &nbsp;')}`]); };
+GD.lukisGaris = r => { const g = f => { let a, b; do { a = [r.i(-4, 6), r.i(-4, 5)]; b = [r.i(-4, 6), r.i(-4, 5)]; } while (a[0] === b[0] || !(a[0] * a[1] * b[0] * b[1]) || !gdMudah(a, b) || Math.hypot(a[0] - b[0], a[1] - b[1]) < 4 || Math.sign((b[1] - a[1]) * (b[0] - a[0])) !== f); return [a, b]; }; let S, k = r.i(0, 1) ? 1 : -1; const ok = ([a, b], [c, d]) => [a, b].every(p => [c, d].every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) > 2.2)); do S = [g(k), g(-k)]; while (!ok(...S)); const n = [['A', 'B'], ['C', 'D']], o = { x0: -5, x1: 7, y0: -5, y1: 6 }, t = S.map(([a, b]) => ((b[1] - a[1]) / (b[0] - a[0]) > 0 ? 'Positif' : 'Negatif')); return gdQ('garis', gdJ('Lukis garis lurus yang melalui setiap pasangan titik berikut pada satah Cartes. Tentukan sama ada kecerunan garis lurus itu positif atau negatif. Seterusnya, hitung kecerunannya.', ...S.map(([a, b], i) => `<i>${n[i][0]}</i>${gdP(...a)} dan <i>${n[i][1]}</i>${gdP(...b)}`)), gdA(...S.map(([a, b], i) => `${t[i]}, ${gdF(b[1] - a[1], b[0] - a[0])}`)), S.map(([a, b], i) => `(${'ab'[i]}) ${gdW2(a, b)}`).concat(['Rujuk rajah.']), gdG(o), gdG(Object.assign({ seg: S.map(([a, b], i) => ({ a, b, c: ['am', 'tr'][i], l: n[i] })) }, o)), 'lukis'); };
+GD.garisMN = r => { const [a, b] = r.p([[6, -8], [4, -6], [5, -10], [8, -6], [9, -6], [6, -9]]), k = r.i(0, 1), X = k ? -a : a; return gdQ('garis', gdJ(`Garis lurus <i>MN</i> memotong paksi-<i>x</i> di titik <i>P</i> dan memotong paksi-<i>y</i> di titik (0, ${gdN(b)}). Jarak titik <i>P</i> dari paksi-<i>y</i> ialah ${a} unit.`, 'Nyatakan koordinat <i>P</i>.', 'Hitung kecerunan garis lurus <i>MN</i>.'), gdA(gdP(X, 0), gdF(-b, X)), [`Titik <i>P</i> terletak di sebelah ${k ? 'kiri' : 'kanan'} paksi-<i>y</i>, maka koordinat-<i>x</i> bagi <i>P</i> ialah ${gdN(X)}.`, gdWP(X, b)], gdPin(X, b, gdV('P'), null, ['M', 'N'])); };
+
+/* =================== 10.1.3 · sukar =================== */
+const GDK3 = [
+  r => { const [u, a, b, m, z] = r.p([[15, 10, 30, .6, 45], [12, 20, 50, .5, 70], [18, 15, 35, .8, 50], [20, 10, 25, .4, 40]]), v = Math.round(u + m * (b - a)), x1 = Math.ceil(z / 10) * 10 + 5, y1 = v * 1.25, fig = gdG({ x0: 0, x1, y0: 0, y1, kosong: 1, H: 240, xl: 'Masa (s)', yl: 'Laju (m/s)', tx: [[a, a], [b, b], [z, z]], ty: [[u, u], [v, gdV('v')]], seg: [{ a: [0, u], b: [a, u] }, { a: [a, u], b: [b, v] }, { a: [b, v], b: [z, 0] }, { a: [a, 0], b: [a, u], c: 'mu', dash: 1 }, { a: [b, 0], b: [b, v], c: 'mu', dash: 1 }, { a: [0, v], b: [b, v], c: 'mu', dash: 1 }], pts: [{ x: 0, y: u, l: gdV('A'), kn: false }, { x: a, y: u, l: gdV('B'), dx: 0, dy: -15 }, { x: b, y: v, l: gdV('C'), dx: 0, dy: -15 }, { x: z, y: 0, l: gdV('D'), kn: false }] }); return { q: gdJ(`Gambar rajah menunjukkan graf laju-masa bagi pergerakan sebuah motosikal dalam masa ${z} saat.`, 'Nyatakan laju seragam motosikal itu.', `Kecerunan <i>BC</i> ialah ${m}. Hitung nilai <i>v</i>.`, 'Hitung kecerunan <i>CD</i>. Apakah yang berlaku kepada laju motosikal itu dari <i>C</i> ke <i>D</i>?'), ans: gdA(`${u} m/s`, `<i>v</i> = ${v}`, `${gdF(-v, z - b)}. Laju motosikal itu berkurang sehingga berhenti.`), work: ['<i>AB</i> selari dengan paksi masa, maka laju motosikal itu seragam.', `${fr(`<i>v</i> − ${u}`, `${b} − ${a}`)} = ${m}, maka <i>v</i> − ${u} = ${m} × ${b - a} = ${gdN(m * (b - a))}`, `<i>v</i> = ${v}`, `Kecerunan <i>CD</i> = ${fr(`0 − ${v}`, `${z} − ${b}`)} = ${gdF(-v, z - b)}`], fig }; },
+  r => { const Y = r.p([[40, 60, 60, 30, 50, 90], [70, 50, 80, 80, 60, 65], [30, 70, 60, 60, 90, 80]]), B = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun'], S = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun'], d = Y.slice(1).map((v, i) => v - Y[i]), t = i => `${B[i]} hingga ${B[i + 1]}`, w = d.reduce((k, v, i) => (Math.abs(v) > Math.abs(d[k]) ? i : k), 0), neg = d.map((v, i) => i).filter(i => d[i] < 0), sf = d.indexOf(0); return { q: gdJ(`Graf garis menunjukkan jualan air kelapa di gerai ${r.p(['Encik Osman', 'Puan Letchumi', 'Encik Goh'])} dari bulan Januari hingga Jun.`, 'Dalam tempoh yang manakah kecerunan garis lurus bernilai negatif? Apakah yang berlaku kepada jualan dalam tempoh itu?', 'Dalam tempoh yang manakah kecerunan garis lurus ialah sifar?', 'Dalam tempoh yang manakah garis lurus paling curam? Apakah maksudnya?'), ans: gdA(`${gdDan(neg.map(t))}. Jualan berkurang.`, t(sf), `${t(w)}. Jualan ${d[w] > 0 ? 'bertambah' : 'berkurang'} paling cepat, iaitu sebanyak ${Math.abs(d[w])} biji.`), work: d.map((v, i) => `${t(i)}: ${Y[i + 1]} − ${Y[i]} = ${gdN(v)}`), fig: gdG({ x0: 0, x1: 6.4, y0: 0, y1: 100, lx: 1, ly: 20, gy: 10, xl: 'Bulan', yl: 'Jualan (biji)', tx: S.map((s, i) => [i + 1, s]), seg: d.map((v, i) => ({ a: [i + 1, Y[i]], b: [i + 2, Y[i + 1]] })), pts: Y.map((y, i) => ({ x: i + 1, y })) }) }; },
+  r => { const [p, q, y] = r.p([[4, 3, 8], [-2, 1, 10], [3, 4, -6], [-5, 2, 10]]), x = -y * q / p; return { q: gdJ(`Satu garis lurus dengan kecerunan ${gdF(p, q)} memotong paksi-<i>y</i> di titik <i>A</i>(0, ${gdN(y)}) dan memotong paksi-<i>x</i> di titik <i>B</i>.`, 'Tentukan koordinat <i>B</i>.', 'Hitung luas segi tiga <i>OAB</i>, dengan <i>O</i> ialah asalan.'), ans: gdA(gdP(x, 0), `${Math.abs(x * y) / 2} unit²`), work: [`Pintasan-<i>x</i> = −${fr(GDPY, GDM)} = −${gdK(y)} ÷ ${gdBg(p, q)} = ${gdN(x)}`, `<i>OA</i> = ${Math.abs(y)} unit, <i>OB</i> = ${Math.abs(x)} unit`, `Luas = ${fr(1, 2)} × ${Math.abs(x)} × ${Math.abs(y)} = ${Math.abs(x * y) / 2} unit²`], figAns: gdG(Object.assign({ seg: [{ a: [x, 0], b: [0, y] }, { a: [0, 0], b: [x, 0], c: 'pk' }, { a: [0, 0], b: [0, y], c: 'tr' }], pts: [{ x: 0, y, l: gdV('A') + gdP(0, y), kn: x > 0 ? true : false }, { x, y: 0, l: gdV('B') + gdP(x, 0), dx: 0, dy: y > 0 ? 28 : -16 }] }, gdBox([[x, 0], [0, y]], 2))) }; },
+  r => { const [h, a, b, s, t] = r.p([[12, 5, 9, 13, 15], [15, 8, 20, 17, 25], [24, 10, 18, 26, 30], [12, 16, 9, 20, 15]]), g = a < b; return { q: gdJ(`Sebatang tiang bendera setinggi ${h} m disokong oleh dua utas wayar, <i>KP</i> dan <i>KQ</i>. Gambar rajah menunjukkan kedudukannya pada satah Cartes. <i>P</i> terletak ${a} m di sebelah kiri tiang dan <i>Q</i> terletak ${b} m di sebelah kanan tiang.`, 'Hitung kecerunan <i>KP</i> dan kecerunan <i>KQ</i>.', 'Wayar yang manakah lebih curam? Berikan sebab untuk jawapan anda.', 'Hitung jumlah panjang kedua-dua utas wayar itu.'), ans: gdA(`<i>KP</i>: ${gdF(h, a)}, <i>KQ</i>: ${gdF(-h, b)}`, `<i>${g ? 'KP' : 'KQ'}</i>, kerana nilai mutlak kecerunannya lebih besar.`, `${s + t} m`), work: [`<i>KP</i>: ${gdWP(-a, h)}`, `<i>KQ</i>: ${gdWP(b, h)}`, `Nilai mutlak: ${gdF(h, a)} dan ${gdF(h, b)}`, `<i>KP</i> = √(${a}² + ${h}²) = ${s} m, <i>KQ</i> = √(${b}² + ${h}²) = ${t} m`, `Jumlah panjang = ${s} + ${t} = ${s + t} m`], fig: gdG({ x0: -a * 1.25, x1: b * 1.2, y0: -h * .12, y1: h * 1.22, kosong: 1, tx: [[-a, gdN(-a)], [b, b]], ty: [[h, h]], seg: [{ a: [-a, 0], b: [0, h] }, { a: [b, 0], b: [0, h], c: 'pk' }], pts: [{ x: 0, y: h, c: 'tx', l: gdV('K'), kn: false }, { x: -a, y: 0, l: gdV('P'), kn: true }, { x: b, y: 0, c: 'pk', l: gdV('Q'), kn: false }] }) }; },
+  r => { const [y, x, t] = r.p([[90, 15, 4], [120, 20, 7], [80, 16, 6], [150, 25, 10]]), m = y / x; return { q: gdJ('Graf garis lurus menunjukkan isi padu air di dalam sebuah tangki yang bocor.', 'Nyatakan pintasan pada kedua-dua paksi dan terangkan maksudnya.', 'Hitung kecerunan garis lurus itu. Apakah yang diwakili oleh kecerunan itu?', `Hitung isi padu air yang tinggal selepas ${t} jam.`), ans: gdA(`Pintasan pada paksi mencancang ialah ${y}, iaitu isi padu asal ${y} liter. Pintasan pada paksi mengufuk ialah ${x}, iaitu tangki kosong selepas ${x} jam.`, `${gdN(-m)}. Isi padu air berkurang sebanyak ${m} liter setiap jam.`, `${y - m * t} liter`), work: [`Kecerunan = −${fr(y, x)} = ${gdN(-m)}`, `Isi padu air yang mengalir keluar dalam ${t} jam = ${m} × ${t} = ${m * t} liter`, `Isi padu yang tinggal = ${y} − ${m * t} = ${y - m * t} liter`], fig: gdG({ x0: 0, x1: x * 1.2, y0: 0, y1: y * 1.15, kosong: 1, H: 240, xl: 'Masa (jam)', yl: 'Isi padu air (liter)', tx: [[x, x]], ty: [[y, y]], seg: [{ a: [0, y], b: [x, 0] }] }) }; },
+  r => { const [a, b, R, x, k] = r.p([[4, -6, [1, 2], 5, 8], [-3, 6, [-1, -4], 3, 4], [5, 10, [2, 3], 4, -1], [6, 4, [-3, 5], 3, 1]]), m = gdF(-b, a); return { q: gdJ(`Pintasan-<i>x</i> dan pintasan-<i>y</i> bagi garis lurus <i>PQ</i> masing-masing ialah ${gdN(a)} dan ${gdN(b)}. Garis lurus <i>RS</i> selari dengan <i>PQ</i>. Koordinat <i>R</i> ialah ${gdP(...R)} dan koordinat <i>S</i> ialah (${x}, <i>k</i>).`, 'Hitung kecerunan <i>PQ</i>.', 'Seterusnya, cari nilai <i>k</i>.'), ans: gdA(m, `<i>k</i> = ${gdN(k)}`), work: [gdWP(a, b), 'Garis lurus yang selari mempunyai kecerunan yang sama.', `${fr(`<i>k</i> − ${gdK(R[1])}`, `${x} − ${gdK(R[0])}`)} = ${m}`, `<i>k</i> − ${gdK(R[1])} = ${m} × ${x - R[0]} = ${gdN(k - R[1])}`, `<i>k</i> = ${gdN(k)}`] }; },
+  r => { const [y, p, q] = r.p([[6, [2, 1], [-3, 2]], [8, [4, 3], [-2, 1]], [12, [3, 1], [-4, 1]], [10, [5, 1], [-5, 2]]]), a = -y * p[1] / p[0], b = -y * q[1] / q[0]; return { q: gdJ(`Dua garis lurus, <i>PA</i> dan <i>PB</i>, bertemu di titik <i>P</i>(0, ${y}). Titik <i>A</i> dan titik <i>B</i> terletak pada paksi-<i>x</i>. Kecerunan <i>PA</i> ialah ${gdF(...p)} dan kecerunan <i>PB</i> ialah ${gdF(...q)}.`, 'Tentukan koordinat <i>A</i> dan koordinat <i>B</i>.', 'Hitung jarak <i>AB</i>.'), ans: gdA(`<i>A</i>${gdP(a, 0)}, <i>B</i>${gdP(b, 0)}`, `${b - a} unit`), work: [`<i>A</i>: ${GDPX} = −${y} ÷ ${gdBg(...p)} = ${gdN(a)}`, `<i>B</i>: ${GDPX} = −${y} ÷ ${gdBg(...q)} = ${gdN(b)}`, `<i>AB</i> = ${b} − (${gdN(a)}) = ${b - a} unit`], figAns: gdG(Object.assign({ seg: [{ a: [a, 0], b: [0, y] }, { a: [b, 0], b: [0, y], c: 'pk' }], pts: [{ x: 0, y, c: 'tx', l: gdV('P'), kn: false }, { x: a, y: 0, l: gdV('A'), kn: true }, { x: b, y: 0, c: 'pk', l: gdV('B'), kn: false }] }, gdBox([[a, 0], [b, 0], [0, y]]))) }; },
+  r => { const [y, p, q, C] = r.p([[8, 4, 3, [3, 12]], [-6, 3, 2, [6, 4]], [9, -3, 4, [4, 6]], [10, -5, 3, [3, 4]]]), x = -y * q / p, m = gdR(C[1] - y, C[0]), ok = m[0] === p && m[1] === q; return { q: gdJ(`Titik <i>A</i>(0, ${gdN(y)}) dan titik <i>B</i> terletak pada garis lurus dengan kecerunan ${gdF(p, q)}. Titik <i>B</i> ialah titik persilangan garis lurus itu dengan paksi-<i>x</i>.`, 'Tentukan koordinat <i>B</i>.', `Adakah titik <i>C</i>${gdP(...C)} terletak pada garis lurus yang sama? Tunjukkan pengiraan anda.`), ans: gdA(gdP(x, 0), ok ? `Ya. Kecerunan <i>AC</i> juga ialah ${gdF(p, q)}.` : `Tidak. Kecerunan <i>AC</i> ialah ${gdF(...m)}, bukan ${gdF(p, q)}.`), work: [`Pintasan-<i>x</i> = −${fr(GDPY, GDM)} = −${gdK(y)} ÷ ${gdBg(p, q)} = ${gdN(x)}`, `<i>AC</i>: ${gdW2([0, y], C)}`] }; },
+  r => { const m = r.p([2, 3, -2, 4, -3]); return { q: gdJ(`Dua garis lurus yang berlainan, <i>P</i> dan <i>Q</i>, mempunyai kecerunan yang sama, iaitu ${gdN(m)}.`, `Cadangkan ${GDPX} dan ${GDPY} yang mungkin bagi setiap garis lurus itu.`, 'Adakah garis lurus <i>P</i> selari dengan garis lurus <i>Q</i>? Berikan sebab untuk jawapan anda.'), ans: gdA(`Contoh:<br><i>P</i>: pintasan-<i>x</i> = 1, pintasan-<i>y</i> = ${gdN(-m)}<br><i>Q</i>: pintasan-<i>x</i> = −2, pintasan-<i>y</i> = ${gdN(2 * m)}<br>(Terima jawapan lain yang betul.)`, 'Ya, kerana kecerunannya sama.'), work: [`Pintasan-<i>y</i> = −${GDM} × ${GDPX} = ${gdN(-m)} × ${GDPX}`, `Pilih pintasan-<i>x</i> = 1: pintasan-<i>y</i> = ${gdN(-m)} × 1 = ${gdN(-m)}`, `Pilih pintasan-<i>x</i> = −2: pintasan-<i>y</i> = ${gdN(-m)} × (−2) = ${gdN(2 * m)}`], figAns: gdG(Object.assign({ seg: [{ a: [1, 0], b: [0, -m], pj: 1 }, { a: [-2, 0], b: [0, 2 * m], c: 'tr', pj: 1 }] }, gdBox([[1, 0], [0, -m], [-2, 0], [0, 2 * m]]))) }; }
+];
+GD.k113 = (r, i) => gdCerita(GDK3, r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const gdGen = (...k) => k.map(n => () => GD[n](gdRG));
 const GEN = {
-  '10.1.1': {
-    m: [() => GD.kenalJarak(gdRG), () => GD.kecJarak(gdRG), () => GD.kecJarak(gdRG), () => GD.kecRajah(gdRG), () => GD.bs(gdRG, GDBS1)],
-    s: [() => GD.cariJarak(gdRG), () => GD.cariJarak(gdRG), () => GD.banding(gdRG)],
-    k: [() => GD.k111(gdRG)]
-  },
-  '10.1.2': {
-    m: [() => GD.duaTitik(gdRG, false), () => GD.duaTitik(gdRG, true), () => GD.duaTitik(gdRG, true)],
-    s: [() => GD.bacaRajah(gdRG), () => GD.koord(gdRG, 'y'), () => GD.koord(gdRG, 'x')],
-    k: [() => GD.k112(gdRG)]
-  },
-  '10.1.3': {
-    m: [() => GD.jenisRajah(gdRG), () => GD.jenisTitik(gdRG), () => GD.pintasan(gdRG), () => GD.bs(gdRG, GDBS3)],
-    s: [() => GD.curam(gdRG), () => GD.cariPin(gdRG), () => GD.pinRajah(gdRG)],
-    k: [() => GD.k113(gdRG)]
-  }
+  '10.1.1': { m: gdGen('jarakTri', 'jarakSatah', 'jarakTitik', 'kecTri', 'kecAyat', 'curam2'), s: gdGen('tangga', 'songsang', 'susun', 'silapJ', 'kecSatah'), k: gdGen('k111') },
+  '10.1.2': { m: gdGen('duaTitik', 'asalan', 'isiRumus', 'bacaGraf', 'selari'), s: gdGen('cariK', 'silapR', 'banding4', 'koordQ', 'segiTiga'), k: gdGen('k112') },
+  '10.1.3': { m: gdGen('jenis4', 'patah', 'bacaPin', 'kecPin', 'kecPinRajah', 'betulSalah', 'terbesar'), s: gdGen('jadualPin', 'cariPin', 'cariV', 'susunM', 'lukisGaris', 'garisMN'), k: gdGen('k113') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 10.1.1
-WG.kenalJarak = i => GD.kenalJarak(gdRW, i);
-WG.kecJarak = () => GD.kecJarak(gdRW);
-WG.kecRajah = () => GD.kecRajah(gdRW);
-WG.bs1 = i => GD.bs(gdRW, GDBS1, [0, 3][i % 2] + wri(0, 1) * 4);
-WG.cariJarak = i => GD.cariJarak(gdRW, i % 2 ? 'h' : 'v');
-WG.banding = () => GD.banding(gdRW);
-WG.k111 = () => GD.k111(gdRW);
-// 10.1.2
-WG.duaTitikP = () => GD.duaTitik(gdRW, false);
-WG.duaTitikN = () => GD.duaTitik(gdRW, true);
-WG.bacaRajah = () => GD.bacaRajah(gdRW);
-WG.koordY = () => GD.koord(gdRW, 'y');
-WG.koordX = () => GD.koord(gdRW, 'x');
-WG.k112 = () => GD.k112(gdRW);
-// 10.1.3
-WG.jenisRajah = i => GD.jenisRajah(gdRW, i);
-WG.jenisTitik = i => GD.jenisTitik(gdRW, i + 2);
-WG.pintasan = () => GD.pintasan(gdRW);
-WG.bs3 = i => GD.bs(gdRW, GDBS3, [1, 6, 3][i % 3] + wri(0, 1) * [3, 1, 4][i % 3]);
-WG.curam = () => GD.curam(gdRW);
-WG.cariPinY = () => GD.cariPin(gdRW, 'y');
-WG.cariPinX = () => GD.cariPin(gdRW, 'x');
-WG.pinRajah = () => GD.pinRajah(gdRW);
-WG.k113 = () => GD.k113(gdRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(GD).forEach(n => { WG[n] = i => GD[n](gdRW, i); });
 const WSPLAN = {
-  '10.1.1': [['m', 'kenalJarak', 4], ['m', 'kecJarak', 7], ['m', 'kecRajah', 5], ['m', 'bs1', 2], ['s', 'cariJarak', 6], ['s', 'banding', 3], ['k', 'k111', 3]],
-  '10.1.2': [['m', 'duaTitikP', 6], ['m', 'duaTitikN', 8], ['m', 'bacaRajah', 4], ['s', 'bacaRajah', 3], ['s', 'koordY', 3], ['s', 'koordX', 3], ['k', 'k112', 3]],
-  '10.1.3': [['m', 'jenisRajah', 5], ['m', 'jenisTitik', 4], ['m', 'pintasan', 6], ['m', 'bs3', 3], ['s', 'curam', 3], ['s', 'cariPinY', 2], ['s', 'cariPinX', 2], ['s', 'pinRajah', 2], ['k', 'k113', 3]]
+  '10.1.1': [['m', 'jarakTri', 4], ['m', 'jarakSatah', 3], ['m', 'jarakTitik', 3], ['m', 'kecTri', 4], ['m', 'kecAyat', 5], ['m', 'curam2', 3], ['s', 'tangga', 2], ['s', 'songsang', 4], ['s', 'susun', 2], ['s', 'silapJ', 3], ['s', 'kecSatah', 3], ['k', 'k111', 8]],
+  '10.1.2': [['m', 'duaTitik', 5], ['m', 'asalan', 4], ['m', 'isiRumus', 3], ['m', 'bacaGraf', 4], ['m', 'selari', 3], ['s', 'cariK', 4], ['s', 'silapR', 3], ['s', 'banding4', 2], ['s', 'koordQ', 2], ['s', 'segiTiga', 2], ['k', 'k112', 7]],
+  '10.1.3': [['m', 'jenis4', 3], ['m', 'patah', 2], ['m', 'bacaPin', 4], ['m', 'kecPin', 4], ['m', 'kecPinRajah', 4], ['m', 'betulSalah', 4], ['m', 'terbesar', 3], ['s', 'jadualPin', 3], ['s', 'cariPin', 4], ['s', 'cariV', 3], ['s', 'susunM', 2], ['s', 'lukisGaris', 2], ['s', 'garisMN', 2], ['k', 'k113', 9]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan pecahan: jawapan n/d + calon kesilapan biasa [n, d] (unik)
-function gdOptsFr(n, d, cands) {
-  const A = gdFr(n, d), seen = new Set([A]), w = [];
-  for (const [cn, cd] of shuffle(cands)) { if (!cd) continue; const s = gdFr(cn, cd); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  const g = gdGcd(n, d) || 1; let nn = n / g, dd = d / g; if (dd < 0) { nn = -nn; dd = -dd; }
-  for (let k = 1; w.length < 3 && k < 60; k++) { const s = gdFr(nn + (k % 2 ? 1 : -1) * Math.ceil(k / 2), dd); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-// pilihan nombor bulat (dengan unit)
-function gdOptsN(ans, cands, f, pos) {
+/* =================== GAMES =================== */
+// calon: nombor bulat atau [n, d]; pilihan salah = kesilapan lazim
+function gdMcq(q, fig, ans, wrongs, f = String, reveal) {
   const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!Number.isInteger(c) || (pos && c <= 0)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 60; k++) { const vv = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (pos && vv <= 0) continue; const s = f(vv); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
+  for (const c of shuffle(wrongs)) { if (Array.isArray(c) && !c[1]) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60 && typeof ans !== 'string'; k++) { const d = (k % 2 ? 1 : -1) * Math.ceil(k / 2), s = f(Array.isArray(ans) ? [ans[0] + d, ans[1]] : ans + d); if (!seen.has(s)) { seen.add(s); w.push(s); } }
+  const opts = shuffle([A, ...w]); return Object.assign({ type: 'mcq', q, fig, opts, c: opts.indexOf(A) }, reveal ? { reveal } : {});
 }
-function gdOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const gdMcq = (q, fig, o, reveal) => Object.assign({ type: 'mcq', q, fig, opts: o.opts, c: o.c }, reveal ? { reveal } : {});
-const gdFm = v => `${fmt(v)} m`;
-function gdGPts(lo, hi, cond) {
-  let x1, y1, x2, y2; do { x1 = ri(lo, hi); y1 = ri(lo, hi); x2 = ri(lo, hi); y2 = ri(lo, hi); } while (x1 === x2 || y1 === y2 || (cond && !cond(x1, y1, x2, y2)));
-  return [x1, y1, x2, y2];
-}
+const gdFq = p => gdF(p[0], p[1]);
 const CQGEN = {
-  jarak: [
-    () => { let v, h; do { v = ri(1, 10); h = ri(2, 12); } while (v === h); return gdMcq(`Jarak mencancang = ${v} m, jarak mengufuk = ${h} m. Berapakah kecerunan cerun ini?`, gdTriFig({ v, h, vl: `${v} m`, hl: `${h} m` }), gdOptsFr(v, h, [[h, v], [v, v + h], [h, v + h], [v + 1, h], [v, h + 1]])); },
-    () => {
-      let p, q, k; do { [p, q] = pick(GDFR); k = ri(1, 5); } while (p * k > 25 || q * k > 25);
-      const v = p * k, h = q * k, m = gdFr(p, q);
-      if (Math.random() < .5) return gdMcq(`Kecerunan cerun = ${m} dan jarak mengufuk = ${h} m. Berapakah jarak mencancang?`, gdTriFig({ v, h, vl: '?', hl: `${h} m` }), gdOptsN(v, [h * q / p, v + h, h - v, 2 * v, h], gdFm, true));
-      return gdMcq(`Kecerunan cerun = ${m} dan jarak mencancang = ${v} m. Berapakah jarak mengufuk?`, gdTriFig({ v, h, vl: `${v} m`, hl: '?' }), gdOptsN(h, [v * p / q, v + h, 2 * h, v, h + p], gdFm, true));
-    },
-    () => {
-      if (Math.random() < .4) {
-        const L = pick(GDHUR3), up = Math.random() < .5, vert = L[1] + L[2], hor = up ? L[0] + L[1] : L[1] + L[0], slope = up ? L[0] + L[2] : L[2] + L[0], v = Math.random() < .5;
-        return gdMcq(`Sisi manakah ialah jarak <b>${v ? 'mencancang' : 'mengufuk'}</b> bagi cerun ${slope}?`, gdTriFig({ v: ri(3, 7), h: ri(5, 9), up, L, plain: true }), gdOptsT(v ? vert : hor, [vert, hor, slope, L[0] + L[1] + L[2]]));
-      }
-      const set = shuffle([[1, 2], [2, 3], [3, 4], [1, 3], [3, 5], [2, 5], [4, 5], [5, 6], [3, 2], [5, 4]]).slice(0, 4);
-      const k = set.map(() => ri(1, 4)), txt = set.map(([p, q], i) => `naik ${p * k[i]} m, mengufuk ${q * k[i]} m`), best = set.reduce((b, s, i) => (s[0] / s[1] > set[b][0] / set[b][1] ? i : b), 0);
-      const opts = shuffle(txt);
-      return { type: 'mcq', q: 'Cerun manakah <b>paling curam</b>?', fig: gdTriFig({ v: 3, h: 5, vl: 'mencancang', hl: 'mengufuk' }), opts, c: opts.indexOf(txt[best]) };
-    }
-  ],
-  duaTitik: [
-    () => { const [x1, y1, x2, y2] = gdGPts(0, 5); const dy = y2 - y1, dx = x2 - x1; return gdMcq(`Cari kecerunan garis yang melalui A${P(x1, y1)} dan B${P(x2, y2)}.`, gdGFig([[x1, y1, 'am', 'A'], [x2, y2, 'pk', 'B']], [[[x1, y1], [x2, y2], 'am']]), gdOptsFr(dy, dx, [[dx, dy], [-dy, dx], [y2 + y1, x2 + x1], [dy, 1], [dy + 1, dx]]), gdGLegs(x1, y1, x2, y2)); },
-    () => {
-      const [x1, y1, x2, y2] = gdGPts(-5, 5, (a, b, c, d) => Math.min(a, b, c, d) < 0); const dy = y2 - y1, dx = x2 - x1;
-      if (Math.random() < .5) return gdMcq(`Cari kecerunan garis lurus AB, dengan A${P(x1, y1)} dan B${P(x2, y2)}.`, gdGFig([[x1, y1, 'am', 'A'], [x2, y2, 'pk', 'B']], [[[x1, y1], [x2, y2], 'am']]), gdOptsFr(dy, dx, [[dx, dy], [-dy, dx], [y2 + y1, x2 + x1], [y2 - y1, x1 - x2], [dy + 1, dx]]), gdGLegs(x1, y1, x2, y2));
-      return gdMcq('Berdasarkan rajah, berapakah kecerunan garis lurus AB?', gdGFig([[x1, y1, 'am', 'A'], [x2, y2, 'pk', 'B']], [[[x1, y1], [x2, y2], 'am']]), gdOptsFr(dy, dx, [[dx, dy], [-dy, dx], [-dx, dy], [dy + 1, dx]]), gdGLegs(x1, y1, x2, y2));
-    },
-    () => {
-      const d = gdKoordData(gdRG), dy = d.y2 - d.y1, dx = d.x2 - d.x1;
-      return gdMcq(`Kecerunan garis yang melalui ${P(d.x1, d.y1)} dan (${fmt(d.x2)}, k) ialah ${d.m}. Cari nilai k.`, gdGFig([[d.x1, d.y1, 'am', 'A']], []), gdOptsN(d.y2, [d.y1 - dy, dy, d.x1 + dy, d.y2 + 2, -d.y2], v => `k = ${fmt(v)}`));
-    }
-  ],
-  arah: [
-    () => { const kind = pick(GDJK), [x1, y1, x2, y2] = gdJenisLine(gdRG, kind), ans = GDJENIS[kind][0]; return gdMcq('Apakah jenis kecerunan garis lurus ini?', gdGFig([[x1, y1, 'am'], [x2, y2, 'am']], [[[x1, y1], [x2, y2], 'am']]), gdOptsT(ans, GDJK.map(k => GDJENIS[k][0]))); },
-    () => {
-      const kind = pick(GDJK); let x1, y1, x2, y2;
-      do { x1 = ri(-6, 6); y1 = ri(-6, 6); x2 = ri(-6, 6); y2 = ri(-6, 6); if (kind === 'und') x2 = x1; if (kind === 'zero') y2 = y1; }
-      while ((kind === 'und' ? y1 === y2 : x1 === x2) || (kind === 'pos' && (y2 - y1) * (x2 - x1) <= 0) || (kind === 'neg' && (y2 - y1) * (x2 - x1) >= 0));
-      return gdMcq(`Garis lurus melalui ${P(x1, y1)} dan ${P(x2, y2)}. Apakah jenis kecerunannya?`, gdGFig([], []), gdOptsT(GDJENIS[kind][0], GDJK.map(k => GDJENIS[k][0])), gPt(x1, y1, 'am') + gPt(x2, y2, 'am') + gLine([x1, y1], [x2, y2], 'am', .1));
-    },
-    () => {
-      const vals = shuffle(GDABS).slice(0, 4).map(([p, q]) => [(Math.random() < .5 ? -1 : 1) * p, q]), ms = vals.map(([p, q]) => gdFr(p, q));
-      const best = vals.reduce((b, v, i) => (Math.abs(v[0]) / v[1] > Math.abs(vals[b][0]) / vals[b][1] ? i : b), 0), opts = shuffle(ms);
-      return { type: 'mcq', q: 'Garis lurus dengan kecerunan manakah <b>paling curam</b>?', fig: gdGFig([], vals.map(([p, q], i) => [[0, 0], [q, p], ['am', 'pk', 'tr', 'gr'][i]])), opts, c: opts.indexOf(ms[best]) };
-    }
-  ],
-  pintasan: [
-    () => { const a = nz(-5, 5), b = nz(-5, 5); return gdMcq(`Pintasan-x = ${fmt(a)} dan pintasan-y = ${fmt(b)}. Berapakah kecerunan garis lurus itu?`, gdGFig([[a, 0, 'pk'], [0, b, 'tr']], [[[a, 0], [0, b], 'am']]), gdOptsFr(-b, a, [[b, a], [a, b], [-a, b], [b, 1], [-b, 1]])); },
-    () => {
-      const { m, a, b } = gdPinData(gdRG);
-      if (Math.random() < .5) return gdMcq(`Kecerunan = ${m} dan pintasan-x = ${fmt(a)}. Berapakah pintasan-y?`, gdGFig(Math.abs(a) <= 5 ? [[a, 0, 'pk']] : [], []), gdOptsN(b, [-b, a, -a, b + 1], v => fmt(v)));
-      return gdMcq(`Kecerunan = ${m} dan pintasan-y = ${fmt(b)}. Berapakah pintasan-x?`, gdGFig(Math.abs(b) <= 5 ? [[0, b, 'tr']] : [], []), gdOptsN(a, [-a, b, -b, a + 1], v => fmt(v)));
-    },
-    () => { let a, b; do { a = nz(-5, 5); b = nz(-5, 5); } while (Math.abs(a) === Math.abs(b)); return gdMcq('Berdasarkan pintasan dalam rajah, berapakah kecerunan garis lurus ini?', gdGFig([[a, 0, 'pk'], [0, b, 'tr']], [[[a, 0], [0, b], 'am']]), gdOptsFr(-b, a, [[b, a], [-a, b], [a, b], [b, 1]])); }
-  ]
+  jarak: L => {
+    if (L === 0) { let v, h; do { v = ri(1, 9); h = ri(2, 10); } while (v === h); return gdMcq('Apakah kecerunan cerun ini?', gdTri({ v, h, vl: `${v} m`, hl: `${h} m` }), [v, h], [[h, v], [v, v + h], [h, v + h]], gdFq); }
+    if (L === 1) { const [p, q] = pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 2], [4, 3], [1, 4]]), k = ri(2, 5), v = p * k, h = q * k, m = v => `${v} m`; return ri(0, 1) ? gdMcq(`Kecerunan cerun ialah ${gdF(p, q)}. Berapakah jarak mencancangnya?`, gdTri({ v, h, vl: '?', hl: m(h) }), v, [h * q / p, h - p, v + h, h + p].filter(x => Number.isInteger(x) && x > 0), m) : gdMcq(`Kecerunan cerun ialah ${gdF(p, q)}. Berapakah jarak mengufuknya?`, gdTri({ v, h, vl: m(v), hl: '?' }), h, [v * p / q, v + q, v + h, v * q].filter(x => Number.isInteger(x) && x > 0), m); }
+    const S = shuffle([[1, 2], [2, 3], [3, 4], [1, 3], [3, 5], [2, 5], [4, 5], [3, 2], [5, 4]]).slice(0, 4), T = S.map(([p, q]) => { const k = ri(1, 3); return `Mencancang ${p * k} m, mengufuk ${q * k} m`; }), b = S.reduce((k, s, i) => (s[0] / s[1] > S[k][0] / S[k][1] ? i : k), 0);
+    return gdMcq('Cerun yang manakah paling curam?', '', T[b], T.filter((_, i) => i !== b));
+  },
+  duaTitik: L => {
+    const R = gdRG;
+    if (L < 2) { const [a, b] = L ? gdDuaTitik(R, -5, 6, (p, q) => Math.min(...p, ...q) < 0 && gdMudah(p, q)) : gdDuaTitik(R, 0, 7, gdMudah), dy = b[1] - a[1], dx = b[0] - a[0], bx = L ? { x0: -6, x1: 7, y0: -6, y1: 7 } : { x0: 0, x1: 8, y0: 0, y1: 8 }, rj = L && ri(0, 1); return gdMcq(rj ? 'Apakah kecerunan garis lurus <i>AB</i>?' : `Apakah kecerunan garis lurus yang melalui <i>A</i>${gdP(...a)} dan <i>B</i>${gdP(...b)}?`, gdG(Object.assign({ seg: [{ a, b, l: ['A', 'B'] }] }, bx)), [dy, dx], [[dx, dy], [-dy, dx], [b[1] + a[1], b[0] + a[0]], [-dx, dy]], gdFq, gdG(Object.assign({ only: 1, kaki: [{ a, b }] }, bx))); }
+    const [p, q] = pick([[2, 1], [-2, 1], [3, 1], [-3, 1], [1, 2], [-3, 2], [2, 3]]), t = pick([1, 2, 3]), a = [ri(-3, 3), ri(-5, 5)], y = a[1] + t * p; return gdMcq(`Kecerunan garis lurus yang melalui ${gdP(...a)} dan (${gdN(a[0] + t * q)}, <i>k</i>) ialah ${gdF(p, q)}. Cari nilai <i>k</i>.`, '', y, [a[1] - t * p, t * p, a[1] + t * q, -y], gdN);
+  },
+  arah: L => {
+    const nm = GDJK.map(k => GDJN[k][0]), j = pick(GDJK), a = [ri(-5, 1), ri(-5, 1)], w = ri(2, 5), h = ri(2, 5), [A, B] = j === 'pos' ? [a, [a[0] + w, a[1] + h]] : j === 'neg' ? [[a[0], a[1] + h], [a[0] + w, a[1]]] : j === 'zero' ? [a, [a[0] + w + 1, a[1]]] : [a, [a[0], a[1] + h + 1]];
+    if (L === 0) return gdMcq('Apakah jenis kecerunan garis lurus ini?', gdG({ x0: -7, x1: 7, y0: -7, y1: 7, lx: 2, ly: 2, gx: 1, gy: 1, seg: [{ a: A, b: B }] }), GDJN[j][0], nm);
+    if (L === 1) return gdMcq(`Garis lurus melalui ${gdP(...A)} dan ${gdP(...B)}. Apakah jenis kecerunannya?`, '', GDJN[j][0], nm);
+    const S = shuffle([[1, 3], [1, 2], [2, 3], [3, 4], [1, 1], [4, 3], [3, 2], [2, 1], [5, 2], [3, 1], [4, 1]]).slice(0, 4).sort((x, y) => y[0] / y[1] - x[0] / x[1]).map((v, i) => [(i === 0 ? pick([-1, -1, 1]) : pick([-1, 1])) * v[0], v[1]]), F = S.map(gdFq); return gdMcq('Garis lurus dengan kecerunan yang manakah paling curam?', '', F[0], F.slice(1));
+  },
+  pintasan: L => {
+    if (L === 0) { let a, b; do { a = nz(-6, 6); b = nz(-6, 6); } while (Math.abs(a) === Math.abs(b)); const t = ri(0, 1); return gdMcq(`Apakah ${t ? GDPX : GDPY} bagi garis lurus ini?`, gdPin(a, b), t ? a : b, [t ? b : a, t ? -a : -b, t ? -b : -a], gdN); }
+    if (L === 1) { let a, b; do { a = nz(-6, 6); b = nz(-9, 9); } while (Math.abs(a) === Math.abs(b) || gdR(b, a)[1] > 5); return gdMcq(ri(0, 1) ? 'Apakah kecerunan garis lurus ini?' : `Pintasan-<i>x</i> ialah ${gdN(a)} dan pintasan-<i>y</i> ialah ${gdN(b)}. Apakah kecerunan garis lurus ini?`, gdPin(a, b), [-b, a], [[b, a], [a, b], [-a, b]], gdFq); }
+    const [p, q] = pick([[2, 1], [-2, 1], [3, 1], [-3, 1], [3, 2], [-3, 2], [4, 3], [1, 2]]), x = nz(-3, 3) * q, y = -p * x / q; return ri(0, 1) ? gdMcq(`Kecerunan ialah ${gdF(p, q)} dan pintasan-<i>x</i> ialah ${gdN(x)}. Apakah pintasan-<i>y</i>?`, '', y, [-y, x, -x], gdN) : gdMcq(`Kecerunan ialah ${gdF(p, q)} dan pintasan-<i>y</i> ialah ${gdN(y)}. Apakah pintasan-<i>x</i>?`, '', x, [-x, y, -y], gdN);
+  }
 };
 const CQT = { jarak: 'Jarak & kecerunan', duaTitik: 'Rumus dua titik', arah: 'Arah kecerunan', pintasan: 'Pintasan' };
-function gdCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.jarak;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['jarak', 'jarak', 'duaTitik', 'arah', 'pintasan'] : Object.keys(CQT);
-  return gdCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return gdCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
-
-/* pecahan bertingkat & punca (25 Nov): semua soalan Latihan, Lembaran, game & kuiz melalui gdBtO */
-for (const s in GEN) for (const l in GEN[s]) GEN[s][l] = GEN[s][l].map(f => (...a) => gdBtO(f(...a)));
-if (typeof WG === 'object') for (const k in WG) { const f = WG[k]; WG[k] = (...a) => gdBtO(f(...a)); }
-{ const c0 = cq, g0 = gq; cq = (...a) => gdBtO(c0(...a)); gq = (...a) => gdBtO(g0(...a)); }
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
