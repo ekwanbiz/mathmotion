@@ -1,968 +1,458 @@
 'use strict';
 /* =================== SERAKAN · SOALAN BAB 8 SUKATAN SERAKAN DATA TAK TERKUMPUL (Tingkatan 4) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "sk" / "SK" supaya tidak bertembung dengan teras.
-// Kuartil mengikut buku teks KSSM: Q1 = nilai tengah bahagian data sebelum median, Q3 = nilai tengah bahagian
-// data selepas median (median tidak dimasukkan apabila n ganjil). Varians σ² = Σ(x − x̄)² ÷ N = Σx² ÷ N − x̄².
+// Semua nama global berawalan "sk" / "SK". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah harian ditulis penuh satu per satu bersama set nombor yang munasabah. Rajah dilukis daripada data yang sama dengan jawapan.
+// Kuartil: Q₁ = nilai tengah data sebelum median, Q₃ = nilai tengah data selepas median. Jadual kekerapan (jumlah gandaan 4): cerapan ke-¼N dan ke-¾N.
 
-/* =================== pembantu nombor & statistik =================== */
-const skN = x => { let v = Math.round(x * 100) / 100; if (Object.is(v, -0) || Math.abs(v) < 1e-9) v = 0; return (v < 0 ? '−' : '') + String(Math.abs(v)); };
-const skClean = x => Math.abs(Math.round(x * 100) - x * 100) < 1e-7;
-const skL = a => a.map(skN).join(', ');
-const skSum = a => a.reduce((s, x) => s + x, 0);
-const skSort = a => a.slice().sort((p, q) => p - q);
-const skMean = a => skSum(a) / a.length;
+const skRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const skRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const skS = (r, a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = r.i(0, i); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const skAcak = (r, a) => { let b, k = 0; do b = skS(r, a); while (k++ < 30 && (b.every((v, i) => !i || b[i - 1] <= v) || b[b.length - 1] === Math.max(...a) || b[0] === Math.min(...a))); return b; };
+const skBul = (v, t = 2) => { const k = 10 ** t; return Math.round(v * k + 1e-7 * Math.sign(v)) / k; };
+const skN = (v, t = 2) => { const x = skBul(v, t), [a, b] = String(Math.abs(x)).split('.'); return (x < 0 ? '−' : '') + a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? '.' + b : ''); };
+const skN4 = v => skN(v, 4);
+const skTepat = (v, t = 2) => Math.abs(v * 10 ** t - Math.round(v * 10 ** t)) < 1e-6;
+const skF2 = v => skTepat(v) ? skN(v) : (() => { const s = skBul(v).toFixed(2).split('.'); return skN(+s[0]) + '.' + s[1]; })();
+const skBdr = (...v) => v.every(x => skTepat(x)) ? '' : ' Berikan jawapan betul kepada dua tempat perpuluhan.';
+const skSum = a => skBul(a.reduce((x, y) => x + y, 0), 6);
+const skSort = a => a.slice().sort((x, y) => x - y);
+const skMin = a => skSum(a) / a.length;
+const skKd = a => skSum(a.map(x => x * x));
+const skVar = a => { const m = skMin(a); return a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length; };
+const skSd = a => Math.sqrt(skVar(a));
 const skMed = a => { const s = skSort(a), n = s.length; return (s[(n - 1) >> 1] + s[n >> 1]) / 2; };
-const skLow = a => { const s = skSort(a); return s.slice(0, s.length >> 1); };
-const skUp = a => { const s = skSort(a); return s.slice((s.length + 1) >> 1); };
-const skQ1 = a => skMed(skLow(a));
-const skQ3 = a => skMed(skUp(a));
-const skJul = a => Math.max(...a) - Math.min(...a);
-const skJak = a => skQ3(a) - skQ1(a);
-const skVar = a => { const m = skMean(a); return skSum(a.map(x => (x - m) * (x - m))) / a.length; };
-const skSq = a => skSum(a.map(x => x * x));
-// sisihan piawai sebagai teks: tepat jika ≤ 2 t.p., jika tidak dibundarkan kepada 2 t.p.
-const skSdT = v2 => { const s = Math.sqrt(v2); return skClean(s) ? skN(s) : (Math.round(s * 100) / 100).toFixed(2); };
-const skSdV = v2 => Math.round(Math.sqrt(v2) * 100) / 100;
-const skPlus = a => a.map(skN).join(' + ');
-const skDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-// rawak: skRG untuk Latihan Kelas / games, skRW (berbenih) untuk Lembaran Kerja
-const skRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
-const skRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const skShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// buang unit daripada jawapan jika ayat soalan tidak menyebut konteks (unit tidak diketahui murid)
-const skFixU = (res, key, u) => { if (u && !res.q.includes(key)) { res.ans = res.ans.split(u).join(''); if (res.work) res.work = res.work.map(w => w.split(u).join('')); } return res; };
-const SKQ1 = 'Q<sub>1</sub>', SKQ3 = 'Q<sub>3</sub>', SKV = 'σ<sup>2</sup>', SKXB = 'x̄';
+const skBwh = a => skSort(a).slice(0, a.length >> 1), skAts = a => skSort(a).slice((a.length + 1) >> 1);
+const skQ1 = a => skMed(skBwh(a)), skQ3 = a => skMed(skAts(a));
+const skMx = a => Math.max(...a), skMn = a => Math.min(...a);
+const skJul = a => skBul(skMx(a) - skMn(a), 6), skJak = a => skBul(skQ3(a) - skQ1(a), 6);
+const skLima = a => [skMn(a), skQ1(a), skMed(a), skQ3(a), skMx(a)];
+const skUl = (v, f) => [].concat(...v.map((x, i) => Array(f[i]).fill(x)));
+const skL = a => a.map(v => skN(v)).join(', ');
+const skDan = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : '' + a[0];
+const skDanN = a => skDan(a.map(v => skN(v)));
+const skI = s => `<i>${s}</i>`;
+const skCap = s => s[0].toUpperCase() + s.slice(1);
+const SKX = '<i>x̄</i>', SKSX = 'Σ<i>x</i>', SKSX2 = 'Σ<i>x</i>²', SKSS = '<i>σ</i>', SKV = '<i>σ</i>²';
+const SKNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const skDuaNama = r => { const a = r.p(SKNAMA); let b; do b = r.p(SKNAMA); while (b === a); return [a, b]; };
+// soalan panjang: ayat situasi, kemudian bahagian (a), (b), …
+const skJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const skA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const skDua = (...f) => f.filter(Boolean).join('<div style="height:10px"></div>');
+// data berbentuk loceng (munasabah bagi jisim, markah, umur …)
+const skLoc = (r, n, mu, sd, lo, hi) => { const o = []; while (o.length < n) { const v = Math.round(mu + sd * 1.9 * (r.i(0, 1000) + r.i(0, 1000) + r.i(0, 1000) - 1500) / 1000); if (v >= lo && v <= hi) o.push(v); } return o; };
 
-/* =================== konteks data =================== */
-const SKCTX = [
-  { t: n => `markah kuiz ${n} orang murid`, lo: 3, hi: 20, u: '' },
-  { t: n => `bilangan buku yang dibaca oleh ${n} orang murid dalam sebulan`, lo: 0, hi: 12, u: '' },
-  { t: n => `jisim, dalam kg, ${n} ekor kambing`, lo: 18, hi: 40, u: ' kg' },
-  { t: n => `masa, dalam minit, ${n} orang murid berjalan ke sekolah`, lo: 4, hi: 25, u: ' minit' },
-  { t: n => `suhu, dalam °C, di sebuah bandar selama ${n} hari`, lo: 24, hi: 35, u: '°C' },
-  { t: n => `tinggi, dalam cm, ${n} pokok cili`, lo: 20, hi: 45, u: ' cm' },
-  { t: n => `bilangan pelanggan sebuah kedai dalam ${n} jam`, lo: 5, hi: 30, u: '' },
-  { t: n => `skor ${n} orang peserta pertandingan memanah`, lo: 10, hi: 30, u: '' }
-];
-const SKPLOT = [ // plot titik / plot batang-dan-daun: [paksi, subjek]
-  { x: 'Bilangan gol', who: 'perlawanan' }, { x: 'Markah kuiz', who: 'murid' }, { x: 'Bilangan buku', who: 'murid' },
-  { x: 'Bilangan kereta', who: 'keluarga' }, { x: 'Saiz kasut', who: 'murid' }, { x: 'Bilangan ikan ditangkap', who: 'nelayan' }
-];
-const SKBD = [ // plot batang-dan-daun (data dua digit)
-  { nm: 'markah ujian', who: 'murid', u: '' }, { nm: 'jisim, dalam kg,', who: 'murid', u: ' kg' }, { nm: 'umur', who: 'pengunjung', u: ' tahun' },
-  { nm: 'skor', who: 'pemain', u: '' }, { nm: 'tinggi lompatan, dalam cm,', who: 'atlet', u: ' cm' }
-];
-const SKBOX = [ // plot kotak: [nama, unit, subjek, lo, hi, langkah]
-  { x: 'Markah', nm: 'markah ujian', u: '', who: 'murid', lo: 20, hi: 100, st: 5 },
-  { x: 'Jisim (kg)', nm: 'jisim', u: ' kg', who: 'murid', lo: 30, hi: 70, st: 2 },
-  { x: 'Masa (minit)', nm: 'masa larian', u: ' minit', who: 'peserta', lo: 10, hi: 50, st: 2 },
-  { x: 'Tinggi (cm)', nm: 'tinggi', u: ' cm', who: 'pokok', lo: 10, hi: 50, st: 2 },
-  { x: 'Umur (tahun)', nm: 'umur', u: ' tahun', who: 'pengunjung', lo: 10, hi: 70, st: 5 }
-];
-const SKDUA = [ // dua kumpulan untuk dibanding
-  ['Kelas Amanah', 'Kelas Bestari'], ['Pasukan Helang', 'Pasukan Harimau'], ['Kilang P', 'Kilang Q'],
-  ['Ali', 'Bala'], ['Siti', 'Mei Ling'], ['Kedai A', 'Kedai B']
-];
+/* =================== rajah =================== */
+const skT = (x, y, t, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 14}" font-weight="${o.w || 600}" fill="${o.f || 'var(--tx)'}"${o.c ? ` class="${o.c}"` : ''}${o.i ? ' font-style="italic"' : ''}>${t}</text>`;
+const skLn = (x1, y1, x2, y2, c = 'var(--mu)', w = 2) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}"/>`;
+const skSvg = (W, H, s, lab) => `<svg viewBox="0 0 ${W} ${Math.ceil(H)}" role="img" aria-label="${lab}">${s}</svg>`;
+// jadual: kepala atau lajur pertama berwarna; sel boleh mengandungi '|' untuk pecah baris; sel {i:'p'} = pemboleh ubah condong
+function skTbl(kepala, baris, opt = {}) {
+  const W = 480, n = (kepala || baris[0]).length, l = opt.l || Array(n).fill(1), tot = skSum(l), z = opt.z || 16; let y = 1, s = '';
+  const X = l.map((_, i) => 1 + (W - 2) * skSum(l.slice(0, i)) / tot).concat([W - 1]);
+  const brs = (b, hd) => { const L = Math.max(...b.map(c => String(c && c.i || c).split('|').length)), h = L * z * 1.2 + 15;
+    b.forEach((c, j) => { const tj = hd || (opt.k && j === 0), cx = (X[j] + X[j + 1]) / 2;
+      s += `<rect x="${X[j].toFixed(1)}" y="${y.toFixed(1)}" width="${(X[j + 1] - X[j]).toFixed(1)}" height="${h.toFixed(1)}" fill="${tj ? 'var(--tr)' : 'none'}" fill-opacity=".16" stroke="var(--dim)" stroke-width="1.2"/>`;
+      const t = String(c && c.i || c).split('|'); t.forEach((u, k) => { s += skT(cx, y + h / 2 - (t.length - 1) * z * .6 + z * .35 + k * z * 1.2, u, { z, w: tj ? 700 : 500, i: c && c.i, c: tj ? 'th' : 'td' }); }); });
+    y += h; };
+  if (kepala) brs(kepala, true); baris.forEach(b => brs(b, false));
+  return skSvg(W, y + 1, s, 'Jadual');
+}
+const skJk = (h, fn, v, f, tambah) => skTbl(null, [[h, ...v.map(x => typeof x === 'number' ? skN(x) : x)], [fn, ...f]].concat(tambah || []), { k: 1, l: [v.length > 6 ? 2.6 : 2.3, ...v.map(() => 1)], z: v.length > 6 ? 15 : 16 });
+// garis nombor dengan anak panah. o: lo, hi, st (jarak label), ms (jarak grid kecil), xl nama paksi
+function skGaris(o, L, R, T, B) {
+  const X = v => L + (v - o.lo) / (o.hi - o.lo) * (R - L); let s = '';
+  for (let k = 0, m = Math.round((o.hi - o.lo) / o.ms); k <= m; k++) s += skLn(X(o.lo + k * o.ms), T, X(o.lo + k * o.ms), B, 'var(--grid)', 1);
+  s += skLn(L - 12, B, R + 14, B) + `<path d="M${R + 10} ${B - 5}L${R + 18} ${B}L${R + 10} ${B + 5}" fill="none" stroke="var(--mu)" stroke-width="2"/>`;
+  for (let k = 0, m = Math.round((o.hi - o.lo) / o.st); k <= m; k++) { const v = o.lo + k * o.st; s += skLn(X(v), B - 5, X(v), B + 5) + skT(X(v), B + 22, skN(v), { c: 'xt' }); }
+  return { s: s + (o.xl ? skT((L + R) / 2, B + 44, o.xl, { z: 13, f: 'var(--mu)' }) : ''), X };
+}
+// plot titik (satu atau lebih set, skala sama). sets: [{d, xl}]
+function skTitik(sets, o) {
+  const L = 34, R = 442, g = (R - L) / ((o.hi - o.lo) / o.ms), rr = Math.min(6.5, g * .44), jr = Math.max(rr * 2.35, 9); let y = 14, s = '';
+  sets.forEach((e, j) => { const m = {}; e.d.forEach(v => { const k = skN(v); m[k] = m[k] || [v, 0]; m[k][1]++; }); const tg = Math.max(...Object.values(m).map(a => a[1]), 2), B = y + tg * jr + 14, G = skGaris(Object.assign({}, o, { xl: e.xl }), L, R, y, B); s += G.s;
+    Object.values(m).forEach(([v, k]) => { for (let q = 0; q < k; q++) s += `<circle class="tk" cx="${G.X(v).toFixed(1)}" cy="${(B - 10 - q * jr).toFixed(1)}" r="${rr.toFixed(1)}" fill="var(--${j ? 'pa' : 'pk'})"/>`; });
+    y = B + 60; });
+  return skSvg(480, y - 6, s, 'Plot titik');
+}
+const skDaun = d => { const m = {}; skSort(d).forEach(v => { const b = Math.floor(v / 10); (m[b] = m[b] || []).push(v % 10); }); return m; };
+// plot batang-dan-daun. o.d data, o.u unit; o.ubah {b, j, t}: daun ke-j pada batang b ditulis t (condong)
+function skBat(o) {
+  const m = o.m || skDaun(o.d), ks = Object.keys(m).map(Number), b = []; for (let k = skMn(ks); k <= skMx(ks); k++) b.push([k, m[k] || []]);
+  let s = skT(110, 30, 'Batang', { z: 15, w: 700 }) + skT(300, 30, 'Daun', { z: 15, w: 700 }) + skLn(50, 40, 440, 40) + skLn(150, 14, 150, 48 + b.length * 27);
+  b.forEach(([k, d], i) => { const y = 62 + i * 27; s += skT(118, y, k, { z: 18, c: 'bt' }); d.forEach((v, j) => { const u = o.ubah && o.ubah.b === k && o.ubah.j === j; s += skT(172 + j * 23, y, u ? o.ubah.t : v, { z: 18, w: u ? 700 : 500, i: u, f: u ? 'var(--pk)' : undefined, c: 'dn' }); }); });
+  const H = 48 + b.length * 27 + 28; return skSvg(480, H + 12, s + skT(240, H - 2, `Kekunci: ${b[0][0]} | ${b[0][1][0]} bermaksud ${b[0][0] * 10 + b[0][1][0]}${o.u || ''}`, { c: 'kk' }), 'Plot batang-dan-daun');
+}
+// plot batang-dan-daun bagi dua set data (daun kiri = A, daun kanan = B)
+function skBat2(A, B, la, lb, u = '') {
+  const a = skDaun(A), b = skDaun(B), ks = Object.keys(a).concat(Object.keys(b)).map(Number), lo = skMn(ks), hi = skMx(ks), n = hi - lo + 1, mw = Math.max(...Object.values(a).concat(Object.values(b)).map(x => x.length)), g = Math.min(22, 178 / mw);
+  let s = skT(112, 30, la, { z: 15, w: 700, f: 'var(--pk)' }) + skT(240, 30, 'Batang', { z: 14, w: 700 }) + skT(368, 30, lb, { z: 15, w: 700, f: 'var(--pa)' }) + skLn(24, 40, 456, 40) + skLn(212, 14, 212, 48 + n * 27) + skLn(268, 14, 268, 48 + n * 27);
+  for (let k = lo; k <= hi; k++) { const y = 62 + (k - lo) * 27; s += skT(240, y, k, { z: 18, c: 'bt' }); (a[k] || []).forEach((v, j) => { s += skT(197 - j * g, y, v, { z: 17, w: 500, c: 'dka' }); }); (b[k] || []).forEach((v, j) => { s += skT(283 + j * g, y, v, { z: 17, w: 500, c: 'dkb' }); }); }
+  const H = 48 + n * 27 + 28, ka = +Object.keys(a)[0], kb = +Object.keys(b)[0];
+  return skSvg(480, H + 32, s + skT(240, H - 2, `Kekunci ${la}: ${a[ka][0]} | ${ka} bermaksud ${ka * 10 + a[ka][0]}${u}`, { c: 'kk' }) + skT(240, H + 20, `Kekunci ${lb}: ${kb} | ${b[kb][0]} bermaksud ${kb * 10 + b[kb][0]}${u}`, { c: 'kk' }), 'Plot batang-dan-daun dua set data');
+}
+// plot kotak. sets: [{n nama, v [min, Q1, median, Q3, maks]}]
+function skKotak(sets, o) {
+  const nama = sets.some(e => e.n), L = nama ? 96 : 34, R = 442, T = 12, h = 62, B = T + sets.length * h + 6, G = skGaris(o, L, R, T, B), X = G.X; let s = G.s;
+  sets.forEach((e, j) => { const y = T + h * j + h / 2 + 1, c = `var(--${['pk', 'pa', 'gr'][j]})`, [a, b, m, d, z] = e.v.map(X);
+    s += skLn(a, y, b, y, c, 2.5) + skLn(d, y, z, y, c, 2.5) + `<rect class="kt" x="${b.toFixed(2)}" y="${y - 18}" width="${(d - b).toFixed(2)}" height="36" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width="2.5"/>` + skLn(m, y - 18, m, y + 18, c, 2.5);
+    [a, b, m, d, z].forEach(x => { s += `<circle class="kn" cx="${x.toFixed(2)}" cy="${y}" r="4.2" fill="var(--tx)"/>`; });
+    if (e.n) s += skT(8, y + 5, e.n, { a: 'start', z: 14, w: 700, f: c }); });
+  return skSvg(480, B + (o.xl ? 56 : 34), s, 'Plot kotak');
+}
+const skSkala = (vs, st, ms) => ({ lo: Math.floor(skMn(vs) / st) * st, hi: Math.ceil(skMx(vs) / st) * st, st, ms });
 
-/* =================== rajah (SVG, warna var(--…)) =================== */
-const skT = (x, y, t, c = 'tx', sz = 16, a = 'middle', w = 700) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const skLn = (x1, y1, x2, y2, c = 'mu', w = 2.5, dash) => `<line x1="${+x1.toFixed(1)}" y1="${+y1.toFixed(1)}" x2="${+x2.toFixed(1)}" y2="${+y2.toFixed(1)}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="6 5"' : ''}/>`;
-const skRect = (x, y, w, h, c = 'bd', fill = 'surf', op = 1, rx = 6) => `<rect x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" width="${+w.toFixed(1)}" height="${+h.toFixed(1)}" rx="${rx}" style="fill:var(--${fill});fill-opacity:${op};stroke:var(--${c})" stroke-width="2"/>`;
-const skSvg = (w, h, s, label) => `<svg viewBox="0 0 ${Math.round(w)} ${Math.round(h)}" role="img" aria-label="${esc(label)}" font-family="Inter, sans-serif">${s}</svg>`;
-function skChipsFig(vals, label, hl) {
-  const per = Math.min(6, vals.length), rows = Math.ceil(vals.length / per), cw = 48, gap = 8, W = Math.max(320, per * (cw + gap) + 24);
-  let s = '';
-  vals.forEach((v, i) => {
-    const r = Math.floor(i / per), c = i % per, n = Math.min(per, vals.length - r * per), x0 = (W - (n * (cw + gap) - gap)) / 2, on = hl && hl.includes(i);
-    s += skRect(x0 + c * (cw + gap), 14 + r * 52, cw, 42, on ? 'pa' : 'bd', on ? 'pa' : 'surf', on ? .2 : 1, 9) + skT(x0 + c * (cw + gap) + cw / 2, 35 + r * 52, skN(v), 'tx', 18);
-  });
-  return skSvg(W, rows * 52 + 20, s, label || 'Set data');
-}
-// garis nombor: pulangkan [svg, X]
-function skAxis(lo, hi, L, R, y, st, lab) {
-  const X = v => L + (v - lo) / (hi - lo) * (R - L);
-  let s = skLn(L - 8, y, R + 8, y, 'mu', 2.5);
-  const L0 = st * lab, isLab = v => Math.abs(v / L0 - Math.round(v / L0)) < 1e-9;
-  for (let k = 0, v = lo; v <= hi + 1e-9; k++, v = lo + k * st) s += skLn(X(v), y - 5, X(v), y + 5, 'mu', 2) + (isLab(v) ? skT(X(v), y + 17, skN(v), 'mu', 12.5, 'middle', 600) : '');
-  return [s, X];
-}
-// plot titik satu set
-function skDotFig(data, lo, hi, xl, label) {
-  const cnt = {}; data.forEach(v => (cnt[v] = (cnt[v] || 0) + 1));
-  const mx = Math.max(...Object.values(cnt)), W = 340, L = 24, R = W - 24, gap = 16, base = 26 + mx * gap, H = base + (xl ? 54 : 32);
-  const lab = hi - lo > 12 ? 2 : 1, [ax, X] = skAxis(lo, hi, L, R, base, 1, lab);
-  let s = ax; const k = {};
-  skSort(data).forEach(v => { const j = k[v] || 0; k[v] = j + 1; s += `<circle cx="${+X(v).toFixed(1)}" cy="${+(base - 13 - j * gap).toFixed(1)}" r="6.5" style="fill:var(--tr)"/>`; });
-  if (xl) s += skT(W / 2, base + 40, xl, 'mu', 13, 'middle', 600);
-  return skSvg(W, H, s, label || 'Plot titik');
-}
-// dua plot titik (set A di atas, set B di bawah)
-function skDot2Fig(A, B, lo, hi, la, lb, xl) {
-  const ca = {}, cb = {}; A.forEach(v => (ca[v] = (ca[v] || 0) + 1)); B.forEach(v => (cb[v] = (cb[v] || 0) + 1));
-  const ma = Math.max(...Object.values(ca)), mb = Math.max(...Object.values(cb)), W = 340, L = 24, R = W - 24, gap = 15;
-  const b1 = 34 + ma * gap, b2 = b1 + 62 + mb * gap, H = b2 + (xl ? 52 : 30), lab = hi - lo > 12 ? 2 : 1;
-  const [a1, X] = skAxis(lo, hi, L, R, b1, 1, lab), [a2] = skAxis(lo, hi, L, R, b2, 1, lab);
-  let s = a1 + a2 + skT(L - 6, 12, la, 'tr', 14, 'start') + skT(L - 6, b1 + 40, lb, 'pa', 14, 'start');
-  const put = (D, base, c) => { const k = {}; skSort(D).forEach(v => { const j = k[v] || 0; k[v] = j + 1; s += `<circle cx="${+X(v).toFixed(1)}" cy="${+(base - 12 - j * gap).toFixed(1)}" r="6" style="fill:var(--${c})"/>`; }); };
-  put(A, b1, 'tr'); put(B, b2, 'pa');
-  if (xl) s += skT(W / 2, b2 + 38, xl, 'mu', 13, 'middle', 600);
-  return skSvg(W, H, s, `Plot titik ${la} dan ${lb}`);
-}
-const skStems = d => { const o = {}; skSort(d).forEach(v => (o[Math.floor(v / 10)] = o[Math.floor(v / 10)] || []).push(v % 10)); return o; };
-// plot batang-dan-daun
-function skStemFig(data, label, unit) {
-  const st = skStems(data), ks = Object.keys(st).map(Number), lo = Math.min(...ks), hi = Math.max(...ks), rows = hi - lo + 1;
-  const W = Math.max(300, 140 + Math.max(...Object.values(st).map(a => a.length)) * 22), H = 58 + rows * 28 + 26;
-  let s = skT(70, 18, 'Batang', 'mu', 13, 'middle', 600) + skT(170, 18, 'Daun', 'mu', 13, 'middle', 600) + skLn(100, 32, 100, 32 + rows * 28, 'mu', 2.5);
-  for (let k = lo; k <= hi; k++) { const y = 46 + (k - lo) * 28; s += skT(70, y, String(k), 'tx', 17); (st[k] || []).forEach((d, j) => { s += skT(122 + j * 22, y, String(d), 'tx', 17); }); }
-  s += skT(W / 2, H - 14, `Kekunci: ${lo} | ${st[lo][0]} bermaksud ${lo * 10 + st[lo][0]}${unit || ''}`, 'mu', 13, 'middle', 600);
-  return skSvg(W, H, s, label || 'Plot batang-dan-daun');
-}
-// plot batang-dan-daun berganda (A kiri, B kanan)
-function skStem2Fig(A, B, la, lb) {
-  const sa = skStems(A), sb = skStems(B), ks = Object.keys(sa).concat(Object.keys(sb)).map(Number), lo = Math.min(...ks), hi = Math.max(...ks), rows = hi - lo + 1;
-  const W = 340, H = 64 + rows * 28 + 46, cx = 170;
-  let s = skT(80, 18, la, 'tr', 13) + skT(cx, 18, 'Batang', 'mu', 12, 'middle', 600) + skT(260, 18, lb, 'pa', 13);
-  s += skLn(cx - 20, 32, cx - 20, 32 + rows * 28, 'mu', 2.5) + skLn(cx + 20, 32, cx + 20, 32 + rows * 28, 'mu', 2.5);
-  for (let k = lo; k <= hi; k++) {
-    const y = 46 + (k - lo) * 28; s += skT(cx, y, String(k), 'tx', 17);
-    (sa[k] || []).slice().reverse().forEach((d, j) => { s += skT(cx - 38 - j * 20, y, String(d), 'tr', 17); });
-    (sb[k] || []).forEach((d, j) => { s += skT(cx + 38 + j * 20, y, String(d), 'pa', 17); });
-  }
-  const ka = Object.keys(sa).map(Number)[0], kb = Object.keys(sb).map(Number)[0];
-  s += skT(W / 2, H - 34, `Kekunci: ${sa[ka][0]} | ${ka} | bermaksud ${ka * 10 + sa[ka][0]} (${la})`, 'mu', 12, 'middle', 600);
-  s += skT(W / 2, H - 14, `| ${kb} | ${sb[kb][0]} bermaksud ${kb * 10 + sb[kb][0]} (${lb})`, 'mu', 12, 'middle', 600);
-  return skSvg(W, H, s, `Plot batang-dan-daun berganda ${la} dan ${lb}`);
-}
-// plot kotak: sets = [{v:[min,Q1,med,Q3,maks], lab, c}]
-function skBoxFig(sets, lo, hi, st, xl, label) {
-  const W = 340, L = 26, R = W - 18, n = sets.length, top = sets.some(o => o.lab) ? 30 : 14, bh = 34, gapY = 62;
-  const ay = top + n * gapY + 4, H = ay + (xl ? 50 : 30);
-  const nt = Math.round((hi - lo) / st), lab = nt > 10 ? (nt > 20 ? 5 : 2) : 1, [ax, X] = skAxis(lo, hi, L, R, ay, st, lab);
-  let s = ax;
-  sets.forEach((o, i) => {
-    const y = top + i * gapY + gapY / 2 - 6, [a, b, c, d, e] = o.v, cl = o.c || 'pu';
-    s += skLn(X(a), y, X(b), y, cl, 2.5) + skLn(X(d), y, X(e), y, cl, 2.5) + skLn(X(a), y - 10, X(a), y + 10, cl, 2.5) + skLn(X(e), y - 10, X(e), y + 10, cl, 2.5);
-    s += `<rect x="${+X(b).toFixed(1)}" y="${+(y - bh / 2).toFixed(1)}" width="${+(X(d) - X(b)).toFixed(1)}" height="${bh}" rx="4" style="fill:var(--${cl});fill-opacity:.2;stroke:var(--${cl})" stroke-width="2.5"/>`;
-    s += skLn(X(c), y - bh / 2, X(c), y + bh / 2, 'am', 3);
-    if (o.lab) s += skT(L - 8, y - bh / 2 - 10, o.lab, cl, 13, 'start');
-  });
-  if (xl) s += skT(W / 2, ay + 36, xl, 'mu', 13, 'middle', 600);
-  return skSvg(W, H, s, label || 'Plot kotak');
-}
-// jadual kekerapan mengufuk
-function skTabFig(xl, xs, fs, label) {
-  const n = xs.length, c0 = 130, cw = 40, W = c0 + n * cw + 12;
-  let s = skRect(6, 6, W - 12, 80, 'bd', 'surf', 1, 10) + skLn(6, 46, W - 6, 46, 'bd', 2) + skLn(c0, 6, c0, 86, 'bd', 2);
-  s += skT(c0 / 2 + 3, 26, xl, 'tr', 13) + skT(c0 / 2 + 3, 66, 'Kekerapan', 'pa', 13);
-  xs.forEach((x, i) => { s += skT(c0 + cw * i + cw / 2, 26, skN(x), 'tx', 15) + skT(c0 + cw * i + cw / 2, 66, skN(fs[i]), 'tx', 15); if (i) s += skLn(c0 + cw * i, 6, c0 + cw * i, 86, 'bd', 1); });
-  return skSvg(W, 92, s, label || 'Jadual kekerapan');
-}
-// jadual ringkasan dua kumpulan (baris: [label, a, b])
-function skCmpFig(la, lb, rows, label) {
-  const W = 340, rh = 32, H = (rows.length + 1) * rh + 16;
-  let s = skRect(6, 6, W - 12, H - 12, 'bd', 'surf', 1, 10) + skLn(130, 6, 130, H - 6, 'bd', 2) + skLn(235, 6, 235, H - 6, 'bd', 2) + skLn(6, 6 + rh, W - 6, 6 + rh, 'bd', 2);
-  s += skT(183, 6 + rh / 2, la, 'tr', 13) + skT(288, 6 + rh / 2, lb, 'pa', 13);
-  rows.forEach(([t, a, b], i) => { const y = 6 + rh * (i + 1) + rh / 2; s += skT(68, y, t, 'mu', 14) + skT(183, y, a, 'tx', 15) + skT(288, y, b, 'tx', 15); });
-  return skSvg(W, H, s, label || 'Jadual perbandingan');
-}
-function skCardFig(lines, label) {
-  const W = 340, H = 40 + lines.length * 34;
-  let s = skRect(6, 6, W - 12, H - 12, 'bd', 'surf', 1, 16);
-  lines.forEach(([t, c, sz], i) => { s += skT(W / 2, 38 + i * 34, t, c || 'tx', sz || 19); });
-  return skSvg(W, H, s, label || 'Maklumat soalan');
-}
-
-/* =================== penjana data =================== */
-// data rawak dengan sekurang-kurangnya 'dist' nilai berbeza
-function skData(r, n, lo, hi, dist) {
-  let d; do { d = []; for (let i = 0; i < n; i++) d.push(r.i(lo, hi)); } while (new Set(d).size < (dist || Math.min(n, 4)));
-  return d;
-}
-// data dengan min integer dan varians tepat ≤ 2 t.p.
-function skVarData(r, n, lo, hi) {
-  let d, k = 0;
-  do {
-    d = skData(r, n, lo, hi, Math.min(n, 4));
-    const rem = skSum(d) % n; if (rem) { d[n - 1] += n - rem; }
-    k++;
-  } while ((d[n - 1] > hi + n || !Number.isInteger(skMean(d)) || !skClean(skVar(d)) || !skClean(skSq(d) / n) || skVar(d) === 0) && k < 500);
-  return skShuf(r, d);
-}
-// data dua digit untuk plot batang-dan-daun (3–4 batang)
-function skBDData(r, n) {
-  const s0 = r.i(2, 6), d = [];
-  while (d.length < n) { const v = r.i(s0 * 10, s0 * 10 + r.i(25, 39)); if (d.filter(x => x === v).length < 2) d.push(v); }
-  return d;
-}
-// lima nilai plot kotak
-function skFive(r, c) {
-  const st = c.st, span = c.hi - c.lo, u = Math.round(span / st);
-  let v;
-  do {
-    const a = r.i(0, Math.floor(u * .3)), e = r.i(Math.ceil(u * .7), u);
-    const b = r.i(a + 1, a + Math.max(2, Math.floor((e - a) * .4))), d = r.i(Math.max(b + 2, e - Math.max(2, Math.floor((e - a) * .4))), e - 1);
-    const m = r.i(b + 1, d - 1);
-    v = [a, b, m, d, e].map(k => c.lo + k * st);
-  } while (!(v[0] < v[1] && v[1] < v[2] && v[2] < v[3] && v[3] < v[4]));
-  return v;
-}
-const skFiveOf = d => [Math.min(...d), skQ1(d), skMed(d), skQ3(d), Math.max(...d)];
+/* =================== QV: cara tanya =================== */
+const QV = { tanya: [d => ({ q: d.q })] };
+const skO = o => GEN_LQ('tanya', { q: o.q, ans: o.ans, work: o.work }, Object.assign({}, o.fig ? { fig: o.fig } : {}, o.figAns ? { figAns: o.figAns } : {}, o.lukis ? { kind: 'lukis' } : {}));
+const skQ = (q, ans, work, fig, figAns) => skO({ q, ans, work, fig, figAns });
+const skSatu = (S, r, i) => i == null ? r.p(S) : S[i % S.length];
+const skPilih = (S, r, i) => skO(skSatu(S, r, i)(r));
+const SK = {};
 
 /* =================== jalan kerja =================== */
-function skMedLine(s) {
-  const n = s.length;
-  return n % 2 ? `n = ${n}, median = nilai ke-${(n + 1) / 2} = ${skN(skMed(s))}` : `n = ${n}, median = (${skN(s[n / 2 - 1])} + ${skN(s[n / 2])}) ÷ 2 = ${skN(skMed(s))}`;
-}
-function skHalfLine(h, Q) {
-  const n = h.length;
-  return n % 2 ? `${skL(h)} → ${Q} = ${skN(skMed(h))}` : `${skL(h)} → ${Q} = (${skN(h[n / 2 - 1])} + ${skN(h[n / 2])}) ÷ 2 = ${skN(skMed(h))}`;
-}
-function skQWork(d) {
-  const s = skSort(d);
-  return [`Susun mengikut tertib menaik: ${skL(s)}`, skMedLine(s),
-    `Sebelum median: ${skHalfLine(skLow(d), SKQ1)}`, `Selepas median: ${skHalfLine(skUp(d), SKQ3)}`];
-}
-const skJulWork = d => [`Nilai terbesar = ${skN(Math.max(...d))}, nilai terkecil = ${skN(Math.min(...d))}`, `Julat = ${skN(Math.max(...d))} − ${skN(Math.min(...d))} = ${skN(skJul(d))}`];
-function skVarWorkDef(d) {
-  const m = skMean(d), n = d.length, t = skSum(d.map(x => (x - m) * (x - m)));
-  return [`${SKXB} = ${fr(`${skN(skSum(d))}`, `${n}`)} = ${skN(m)}`,
-    `Σ(x − ${SKXB})² = ${d.map(x => `(${skN(x)} − ${skN(m)})²`).join(' + ')}`,
-    `= ${d.map(x => skN((x - m) * (x - m))).join(' + ')} = ${skN(t)}`,
-    `${SKV} = ${fr(`${skN(t)}`, `${n}`)} = ${skN(skVar(d))}`];
-}
-function skVarWorkAlt(d) {
-  const m = skMean(d), n = d.length, t = skSq(d);
-  return [`Σx = ${skPlus(d)} = ${skN(skSum(d))}, ${SKXB} = ${fr(`${skN(skSum(d))}`, `${n}`)} = ${skN(m)}`,
-    `Σx² = ${d.map(x => `${skN(x)}²`).join(' + ')} = ${skN(t)}`,
-    `${SKV} = ${fr(`${skN(t)}`, `${n}`)} − ${skN(m)}² = ${skN(t / n)} − ${skN(m * m)} = ${skN(skVar(d))}`,
-    `σ = ${rt(skN(skVar(d)))} = ${skSdT(skVar(d))}`];
-}
+const skWJul = (d, u = '') => `Julat = ${skN(skMx(d))} − ${skN(skMn(d))} = ${skN(skJul(d))}${u}`;
+const skTgh = (h, nm) => { const n = h.length, s = skSort(h); return n % 2 ? `${nm} = ${skN(s[n >> 1])}` : `${nm} = ${fr(`${skN(s[n / 2 - 1])} + ${skN(s[n / 2])}`, 2)} = ${skN(skMed(s))}`; };
+const skWQ = d => [`Susun data mengikut tertib menaik: ${skL(skSort(d))}`, skTgh(d, 'Median'), `Data sebelum median: ${skL(skBwh(d))}. ${skTgh(skBwh(d), 'Q₁')}`, `Data selepas median: ${skL(skAts(d))}. ${skTgh(skAts(d), 'Q₃')}`];
+const skWJak = (d, u = '') => `Julat antara kuartil = Q₃ − Q₁ = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}${u}`;
+const skHampir = v => skTepat(v) ? `= ${skN(v)}` : `= ${skF2(v)} (betul kepada dua tempat perpuluhan)`;
+const skWAkar = (v, u = '') => `Sisihan piawai, ${SKSS} = ${rt(skN4(v))} = ${skF2(Math.sqrt(v))}${u}`;
+const skWMin = (T, n) => `Min, ${SKX} = ${fr(skN(T), n)} = ${skN4(T / n)}`;
+const skWVar = (n, T, K) => `Varians, ${SKV} = ${fr(SKSX2, 'N')} − ${SKX}² = ${fr(skN(K), n)} − ${skN4(T / n)}² ${skHampir(K / n - (T / n) ** 2)}`;
+const skWSd = (d, sd = true, u = '') => [`${SKSX} = ${d.map(v => skN(v)).join(' + ')} = ${skN(skSum(d))}`, skWMin(skSum(d), d.length), `${SKSX2} = ${d.map(v => skN(v) + '²').join(' + ')} = ${skN(skKd(d))}`, skWVar(d.length, skSum(d), skKd(d))].concat(sd ? [skWAkar(skVar(d), u)] : []);
+const skWTakrif = d => { const m = skMin(d); return [`${SKSX} = ${d.map(v => skN(v)).join(' + ')} = ${skN(skSum(d))}`, skWMin(skSum(d), d.length), `Σ(<i>x</i> − ${SKX})² = ${d.map(v => `(${skN(v)} − ${skN(m)})²`).join(' + ')} = ${skN(skVar(d) * d.length)}`, `Varians, ${SKV} = ${fr(`Σ(<i>x</i> − ${SKX})²`, 'N')} = ${fr(skN(skVar(d) * d.length), d.length)} = ${skN(skVar(d))}`]; };
+const skWFsd = (v, f, u = '') => { const n = skSum(f), T = skSum(v.map((x, i) => x * f[i])), K = skSum(v.map((x, i) => x * x * f[i])), q = K / n - (T / n) ** 2; return [`Σ<i>f</i> = ${f.join(' + ')} = ${n}`, `Σ<i>fx</i> = ${v.map((x, i) => `${f[i]}(${skN(x)})`).join(' + ')} = ${skN(T)}`, `Min, ${SKX} = ${fr(skN(T), n)} = ${skN4(T / n)}`, `Σ<i>fx</i>² = ${v.map((x, i) => `${f[i]}(${skN(x)})²`).join(' + ')} = ${skN(K)}`, `Varians, ${SKV} = ${fr('Σ<i>fx</i>²', 'Σ<i>f</i>')} − ${SKX}² = ${fr(skN(K), n)} − ${skN4(T / n)}² ${skHampir(q)}`, skWAkar(q, u)]; };
+const skLong = f => { let t = 0; return f.map(x => (t += x)); };
+const skWFq = (v, f) => { const n = skSum(f), d = skUl(v, f), c = skLong(f), a = n / 4, b = 3 * n / 4, ps = k => { const i = c.findIndex(x => x >= k); return `${i ? c[i - 1] + 1 : 1} hingga ${c[i]}`; }; return [`Jumlah kekerapan = ${n}`, `Kekerapan longgokan: ${c.join(', ')}`, `Q₁ = cerapan ke-(${fr(1, 4)} × ${n}) = cerapan ke-${a}, iaitu antara cerapan ke-${ps(a)}. Q₁ = ${skN(d[a - 1])}`, `Q₃ = cerapan ke-(${fr(3, 4)} × ${n}) = cerapan ke-${b}, iaitu antara cerapan ke-${ps(b)}. Q₃ = ${skN(d[b - 1])}`, skWJak(d)]; };
 
-/* =================== pernyataan betul / salah =================== */
-const SKBS1 = [
-  ['Serakan menunjukkan sejauh mana nilai-nilai dalam suatu set data tersebar.', true, 'Serakan mengukur sejauh mana data tersebar atau tertumpu.'],
-  ['Dua set data yang mempunyai min yang sama mesti mempunyai serakan yang sama.', false, 'Min yang sama tidak bermakna serakan sama; julat atau taburan boleh berbeza.'],
-  ['Kekunci dalam plot batang-dan-daun menerangkan nilai yang diwakili oleh batang dan daun.', true, 'Contohnya, kekunci 4 | 5 bermaksud 45.'],
-  ['Set data yang mempunyai julat lebih kecil adalah kurang terserak.', true, 'Julat yang kecil menunjukkan data lebih tertumpu.'],
-  ['Dalam plot titik, setiap titik mewakili satu data.', true, 'Setiap ● ditanda di atas nilai bagi satu data.'],
-  ['Daun dalam plot batang-dan-daun tidak perlu disusun.', false, 'Daun perlu disusun mengikut tertib menaik.'],
-  ['Data yang lebih terserak menunjukkan prestasi yang lebih konsisten.', false, 'Data yang kurang terserak (lebih tertumpu) menunjukkan prestasi yang lebih konsisten.'],
-  ['Plot titik membantu kita melihat nilai yang jauh daripada data lain.', true, 'Nilai yang terpencil jelas kelihatan pada plot titik.']
+/* =================== konteks data =================== */
+const SK_L = [
+  { s: n => `jisim, dalam kg, ${n} orang murid Tingkatan 4`, t: 'Jisim (kg)', j: 'jisim', u: ' kg', a: [56, 7, 42, 82] },
+  { s: n => `markah ujian Matematik ${n} orang murid`, t: 'Markah', j: 'markah', u: '', a: [63, 12, 32, 96] },
+  { s: n => `umur, dalam tahun, ${n} orang peserta larian amal`, t: 'Umur (tahun)', j: 'umur', u: ' tahun', a: [36, 9, 18, 65] },
+  { s: n => `masa, dalam minit, yang diambil oleh ${n} orang murid untuk pergi ke sekolah`, t: 'Masa (minit)', j: 'masa', u: ' minit', a: [20, 7, 5, 40] },
+  { s: n => `tinggi, dalam cm, ${n} batang anak pokok durian`, t: 'Tinggi (cm)', j: 'tinggi', u: ' cm', a: [45, 9, 24, 72] },
+  { s: n => `bilangan pelanggan sebuah kedai runcit dalam ${n} hari`, t: 'Bilangan pelanggan', j: 'bilangan pelanggan', u: ' orang', a: [58, 11, 30, 92] }
 ];
-const SKBS2 = [
-  ['Julat hanya menggunakan nilai terbesar dan nilai terkecil dalam set data.', true, 'Julat = nilai terbesar − nilai terkecil.'],
-  ['Julat antara kuartil terjejas teruk oleh pencilan.', false, 'Julat antara kuartil tidak menggunakan nilai terbesar dan terkecil, jadi kurang terjejas oleh pencilan.'],
-  ['Sisihan piawai menggunakan semua nilai dalam set data.', true, 'Setiap nilai digunakan untuk mengira Σ(x − x̄)².'],
-  ['Unit varians sama dengan unit data.', false, 'Unit varians ialah kuasa dua unit data. Sisihan piawai mempunyai unit yang sama dengan data.'],
-  ['Varians boleh mempunyai nilai negatif.', false, 'Varians ialah purata kuasa dua, jadi tidak mungkin negatif.'],
-  ['Sisihan piawai ialah punca kuasa dua varians.', true, 'σ = ' + rt('σ²')],
-  ['Sisihan piawai yang kecil menunjukkan data tertumpu berhampiran min.', true, 'Beza setiap data dengan min adalah kecil.'],
-  ['Jika semua nilai dalam set data adalah sama, sisihan piawai ialah 0.', true, 'Setiap x − x̄ = 0, maka σ² = 0 dan σ = 0.']
+const skData = (r, c, n, syarat) => { let d, k = 0; do d = skLoc(r, n, ...c.a); while (k++ < 500 && (new Set(d).size < n - 3 || (syarat && !syarat(d)))); return d; };
+const SK_F = [ // jadual kekerapan: v nilai, F bentuk kekerapan (ditambah hingar kecil)
+  { s: 'skor sekumpulan murid dalam satu kuiz Kimia', h: 'Skor', fn: 'Bilangan murid', b: 'skor', v: [3, 4, 5, 6, 7, 8], u: '', F: [[2, 5, 8, 9, 6, 3], [3, 7, 9, 6, 4, 2], [2, 4, 6, 10, 8, 4]] },
+  { s: 'bilangan buku yang dibaca oleh sekumpulan murid dalam sebulan', h: 'Bilangan buku', fn: 'Bilangan murid', b: 'bilangan buku yang dibaca', v: [0, 1, 2, 3, 4, 5], u: ' buah buku', F: [[3, 6, 9, 7, 4, 1], [5, 8, 7, 4, 2, 1], [2, 5, 7, 8, 5, 2]] },
+  { s: 'wang saku harian bagi sekumpulan murid', h: 'Wang saku (RM)', fn: 'Bilangan murid', b: 'wang saku', v: [4, 5, 6, 7, 8, 9], rm: 1, u: '', F: [[4, 9, 7, 6, 3, 1], [2, 6, 10, 7, 4, 2], [3, 5, 8, 8, 5, 2]] },
+  { s: 'umur peserta sebuah kem motivasi', h: 'Umur (tahun)', fn: 'Bilangan peserta', b: 'umur peserta', v: [13, 14, 15, 16, 17], u: ' tahun', F: [[6, 9, 11, 10, 5], [8, 12, 9, 6, 4], [4, 7, 12, 11, 7]] },
+  { s: 'bilangan gol yang dijaringkan oleh sebuah pasukan hoki dalam beberapa perlawanan', h: 'Bilangan gol', fn: 'Bilangan perlawanan', b: 'bilangan gol', v: [0, 1, 2, 3, 4], u: ' gol', F: [[3, 6, 7, 5, 2], [4, 7, 5, 3, 1], [2, 5, 8, 4, 3]] },
+  { s: 'diameter sekumpulan biji limau', h: 'Diameter (cm)', fn: 'Bilangan limau', b: 'diameter limau', v: [6, 6.2, 6.4, 6.6, 6.8, 7], u: ' cm', F: [[4, 8, 11, 12, 7, 3], [3, 7, 10, 9, 6, 2], [5, 9, 12, 8, 5, 2]] }
 ];
-const SKBS3 = [
-  ['Plot kotak dibina menggunakan nilai minimum, Q1, median, Q3 dan nilai maksimum.', true, 'Plot kotak menggunakan lima nilai ini.'],
-  ['Panjang kotak dalam plot kotak mewakili julat.', false, 'Panjang kotak mewakili julat antara kuartil, Q3 − Q1.'],
-  ['Kira-kira 50% data terletak di dalam kotak.', true, 'Kotak bermula di Q1 dan berakhir di Q3.'],
-  ['Garis median sentiasa berada di tengah-tengah kotak.', false, 'Median boleh lebih dekat dengan Q1 atau Q3.'],
-  ['Bahagian plot kotak yang lebih panjang mengandungi lebih banyak data.', false, 'Setiap bahagian mengandungi kira-kira 25% data; bahagian panjang bermakna data lebih terserak.'],
-  ['Plot kotak boleh digunakan untuk membanding serakan dua set data.', true, 'Bandingkan panjang kotak (JAK) dan panjang keseluruhan (julat).']
+const skFrek = (r, c, syarat) => { let f, k = 0; do f = r.p(c.F).map(x => Math.max(1, x + r.i(-1, 2))); while (k++ < 3000 && !(syarat ? syarat(f) : true)); return f; };
+const skQok = v => f => { const n = skSum(f), d = skUl(v, f); return n % 4 === 0 && d[n / 4 - 1] === d[n / 4] && d[3 * n / 4 - 1] === d[3 * n / 4] && skQ1(d) !== skQ3(d); };
+const skFj = (c, f, t) => skJk(c.h.replace('Bilangan ', 'Bilangan|').replace('Wang saku ', 'Wang saku|').replace('Diameter ', 'Diameter|'), c.fn.replace('Bilangan ', 'Bilangan|'), c.v, f, t);
+const skU = (c, v) => c.rm ? 'RM' + skF2(v).replace(/^(\S+\.\d)$/, '$10') : skF2(v) + c.u;
+
+/* =================== 8.1 · mudah =================== */
+const SK_BZ = [
+  ['Suhu maksimum, dalam °C, di 10 buah bandar pada suatu hari dicatatkan seperti yang berikut.', 'suhu', 'terendah', 'tertinggi', '°C', [[33, 29, 34, 31, 28, 35, 32, 30, 33, 31], [30, 32, 27, 34, 33, 31, 29, 34, 28, 32], [23, 31, 33, 30, 34, 32, 29, 33, 31, 28]]],
+  ['Jarak, dalam km, dari rumah ke sekolah bagi 8 orang guru dicatatkan seperti yang berikut.', 'jarak', 'terdekat', 'terjauh', ' km', [[6.5, 12.4, 3.2, 8.7, 15.1, 4.8, 9.6, 7.3], [2.4, 10.8, 5.6, 18.2, 7.7, 11.5, 3.9, 6.1], [14.6, 9.3, 1.8, 5.5, 20.4, 8.2, 12.7, 4.1]]],
+  ['Tinggi, dalam cm, bagi 9 orang pemain bola tampar dicatatkan seperti yang berikut.', 'tinggi', 'terendah', 'tertinggi', ' cm', [[172, 168, 181, 175, 164, 178, 170, 185, 174], [169, 177, 183, 166, 171, 180, 174, 188, 173], [176, 162, 179, 170, 184, 167, 173, 181, 169]]],
+  ['Markah 10 orang murid dalam satu ujian Sejarah dicatatkan seperti yang berikut.', 'markah', 'terendah', 'tertinggi', '', [[58, 72, 41, 85, 66, 93, 54, 77, 62, 80], [70, 48, 88, 63, 35, 76, 91, 59, 67, 82], [64, 79, 52, 96, 73, 45, 81, 60, 68, 87]]]
 ];
-const SKBS4 = [
-  ['Jika setiap nilai ditambah 5, sisihan piawai juga bertambah 5.', false, 'Tambah pemalar tidak mengubah sisihan piawai.'],
-  ['Jika setiap nilai didarab 3, varians menjadi 9 kali ganda.', true, 'Varians didarab 3² = 9.'],
-  ['Jika setiap nilai ditolak 2, julat antara kuartil tidak berubah.', true, 'Tolak pemalar hanya mengalihkan data.'],
-  ['Jika setiap nilai dibahagi 2, sisihan piawai juga dibahagi 2.', true, 'Sisihan piawai berubah mengikut nisbah yang sama.'],
-  ['Pencilan memberi kesan yang besar kepada julat.', true, 'Julat menggunakan nilai terbesar atau terkecil, iaitu pencilan itu sendiri.'],
-  ['Jika setiap nilai didarab 2, julat tidak berubah.', false, 'Julat juga didarab 2.'],
-  ['Menambah satu nilai yang sama dengan min akan menambah sisihan piawai.', false, 'Nilai yang sama dengan min menjadikan data lebih tertumpu, jadi sisihan piawai berkurang.'],
-  ['Jika setiap nilai ditambah 4, varians bertambah 16.', false, 'Tambah pemalar tidak mengubah varians.']
+SK.beza = (r, i) => { const [q, j, a, b, u, S] = skSatu(SK_BZ, r, i), d = skAcak(r, r.p(S)); return skQ(skJ(`${q}<br>${skL(d)}`, `Tentukan ${j} ${a} dan ${j} ${b}.`, `Hitung beza antara ${j} ${b} dengan ${j} ${a}.`), skA(`${skCap(j)} ${a} = ${skN(skMn(d))}${u}, ${j} ${b} = ${skN(skMx(d))}${u}`, `${skN(skJul(d))}${u}`), [`Cerapan terkecil ialah ${skN(skMn(d))} dan cerapan terbesar ialah ${skN(skMx(d))}.`, `Beza = ${skN(skMx(d))}${u} − ${skN(skMn(d))}${u} = ${skN(skJul(d))}${u}`]); };
+const SK_PQ = [
+  ['Masa penggunaan telefon pintar, dalam minit, bagi 12 orang remaja pada suatu hari adalah seperti yang berikut.', 'masa', [[90, 150, 75, 120, 180, 60, 105, 135, 90, 165, 120, 75], [110, 45, 160, 95, 130, 80, 210, 125, 70, 95, 145, 110]]],
+  ['Jisim, dalam kg, bagi 10 buah beg sekolah adalah seperti yang berikut.', 'jisim', [[4.2, 5.6, 3.8, 6.1, 4.9, 5.3, 3.5, 4.7, 5.8, 4.4], [3.9, 6.4, 5.1, 4.6, 7.2, 5.5, 4.1, 6, 3.2, 5.7]]],
+  ['Bilangan pengunjung sebuah muzium dalam 10 hari adalah seperti yang berikut.', 'bilangan pengunjung', [[215, 184, 263, 198, 240, 176, 305, 221, 192, 258], [142, 167, 130, 205, 188, 154, 231, 173, 119, 196]]]
 ];
+SK.pq = (r, i) => { const [q, j, S] = skSatu(SK_PQ, r, i), d = skAcak(r, r.p(S)); return skQ(`${q}<br>${skL(d)}<br>Data ini boleh ditulis dalam bentuk <i>p</i> ≤ ${j} ≤ <i>q</i>. Nyatakan nilai <i>p</i> dan nilai <i>q</i>.`, `<i>p</i> = ${skN(skMn(d))}, <i>q</i> = ${skN(skMx(d))}`, [`<i>p</i> ialah cerapan terkecil, iaitu ${skN(skMn(d))}.`, `<i>q</i> ialah cerapan terbesar, iaitu ${skN(skMx(d))}.`]); };
+const SK_TP = [ // plot titik perpuluhan: [ayat, paksi, benda, sifat, lo, hi, unit, data]
+  ['Gambar rajah menunjukkan plot titik bagi panjang, dalam cm, beberapa helai daun.', 'Panjang (cm)', 'panjang', 'daun terpanjang', 'daun terpendek', 12, 16, ' cm', [[12.3, 12.8, 13.1, 13.1, 13.5, 13.9, 13.9, 13.9, 14.4, 14.7, 15.2, 15.6], [12.6, 13.2, 13.4, 13.4, 13.8, 14.1, 14.1, 14.5, 14.5, 14.5, 15.1, 15.9], [12.1, 12.7, 12.7, 13.3, 13.6, 13.6, 13.6, 14.2, 14.8, 15.3, 15.3, 15.7]]],
+  ['Gambar rajah menunjukkan plot titik bagi jisim, dalam kg, beberapa biji tembikai.', 'Jisim (kg)', 'jisim', 'tembikai yang paling berat', 'tembikai yang paling ringan', 3, 7, ' kg', [[3.4, 3.9, 4.2, 4.2, 4.6, 5, 5, 5.3, 5.8, 6.5], [3.2, 3.7, 4.1, 4.5, 4.5, 4.5, 4.9, 5.4, 5.4, 6.8], [3.6, 4, 4, 4.4, 4.8, 5.1, 5.1, 5.1, 5.9, 6.3]]],
+  ['Gambar rajah menunjukkan plot titik bagi masa, dalam saat, sekumpulan murid dalam acara larian 100 m.', 'Masa (saat)', 'masa', 'larian yang paling perlahan', 'larian yang paling pantas', 12, 16, ' saat', [[12.4, 12.9, 13.2, 13.2, 13.6, 13.7, 14.1, 14.1, 14.6, 15.3], [12.7, 13.1, 13.4, 13.4, 13.4, 13.8, 14.3, 14.7, 15, 15.8], [12.2, 12.8, 13.3, 13.5, 13.5, 14, 14, 14.4, 15.1, 15.5]]]
+];
+SK.titikP = (r, i) => { const [q, xl, j, a, b, lo, hi, u, S] = skSatu(SK_TP, r, i), d = r.p(S); return skQ(`${q}<br>Berapakah beza ${j} antara ${a} dengan ${b}?`, `${skN(skJul(d))}${u}`, [`Titik paling kanan ialah ${skN(skMx(d))} dan titik paling kiri ialah ${skN(skMn(d))}.`, `Beza ${j} = ${skN(skMx(d))}${u} − ${skN(skMn(d))}${u} = ${skN(skJul(d))}${u}`], skTitik([{ d, xl }], { lo, hi, st: 1, ms: .1 })); };
+const SK_TB = [ // plot titik nombor bulat
+  ['skor sekumpulan murid dalam satu kuiz Biologi', 'Skor', 'skor', 'murid', 0, 10, ''], ['bilangan ikan yang ditangkap oleh sekumpulan pemancing', 'Bilangan ikan', 'bilangan ikan', 'pemancing', 0, 10, ' ekor'],
+  ['bilangan jam sekumpulan murid mengulang kaji dalam seminggu', 'Masa (jam)', 'masa', 'murid', 2, 12, ' jam'], ['bilangan percubaan yang diperlukan oleh sekumpulan pemain untuk memasukkan bola ke dalam bakul', 'Bilangan percubaan', 'bilangan percubaan', 'pemain', 1, 11, ' kali']
+];
+const skKerap = d => { const m = new Map(); d.forEach(v => m.set(v, (m.get(v) || 0) + 1)); const k = Math.max(...m.values()); return [[...m.keys()].filter(v => m.get(v) === k), k]; };
+SK.titikB = (r, i) => { const [s, xl, j, o, lo, hi, u] = skSatu(SK_TB, r, i); let d; do d = skLoc(r, r.i(14, 18), (lo + hi) / 2 + r.i(-1, 1), 2, lo, hi); while (skKerap(d)[0].length > 1 || skKerap(d)[1] > 5 || skJul(d) < 5); const [m, k] = skKerap(d);
+  return skQ(skJ(`Gambar rajah menunjukkan plot titik bagi ${s}.`, `Berapakah bilangan ${o} yang terlibat?`, `Nyatakan ${j} yang paling kerap muncul.`, 'Hitung beza antara cerapan terbesar dengan cerapan terkecil.'), skA(`${d.length} orang`, `${m[0]}${u}`, `${skJul(d)}${u}`), [`(a) Terdapat ${d.length} titik pada plot. Setiap titik mewakili satu cerapan.`, `(b) Lajur titik yang paling tinggi ialah pada ${m[0]}, iaitu ${k} titik.`, `(c) ${skMx(d)} − ${skMn(d)} = ${skJul(d)}`], skTitik([{ d, xl }], { lo, hi, st: 1, ms: 1 })); };
+SK.batB = (r, i) => { const c = skSatu(SK_L, r, i), n = r.i(13, 16); let d; do d = skData(r, c, n); while (Object.values(skDaun(d)).some(x => x.length > 11) || skMx(Object.values(skDaun(d)).map(x => x.length)) === skSort(Object.values(skDaun(d)).map(x => x.length)).slice(-2)[0]); const m = skDaun(d), b = Object.keys(m).find(k => m[k].length === skMx(Object.values(m).map(x => x.length)));
+  return skQ(skJ(`Gambar rajah menunjukkan plot batang-dan-daun bagi ${c.s(n)}.`, `Nyatakan cerapan terkecil dan cerapan terbesar.`, 'Hitung beza antara dua cerapan itu.', 'Batang manakah yang mempunyai daun paling banyak? Terangkan maksudnya.'), skA(`${skMn(d)}${c.u} dan ${skMx(d)}${c.u}`, `${skJul(d)}${c.u}`, `Batang ${b}. ${skCap(c.j)} yang paling kerap muncul adalah antara ${b}0${c.u} hingga ${b}9${c.u}.`), [`Cerapan terkecil: batang ${Math.floor(skMn(d) / 10)}, daun ${skMn(d) % 10}`, `Cerapan terbesar: batang ${Math.floor(skMx(d) / 10)}, daun ${skMx(d) % 10}`, `Beza = ${skMx(d)} − ${skMn(d)} = ${skJul(d)}`, `Batang ${b} mempunyai ${m[b].length} daun, iaitu yang paling banyak.`], skBat({ d, u: c.u })); };
+const skBS = S => (r, i) => { const [s, ok, w] = skSatu(S, r, i); return skQ(`Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>“${s}”`, `${ok ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+SK.bs1 = skBS([
+  ['Serakan suatu set data adalah besar jika beza antara cerapan terbesar dengan cerapan terkecil adalah besar.', 1, 'Beza yang besar menunjukkan data diserak lebih luas.'],
+  ['Dua set data yang mempunyai cerapan terbesar yang sama mesti mempunyai serakan yang sama.', 0, 'Serakan juga bergantung pada cerapan terkecil dan cara data ditaburkan.'],
+  ['Setiap titik pada plot titik mewakili satu cerapan.', 1, 'Bilangan titik adalah sama dengan bilangan cerapan.'],
+  ['Digit daun pada plot batang-dan-daun boleh ditulis dalam sebarang susunan.', 0, 'Digit daun disusun dari nilai terkecil ke nilai terbesar.'],
+  ['Dua plot titik yang hendak dibandingkan perlu dilukis dengan skala yang sama.', 1, 'Skala yang sama membolehkan serakan dibandingkan dengan adil.'],
+  ['Cerapan yang berulang hanya perlu ditulis sekali pada plot batang-dan-daun.', 0, 'Setiap cerapan mesti diwakili oleh satu daun, termasuk cerapan yang berulang.']
+]);
+const SK_SS = [
+  ['Berapakah tinggi Menara Kuala Lumpur?', 'Berapakah tinggi murid kelas 4 Bestari?'], ['Berapakah jam yang digunakan oleh murid Tingkatan 4 untuk tidur setiap malam?', 'Pada pukul berapakah sekolah ini bermula?'],
+  ['Berapakah bilangan negeri di Malaysia?', 'Berapakah bilangan adik-beradik murid di dalam kelas ini?'], ['Berapakah harga sepinggan nasi ayam di gerai-gerai di bandar ini?', 'Berapakah harga sepinggan nasi ayam di kantin sekolah ini?'], ['Siapakah guru kelas 4 Amanah?', 'Berapakah umur guru-guru di sekolah ini?']
+];
+SK.soalanS = (r, i) => { const k = i == null ? r.i(0, SK_SS.length - 1) : i % SK_SS.length, S = SK_SS[k], j = [1, 0, 1, 0, 1][k]; return skQ(skJ('Antara dua soalan yang berikut, yang manakah soalan statistik? Berikan sebab untuk jawapan anda.', ...S), `Soalan (${'ab'[j]}), kerana data perlu dikumpulkan dan nilainya berbeza-beza.`, ['Soalan statistik dijawab dengan mengumpul data yang mempunyai kebolehubahan.', `Soalan (${'ab'[1 - j]}) hanya mempunyai satu jawapan yang tetap.`]); };
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 8.1.1 Serakan ---------- */
-  plotJulat: [
-    ({ who, n }) => ({ q: `Plot titik di bawah menunjukkan data bagi ${n} ${who}. Nyatakan nilai terbesar, nilai terkecil dan julat data itu.` }),
-    ({ n }) => ({ q: `Berdasarkan plot titik di bawah (${n} data), hitung julat.` }),
-    ({ who, n }) => ({ q: `Setiap ● dalam plot titik di bawah mewakili satu ${who}. Terdapat ${n} ${who} semuanya. Berapakah julat data itu?` }),
-    ({ wrong, ans, n }) => { const N = vnama(); return Object.assign({ q: `${N} berkata julat bagi data ${n} titik dalam plot di bawah ialah ${wrong}, iaitu bilangan titik pada lajur paling tinggi. Adakah ${N} betul?` }, salah(N, ans, 'Julat ialah nilai terbesar tolak nilai terkecil, bukan kekerapan.')); }
-  ],
-  bdBaca: [
-    ({ nm, who, what }) => ({ q: `Plot batang-dan-daun di bawah menunjukkan ${nm} sekumpulan ${who}. Nyatakan ${what}.` }),
-    ({ what }) => ({ q: `Berdasarkan plot batang-dan-daun di bawah, tentukan ${what}.` }),
-    ({ what, who }) => ({ q: `Plot batang-dan-daun di bawah mewakili data beberapa orang ${who}. Apakah ${what}?` })
-  ],
-  bandingTitik: [
-    ({ la, lb, xl }) => ({ q: `Plot titik di bawah menunjukkan ${xl.toLowerCase()} bagi ${la} dan ${lb}. Hitung julat setiap set data. Set data manakah lebih terserak?` }),
-    ({ la, lb }) => ({ q: `Bandingkan serakan data ${la} dan ${lb} dalam plot titik di bawah dengan menggunakan julat.` }),
-    ({ la, lb }) => ({ q: `Berdasarkan plot titik di bawah, data manakah lebih tertumpu, ${la} atau ${lb}? Beri sebab.` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  binaBD: [
-    ({ L, nm, who }) => ({ q: `Data berikut menunjukkan ${nm} sekumpulan ${who}.<br>${L}<br>Bina plot batang-dan-daun bagi data itu dan nyatakan julatnya.` }),
-    ({ L }) => ({ q: `Wakilkan data berikut dengan plot batang-dan-daun. Kemudian, hitung julat.<br>${L}` }),
-    ({ L }) => ({ q: `Lukis plot batang-dan-daun bagi data ${L}. Sertakan kekunci dan nyatakan julat.` })
-  ],
-  binaTitik: [
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Lukis plot titik bagi data itu dan nyatakan julatnya.` }),
-    ({ L }) => ({ q: `Bina plot titik bagi data ${L}. Huraikan serakan data itu.` }),
-    ({ L }) => ({ q: `Wakilkan data berikut dengan plot titik, kemudian hitung julat.<br>${L}` })
-  ],
-  bandingBD: [
-    ({ la, lb, nm }) => ({ q: `Plot batang-dan-daun berganda di bawah menunjukkan ${nm} ${la} dan ${lb}. Hitung julat setiap set data dan nyatakan set yang lebih konsisten.` }),
-    ({ la, lb }) => ({ q: `Berdasarkan plot batang-dan-daun berganda di bawah, bandingkan serakan data ${la} dan ${lb}.` }),
-    ({ la, lb }) => ({ q: `Plot di bawah membandingkan data ${la} (daun kiri) dengan ${lb} (daun kanan). Data manakah lebih terserak? Wajarkan jawapan anda.` })
-  ],
-  k811: [d => ({ q: d.q0, ans: d.a0, work: d.w0 }), d => ({ q: d.q1, ans: d.a1, work: d.w1 }), d => ({ q: d.q2, ans: d.a2, work: d.w2 })],
+/* =================== 8.1 · sederhana =================== */
+SK.binaB = (r, i) => { const c = skSatu(SK_L, r, i == null ? i : i + 2), n = r.i(14, 17), d = skData(r, c, n, x => Object.values(skDaun(x)).every(y => y.length < 12)), m = skDaun(d); return skO({ q: `Data menunjukkan ${c.s(n)}.<br>${skL(d)}<br>Bina satu plot batang-dan-daun bagi data ini.`, ans: `Rujuk plot batang-dan-daun. Kekunci: ${Object.keys(m)[0]} | ${m[Object.keys(m)[0]][0]} bermaksud ${skMn(d)}${c.u}`, work: ['Jadikan digit puluh sebagai batang dan digit sa sebagai daun.', 'Susun digit daun dari nilai terkecil ke nilai terbesar.', `Semak: jumlah daun = ${n}`], figAns: skBat({ d, u: c.u }), lukis: 1 }); };
+SK.binaT = (r, i) => { const [s, xl, , , lo, hi] = skSatu(SK_TB, r, i == null ? i : i + 1); let d; do d = skLoc(r, r.i(14, 18), (lo + hi) / 2 + r.i(-1, 1), 2, lo, hi); while (skKerap(d)[1] > 5 || skJul(d) < 5); return skO({ q: skJ(`Data menunjukkan ${s}.<br>${skL(d)}`, 'Lukis satu plot titik bagi data ini.', 'Nyatakan beza antara cerapan terbesar dengan cerapan terkecil.'), ans: skA('Rujuk plot titik.', `${skJul(d)}`), work: [`Lukis garis nombor dengan skala seragam dari ${lo} hingga ${hi}.`, 'Tandakan satu titik bagi setiap cerapan.', `Semak: jumlah titik = ${d.length}`, `Beza = ${skMx(d)} − ${skMn(d)} = ${skJul(d)}`], figAns: skTitik([{ d, xl }], { lo, hi, st: 1, ms: 1 }), lukis: 1 }); };
+const SK_2T = [
+  ['skor 16 orang murid dalam kuiz Fizik dan kuiz Kimia', 'kuiz Fizik', 'kuiz Kimia', 'Skor dalam', 'Pencapaian kuiz manakah lebih baik?', 'Skor'], ['skor 16 orang peserta dalam pusingan pertama dan pusingan kedua pertandingan memanah', 'pusingan pertama', 'pusingan kedua', 'Skor dalam', 'Pencapaian pusingan manakah lebih baik?', 'Skor'], ['skor 16 orang murid dalam ujian ejaan Bahasa Melayu dan Bahasa Inggeris', 'ujian Bahasa Melayu', 'ujian Bahasa Inggeris', 'Skor dalam', 'Pencapaian ujian manakah lebih baik?', 'Skor']
+];
+SK.banding2T = (r, i) => { const [s, a, b, xl, t] = skSatu(SK_2T, r, i), lo = r.i(6, 9), hi = lo + 9; let A, B; const bk = r.i(0, 1); do { A = skLoc(r, 16, lo + 4, 2.3, lo, hi); B = skLoc(r, 16, lo + 7, 1.2, lo, hi); } while (skJul(A) - skJul(B) < 2 || skMin(B) - skMin(A) < 2 || skKerap(A)[1] > 5 || skKerap(B)[1] > 6); const D = bk ? [B, A] : [A, B], nm = [a, b], L = bk ? 1 : 0;
+  return skQ(skJ(`Gambar rajah menunjukkan dua plot titik bagi ${s}.`, 'Data manakah yang menunjukkan serakan yang lebih besar? Berikan justifikasi anda.', t), skA(`Skor dalam ${nm[L]}, kerana beza cerapannya lebih besar, iaitu ${skJul(A)} berbanding ${skJul(B)}.`, `${skCap(nm[1 - L])}, kerana kebanyakan cerapan tertumpu pada bahagian kanan plot titik.`), nm.map((n, k) => `Beza cerapan ${n} = ${skMx(D[k])} − ${skMn(D[k])} = ${skJul(D[k])}`).concat(['Titik yang tertumpu di bahagian kanan menunjukkan skor yang lebih tinggi.']), skTitik(D.map((d, k) => ({ d, xl: `${xl} ${nm[k]}` })), { lo, hi, st: 1, ms: 1 })); };
+const SK_2B = [
+  ['markah 12 orang murid dalam ujian Matematik dan ujian Sains', 'Matematik', 'Sains', '', [66, 14, 34, 97], [64, 6, 45, 82], 'markah ujian'], ['umur, dalam tahun, peserta larian amal dan peserta senaman pagi', 'Larian', 'Senaman', ' tahun', [38, 13, 18, 69], [46, 5, 34, 58], 'umur peserta'], ['jisim, dalam kg, ahli kelab bola sepak dan ahli kelab catur', 'Bola sepak', 'Catur', ' kg', [60, 5, 50, 74], [59, 12, 40, 88], 'jisim ahli']
+];
+SK.banding2B = (r, i) => { const [s, a, b, u, pa, pb, j] = skSatu(SK_2B, r, i); let A, B; do { A = skLoc(r, 12, ...pa); B = skLoc(r, 12, ...pb); } while (Math.abs(skJul(A) - skJul(B)) < 12 || [A, B].some(d => Object.values(skDaun(d)).some(x => x.length > 8))); const L = skJul(A) > skJul(B) ? a : b;
+  return skQ(skJ(`Gambar rajah menunjukkan plot batang-dan-daun bagi ${s}.`, 'Hitung beza antara cerapan terbesar dengan cerapan terkecil bagi setiap set data.', `Set data manakah yang mempunyai serakan yang lebih besar? Berikan sebab.`), skA(`${a}: ${skJul(A)}${u}, ${b}: ${skJul(B)}${u}`, `${L}, kerana beza antara cerapan terbesar dengan cerapan terkecil adalah lebih besar.`), [`${a}: ${skMx(A)} − ${skMn(A)} = ${skJul(A)}`, `${b}: ${skMx(B)} − ${skMn(B)} = ${skJul(B)}`], skBat2(A, B, a, b, u)); };
+const SK_S1 = [
+  r => { const N = r.p(SKNAMA), c = r.p(SK_L.slice(0, 5)); let d, m, b; do { d = skData(r, c, 12); m = skDaun(d); b = Object.keys(m).find(k => m[k].some((v, j) => j && m[k][j - 1] === v)); } while (!b || Object.values(m).some(x => x.length > 10)); const m2 = Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [...new Set(v)]])), hil = 12 - Object.values(m2).flat().length; return { q: `Data menunjukkan ${c.s(12)}.<br>${skL(d)}<br>${N} membina plot batang-dan-daun seperti dalam gambar rajah. Kenal pasti kesilapan ${N}.`, ans: `${N} menulis cerapan yang berulang sekali sahaja. ${hil === 1 ? 'Satu daun' : `${['', '', 'Dua', 'Tiga', 'Empat', 'Lima'][hil]} daun`} tertinggal.`, work: [`Bilangan data = 12, tetapi bilangan daun pada plot = ${12 - hil}.`, 'Setiap cerapan mesti diwakili oleh satu daun. Plot yang betul ditunjukkan dalam gambar rajah jawapan.'], fig: skBat({ m: m2, u: c.u }), figAns: skBat({ d, u: c.u }) }; },
+  r => { const N = r.p(SKNAMA), lo = r.i(3, 5); let A, B; do { A = skLoc(r, 10, lo + 4, 2.4, lo, lo + 9); B = skLoc(r, 15, lo + 5, 1.2, lo, lo + 9); } while (skJul(A) - skJul(B) < 2 || skKerap(B)[1] > 5); return { q: `Gambar rajah menunjukkan plot titik bagi skor dua kumpulan peserta. ${N} berkata, “Serakan skor Kumpulan <i>Q</i> lebih besar kerana Kumpulan <i>Q</i> mempunyai lebih banyak titik.”<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. Bilangan titik menunjukkan bilangan peserta, bukan serakan.<br>Serakan skor Kumpulan <i>P</i> lebih besar kerana beza cerapannya ${skJul(A)}, manakala beza cerapan Kumpulan <i>Q</i> ialah ${skJul(B)}.`, work: [`Kumpulan <i>P</i>: ${skMx(A)} − ${skMn(A)} = ${skJul(A)}`, `Kumpulan <i>Q</i>: ${skMx(B)} − ${skMn(B)} = ${skJul(B)}`], fig: skTitik([{ d: A, xl: 'Skor Kumpulan P' }, { d: B, xl: 'Skor Kumpulan Q' }], { lo, hi: lo + 9, st: 1, ms: 1 }) }; }
+];
+SK.silap1 = (r, i) => skPilih(SK_S1, r, i);
 
-  /* ---------- 8.2.1 Julat & JAK ---------- */
-  julat: [
-    ({ L }) => ({ q: `Hitung julat bagi set data berikut.<br>${L}` }),
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari julat data itu.` }),
-    ({ L, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata julat bagi data ${L} ialah ${wrong}, iaitu nilai terakhir tolak nilai pertama. Adakah ${N} betul?` }, salah(N, ans, 'Julat = nilai terbesar − nilai terkecil, bukan nilai terakhir − nilai pertama.')); },
-    ({ L, ctx }) => ({ q: `${vcap(ctx)} ialah ${L}. Berapakah julatnya?` })
-  ],
-  kuartil: [
-    ({ L, Q }) => ({ q: `Cari ${Q} bagi set data berikut.<br>${L}` }),
-    ({ L, Q, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Tentukan ${Q}.` }),
-    ({ L, Q }) => ({ q: `Susun data ${L} mengikut tertib menaik, kemudian nyatakan ${Q}.` }),
-    ({ L, Q }) => ({ q: `Tentukan kuartil ${Q === SKQ1 ? 'pertama' : 'ketiga'}, ${Q}, bagi data: ${L}` })
-  ],
-  jakS: [
-    ({ L }) => ({ q: `Hitung julat antara kuartil bagi set data berikut.<br>${L}` }),
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari julat antara kuartil.` }),
-    ({ L }) => ({ q: `Cari ${SKQ1}, ${SKQ3} dan julat antara kuartil bagi data ${L}.` }),
-    ({ L, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mengira julat antara kuartil bagi data ${L} dan mendapat ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${N} menambah ${SKQ1} dan ${SKQ3}. Julat antara kuartil = ${SKQ3} − ${SKQ1}.`)); }
-  ],
-  jakBD: [
-    ({ nm, who }) => ({ q: `Plot batang-dan-daun di bawah menunjukkan ${nm} sekumpulan ${who}. Hitung julat dan julat antara kuartil.` }),
-    ({ n }) => ({ q: `Berdasarkan plot batang-dan-daun di bawah (${n} data), cari ${SKQ1}, ${SKQ3} dan julat antara kuartil.` }),
-    ({ who }) => ({ q: `Data bagi beberapa orang ${who} ditunjukkan dalam plot batang-dan-daun di bawah. Tentukan julat dan julat antara kuartil.` })
-  ],
-  cariJulat: [
-    ({ Lx, J }) => ({ q: `Julat bagi set data ${Lx} ialah ${J}. Diberi x ialah nilai terbesar, cari nilai x.` }),
-    ({ Lx, J }) => ({ q: `Set data ${Lx} mempunyai julat ${J}. Jika x lebih besar daripada semua nilai lain, hitung x.` }),
-    ({ Lx, J }) => ({ q: `Diberi julat bagi ${Lx} ialah ${J} dan x ialah nilai terkecil, tentukan nilai x.` })
-  ],
-  bandingJak: [
-    ({ la, lb, LA, LB, nm }) => ({ q: `${vcap(nm)} ${la}: ${LA}<br>${vcap(nm)} ${lb}: ${LB}<br>Hitung julat antara kuartil bagi setiap set. Set manakah lebih tertumpu?` }),
-    ({ la, lb, LA, LB }) => ({ q: `Bandingkan serakan data ${la} (${LA}) dan ${lb} (${LB}) menggunakan julat antara kuartil.` }),
-    ({ la, lb, LA, LB, nm }) => ({ q: `Data berikut ialah ${nm} ${la} dan ${lb}.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Data manakah lebih terserak berdasarkan julat antara kuartil?` })
-  ],
-  k821: [d => ({ q: d.q0, ans: d.a0, work: d.w0 }), d => ({ q: d.q1, ans: d.a1, work: d.w1 }), d => ({ q: d.q2, ans: d.a2, work: d.w2 })],
+/* =================== 8.1 · sukar =================== */
+const SKK1 = [
+  r => { const k = r.i(0, 1), nm = r.p([['Kumpulan A', 'Kumpulan B'], ['Kelas Alfa', 'Kelas Beta']]); let A, B, a, b; const tb = d => { const m = skDaun(d), q = skMx(Object.values(m).map(x => x.length)), o = Object.keys(m).filter(x => m[x].length === q); return o.length === 1 ? +o[0] : 0; }; do { A = skLoc(r, 15, 67, 7, 48, 86); B = skLoc(r, 15, 53, 7, 40, 72); a = tb(A); b = tb(B); } while (!a || !b || a <= b || [A, B].some(d => Object.values(skDaun(d)).some(x => x.length > 8))); const D = k ? [B, A] : [A, B], t = k ? [b, a] : [a, b]; return { q: skJ(`Data menunjukkan jisim, dalam kg, bagi murid dalam dua kumpulan.<br>${nm[0]}: ${skL(D[0])}<br>${nm[1]}: ${skL(D[1])}`, 'Lukis satu plot batang-dan-daun untuk menunjukkan taburan jisim kedua-dua kumpulan murid itu.', 'Berikan komen anda tentang taburan jisim dua kumpulan murid itu.'), ans: skA('Rujuk plot batang-dan-daun.', `Secara umum, jisim murid ${nm[k]} lebih besar. Kebanyakan jisim murid ${nm[0]} adalah antara ${t[0]}0 kg hingga ${t[0]}9 kg, manakala kebanyakan jisim murid ${nm[1]} adalah antara ${t[1]}0 kg hingga ${t[1]}9 kg.`), work: ['Gunakan batang yang sama bagi kedua-dua kumpulan. Susun daun dari nilai terkecil bermula di sebelah batang.', `${nm[0]}: batang ${t[0]} mempunyai daun paling banyak.`, `${nm[1]}: batang ${t[1]} mempunyai daun paling banyak.`], figAns: skBat2(D[0], D[1], nm[0], nm[1], ' kg'), lukis: 1 }; },
+  r => { const m = r.p([['kuiz Geografi', 'April', 'Mei'], ['kuiz Kimia', 'Februari', 'Mac'], ['kuiz Ekonomi', 'Julai', 'Ogos'], ['kuiz Biologi', 'Mac', 'April']]); let A, B; do { A = skLoc(r, 15, 11, 2.8, 5, 18); B = skLoc(r, 15, 14, 1.4, 8, 18); } while (skJul(A) - skJul(B) < 3 || skMin(B) - skMin(A) < 2 || skKerap(B)[1] > 5 || skKerap(A)[1] > 5); return { q: skJ(`Data menunjukkan skor 15 orang murid dalam ${m[0]} pada bulan ${m[1]} dan bulan ${m[2]}.<br>${m[1]}: ${skL(A)}<br>${m[2]}: ${skL(B)}`, 'Lukis dua plot titik dengan menggunakan skala yang sama.', 'Bandingkan serakan skor bagi dua bulan itu.', 'Pada bulan manakah pencapaian kumpulan murid itu lebih baik? Berikan justifikasi anda.'), ans: skA('Rujuk plot titik.', `Serakan skor bulan ${m[1]} lebih besar. Beza cerapannya ialah ${skJul(A)}, manakala beza cerapan bulan ${m[2]} ialah ${skJul(B)}.`, `Bulan ${m[2]}, kerana kebanyakan cerapan tertumpu pada bahagian kanan plot titik.`), work: [`${m[1]}: ${skMx(A)} − ${skMn(A)} = ${skJul(A)}`, `${m[2]}: ${skMx(B)} − ${skMn(B)} = ${skJul(B)}`], figAns: skTitik([{ d: A, xl: `Skor pada bulan ${m[1]}` }, { d: B, xl: `Skor pada bulan ${m[2]}` }], { lo: 5, hi: 18, st: 1, ms: 1 }), lukis: 1 }; },
+  r => { const [A, B] = r.p([[[6, 6.5, 6.5, 7, 7, 7, 7.5, 8, 8, 9, 10.5, 11.5], [8, 8.5, 8.5, 9, 9, 9, 9, 9.5, 9.5, 10, 10, 10.5]], [[6, 7, 7, 7.5, 7.5, 7.5, 7.5, 8, 8.5, 9.5, 10, 12], [7.5, 8, 8, 8.5, 8.5, 8.5, 9, 9, 9.5, 9.5, 10, 10.5]], [[6.5, 6.5, 7, 7.5, 8, 8, 8, 8.5, 9, 9.5, 11, 12], [8, 8, 8.5, 9, 9, 9, 9.5, 9.5, 9.5, 9.5, 10, 11]], [[6, 6, 6.5, 7, 7, 7.5, 7.5, 7.5, 8.5, 9, 10, 11], [7, 7.5, 8, 8, 8, 8, 8.5, 8.5, 9, 9, 9.5, 10]]]), [ka, kb] = [skKerap(A)[0], skKerap(B)[0]]; return { q: skJ('Koperasi sekolah ingin menempah kasut sukan bagi dua kelas. Gambar rajah menunjukkan plot titik bagi saiz kasut 12 orang murid dalam setiap kelas.', 'Hitung beza antara saiz terbesar dengan saiz terkecil bagi setiap kelas.', 'Kelas manakah yang mempunyai saiz kasut yang lebih terserak? Berikan justifikasi anda.', 'Saiz manakah yang perlu ditempah paling banyak bagi setiap kelas?'), ans: skA(`Kelas Mawar: ${skN(skJul(A))}, Kelas Melur: ${skN(skJul(B))}`, 'Kelas Mawar, kerana beza antara saiz terbesar dengan saiz terkecil adalah lebih besar.', `Kelas Mawar: saiz ${skDanN(ka)}, Kelas Melur: saiz ${skDanN(kb)}`), work: [`Kelas Mawar: ${skN(skMx(A))} − ${skN(skMn(A))} = ${skN(skJul(A))}`, `Kelas Melur: ${skN(skMx(B))} − ${skN(skMn(B))} = ${skN(skJul(B))}`, 'Saiz yang perlu ditempah paling banyak ialah saiz yang mempunyai titik paling banyak.'], fig: skTitik([{ d: A, xl: 'Saiz kasut Kelas Mawar' }, { d: B, xl: 'Saiz kasut Kelas Melur' }], { lo: 6, hi: 12, st: 1, ms: .5 }) }; },
+  r => { const [d, y] = r.p([[[23, 27, 31, 34, 34, 38, 42, 45, 45, 49, 53, 56, 58, 65], 5], [[19, 24, 26, 32, 35, 37, 37, 41, 44, 48, 52, 55, 60, 63], 4], [[28, 31, 33, 36, 40, 42, 47, 47, 51, 54, 59, 62, 66, 71], 6], [[21, 25, 29, 30, 36, 39, 43, 46, 46, 50, 57, 61, 64, 68], 3]]), h = d[13] % 10, b = Math.floor(d[13] / 10), J = skJul(d), m = skDaun(d); return { q: skJ(`Gambar rajah menunjukkan plot batang-dan-daun bagi umur, dalam tahun, 14 orang penduduk yang menghadiri mesyuarat sebuah persatuan. Satu daun diwakili dengan <i>h</i>. Beza antara umur tertinggi dengan umur terendah ialah ${J} tahun.`, 'Cari nilai <i>h</i>.', `Seorang penduduk lagi datang lewat. Beza umur itu berubah menjadi ${J + y} tahun. Cari dua umur yang mungkin bagi penduduk itu.`), ans: skA(`<i>h</i> = ${h}`, `${d[0] - y} tahun atau ${d[13] + y} tahun`), work: [`(a) Umur tertinggi = ${d[0]} + ${J} = ${d[13]} tahun, maka <i>h</i> = ${h}.`, `(b) Jika dia yang paling tua: umurnya = ${d[0]} + ${J + y} = ${d[13] + y} tahun`, `Jika dia yang paling muda: umurnya = ${d[13]} − ${J + y} = ${d[0] - y} tahun`], fig: skBat({ d, u: ' tahun', ubah: { b, j: m[b].length - 1, t: 'h' } }), figAns: skBat({ d, u: ' tahun' }) }; },
+  r => { const [P, Q] = r.p([[[5, 5, 6, 6, 6, 7, 8, 9], [2, 4, 5, 5, 7, 8, 10, 11]], [[4, 5, 5, 6, 7, 7, 7, 8], [1, 3, 4, 6, 6, 7, 8, 9]], [[6, 6, 7, 8, 8, 8, 9, 10], [3, 4, 6, 6, 7, 9, 11, 12]], [[5, 6, 6, 7, 7, 7, 8, 9], [2, 3, 5, 6, 8, 9, 9, 10]]]), jp = skJul(P), jq = skJul(Q); return { q: skJ('Gambar rajah menunjukkan plot titik bagi bilangan buku yang dibaca oleh ahli Kumpulan <i>P</i> dan Kumpulan <i>Q</i> dalam sebulan.', 'Hitung beza antara cerapan terbesar dengan cerapan terkecil bagi setiap kumpulan.', 'Seorang ahli baharu menyertai Kumpulan <i>P</i>. Beza cerapan Kumpulan <i>P</i> kini sama dengan beza cerapan Kumpulan <i>Q</i>. Cari dua bilangan buku yang mungkin dibaca oleh ahli baharu itu.'), ans: skA(`Kumpulan <i>P</i>: ${jp}, Kumpulan <i>Q</i>: ${jq}`, `${skMx(P) - jq} buah atau ${skMn(P) + jq} buah buku`), work: [`Kumpulan <i>P</i>: ${skMx(P)} − ${skMn(P)} = ${jp}`, `Kumpulan <i>Q</i>: ${skMx(Q)} − ${skMn(Q)} = ${jq}`, `Jika ahli baharu membaca paling banyak: ${skMn(P)} + ${jq} = ${skMn(P) + jq}`, `Jika ahli baharu membaca paling sedikit: ${skMx(P)} − ${jq} = ${skMx(P) - jq}`], fig: skTitik([{ d: P, xl: 'Bilangan buku yang dibaca oleh Kumpulan P' }, { d: Q, xl: 'Bilangan buku yang dibaca oleh Kumpulan Q' }], { lo: 0, hi: 12, st: 1, ms: 1 }) }; },
+  r => { const N = r.p(SKNAMA), [A, B, a, b] = r.p([[[2, 5, 6, 6, 6, 6, 7, 7, 7, 10], [2, 2, 3, 4, 5, 7, 8, 9, 10, 10], 5, 7], [[3, 6, 6, 7, 7, 7, 7, 8, 8, 11], [3, 3, 4, 5, 6, 8, 9, 10, 11, 11], 6, 8], [[1, 4, 4, 5, 5, 5, 5, 6, 6, 9], [1, 1, 2, 3, 4, 6, 7, 8, 9, 9], 4, 6], [[4, 7, 8, 8, 8, 9, 9, 9, 9, 12], [4, 4, 5, 6, 7, 9, 10, 11, 12, 12], 7, 9]]), J = skJul(A); return { q: skJ('Gambar rajah menunjukkan plot titik bagi skor 10 orang ahli Pasukan <i>A</i> dan Pasukan <i>B</i>.', 'Tunjukkan bahawa beza antara skor tertinggi dengan skor terendah adalah sama bagi kedua-dua pasukan.', `${N} berkata, “Cara skor kedua-dua pasukan ditaburkan juga sama.” Adakah ${N} betul? Terangkan jawapan anda.`), ans: skA(`Beza skor bagi kedua-dua pasukan ialah ${J}.`, `Tidak betul. Kebanyakan skor Pasukan <i>A</i> tertumpu antara ${a} hingga ${b}, manakala skor Pasukan <i>B</i> tersebar dari ${skMn(B)} hingga ${skMx(B)}.`), work: [`Pasukan <i>A</i>: ${skMx(A)} − ${skMn(A)} = ${J}`, `Pasukan <i>B</i>: ${skMx(B)} − ${skMn(B)} = ${J}`, `Seramai ${A.filter(v => v >= a && v <= b).length} orang ahli Pasukan <i>A</i> mendapat skor antara ${a} hingga ${b}, berbanding ${B.filter(v => v >= a && v <= b).length} orang ahli Pasukan <i>B</i>.`], fig: skTitik([{ d: A, xl: 'Skor Pasukan A' }, { d: B, xl: 'Skor Pasukan B' }], { lo: 0, hi: 12, st: 1, ms: 1 }) }; },
+  r => { const [a, J, K] = r.p([[12, 15, 30], [20, 8, 25], [35, 12, 40], [6, 10, 24]]), d = [0, .2, .3, .5, .6, .8, 1], c = k => d.map(t => a + Math.round(t * k)); return { q: skJ(`Set data <i>P</i> dan set data <i>Q</i> masing-masing mengandungi tujuh cerapan. Cerapan terkecil bagi kedua-dua set data ialah ${a}.`, `Beza antara cerapan terbesar dengan cerapan terkecil bagi set data <i>P</i> ialah ${J}. Tulis satu contoh set data <i>P</i>.`, 'Serakan set data <i>Q</i> lebih besar daripada serakan set data <i>P</i>. Tulis satu contoh set data <i>Q</i>.'), ans: skA(`Contoh: ${skL(c(J))}`, `Contoh: ${skL(c(K))}`), work: [`Cerapan terbesar set data <i>P</i> = ${a} + ${J} = ${a + J}. Lima cerapan lain boleh bernilai antara ${a} hingga ${a + J}.`, `Cerapan terbesar set data <i>Q</i> mesti lebih besar daripada ${a + J}. Contohnya, ${a + K}.`, 'Terima jawapan lain yang memenuhi syarat.'] }; }
+];
+SK.k1 = (r, i) => skPilih(SKK1, r, i);
 
-  /* ---------- 8.2.2 Varians & sisihan piawai ---------- */
-  varS: [
-    ({ L }) => ({ q: `Hitung varians bagi set data berikut.<br>${L}` }),
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari varians data itu.` }),
-    ({ L }) => ({ q: `Dengan menggunakan rumus ${SKV} = ${fr(`Σ(x − ${SKXB})²`, `N`)}, cari varians bagi ${L}.` }),
-    ({ L, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mendapati varians bagi data ${L} ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak mengkuasaduakan beza (x − ${SKXB}). Varians ialah purata kuasa dua beza setiap data dengan min.`)); }
-  ],
-  sdS: [
-    ({ L }) => ({ q: `Hitung sisihan piawai bagi set data berikut.<br>${L}` }),
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Cari varians dan sisihan piawai.` }),
-    ({ L }) => ({ q: `Dengan menggunakan rumus ${SKV} = ${fr(`Σx²`, `N`)} − ${SKXB}², cari sisihan piawai bagi ${L}.` }),
-    ({ L, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata sisihan piawai bagi data ${L} ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${wrong} ialah varians. Sisihan piawai ialah punca kuasa dua varians.`)); }
-  ],
-  dariJum: [
-    ({ n, sx, sx2 }) => ({ q: `Bagi suatu set ${n} data, Σx = ${sx} dan Σx² = ${sx2}. Hitung min, varians dan sisihan piawai.` }),
-    ({ n, sx, sx2 }) => ({ q: `Diberi N = ${n}, Σx = ${sx} dan Σx² = ${sx2}. Cari varians dan sisihan piawai set data itu.` }),
-    ({ n, sx, sx2 }) => ({ q: `Hasil tambah ${n} nombor ialah ${sx} dan hasil tambah kuasa dua nombor-nombor itu ialah ${sx2}. Tentukan sisihan piawai.` })
-  ],
-  varJadual: [
-    ({ x }) => ({ q: `Jadual kekerapan di bawah menunjukkan ${x.toLowerCase()} bagi sekumpulan murid. Hitung varians dan sisihan piawai.` }),
-    () => ({ q: 'Cari min, varians dan sisihan piawai bagi data dalam jadual kekerapan di bawah.' }),
-    () => ({ q: `Dengan menggunakan ${SKV} = ${fr(`Σfx²`, `Σf`)} − ${SKXB}², hitung varians bagi data dalam jadual di bawah.` })
-  ],
-  bandingSd: [
-    ({ la, lb, LA, LB, nm }) => ({ q: `${vcap(nm)} ${la}: ${LA}<br>${vcap(nm)} ${lb}: ${LB}<br>Hitung sisihan piawai bagi setiap set. Data manakah lebih konsisten?` }),
-    ({ la, lb, LA, LB }) => ({ q: `Dengan menggunakan sisihan piawai, bandingkan serakan data ${la} (${LA}) dan ${lb} (${LB}).` }),
-    ({ la, lb, LA, LB, nm }) => ({ q: `Data berikut ialah ${nm} ${la} dan ${lb} dalam 5 percubaan.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Data manakah kurang terserak? Tunjukkan pengiraan.` })
-  ],
-  cariSumX2: [
-    ({ n, m, s }) => ({ q: `Min dan sisihan piawai bagi ${n} nombor masing-masing ialah ${m} dan ${s}. Cari Σx dan Σx².` }),
-    ({ n, m, s }) => ({ q: `Suatu set ${n} data mempunyai min ${m} dan sisihan piawai ${s}. Hitung hasil tambah kuasa dua data itu, Σx².` }),
-    ({ n, m, v }) => ({ q: `Bagi ${n} data, min = ${m} dan varians = ${v}. Tentukan nilai Σx².` })
-  ],
-  k822: [d => ({ q: d.q0, ans: d.a0, work: d.w0 }), d => ({ q: d.q1, ans: d.a1, work: d.w1 }), d => ({ q: d.q2, ans: d.a2, work: d.w2 })],
+/* =================== 8.2 · julat dan julat antara kuartil · mudah =================== */
+const skAsas = (r, n, a, b, k = 1) => { let d; do d = Array.from({ length: n }, () => r.i(a, b) / k); while (new Set(d).size < n - 2 || skJul(d) * k < (b - a) * .55); return skAcak(r, d); };
+SK.julat = (r, i) => { const j = i == null ? r.i(0, 2) : i % 3, d = j === 0 ? skAsas(r, r.i(7, 9), 5, 48) : j === 1 ? skAsas(r, 8, 21, 58, 10) : skAsas(r, 7, 120, 395); return skQ(`Tentukan julat bagi set data berikut.<br>${skL(d)}`, `Julat = ${skN(skJul(d))}`, [`Cerapan terbesar = ${skN(skMx(d))}, cerapan terkecil = ${skN(skMn(d))}`, skWJul(d)]); };
+SK.julatJ = (r, i) => { const c = skSatu(SK_F, r, i), f = skFrek(r, c), J = c.v[c.v.length - 1] - c.v[0]; return skQ(`Jadual menunjukkan ${c.s}. Tentukan julat bagi data ini.`, `Julat = ${c.rm ? 'RM' : ''}${skN(J)}${c.u}`, [`Cerapan terbesar = ${skN(c.v[c.v.length - 1])}, cerapan terkecil = ${skN(c.v[0])}`, `Julat = ${skN(c.v[c.v.length - 1])} − ${skN(c.v[0])} = ${skN(J)}`], skFj(c, f)); };
+SK.kuartil = (r, i) => { const n = i == null ? r.p([7, 8, 11, 12]) : [7, 8, 11, 12][i % 4], d = skAsas(r, n, 3, 40); return skQ(`Tentukan kuartil pertama, Q₁ dan kuartil ketiga, Q₃ bagi set data berikut.<br>${skL(d)}`, `Q₁ = ${skN(skQ1(d))}, Q₃ = ${skN(skQ3(d))}`, skWQ(d)); };
+SK.jak = (r, i) => { const j = i == null ? r.i(0, 4) : i % 5, d = j === 4 ? skAsas(r, 8, 22, 49, 10) : skAsas(r, [7, 9, 10, 13][j], 4, 45); return skQ(`Tentukan julat antara kuartil bagi set data berikut.<br>${skL(d)}`, `Julat antara kuartil = ${skN(skJak(d))}`, skWQ(d).concat([skWJak(d)])); };
+SK.jakLgsg = (r, i) => { const a = r.i(12, 45), J = r.i(6, 24), j = i == null ? r.i(0, 1) : i % 2; return j ? skQ(`Julat antara kuartil bagi suatu set data ialah ${J}. Diberi kuartil pertama ialah ${a}, cari kuartil ketiga.`, `Q₃ = ${a + J}`, ['Julat antara kuartil = Q₃ − Q₁', `${J} = Q₃ − ${a}`, `Q₃ = ${J} + ${a} = ${a + J}`]) : skQ(`Julat antara kuartil bagi suatu set data ialah ${J}. Diberi kuartil ketiga ialah ${a + J}, cari kuartil pertama.`, `Q₁ = ${a}`, ['Julat antara kuartil = Q₃ − Q₁', `${J} = ${a + J} − Q₁`, `Q₁ = ${a + J} − ${J} = ${a}`]); };
 
-  /* ---------- 8.2.3 Plot kotak ---------- */
-  bacaKotak: [
-    ({ nm, who, what }) => ({ q: `Plot kotak di bawah menunjukkan ${nm} sekumpulan ${who}. Nyatakan ${what}.` }),
-    ({ what }) => ({ q: `Berdasarkan plot kotak di bawah, apakah ${what}?` }),
-    ({ what, who }) => ({ q: `Plot kotak di bawah mewakili data bagi beberapa ${who}. Tentukan ${what}.` })
-  ],
-  julatKotak: [
-    ({ nm, who }) => ({ q: `Plot kotak di bawah menunjukkan ${nm} sekumpulan ${who}. Hitung julat dan julat antara kuartil.` }),
-    () => ({ q: 'Berdasarkan plot kotak di bawah, cari julat dan julat antara kuartil.' }),
-    ({ who }) => ({ q: `Plot kotak di bawah mewakili data bagi beberapa ${who}. Tentukan julat dan julat antara kuartil data itu.` }),
-    ({ wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata julat antara kuartil bagi data dalam plot kotak di bawah ialah ${wrong}, iaitu panjang keseluruhan plot. Adakah ${N} betul?` }, salah(N, ans, `Panjang keseluruhan ialah julat. Julat antara kuartil ialah panjang kotak, ${SKQ3} − ${SKQ1}.`)); }
-  ],
-  limaNilai: [
-    ({ L }) => ({ q: `Tentukan nilai minimum, ${SKQ1}, median, ${SKQ3} dan nilai maksimum bagi data berikut.<br>${L}` }),
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Nyatakan lima nilai yang diperlukan untuk membina plot kotak.` }),
-    ({ L }) => ({ q: `Sebelum membina plot kotak bagi data ${L}, cari lima nilai yang diperlukan.` })
-  ],
-  binaKotak: [
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Bina plot kotak bagi data itu.` }),
-    ({ L }) => ({ q: `Lukis plot kotak bagi data ${L}. Nyatakan julat antara kuartil.` }),
-    ({ L }) => ({ q: `Wakilkan data berikut dengan plot kotak di atas garis nombor berskala.<br>${L}` })
-  ],
-  bandingKotak: [
-    ({ la, lb, nm }) => ({ q: `Plot kotak di bawah menunjukkan ${nm} ${la} dan ${lb}. Bandingkan median dan julat antara kuartil. Kumpulan manakah lebih konsisten?` }),
-    ({ la, lb }) => ({ q: `Berdasarkan dua plot kotak di bawah, bandingkan serakan data ${la} dan ${lb}.` }),
-    ({ la, lb }) => ({ q: `Dua plot kotak di bawah mewakili ${la} dan ${lb}. Nyatakan kumpulan yang mempunyai median lebih tinggi dan kumpulan yang kurang terserak.` })
-  ],
-  peratus: [
-    ({ N, who, what }) => ({ q: `Plot kotak di bawah menunjukkan data bagi ${N} orang ${who}. Anggarkan bilangan ${who} yang ${what}.` }),
-    ({ N, who, what }) => ({ q: `Seramai ${N} orang ${who} terlibat. Berdasarkan plot kotak di bawah, berapakah bilangan ${who} yang ${what}?` }),
-    ({ N, who, what }) => ({ q: `Plot kotak di bawah mewakili ${N} orang ${who}. Kira-kira berapa orang ${who} ${what}?` })
-  ],
-  k823: [d => ({ q: d.q0, ans: d.a0, work: d.w0 }), d => ({ q: d.q1, ans: d.a1, work: d.w1 }), d => ({ q: d.q2, ans: d.a2, work: d.w2 })],
+/* =================== 8.2 · julat dan julat antara kuartil · sederhana =================== */
+SK.jakJ = (r, i) => { const c = skSatu(SK_F, r, i), f = skFrek(r, c, skQok(c.v)), d = skUl(c.v, f), p = c.rm ? 'RM' : ''; return skQ(`Jadual menunjukkan ${c.s}. Tentukan julat dan julat antara kuartil bagi data ini.`, `Julat = ${p}${skN(skJul(d))}${c.u}<br>Julat antara kuartil = ${p}${skN(skJak(d))}${c.u}`, [skWJul(d)].concat(skWFq(c.v, f)), skFj(c, f), skFj(c, f, [['Kekerapan|longgokan', ...skLong(f)]])); };
+SK.jakB = (r, i) => { const c = skSatu(SK_L, r, i == null ? i : i + 1), n = r.p([13, 14, 15, 16]), d = skData(r, c, n, x => Object.values(skDaun(x)).every(y => y.length < 12)); return skQ(`Gambar rajah menunjukkan plot batang-dan-daun bagi ${c.s(n)}. Hitung julat dan julat antara kuartil bagi data ini.`, `Julat = ${skJul(d)}${c.u}<br>Julat antara kuartil = ${skN(skJak(d))}${c.u}`, [skWJul(d)].concat(skWQ(d), [skWJak(d)]), skBat({ d, u: c.u })); };
+SK.cariX = (r, i) => { const n = r.i(4, 5); let d, J; do { d = skAsas(r, n, 12, 40); J = skJul(d) + r.i(2, 9); } while (new Set(d).size < n || skMx(d) - J < 1); const p = r.i(1, n - 1), L = d.map(String); L.splice(p, 0, '<i>x</i>'); const j = i == null ? r.i(0, 1) : i % 2;
+  return j ? skQ(`Julat bagi set data ${skDan(L)} ialah ${J}. Diberi <i>x</i> ialah cerapan terbesar, cari nilai <i>x</i>.`, `<i>x</i> = ${skMn(d) + J}`, [`Cerapan terkecil = ${skMn(d)}`, `<i>x</i> − ${skMn(d)} = ${J}`, `<i>x</i> = ${J} + ${skMn(d)} = ${skMn(d) + J}`]) : skQ(`Julat bagi set data ${skDan(L)} ialah ${J}. Cari dua nilai <i>x</i> yang mungkin.`, `<i>x</i> = ${skMx(d) - J} atau <i>x</i> = ${skMn(d) + J}`, [`Julat tanpa <i>x</i> ialah ${skMx(d)} − ${skMn(d)} = ${skJul(d)}. Maka, <i>x</i> ialah cerapan terbesar atau cerapan terkecil.`, `Jika <i>x</i> terbesar: <i>x</i> = ${skMn(d)} + ${J} = ${skMn(d) + J}`, `Jika <i>x</i> terkecil: <i>x</i> = ${skMx(d)} − ${J} = ${skMx(d) - J}`]); };
+const SK_S2 = [
+  r => { const N = r.p(SKNAMA), d = r.p([[18, 9, 25, 14, 30, 11, 21], [7, 16, 12, 5, 20, 10, 13], [32, 27, 41, 24, 38, 29, 35], [15, 22, 8, 19, 26, 12, 17]]), a = d[1], b = d[5]; return { q: `Diberi set data ${skDanN(d)}. ${N} menyatakan bahawa Q₁ = ${a} dan Q₃ = ${b} kerana nilai itu berada pada kedudukan ke-2 dan ke-6.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. ${N} tidak menyusun data mengikut tertib menaik terlebih dahulu.<br>Q₁ = ${skQ1(d)} dan Q₃ = ${skQ3(d)}`, work: skWQ(d) }; },
+  r => { const N = r.p(SKNAMA), c = r.p(SK_F.slice(0, 5)); let f; do f = skFrek(r, c); while (skJul(f) === c.v[c.v.length - 1] - c.v[0]); const J = c.v[c.v.length - 1] - c.v[0]; return { q: `Jadual menunjukkan ${c.s}. ${N} menghitung julat seperti yang berikut.<br>Julat = ${skMx(f)} − ${skMn(f)} = ${skJul(f)}<br>Kenal pasti kesilapan ${N}. Seterusnya, hitung julat yang betul.`, ans: `${N} menggunakan kekerapan, bukan nilai cerapan.<br>Julat = ${c.rm ? 'RM' : ''}${J}${c.u}`, work: [`Cerapan terbesar = ${c.v[c.v.length - 1]}, cerapan terkecil = ${c.v[0]}`, `Julat = ${c.v[c.v.length - 1]} − ${c.v[0]} = ${J}`], fig: skFj(c, f) }; },
+  r => { const N = r.p(SKNAMA), d = r.p([[4, 6, 9, 11, 15, 18, 20, 25], [10, 13, 14, 18, 21, 24, 29, 31], [3, 7, 10, 12, 16, 19, 24, 28], [21, 24, 28, 30, 33, 35, 40, 44]]); return { q: `Set data yang telah disusun ialah ${skDanN(d)}. ${N} menyatakan bahawa Q₁ ialah ${d[1]}.<br>Terangkan kesilapan ${N}. Seterusnya, tentukan julat antara kuartil yang betul.`, ans: `Terdapat empat data sebelum median. Q₁ ialah purata data ke-2 dan data ke-3, bukan data ke-2 sahaja.<br>Julat antara kuartil = ${skN(skJak(d))}`, work: skWQ(d).slice(1).concat([skWJak(d)]) }; }
+];
+SK.silap2 = (r, i) => skPilih(SK_S2, r, i);
 
-  /* ---------- 8.2.4 Perubahan & perbandingan ---------- */
-  tambahK: [
-    ({ m, J, Q, s, opTxt }) => ({ q: `Suatu set data mempunyai min ${m}, julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. Cari min, julat, julat antara kuartil dan sisihan piawai yang baharu.` }),
-    ({ m, J, Q, s, opTxt }) => ({ q: `Min = ${m}, julat = ${J}, julat antara kuartil = ${Q}, sisihan piawai = ${s}. Jika setiap data ${opTxt}, nyatakan nilai-nilai baharu.` }),
-    ({ m, J, Q, s, k, add }) => ({ q: add ? `Markah suatu kuiz mempunyai min ${m}, julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Guru menambah ${k} markah bonus kepada setiap murid. Cari min, julat, julat antara kuartil dan sisihan piawai yang baharu.` : `Masa larian sekumpulan murid mempunyai min ${m} minit, julat ${J} minit, julat antara kuartil ${Q} minit dan sisihan piawai ${s} minit. Selepas latihan, masa setiap murid berkurang ${k} minit. Cari nilai-nilai baharu itu.` }),
-    ({ m, J, Q, s, opTxt, ans }) => { const N = vnama(); return Object.assign({ q: `Suatu set data mempunyai min ${m}, julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. ${N} berkata semua nilai itu turut berubah. Adakah ${N} betul?` }, salah(N, ans, 'Tambah atau tolak pemalar hanya mengubah min; sukatan serakan tidak berubah.')); }
-  ],
-  darabK: [
-    ({ J, Q, s, opTxt }) => ({ q: `Suatu set data mempunyai julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. Cari julat, julat antara kuartil, sisihan piawai dan varians yang baharu.` }),
-    ({ J, Q, s, opTxt }) => ({ q: `Julat = ${J}, julat antara kuartil = ${Q} dan sisihan piawai = ${s}. Jika setiap data ${opTxt}, tentukan julat, julat antara kuartil, sisihan piawai dan varians yang baharu.` }),
-    ({ J, Q, s, k, mul }) => ({ q: mul ? `Jisim beberapa bungkusan mempunyai julat ${J} kg, julat antara kuartil ${Q} kg dan sisihan piawai ${s} kg. Setiap bungkusan digandakan ${k} kali jisimnya. Cari julat, julat antara kuartil, sisihan piawai dan varians yang baharu.` : `Panjang beberapa batang kayu mempunyai julat ${J} cm, julat antara kuartil ${Q} cm dan sisihan piawai ${s} cm. Setiap batang dipotong kepada ${k} bahagian yang sama panjang. Cari julat, julat antara kuartil, sisihan piawai dan varians bagi panjang satu bahagian.` }),
-    ({ J, Q, s, opTxt, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `Suatu set data mempunyai julat ${J}, julat antara kuartil ${Q} dan sisihan piawai ${s}. Setiap nilai ${opTxt}. ${N} berkata varians baharu ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, 'Varians berubah dengan faktor k², bukan k.')); }
-  ],
-  pencilanKenal: [
-    ({ L }) => ({ q: `Kenal pasti pencilan dalam set data berikut. Sukatan serakan manakah, julat atau julat antara kuartil, lebih sesuai digunakan?<br>${L}` }),
-    ({ L, ctx }) => ({ q: `Data berikut menunjukkan ${ctx}.<br>${L}<br>Nyatakan pencilan dan sukatan serakan yang paling sesuai.` }),
-    ({ L }) => ({ q: `Set data ${L} mengandungi satu pencilan. Nyatakan pencilan itu dan terangkan sukatan serakan yang patut dipilih.` })
-  ],
-  gabungK: [
-    ({ m, s, a, b }) => ({ q: `Min dan sisihan piawai suatu set data masing-masing ialah ${m} dan ${s}. Setiap nilai didarab ${a}, kemudian ditambah ${b}. Cari min, sisihan piawai dan varians yang baharu.` }),
-    ({ m, s, a, b }) => ({ q: `Suatu set data mempunyai min ${m} dan sisihan piawai ${s}. Setiap data diubah kepada ${a}x + ${b}. Hitung min, sisihan piawai dan varians set data baharu.` }),
-    ({ m, s, a, b }) => ({ q: `Markah suatu ujian mempunyai min ${m} dan sisihan piawai ${s}. Untuk penskalaan, setiap markah didarab ${a} dan ditambah ${b}. Tentukan min, sisihan piawai dan varians yang baharu.` })
-  ],
-  pencilanKira: [
-    ({ L, X }) => ({ q: `Data: ${L}. Nilai ${X} ditambah ke dalam set data itu. Hitung julat dan julat antara kuartil sebelum dan selepas ${X} ditambah. Sukatan manakah lebih terjejas?` }),
-    ({ L, X }) => ({ q: `Masa, dalam minit, beberapa orang murid menyiapkan tugasan ialah ${L}. Seorang murid lagi mengambil masa ${X} minit. Bandingkan julat dan julat antara kuartil sebelum dan selepas data ${X} ditambah.` }),
-    ({ L, X }) => ({ q: `Set data ${L} ditambah satu pencilan, ${X}. Cari julat dan julat antara kuartil yang baharu dan nyatakan sukatan yang kurang terjejas.` })
-  ],
-  bandingMinSd: [
-    ({ la, lb, LA, LB, nm }) => ({ q: `${vcap(nm)} ${la}: ${LA}<br>${vcap(nm)} ${lb}: ${LB}<br>Hitung min dan sisihan piawai bagi setiap set. Siapakah yang patut dipilih untuk mewakili sekolah jika jurulatih mahukan peserta yang konsisten?` }),
-    ({ la, lb, LA, LB, nm }) => ({ q: `Data berikut ialah ${nm} ${la} dan ${lb}.<br>${la}: ${LA}<br>${lb}: ${LB}<br>Bandingkan min dan sisihan piawai, kemudian buat kesimpulan.` }),
-    ({ la, lb, LA, LB }) => ({ q: `Dengan menggunakan min dan sisihan piawai, bandingkan prestasi ${la} (${LA}) dan ${lb} (${LB}).` })
-  ],
-  k824: [d => ({ q: d.q0, ans: d.a0, work: d.w0 }), d => ({ q: d.q1, ans: d.a1, work: d.w1 }), d => ({ q: d.q2, ans: d.a2, work: d.w2 })]
-};
+/* =================== 8.2 · julat dan julat antara kuartil · sukar =================== */
+const SKK2 = [
+  r => { const d = r.p([[4, 7, 9, 12, 15, 19, 23], [10, 13, 14, 18, 20, 25, 28], [21, 24, 27, 30, 33, 38, 41], [5, 6, 8, 11, 14, 17, 20]]), J = d[5] - d[1], S = d[5] + d[1]; return { q: skJ(`Tujuh nombor yang disusun mengikut tertib menaik ialah ${d[0]}, <i>h</i>, ${d[2]}, ${d[3]}, ${d[4]}, <i>k</i> dan ${d[6]}. Julat antara kuartil bagi set data ini ialah ${J} dan <i>h</i> + <i>k</i> = ${S}.<br>Cari nilai <i>h</i> dan nilai <i>k</i>.`), ans: `<i>h</i> = ${d[1]}, <i>k</i> = ${d[5]}`, work: ['Median ialah data ke-4. Q₁ ialah data ke-2 = <i>h</i> dan Q₃ ialah data ke-6 = <i>k</i>.', `<i>k</i> − <i>h</i> = ${J} … ①`, `<i>k</i> + <i>h</i> = ${S} … ②`, `① + ②: 2<i>k</i> = ${J + S}, maka <i>k</i> = ${d[5]}`, `<i>h</i> = ${S} − ${d[5]} = ${d[1]}`] }; },
+  r => { const [f, p] = r.p([[[5, 9, 12, 8, 4, 2], 3], [[4, 11, 10, 9, 4, 2], 1], [[3, 6, 13, 10, 5, 3], 2], [[6, 8, 7, 11, 6, 2], 3]]), v = [0, 1, 2, 3, 4, 5], d = skUl(v, f), g = f.map((x, i) => i === p ? { i: 'p' } : x), t = 40 - f[p]; return { q: skJ('Jadual menunjukkan bilangan gol yang dijaringkan dalam 40 perlawanan bola sepak.', 'Cari nilai <i>p</i>.', 'Hitung julat antara kuartil bagi bilangan gol itu.'), ans: skA(`<i>p</i> = ${f[p]}`, `${skJak(d)} gol`), work: [`(a) ${g.map(x => x.i ? '<i>p</i>' : x).join(' + ')} = 40`, `${t} + <i>p</i> = 40, maka <i>p</i> = ${f[p]}`, '(b) ' + skWFq(v, f)[1], ...skWFq(v, f).slice(2)], fig: skJk('Bilangan|gol', 'Bilangan|perlawanan', v, g) }; },
+  r => { let A, B; do { A = skLoc(r, 9, 12, 2, 5, 20); B = skLoc(r, 9, 12, 5, 2, 26); } while (skJak(B) - skJak(A) < 4 || new Set(A).size < 6); const t = r.p([['masa menunggu, dalam minit, bagi 9 orang pelanggan di Kaunter 1 dan Kaunter 2 sebuah pejabat pos', 'Kaunter 1', 'Kaunter 2', 'Kaunter manakah yang mempunyai masa menunggu yang lebih konsisten?', ' minit'], ['masa, dalam minit, yang diambil oleh dua orang penghantar makanan untuk menyiapkan 9 penghantaran', 'Hafiz', 'Suresh', 'Siapakah yang mempunyai masa penghantaran yang lebih konsisten?', ' minit']]); return { q: skJ(`Data menunjukkan ${t[0]}.<br>${t[1]}: ${skL(A)}<br>${t[2]}: ${skL(B)}`, 'Hitung julat antara kuartil bagi setiap set data.', `${t[3]} Berikan sebab untuk jawapan anda.`), ans: skA(`${t[1]}: ${skN(skJak(A))}${t[4]}, ${t[2]}: ${skN(skJak(B))}${t[4]}`, `${t[1]}, kerana julat antara kuartilnya lebih kecil.`), work: [`${t[1]}: ${skL(skSort(A))}`, ...skWQ(A).slice(2), skWJak(A), `${t[2]}: ${skL(skSort(B))}`, ...skWQ(B).slice(2), skWJak(B)] }; },
+  r => { const [q1, m, q3, J, a] = r.p([[14, 20, 29, 31, 8], [35, 42, 48, 30, 28], [52, 60, 71, 45, 43], [23, 31, 36, 26, 18]]), d = [a, q1, Math.round((q1 + m) / 2), m, Math.round((m + q3) / 2), q3, a + J]; return { q: skJ(`Suatu set data mengandungi tujuh nombor yang berbeza. Cerapan terkecil ialah ${a}, Q₁ = ${q1}, median = ${m}, julat antara kuartil = ${q3 - q1} dan julat = ${J}.`, 'Cari kuartil ketiga dan cerapan terbesar.', 'Tulis satu contoh set data yang memenuhi semua syarat itu.'), ans: skA(`Q₃ = ${q3}, cerapan terbesar = ${a + J}`, `Contoh: ${skL(d)}`), work: [`Q₃ = ${q1} + ${q3 - q1} = ${q3}`, `Cerapan terbesar = ${a} + ${J} = ${a + J}`, `Data ke-1, 2, 4, 6 dan 7 ialah ${a}, ${q1}, ${m}, ${q3} dan ${a + J}.`, `Data ke-3 mesti antara ${q1} dengan ${m}; data ke-5 mesti antara ${m} dengan ${q3}.`] }; }
+];
+SK.k2 = (r, i) => skPilih(SKK2, r, i);
 
-/* =================== penjana soalan =================== */
-const SK = {};
-SK.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
+/* =================== 8.2 · varians dan sisihan piawai · mudah =================== */
+const skVd = (r, n, a, b, k = 1) => { let d, q = 0; do d = Array.from({ length: n }, () => r.i(a, b) / k); while (q++ < 9000 && (!skTepat(skMin(d) * k, 0) || !skTepat(skVar(d)) || new Set(d).size < n - 1 || skVar(d) < 1 / k)); return d; };
+SK.varS = (r, i) => { const n = i == null ? r.p([5, 5, 8]) : [5, 8, 5][i % 3], d = skVd(r, n, 2, 18); return skQ(`Tentukan varians bagi set data berikut.<br>${skL(d)}`, `Varians = ${skN(skVar(d))}`, n === 5 ? skWTakrif(d) : skWSd(d, false)); };
+SK.sdS = (r, i) => { const j = i == null ? r.i(0, 2) : i % 3, d = j === 2 ? skVd(r, 5, 21, 49, 10) : skVd(r, j ? 10 : 6, 3, j ? 22 : 30), v = skVar(d); return skQ(`Hitung varians dan sisihan piawai bagi set data berikut.${skBdr(v, Math.sqrt(v))}<br>${skL(d)}`, `Varians = ${skF2(v)}, sisihan piawai = ${skF2(Math.sqrt(v))}`, skWSd(d)); };
+SK.jum = (r, i) => { const n = r.p([5, 8, 10, 12, 20]), m = r.i(6, 24), v = r.p([4, 5, 6, 8, 9, 10, 12, 16, 20, 25, 6.25, 12.25]); const K = n * (v + m * m); if (!Number.isInteger(K)) return SK.jum(r, i); return skQ(`Suatu set data mengandungi ${n} nombor. Hasil tambah nombor-nombor ini ialah ${skN(n * m)} dan hasil tambah kuasa dua nombor-nombor ini ialah ${skN(K)}.<br>Hitung varians dan sisihan piawai bagi set data ini.${skBdr(Math.sqrt(v))}`, `Varians = ${skN(v)}, sisihan piawai = ${skF2(Math.sqrt(v))}`, [`${SKSX} = ${skN(n * m)}, ${SKSX2} = ${skN(K)}`, skWMin(n * m, n), skWVar(n, n * m, K), skWAkar(v)]); };
+const SK_SV = [['jisim sekumpulan bayi', 'kg', [.16, .25, .36, .49]], ['tinggi sekumpulan pemain bola keranjang', 'cm', [16, 25, 36, 42.25]], ['masa sekumpulan pelari menamatkan larian', 'minit', [2.25, 4, 6.25, 9]], ['panjang beberapa ekor ikan', 'cm', [1.44, 3.24, 5.76, 12.25]]];
+SK.sv = (r, i) => { const [s, u, V] = skSatu(SK_SV, r, i), v = r.p(V), a = Math.sqrt(v), j = i == null ? r.i(0, 1) : i % 2; return j ? skQ(`Sisihan piawai bagi ${s} ialah ${skN(a)} ${u}. Hitung varians.`, `Varians = ${skN(v)} ${u}²`, [`Varians = (sisihan piawai)²`, `= ${skN(a)}² = ${skN(v)} ${u}²`]) : skQ(`Varians bagi ${s} ialah ${skN(v)} ${u}². Hitung sisihan piawai.`, `Sisihan piawai = ${skN(a)} ${u}`, [`Sisihan piawai = ${rt('varians')}`, `= ${rt(skN(v))} = ${skN(a)} ${u}`]); };
+SK.bs2 = skBS([
+  ['Julat dihitung dengan menggunakan semua cerapan dalam set data.', 0, 'Julat hanya menggunakan cerapan terbesar dan cerapan terkecil.'],
+  ['Sisihan piawai yang kecil menunjukkan data terserak berhampiran dengan min.', 1, 'Beza setiap data dengan min adalah kecil.'],
+  ['Unit bagi sisihan piawai adalah sama dengan unit bagi data.', 1, 'Sisihan piawai ialah punca kuasa dua varians, dan unit varians ialah kuasa dua unit data.'],
+  ['Varians bagi suatu set data boleh bernilai negatif.', 0, 'Varians ialah purata bagi nilai-nilai kuasa dua, maka nilainya tidak boleh negatif.'],
+  ['Julat antara kuartil sesuai digunakan jika terdapat pencilan dalam set data.', 1, 'Julat antara kuartil tidak menggunakan cerapan terbesar dan cerapan terkecil.'],
+  ['Jika semua cerapan dalam satu set data adalah sama, sisihan piawainya ialah 1.', 0, 'Beza setiap cerapan dengan min ialah 0, maka sisihan piawainya ialah 0.']
+]);
+const SK_PS = [
+  ['Encik Zaki ingin mengetahui dengan cepat beza antara suhu tertinggi dengan suhu terendah pada suatu hari.', 'Julat', 'Julat ialah sukatan yang paling mudah dihitung dan hanya memerlukan cerapan terbesar dan cerapan terkecil.'],
+  ['Data harga jualan 20 buah rumah mengandungi sebuah rumah agam yang harganya jauh lebih tinggi daripada rumah lain.', 'Julat antara kuartil', 'Terdapat pencilan dalam set data itu. Julat antara kuartil kurang dipengaruhi oleh pencilan.'],
+  ['Jurulatih ingin membandingkan ketekalan skor dua orang pemanah. Tiada skor yang luar biasa tinggi atau rendah.', 'Sisihan piawai', 'Sisihan piawai menggunakan semua cerapan dan sesuai untuk membandingkan dua set data.'],
+  ['Data pendapatan bulanan penduduk sebuah taman perumahan mengandungi pendapatan seorang jutawan.', 'Julat antara kuartil', 'Pendapatan jutawan itu ialah pencilan. Julat antara kuartil kurang dipengaruhi oleh pencilan.'],
+  ['Pengurus sebuah kilang ingin memastikan jisim setiap paket gula yang dihasilkan oleh dua buah mesin berada hampir dengan min.', 'Sisihan piawai', 'Sisihan piawai mengukur serakan data daripada min.']
+];
+SK.pilihS = (r, i) => { const [s, a, w] = skSatu(SK_PS, r, i); return skQ(`${s}<br>Antara julat, julat antara kuartil dan sisihan piawai, yang manakah paling sesuai digunakan? Berikan sebab untuk jawapan anda.`, `${a}. ${w}`, [w]); };
 
-/* ---------- 8.1.1 ---------- */
-SK.plotJulat = (r) => {
-  const c = r.p(SKPLOT), lo = r.i(0, 4), hi = lo + r.i(8, 10), n = r.i(9, 14);
-  let d, mf; do { d = skData(r, n, lo, hi, 5); const cn = {}; d.forEach(v => (cn[v] = (cn[v] || 0) + 1)); mf = Math.max(...Object.values(cn)); } while (mf > 5 || mf === skJul(d));
-  const ans = `Nilai terbesar = ${Math.max(...d)}, nilai terkecil = ${Math.min(...d)}, julat = ${skJul(d)}`;
-  return GEN_LQ('plotJulat', { who: c.who, n, wrong: mf, ans, work: [`Baca titik paling kiri dan paling kanan pada plot.`].concat(skJulWork(d)) }, { fig: skDotFig(d, lo, hi, c.x, `Plot titik ${c.x.toLowerCase()}`) });
-};
-SK.bdBaca = (r, k) => {
-  const c = r.p(SKBD), n = r.i(10, 14), d = skBDData(r, n), s = skSort(d);
-  const kk = (k == null ? r.i(0, 3) : k) % 4;
-  const what = ['nilai terbesar dan nilai terkecil', 'julat data itu', 'bilangan data dan julat', 'nilai terkecil dan julat'][kk];
-  const ans = [`Nilai terbesar = ${s[n - 1]}${c.u}, nilai terkecil = ${s[0]}${c.u}`, `Julat = ${skJul(d)}${c.u}`, `Bilangan data = ${n}, julat = ${skJul(d)}${c.u}`, `Nilai terkecil = ${s[0]}${c.u}, julat = ${skJul(d)}${c.u}`][kk];
-  const work = (kk === 2 ? [`Kira bilangan daun: n = ${n}`] : []).concat([`Nilai terkecil: batang pertama, daun pertama = ${s[0]}`, `Nilai terbesar: batang terakhir, daun terakhir = ${s[n - 1]}`], kk ? [`Julat = ${s[n - 1]} − ${s[0]} = ${skJul(d)}${c.u}`] : []);
-  return skFixU(GEN_LQ('bdBaca', { nm: c.nm, who: c.who, what, ans, work }, { fig: skStemFig(d, `Plot batang-dan-daun ${c.nm}`, c.u) }), c.nm, c.u);
-};
-SK.bandingTitik = (r) => {
-  const [la, lb] = r.p(SKDUA), c = r.p(SKPLOT), lo = r.i(0, 3), hi = lo + 10;
-  let A, B; do { A = skData(r, r.i(8, 10), lo, hi, 4); B = skData(r, r.i(8, 10), lo, hi, 4); } while (Math.abs(skJul(A) - skJul(B)) < 3);
-  const more = skJul(A) > skJul(B) ? la : lb, less = more === la ? lb : la;
-  return GEN_LQ('bandingTitik', { la, lb, xl: c.x, ans: `Julat ${la} = ${skJul(A)}, julat ${lb} = ${skJul(B)}. Data ${more} lebih terserak; data ${less} lebih tertumpu.`,
-    work: [`Julat ${la} = ${Math.max(...A)} − ${Math.min(...A)} = ${skJul(A)}`, `Julat ${lb} = ${Math.max(...B)} − ${Math.min(...B)} = ${skJul(B)}`, `Julat ${more} lebih besar, maka data ${more} lebih terserak.`] },
-  { fig: skDot2Fig(A, B, lo, hi, la, lb, c.x) });
-};
-SK.binaBD = (r) => {
-  const c = r.p(SKBD), n = r.i(10, 13), d = skShuf(r, skBDData(r, n)), st = skStems(d), ks = Object.keys(st).map(Number);
-  const rows = []; for (let k = Math.min(...ks); k <= Math.max(...ks); k++) rows.push(`${k} | ${(st[k] || []).join(' ')}`);
-  const v = vq('binaBD', { L: skL(d), nm: c.nm, who: c.who }), u = v.q.includes(c.nm) ? c.u : '';
-  return { q: v.q, ans: `Julat = ${skJul(d)}${u}`, kind: 'lukis', work: ['Batang = digit puluh, daun = digit sa (disusun menaik):'].concat(rows, [`Kekunci: ${Math.min(...ks)} | ${st[Math.min(...ks)][0]} bermaksud ${Math.min(...ks) * 10 + st[Math.min(...ks)][0]}`, `Julat = ${Math.max(...d)} − ${Math.min(...d)} = ${skJul(d)}${u}`]), figAns: skStemFig(d, 'Plot batang-dan-daun (jawapan)', u) };
-};
-SK.binaTitik = (r) => {
-  const c = r.p(SKCTX.slice(0, 2)), n = r.i(10, 14), lo = r.i(1, 4), hi = lo + r.i(6, 8);
-  let d; do { d = skData(r, n, lo, hi, 5); } while (Math.max(...Object.values(d.reduce((o, v) => (o[v] = (o[v] || 0) + 1, o), {}))) > 5);
-  const v = vq('binaTitik', { L: skL(d), ctx: c.t(n) });
-  const s = skSort(d), mid = s.slice(Math.floor(n * .25), Math.ceil(n * .75));
-  return { q: v.q, ans: `Julat = ${skJul(d)}`, kind: 'lukis', work: [`Lukis garis nombor dari ${Math.min(...d)} hingga ${Math.max(...d)} dan tandakan satu ● bagi setiap data.`].concat(skJulWork(d), [`Separuh data di tengah terletak antara ${mid[0]} dan ${mid[mid.length - 1]}.`]), figAns: skDotFig(d, Math.min(...d), Math.max(...d), '', 'Plot titik (jawapan)') };
-};
-SK.bandingBD = (r) => {
-  const [la, lb] = r.p(SKDUA), c = r.p(SKBD);
-  let A, B; do { A = skBDData(r, r.i(8, 10)); B = skBDData(r, r.i(8, 10)); } while (Math.abs(skJul(A) - skJul(B)) < 5 || Math.abs(Math.floor(Math.min(...A) / 10) - Math.floor(Math.min(...B) / 10)) > 1);
-  const more = skJul(A) > skJul(B) ? la : lb, less = more === la ? lb : la;
-  return skFixU(GEN_LQ('bandingBD', { la, lb, nm: c.nm, ans: `Julat ${la} = ${skJul(A)}${c.u}, julat ${lb} = ${skJul(B)}${c.u}. Data ${less} kurang terserak, maka lebih konsisten.`,
-    work: [`${la}: ${Math.max(...A)} − ${Math.min(...A)} = ${skJul(A)}`, `${lb}: ${Math.max(...B)} − ${Math.min(...B)} = ${skJul(B)}`, `Julat ${less} lebih kecil → data ${less} lebih tertumpu dan konsisten; data ${more} lebih terserak.`] },
-  { fig: skStem2Fig(A, B, la, lb) }), c.nm, c.u);
-};
-SK.k811 = (r, k) => {
-  const d = {};
-  // (0) daun tidak diketahui dalam plot batang-dan-daun, julat diberi
-  let A; do { A = skBDData(r, 9); } while (skSort(A)[8] % 10 > 6);
-  const s = skSort(A), top = s[8], st0 = Math.floor(top / 10), x = r.i(top % 10 + 1, 9), J = st0 * 10 + x - s[0];
-  const A2 = s.slice(0, 8).concat([st0 * 10 + x]);
-  d.q0 = `Data berikut menunjukkan markah 9 orang murid: ${skL(s.slice(0, 8))} dan ${st0}x, dengan ${st0}x ialah nombor dua digit yang mempunyai digit puluh ${st0} dan digit sa x. Diberi julat data ialah ${J} dan ${st0}x ialah markah tertinggi. (a) Cari nilai x. (b) Bina plot batang-dan-daun bagi data itu.`;
-  d.a0 = `(a) x = ${x} (b) plot batang-dan-daun seperti jalan kerja`;
-  const stA = skStems(A2), ksA = Object.keys(stA).map(Number);
-  d.w0 = [`Markah tertinggi − ${s[0]} = ${J}`, `Markah tertinggi = ${J} + ${s[0]} = ${J + s[0]}, maka x = ${x}`].concat(ksA.map(kk => `${kk} | ${stA[kk].join(' ')}`), [`Kekunci: ${ksA[0]} | ${stA[ksA[0]][0]} bermaksud ${ksA[0] * 10 + stA[ksA[0]][0]}`]);
-  d.f0 = '';
-  // (1) tambah satu data supaya julat dua set sama
-  let P, Q; do { P = skData(r, 8, 2, 9, 4); Q = skData(r, 8, 0, 12, 5); } while (skJul(Q) - skJul(P) < 3 || Math.max(...P) + (skJul(Q) - skJul(P)) > 14);
-  const need = Math.max(...P) + skJul(Q) - skJul(P);
-  d.q1 = `Plot titik di bawah menunjukkan bilangan buku yang dibaca oleh murid Kumpulan P dan Kumpulan Q. (a) Hitung julat setiap kumpulan. (b) Seorang murid baharu menyertai Kumpulan P dan julat Kumpulan P menjadi sama dengan julat Kumpulan Q. Murid itu membaca lebih banyak buku daripada semua murid lain dalam Kumpulan P. Berapakah bilangan buku yang dibacanya?`;
-  d.f1 = skDot2Fig(P, Q, 0, 14, 'Kumpulan P', 'Kumpulan Q', 'Bilangan buku');
-  d.a1 = `(a) Julat P = ${skJul(P)}, julat Q = ${skJul(Q)} (b) ${need} buah buku`;
-  d.w1 = [`(a) Julat P = ${Math.max(...P)} − ${Math.min(...P)} = ${skJul(P)}`, `Julat Q = ${Math.max(...Q)} − ${Math.min(...Q)} = ${skJul(Q)}`, `(b) Nilai baharu − ${Math.min(...P)} = ${skJul(Q)}`, `Nilai baharu = ${skJul(Q)} + ${Math.min(...P)} = ${need}`];
-  // (2) dua kelas: julat sama tetapi taburan berbeza
-  let C1, C2; do { C1 = skData(r, 10, 3, 13, 6); const lo = Math.min(...C1), hi = Math.max(...C1); C2 = skShuf(r, skData(r, 8, lo + 1, hi - 1, 3).concat([lo, hi])); } while (skJul(C1) < 6 || Math.abs(skJak(C1) - skJak(C2)) < 2);
-  const tA = skJak(C1) < skJak(C2) ? 'A' : 'B';
-  d.q2 = `Plot titik di bawah menunjukkan skor 10 orang pemain Pasukan A dan 10 orang pemain Pasukan B. (a) Tunjukkan bahawa kedua-dua pasukan mempunyai julat yang sama. (b) Adakah julat sahaja cukup untuk membanding serakan? Gunakan julat antara kuartil untuk menentukan pasukan yang skornya lebih tertumpu.`;
-  d.f2 = skDot2Fig(C1, C2, 2, 14, 'Pasukan A', 'Pasukan B', 'Skor');
-  d.a2 = `(a) Julat A = julat B = ${skJul(C1)} (b) Tidak cukup. JAK A = ${skN(skJak(C1))}, JAK B = ${skN(skJak(C2))}, maka skor Pasukan ${tA} lebih tertumpu.`;
-  d.w2 = [`(a) A: ${Math.max(...C1)} − ${Math.min(...C1)} = ${skJul(C1)}; B: ${Math.max(...C2)} − ${Math.min(...C2)} = ${skJul(C2)}`,
-    `(b) A: ${SKQ1} = ${skN(skQ1(C1))}, ${SKQ3} = ${skN(skQ3(C1))}, JAK = ${skN(skJak(C1))}`,
-    `B: ${SKQ1} = ${skN(skQ1(C2))}, ${SKQ3} = ${skN(skQ3(C2))}, JAK = ${skN(skJak(C2))}`,
-    `Julat hanya menggunakan dua nilai. JAK yang lebih kecil menunjukkan 50% data di tengah lebih tertumpu.`];
-  const kk = (k == null ? r.i(0, 2) : k) % 3, v = QV.k811[kk](d);
-  return { q: v.q, ans: v.ans, work: v.work, fig: d['f' + kk] || '' };
-};
+/* =================== 8.2 · varians dan sisihan piawai · sederhana =================== */
+const skFok = v => f => { const n = skSum(f), m = skSum(v.map((x, i) => x * f[i])) / n; return skTepat(m); };
+SK.varJ = (r, i) => { const c = skSatu(SK_F, r, i), f = skFrek(r, c, x => skFok(c.v)(x) && (skSum(x) === 20 || skSum(x) === 25 || skSum(x) === 40 || skTepat(skMin(skUl(c.v, x)), 1))), d = skUl(c.v, f), v = skVar(d); return skQ(`Jadual menunjukkan ${c.s}. Hitung varians dan sisihan piawai bagi data ini.${skBdr(v, Math.sqrt(v))}`, `Varians = ${skF2(v)}, sisihan piawai = ${skU(c, Math.sqrt(v))}`, skWFsd(c.v, f), skFj(c, f)); };
+const SK_LV = [
+  ['bilangan anak, <i>x</i>, dalam 20 buah keluarga', 'x', [1, 2, 3, 4, 5], [[3, 6, 7, 2, 2], [2, 5, 6, 5, 2], [4, 7, 5, 3, 1]]], ['bilangan kereta, <i>x</i>, yang dimiliki oleh 20 buah keluarga', 'x', [0, 1, 2, 3, 4], [[2, 8, 6, 3, 1], [1, 6, 8, 4, 1], [3, 7, 5, 4, 1]]], ['bilangan haiwan peliharaan, <i>x</i>, bagi 25 orang murid', 'x', [0, 1, 2, 3, 4], [[6, 8, 6, 3, 2], [5, 9, 7, 3, 1], [7, 8, 5, 3, 2]]]
+];
+SK.lengkapV = (r, i) => { const [s, , v, F] = skSatu(SK_LV, r, i), f = r.p(F), k = r.p([[1, 3, 4], [2, 1, 3], [3, 2, 4], [2, 4, 3]]), n = skSum(f), fx = v.map((x, j) => x * f[j]), fx2 = v.map((x, j) => x * x * f[j]), T = skSum(fx), K = skSum(fx2), q = K / n - (T / n) ** 2;
+  const T2 = b => skTbl(['x', 'f', 'fx', 'x²', 'fx²'].map(t => ({ i: t })), v.map((x, j) => [x, f[j], j === k[0] && !b ? { i: 'p' } : fx[j], j === k[1] && !b ? { i: 'q' } : x * x, j === k[2] && !b ? { i: 'r' } : fx2[j]]).concat(b ? [['', `Σf = ${n}`, `Σfx = ${T}`, '', `Σfx² = ${K}`]] : []), { l: b ? [.7, 1, 1.1, .7, 1.3] : [1, 1, 1, 1, 1] });
+  return skQ(skJ(`Jadual menunjukkan pengiraan untuk mencari varians bagi ${s}. Kekerapan diwakili dengan <i>f</i>.`, 'Cari nilai <i>p</i>, <i>q</i> dan <i>r</i>.', `Hitung varians dan sisihan piawai.${skBdr(q, Math.sqrt(q))}`), skA(`<i>p</i> = ${fx[k[0]]}, <i>q</i> = ${v[k[1]] ** 2}, <i>r</i> = ${fx2[k[2]]}`, `Varians = ${skF2(q)}, sisihan piawai = ${skF2(Math.sqrt(q))}`), [`<i>p</i> = ${f[k[0]]} × ${v[k[0]]} = ${fx[k[0]]}`, `<i>q</i> = ${v[k[1]]}² = ${v[k[1]] ** 2}`, `<i>r</i> = ${f[k[2]]} × ${v[k[2]]}² = ${fx2[k[2]]}`, `Σ<i>f</i> = ${n}, Σ<i>fx</i> = ${T}, Σ<i>fx</i>² = ${K}`, `Min, ${SKX} = ${fr(T, n)} = ${skN4(T / n)}`, `Varians, ${SKV} = ${fr(K, n)} − ${skN4(T / n)}² ${skHampir(q)}`, skWAkar(q)], T2(0), T2(1)); };
+const SK_SG = [['Jisim', 'orang murid', 'kg', 'jisim', [[8, 52, 4.5], [10, 48, 6], [12, 55, 3.5], [6, 60, 7.5]]], ['Tinggi', 'batang anak pokok', 'cm', 'tinggi', [[10, 32, 5.2], [15, 24, 3], [20, 18, 2.45], [12, 30, 4.25]]], ['Umur', 'orang peserta kursus', 'tahun', 'umur', [[8, 35, 12.5], [10, 41, 9.6], [16, 28, 6.25], [5, 45, 14.4]]]];
+SK.songsang = (r, i) => { const [a, o, u, j, S] = skSatu(SK_SG, r, i), [n, m, v] = r.p(S), K = n * (v + m * m); return skQ(skJ(`${a} ${n} ${o} mempunyai min ${m} ${u} dan varians ${skN(v)} ${u}². Hitung`, `hasil tambah ${j} ${n} ${o} itu.`, `hasil tambah kuasa dua ${j} ${n} ${o} itu.`), skA(`${skN(n * m)} ${u}`, `${skN(K)} ${u}²`), [`(a) ${SKX} = ${fr(SKSX, 'N')}, maka ${SKSX} = ${n} × ${m} = ${skN(n * m)}`, `(b) ${SKV} = ${fr(SKSX2, 'N')} − ${SKX}²`, `${skN(v)} = ${fr(SKSX2, n)} − ${m}²`, `${SKSX2} = ${n} × (${skN(v)} + ${skN(m * m)}) = ${skN(K)}`]); };
+const SK_PC = [[8, 21, 23, 24, 26, 27, 27, 29, 30], [12, 13, 15, 15, 17, 18, 19, 20, 48], [31, 33, 34, 34, 36, 38, 39, 41, 40, 85], [5, 42, 43, 45, 46, 48, 49, 50, 51, 53], [6, 7, 7, 8, 9, 10, 11, 12, 11, 12, 35], [2, 19, 20, 22, 22, 24, 25, 25, 27, 28, 28]];
+SK.sesuai = (r, i) => { const d = skAcak(r, skSatu(SK_PC, r, i)), s = skSort(d), m = skMed(d), p = m - s[0] > s[s.length - 1] - m ? s[0] : s[s.length - 1]; return skQ(skJ(`Diberi set data ${skDanN(d)}.`, 'Hitung julat dan julat antara kuartil.', 'Tentukan sukatan serakan yang lebih sesuai digunakan untuk mengukur taburan set data ini. Berikan justifikasi anda.'), skA(`Julat = ${skJul(d)}, julat antara kuartil = ${skN(skJak(d))}`, `Julat antara kuartil, kerana wujudnya pencilan, iaitu ${p}.`), [skWJul(d)].concat(skWQ(d), [skWJak(d), `${p} jauh ${p === s[0] ? 'lebih kecil' : 'lebih besar'} daripada cerapan yang lain.`])); };
+const SK_S3 = [
+  r => { const N = r.p(SKNAMA), d = r.p([[4, 7, 8, 10, 11], [2, 5, 6, 9, 8], [10, 13, 15, 16, 21], [3, 6, 7, 11, 13]]), v = skVar(d); return { q: `${N} menghitung sisihan piawai bagi set data ${skDanN(d)} seperti yang berikut.<br>Min = ${skN(skMin(d))}<br>Sisihan piawai = ${fr(skN(skKd(d)), 5)} − ${skN(skMin(d))}² = ${skN(v)}<br>Kenal pasti kesilapan ${N}. Seterusnya, tulis jawapan yang betul.${skBdr(Math.sqrt(v))}`, ans: `${skN(v)} ialah varians. ${N} tidak mencari punca kuasa duanya.<br>Sisihan piawai = ${skF2(Math.sqrt(v))}`, work: [skWVar(5, skSum(d), skKd(d)), skWAkar(v)] }; },
+  r => { const N = r.p(SKNAMA), d = r.p([[3, 5, 6, 9, 12], [4, 6, 10, 11, 14], [1, 4, 5, 7, 8], [12, 14, 17, 18, 19]]), v = skVar(d), m = skMin(d), s = skKd(d) / 5 - m; return { q: `${N} menghitung varians bagi set data ${skDanN(d)} seperti yang berikut.<br>Varians = ${fr(skN(skKd(d)), 5)} − ${skN(m)} = ${skN(s)}<br>Kenal pasti kesilapan ${N}. Seterusnya, hitung varians yang betul.`, ans: `${N} menolak min, bukan kuasa dua min.<br>Varians = ${skN(v)}`, work: [skWMin(skSum(d), 5), skWVar(5, skSum(d), skKd(d))] }; },
+  r => { const N = r.p(SKNAMA), d = r.p([[2, 5, 6, 7, 10], [8, 11, 12, 14, 15], [5, 7, 9, 13, 16], [20, 22, 23, 26, 29]]), m = skMin(d); return { q: `${N} menambah semua beza antara setiap cerapan dengan min bagi set data ${skDanN(d)} dan mendapat 0. ${N} membuat kesimpulan bahawa set data ini tidak terserak.<br>Adakah kesimpulan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. Beza yang positif dan beza yang negatif saling menghapuskan. Setiap beza perlu dikuasaduakan dahulu.<br>Varians = ${skN(skVar(d))}`, work: [`Min = ${skN(m)}`, `Beza dengan min: ${d.map(x => skN(x - m)).join(', ')}. Jumlahnya sentiasa 0.`, ...skWTakrif(d).slice(2)] }; }
+];
+SK.silap3 = (r, i) => skPilih(SK_S3, r, i);
 
-/* ---------- 8.2.1 ---------- */
-SK.julat = (r) => {
-  const c = r.p(SKCTX), n = r.i(6, 10);
-  let d; do { d = skData(r, n, c.lo, c.hi, 5); } while (d[n - 1] - d[0] === skJul(d) || d[n - 1] - d[0] <= 0);
-  return skFixU(GEN_LQ('julat', { L: skL(d), ctx: c.t(n), wrong: skN(d[n - 1] - d[0]), ans: `Julat = ${skN(skJul(d))}${c.u}`, work: skJulWork(d) }), c.t(n), c.u);
-};
-SK.kuartil = (r, k) => {
-  const c = r.p(SKCTX), n = k == null ? r.i(7, 12) : [7, 8, 9, 10, 11, 12][k % 6], Q = (k == null ? r.f() < .5 : k % 2 === 0) ? SKQ1 : SKQ3;
-  const d = skData(r, n, c.lo, c.hi, Math.min(n, 6)), val = Q === SKQ1 ? skQ1(d) : skQ3(d);
-  const w = skQWork(d);
-  return skFixU(GEN_LQ('kuartil', { L: skL(d), Q, ctx: c.t(n), ans: `${Q} = ${skN(val)}${c.u}`, work: Q === SKQ1 ? w.slice(0, 3) : [w[0], w[1], w[3]] }), c.t(n), c.u);
-};
-SK.jakS = (r, k) => {
-  const c = r.p(SKCTX), n = k == null ? r.i(7, 12) : [8, 11, 9, 12, 7, 10][k % 6];
-  const d = skData(r, n, c.lo, c.hi, Math.min(n, 6));
-  return skFixU(GEN_LQ('jakS', { L: skL(d), ctx: c.t(n), wrong: skN(skQ1(d) + skQ3(d)), ans: `${SKQ1} = ${skN(skQ1(d))}, ${SKQ3} = ${skN(skQ3(d))}, julat antara kuartil = ${skN(skJak(d))}${c.u}`,
-    work: skQWork(d).concat([`Julat antara kuartil = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}`]) }), c.t(n), c.u);
-};
-SK.jakBD = (r) => {
-  const c = r.p(SKBD), n = r.i(11, 15), d = skBDData(r, n), s = skSort(d);
-  return skFixU(GEN_LQ('jakBD', { nm: c.nm, who: c.who, n, ans: `Julat = ${skJul(d)}${c.u}, julat antara kuartil = ${skN(skJak(d))}${c.u}`,
-    work: [`Julat = ${s[n - 1]} − ${s[0]} = ${skJul(d)}`, skMedLine(s), `Sebelum median: ${skHalfLine(skLow(d), SKQ1)}`, `Selepas median: ${skHalfLine(skUp(d), SKQ3)}`, `JAK = ${skN(skQ3(d))} − ${skN(skQ1(d))} = ${skN(skJak(d))}`] },
-  { fig: skStemFig(d, `Plot batang-dan-daun ${c.nm}`, c.u) }), c.nm, c.u);
-};
-SK.cariJulat = (r) => {
-  const n = r.i(5, 7);
-  let d; do { d = skData(r, n - 1, 5, 30, n - 1); } while (new Set(d).size < n - 1);
-  const mn = Math.min(...d), mx = Math.max(...d), J = r.i(skJul(d) + 2, Math.min(skJul(d) + 15, mx - 1));
-  const all = skShuf(r, d.concat(['x'])), Lx = all.map(v => (v === 'x' ? 'x' : skN(v))).join(', ');
-  const v = vq('cariJulat', { Lx, J }), big = /terbesar|lebih besar/.test(v.q), x = big ? mn + J : mx - J;
-  return { q: v.q, ans: `x = ${x}`, work: big ? [`x ialah nilai terbesar, nilai terkecil = ${mn}`, `x − ${mn} = ${J}`, `x = ${J} + ${mn} = ${x}`] : [`x ialah nilai terkecil, nilai terbesar = ${mx}`, `${mx} − x = ${J}`, `x = ${mx} − ${J} = ${x}`] };
-};
-SK.bandingJak = (r) => {
-  const [la, lb] = r.p(SKDUA), c = r.p(SKCTX);
-  let A, B; do { A = skData(r, r.i(7, 9), c.lo, c.hi, 5); B = skData(r, r.i(7, 9), c.lo, c.hi, 5); } while (Math.abs(skJak(A) - skJak(B)) < 2);
-  const less = skJak(A) < skJak(B) ? la : lb, more = less === la ? lb : la;
-  const wA = skQWork(A), wB = skQWork(B);
-  return GEN_LQ('bandingJak', { la, lb, LA: skL(A), LB: skL(B), nm: r.p(['markah kuiz', 'skor', 'masa, dalam minit,', 'jualan harian, dalam RM,']),
-    ans: `JAK ${la} = ${skN(skJak(A))}, JAK ${lb} = ${skN(skJak(B))}. Data ${less} lebih tertumpu; data ${more} lebih terserak.`,
-    work: [`${la}: ${wA[0].replace('Susun mengikut tertib menaik', 'susun')}`, `${SKQ1} = ${skN(skQ1(A))}, ${SKQ3} = ${skN(skQ3(A))}, JAK = ${skN(skJak(A))}`,
-      `${lb}: ${wB[0].replace('Susun mengikut tertib menaik', 'susun')}`, `${SKQ1} = ${skN(skQ1(B))}, ${SKQ3} = ${skN(skQ3(B))}, JAK = ${skN(skJak(B))}`, `JAK ${less} lebih kecil, maka 50% data di tengah bagi ${less} lebih tertumpu.`] });
-};
-SK.k821 = (r, k) => {
-  const d = {};
-  // (0) JAK diberi, cari x (x ialah Q3 dalam set 7 data)
-  let s0, x, J; do { s0 = skSort(skData(r, 6, 3, 30, 6)); x = r.i(s0[4] + 1, s0[5] - 1); } while (!(x > s0[4] && x < s0[5]) || new Set(s0).size < 6);
-  const full = s0.slice(0, 5).concat([x, s0[5]]);
-  J = x - full[1];
-  d.q0 = `Data berikut telah disusun mengikut tertib menaik: ${skL(full.slice(0, 5))}, x, ${s0[5]}. Diberi julat antara kuartil ialah ${J}, cari nilai x. Seterusnya, hitung julat.`;
-  d.a0 = `x = ${x}, julat = ${s0[5] - full[0]}`;
-  d.w0 = [`n = 7, median = nilai ke-4 = ${full[3]}`, `${SKQ1} = nilai ke-2 = ${full[1]}, ${SKQ3} = nilai ke-6 = x`, `x − ${full[1]} = ${J}`, `x = ${x}`, `Julat = ${s0[5]} − ${full[0]} = ${s0[5] - full[0]}`];
-  // (1) jadual kekerapan kecil (n = 4k + 3 supaya kedudukan jelas)
-  let xs, fs, data; do { const lo = r.i(1, 3); xs = [0, 1, 2, 3, 4, 5].map(t => lo + t); fs = xs.map(() => r.i(1, 5)); data = []; xs.forEach((v, i) => { for (let t = 0; t < fs[i]; t++) data.push(v); }); } while (data.length % 4 !== 3 || data.length < 11);
-  d.f1 = skTabFig('Bilangan adik-beradik', xs, fs);
-  const n1 = data.length;
-  d.q1 = `Jadual kekerapan di bawah menunjukkan bilangan adik-beradik bagi ${n1} orang murid. Cari julat, ${SKQ1}, ${SKQ3} dan julat antara kuartil.`;
-  d.a1 = `Julat = ${skJul(data)}, ${SKQ1} = ${skN(skQ1(data))}, ${SKQ3} = ${skN(skQ3(data))}, julat antara kuartil = ${skN(skJak(data))}`;
-  const cum = []; let t0 = 0; fs.forEach(f => { t0 += f; cum.push(t0); });
-  d.w1 = [`Julat = ${Math.max(...data)} − ${Math.min(...data)} = ${skJul(data)}`, `n = ${n1}: median = nilai ke-${(n1 + 1) / 2}`, `Bahagian sebelum median ada ${(n1 - 1) / 2} data → ${SKQ1} = nilai ke-${(n1 + 1) / 4}`, `${SKQ3} = nilai ke-${3 * (n1 + 1) / 4}`, `Kekerapan longgokan: ${cum.join(', ')}`, `${SKQ1} = ${skN(skQ1(data))}, ${SKQ3} = ${skN(skQ3(data))}`, `JAK = ${skN(skQ3(data))} − ${skN(skQ1(data))} = ${skN(skJak(data))}`];
-  // (2) julat lawan JAK apabila pencilan ditambah
-  let D; do { D = skData(r, 7, 10, 25, 6); } while (new Set(D).size < 6);
-  const X = Math.max(...D) + r.i(25, 40), D2 = D.concat([X]);
-  d.q2 = `Masa, dalam saat, 7 orang peserta menyelesaikan suatu teka-teki ialah ${skL(D)}. Seorang peserta lagi mengambil masa ${X} saat. (a) Hitung julat dan julat antara kuartil bagi 7 orang peserta. (b) Hitung julat dan julat antara kuartil bagi 8 orang peserta. (c) Sukatan manakah lebih sesuai untuk mewakili serakan data 8 orang peserta? Beri sebab.`;
-  d.a2 = `(a) Julat = ${skJul(D)}, JAK = ${skN(skJak(D))} (b) Julat = ${skJul(D2)}, JAK = ${skN(skJak(D2))} (c) Julat antara kuartil, kerana ${X} ialah pencilan yang menjejaskan julat dengan banyak.`;
-  d.w2 = [`(a) ${skQWork(D)[0]}`, `Julat = ${skJul(D)}; ${SKQ1} = ${skN(skQ1(D))}, ${SKQ3} = ${skN(skQ3(D))}, JAK = ${skN(skJak(D))}`, `(b) ${skQWork(D2)[0]}`, `Julat = ${X} − ${Math.min(...D)} = ${skJul(D2)}; ${SKQ1} = ${skN(skQ1(D2))}, ${SKQ3} = ${skN(skQ3(D2))}, JAK = ${skN(skJak(D2))}`, `(c) Julat berubah ${skJul(D)} → ${skJul(D2)}, JAK hanya berubah ${skN(skJak(D))} → ${skN(skJak(D2))}.`];
-  const kk = (k == null ? r.i(0, 2) : k) % 3, v = QV.k821[kk](d);
-  return { q: v.q, ans: v.ans, work: v.work, fig: d['f' + kk] || '' };
-};
+/* =================== 8.2 · varians dan sisihan piawai · sukar =================== */
+const SKK3 = [
+  r => { const [a, ma, va, b, mb, vb] = r.p([[18, 50, 4, 12, 55, 3.5], [20, 48, 6, 30, 53, 5], [16, 52, 3, 24, 57, 4.5], [15, 54, 2.4, 10, 49, 3.2]]), Ta = a * ma, Tb = b * mb, Ka = a * (va + ma * ma), Kb = b * (vb + mb * mb), n = a + b, T = Ta + Tb, K = Ka + Kb, q = K / n - (T / n) ** 2; return { q: skJ(`Jadual menunjukkan maklumat jisim dua kumpulan murid. Semua murid dalam Kumpulan <i>A</i> dan Kumpulan <i>B</i> digabungkan.<br>Hitung sisihan piawai bagi jisim kumpulan murid yang digabungkan.${skBdr(Math.sqrt(q))}`), ans: `${skF2(Math.sqrt(q))} kg`, work: [`Kumpulan <i>A</i>: ${SKSX} = ${a} × ${ma} = ${skN(Ta)}, ${SKSX2} = ${a} × (${skN(va)} + ${ma}²) = ${skN(Ka)}`, `Kumpulan <i>B</i>: ${SKSX} = ${b} × ${mb} = ${skN(Tb)}, ${SKSX2} = ${b} × (${skN(vb)} + ${mb}²) = ${skN(Kb)}`, `Gabungan: N = ${n}, ${SKSX} = ${skN(T)}, ${SKSX2} = ${skN(K)}`, `Min = ${fr(skN(T), n)} = ${skN4(T / n)}`, `Varians = ${fr(skN(K), n)} − ${skN4(T / n)}² = ${skN4(q)}`, skWAkar(q, ' kg')], fig: skTbl(['Kumpulan', 'Bilangan|murid', 'Min|(kg)', 'Varians|(kg²)'], [[{ i: 'A' }, a, ma, skN(va)], [{ i: 'B' }, b, mb, skN(vb)]]) }; },
+  r => { const [n, m, s, k, t, q] = r.p([[15, 12, 3, 5, 50, 520], [20, 10, 2, 10, 90, 830], [12, 15, 4, 4, 48, 596], [25, 8, 3, 5, 60, 740]]), T = n * m, K = n * (s * s + m * m), n2 = n - k, T2 = T - t, K2 = K - q, v = K2 / n2 - (T2 / n2) ** 2; return { q: skJ(`Suatu set data mengandungi ${n} nombor. Min dan sisihan piawai bagi nombor-nombor ini masing-masing ialah ${m} dan ${s}.`, `Hitung nilai ${SKSX} dan ${SKSX2}.`, `Beberapa nombor dikeluarkan daripada set data ini. Hasil tambah nombor yang dikeluarkan ialah ${t}, minnya ${t / k} dan hasil tambah kuasa duanya ${q}. Hitung varians bagi set data yang baharu.`), ans: skA(`${SKSX} = ${skN(T)}, ${SKSX2} = ${skN(K)}`, `Varians = ${skN(v)}`), work: [`(a) ${SKSX} = ${n} × ${m} = ${skN(T)}`, `${SKSX2} = ${n} × (${s}² + ${m}²) = ${skN(K)}`, `(b) Bilangan nombor yang dikeluarkan = ${t} ÷ ${t / k} = ${k}`, `N baharu = ${n2}, ${SKSX} baharu = ${T2}, ${SKSX2} baharu = ${skN(K2)}`, `Varians baharu = ${fr(skN(K2), n2)} − (${fr(T2, n2)})² = ${skN4(K2 / n2)} − ${skN4((T2 / n2) ** 2)} = ${skN(v)}`] }; },
+  r => { const [n, T, K, d] = r.p([[9, 54, 396, .5], [7, 63, 609, 1], [4, 40, 420, 2], [9, 90, 945, 1]]), m = T / n, M = m + d, p = M * (n + 1) - T, K2 = K + p * p, v = K2 / (n + 1) - M * M; return { q: skJ(`Suatu set data mengandungi ${n} nombor. Diberi ${SKSX} = ${T} dan ${SKSX2} = ${K}.`, 'Hitung varians bagi set data ini.', `Satu nombor <i>p</i> ditambah kepada set data ini dan minnya bertambah sebanyak ${skN(d)}. Cari nilai <i>p</i>.`, `Hitung sisihan piawai bagi set data yang baharu.${skBdr(Math.sqrt(v))}`), ans: skA(`${skN(K / n - m * m)}`, `<i>p</i> = ${p}`, skF2(Math.sqrt(v))), work: [`(a) Min = ${fr(T, n)} = ${m}`, `Varians = ${fr(K, n)} − ${m}² = ${skN(K / n - m * m)}`, `(b) Min baharu = ${m} + ${skN(d)} = ${skN(M)}`, `${T} + <i>p</i> = ${skN(M)} × ${n + 1} = ${M * (n + 1)}, maka <i>p</i> = ${p}`, `(c) ${SKSX2} baharu = ${K} + ${p}² = ${K2}`, `Varians baharu = ${fr(K2, n + 1)} − ${skN(M)}² = ${skN(v)}`, skWAkar(v)] }; },
+  r => { const [T, m, k, h] = r.p([[[[1, -2], [1, 0], [1, 3], [2, -1], [2, 5]], 5, 2, 5], [[[1, -1], [1, 2], [2, 0], [2, 1], [3, -2]], 4, 3, 1], [[[1, -3], [1, 0], [1, 1], [2, -2], [2, 4]], 8, 2, 3], [[[1, -4], [1, 0], [1, 6], [2, -3], [2, 1]], 6, 3, 2]]), tx = ([a, b]) => { const s = `${a > 1 ? a : ''}<i>m</i>`; return b ? `(${s} ${b > 0 ? '+' : '−'} ${Math.abs(b)})` : s; }, d = T.map(([a, b]) => a * m + b), A = skSum(T.map(x => x[0])), B = skSum(T.map(x => x[1])), M = skMin(d), v = skVar(d); return { q: skJ(`Min bagi set nombor ${skDan(T.map(tx))} ialah ${skN(M)}.`, 'Cari nilai <i>m</i>.', `Hitung varians bagi set nombor ini.`, `Setiap nombor dalam set ini didarab dengan ${k}, kemudian ditambah dengan ${h}. Hitung varians bagi set nombor yang baharu.`), ans: skA(`<i>m</i> = ${m}`, `Varians = ${skN(v)}`, `Varians = ${skN(k * k * v)}`), work: [`(a) ${fr(`${A}<i>m</i>${B ? ` ${B > 0 ? '+' : '−'} ${Math.abs(B)}` : ''}`, 5)} = ${skN(M)}`, `${A}<i>m</i> = ${A * m}, maka <i>m</i> = ${m}`, `(b) Set nombor: ${skL(d)}`, `Varians = ${fr(skN(skKd(d)), 5)} − ${skN(M)}² = ${skN(v)}`, `(c) Tambah ${h} tidak mengubah varians. Varians baharu = ${k}² × ${skN(v)} = ${skN(k * k * v)}`] }; },
+  r => { const [b, p, q] = r.p([[[4, 7, 10], 6, 8], [[3, 8, 11], 6, 12], [[10, 12, 19], 14, 15], [[6, 10, 13], 7, 9]]), d = b.concat([p, q]), S = p + q, K = p * p + q * q, tk = K => skN(K); return { q: skJ(`Min dan varians bagi lima nombor ${b.join(', ')}, <i>a</i> dan <i>b</i> masing-masing ialah ${skMin(d)} dan ${skN(skVar(d))}. Diberi <i>a</i> &lt; <i>b</i>.<br>Cari nilai <i>a</i> dan nilai <i>b</i>.`), ans: `<i>a</i> = ${p}, <i>b</i> = ${q}`, work: [`${SKSX} = 5 × ${skMin(d)} = ${skSum(d)}, maka <i>a</i> + <i>b</i> = ${skSum(d)} − ${skSum(b)} = ${S}`, `${SKSX2} = 5 × (${skN(skVar(d))} + ${skMin(d)}²) = ${tk(skKd(d))}, maka <i>a</i>² + <i>b</i>² = ${tk(skKd(d))} − ${skKd(b)} = ${K}`, `Gantikan <i>b</i> = ${S} − <i>a</i>: <i>a</i>² + (${S} − <i>a</i>)² = ${K}`, `<i>a</i>² − ${S}<i>a</i> + ${p * q} = 0`, `(<i>a</i> − ${p})(<i>a</i> − ${q}) = 0`, `Oleh sebab <i>a</i> &lt; <i>b</i>, <i>a</i> = ${p} dan <i>b</i> = ${q}.`] }; },
+  r => { const D = r.p([[-5, -2, 0, 1, 6], [-4, -1, 0, 2, 8], [-6, -3, 1, 3, 10], [-3, -1, 2, 4, 8]]), g = skSum(D) / 5, v = skVar(D); return { q: skJ(`Hitung varians bagi set data ${skDan(D.map(x => x ? `(<i>p</i> ${x > 0 ? '+' : '−'} ${Math.abs(x)})` : '<i>p</i>'))}.`), ans: `Varians = ${skN(v)}`, work: [`Min = ${fr(`5<i>p</i>${g ? ` + ${5 * g}` : ''}`, 5)} = <i>p</i>${g ? ` + ${g}` : ''}`, `Beza setiap data dengan min: ${D.map(x => skN(x - g)).join(', ')}`, `Varians = ${fr(D.map(x => (x - g < 0 ? `(${skN(x - g)})²` : `${skN(x - g)}²`)).join(' + '), 5)}`, `= ${fr(skN(5 * v), 5)} = ${skN(v)}`] }; }
+];
+SK.k3 = (r, i) => skPilih(SKK3, r, i);
 
-/* ---------- 8.2.2 ---------- */
-SK.varS = (r, k) => {
-  const c = r.p(SKCTX), n = k == null ? r.p([4, 5, 5, 6]) : [4, 5, 6][k % 3];
-  let d, m, wrong; do { d = skVarData(r, n, c.lo, c.lo + 12); m = skMean(d); wrong = skSum(d.map(x => Math.abs(x - m))) / n; } while (Math.abs(wrong - skVar(d)) < 1e-9);
-  return GEN_LQ('varS', { L: skL(d), ctx: c.t(n), wrong: skN(wrong), ans: `Varians = ${skN(skVar(d))}`, work: skVarWorkDef(d) });
-};
-SK.sdS = (r, k) => {
-  const c = r.p(SKCTX), n = k == null ? r.p([4, 5, 5]) : [5, 4][k % 2];
-  let d; do { d = skVarData(r, n, c.lo, c.lo + 12); } while (skVar(d) < 1.5);
-  return GEN_LQ('sdS', { L: skL(d), ctx: c.t(n), wrong: skN(skVar(d)), ans: `Varians = ${skN(skVar(d))}, sisihan piawai = ${skSdT(skVar(d))}`, work: skVarWorkAlt(d) });
-};
-SK.dariJum = (r) => {
-  let n, m, K, v; do { n = r.p([4, 5, 8, 10]); m = r.i(4, 20); K = r.i(n * 2, n * 30); v = K / n; } while (!skClean(v) || !skClean(skSdV(v)));
-  const sx = n * m, sx2 = n * m * m + K;
-  return GEN_LQ('dariJum', { n, sx, sx2, ans: `Min = ${m}, varians = ${skN(v)}, sisihan piawai = ${skSdT(v)}`,
-    work: [`${SKXB} = ${fr(`Σx`, `N`)} = ${fr(`${sx}`, `${n}`)} = ${m}`, `${SKV} = ${fr(`Σx²`, `N`)} − ${SKXB}² = ${fr(`${sx2}`, `${n}`)} − ${m}²`, `= ${skN(sx2 / n)} − ${m * m} = ${skN(v)}`, `σ = ${rt(skN(v))} = ${skSdT(v)}`] });
-};
-SK.varJadual = (r) => {
-  const ctxs = ['Bilangan adik-beradik', 'Bilangan buku dibaca', 'Bilangan gol', 'Saiz kasut'];
-  let xs, fs, sf, sfx, sfx2, m, v; do {
-    const lo = r.i(1, 5); xs = [0, 1, 2, 3, 4].map(t => lo + t); fs = xs.map(() => r.i(1, 9));
-    sf = skSum(fs); sfx = skSum(xs.map((x, i) => x * fs[i])); sfx2 = skSum(xs.map((x, i) => x * x * fs[i])); m = sfx / sf; v = sfx2 / sf - m * m;
-  } while (!Number.isInteger(m) || !skClean(sfx2 / sf) || !skClean(v));
-  const x = r.p(ctxs);
-  return GEN_LQ('varJadual', { x, ans: `Min = ${m}, varians = ${skN(v)}, sisihan piawai = ${skSdT(v)}`,
-    work: [`Σf = ${skPlus(fs)} = ${sf}`, `Σfx = ${xs.map((t, i) => `${t}(${fs[i]})`).join(' + ')} = ${sfx}, ${SKXB} = ${fr(`${sfx}`, `${sf}`)} = ${m}`,
-      `Σfx² = ${xs.map((t, i) => `${t}²(${fs[i]})`).join(' + ')} = ${sfx2}`, `${SKV} = ${fr(`${sfx2}`, `${sf}`)} − ${m}² = ${skN(sfx2 / sf)} − ${m * m} = ${skN(v)}`, `σ = ${rt(skN(v))} = ${skSdT(v)}`] },
-  { fig: skTabFig(x, xs, fs) });
-};
-SK.bandingSd = (r) => {
-  const [la, lb] = r.p(SKDUA), nm = r.p(['skor', 'masa, dalam saat,', 'jarak lontaran, dalam m,']);
-  let A, B; do { A = skVarData(r, 5, 10, 20); B = skVarData(r, 5, 8, 24); } while (Math.abs(skVar(A) - skVar(B)) < 3);
-  const less = skVar(A) < skVar(B) ? la : lb;
-  return GEN_LQ('bandingSd', { la, lb, LA: skL(A), LB: skL(B), nm, ans: `σ ${la} = ${skSdT(skVar(A))}, σ ${lb} = ${skSdT(skVar(B))}. ${less} lebih konsisten (kurang terserak).`,
-    work: [`${la}: ${SKXB} = ${skN(skMean(A))}, ${SKV} = ${fr(`${skN(skSq(A))}`, `5`)} − ${skN(skMean(A))}² = ${skN(skVar(A))}, σ = ${skSdT(skVar(A))}`,
-      `${lb}: ${SKXB} = ${skN(skMean(B))}, ${SKV} = ${fr(`${skN(skSq(B))}`, `5`)} − ${skN(skMean(B))}² = ${skN(skVar(B))}, σ = ${skSdT(skVar(B))}`,
-      `Sisihan piawai ${less} lebih kecil, maka data ${less} lebih tertumpu di sekitar min.`] });
-};
-SK.cariSumX2 = (r) => {
-  const n = r.i(5, 12), m = r.i(5, 25), s = r.i(2, 6), v = s * s;
-  const q = vq('cariSumX2', { n, m, s, v });
-  const sx2 = n * (v + m * m);
-  return { q: q.q, ans: /Σx dan/.test(q.q) ? `Σx = ${n * m}, Σx² = ${sx2}` : `Σx² = ${sx2}`,
-    work: [`Σx = N × ${SKXB} = ${n} × ${m} = ${n * m}`, `${SKV} = ${v}`, `${fr(`Σx²`, `${n}`)} − ${m}² = ${v}`, `${fr(`Σx²`, `${n}`)} = ${v + m * m}`, `Σx² = ${n} × ${v + m * m} = ${sx2}`] };
-};
-SK.k822 = (r, k) => {
-  const d = {};
-  // (0) cari x daripada min, kemudian sisihan piawai
-  let D, x, j; do { D = skVarData(r, 5, 4, 16); j = r.i(0, 4); x = D[j]; } while (D.filter(t => t === x).length > 1);
-  const Lx = D.map((t, i) => (i === j ? 'x' : skN(t))).join(', '), m = skMean(D), rest = D.filter((_, i) => i !== j);
-  d.q0 = `Min bagi set data ${Lx} ialah ${m}. (a) Cari nilai x. (b) Hitung sisihan piawai set data itu.`;
-  d.a0 = `(a) x = ${x} (b) σ = ${skSdT(skVar(D))}`;
-  d.w0 = [`(a) ${skPlus(rest)} + x = ${m} × 5 = ${5 * m}`, `x = ${5 * m} − ${skSum(rest)} = ${x}`].concat(skVarWorkAlt(D).slice(1).map((w, i) => (i ? '' : '(b) ') + w));
-  // (1) gabung dua kumpulan
-  let nA, nB, mA, mB, vA, vB, N, SX, SX2, M, V; do {
-    nA = r.p([4, 5, 6]); nB = r.p([4, 5, 6]); mA = r.i(8, 15); mB = r.i(8, 15); vA = r.i(2, 9); vB = r.i(2, 9);
-    N = nA + nB; SX = nA * mA + nB * mB; SX2 = nA * (vA + mA * mA) + nB * (vB + mB * mB); M = SX / N; V = SX2 / N - M * M;
-  } while (!Number.isInteger(M) || !skClean(V) || !skClean(SX2 / N) || mA === mB);
-  d.q1 = `Kumpulan A terdiri daripada ${nA} orang murid dengan min skor ${mA} dan varians ${vA}. Kumpulan B terdiri daripada ${nB} orang murid dengan min skor ${mB} dan varians ${vB}. Hitung min dan sisihan piawai skor bagi gabungan kedua-dua kumpulan.`;
-  d.a1 = `Min = ${M}, sisihan piawai = ${skSdT(V)}`;
-  d.w1 = [`A: Σx = ${nA} × ${mA} = ${nA * mA}, Σx² = ${nA}(${vA} + ${mA}²) = ${nA * (vA + mA * mA)}`, `B: Σx = ${nB} × ${mB} = ${nB * mB}, Σx² = ${nB}(${vB} + ${mB}²) = ${nB * (vB + mB * mB)}`,
-    `Gabungan: N = ${N}, Σx = ${SX}, Σx² = ${SX2}`, `${SKXB} = ${fr(`${SX}`, `${N}`)} = ${M}`, `${SKV} = ${fr(`${SX2}`, `${N}`)} − ${M}² = ${skN(SX2 / N)} − ${M * M} = ${skN(V)}`, `σ = ${rt(skN(V))} = ${skSdT(V)}`];
-  // (2) buang satu nilai
-  let n2, m2, v2, y, SXa, SX2a, M2, V2; do {
-    n2 = r.p([6, 8, 9, 11]); m2 = r.i(10, 20); v2 = r.i(3, 12); y = r.i(m2 - 6, m2 + 8);
-    SXa = n2 * m2; SX2a = n2 * (v2 + m2 * m2); M2 = (SXa - y) / (n2 - 1); V2 = (SX2a - y * y) / (n2 - 1) - M2 * M2;
-  } while (!Number.isInteger(M2) || !skClean(V2) || !skClean((SX2a - y * y) / (n2 - 1)) || V2 <= 0 || y === m2);
-  d.q2 = `Min dan varians bagi ${n2} nombor masing-masing ialah ${m2} dan ${v2}. (a) Cari Σx dan Σx². (b) Nombor ${y} dikeluarkan daripada set itu. Hitung min dan varians bagi nombor yang tinggal.`;
-  d.a2 = `(a) Σx = ${SXa}, Σx² = ${SX2a} (b) Min = ${M2}, varians = ${skN(V2)}`;
-  d.w2 = [`(a) Σx = ${n2} × ${m2} = ${SXa}`, `Σx² = ${n2}(${v2} + ${m2}²) = ${SX2a}`, `(b) Σx baharu = ${SXa} − ${y} = ${SXa - y}, Σx² baharu = ${SX2a} − ${y}² = ${SX2a - y * y}`, `${SKXB} = ${fr(`${SXa - y}`, `${n2 - 1}`)} = ${M2}`, `${SKV} = ${fr(`${SX2a - y * y}`, `${n2 - 1}`)} − ${M2}² = ${skN(V2)}`];
-  const kk = (k == null ? r.i(0, 2) : k) % 3, v = QV.k822[kk](d);
-  return { q: v.q, ans: v.ans, work: v.work, fig: '' };
-};
+/* =================== 8.2 · plot kotak · mudah =================== */
+const SK_K = [ // [ayat, paksi, unit, langkah label, langkah grid, orang, set lima nilai, kata]
+  ['markah ujian Fizik sekumpulan murid', 'Markah', '', 10, 2, 'murid', [[32, 48, 60, 72, 90], [38, 52, 58, 74, 88], [26, 44, 56, 66, 84], [40, 54, 68, 76, 94], [34, 46, 52, 70, 82]], 'markah'],
+  ['jisim, dalam kg, sekumpulan murid', 'Jisim (kg)', ' kg', 5, 1, 'murid', [[41, 48, 53, 60, 72], [43, 50, 57, 62, 69], [40, 46, 51, 58, 67], [44, 52, 56, 64, 74], [42, 47, 54, 59, 71]], 'jisim'],
+  ['masa, dalam minit, yang diambil oleh sekumpulan peserta untuk menamatkan larian amal', 'Masa (minit)', ' minit', 5, 1, 'peserta', [[22, 28, 33, 39, 48], [24, 31, 36, 42, 52], [21, 27, 30, 38, 46], [25, 29, 35, 41, 49], [23, 32, 37, 44, 53]], 'masa'],
+  ['umur, dalam tahun, pengunjung sebuah pameran buku', 'Umur (tahun)', ' tahun', 10, 2, 'pengunjung', [[12, 20, 30, 44, 66], [14, 24, 34, 46, 62], [10, 18, 26, 42, 58], [16, 22, 36, 48, 70], [12, 26, 32, 40, 64]], 'umur'],
+  ['tinggi, dalam cm, sekumpulan anak pokok getah', 'Tinggi (cm)', ' cm', 5, 1, 'anak pokok', [[18, 24, 29, 33, 42], [16, 23, 27, 35, 41], [19, 26, 31, 36, 44], [17, 22, 28, 32, 39], [21, 25, 30, 37, 43]], 'tinggi']
+];
+const skKg = (c, v, o) => skKotak([{ v }], Object.assign(skSkala(v, c[3], c[4]), { xl: c[1] }, o));
+const skK5 = (r, i) => { const c = skSatu(SK_K, r, i); return [c, r.p(c[6])]; };
+SK.bacaK = (r, i) => { const [c, v] = skK5(r, i), u = c[2]; return skQ(skJ(`Gambar rajah menunjukkan plot kotak bagi ${c[0]}. Nyatakan`, 'nilai minimum dan nilai maksimum.', 'median.', 'kuartil pertama dan kuartil ketiga.'), skA(`Nilai minimum = ${v[0]}${u}, nilai maksimum = ${v[4]}${u}`, `Median = ${v[2]}${u}`, `Q₁ = ${v[1]}${u}, Q₃ = ${v[3]}${u}`), ['Hujung garis di kiri dan di kanan ialah nilai minimum dan nilai maksimum.', 'Garis di dalam kotak ialah median.', 'Sisi kiri dan sisi kanan kotak ialah Q₁ dan Q₃.'], skKg(c, v)); };
+SK.jakK = (r, i) => { const [c, v] = skK5(r, i == null ? i : i + 2), u = c[2]; return skQ(`Gambar rajah menunjukkan plot kotak bagi ${c[0]}. Hitung julat dan julat antara kuartil.`, `Julat = ${v[4] - v[0]}${u}<br>Julat antara kuartil = ${v[3] - v[1]}${u}`, [`Julat = ${v[4]} − ${v[0]} = ${v[4] - v[0]}`, `Julat antara kuartil = ${v[3]} − ${v[1]} = ${v[3] - v[1]}`], skKg(c, v)); };
+SK.limaN = (r, i) => { const n = i == null ? r.p([9, 10, 11, 12]) : [11, 10, 9, 12][i % 4], d = skAsas(r, n, 10, 60), v = skLima(d); return skQ(`Tentukan lima nilai yang diperlukan untuk membina plot kotak bagi set data berikut.<br>${skL(d)}`, `Nilai minimum = ${skN(v[0])}, Q₁ = ${skN(v[1])}, median = ${skN(v[2])}, Q₃ = ${skN(v[3])}, nilai maksimum = ${skN(v[4])}`, skWQ(d).concat([`Nilai minimum = ${v[0]}, nilai maksimum = ${v[4]}`])); };
+SK.simetri = (r, i) => { const j = i == null ? r.i(0, 2) : i % 3, m = r.p([30, 35, 40, 45]), a = r.i(5, 8), b = a + r.i(5, 8), v = j === 0 ? [m - b, m - a, m, m + a, m + b] : j === 1 ? [m - b + 4, m - 3, m, m + a + 2, m + b + 5] : [m - b - 5, m - a - 2, m, m + 3, m + b - 4]; return skQ('Gambar rajah menunjukkan plot kotak bagi satu set data. Tentukan sama ada taburan data ini simetri pada median atau tidak. Berikan sebab untuk jawapan anda.', j ? `Tidak simetri. Jarak median dari Q₁ ialah ${v[2] - v[1]}, manakala jarak median dari Q₃ ialah ${v[3] - v[2]}.` : `Simetri. Jarak median dari Q₁ dan Q₃ adalah sama, iaitu ${a}. Jarak median dari nilai minimum dan nilai maksimum juga sama, iaitu ${b}.`, [`Median − Q₁ = ${v[2]} − ${v[1]} = ${v[2] - v[1]}`, `Q₃ − median = ${v[3]} − ${v[2]} = ${v[3] - v[2]}`, `Median − nilai minimum = ${v[2] - v[0]}, nilai maksimum − median = ${v[4] - v[2]}`], skKotak([{ v }], skSkala(v, 5, 1))); };
+SK.bs3 = skBS([
+  ['Panjang kotak dalam plot kotak mewakili julat.', 0, 'Panjang kotak ialah Q₃ − Q₁, iaitu julat antara kuartil.'],
+  ['Garis di dalam kotak mewakili median.', 1, 'Median membahagikan data kepada dua bahagian yang sama banyak.'],
+  ['Plot kotak dibina dengan menggunakan nilai minimum, kuartil pertama, min, kuartil ketiga dan nilai maksimum.', 0, 'Plot kotak menggunakan median, bukan min.'],
+  ['Lebih kurang 50% daripada data berada antara Q₁ dengan Q₃.', 1, 'Satu perempat daripada data adalah kurang daripada Q₁ dan satu perempat lagi melebihi Q₃.'],
+  ['Kita boleh menyatakan bilangan data yang tepat berdasarkan plot kotak sahaja.', 0, 'Plot kotak hanya menunjukkan lima nilai, bukan bilangan data.']
+]);
 
-/* ---------- 8.2.3 ---------- */
-const SKWHAT = [['median', 2], ['kuartil pertama, Q<sub>1</sub>', 1], ['kuartil ketiga, Q<sub>3</sub>', 3], ['nilai minimum dan nilai maksimum', -1], ['median dan Q<sub>3</sub>', -2]];
-SK.bacaKotak = (r, k) => {
-  const c = r.p(SKBOX), v = skFive(r, c), [what, i] = SKWHAT[(k == null ? r.i(0, 4) : k) % 5];
-  const ans = i >= 0 ? `${vcap(what.replace(/, Q<sub>\d<\/sub>/, ''))} = ${skN(v[i])}${c.u}` : i === -1 ? `Nilai minimum = ${v[0]}${c.u}, nilai maksimum = ${v[4]}${c.u}` : `Median = ${v[2]}${c.u}, Q<sub>3</sub> = ${v[3]}${c.u}`;
-  return GEN_LQ('bacaKotak', { nm: c.nm, who: c.who, what, ans, work: [`Lima nilai plot kotak: minimum ${v[0]}, Q<sub>1</sub> ${v[1]}, median ${v[2]}, Q<sub>3</sub> ${v[3]}, maksimum ${v[4]}`, i === 2 || i === -2 ? 'Median ialah garis di dalam kotak.' : i === -1 ? 'Nilai minimum dan maksimum ialah hujung misai.' : 'Q<sub>1</sub> ialah tepi kiri kotak dan Q<sub>3</sub> ialah tepi kanan kotak.'] },
-  { fig: skBoxFig([{ v }], c.lo, c.hi, c.st, c.x, `Plot kotak ${c.nm}`) });
-};
-SK.julatKotak = (r) => {
-  const c = r.p(SKBOX), v = skFive(r, c);
-  return GEN_LQ('julatKotak', { nm: c.nm, who: c.who, wrong: skN(v[4] - v[0]), ans: `Julat = ${v[4] - v[0]}${c.u}, julat antara kuartil = ${v[3] - v[1]}${c.u}`,
-    work: [`Minimum = ${v[0]}, maksimum = ${v[4]} → julat = ${v[4]} − ${v[0]} = ${v[4] - v[0]}`, `Q<sub>1</sub> = ${v[1]}, Q<sub>3</sub> = ${v[3]} → JAK = ${v[3]} − ${v[1]} = ${v[3] - v[1]}`] },
-  { fig: skBoxFig([{ v }], c.lo, c.hi, c.st, c.x, `Plot kotak ${c.nm}`) });
-};
-SK.limaNilai = (r, k) => {
-  const c = r.p(SKCTX), n = k == null ? r.i(7, 12) : [9, 10, 11, 8][k % 4], d = skData(r, n, c.lo, c.hi, Math.min(n, 6)), f = skFiveOf(d);
-  return GEN_LQ('limaNilai', { L: skL(d), ctx: c.t(n), ans: `Minimum = ${skN(f[0])}, ${SKQ1} = ${skN(f[1])}, median = ${skN(f[2])}, ${SKQ3} = ${skN(f[3])}, maksimum = ${skN(f[4])}`,
-    work: skQWork(d).concat([`Nilai minimum = ${skN(f[0])}, nilai maksimum = ${skN(f[4])}`]) });
-};
-SK.binaKotak = (r) => {
-  const c = r.p(SKCTX), n = r.i(9, 12), d = skData(r, n, c.lo, c.hi, 6), f = skFiveOf(d);
-  const lo = Math.floor(f[0] / 2) * 2 - 2, hi = Math.ceil(f[4] / 2) * 2 + 2;
-  const v = vq('binaKotak', { L: skL(d), ctx: c.t(n) });
-  return { q: v.q, ans: `Minimum = ${skN(f[0])}, ${SKQ1} = ${skN(f[1])}, median = ${skN(f[2])}, ${SKQ3} = ${skN(f[3])}, maksimum = ${skN(f[4])}; JAK = ${skN(f[3] - f[1])}`, kind: 'lukis',
-    work: skQWork(d).concat([`Lukis garis nombor berskala dari ${lo} hingga ${hi}.`, `Lukis kotak dari ${skN(f[1])} hingga ${skN(f[3])}, garis median pada ${skN(f[2])}, dan misai ke ${skN(f[0])} dan ${skN(f[4])}.`]),
-    figAns: skBoxFig([{ v: f }], lo, hi, 1, '', 'Plot kotak (jawapan)') };
-};
-SK.bandingKotak = (r) => {
-  const [la, lb] = r.p(SKDUA), c = r.p(SKBOX);
-  let A, B; do { A = skFive(r, c); B = skFive(r, c); } while (A[2] === B[2] || Math.abs((A[3] - A[1]) - (B[3] - B[1])) < 2 * c.st);
-  const hiM = A[2] > B[2] ? la : lb, lessQ = (A[3] - A[1]) < (B[3] - B[1]) ? la : lb;
-  return GEN_LQ('bandingKotak', { la, lb, nm: c.nm, ans: `Median ${la} = ${A[2]}, median ${lb} = ${B[2]}; JAK ${la} = ${A[3] - A[1]}, JAK ${lb} = ${B[3] - B[1]}. ${hiM} mempunyai median lebih tinggi; ${lessQ} lebih konsisten (JAK lebih kecil).`,
-    work: [`${la}: median = ${A[2]}, JAK = ${A[3]} − ${A[1]} = ${A[3] - A[1]}, julat = ${A[4] - A[0]}`, `${lb}: median = ${B[2]}, JAK = ${B[3]} − ${B[1]} = ${B[3] - B[1]}, julat = ${B[4] - B[0]}`, `Kotak yang lebih pendek (JAK kecil) bermakna 50% data di tengah lebih tertumpu.`] },
-  { fig: skBoxFig([{ v: A, lab: la, c: 'tr' }, { v: B, lab: lb, c: 'pa' }], c.lo, c.hi, c.st, c.x, `Plot kotak ${la} dan ${lb}`) });
-};
-SK.peratus = (r, k) => {
-  const c = r.p(SKBOX), v = skFive(r, c), N = r.p([40, 60, 80, 100, 120, 200]);
-  const opts = [[`mencatat nilai lebih daripada ${v[3]}${c.u}`, 25, `Lebih daripada ${SKQ3}: kira-kira 25% data`], [`mencatat nilai antara ${v[1]}${c.u} dan ${v[3]}${c.u}`, 50, `Antara ${SKQ1} dan ${SKQ3}: kira-kira 50% data`],
-    [`mencatat nilai kurang daripada ${v[2]}${c.u}`, 50, 'Kurang daripada median: kira-kira 50% data'], [`mencatat nilai lebih daripada ${v[1]}${c.u}`, 75, `Lebih daripada ${SKQ1}: kira-kira 75% data`], [`mencatat nilai kurang daripada ${v[1]}${c.u}`, 25, `Kurang daripada ${SKQ1}: kira-kira 25% data`]];
-  const [what, p, w] = opts[(k == null ? r.i(0, 4) : k) % 5], a = p * N / 100;
-  return GEN_LQ('peratus', { N, who: c.who, what, ans: `Kira-kira ${a} orang`, work: [`Lima nilai: ${v.join(', ')}`, w, `${p}% × ${N} = ${a} orang`] },
-  { fig: skBoxFig([{ v }], c.lo, c.hi, c.st, c.x, `Plot kotak ${c.nm}`) });
-};
-SK.k823 = (r, k) => {
-  const d = {};
-  // (0) plot batang-dan-daun → plot kotak
-  const D = skBDData(r, 15), f = skFiveOf(D);
-  d.f0 = skStemFig(D, 'Plot batang-dan-daun jisim 15 orang murid', ' kg');
-  d.q0 = `Plot batang-dan-daun di bawah menunjukkan jisim, dalam kg, 15 orang murid. (a) Cari ${SKQ1}, median dan ${SKQ3}. (b) Bina plot kotak bagi data itu. (c) Hitung julat antara kuartil.`;
-  d.a0 = `(a) ${SKQ1} = ${skN(f[1])} kg, median = ${skN(f[2])} kg, ${SKQ3} = ${skN(f[3])} kg (b) plot kotak (c) JAK = ${skN(f[3] - f[1])} kg`;
-  d.w0 = [`(a) n = 15: median = nilai ke-8 = ${skN(f[2])}`, `${SKQ1} = nilai ke-4 = ${skN(f[1])}, ${SKQ3} = nilai ke-12 = ${skN(f[3])}`, `(b) Minimum = ${f[0]}, maksimum = ${f[4]}; lukis kotak dari ${skN(f[1])} hingga ${skN(f[3])} dengan garis median pada ${skN(f[2])}`, `(c) JAK = ${skN(f[3])} − ${skN(f[1])} = ${skN(f[3] - f[1])} kg`];
-  // (1) plot kotak + data dengan nilai hilang
-  let s, x; do { s = skSort(skData(r, 11, 10, 40, 9)); } while (new Set(s).size < 10 || s[8] - s[7] < 2);
-  x = s[8]; const shown = s.map((t, i) => (i === 8 ? 'x' : skN(t))).join(', ');
-  const f1 = skFiveOf(s);
-  d.q1 = `Data berikut telah disusun mengikut tertib menaik: ${shown}. Diberi julat antara kuartil ialah ${skN(f1[3] - f1[1])}. (a) Cari nilai x. (b) Nyatakan lima nilai untuk membina plot kotak.`;
-  d.a1 = `(a) x = ${x} (b) ${skN(f1[0])}, ${skN(f1[1])}, ${skN(f1[2])}, ${skN(f1[3])}, ${skN(f1[4])}`;
-  d.w1 = [`(a) n = 11: median = nilai ke-6 = ${s[5]}`, `${SKQ1} = nilai ke-3 = ${s[2]}, ${SKQ3} = nilai ke-9 = x`, `x − ${s[2]} = ${skN(f1[3] - f1[1])}, maka x = ${x}`, `(b) Minimum ${s[0]}, ${SKQ1} ${s[2]}, median ${s[5]}, ${SKQ3} ${x}, maksimum ${s[10]}`];
-  // (2) banding dua plot kotak dengan pencilan
-  const c = SKBOX[0];
-  let A, B; do { A = skFive(r, c); B = skFive(r, c); } while (Math.abs((A[3] - A[1]) - (B[3] - B[1])) < 10 || (A[4] - A[0]) === (B[4] - B[0]) || Math.sign((A[4] - A[0]) - (B[4] - B[0])) === Math.sign((A[3] - A[1]) - (B[3] - B[1])));
-  d.f2 = skBoxFig([{ v: A, lab: 'Kelas A', c: 'tr' }, { v: B, lab: 'Kelas B', c: 'pa' }], c.lo, c.hi, c.st, 'Markah');
-  const jA = A[4] - A[0], jB = B[4] - B[0], qA = A[3] - A[1], qB = B[3] - B[1];
-  d.q2 = `Plot kotak di bawah menunjukkan markah ujian Kelas A dan Kelas B. (a) Hitung julat dan julat antara kuartil bagi setiap kelas. (b) Kelas manakah lebih terserak jika dinilai menggunakan julat? Menggunakan julat antara kuartil? (c) Sukatan manakah lebih baik untuk membanding serakan jika terdapat pencilan? Terangkan.`;
-  d.a2 = `(a) A: julat ${jA}, JAK ${qA}; B: julat ${jB}, JAK ${qB} (b) Julat: Kelas ${jA > jB ? 'A' : 'B'}; JAK: Kelas ${qA > qB ? 'A' : 'B'} (c) Julat antara kuartil, kerana tidak dipengaruhi nilai minimum atau maksimum yang mungkin pencilan.`;
-  d.w2 = [`(a) A: ${A[4]} − ${A[0]} = ${jA}; ${A[3]} − ${A[1]} = ${qA}`, `B: ${B[4]} − ${B[0]} = ${jB}; ${B[3]} − ${B[1]} = ${qB}`, `(b) Dua sukatan memberi kesimpulan berbeza kerana julat bergantung pada nilai ekstrem.`, `(c) JAK mengukur serakan 50% data di tengah.`];
-  const kk = (k == null ? r.i(0, 2) : k) % 3, v = QV.k823[kk](d);
-  return { q: v.q, ans: v.ans, work: v.work, fig: d['f' + kk] || '' };
-};
+/* =================== 8.2 · plot kotak · sederhana =================== */
+SK.binaK = (r, i) => { const [c, v] = skK5(r, i == null ? i : i + 1); return skO({ q: `Jadual menunjukkan lima nilai bagi ${c[0]}. Bina satu plot kotak bagi data ini.`, ans: `Rujuk plot kotak. Kotak bermula pada ${v[1]} dan berakhir pada ${v[3]}, dengan median pada ${v[2]}.`, work: ['Lukis garis nombor dengan skala seragam.', `Lukis kotak dari Q₁ = ${v[1]} hingga Q₃ = ${v[3]} dan garis median pada ${v[2]}.`, `Sambungkan kotak kepada nilai minimum ${v[0]} dan nilai maksimum ${v[4]}.`], fig: skTbl(['Nilai|minimum', 'Kuartil|pertama', 'Median', 'Kuartil|ketiga', 'Nilai|maksimum'], [v.map(x => x + c[2])]), figAns: skKg(c, v), lukis: 1 }); };
+SK.binaKd = (r, i) => { const c = skSatu(SK_L, r, i), n = r.p([11, 15]), d = skData(r, c, n, x => new Set(skLima(x)).size === 5), v = skLima(d); return skO({ q: `Data menunjukkan ${c.s(n)}.<br>${skL(d)}<br>Bina satu plot kotak bagi data ini.`, ans: `Nilai minimum = ${v[0]}, Q₁ = ${v[1]}, median = ${v[2]}, Q₃ = ${v[3]}, nilai maksimum = ${v[4]}<br>Rujuk plot kotak.`, work: skWQ(d).concat(['Lukis plot kotak di atas garis nombor dengan skala seragam.']), figAns: skKotak([{ v }], Object.assign(skSkala(v, v[4] - v[0] > 45 ? 10 : 5, 1), { xl: c.t })), lukis: 1 }); };
+const SK_BK = [
+  ['markah ujian Sejarah murid kelas 4 Jati dan kelas 4 Cengal', '4 Jati', '4 Cengal', 'Markah', '', 10, 2, 'kelas', 'markah', [[[30, 46, 62, 78, 92], [42, 56, 64, 70, 84]], [[34, 50, 58, 72, 88], [28, 42, 56, 74, 94]], [[40, 54, 66, 72, 86], [36, 44, 60, 78, 96]]]],
+  ['masa, dalam minit, penghantaran makanan oleh Syarikat P dan Syarikat Q', 'Syarikat P', 'Syarikat Q', 'Masa (minit)', ' minit', 5, 1, 'syarikat', 'masa penghantaran', [[[15, 24, 30, 39, 52], [20, 26, 29, 33, 41]], [[18, 25, 28, 32, 40], [12, 21, 31, 38, 49]], [[14, 20, 27, 36, 50], [19, 24, 28, 31, 38]]]],
+  ['jisim, dalam kg, pemain pasukan ragbi dan pasukan bola sepak', 'Ragbi', 'Bola sepak', 'Jisim (kg)', ' kg', 5, 1, 'pasukan', 'jisim pemain', [[[62, 70, 78, 86, 95], [55, 61, 66, 70, 78]], [[60, 72, 80, 88, 97], [54, 60, 64, 71, 80]], [[64, 74, 79, 90, 98], [53, 59, 65, 69, 76]]]]
+];
+SK.bandingK = (r, i) => { const [s, a, b, xl, u, st, ms, k, j, S] = skSatu(SK_BK, r, i), [A, B] = r.p(S), ja = A[3] - A[1], jb = B[3] - B[1]; return skQ(skJ(`Gambar rajah menunjukkan plot kotak bagi ${s}.`, 'Nyatakan median bagi setiap set data.', `Dengan menggunakan julat antara kuartil, tentukan ${k} yang mempunyai ${j} yang lebih terserak.`), skA(`${a}: ${A[2]}${u}, ${b}: ${B[2]}${u}`, `${ja > jb ? a : b}, kerana julat antara kuartilnya lebih besar, iaitu ${Math.max(ja, jb)}${u} berbanding ${Math.min(ja, jb)}${u}.`), [`${a}: ${A[3]} − ${A[1]} = ${ja}`, `${b}: ${B[3]} − ${B[1]} = ${jb}`], skKotak([{ n: a, v: A }, { n: b, v: B }], Object.assign(skSkala(A.concat(B), st, ms), { xl }))); };
+SK.peratusK = (r, i) => { const [c, v] = skK5(r, i), N = r.p([40, 60, 80, 120, 160, 200]), j = i == null ? r.i(0, 3) : i % 4, [t, p, w] = [[`lebih daripada ${v[3]}${c[2]}`, [1, 4], `${v[3]} ialah Q₃. Lebih kurang ${fr(1, 4)} daripada data melebihi Q₃.`], [`kurang daripada ${v[2]}${c[2]}`, [1, 2], `${v[2]} ialah median. Lebih kurang ${fr(1, 2)} daripada data kurang daripada median.`], [`antara ${v[1]}${c[2]} dengan ${v[3]}${c[2]}`, [1, 2], `${v[1]} ialah Q₁ dan ${v[3]} ialah Q₃. Lebih kurang ${fr(1, 2)} daripada data berada antara Q₁ dengan Q₃.`], [`lebih daripada ${v[1]}${c[2]}`, [3, 4], `${v[1]} ialah Q₁. Lebih kurang ${fr(3, 4)} daripada data melebihi Q₁.`]][j], o = c[5] === 'anak pokok' ? 'batang anak pokok' : `orang ${c[5]}`; return skQ(`Gambar rajah menunjukkan plot kotak bagi ${c[0].replace('sekumpulan anak pokok', `${N} batang anak pokok`).replace('sekumpulan', `${N} orang`).replace('tahun, pengunjung', `tahun, ${N} orang pengunjung`)}.<br>Anggarkan bilangan ${c[5]} yang mempunyai ${c[7]} ${t}.`.replace('mempunyai markah', 'mendapat markah').replace('mempunyai masa', 'mengambil masa').replace(/yang mempunyai umur (.*)\.$/, 'yang berumur $1.'), `${N * p[0] / p[1]} ${o}`, [w, `${fr(p[0], p[1])} × ${N} = ${N * p[0] / p[1]}`], skKg(c, v)); };
+const SK_S4 = [
+  r => { const N = r.p(SKNAMA), v = r.p([[20, 28, 32, 46, 52], [24, 30, 34, 47, 55], [15, 22, 25, 38, 44], [31, 38, 41, 54, 60]]); return { q: `Gambar rajah menunjukkan plot kotak bagi markah sekumpulan murid. ${N} berkata, “Lebih ramai murid mendapat markah antara ${v[2]} dengan ${v[3]} berbanding antara ${v[1]} dengan ${v[2]} kerana bahagian kotak itu lebih panjang.”<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. Setiap bahagian mengandungi lebih kurang ${fr(1, 4)} daripada bilangan murid. Bahagian yang lebih panjang hanya menunjukkan markah yang lebih terserak.`, work: [`${v[1]} hingga ${v[2]} ialah bahagian dari Q₁ ke median.`, `${v[2]} hingga ${v[3]} ialah bahagian dari median ke Q₃.`, 'Bilangan data dalam kedua-dua bahagian adalah lebih kurang sama.'], fig: skKotak([{ v }], Object.assign(skSkala(v, 5, 1), { xl: 'Markah' })) }; },
+  r => { const N = r.p(SKNAMA), v = r.p([[14, 20, 27, 35, 43], [22, 29, 33, 40, 51], [30, 36, 45, 52, 58], [11, 19, 24, 32, 47]]); return { q: `Gambar rajah menunjukkan plot kotak bagi suatu set data. ${N} menghitung julat antara kuartil seperti yang berikut.<br>Julat antara kuartil = ${v[4]} − ${v[0]} = ${v[4] - v[0]}<br>Kenal pasti kesilapan ${N}. Seterusnya, tulis jawapan yang betul.`, ans: `${N} menghitung julat, bukan julat antara kuartil.<br>Julat antara kuartil = ${v[3] - v[1]}`, work: [`Q₁ = ${v[1]}, Q₃ = ${v[3]}`, `Julat antara kuartil = ${v[3]} − ${v[1]} = ${v[3] - v[1]}`], fig: skKotak([{ v }], skSkala(v, 5, 1)) }; }
+];
+SK.silap4 = (r, i) => skPilih(SK_S4, r, i);
 
-/* ---------- 8.2.4 ---------- */
-function skStat(r) {
-  const s = r.i(2, 9), Q = s + r.i(1, 5), J = Q + r.i(4, 15), m = r.i(20, 60) + (r.f() < .3 ? .5 : 0);
-  return { s, Q, J, m };
-}
-SK.tambahK = (r, i) => {
-  const add = i == null ? r.f() < .55 : i % 2 === 0, k = r.i(2, 9), S = skStat(r), opTxt = add ? `ditambah ${k}` : `ditolak ${k}`;
-  const nm = skN(add ? S.m + k : S.m - k), ans = `Min = ${nm}, julat = ${S.J}, julat antara kuartil = ${S.Q}, sisihan piawai = ${S.s}`;
-  const v = vq('tambahK', { m: skN(S.m), J: S.J, Q: S.Q, s: S.s, k, add, opTxt, ans });
-  return { q: v.q, ans: v.ans, work: (v.work.length && /Tambah atau tolak pemalar hanya/.test(v.work[0]) ? [v.work[0]] : []).concat([`Min ${opTxt}: ${skN(S.m)} ${add ? '+' : '−'} ${k} = ${nm}`, `Setiap nilai beralih sejauh ${k}, jarak antara data tidak berubah.`, `Julat = ${S.J}, julat antara kuartil = ${S.Q}, sisihan piawai = ${S.s} (tidak berubah)`]) };
-};
-SK.darabK = (r, i) => {
-  const mul = i == null ? r.f() < .55 : i % 2 === 0, k = mul ? r.i(2, 5) : r.p([2, 4, 5]);
-  let S; do { S = skStat(r); } while (!mul && ![S.J, S.Q, S.s].every(t => skClean(t / k) && skClean((t / k) * (t / k))));
-  const f = t => (mul ? t * k : t / k), opTxt = mul ? `didarab ${k}` : `dibahagi ${k}`, sym = mul ? '×' : '÷';
-  const sn = f(S.s), ans = `Julat = ${skN(f(S.J))}, julat antara kuartil = ${skN(f(S.Q))}, sisihan piawai = ${skN(sn)}, varians = ${skN(sn * sn)}`;
-  const v = vq('darabK', { J: S.J, Q: S.Q, s: S.s, k, mul, opTxt, wrong: skN(mul ? S.s * S.s * k : S.s * S.s / k), ans });
-  return { q: v.q, ans: v.ans, work: (/faktor k²/.test(v.work[0] || '') ? [v.work[0]] : []).concat([`Julat = ${S.J} ${sym} ${k} = ${skN(f(S.J))}`, `Julat antara kuartil = ${S.Q} ${sym} ${k} = ${skN(f(S.Q))}`, `Sisihan piawai = ${S.s} ${sym} ${k} = ${skN(sn)}`, `Varians = ${skN(sn)}² = ${skN(sn * sn)} (atau ${S.s * S.s} ${sym} ${k}²)`]) };
-};
-SK.pencilanKenal = (r) => {
-  const c = r.p([SKCTX[0], SKCTX[3], SKCTX[6], SKCTX[7]]), n = r.i(7, 9);
-  const d = skData(r, n - 1, c.lo, c.lo + 8, 5), X = Math.max(...d) + r.i(20, 40);
-  const all = skShuf(r, d.concat([X]));
-  return GEN_LQ('pencilanKenal', { L: skL(all), ctx: c.t(n), ans: `Pencilan = ${X}${c.u}. Julat antara kuartil lebih sesuai.`,
-    work: [`Data lain terletak antara ${Math.min(...d)} dan ${Math.max(...d)}; ${X} jauh lebih besar, maka ${X} ialah pencilan.`, `Julat = ${X} − ${Math.min(...d)} = ${X - Math.min(...d)} (terjejas oleh pencilan)`, `JAK = ${skN(skQ3(all))} − ${skN(skQ1(all))} = ${skN(skJak(all))} (tidak menggunakan nilai ekstrem)`, 'Maka julat antara kuartil lebih sesuai.'] });
-};
-SK.gabungK = (r) => {
-  const a = r.i(2, 5), b = r.i(1, 20), m = r.i(10, 40), s = r.i(2, 8);
-  return GEN_LQ('gabungK', { a, b, m, s, ans: `Min = ${a * m + b}, sisihan piawai = ${a * s}, varians = ${a * a * s * s}`,
-    work: [`Min baharu = ${a}(${m}) + ${b} = ${a * m + b}`, `Darab ${a}: sisihan piawai = ${a} × ${s} = ${a * s}`, `Tambah ${b}: tiada kesan pada sisihan piawai`, `Varians = ${a * s}² = ${a * a * s * s}`] });
-};
-SK.pencilanKira = (r) => {
-  const n = r.p([6, 7, 8]);
-  let d, X; do { d = skData(r, n, 8, 25, 5); X = Math.max(...d) + r.i(20, 45); } while (skJak(d.concat([X])) === skJak(d) && r.f() < .2);
-  const d2 = d.concat([X]);
-  return GEN_LQ('pencilanKira', { L: skL(d), X, ans: `Sebelum: julat = ${skJul(d)}, JAK = ${skN(skJak(d))}. Selepas: julat = ${skJul(d2)}, JAK = ${skN(skJak(d2))}. Julat lebih terjejas.`,
-    work: [`Sebelum: ${skQWork(d)[0]}`, `Julat = ${skJul(d)}, ${SKQ1} = ${skN(skQ1(d))}, ${SKQ3} = ${skN(skQ3(d))}, JAK = ${skN(skJak(d))}`, `Selepas: ${skQWork(d2)[0]}`, `Julat = ${X} − ${Math.min(...d)} = ${skJul(d2)}, ${SKQ1} = ${skN(skQ1(d2))}, ${SKQ3} = ${skN(skQ3(d2))}, JAK = ${skN(skJak(d2))}`, `Julat berubah sebanyak ${skJul(d2) - skJul(d)}, JAK berubah sebanyak ${skN(Math.abs(skJak(d2) - skJak(d)))}.`] });
-};
-SK.bandingMinSd = (r) => {
-  const [la, lb] = r.p(SKDUA.slice(3)), nm = r.p(['skor lontar peluru, dalam m,', 'markah kuiz', 'masa larian 100 m, dalam saat,']);
-  let A, B; do { A = skVarData(r, 5, 10, 18); B = skVarData(r, 5, 8, 22); } while (Math.abs(skVar(A) - skVar(B)) < 4 || Math.abs(skMean(A) - skMean(B)) > 2);
-  const less = skVar(A) < skVar(B) ? la : lb;
-  return GEN_LQ('bandingMinSd', { la, lb, LA: skL(A), LB: skL(B), nm,
-    ans: `${la}: min = ${skN(skMean(A))}, σ = ${skSdT(skVar(A))}; ${lb}: min = ${skN(skMean(B))}, σ = ${skSdT(skVar(B))}. ${less} lebih konsisten kerana sisihan piawai lebih kecil.`,
-    work: [`${la}: ${SKXB} = ${fr(`${skSum(A)}`, `5`)} = ${skN(skMean(A))}, ${SKV} = ${fr(`${skN(skSq(A))}`, `5`)} − ${skN(skMean(A))}² = ${skN(skVar(A))}, σ = ${skSdT(skVar(A))}`,
-      `${lb}: ${SKXB} = ${fr(`${skSum(B)}`, `5`)} = ${skN(skMean(B))}, ${SKV} = ${fr(`${skN(skSq(B))}`, `5`)} − ${skN(skMean(B))}² = ${skN(skVar(B))}, σ = ${skSdT(skVar(B))}`,
-      `Min hampir sama. Sisihan piawai ${less} lebih kecil, maka ${less} lebih konsisten.`] });
-};
-SK.k824 = (r, k) => {
-  const d = {};
-  // (0) tambah satu nombor kepada Σx, Σx²
-  let n, m, v, y, M, V; do { n = r.p([5, 7, 9, 11]); m = r.i(6, 15); v = r.i(2, 10); y = r.i(m - 5, m + 15); M = (n * m + y) / (n + 1); V = (n * (v + m * m) + y * y) / (n + 1) - M * M; } while (!Number.isInteger(M) || !skClean(V) || !skClean((n * (v + m * m) + y * y) / (n + 1)) || y === m);
-  const SX = n * m, SX2 = n * (v + m * m);
-  d.q0 = `Bagi ${n} nombor, Σx = ${SX} dan Σx² = ${SX2}. (a) Hitung min dan varians. (b) Nombor ${y} ditambah ke dalam set itu. Hitung min dan varians yang baharu. (c) Adakah set data baharu lebih terserak? Terangkan.`;
-  d.a0 = `(a) Min = ${m}, varians = ${v} (b) Min = ${M}, varians = ${skN(V)} (c) ${V > v ? 'Ya, varians bertambah' : 'Tidak, varians berkurang'}`;
-  d.w0 = [`(a) ${SKXB} = ${fr(`${SX}`, `${n}`)} = ${m}; ${SKV} = ${fr(`${SX2}`, `${n}`)} − ${m}² = ${v}`, `(b) Σx = ${SX} + ${y} = ${SX + y}, Σx² = ${SX2} + ${y}² = ${SX2 + y * y}`, `${SKXB} = ${fr(`${SX + y}`, `${n + 1}`)} = ${M}`, `${SKV} = ${fr(`${SX2 + y * y}`, `${n + 1}`)} − ${M}² = ${skN(V)}`, `(c) Varians ${v} → ${skN(V)}`];
-  // (1) penskalaan ax + b dan Σx²
-  const a = r.i(2, 4), b = r.i(1, 10), m1 = r.i(5, 15), s1 = r.i(2, 5), n1 = r.p([10, 20, 25]);
-  const M1 = a * m1 + b, S1 = a * s1;
-  d.q1 = `Suatu set ${n1} data mempunyai min ${m1} dan sisihan piawai ${s1}. Setiap data didarab ${a}, kemudian ditambah ${b}. (a) Cari min dan sisihan piawai set data baharu. (b) Hitung Σx² bagi set data baharu.`;
-  d.a1 = `(a) Min = ${M1}, sisihan piawai = ${S1} (b) Σx² = ${n1 * (S1 * S1 + M1 * M1)}`;
-  d.w1 = [`(a) Min = ${a}(${m1}) + ${b} = ${M1}`, `Sisihan piawai = ${a} × ${s1} = ${S1} (tambah ${b} tiada kesan)`, `(b) ${SKV} = ${S1}² = ${S1 * S1}`, `${fr(`Σx²`, `${n1}`)} − ${M1}² = ${S1 * S1}`, `Σx² = ${n1}(${S1 * S1} + ${M1 * M1}) = ${n1 * (S1 * S1 + M1 * M1)}`];
-  // (2) pilih wakil: min dan σ dua atlet
-  let A, B; do { A = skVarData(r, 5, 11, 17); B = skVarData(r, 5, 10, 20); } while (skMean(B) <= skMean(A) || skVar(B) <= skVar(A) + 3 || skMean(B) - skMean(A) > 2);
-  d.q2 = `Masa, dalam saat, bagi 5 larian Atlet P ialah ${skL(A)} dan bagi Atlet Q ialah ${skL(B)}. (a) Hitung min dan sisihan piawai masa setiap atlet. (b) Masa yang lebih singkat adalah lebih baik. Atlet manakah patut dipilih? Wajarkan jawapan anda menggunakan min dan sisihan piawai.`;
-  d.a2 = `(a) P: min = ${skN(skMean(A))} s, σ = ${skSdT(skVar(A))} s; Q: min = ${skN(skMean(B))} s, σ = ${skSdT(skVar(B))} s (b) Atlet P, kerana min masanya lebih singkat dan sisihan piawainya lebih kecil (lebih konsisten).`;
-  d.w2 = [`(a) P: ${SKXB} = ${fr(`${skSum(A)}`, `5`)} = ${skN(skMean(A))}, ${SKV} = ${fr(`${skN(skSq(A))}`, `5`)} − ${skN(skMean(A))}² = ${skN(skVar(A))}, σ = ${skSdT(skVar(A))}`, `Q: ${SKXB} = ${fr(`${skSum(B)}`, `5`)} = ${skN(skMean(B))}, ${SKV} = ${fr(`${skN(skSq(B))}`, `5`)} − ${skN(skMean(B))}² = ${skN(skVar(B))}, σ = ${skSdT(skVar(B))}`, `(b) Min P < min Q dan σ P < σ Q.`];
-  const kk = (k == null ? r.i(0, 2) : k) % 3, v2 = QV.k824[kk](d);
-  return { q: v2.q, ans: v2.ans, work: v2.work, fig: '' };
-};
+/* =================== 8.2 · plot kotak · sukar =================== */
+const SKK4 = [
+  r => { const [A, B] = r.p([[[22, 30, 36, 45, 58], [28, 33, 36, 39, 46]], [[18, 27, 34, 43, 55], [25, 31, 34, 38, 44]], [[24, 32, 40, 48, 60], [30, 36, 40, 43, 50]], [[16, 26, 32, 42, 54], [23, 29, 32, 35, 41]]]), M = 5 * Math.ceil((B[4] + 1) / 5); return { q: skJ('Puan Halimah boleh pergi ke tempat kerja melalui Jalan <i>P</i> atau Jalan <i>Q</i>. Gambar rajah menunjukkan plot kotak bagi masa perjalanan, dalam minit, melalui dua jalan itu.', 'Bandingkan median, julat dan julat antara kuartil bagi masa perjalanan melalui dua jalan itu.', `Puan Halimah mesti sampai dalam masa ${M} minit. Jalan manakah yang patut dipilih? Berikan justifikasi anda.`), ans: skA(`Median kedua-dua jalan adalah sama, iaitu ${A[2]} minit.<br>Julat: Jalan <i>P</i> = ${A[4] - A[0]} minit, Jalan <i>Q</i> = ${B[4] - B[0]} minit<br>Julat antara kuartil: Jalan <i>P</i> = ${A[3] - A[1]} minit, Jalan <i>Q</i> = ${B[3] - B[1]} minit`, `Jalan <i>Q</i>. Masa perjalanannya lebih konsisten dan masa maksimumnya, ${B[4]} minit, tidak melebihi ${M} minit.`), work: [`Julat: ${A[4]} − ${A[0]} = ${A[4] - A[0]} dan ${B[4]} − ${B[0]} = ${B[4] - B[0]}`, `Julat antara kuartil: ${A[3]} − ${A[1]} = ${A[3] - A[1]} dan ${B[3]} − ${B[1]} = ${B[3] - B[1]}`, `Masa maksimum melalui Jalan <i>P</i> ialah ${A[4]} minit, iaitu melebihi ${M} minit.`], fig: skKotak([{ n: 'Jalan P', v: A }, { n: 'Jalan Q', v: B }], Object.assign(skSkala(A.concat(B), 5, 1), { xl: 'Masa (minit)' })) }; },
+  r => { const d = r.p([[23, 25, 28, 31, 34, 36, 37, 42, 45, 48, 56], [32, 34, 35, 39, 41, 44, 49, 52, 53, 58, 61], [21, 26, 27, 30, 33, 38, 39, 41, 46, 47, 54], [34, 37, 42, 43, 45, 46, 51, 55, 57, 60, 68]]), v = skLima(d), k = r.i(0, 2), W = [[v[0], v[1] + 3, v[2], v[3] + 2, v[4]], [v[0], v[1], v[2] + 4, v[3], v[4]]]; W.splice(k, 0, v); return { q: `Gambar rajah menunjukkan plot batang-dan-daun bagi umur, dalam tahun, 11 orang guru dan tiga plot kotak, <i>P</i>, <i>Q</i> dan <i>R</i>.<br>Plot kotak manakah yang mewakili data itu? Tunjukkan pengiraan anda.`, ans: `Plot kotak <i>${'PQR'[k]}</i>`, work: [`Terdapat 11 data. Median = data ke-6 = ${v[2]}`, `Q₁ = data ke-3 = ${v[1]}, Q₃ = data ke-9 = ${v[3]}`, `Nilai minimum = ${v[0]}, nilai maksimum = ${v[4]}`, `Plot kotak dengan Q₁ = ${v[1]}, median = ${v[2]} dan Q₃ = ${v[3]} ialah plot <i>${'PQR'[k]}</i>.`], fig: skDua(skBat({ d, u: ' tahun' }), skKotak(W.map((x, j) => ({ n: 'PQR'[j], v: x })), Object.assign(skSkala(v, 5, 1), { xl: 'Umur (tahun)' }))) }; },
+  r => { const [v, k, op] = r.p([[[12, 18, 23, 27, 35], 10, 1], [[8, 13, 16, 22, 29], 12, 1], [[31, 36, 42, 47, 55], 8, -1], [[26, 32, 35, 43, 50], 15, -1]]), w = v.map(x => x + op * k); return { q: skJ(`Gambar rajah menunjukkan plot kotak bagi suatu set data. Setiap cerapan dalam set data ini ${op > 0 ? 'ditambah' : 'ditolak'} dengan ${k}.`, 'Lukis plot kotak bagi set data yang baharu.', 'Bandingkan median, julat dan julat antara kuartil bagi kedua-dua set data.'), ans: skA(`Rujuk plot kotak. Lima nilai yang baharu ialah ${skDanN(w)}.`, `Median berubah daripada ${v[2]} kepada ${w[2]}. Julat (${v[4] - v[0]}) dan julat antara kuartil (${v[3] - v[1]}) tidak berubah.`), work: [`Lima nilai asal: ${skL(v)}`, `Lima nilai baharu: ${skL(w)}`, `Julat baharu = ${w[4]} − ${w[0]} = ${w[4] - w[0]}`, `Julat antara kuartil baharu = ${w[3]} − ${w[1]} = ${w[3] - w[1]}`, `Seluruh plot kotak dianjak ${k} unit ke ${op > 0 ? 'kanan' : 'kiri'}.`], fig: skKotak([{ v }], skSkala(v.concat(w), 5, 1)), figAns: skKotak([{ v: w }], skSkala(v.concat(w), 5, 1)), lukis: 1 }; },
+  r => { const [v] = r.p([[[14, 22, 30, 36, 50]], [[25, 31, 38, 47, 58]], [[9, 16, 21, 30, 41]], [[33, 40, 46, 52, 68]]]); return { q: skJ(`Suatu set data mempunyai nilai minimum ${v[0]} dan julat ${v[4] - v[0]}. Mediannya ialah ${v[2]}. Kuartil pertama adalah ${v[2] - v[1]} kurang daripada median dan julat antara kuartil ialah ${v[3] - v[1]}.`, 'Cari nilai maksimum, kuartil pertama dan kuartil ketiga.', 'Seterusnya, bina plot kotak bagi set data ini.'), ans: skA(`Nilai maksimum = ${v[4]}, Q₁ = ${v[1]}, Q₃ = ${v[3]}`, 'Rujuk plot kotak.'), work: [`Nilai maksimum = ${v[0]} + ${v[4] - v[0]} = ${v[4]}`, `Q₁ = ${v[2]} − ${v[2] - v[1]} = ${v[1]}`, `Q₃ = ${v[1]} + ${v[3] - v[1]} = ${v[3]}`], figAns: skKotak([{ v }], skSkala(v, 5, 1)), lukis: 1 }; }
+];
+SK.k4 = (r, i) => skPilih(SKK4, r, i);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 8.2 · kesan perubahan data dan perbandingan · mudah =================== */
+SK.tambah = (r, i) => { const Q = r.p([4, 5, 6, 7, 9, 12]), s = r.p([1.8, 2.4, 2.7, 3.2, 3.5, 4.1]), k = r.i(3, 15), a = i == null ? r.i(0, 1) : 1 - i % 2; return skQ(`Julat antara kuartil dan sisihan piawai bagi suatu set data masing-masing ialah ${Q} dan ${s}. Setiap cerapan dalam set data ini ${a ? 'ditambah' : 'ditolak'} dengan ${k}.<br>Nyatakan julat antara kuartil dan sisihan piawai yang baharu.`, `Julat antara kuartil = ${Q}, sisihan piawai = ${s}`, [`Apabila setiap cerapan ${a ? 'ditambah' : 'ditolak'} dengan suatu pemalar, nilai sukatan serakan tidak berubah.`]); };
+SK.darab = (r, i) => { const k = r.p([2, 3, 4, 5]), b = i == null ? r.i(0, 1) : i % 2, J = k * r.i(6, 12), s = k * r.p([1.2, 1.5, 1.6, 2.1, 2.5]), f = x => skN(b ? x / k : x * k); return skQ(`Julat dan sisihan piawai bagi suatu set data masing-masing ialah ${J} dan ${skN(s)}. Setiap cerapan dalam set data ini ${b ? 'dibahagi' : 'didarab'} dengan ${k}.<br>Hitung julat, sisihan piawai dan varians yang baharu.`, `Julat = ${f(J)}, sisihan piawai = ${f(s)}, varians = ${skN((b ? s / k : s * k) ** 2, 4)}`, [`Julat baharu = ${J} ${b ? '÷' : '×'} ${k} = ${f(J)}`, `Sisihan piawai baharu = ${skN(s)} ${b ? '÷' : '×'} ${k} = ${f(s)}`, `Varians baharu = ${f(s)}² = ${skN((b ? s / k : s * k) ** 2, 4)}`]); };
+const SK_PN = [['Masa menunggu, dalam minit, bagi 8 orang pesakit di sebuah klinik ialah', ' minit', [[12, 14, 15, 17, 18, 20, 21, 65], [8, 9, 11, 12, 12, 14, 15, 50]]], ['Harga, dalam RM, bagi 8 helai baju di sebuah kedai ialah', '', [[25, 28, 30, 32, 35, 35, 39, 150], [18, 20, 22, 25, 25, 28, 30, 120]]], ['Jarak lompatan, dalam cm, bagi 8 orang murid dalam acara lompat jauh ialah', ' cm', [[95, 362, 370, 375, 384, 390, 402, 415], [110, 340, 352, 358, 365, 371, 380, 396]]], ['Bilangan bungkus nasi lemak yang dijual dalam 8 hari ialah', ' bungkus', [[12, 68, 70, 74, 75, 79, 80, 84], [9, 50, 52, 55, 58, 60, 61, 64]]]];
+SK.pencilan = (r, i) => { const [q, u, S] = skSatu(SK_PN, r, i), s = r.p(S), d = skAcak(r, s), kc = s[1] - s[0] > s[7] - s[6], p = kc ? s[0] : s[7], e = s.filter(v => v !== p), t = v => q.includes('RM') ? `RM${v}` : v + u; return skQ(skJ(`${q}<br>${skL(d)}`, 'Kenal pasti pencilan dalam set data ini.', 'Hitung julat sebelum dan selepas pencilan itu dikeluarkan.'), skA(t(p), `Sebelum: ${t(skJul(s))}, selepas: ${t(skJul(e))}`), [`${p} jauh lebih ${kc ? 'kecil' : 'besar'} daripada cerapan yang lain.`, `Julat asal = ${s[7]} − ${s[0]} = ${skJul(s)}`, `Julat baharu = ${skMx(e)} − ${skMn(e)} = ${skJul(e)}`]); };
+SK.arah = (r, i) => { const m = r.i(20, 60), s = r.i(5, 9), n = r.p([10, 12, 15, 20]), j = i == null ? r.i(0, 1) : i % 2, a = m + r.p([-1, 1]), b = m + r.p([4, 5]) * s, B = 'sisihan piawai menjadi semakin '; return skQ(skJ(`Min dan sisihan piawai bagi ${n} nombor masing-masing ialah ${m} dan ${s}. Tentukan sama ada sisihan piawai menjadi semakin besar atau semakin kecil jika`, `nombor ${j ? a : b} ditambah kepada set data ini.`, `nombor ${j ? b : a} ditambah kepada set data ini.`), skA(...(j ? [a, b] : [b, a]).map(x => x === a ? 'Semakin kecil' : 'Semakin besar')), [`${a} dekat dengan min, maka ${B}kecil.`, `${b} jauh daripada min, maka ${B}besar.`]); };
+SK.bs4 = skBS([
+  ['Jika setiap cerapan ditambah dengan 5, sisihan piawai juga bertambah sebanyak 5.', 0, 'Sukatan serakan tidak berubah apabila setiap cerapan ditambah dengan suatu pemalar.'],
+  ['Jika setiap cerapan didarab dengan 3, varians yang baharu ialah 9 kali varians asal.', 1, 'Varians baharu = 3² × varians asal.'],
+  ['Julat antara kuartil kurang dipengaruhi apabila suatu pencilan ditambah ke dalam set data.', 1, 'Julat antara kuartil bergantung pada data di bahagian tengah.'],
+  ['Jika setiap cerapan dibahagi dengan 2, julat yang baharu adalah sama dengan julat asal.', 0, 'Julat baharu = julat asal ÷ 2.'],
+  ['Apabila setiap cerapan ditolak dengan 4, seluruh plot titik dianjak ke kiri tanpa mengubah serakannya.', 1, 'Beza antara setiap cerapan adalah tetap.']
+]);
+
+/* =================== 8.2 · kesan perubahan data dan perbandingan · sederhana =================== */
+SK.gabung = (r, i) => { const j = i == null ? r.i(0, 1) : i % 2; if (j) { const k = r.p([2, 3, 5]), h = r.i(2, 6), Q = k * r.p([1.2, 1.5, 2.4, 3.2]), s = k * r.p([.8, 1.1, 1.4, 2.3]); return skQ(`Julat antara kuartil dan sisihan piawai bagi suatu set data masing-masing ialah ${skN(Q)} dan ${skN(s)}. Setiap cerapan dalam set data ini dibahagi dengan ${k}, kemudian ditolak dengan ${h}.<br>Hitung julat antara kuartil dan sisihan piawai yang baharu.`, `Julat antara kuartil = ${skN(Q / k)}, sisihan piawai = ${skN(s / k)}`, [`Tolak ${h} tidak mengubah sukatan serakan.`, `Julat antara kuartil baharu = ${skN(Q)} ÷ ${k} = ${skN(Q / k)}`, `Sisihan piawai baharu = ${skN(s)} ÷ ${k} = ${skN(s / k)}`]); }
+  const k = r.i(2, 5), h = r.i(2, 9), J = r.i(8, 30), v = r.p([1.5, 2.4, 3.1, 3.6, 4.2, 5]); return skQ(`Julat dan varians bagi suatu set data masing-masing ialah ${J} dan ${v}. Setiap cerapan dalam set data ini ditambah dengan ${h}, kemudian didarab dengan ${k}.<br>Hitung julat dan varians yang baharu.`, `Julat = ${J * k}, varians = ${skN(v * k * k)}`, [`Tambah ${h} tidak mengubah sukatan serakan.`, `Julat baharu = ${k} × ${J} = ${J * k}`, `Varians baharu = ${k}² × ${v} = ${skN(v * k * k)}`]); };
+SK.guna = (r, i) => { const [d, k, h] = r.p([[[2, 5, 6, 8, 9], 3, 10], [[4, 6, 7, 11, 12], 2, 5], [[1, 3, 6, 7, 8], 4, 20], [[3, 4, 8, 9, 11], 5, 12]]), s = skSd(d); return skQ(skJ('', `Hitung sisihan piawai bagi set data ${skDanN(d)}.${skBdr(s)}`, `Gunakan hasil daripada (a) untuk menentukan sisihan piawai bagi set data ${skDanN(d.map(x => x * k))}.`, `Nyatakan sisihan piawai bagi set data ${skDanN(d.map(x => x + h))}.`), skA(skF2(s), skF2(k * s), skF2(s)), [...skWSd(d), `(b) Setiap cerapan didarab dengan ${k}: ${SKSS} = ${k} × ${rt(skN(skVar(d)))} = ${skF2(k * s)}`, `(c) Setiap cerapan ditambah dengan ${h}: sisihan piawai tidak berubah.`]); };
+const SK_SB = [[[4, 6, 9, 9, 12], 20, 1], [[5, 7, 8, 10, 30], 30, 0], [[10, 12, 15, 18, 20], 15, 1], [[2, 24, 25, 28, 31], 2, 0], [[7, 9, 10, 13, 16], 35, 1], [[14, 17, 18, 21, 25], 19, 1]];
+SK.sdBaharu = (r, i) => { const [d, x, t] = skSatu(SK_SB, r, i), e = t ? d.concat([x]) : d.filter(v => v !== x), s = skSd(d), z = skSd(e), m = skMin(d), jauh = Math.abs(x - m) > s; return skQ(skJ(`Diberi set data ${skDanN(d)}.${skBdr(s, z).replace('Berikan', 'Berikan setiap')}`, `Hitung sisihan piawai bagi set data ini.`, `Nombor ${x} ${t ? 'ditambah kepada' : 'dikeluarkan daripada'} set data ini. Hitung sisihan piawai yang baharu.`, 'Terangkan perubahan pada nilai sisihan piawai itu.'), skA(skF2(s), skF2(z), `Sisihan piawai menjadi semakin ${z > s ? 'besar' : 'kecil'} kerana nilai yang ${jauh ? 'jauh daripada' : 'dekat dengan'} min ${t ? 'ditambah' : 'dikeluarkan'}.`), [`(a) Min = ${skN(m)}, varians = ${fr(skN(skKd(d)), 5)} − ${skN(m)}² = ${skN(skVar(d))}`, skWAkar(skVar(d)), `(b) Min baharu = ${fr(skSum(e), e.length)} = ${skN4(skMin(e))}`, `Varians baharu = ${fr(skN(skKd(e)), e.length)} − (${fr(skSum(e), e.length)})² = ${skN4(skVar(e))}`, skWAkar(skVar(e))]); };
+SK.anjak = (r, i) => { const j = i == null ? r.i(0, 1) : i % 2; let d; do d = skLoc(r, 12, j ? 4 : 7, j ? 1 : 1.6, j ? 1 : 3, j ? 7 : 12); while (skKerap(d)[1] > 5 || skJul(d) < 4); const k = j ? 2 : r.i(2, 5), e = d.map(x => j ? x * k : x + k), hi = j ? 14 : 17; return skO({ q: skJ(`Gambar rajah menunjukkan plot titik bagi skor sekumpulan murid dalam satu kuiz. Setiap skor ${j ? `didarab dengan ${k}` : `ditambah dengan ${k}`}.`, 'Lukis plot titik bagi skor yang baharu.', 'Bandingkan julat bagi skor asal dengan julat bagi skor yang baharu.'), ans: skA('Rujuk plot titik.', j ? `Julat skor asal ialah ${skJul(d)} dan julat skor baharu ialah ${skJul(e)}. Julat menjadi ${k} kali julat asal.` : `Julat bagi kedua-dua set skor adalah sama, iaitu ${skJul(d)}.`), work: [`Julat skor asal = ${skMx(d)} − ${skMn(d)} = ${skJul(d)}`, `Julat skor baharu = ${skMx(e)} − ${skMn(e)} = ${skJul(e)}`, j ? `Serakan plot titik menjadi ${k} kali lebih lebar.` : `Seluruh plot titik dianjak ${k} unit ke kanan. Serakannya tidak berubah.`], fig: skTitik([{ d, xl: 'Skor dalam kuiz' }], { lo: 0, hi, st: 1, ms: 1 }), figAns: skTitik([{ d: e, xl: 'Skor baharu' }], { lo: 0, hi, st: 1, ms: 1 }), lukis: 1 }); };
+const SK_KS = [
+  ['markah dua orang murid dalam lima ujian Fizik', 'Salah seorang murid akan dipilih untuk mewakili sekolah dalam pertandingan kuiz.', 'Ujian', 'markah', [[[62, 75, 80, 88, 70], [72, 74, 75, 78, 76]], [[90, 58, 84, 66, 77], [73, 79, 74, 76, 73]], [[95, 68, 82, 74, 91], [80, 84, 82, 79, 85]], [[60, 92, 71, 85, 72], [78, 74, 75, 77, 76]]], 'markahnya lebih konsisten'],
+  ['skor dua orang pemanah dalam lima pusingan', 'Jurulatih ingin memilih seorang daripada mereka untuk mewakili negeri.', 'Pusingan', 'skor', [[[48, 56, 41, 58, 52], [50, 52, 51, 53, 49]], [[55, 43, 57, 49, 46], [51, 48, 50, 49, 52]], [[45, 54, 58, 50, 43], [49, 51, 48, 50, 52]], [[57, 47, 53, 59, 44], [53, 51, 52, 50, 54]]], 'skornya lebih konsisten']
+];
+SK.konsisten = (r, i) => { const [s, t, k, j, S, w] = skSatu(SK_KS, r, i), D = r.p(S), nm = skDuaNama(r), b = r.i(0, 1), [A, B] = b ? [D[1], D[0]] : D, c = b ? 0 : 1; return skQ(skJ(`Jadual menunjukkan ${s}. ${t}`, `Hitung min dan sisihan piawai bagi ${j} setiap orang.${skBdr(...[A, B].map(skSd))}`, 'Siapakah yang patut dipilih? Berikan justifikasi anda.'), skA(`${nm[0]}: min = ${skN(skMin(A))}, sisihan piawai = ${skF2(skSd(A))}<br>${nm[1]}: min = ${skN(skMin(B))}, sisihan piawai = ${skF2(skSd(B))}`, `${nm[c]}. Min mereka adalah sama, tetapi sisihan piawai ${nm[c]} lebih kecil. Oleh itu, ${w}.`), [A, B].flatMap((d, q) => [`${nm[q]}: min = ${fr(skSum(d), 5)} = ${skN(skMin(d))}`, `${SKSS} = ${rt(`${fr(skN(skKd(d)), 5)} − ${skN(skMin(d))}²`)} = ${rt(skN(skVar(d)))} = ${skF2(skSd(d))}`]), skTbl(['', ...[1, 2, 3, 4, 5].map(x => `${k}|${x}`)], [[nm[0], ...A], [nm[1], ...B]], { k: 1, l: [1.3, 1, 1, 1, 1, 1], z: 15 })); };
+
+/* =================== 8.2 · kesan perubahan data dan perbandingan · sukar =================== */
+const SKK5 = [
+  r => { const [A, B, v] = r.p([[[3, 4, 6, 4, 3], [1, 4, 10, 4, 1], [10, 11, 12, 13, 14]], [[5, 3, 4, 3, 5], [2, 4, 8, 4, 2], [20, 21, 22, 23, 24]], [[2, 3, 6, 5, 4], [5, 3, 4, 3, 5], [14, 15, 16, 17, 18]], [[4, 5, 3, 4, 4], [1, 5, 8, 4, 2], [31, 32, 33, 34, 35]]]), a = skUl(v, A), b = skUl(v, B), k = skSd(a) < skSd(b) ? 'A' : 'B'; return { q: skJ('Jadual menunjukkan masa yang diambil oleh 20 orang pekerja di dua buah kilang untuk memasang sebuah kerusi.', `Hitung min dan sisihan piawai bagi masa pemasangan di setiap kilang.${skBdr(skSd(a), skSd(b))}`, 'Pekerja kilang manakah yang mempunyai masa pemasangan yang lebih konsisten? Berikan justifikasi anda.'), ans: skA(`Kilang <i>A</i>: min = ${skN(skMin(a))} minit, sisihan piawai = ${skF2(skSd(a))} minit<br>Kilang <i>B</i>: min = ${skN(skMin(b))} minit, sisihan piawai = ${skF2(skSd(b))} minit`, `Kilang <i>${k}</i>, kerana sisihan piawainya lebih kecil.`), work: [[a, 'A'], [b, 'B']].flatMap(([d, n]) => [`Kilang <i>${n}</i>: Σ<i>fx</i> = ${skSum(d)}, Σ<i>fx</i>² = ${skN(skKd(d))}`, `Min = ${fr(skSum(d), 20)} = ${skN(skMin(d))}`, `${SKSS} = ${rt(`${fr(skN(skKd(d)), 20)} − ${skN(skMin(d))}²`)} = ${rt(skN4(skVar(d)))} = ${skF2(skSd(d))}`]), fig: skTbl(null, [['Masa (minit)', ...v], ['Kilang A', ...A], ['Kilang B', ...B]], { k: 1, l: [2, 1, 1, 1, 1, 1] }) }; },
+  r => { const [A, B] = r.p([[[14, 20, 26, 31, 35, 38, 42, 50], [26, 28, 30, 31, 33, 35, 36, 37]], [[10, 16, 22, 28, 30, 36, 44, 54], [24, 27, 29, 30, 30, 32, 33, 35]], [[18, 22, 25, 33, 39, 43, 46, 54], [30, 32, 33, 34, 36, 37, 38, 40]], [[12, 15, 24, 26, 31, 37, 39, 56], [25, 26, 28, 29, 31, 33, 33, 35]]]); return { q: skJ(`Encik Ravi menguji dua jenis baja pada 16 batang pokok cili. Data menunjukkan hasil cili, dalam kg, bagi setiap pokok.<br>Baja <i>A</i>: ${skL(A.map(x => x / 10))}<br>Baja <i>B</i>: ${skL(B.map(x => x / 10))}`, `Hitung min dan sisihan piawai bagi hasil cili dengan setiap jenis baja.${skBdr(skSd(A) / 10, skSd(B) / 10)}`, 'Baja manakah yang lebih sesuai digunakan oleh Encik Ravi? Berikan justifikasi anda.'), ans: skA(`Baja <i>A</i>: min = ${skN(skMin(A) / 10)} kg, sisihan piawai = ${skF2(skSd(A) / 10)} kg<br>Baja <i>B</i>: min = ${skN(skMin(B) / 10)} kg, sisihan piawai = ${skF2(skSd(B) / 10)} kg`, 'Baja <i>B</i>. Min hasil adalah sama, tetapi sisihan piawai bagi Baja <i>B</i> lebih kecil. Maka, hasil setiap pokok lebih konsisten.'), work: [[A, 'A'], [B, 'B']].flatMap(([D, n]) => { const d = D.map(x => x / 10); return [`Baja <i>${n}</i>: ${SKSX} = ${skN(skSum(d))}, ${SKSX2} = ${skN(skKd(d))}`, `Min = ${skN(skSum(d))} ÷ 8 = ${skN(skMin(d))}`, `${SKSS} = ${rt(`${fr(skN(skKd(d)), 8)} − ${skN(skMin(d))}²`)} = ${rt(skN4(skVar(d)))} = ${skF2(skSd(d))}`]; }) }; },
+  r => { const d = r.p([[1700, 1750, 1800, 1900, 2050, 2200, 6500], [1750, 1800, 1850, 2000, 2100, 2300, 7200], [1700, 1800, 1900, 1950, 2200, 2350, 5800], [1800, 1850, 1900, 2100, 2250, 2400, 8000]]), e = d.slice(0, 6); return { q: skJ('Jadual menunjukkan gaji bulanan tujuh orang pekerja di sebuah syarikat.', 'Hitung julat dan julat antara kuartil bagi gaji bulanan itu.', 'Nyatakan sukatan serakan yang lebih sesuai untuk menerangkan taburan gaji bulanan itu. Berikan sebab.', `Pekerja 7 berhenti kerja. Hitung julat yang baharu dan terangkan perubahannya.`), ans: skA(`Julat = RM${skN(skJul(d))}, julat antara kuartil = RM${skN(skJak(d))}`, `Julat antara kuartil, kerana gaji RM${skN(d[6])} ialah pencilan.`, `RM${skN(skJul(e))}. Julat berkurang dengan ketara apabila pencilan dikeluarkan.`), work: [`Julat = ${skN(d[6])} − ${skN(d[0])} = ${skN(skJul(d))}`, `Q₁ = data ke-2 = ${skN(d[1])}, Q₃ = data ke-6 = ${skN(d[5])}`, `Julat antara kuartil = ${skN(d[5])} − ${skN(d[1])} = ${skN(skJak(d))}`, `Julat baharu = ${skN(d[5])} − ${skN(d[0])} = ${skN(skJul(e))}`], fig: skTbl(['Pekerja', 'Gaji bulanan (RM)'], d.map((x, i) => [i + 1, skN(x)]), { z: 15 }) }; },
+  r => { const d = r.p([[8, 10, 11, 14, 16, 19, 20], [5, 7, 8, 10, 13, 15, 19], [12, 14, 17, 20, 21, 25, 31], [20, 23, 24, 28, 30, 34, 37]]), J = d[5] - d[1], S = d[1] + d[5], s = skSd(d); return { q: skJ(`Jadual menunjukkan skor tujuh orang peserta yang disusun mengikut tertib menaik. Julat antara kuartil dan min skor itu masing-masing ialah ${J} dan ${skMin(d)}.`, 'Cari nilai <i>h</i> dan nilai <i>k</i>.', `Hitung sisihan piawai bagi skor peserta itu.${skBdr(s)}`), ans: skA(`<i>h</i> = ${d[1]}, <i>k</i> = ${d[5]}`, skF2(s)), work: [`Q₁ = <i>h</i> dan Q₃ = <i>k</i>, maka <i>k</i> − <i>h</i> = ${J} … ①`, `Jumlah skor = 7 × ${skMin(d)} = ${skSum(d)}, maka <i>h</i> + <i>k</i> = ${skSum(d)} − ${skSum(d) - S} = ${S} … ②`, `① + ②: 2<i>k</i> = ${J + S}, maka <i>k</i> = ${d[5]} dan <i>h</i> = ${d[1]}`, `${SKSX2} = ${d.map(x => x + '²').join(' + ')} = ${skN(skKd(d))}`, `Varians = ${fr(skN(skKd(d)), 7)} − ${skMin(d)}² = ${skN4(skVar(d))}`, skWAkar(skVar(d))], fig: skTbl(null, [['Peserta', ...'ABCDEFG'], ['Skor', d[0], { i: 'h' }, d[2], d[3], d[4], { i: 'k' }, d[6]]], { k: 1, l: [1.7, 1, 1, 1, 1, 1, 1, 1] }) }; },
+  r => { const f = r.p([[3, 5, 6, 3, 2, 1], [4, 5, 5, 3, 2, 1], [2, 5, 7, 4, 1, 1], [3, 4, 7, 4, 1, 1]]), v = [2, 3, 4, 5, 6, 14], d = skUl(v, f), q = skVar(d); return { q: skJ('Jadual menunjukkan masa yang digunakan oleh 20 orang murid untuk mengulang kaji pelajaran dalam seminggu.', `Hitung julat, julat antara kuartil dan sisihan piawai.${skBdr(Math.sqrt(q))}`, 'Nyatakan sukatan serakan yang paling sesuai untuk menerangkan masa mengulang kaji kumpulan murid ini. Berikan justifikasi anda.'), ans: skA(`Julat = ${skJul(d)} jam, julat antara kuartil = ${skJak(d)} jam, sisihan piawai = ${skF2(Math.sqrt(q))} jam`, 'Julat antara kuartil, kerana wujudnya pencilan, iaitu 14 jam.'), work: [`Julat = 14 − 2 = 12`, `Q₁ = cerapan ke-5 = ${skQ1(d)}, Q₃ = cerapan ke-15 = ${skQ3(d)}`, `Julat antara kuartil = ${skQ3(d)} − ${skQ1(d)} = ${skJak(d)}`, `Σ<i>fx</i> = ${skSum(d)}, Σ<i>fx</i>² = ${skKd(d)}, min = ${fr(skSum(d), 20)} = ${skN(skMin(d))}`, `Varians = ${fr(skKd(d), 20)} − ${skN(skMin(d))}² = ${skN4(q)}`, skWAkar(q)], fig: skTbl(null, [['Masa (jam)', ...v], ['Bilangan|murid', ...f]], { k: 1, l: [1.9, 1, 1, 1, 1, 1, 1] }) }; },
+  r => { const [m, s, M, S, x] = r.p([[48, 8, 60, 12, 62], [50, 10, 60, 8, 70], [40, 5, 56, 8, 45], [52, 10, 65, 12, 60]]), a = S / s, b = M - a * m, N = r.p(SKNAMA), bt = b < 0 ? `− ${skN(-b)}` : `+ ${skN(b)}`; return { q: skJ(`Markah suatu ujian mempunyai min ${m} dan sisihan piawai ${s}. Setiap markah, <i>x</i>, ditukar kepada markah baharu, <i>y</i>, dengan menggunakan rumus <i>y</i> = <i>ax</i> + <i>b</i>, dengan keadaan <i>a</i> &gt; 0. Min dan sisihan piawai bagi markah baharu masing-masing ialah ${M} dan ${S}.`, 'Cari nilai <i>a</i> dan nilai <i>b</i>.', `Markah asal ${N} ialah ${x}. Hitung markah baharunya.`), ans: skA(`<i>a</i> = ${skN(a)}, <i>b</i> = ${skN(b)}`, skN(a * x + b)), work: [`Sisihan piawai hanya berubah apabila didarab: ${s}<i>a</i> = ${S}, maka <i>a</i> = ${skN(a)}`, `Min: ${m}(${skN(a)}) + <i>b</i> = ${M}, maka <i>b</i> = ${M} − ${skN(a * m)} = ${skN(b)}`, `<i>y</i> = ${skN(a)}(${x}) ${bt} = ${skN(a * x + b)}`] }; },
+  r => { const [m, J, s] = r.p([[31, 6, 1.5], [28, 5, 1.2], [32.5, 4, .9], [26, 8, 2.5]]); return { q: skJ(`Suhu di sebuah pusat peranginan dicatat pada setiap tengah hari selama 30 hari. Min, julat dan sisihan piawai bagi suhu itu masing-masing ialah ${m}°C, ${J}°C dan ${s}°C. Suhu dalam °C ditukar kepada °F dengan menggunakan rumus <i>F</i> = 1.8<i>C</i> + 32. Hitung`, 'min suhu dalam °F.', 'julat dan sisihan piawai suhu dalam °F.', 'varians suhu dalam (°F)².'), ans: skA(`${skN(1.8 * m + 32)}°F`, `Julat = ${skN(1.8 * J)}°F, sisihan piawai = ${skN(1.8 * s)}°F`, `${skN4((1.8 * s) ** 2)} (°F)²`), work: [`(a) 1.8(${m}) + 32 = ${skN(1.8 * m + 32)}`, `(b) Tambah 32 tidak mengubah serakan. Julat = 1.8 × ${J} = ${skN(1.8 * J)}`, `Sisihan piawai = 1.8 × ${s} = ${skN(1.8 * s)}`, `(c) Varians = ${skN(1.8 * s)}² = ${skN4((1.8 * s) ** 2)}`] }; },
+  r => { const d = r.p([[6, 8, 9, 11, 16], [3, 7, 8, 10, 12], [12, 14, 15, 19, 20], [20, 23, 25, 26, 31]]), m = skMin(d), s = skSd(d), e = d.concat([m]), z = skSd(e); return { q: skJ(`Diberi set data ${skDanN(d)}.`, `Hitung sisihan piawai bagi set data ini.${skBdr(s)}`, 'Cadangkan satu nombor yang boleh ditambah kepada set data ini supaya sisihan piawainya menjadi lebih kecil. Tunjukkan pengiraan anda.'), ans: skA(skF2(s), `Contoh: ${m}. Sisihan piawai baharu = ${skF2(z)}, iaitu lebih kecil daripada ${skF2(s)}.`), work: [`(a) Min = ${fr(skSum(d), 5)} = ${m}`, `Varians = ${fr(skN(skKd(d)), 5)} − ${m}² = ${skN(skVar(d))}`, skWAkar(skVar(d)), `(b) Pilih nombor yang dekat dengan min, contohnya ${m}. Min baharu = ${m}`, `Varians baharu = ${fr(skN(skKd(e)), 6)} − ${m}² = ${skN4(skVar(e))}`, skWAkar(skVar(e))] }; },
+  r => { const [A, B] = r.p([[[50, 54, 62, 66, 68], [44, 49, 64, 70, 73]], [[52, 55, 58, 63, 67], [45, 50, 60, 68, 72]], [[56, 57, 64, 65, 68], [47, 54, 62, 72, 75]], [[53, 58, 60, 63, 71], [46, 51, 59, 74, 75]]]); return { q: skJ('Jadual menunjukkan jisim pemain bagi dua pasukan sepak takraw.', `Hitung min, julat dan sisihan piawai bagi jisim pemain setiap pasukan.${skBdr(skSd(A), skSd(B))}`, 'Pasukan manakah yang mempunyai jisim pemain yang terserak lebih jauh daripada min? Berikan justifikasi anda.'), ans: skA(`Pasukan <i>A</i>: min = ${skN(skMin(A))} kg, julat = ${skJul(A)} kg, sisihan piawai = ${skF2(skSd(A))} kg<br>Pasukan <i>B</i>: min = ${skN(skMin(B))} kg, julat = ${skJul(B)} kg, sisihan piawai = ${skF2(skSd(B))} kg`, 'Pasukan <i>B</i>, kerana sisihan piawainya lebih besar.'), work: [[A, 'A'], [B, 'B']].flatMap(([d, n]) => [`Pasukan <i>${n}</i>: min = ${fr(skSum(d), 5)} = ${skN(skMin(d))}, julat = ${skMx(d)} − ${skMn(d)} = ${skJul(d)}`, `${SKSS} = ${rt(`${fr(skN(skKd(d)), 5)} − ${skN(skMin(d))}²`)} = ${rt(skN(skVar(d)))} = ${skF2(skSd(d))}`]), fig: skTbl(['Pasukan', 'Jisim (kg)'], [[{ i: 'A' }, A.join(', ')], [{ i: 'B' }, B.join(', ')]], { l: [1, 3] }) }; }
+];
+SK.k5 = (r, i) => skPilih(SKK5, r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const skGen = (...a) => a.map(n => () => SK[n](skRG));
+const skSit = S => S.map(f => () => skO(f(skRG)));
 const GEN = {
-  '8.1.1': {
-    m: [() => SK.plotJulat(skRG), () => SK.bdBaca(skRG), () => SK.bandingTitik(skRG), () => SK.bs(skRG, SKBS1)],
-    s: [() => SK.binaBD(skRG), () => SK.bandingBD(skRG), () => SK.binaTitik(skRG)],
-    k: [() => SK.k811(skRG)]
+  '8.1.1': { m: skGen('beza', 'pq', 'titikP', 'titikB', 'batB', 'bs1', 'soalanS'), s: skGen('binaB', 'binaT', 'banding2T', 'banding2B', 'silap1'), k: skSit(SKK1) },
+  '8.2.1': { m: skGen('julat', 'julatJ', 'kuartil', 'jak', 'jakLgsg'), s: skGen('jakJ', 'jakB', 'cariX', 'silap2'), k: skSit(SKK2) },
+  '8.2.2': { m: skGen('varS', 'sdS', 'jum', 'sv', 'bs2', 'pilihS'), s: skGen('varJ', 'lengkapV', 'songsang', 'sesuai', 'silap3'), k: skSit(SKK3) },
+  '8.2.3': { m: skGen('bacaK', 'jakK', 'limaN', 'simetri', 'bs3'), s: skGen('binaK', 'binaKd', 'bandingK', 'peratusK', 'silap4'), k: skSit(SKK4) },
+  '8.2.4': { m: skGen('tambah', 'darab', 'pencilan', 'arah', 'bs4'), s: skGen('gabung', 'guna', 'sdBaharu', 'anjak', 'konsisten'), k: skSit(SKK5) }
+};
+const WG = {};
+Object.keys(SK).forEach(n => { WG[n] = i => SK[n](skRW, i); });
+const WSPLAN = {
+  '8.1.1': [['m', 'beza', 4], ['m', 'pq', 2], ['m', 'titikP', 3], ['m', 'titikB', 3], ['m', 'batB', 3], ['m', 'bs1', 3], ['m', 'soalanS', 2], ['s', 'binaB', 3], ['s', 'binaT', 2], ['s', 'banding2T', 3], ['s', 'banding2B', 3], ['s', 'silap1', 2], ['k', 'k1', 7]],
+  '8.2.1': [['m', 'julat', 3], ['m', 'julatJ', 2], ['m', 'kuartil', 4], ['m', 'jak', 5], ['m', 'jakLgsg', 2], ['s', 'jakJ', 4], ['s', 'jakB', 2], ['s', 'cariX', 2], ['s', 'silap2', 3], ['k', 'k2', 4]],
+  '8.2.2': [['m', 'varS', 3], ['m', 'sdS', 3], ['m', 'jum', 2], ['m', 'sv', 3], ['m', 'bs2', 4], ['m', 'pilihS', 3], ['s', 'varJ', 3], ['s', 'lengkapV', 2], ['s', 'songsang', 2], ['s', 'sesuai', 2], ['s', 'silap3', 3], ['k', 'k3', 6]],
+  '8.2.3': [['m', 'bacaK', 3], ['m', 'jakK', 3], ['m', 'limaN', 2], ['m', 'simetri', 3], ['m', 'bs3', 3], ['s', 'binaK', 2], ['s', 'binaKd', 2], ['s', 'bandingK', 3], ['s', 'peratusK', 4], ['s', 'silap4', 2], ['k', 'k4', 4]],
+  '8.2.4': [['m', 'tambah', 2], ['m', 'darab', 3], ['m', 'pencilan', 4], ['m', 'arah', 2], ['m', 'bs4', 3], ['s', 'gabung', 2], ['s', 'guna', 2], ['s', 'sdBaharu', 3], ['s', 'anjak', 2], ['s', 'konsisten', 2], ['k', 'k5', 9]]
+};
+
+/* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim; tambahan dijana hanya jika kurang daripada tiga
+function skMcq(q, ans, wrongs, fig, langkah) {
+  const A = String(ans), seen = new Set([A]), w = [];
+  for (const c of wrongs.map(String)) { if (seen.has(c) || c === 'NaN' || c.startsWith('−')) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const c = A.replace(/\d+(\.\d+)?/, m => skN(+m + k * (langkah || 1))); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(A) };
+}
+const skBeza = (n, a, b) => { const s = new Set(); while (s.size < n) s.add(ri(a, b)); return [...s]; };
+const CQGEN = {
+  serakan: L => {
+    if (L === 0) { let d; do d = shuffle(skBeza(6, 3, 40)); while (d[5] === skMx(d) || d[5] === skMn(d)); return skMcq(`Apakah beza antara cerapan terbesar dengan cerapan terkecil?<br>${skL(d)}`, skJul(d), [Math.abs(d[5] - d[0]), skMx(d), skMx(d) + skMn(d), skSort(d)[4] - skMn(d)].filter(v => v !== skJul(d))); }
+    if (L === 1) { const c = pick(SK_L); let d; do d = skData(skRG, c, 10); while (Object.values(skDaun(d)).some(x => x.length > 9)); const s = skSort(d); return skMcq('Apakah beza antara cerapan terbesar dengan cerapan terkecil?', skJul(d), [Math.floor(s[9] / 10) - Math.floor(s[0] / 10), s[8] - s[0], s[9], s[9] - s[1]].filter(v => v !== skJul(d)), skBat({ d, u: c.u })); }
+    let A, B; const k = ri(0, 1); do { A = skLoc(skRG, 9, 6, 1, 1, 11); B = skLoc(skRG, 14, 6, 2.6, 1, 11); } while (skJul(B) - skJul(A) < 3); const D = k ? [B, A] : [A, B]; return skMcq('Pernyataan yang manakah betul tentang serakan dua set data ini?', `Set ${k ? 'P' : 'Q'} lebih terserak kerana beza cerapannya lebih besar`, [`Set ${k ? 'Q' : 'P'} lebih terserak kerana beza cerapannya lebih besar`, `Set ${k ? 'P' : 'Q'} lebih terserak kerana titiknya lebih banyak`, 'Serakan kedua-dua set adalah sama'], skTitik([{ d: D[0], xl: 'Set P' }, { d: D[1], xl: 'Set Q' }], { lo: 1, hi: 11, st: 1, ms: 1 }));
   },
-  '8.2.1': {
-    m: [() => SK.julat(skRG), () => SK.kuartil(skRG), () => SK.jakS(skRG)],
-    s: [() => SK.jakBD(skRG), () => SK.cariJulat(skRG), () => SK.bandingJak(skRG)],
-    k: [() => SK.k821(skRG)]
+  kuartil: L => {
+    if (L === 0) { const s = skSort(skBeza(7, 3, 40)), j = ri(0, 1); return skMcq(`Apakah ${j ? 'kuartil ketiga' : 'kuartil pertama'} bagi set data ini?<br>${skL(s)}`, j ? s[5] : s[1], [s[3], j ? s[4] : s[0], j ? s[6] : s[2]]); }
+    if (L === 1) { let d; do d = shuffle(skBeza(7, 3, 40)); while (d[5] - d[1] === skJak(d) || d.every((v, i) => !i || d[i - 1] < v)); return skMcq(`Apakah julat antara kuartil bagi set data ini?<br>${skL(d)}`, skJak(d), [skJul(d), Math.abs(d[5] - d[1]), skQ3(d) + skQ1(d), skQ3(d) - skMed(d)].filter(v => v !== skJak(d))); }
+    const c = pick(SK_F.slice(0, 5)); let f, d; do { f = skFrek(skRG, c, skQok(c.v)); d = skUl(c.v, f); } while (skJak(d) === 0); return skMcq(`Jadual menunjukkan ${c.s}. Apakah julat antara kuartil?`, skJak(d), [skJul(d), skMx(f) - skMn(f), skQ3(d), skQ1(d)].filter(v => v !== skJak(d) && v > 0), skFj(c, f));
   },
-  '8.2.2': {
-    m: [() => SK.varS(skRG), () => SK.sdS(skRG), () => SK.dariJum(skRG), () => SK.bs(skRG, SKBS2)],
-    s: [() => SK.varJadual(skRG), () => SK.bandingSd(skRG), () => SK.cariSumX2(skRG)],
-    k: [() => SK.k822(skRG)]
+  varians: L => {
+    if (L === 0) { const s = ri(2, 12), j = ri(0, 1); return j ? skMcq(`Varians suatu set data ialah ${s * s}. Apakah sisihan piawainya?`, s, [s * s, skN(s * s / 2), 2 * s, s ** 4].filter(v => +v !== s)) : skMcq(`Sisihan piawai suatu set data ialah ${s}. Apakah variansnya?`, s * s, [2 * s, s, s + 2, skN(s / 2)].filter(v => +v !== s * s)); }
+    if (L === 1) { const n = pick([4, 5, 10]), m = ri(3, 9), v = ri(2, 12), K = n * (v + m * m); return skMcq(`N = ${n}, ${SKSX} = ${n * m} dan ${SKSX2} = ${K}. Apakah varians?`, v, [v + m * m, v + m * m - m, K - n * m, skN(Math.sqrt(v))].filter(x => +x !== v)); }
+    const d = pick([[2, 4, 6, 8], [1, 3, 5, 7], [3, 5, 9, 11], [1, 5, 7, 11], [2, 3, 7, 8], [4, 5, 7, 8], [1, 2, 6, 7]]).map(x => x + ri(0, 0)), h = ri(0, 6), e = shuffle(d.map(x => x + h)), v = skVar(e), m = skMin(e); return skMcq(`Apakah varians bagi set data ini?<br>${skL(e)}`, skN(v), [skN(skSum(e.map(x => Math.abs(x - m))) / 4), skN(v * 4), skN(skKd(e) / 4 - m), skN(Math.sqrt(v))].filter(x => x !== skN(v)));
   },
-  '8.2.3': {
-    m: [() => SK.bacaKotak(skRG), () => SK.julatKotak(skRG), () => SK.limaNilai(skRG), () => SK.bs(skRG, SKBS3)],
-    s: [() => SK.binaKotak(skRG), () => SK.bandingKotak(skRG), () => SK.peratus(skRG)],
-    k: [() => SK.k823(skRG)]
+  plotkotak: L => {
+    const c = pick(SK_K), v = pick(c[6]), F = skKg(c, v), u = c[2];
+    if (L === 0) { const j = pick([[2, 'median'], [1, 'kuartil pertama'], [3, 'kuartil ketiga']]); return skMcq(`Apakah ${j[1]} bagi data ini?`, v[j[0]], v.filter((_, i) => i !== j[0]).slice(ri(0, 1)), F); }
+    if (L === 1) return skMcq('Apakah julat antara kuartil bagi data ini?', v[3] - v[1], [v[4] - v[0], v[3] - v[2], v[2] - v[1], v[3]].filter(x => x !== v[3] - v[1]), F);
+    const N = pick([40, 80, 120, 200]), [t, p] = pick([[`lebih daripada ${v[3]}${u}`, 1], [`kurang daripada ${v[1]}${u}`, 1], [`antara ${v[1]}${u} dengan ${v[3]}${u}`, 2], [`lebih daripada ${v[1]}${u}`, 3]]); return skMcq(`Plot kotak ini mewakili ${N} data. Berapakah anggaran bilangan data yang bernilai ${t}?`, N * p / 4, [N / 4, N / 2, 3 * N / 4, N / 5].filter(x => x !== N * p / 4), F);
   },
-  '8.2.4': {
-    m: [() => SK.tambahK(skRG), () => SK.darabK(skRG), () => SK.pencilanKenal(skRG), () => SK.bs(skRG, SKBS4)],
-    s: [() => SK.gabungK(skRG), () => SK.pencilanKira(skRG), () => SK.bandingMinSd(skRG)],
-    k: [() => SK.k824(skRG)]
+  perubahan: L => {
+    if (L === 0) { const s = ri(2, 9), k = ri(2, 9), a = ri(0, 1), n = pick(['Julat', 'Sisihan piawai', 'Julat antara kuartil']); return skMcq(`${n} suatu set data ialah ${s}. Setiap data ${a ? 'ditambah' : 'ditolak'} dengan ${k}. Apakah ${n.toLowerCase()} yang baharu?`, s, [a ? s + k : Math.abs(s - k), s * k, s + 2 * k].filter(v => v !== s)); }
+    if (L === 1) { const v = ri(2, 12), k = ri(2, 5); return skMcq(`Varians suatu set data ialah ${v}. Setiap data didarab dengan ${k}. Apakah varians yang baharu?`, v * k * k, [v * k, v, v + k, 2 * k * v].filter(x => x !== v * k * k)); }
+    if (ri(0, 1)) { const s = ri(2, 6), k = ri(2, 5), h = ri(2, 9); return skMcq(`Sisihan piawai suatu set data ialah ${s}. Setiap data didarab dengan ${k}, kemudian ditambah dengan ${h}. Apakah sisihan piawai yang baharu?`, s * k, [s * k + h, s, s * k * k, (s + h) * k]); }
+    const m = ri(20, 40), s = ri(4, 7), dk = ri(0, 1), x = dk ? m + 1 : m + 6 * s; return skMcq(`Min dan sisihan piawai bagi 12 nombor ialah ${m} dan ${s}. Nombor ${x} ditambah kepada set data itu. Apakah kesannya terhadap sisihan piawai?`, dk ? 'Semakin kecil kerana nombor itu dekat dengan min' : 'Semakin besar kerana nombor itu jauh daripada min', [dk ? 'Semakin besar kerana bilangan data bertambah' : 'Semakin kecil kerana bilangan data bertambah', 'Tidak berubah', 'Menjadi sifar']);
   }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
-const WG = {};
-// 8.1.1
-WG.plotJulat = () => SK.plotJulat(skRW);
-WG.bdBaca = i => SK.bdBaca(skRW, i);
-WG.bandingTitik = () => SK.bandingTitik(skRW);
-WG.bs1 = i => SK.bs(skRW, SKBS1, [1, 5, 6][i % 3]);
-WG.binaBD = () => SK.binaBD(skRW);
-WG.bandingBD = () => SK.bandingBD(skRW);
-WG.binaTitik = () => SK.binaTitik(skRW);
-WG.k811 = i => SK.k811(skRW, i);
-// 8.2.1
-WG.julat = () => SK.julat(skRW);
-WG.kuartil = i => SK.kuartil(skRW, i);
-WG.jakS = i => SK.jakS(skRW, i);
-WG.jakBD = () => SK.jakBD(skRW);
-WG.cariJulat = () => SK.cariJulat(skRW);
-WG.bandingJak = () => SK.bandingJak(skRW);
-WG.k821 = i => SK.k821(skRW, i);
-// 8.2.2
-WG.varS = i => SK.varS(skRW, i);
-WG.sdS = i => SK.sdS(skRW, i);
-WG.dariJum = () => SK.dariJum(skRW);
-WG.bs2 = i => SK.bs(skRW, SKBS2, [3, 4][i % 2]);
-WG.varJadual = () => SK.varJadual(skRW);
-WG.bandingSd = () => SK.bandingSd(skRW);
-WG.cariSumX2 = () => SK.cariSumX2(skRW);
-WG.k822 = i => SK.k822(skRW, i);
-// 8.2.3
-WG.bacaKotak = i => SK.bacaKotak(skRW, i);
-WG.julatKotak = () => SK.julatKotak(skRW);
-WG.limaNilai = i => SK.limaNilai(skRW, i);
-WG.bs3 = i => SK.bs(skRW, SKBS3, [1, 4][i % 2]);
-WG.binaKotak = () => SK.binaKotak(skRW);
-WG.bandingKotak = () => SK.bandingKotak(skRW);
-WG.peratus = i => SK.peratus(skRW, i);
-WG.k823 = i => SK.k823(skRW, i);
-// 8.2.4
-WG.tambahK = i => SK.tambahK(skRW, i);
-WG.darabK = i => SK.darabK(skRW, i);
-WG.pencilanKenal = () => SK.pencilanKenal(skRW);
-WG.bs4 = i => SK.bs(skRW, SKBS4, [0, 1, 6][i % 3]);
-WG.gabungK = () => SK.gabungK(skRW);
-WG.pencilanKira = () => SK.pencilanKira(skRW);
-WG.bandingMinSd = () => SK.bandingMinSd(skRW);
-WG.k824 = i => SK.k824(skRW, i);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
-const WSPLAN = {
-  '8.1.1': [['m', 'plotJulat', 6], ['m', 'bdBaca', 5], ['m', 'bandingTitik', 4], ['m', 'bs1', 3], ['s', 'binaBD', 3], ['s', 'bandingBD', 3], ['s', 'binaTitik', 3], ['k', 'k811', 3]],
-  '8.2.1': [['m', 'julat', 6], ['m', 'kuartil', 6], ['m', 'jakS', 6], ['s', 'jakBD', 3], ['s', 'cariJulat', 3], ['s', 'bandingJak', 3], ['k', 'k821', 3]],
-  '8.2.2': [['m', 'varS', 6], ['m', 'sdS', 6], ['m', 'dariJum', 4], ['m', 'bs2', 2], ['s', 'varJadual', 3], ['s', 'bandingSd', 3], ['s', 'cariSumX2', 3], ['k', 'k822', 3]],
-  '8.2.3': [['m', 'bacaKotak', 6], ['m', 'julatKotak', 6], ['m', 'limaNilai', 4], ['m', 'bs3', 2], ['s', 'binaKotak', 3], ['s', 'bandingKotak', 3], ['s', 'peratus', 3], ['k', 'k823', 3]],
-  '8.2.4': [['m', 'tambahK', 6], ['m', 'darabK', 6], ['m', 'pencilanKenal', 3], ['m', 'bs4', 3], ['s', 'gabungK', 3], ['s', 'pencilanKira', 3], ['s', 'bandingMinSd', 3], ['k', 'k824', 3]]
-};
-
-/* =================== GAMES: soalan pilih jawapan =================== */
-function skOptsN(ans, cands, step) {
-  step = step || 1;
-  const A = skN(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (c == null || !isFinite(c) || c < 0) continue; const s = skN(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step; if (v < 0) continue; const s = skN(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-function skOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const skMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const SKCQ = {
-  serakan: [
-    () => { const d = skData(skRG, ri(6, 8), 2, 20, 5); return skMcq('Apakah julat bagi set data ini?', skChipsFig(d), skOptsN(skJul(d), [d[d.length - 1] - d[0], Math.max(...d), Math.max(...d) + Math.min(...d), skJul(d) + 1].map(Math.abs))); },
-    () => { let A, B; do { A = skData(skRG, 8, 1, 11, 4); B = skData(skRG, 8, 1, 11, 4); } while (Math.abs(skJul(A) - skJul(B)) < 3); return skMcq('Set data manakah lebih terserak?', skDot2Fig(A, B, 0, 12, 'Set A', 'Set B'), skOptsT(skJul(A) > skJul(B) ? 'Set A' : 'Set B', ['Set A', 'Set B', 'Sama terserak', 'Tidak dapat ditentukan'])); },
-    () => { const d = skBDData(skRG, 10); return skMcq('Berdasarkan plot batang-dan-daun, apakah julat?', skStemFig(d), skOptsN(skJul(d), [Math.max(...d), Math.floor(Math.max(...d) / 10) - Math.floor(Math.min(...d) / 10), skJul(d) + 10, skJul(d) - 1])); }
-  ],
-  kuartil: [
-    () => { let d; do { d = skData(skRG, 7, 1, 20, 7); } while (new Set(d).size < 7); const s = skSort(d); return skMcq('Apakah kuartil pertama, Q₁, bagi data ini?', skChipsFig(d), skOptsN(skQ1(d), [d[1], s[1] === skQ1(d) ? s[2] : s[1], skMed(d), skQ3(d), s[0]])); },
-    () => { let d; do { d = skData(skRG, 8, 1, 25, 8); } while (new Set(d).size < 8); const s = skSort(d); return skMcq('Apakah kuartil ketiga, Q₃, bagi data ini?', skChipsFig(d), skOptsN(skQ3(d), [s[5], s[6], skMed(d), (d[5] + d[6]) / 2], .5)); },
-    () => { let d; do { d = skData(skRG, ri(7, 8), 1, 25, 7); } while (new Set(d).size < 7); return skMcq('Apakah julat antara kuartil bagi data ini?', skChipsFig(d), skOptsN(skJak(d), [skJul(d), skQ1(d) + skQ3(d), skQ3(d), skJak(d) + 1], .5)); }
-  ],
-  varians: [
-    () => { const d = skVarData(skRG, 4, 1, 12), m = skMean(d); return skMcq('Apakah varians bagi data ini?', skChipsFig(d), skOptsN(skVar(d), [Math.sqrt(skVar(d)), skSum(d.map(x => Math.abs(x - m))) / 4, skSq(d) / 4 - m, skVar(d) * 4 / 3], .5)); },
-    () => { const s = ri(2, 12); return skMcq(`Varians suatu set data ialah ${s * s}. Apakah sisihan piawainya?`, skCardFig([[`σ² = ${s * s}`, 'pk', 24], ['σ = ?', 'am']]), skOptsN(s, [s * s / 2, s * s * s, s + 1, 2 * s])); },
-    () => { let n, m, K; do { n = pick([4, 5, 10]); m = ri(3, 12); K = ri(n, n * 20); } while (!skClean(K / n)); const sx = n * m, sx2 = n * m * m + K; return skMcq('Apakah varians?', skCardFig([[`N = ${n}`, 'tr'], [`Σx = ${sx}`, 'gr'], [`Σx² = ${sx2}`, 'pu']]), skOptsN(K / n, [sx2 / n, sx2 / n - m, K, sx2 / n - sx], .5)); }
-  ],
-  plotkotak: [
-    () => { const c = pick(SKBOX), v = skFive(skRG, c); return skMcq('Apakah median?', skBoxFig([{ v }], c.lo, c.hi, c.st, c.x), skOptsN(v[2], [v[1], v[3], (v[0] + v[4]) / 2, v[4] - v[0]], c.st)); },
-    () => { const c = pick(SKBOX), v = skFive(skRG, c); return skMcq('Apakah julat antara kuartil?', skBoxFig([{ v }], c.lo, c.hi, c.st, c.x), skOptsN(v[3] - v[1], [v[4] - v[0], v[3] - v[2], v[2] - v[1], v[3] + v[1]], c.st)); },
-    () => { const c = pick(SKBOX), v = skFive(skRG, c), N = pick([40, 80, 120, 200]); return skMcq(`${N} orang ${c.who}: berapa orang melebihi ${v[3]}?`, skBoxFig([{ v }], c.lo, c.hi, c.st, c.x), skOptsN(N / 4, [N / 2, 3 * N / 4, N / 5, N / 10])); }
-  ],
-  perubahan: [
-    () => { const s = ri(2, 9), k = ri(2, 9), add = Math.random() < .5; return skMcq(`Sisihan piawai = ${s}. Setiap nilai ${add ? 'ditambah' : 'ditolak'} ${k}. Sisihan piawai baharu?`, skCardFig([[`σ = ${s}`, 'pk'], [`setiap nilai ${add ? '+' : '−'} ${k}`, 'pa']]), skOptsN(s, [add ? s + k : Math.abs(s - k), s * k, s + 2 * k])); },
-    () => { const v = ri(2, 12), k = ri(2, 4); return skMcq(`Varians = ${v}. Setiap nilai didarab ${k}. Varians baharu?`, skCardFig([[`σ² = ${v}`, 'pk'], [`setiap nilai × ${k}`, 'pa']]), skOptsN(v * k * k, [v * k, v, v + k, v * 2 * k])); },
-    () => { const d = skData(skRG, 7, 10, 20, 5), X = Math.max(...d) + ri(25, 40); return skMcq(`Nilai ${X} ditambah ke dalam set data ini. Sukatan manakah paling kurang terjejas?`, skChipsFig(d), skOptsT('Julat antara kuartil', ['Julat', 'Julat antara kuartil', 'Sisihan piawai', 'Varians'])); }
-  ]
-};
-const CQT = { serakan: 'Serakan', kuartil: 'Kuartil & JAK', varians: 'Varians & sisihan piawai', plotkotak: 'Plot kotak', perubahan: 'Kesan perubahan' };
-function skCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = SKCQ[ty] || SKCQ.serakan;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['serakan', 'serakan', 'kuartil', 'varians', 'plotkotak', 'perubahan'] : Object.keys(CQT);
-  return skCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => SKCQ[t]);
-  return skCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const CQT = { serakan: 'Serakan', kuartil: 'Kuartil & julat', varians: 'Varians & sisihan piawai', plotkotak: 'Plot kotak', perubahan: 'Kesan perubahan' };
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
