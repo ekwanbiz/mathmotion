@@ -16,8 +16,8 @@ const BAB = {
 };
 // DSKP KP2027 T1 Bab 1: 1.1 Nombor Nisbah dan Nombor Tak Nisbah · 1.2 Operasi Asas Aritmetik · 1.3 Kuasa Dua, Punca Kuasa Dua, Kuasa Tiga dan Punca Kuasa Tiga
 const SUBDESC = {
-  '1.1': 'Nombor nisbah (a/b), perpuluhan berulang, nombor tak nisbah (π, surd), membanding dan menyusun pada garis nombor',
-  '1.2': 'Tertib operasi, hukum operasi asas aritmetik, gabungan operasi pecahan, perpuluhan dan integer, masalah harian',
+  '1.1': 'Nombor positif dan negatif, integer, nombor nisbah dan tak nisbah, membanding dan menyusun nombor pada garis nombor',
+  '1.2': 'Operasi integer, hukum operasi asas aritmetik, tertib operasi, pecahan dan perpuluhan positif dan negatif, masalah harian',
   '1.3': 'Maksud kuasa dan punca kuasa, kuasa dua dan tiga sempurna, anggaran, gabungan operasi dan masalah harian'
 };
 const SHORT = { '1.1': 'Nisbah & Tak Nisbah', '1.2': 'Operasi Aritmetik', '1.3': 'Kuasa & Punca Kuasa' };
