@@ -1,6 +1,7 @@
 /* =================== SIMPAN: progres, XP, level, pencapaian (localStorage) =================== */
 const KUNCI = 'terokamath-dimensi', KOSONG = () => ({ v: 1, xp: 0, senyap: false, kristal: {}, bentang: {}, cabaran: {}, pencapaian: [], betul: 0, turut: 0, turutMaks: 0 });
 let D; try { D = Object.assign(KOSONG(), JSON.parse(localStorage.getItem(KUNCI) || '{}')); } catch (e) { D = KOSONG(); }
+{ const k = KOSONG(); for (const n in k) if (D[n] == null || typeof D[n] !== typeof k[n] || Array.isArray(D[n]) !== Array.isArray(k[n]) || (typeof k[n] === 'number' && !isFinite(D[n]))) D[n] = k[n]; } // rekod rosak tidak menghentikan permainan
 const dengar = new Set(); let tunda;
 export const data = () => D;
 export const padaUbah = f => dengar.add(f);
@@ -38,5 +39,5 @@ export function setSenyap(x) { D.senyap = x; tulis(); }
 
 /* =================== BUNYI =================== */
 let C; const nada = (f, s, d, g = .06, jenis = 'sine', f2) => { const t = C.currentTime + s, o = C.createOscillator(), v = C.createGain(); o.type = jenis; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .015); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v); v.connect(C.destination); o.start(t); o.stop(t + d + .05); };
-export function bunyi(k) { if (D.senyap) return; try { C = C || new (window.AudioContext || window.webkitAudioContext)(); if (C.state === 'suspended') C.resume();
+export function bunyi(k) { if (D.senyap) return; try { C = C || new (window.AudioContext || window.webkitAudioContext)(); if (C.state !== 'running') C.resume().catch(() => {}); /* iPhone: 'interrupted' selepas panggilan */
   ({ ketik: () => nada(720, 0, .06, .03, 'triangle'), pilih: () => nada(990, 0, .09, .035), buka: () => { nada(220, 0, .7, .045, 'sine', 660); nada(330, .08, .7, .03, 'triangle', 990); }, lipat: () => { nada(660, 0, .7, .045, 'sine', 220); nada(990, .05, .7, .03, 'triangle', 330); }, cantum: () => { nada(523, 0, .2); nada(784, .06, .3); }, betul: () => { nada(659, 0, .14); nada(880, .1, .16); nada(1319, .2, .36); }, salah: () => { nada(233, 0, .22, .05, 'triangle', 185); nada(175, .16, .34, .05, 'triangle', 140); }, level: () => [523, 659, 784, 1047, 1319].forEach((f, i) => nada(f, i * .09, .34, .05)) })[k](); } catch (e) {} }

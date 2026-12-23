@@ -7,13 +7,22 @@ import { DUNIA_BENTUK, MAKLUMAT, duniaBagi } from './data.js';
 import { $, $$, svgB, IK, SALIB, sebabPalsu } from './alat.js';
 import { skrinMisi, skrinCabaran } from './cabaran.js';
 
-const D = new Dunia($('#kanvas')), P = new Pentas(D), ui = $('#skrin'), A = { D, P, G, SP, THREE, papar, ukur, ui };
+/* peranti tanpa WebGL: beritahu murid, jangan biar skrin kosong */
+const notis = (h, p, b) => { const e = document.createElement('div'); e.className = 'tiada'; e.setAttribute('role', 'alert'); e.innerHTML = `<h2>${h}</h2><p>${p}</p>${b ? '<button class="utama">Muat semula</button>' : '<a class="tm" href="/game/">Kembali ke TerokaMath</a>'}`; if (b) $('button', e).onclick = () => location.reload(); $('#skrin').append(e); return e; };
+let D; try { D = new Dunia($('#kanvas')); } catch (e) { document.documentElement.classList.add('sedia'); notis('Paparan 3D tidak dapat dibuka', 'Peranti atau pelayar ini tidak menyokong grafik 3D. Cuba buka dengan Chrome atau Safari terkini.'); throw e; }
+const P = new Pentas(D), ui = $('#skrin'), A = { D, P, G, SP, THREE, papar, ukur, ui };
 const R = document.documentElement; let kini = null, nama = '', papan = false; addEventListener('keydown', () => { papan = true; }, true); addEventListener('pointerdown', () => { papan = false; }, true);
 /* ---------- rangka skrin ---------- */
 const SKRIN = { utama, dunia, makmal, misi: skrinMisi, cabaran: skrinCabaran };
 function papar(n, arg) {
-  if (kini && kini.keluar) kini.keluar(); kini = null; D.padaKetik = D.padaSeret = D.padaLepas = D.padaApung = null; D.zumS = 1; D.jari.clear(); nama = n; ui.className = 's-' + n; ui.innerHTML = ''; kini = SKRIN[n](A, arg) || {}; ukur(true); if (P.J) P.muat(); const f = $('[data-fokus]', ui); if (f && papan) f.focus({ preventScroll: true });
+  if (kini && kini.keluar) kini.keluar(); kini = null; D.padaKetik = D.padaSeret = D.padaLepas = D.padaApung = null; D.zumS = 1; D.jari.clear(); nama = n; ui.className = 's-' + n; ui.innerHTML = ''; kini = SKRIN[n](A, arg) || {}; jejak(n === 'utama' ? 0 : n === 'cabaran' || (n === 'makmal' && /:dunia$/.test(arg)) ? 2 : 1); ukur(true); if (P.J) P.muat(); const f = $('[data-fokus]', ui); if (f && papan) f.focus({ preventScroll: true });
 }
+/* butang Back telefon: undur satu skrin, bukan keluar dari permainan. aras = kedalaman skrin = bilangan langkah dalam sejarah pelayar */
+let aras = 0; try { aras = (history.state && history.state.dim) || 0; } catch (e) {}
+function jejak(k) { try { const l = aras; aras = k; if (k < l) history.go(k - l); else for (let i = l + 1; i <= k; i++) history.pushState({ dim: i }, ''); } catch (e) {} }
+addEventListener('popstate', e => { const k = (e.state && e.state.dim) || 0; if (k > aras) { history.go(aras - k); return; } while (k < aras) { const l = aras, b = $('[data-balik]', ui); aras--; SP.bunyi('ketik'); papar(...(b ? b.dataset.balik.split(':') : ['utama'])); if (aras >= l) break; } });
+/* telefon kurang memori boleh memutuskan paparan 3D */
+{ let n = null, t; const c = $('#kanvas'); c.addEventListener('webglcontextlost', () => { t = setTimeout(() => { n = notis('Paparan 3D terhenti', 'XP dan rekod kamu selamat.', true); }, 2500); }); c.addEventListener('webglcontextrestored', () => { clearTimeout(t); if (n) n.remove(); n = null; }); }
 function ukur(cepat) { // ruang bebas untuk objek 3D = skrin tolak bar atas dan dok
   const w = D.lebar, h = D.tinggi, a = $('.atas', ui), d = $('.dok', ui), i = { atas: a ? a.getBoundingClientRect().bottom : 0, bawah: 0, kiri: 0, kanan: 0 }; if (d) { const r = d.getBoundingClientRect(); if (r.width > w * .7 || r.left < w * .3 && r.right > w * .7) i.bawah = h - r.top; else if (r.left > w * .4) i.kanan = w - r.left; else i.kiri = r.right; } D.tepi = $('.tepiK', ui) ? 58 : 0; D.bingkai(i, cepat); if (cepat) D.bayang(); if (P.J) P.muat(); if (kini && kini.saiz) kini.saiz();
 }
@@ -29,7 +38,7 @@ function berita() { const b = barisan.shift(), e = $('#berita'); if (!b) { sedan
 
 /* =================== HALAMAN UTAMA =================== */
 function utama() {
-  ui.innerHTML = `<div class="hero"><h1><span>MATH</span><span>DIMENSION</span></h1><p>Explore The World of 3D Geometry.</p><div class="pintu"><button class="utama" data-ke="dunia" data-fokus>ENTER DIMENSION</button><div><button data-ke="makmal:kubus">FREE EXPLORE</button><button data-ke="misi">MISSIONS</button></div></div></div><a class="tm" href="/">TerokaMath</a><button class="ik bunyiU" data-bunyi aria-label="Bunyi">${SP.data().senyap ? IK.senyap : IK.bunyi}</button>`;
+  ui.innerHTML = `<div class="hero"><h1><span>MATH</span><span>DIMENSION</span></h1><p>Explore The World of 3D Geometry.</p><div class="pintu"><button class="utama" data-ke="dunia" data-fokus>ENTER DIMENSION</button><div><button data-ke="makmal:kubus">FREE EXPLORE</button><button data-ke="misi">MISSIONS</button></div></div></div><a class="tm" href="/game/">TerokaMath</a><button class="ik bunyiU" data-bunyi aria-label="Bunyi">${SP.data().senyap ? IK.senyap : IK.bunyi}</button>`;
   P.kosong(); const g = new THREE.Group(); D.S.add(g); D.alasA = 1; const a = D.alasG, kb = new Jasad('kubus', null, { tebal: .03 }), T = [['piramid4', -2.9, 1.5, -1.2, .62], ['prisma3', 2.8, 1.75, -1.6, .62], ['sfera', 2.75, -1.35, -.8, .55], ['silinder', -2.75, -1.5, -1.4, .55], ['kon', .2, 2.65, -2.6, .55], ['kuboid', -.3, -2.75, -2, .55]].map(([id, x, y, z, s], i) => { const j = new Jasad(id); j.g.scale.setScalar(s); j.pos = [x, y, z]; j.i = i; g.add(j.g); return j; }); g.add(kb.g); kb.g.rotation.set(.5, -.6, 0);
   let t0 = null; const f = (dt, t) => { if (t0 == null) t0 = t; const e = t - t0, k = Math.min(1, e / 1.6), sm = 1 - Math.pow(1 - k, 3), ls = D.tegak ? .66 : 1; T.forEach(j => { const a = t * .28 + j.i; j.g.position.set(j.pos[0] * ls * sm, (j.pos[1] * (D.tegak ? .92 : 1) + (tenang ? 0 : Math.sin(t * .7 + j.i * 1.7) * .14)) * sm, j.pos[2]); j.g.rotation.set(.4 + (tenang ? 0 : Math.sin(a) * .25), tenang ? .5 : a, 0); j.gerak(dt); });
     /* kubus: mula sebagai bentangan, terlipat jadi kubus, kemudian sesekali terbuka semula */
