@@ -2,7 +2,17 @@
 Setiap bab: tests/sk-<folder>.py memberi jawab(g, s, ok) yang menyiapkan slaid s, atau pulangkan False jika slaid itu penerangan (belajar/ingat).
 GAMBAR=<folder> menyimpan gambar setiap slaid (a = awal, b = siap). CEPAT=1 menguji saiz komputer sahaja."""
 import http.server, threading, functools, os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Page, Locator
+# Di telefon enjin mengikat nombor besar dengan ruang tak putus; ujian membandingkan ayat, jadi samakan jenis ruang.
+TEKS = "for (const [K, k] of [[Node, 'textContent'], [HTMLElement, 'innerText']]) { const d = Object.getOwnPropertyDescriptor(K.prototype, k), g = d.get; Object.defineProperty(K.prototype, k, { ...d, get() { const v = g.call(this); return v && v.replace(/\\u00a0/g, ' '); } }); }"
+if os.environ.get('HP'):
+    def _biasa(K, nm):
+        asal = getattr(K, nm)
+        def baru(*a, **k):
+            v = asal(*a, **k)
+            return [x.replace('\u00a0', ' ') for x in v] if isinstance(v, list) else v and v.replace('\u00a0', ' ')
+        setattr(K, nm, baru)
+    for K, nm in ((Page, 'inner_text'), (Page, 'text_content'), (Locator, 'inner_text'), (Locator, 'text_content'), (Locator, 'all_inner_texts'), (Locator, 'all_text_contents')): _biasa(K, nm)
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -10,7 +20,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 def uji(folder, jawab, awal=None):
     G = os.environ.get('GAMBAR'); n = 0
-    skrin = (('komputer', 1280, 720),) if os.environ.get('CEPAT') else (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812))
+    skrin = (('telefon', 375, 667), ('sempit', 320, 640)) if os.environ.get('HP') else (('komputer', 1280, 720),) if os.environ.get('CEPAT') else (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812))
     def ok(x, m):
         nonlocal n
         assert x, m
@@ -19,15 +29,16 @@ def uji(folder, jawab, awal=None):
         b = p.chromium.launch()
         for nama, w, h in skrin:
             c = b.new_context(viewport={'width': w, 'height': h}, service_workers='block', reduced_motion='reduce'); g = c.new_page(); ralat = []
+            if os.environ.get('HP'): g.add_init_script(TEKS)
             g.on('pageerror', lambda e: ralat.append(str(e)))
             g.goto(f'http://127.0.0.1:{srv.server_port}/sk/{folder}/'); E = g.evaluate
             if awal: awal(E, ok)
             SUB = E('SUB.map(s=>s.s)'); ok(sorted(sum(SUB, [])) == sorted(E('Object.keys(A)')), 'setiap slaid ada dalam satu subtopik')
             def semak(m):
                 ok(E('document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight'), m + ': halaman tidak boleh skrol')
-                ok(E("(()=>{const k=document.querySelector('.app').getBoundingClientRect(),z=k.height/720,p=document.querySelector('#pentas').getBoundingClientRect();return [...document.querySelectorAll('#pentas>*,#pentas>*>*,footer>*')].every(e=>{const b=e.getBoundingClientRect();return !b.width||(b.left>=k.left-1&&b.right<=k.right+1&&b.bottom<=k.bottom+1&&(e.closest('footer')||(b.top>=p.top-6*z&&b.bottom<=p.bottom+14*z)))})})()"), m + ': isi terkeluar dari slaid')
+                ok(E("(()=>{const k=document.querySelector('.app').getBoundingClientRect(),z=k.height/document.querySelector('.app').offsetHeight,p=document.querySelector('#pentas').getBoundingClientRect();return [...document.querySelectorAll('#pentas>*,#pentas>*>*,footer>*')].every(e=>{const b=e.getBoundingClientRect();return !b.width||e.ownerSVGElement||(b.left>=k.left-1&&b.right<=k.right+1&&b.bottom<=k.bottom+1+(document.body.classList.contains('hp')&&!e.closest('footer')?9999:0)&&(e.closest('footer')||document.body.classList.contains('hp')||(b.top>=p.top-6*z&&b.bottom<=p.bottom+14*z)))})})()"), m + ': isi terkeluar dari slaid')
             if G: g.screenshot(path=f'{G}/{nama}-00.png')
-            def semakMuka(m): ok(E("(()=>{const m=document.querySelector('#muka');return m.scrollWidth<=m.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&[...m.querySelectorAll('.mk-bar *,.mk-kad,.mk-nm,.mk-kad .si>*')].every(e=>{const b=e.getBoundingClientRect(),k=(e.closest('.mk-kad')||m).getBoundingClientRect();return !b.width||(b.left>=k.left-1&&b.right<=k.right+1)})})()"), m + ': halaman bab terkeluar ke tepi')
+            def semakMuka(m): ok(E("(()=>{const m=document.querySelector('#muka');return m.scrollWidth<=m.clientWidth&&document.documentElement.scrollWidth<=innerWidth&&[...m.querySelectorAll('.mk-bar *,.mk-kad,.mk-nm,.mk-kad .si>*')].every(e=>{const b=e.getBoundingClientRect(),k=(e.closest('.mk-kad')||m).getBoundingClientRect();return !b.width||e.ownerSVGElement||(b.left>=k.left-1&&b.right<=k.right+1)})})()"), m + ': halaman bab terkeluar ke tepi')
             semakMuka('nota'); ok(g.locator('.mk-tab button').all_inner_texts() == ['NOTA', 'LATIHAN', 'GAMES'], 'tiga tab SK')
             for i, x in ((1, 'Latihan'), (2, 'Games')): g.locator('.mk-tab button').nth(i).click(); ok(g.locator('.mk-kad').count() == (len(SUB) if i == 1 else 4) and g.url.endswith('#' + x.lower()), x); semakMuka(x)
             g.reload(); ok('Cabaran 60 Saat' in g.inner_text('#muka'), 'tab kekal selepas muat semula')

@@ -211,7 +211,7 @@ mMudah: { tj: 'Bentuk Termudah', sp: '3.1.3', hlm: 85, c: '', m() {
   mula();
 } },
 cSetara: { tj: 'Cuba Ini', sp: '3.1.2', hlm: 84, c: 'Pilih pecahan setara.', m() { soalP([['2/3 setara dengan', '4/6', ['4/6', '1/6'], 'Darab atas dan bawah dengan 2.'], ['4/5 setara dengan', '8/10', ['8/5', '8/10'], 'Penyebut juga didarab.'], ['3/4 setara dengan', '6/8', ['4/8', '6/8'], 'Darab atas dan bawah dengan 2.'], ['6/9 setara dengan', '2/3', ['2/3', '3/2'], 'Bahagi atas dan bawah dengan 3.']]); } },
-ingat1: { tj: 'Ingat!', sp: '3.1.3', hlm: 85, c: 'Salin dalam buku.', m() { ingat([`<span>${pc(3, 4)}</span> <span>3 ${u('pengangka')}, 4 <span class="v">penyebut</span></span>`, '<span><mark>Pecahan wajar</mark> pengangka lebih kecil</span>', `<span><mark>Setara</mark> sama nilai ${pr('1/3 = 2/6')}</span>`, `<span><mark>Bentuk termudah</mark> ${pr('[4 ÷ 4|8 ÷ 4] = 1/2')}</span>`]); kecil(); } },
+ingat1: { tj: 'Ingat!', sp: '3.1.3', hlm: 85, c: 'Salin dalam buku.', m() { ingat([`<span>${pc(3, 4)}</span> <span>3 ${u('pengangka')}, 4 <span class="v">penyebut</span></span>`, '<span><mark>Pecahan wajar</mark> pengangka lebih kecil</span>', `<span><mark>Setara</mark> sama nilai ${pr('1/3 = 2/6')}</span>`, `<span><mark>Bentuk termudah</mark> <span class="nw">${pr('[4 ÷ 4|8 ÷ 4] = 1/2')}</span></span>`]); kecil(); } },
 /* ---------- 2 Pecahan tak wajar & nombor bercampur ---------- */
 bPai: { tj: 'Nombor Bercampur', sp: '3.1.7', hlm: 87, c: 'Ada berapa biji pai?', m() {
   const o = { s: 124, w: '#F2A65A' }, g = (s, t) => `<div style="display:grid;justify-items:center;gap:4px">${s}<span class="tny" style="font-size:32px;min-height:38px">${t}</span></div>`;

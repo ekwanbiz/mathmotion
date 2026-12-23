@@ -8,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=AKAR))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-MUAT = "(()=>{const k=document.querySelector('.app').getBoundingClientRect(),z=k.height/720,p=document.querySelector('#pentas').getBoundingClientRect();return [...document.querySelectorAll('.lt,.lt-g>*,.lt-q,.lt-j>*,.lt-j button,.lt-lk>*,footer>*')].filter(e=>{const b=e.getBoundingClientRect(),g=e.closest('.lt-g'),q=g&&g!==e?g.getBoundingClientRect():null;return b.width&&!(b.left>=k.left-1&&b.right<=k.right+1&&b.bottom<=k.bottom+1&&(e.closest('footer')||(b.top>=p.top-6*z&&b.bottom<=p.bottom+14*z))&&(!q||(b.left>=q.left-1&&b.right<=q.right+1&&b.bottom<=q.bottom+1)))}).map(e=>e.className||e.tagName).join()})()"
+MUAT = "(()=>{const k=document.querySelector('.app').getBoundingClientRect(),z=k.height/document.querySelector('.app').offsetHeight,H=document.body.classList.contains('hp'),p=document.querySelector('#pentas').getBoundingClientRect();return [...document.querySelectorAll('.lt,.lt-g>*,.lt-q,.lt-j>*,.lt-j button,.lt-lk>*,footer>*')].filter(e=>{const b=e.getBoundingClientRect(),g=e.closest('.lt-g'),q=g&&g!==e?g.getBoundingClientRect():null;return b.width&&!(b.left>=k.left-1&&b.right<=k.right+1&&(b.bottom<=k.bottom+1||H&&!e.closest('footer'))&&(e.closest('footer')||H||(b.top>=p.top-6*z&&b.bottom<=p.bottom+14*z))&&(!q||(b.left>=q.left-1&&b.right<=q.right+1&&b.bottom<=q.bottom+1)))}).map(e=>e.className||e.tagName).join()})()"
 def jawab(g):
     x = g.evaluate('latihanJawab()'); j = x['j']
     if j == 'pilih' or j == 'banyak':
@@ -28,7 +28,7 @@ def uji(folder, b):
         nonlocal n
         assert x, f'{folder} {m}'
         n += 1
-    for nama, w, h in (('komputer', 1280, 720),) if os.environ.get('CEPAT') else (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812)):
+    for nama, w, h in (('telefon', 375, 667), ('sempit', 320, 640)) if os.environ.get('HP') else (('komputer', 1280, 720),) if os.environ.get('CEPAT') else (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812)):
         c = b.new_context(viewport={'width': w, 'height': h}, service_workers='block', reduced_motion='reduce'); g = c.new_page(); ralat = []
         g.on('pageerror', lambda e: ralat.append(str(e))); g.goto(f'http://127.0.0.1:{srv.server_port}/sk/{folder}/#latihan'); E = g.evaluate
         ok(not ralat, ralat); D = E('latihanSemak(200)'); ok(not D['er'], '\n' + '\n'.join(D['er']))

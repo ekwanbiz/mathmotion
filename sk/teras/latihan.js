@@ -34,7 +34,8 @@
   }
   function mula(i) { L = { sub: i, s: set(i), n: 0, h: [] }; mkMod = { depan, balik: jawapan, ulang: () => mula(i), rumah: () => menu('latihan') }; soalan(); }
   function kepala(t, isiBar) { $('#nm').textContent = `${L.sub + 1}. ${SUB[L.sub].nama}`; $('#sp').textContent = t; $('.laluan i').style.width = isiBar * 100 + '%'; $('#rumah').setAttribute('aria-label', 'Senarai latihan'); $('#ulang').setAttribute('aria-label', 'Set soalan baharu'); history.replaceState(null, '', '#latihan'); }
-  function muat() { const w = P.querySelector('.lt'); if (!w) return; w.style.zoom = 1; const k = document.querySelector('.app').getBoundingClientRect().height / 720 || 1, h = w.getBoundingClientRect().height / k, r = Math.min(1, (P.clientHeight - 14) / h); w.style.zoom = r; w.dataset.z = r.toFixed(3); }
+  function muat() { const w = P.querySelector('.lt'); if (!w) return; w.style.zoom = 1; const k = APP.getBoundingClientRect().height / APP.offsetHeight || 1, h = w.getBoundingClientRect().height / k, r = Math.max(adaHP() ? .8 : 0, Math.min(1, (P.clientHeight - 14) / h)); // telefon tegak: tatal jika masih panjang
+    w.style.zoom = r; w.dataset.z = r.toFixed(3); }
 
   function soalan() {
     const x = L.s[L.n], j = jenis(x); bersih(SUB[L.sub].w); document.body.classList.remove('menu'); L.siap = false; L.cuba = 0; L.taip = null;

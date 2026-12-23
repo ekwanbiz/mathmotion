@@ -24,7 +24,7 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
   <div class="nav"><button class="bt" id="blk" type="button">Balik</button><button class="bt u" id="trs" type="button">Seterusnya</button></div>
  </footer>
 </div>
-</div><div class="pusing">Pusingkan telefon untuk slaid lebih besar</div>`);
+</div>`);
 const $ = q => document.querySelector(q), P = $('#pentas');
 const f = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 const KLS = ['r', 't', 'p', 's'], TMP = ['ribu', 'ratus', 'puluh', 'sa'], KUASA = [1000, 100, 10, 1];
@@ -179,7 +179,69 @@ $('#penuh').onclick = () => { const d = document; (d.fullscreenElement ? d.exitF
 if (!document.documentElement.requestFullscreen) $('#penuh').hidden = true;
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') depan(); if (e.key === 'ArrowLeft' || e.key === 'PageUp') balik(); });
 if (window.speechSynthesis) speechSynthesis.getVoices();
-const skala = () => document.documentElement.style.setProperty('--sk', Math.min(innerWidth / 1280, innerHeight / 720));
+/* Komputer, TV dan telefon melintang: slaid 1280x720. Telefon tegak: halaman 560 lebar yang boleh ditatal, isi disusun semula oleh susunHP. */
+const APP = document.querySelector('.app'), adaHP = () => document.body.classList.contains('hp');
+const skala = () => {
+  const hp = innerWidth <= 700 && innerHeight > innerWidth, sk = hp ? innerWidth / 560 : Math.min(innerWidth / 1280, innerHeight / 720), w = hp ? 560 : 1280, h = hp ? innerHeight / sk : 720;
+  document.body.classList.toggle('hp', hp); document.documentElement.style.setProperty('--sk', sk); APP.style.cssText = hp ? `width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px` : ''; susunHP();
+};
+const ubahHP = []; let slaidHP = -1;
+function setHP(e, o) { for (const k in o) { ubahHP.push([e, k, e.style[k]]); e.style[k] = o[k]; } }
+function susunHP() {
+  while (ubahHP.length) { const [e, k, v] = ubahHP.pop(); e.style[k] = v; }
+  if (!adaHP() || document.body.classList.contains('menu')) return;
+  const skl = APP.getBoundingClientRect().width / 560, lebar = e => e.getBoundingClientRect().width / skl, px = v => parseFloat(v) || 0, kls = x => (x.getAttribute('class') || '').split(' ')[0];
+  const kecil = (e, had) => { const w = Math.max(e.offsetWidth || 0, e.scrollWidth || 0); if (w <= had + 1) return; let z = had / w;
+    setHP(e, { maxWidth: 'none', flexShrink: '0', zoom: z }); if (e.scrollWidth > e.offsetWidth + 1 && ![...e.children].some(x => getComputedStyle(x).position === 'absolute')) setHP(e, { width: 'max-content' });
+    for (let i = 0; i < 3; i++) { const n = Math.max(lebar(e), e.scrollWidth * z); if (n <= had + 1) break; z *= had / n; e.style.zoom = z; } };
+  const muat = (e, had) => {
+    if (e.namespaceURI !== 'http://www.w3.org/1999/xhtml') { // SVG
+      const w = lebar(e); if (w > had + 1) e.getAttribute('viewBox') ? setHP(e, { width: had + 'px', height: 'auto', maxWidth: 'none' }) : setHP(e, { zoom: had / w }); return;
+    }
+    if (e.matches('.lz')) { if (e.offsetWidth > had + 1) kecil(e, had); return; } // bentuk lazim: kecilkan sebagai satu unit supaya lajur tidak lari
+    const c = getComputedStyle(e), A = [...e.children].filter(x => getComputedStyle(x).display !== 'none');
+    if (c.display === 'inline' || !A.length) return kecil(e, had);
+    if (/table/.test(c.display) || A.some(x => getComputedStyle(x).position === 'absolute')) return kecil(e, had);
+    const g = px(c.columnGap), tepi = px(c.paddingLeft) + px(c.paddingRight) + px(c.borderLeftWidth) + px(c.borderRightWidth);
+    if (/flex/.test(c.display) && c.flexDirection.startsWith('row')) {
+      const bungkus = c.flexWrap !== 'nowrap', titik = A.some(x => /^[.,]$/.test(x.textContent.trim())), petak = titik || !A.some(x => x.matches('button,svg') || x.querySelector('button')), rantai = A.some(x => x.matches('.anr,.mst')); // rantai a → b → c: kekal sebaris
+      const lama = A.map(x => x.style.flexShrink); A.forEach(x => { x.style.flexShrink = 0; }); const W = A.map(x => lebar(x)), jum = W.reduce((a, b) => a + b, 0) + g * (A.length - 1); A.forEach((x, i) => { x.style.flexShrink = lama[i]; });
+      if (jum > had - tepi + 1 && (rantai || !(bungkus && !(petak && (titik || Math.max(...W) < 150 && jum < (had - tepi) * 1.8))))) { if (!titik && !rantai && Math.max(...W) >= 150 && (jum > (had - tepi) * 1.18 || A.some(x => x.matches('.pdk') || x.querySelector('.pdk')))) setHP(e, { flexWrap: 'wrap', justifyContent: 'center', rowGap: Math.min(Math.max(g, 10), 18) + 'px' }); else { setHP(e, { width: 'max-content', flexWrap: 'nowrap' }); A.forEach(x => setHP(x, { flexShrink: '0' })); return kecil(e, had); } }
+    } else if (/grid/.test(c.display)) {
+      const K = c.gridTemplateColumns.split(' ').map(px), jum = K.reduce((a, b) => a + b, 0) + g * (K.length - 1);
+      if (jum > had - tepi + 1) { const baris = Math.ceil(A.length / K.length), sama = A.every(x => kls(x) === kls(A[0]) && x.tagName === A[0].tagName);
+        if ((baris === 1 || sama && A[0].tagName !== 'SPAN') && Math.max(...K) >= 110) setHP(e, { gridTemplateColumns: `repeat(${Math.max(1, Math.floor((had - tepi + g) / (Math.max(...K) + g))) },minmax(0,max-content))`, gridAutoFlow: 'row', justifyContent: 'center' }); else return kecil(e, had); }
+    }
+    if (lebar(e) > had + 1) setHP(e, { width: had + 'px', minWidth: '0', maxWidth: 'none' });
+    const dlm = (e.clientWidth || had) - px(c.paddingLeft) - px(c.paddingRight); A.forEach(x => muat(x, dlm)); if (e.scrollHeight > e.clientHeight + 6 && c.overflowY === 'visible') setHP(e, { height: 'auto', maxHeight: 'none' }); kecil(e, had);
+  };
+  // kiraan lazim: telefon boleh ditatal, jadi tidak perlu dikecilkan ikut tinggi slaid
+  P.querySelectorAll('.kr svg.lz').forEach(s => setHP(s, { height: s.viewBox.baseVal.height * 1.35 + 'px', width: 'auto', maxWidth: 'none' }));
+  // nombor besar tidak terputus di hujung baris
+  document.querySelectorAll('.cakap,.pentas .ingat,.pentas .ayt,.pentas .tny,.pentas .tmb,.pentas .soal,.pentas .hasil').forEach(e => { const t = document.createTreeWalker(e, 4); while (t.nextNode()) { const v = t.currentNode.data, n = v.replace(/(\d) (?=(?:\d{3}(?!\d)|(?:cm|mm|km|m|kg|g|mℓ|ℓ|sen|saat|minit|jam|hari|minggu|bulan|tahun|dekad|abad|Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember)(?![\wℓ])))/g, '$1\u00a0').replace(/(\d\u00a0(?:cm|mm|km|m|kg|g|mℓ|ℓ|sen|saat|minit|jam|hari|minggu|bulan|tahun|dekad|abad)) (?=\d+ ?\u00a0?(?:cm|mm|km|m|kg|g|mℓ|ℓ|sen|saat|minit|jam|hari|minggu|bulan|tahun|dekad|abad)(?![\wℓ]))/g, '$1\u00a0'); if (n !== v) t.currentNode.data = n; } });
+  [...P.children].forEach(e => { if (!e.matches('.tj,.lt')) muat(e, 532); });
+  // anak panah: tunjuk ke bawah bila bahagian seterusnya turun ke baris lain
+  P.querySelectorAll('.arw,.apn').forEach(x => { const n = x.nextElementSibling, q = x.previousElementSibling, b = x.getBoundingClientRect(); if (n && b.width && getComputedStyle(x).rotate === 'none' && (n.getBoundingClientRect().top >= b.bottom - 2 || q && q.getBoundingClientRect().bottom <= b.top + 2)) setHP(x, { rotate: '90deg', margin: '4px calc(50% - 30px)' }); });
+  // anak panah di hadapan kerja yang turun ke baris sendiri: letak di atasnya, tunjuk ke bawah
+  P.querySelectorAll('.apn:first-child,.arw:first-child').forEach(x => { const k = x.parentElement, q = k !== P && k.previousElementSibling, b = k.getBoundingClientRect(); if (q && b.width && /flex/.test(getComputedStyle(k).display) && b.top >= q.getBoundingClientRect().bottom - 2) { setHP(k, { flexDirection: 'column', flexBasis: '100%' }); setHP(x, { rotate: '90deg', margin: '6px 0' }); } });
+  // tanda + − × ÷ = yang tertinggal di hujung baris: letak sebaris sendiri di tengah
+  P.querySelectorAll('*').forEach(x => { if (x.children.length || !/^[+−×÷=]$/.test(x.textContent.trim()) || !/flex/.test(getComputedStyle(x.parentElement).display) || getComputedStyle(x.parentElement).flexWrap === 'nowrap') return; const n = x.nextElementSibling, q = x.previousElementSibling?.previousElementSibling, b = x.getBoundingClientRect(); if (n && b.width && !(q && q.getBoundingClientRect().bottom > b.top) && n.getBoundingClientRect().top >= b.bottom - 2) setHP(x, { margin: `0 calc(50% - ${Math.ceil(lebar(x) / 2) + 1}px)` }); });
+  P.querySelectorAll('.lt-g,.lt-j,.lt-kn').forEach(k => { const c = getComputedStyle(k), had = k.clientWidth - px(c.paddingLeft) - px(c.paddingRight); [...k.children].forEach(x => { if (!x.matches('.lt-j,.lt-q')) muat(x, had); }); });
+  // nombor bercampur yang terputus (8 | 4/5): balut supaya nombor bulat dan pecahan sebaris
+  document.querySelectorAll('.cakap .pc,.pentas .pc').forEach(k => { const c = k.previousSibling, m = c?.nodeType === 3 && /(?<![\d.])\d+\s?$/.exec(c.data); if (!m || /flex|grid/.test(getComputedStyle(k.parentElement).display)) return;
+    const R = document.createRange(); R.setStart(c, m.index); R.setEnd(c, m.index + 1); const r = R.getBoundingClientRect(); if (!r.width || k.getBoundingClientRect().top < r.bottom - 2) return;
+    const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.append(c.splitText(m.index)); k.before(w); w.append(k); });
+  // label terapung yang terkeluar ke tepi: kecilkan bahagian itu
+  const p = P.getBoundingClientRect(), tgh = p.left + p.width / 2;
+  [...P.children].forEach(e => { const j = Math.max(0, ...[...e.querySelectorAll('*')].filter(x => !(x instanceof SVGElement) && getComputedStyle(x).position === 'absolute').map(x => { const b = x.getBoundingClientRect(); return b.width ? Math.max(b.right - tgh, tgh - b.left) : 0; })); if (j > p.width / 2 + 1) setHP(e, { zoom: (+getComputedStyle(e).zoom || 1) * (p.width / 2 - 4) / j }); });
+  // tulisan dalam rajah lebar jadi terlalu kecil: ajak pusingkan telefon
+  P.classList.toggle('kecil', [...P.querySelectorAll('svg text')].some(t => t.textContent.trim() && t.getBoundingClientRect().width && parseFloat(getComputedStyle(t).fontSize) * (t.getScreenCTM()?.a || 1) < 9));
+}
+const lihatHP = new MutationObserver(r => {
+  if (!adaHP() || r.every(x => x.type === 'attributes' && x.target instanceof SVGElement)) return; susunHP(); lihatHP.takeRecords(); if (slaidHP !== kini) { slaidHP = kini; P.scrollTop = 0; return; }
+  const b = r.flatMap(x => x.target === P ? [...x.addedNodes] : []).filter(n => n.isConnected && n.scrollIntoView).pop(); if (b && P.scrollHeight > P.clientHeight + 4) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
+lihatHP.observe(P, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); lihatHP.observe(document.querySelector('.cakap'), { childList: true, characterData: true, subtree: true });
 addEventListener('resize', skala); skala();
 function mulaNota() {
   lukisBunyi(); const m = location.hash.match(/^#s(\d)-(\d+)$/); m && SUB[m[1] - 1] ? pergi(m[1] - 1, m[2] - 1) : menu(mkTAB.some(k => '#' + k[0] === location.hash) ? location.hash.slice(1) : 'nota');

@@ -34,7 +34,7 @@ latihan(({ R, ambil, px, kocok }) => {
   const campur = B => `<div style="display:grid;grid-template-columns:repeat(4,96px);gap:14px 18px;place-items:center">${kocok(B.flatMap(([n, v]) => Array(v).fill(n))).map(n => g1(n, 80)).join('')}</div>`;
   const G = (n, s = 1) => tg(gundal(n, s));
   // jadual: h kepala, B baris (setiap sel ialah HTML)
-  const jad = (h, B) => `<div style="${h.length > 2 ? 'zoom:.88;' : ''}display:grid;grid-template-columns:repeat(${h.length},auto);gap:6px;font-weight:900;font-size:29px;line-height:1">${[h, ...B].map((b, i) => b.map(x => `<span style="background:${i ? '#F3F6FB' : '#CFE4FF'};border-radius:10px;min-height:58px;padding:5px 16px;display:grid;place-items:center">${x}</span>`).join('')).join('')}</div>`;
+  const jad = (h, B) => `<div style="${h.length > 2 ? 'zoom:.88;' : ''}display:grid;grid-template-columns:repeat(${h.length},auto);gap:6px;font-weight:900;font-size:29px;line-height:1">${[h, ...B].map((b, i) => b.map(x => `<span ${i ? '' : 'class="jh" '}style="background:${i ? '#F3F6FB' : '#CFE4FF'};border-radius:10px;min-height:58px;padding:5px 16px;display:grid;place-items:center">${x}</span>`).join('')).join('')}</div>`;
   const BW = ['Merah', 'Biru', 'Hijau', 'Kuning'], KT = ['L', 'P', 'T'];
   const kelas = W => `<div style="display:grid;grid-template-columns:repeat(5,84px);gap:10px 8px">${W.map((m, i) => murid(m, i).replace('width="72" height="76"', 'width="84" height="89"')).join('')}</div>`;
   const wm = (B) => kocok(B.flatMap(([w, v]) => J(1, v).map(() => ambil(KT) + WK[w])));

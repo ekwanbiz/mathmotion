@@ -203,7 +203,7 @@ kTeka: { tj: 'Teka Poligon', sp: '6.1.1', hlm: 185, c: 'Baca petunjuk. Tekan pol
 } },
 kCerdas: { tj: 'Raymond dan Charles', sp: '6.1.1', hlm: 177, c: 'Sisi poligon Charles 2 kali sisi Raymond.', m() {
   const K = '<span class="lb kos" style="min-width:300px;min-height:60px;font-size:30px">?</span>', b = (n, s) => `<div class="baris" style="gap:26px"><div class="kpk" style="--w:${WP[n]};width:380px;flex-direction:row;justify-content:center;padding:10px 16px">${poli(n, 92)}<small>${NAMA[n]}</small></div><span class="tmb">× 2</span>${K}</div>`;
-  isiRuang(`<div style="display:grid;gap:12px"><div class="baris" style="gap:200px;font-size:32px"><b>Raymond</b><b style="margin-left:80px">Charles</b></div>${b(3)}${b(4)}</div>`, ['pentagon', 'heksagon', 'heptagon', 'oktagon'], ['heksagon', 'oktagon'], () => { papar(H('3 × 2 = 6 sisi &nbsp;&nbsp; 4 × 2 = 8 sisi')); siap(); }, ['3 × 2 = ?', '4 × 2 = ?']);
+  isiRuang(`<div class="rc" style="display:grid;gap:12px"><div class="baris" style="gap:200px;font-size:32px"><b>Raymond</b><b style="margin-left:80px">Charles</b></div>${b(3)}${b(4)}</div>`, ['pentagon', 'heksagon', 'heptagon', 'oktagon'], ['heksagon', 'oktagon'], () => { papar(H('3 × 2 = 6 sisi &nbsp;&nbsp; 4 × 2 = 8 sisi')); siap(); }, ['3 × 2 = ?', '4 × 2 = ?']);
 } },
 ingat3: { tj: 'Ingat!', sp: '6.1.1', hlm: 177, c: 'Salin dalam buku.', m() { ingat(['<span>Segi tiga sama sisi <mark>60°</mark> Segi empat sama <mark>90°</mark></span>', '<span>Pentagon sekata <mark>108°</mark> Heksagon sekata <mark>120°</mark></span>', '<span>Heptagon sekata <mark>128.5°</mark> Oktagon sekata <mark>135°</mark></span>', '<span>Sisi bertambah, sudut <mark>bertambah</mark></span>']); } },
 /* 4 pusat bulatan, diameter, jejari */

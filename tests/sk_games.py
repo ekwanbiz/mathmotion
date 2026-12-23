@@ -9,7 +9,7 @@ def uji(bab, b, gambar=None):
         nonlocal n
         assert x, f'{bab} {m}'
         n += 1
-    for nama, w, h in (('komputer', 1280, 720),) if os.environ.get('CEPAT') else (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812)):
+    for nama, w, h in (('telefon', 375, 667), ('sempit', 320, 640)) if os.environ.get('HP') else (('komputer', 1280, 720),) if os.environ.get('CEPAT') else (('komputer', 1280, 720), ('melintang', 844, 390), ('telefon', 375, 812)):
         c = b.new_context(viewport={'width': w, 'height': h}, service_workers='block', reduced_motion='reduce'); g = c.new_page(); E = g.evaluate; ralat = []
         g.on('pageerror', lambda e: ralat.append(str(e))); g.goto(f'http://127.0.0.1:{srv.server_port}/sk/{bab}/#games')
         D = E('gamesSemak(120)'); er = [x for x in D['er'] if 'tiada soalan' not in x]; ok(not er, er)
