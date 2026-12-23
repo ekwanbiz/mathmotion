@@ -22,7 +22,7 @@ function ubRel(Y, T) {
   const num = T.filter(t => !t.inv), den = T.filter(t => t.inv);
   const ns = num.map(t => ubPw(t.L, t.n)).join(''), ds = den.map(t => ubPw(t.L, t.n)).join('');
   const prop = `${Y} ∝ ${den.length ? fr(ns || '1', ds) : ns}`;
-  const eq = k => { const kk = k == null ? 'k' : (k === 1 && ns ? '' : '' + k); return `${Y} = ${den.length ? fr(`${kk || '1'}${ns}`, ds) : kk + ns}`; };
+  const eq = k => { const kk = k == null ? 'k' : (k === 1 && ns ? '' : '' + k); return `${Y} = ${den.length ? fr(kk + ns || '1', ds) : kk + ns}`; };
   // ayat
   let ayat;
   if (!den.length) ayat = `${Y} berubah secara langsung dengan ${num.map(t => ubW(t.L, t.n)).join(' dan ')}`;
@@ -48,12 +48,14 @@ function ubGen(r, T, opt) {
   // songsang tulen: k = y × xⁿ sentiasa integer, jadi k pecahan hanya untuk langsung/bergabung
   const wantFrac = opt.frac !== false && UB_FRAC && T.some(t => !t.inv) && r.f() < 0.4;
   for (let tries = 0; tries < 400; tries++) {
-    const v1 = T.map(t => r.p(UBX[t.n])), v2 = T.map(t => r.p(UBX[t.n]));
+    const dom = (t, i) => r.p((opt.X && opt.X[i]) || UBX[t.n]), v1 = T.map(dom), v2 = T.map(dom);
     if (v1.join() === v2.join()) continue;
     if (opt.noOne && (v1.includes(1) || v2.includes(1))) continue;
     const a = ubND(T, v1), b = ubND(T, v2);
     let k, y1, y2;
-    if (wantFrac && tries < 300) {
+    if (opt.k) { // masalah harian: k dan julat nilai yang munasabah
+      k = r.p(opt.k); y1 = Math.round(k * a.N / a.D * 1e6) / 1e6; y2 = Math.round(k * b.N / b.D * 1e6) / 1e6;
+    } else if (wantFrac && tries < 300) {
       // k pecahan/perpuluhan (0.5, 1.5, 0.25, 2.4 …); y1, y2 kekal integer
       const den = r.p([2, 2, 4, 5, 10]), num = r.i(1, 3 * den);
       if (ubGcd(num, den) !== 1 || (num * a.N) % (den * a.D) || (num * b.N) % (den * b.D)) continue;
@@ -99,14 +101,14 @@ const QV = {
     d => ({ q: `Diberi ${d.ayat}. Diketahui ${d.Y} = ${d.y1} apabila ${d.c1}. Bentukkan persamaan ${d.Y} dalam sebutan ${d.vars}.` })
   ],
   cariY: [
-    d => ({ q: `Diberi ${d.ayat} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Hitung nilai ${d.Y} apabila ${d.c2}.` }),
+    d => ({ q: `Diberi ${d.ayat}, dan ${d.Y} = ${d.y1} apabila ${d.c1}. Hitung nilai ${d.Y} apabila ${d.c2}.` }),
     d => ({ q: `Diketahui ${d.ayat}. Jika ${d.Y} = ${d.y1} apabila ${d.c1}, cari nilai ${d.Y} apabila ${d.c2}.` }),
     d => ({ q: `Diberi ${d.prop} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Cari ${d.Y} apabila ${d.c2}.` }),
     d => { const N = vnama(); return Object.assign({ q: `Diberi ${d.prop}, dengan ${d.Y} = ${d.y1} apabila ${d.c1}. ${N} berkata ${d.Y} = ${d.wrong} apabila ${d.c2}. Adakah ${N} betul?` }, salah(N, d.ans, `${N} tidak mencari nilai pemalar k dahulu.`)); },
     d => ({ q: `Lengkapkan: ${d.prop}; ${d.Y} = ${d.y1} apabila ${d.c1}. Maka apabila ${d.c2}, ${d.Y} = ___` })
   ],
   cariX: [
-    d => ({ q: `Diberi ${d.ayat} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Cari nilai ${d.X} apabila ${d.c2}${d.pos}.` }),
+    d => ({ q: `Diberi ${d.ayat}, dan ${d.Y} = ${d.y1} apabila ${d.c1}. Cari nilai ${d.X} apabila ${d.c2}${d.pos}.` }),
     d => ({ q: `Diketahui ${d.ayat}. Jika ${d.Y} = ${d.y1} apabila ${d.c1}, hitung nilai ${d.X} apabila ${d.c2}${d.pos}.` }),
     d => ({ q: `Diberi ${d.prop} dan ${d.Y} = ${d.y1} apabila ${d.c1}. Tentukan nilai ${d.X} yang menjadikan ${d.c2}${d.pos}.` }),
     d => ({ q: `Hubungan ${d.prop} mempunyai ${d.Y} = ${d.y1} apabila ${d.c1}. Berapakah nilai ${d.X} apabila ${d.c2}${d.pos}?` })
@@ -125,6 +127,9 @@ const QV = {
 
 /* =================== penjana teras =================== */
 const UB = {};
+// ribuan dengan ruang tak putus: 27000 → 27 000
+const ubRb = s => (typeof s === 'string' ? s.replace(/(?<![\d.])\d{4,}(?![\d.]*\d)/g, m => m.replace(/\B(?=(\d{3})+$)/g, '\u00a0')) : s);
+const ubLQ = (key, d, extra) => { const o = GEN_LQ(key, d, extra); o.q = ubRb(o.q); o.ans = ubRb(o.ans); o.work = o.work.map(ubRb); if (o.fig) o.fig = ubRb(o.fig); return o; };
 function ubPack(rel, g) {
   const T = rel.T, X = T[0].L;
   return {
@@ -136,19 +141,19 @@ const ubKWork = (rel, g) => [`${rel.prop} → ${rel.eq()}`, `${g.y1} = ${ubSubs(
 
 UB.tulis = (r, sub) => {
   const rel = ubSpec(r, sub), ans = `${rel.prop}; ${rel.eq()}`;
-  return GEN_LQ('tulis', { ayat: rel.ayat, prop: rel.prop, eqk: rel.eq(), ans, work: [`“${rel.ayat}” ditulis ${rel.prop}.`, `Gantikan ∝ dengan “= k ×”: ${rel.eq()}, k ialah pemalar.`] });
+  return ubLQ('tulis', { ayat: rel.ayat, prop: rel.prop, eqk: rel.eq(), ans, work: [`“${rel.ayat}” ditulis ${rel.prop}.`, `Gantikan ∝ dengan “= k ×”: ${rel.eq()}, k ialah pemalar.`] });
 };
 UB.cariK = (r, sub) => {
   const rel = ubSpec(r, sub), g = ubGen(r, rel.T), d = ubPack(rel, g);
   d.ans = rel.eq(g.k); d.work = ubKWork(rel, g).concat([`Maka ${rel.eq(g.k)}`]);
-  return GEN_LQ('cariK', d);
+  return ubLQ('cariK', d);
 };
 UB.cariY = (r, sub) => {
   const rel = ubSpec(r, sub), g = ubGen(r, rel.T), d = ubPack(rel, g);
   d.ans = `${rel.Y} = ${g.y2}`;
   const kk = Math.ceil(g.k); d.wrong = g.y2 + kk === g.y1 ? g.y2 + 1 : g.y2 + kk;
   d.work = ubKWork(rel, g).concat([`${rel.eq(g.k)}`, `Apabila ${d.c2}: ${rel.Y} = ${ubSubs(rel.T, g.v2, g.k)} = ${g.y2}`]);
-  return GEN_LQ('cariY', d);
+  return ubLQ('cariY', d);
 };
 UB.cariX = (r, sub) => {
   let rel; do rel = ubSpec(r, sub); while (rel.T[0].n === 3 && sub === '1.3');
@@ -160,7 +165,7 @@ UB.cariX = (r, sub) => {
   const shown = rel.T.map((t, i) => (i === 0 ? '\u0001' : g.v2[i]));
   const eqSub = ubSubs(rel.T.map((t, i) => (i === 0 ? Object.assign({}, t, { n: 1 }) : t)), shown, g.k).replace('\u0001', ubPw(t0.L, t0.n));
   d.work = ubKWork(rel, g).concat([`${rel.eq(g.k)}`, `${g.y2} = ${eqSub}`].concat(t0.n === 1 ? [] : [`${ubPw(t0.L, t0.n)} = ${ubF(x2, t0.n)}`], [`${t0.L} = ${x2}`]));
-  return GEN_LQ('cariX', d);
+  return ubLQ('cariX', d);
 };
 // jadual nilai (SVG)
 function ubTable(X, Y, xs, ys) {
@@ -174,7 +179,7 @@ UB.jadual = (r, sub) => {
   const [Y, X] = r.p(UBH2), n = r.p([1, 1, 2, 2, 'h', 3]), inv = sub === '1.2';
   let xs, k, ys;
   for (let t = 0; t < 200; t++) {
-    xs = shuffleR(r, UBX[n]).slice(0, 4).sort((a, b) => a - b);
+    xs = shuffleR(r, UBX[n]).slice(0, inv && n === 3 ? 3 : 4).sort((a, b) => a - b);
     const fs = xs.map(v => ubF(v, n));
     k = inv ? fs.reduce(ubLcm, 1) * r.i(1, 3) : r.i(2, 9);
     ys = fs.map(f => (inv ? k / f : k * f));
@@ -183,7 +188,7 @@ UB.jadual = (r, sub) => {
   const rel = ubRel(Y, [{ L: X, n, inv }]), pp = rel.prop.split('∝ ')[1];
   const chk = xs.map((v, i) => inv ? `${ys[i]} × ${ubSb(v, n)} = ${k}` : `${ys[i]} ÷ ${ubSb(v, n)} = ${k}`).join(', ');
   const work = [inv ? `Darab ${Y} dengan ${ubPw(X, n)}: ${chk}` : `Bahagi ${Y} dengan ${ubPw(X, n)}: ${chk}`, `Nilai ${inv ? Y + ubPw(X, n) : fr(Y, ubPw(X, n))} sentiasa ${k}, maka ${rel.prop}.`, rel.eq(k)];
-  return GEN_LQ('jadual', { X, Y, wx: ubW(X, n), jenis: inv ? 'songsang' : 'langsung', pp, k, ans: `${rel.prop}; ${rel.eq(k)}`, work }, { fig: ubTable(X, Y, xs, ys) });
+  return ubLQ('jadual', { X, Y, wx: ubW(X, n), jenis: inv ? 'songsang' : 'langsung', pp, k, ans: `${rel.prop}; ${rel.eq(k)}`, work }, { fig: ubTable(X, Y, xs, ys) });
 };
 function shuffleR(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
@@ -192,34 +197,34 @@ function shuffleR(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) 
 const UBCTX = {
   '1.1': [
     { Y: 'J', u: 'g', T: [{ L: 'p', n: 1 }], intro: 'Jisim, J g, seutas dawai berubah secara langsung dengan panjangnya, p cm.', vu: ['cm'], ask: 'jisim dawai' },
-    { Y: 'd', u: 'm', T: [{ L: 't', n: 2 }], intro: 'Jarak, d m, yang dilalui oleh sebiji bola yang jatuh bebas berubah secara langsung dengan kuasa dua masa, t saat.', vu: ['saat'], ask: 'jarak yang dilalui' },
-    { Y: 'H', u: 'sen', T: [{ L: 'j', n: 2 }], intro: 'Harga, H sen, sekeping biskut bulat berubah secara langsung dengan kuasa dua jejarinya, j cm.', vu: ['cm'], ask: 'harga biskut' },
-    { Y: 'T', u: 'saat', T: [{ L: 'L', n: 'h' }], intro: 'Tempoh ayunan, T saat, sebuah bandul berubah secara langsung dengan punca kuasa dua panjangnya, L cm.', vu: ['cm'], ask: 'tempoh ayunan', km: 1 },
-    { Y: 'V', u: 'cm³', T: [{ L: 's', n: 3 }], intro: 'Isi padu, V cm³, sebuah kubus ais berubah secara langsung dengan kuasa tiga panjang sisinya, s cm.', vu: ['cm'], ask: 'isi padu kubus' }
+    { Y: 'd', u: 'm', T: [{ L: 't', n: 2 }], intro: 'Jarak, d m, yang dilalui oleh sebiji bola yang jatuh bebas berubah secara langsung dengan kuasa dua masa, t saat.', vu: ['saat'], ask: 'jarak yang dilalui', k: [5], X: [[1, 2, 3, 4, 5, 6]] },
+    { Y: 'H', u: 'sen', T: [{ L: 'j', n: 2 }], intro: 'Harga, H sen, sekeping biskut bulat berubah secara langsung dengan kuasa dua jejarinya, j cm.', vu: ['cm'], ask: 'harga biskut', k: [2, 3, 4], X: [[4, 5, 6, 8, 10]] },
+    { Y: 'T', u: 'saat', T: [{ L: 'L', n: 'h' }], intro: 'Tempoh ayunan, T saat, sebuah bandul berubah secara langsung dengan punca kuasa dua panjangnya, L cm.', vu: ['cm'], ask: 'tempoh ayunan', k: [0.2], X: [[25, 100, 225, 400]] },
+    { Y: 'M', u: 'g', T: [{ L: 's', n: 3 }], intro: 'Jisim, M g, sebuah kubus logam berubah secara langsung dengan kuasa tiga panjang sisinya, s cm.', vu: ['cm'], ask: 'jisim kubus', k: [3, 8] }
   ],
   '1.2': [
-    { Y: 't', u: 'hari', T: [{ L: 'n', n: 1, inv: true }], intro: 'Masa, t hari, untuk menyiapkan sebuah rumah berubah secara songsang dengan bilangan pekerja, n.', vu: ['orang'], ask: 'masa yang diperlukan' },
-    { Y: 't', u: 'jam', T: [{ L: 'v', n: 1, inv: true }], intro: 'Masa, t jam, bagi suatu perjalanan berubah secara songsang dengan laju purata, v km/j.', vu: ['km/j'], ask: 'masa perjalanan' },
+    { Y: 't', u: 'hari', T: [{ L: 'n', n: 1, inv: true }], intro: 'Masa, t hari, untuk menyiapkan sebuah rumah berubah secara songsang dengan bilangan pekerja, n.', vu: ['orang'], ask: 'masa yang diperlukan', k: [120, 180, 240], X: [[2, 3, 4, 5, 6, 8, 10, 12]] },
+    { Y: 't', u: 'jam', T: [{ L: 'v', n: 1, inv: true }], intro: 'Masa, t jam, bagi suatu perjalanan berubah secara songsang dengan laju purata, v km/j.', vu: ['km/j'], ask: 'masa perjalanan', k: [120, 240, 360, 480, 600], X: [[40, 50, 60, 80, 90, 100, 120]] },
     { Y: 'I', u: 'unit', T: [{ L: 'd', n: 2, inv: true }], intro: 'Keamatan cahaya, I unit, daripada sebuah lampu berubah secara songsang dengan kuasa dua jarak, d m, dari lampu itu.', vu: ['m'], ask: 'keamatan cahaya' },
     { Y: 'B', u: 'biji', T: [{ L: 'm', n: 1, inv: true }], intro: 'Bilangan gula-gula, B biji, yang diterima setiap murid berubah secara songsang dengan bilangan murid, m.', vu: ['orang'], ask: 'bilangan gula-gula setiap murid' }
   ],
   '1.3': [
-    { Y: 'U', u: 'RM', T: [{ L: 'p', n: 1 }, { L: 'h', n: 1 }], intro: 'Jumlah upah, RM U, berubah secara langsung dengan bilangan pekerja, p, dan bilangan hari bekerja, h.', vu: ['orang', 'hari'], ask: 'jumlah upah', pre: true },
-    { Y: 'V', u: 'cm³', T: [{ L: 'j', n: 2 }, { L: 't', n: 1 }], intro: 'Isi padu, V cm³, sebuah tin berubah secara langsung dengan kuasa dua jejari, j cm, dan tinggi, t cm.', vu: ['cm', 'cm'], ask: 'isi padu tin' },
-    { Y: 't', u: 'jam', T: [{ L: 's', n: 1 }, { L: 'v', n: 1, inv: true }], intro: 'Masa, t jam, berubah secara langsung dengan jarak, s km, dan secara songsang dengan laju, v km/j.', vu: ['km', 'km/j'], ask: 'masa yang diambil' },
+    { Y: 'U', u: 'RM', T: [{ L: 'p', n: 1 }, { L: 'h', n: 1 }], intro: 'Jumlah upah, RM U, berubah secara langsung dengan bilangan pekerja, p, dan bilangan hari bekerja, h.', vu: ['orang', 'hari'], ask: 'jumlah upah', pre: true, k: [60, 70, 80, 90, 100] },
+    { Y: 'M', u: 'g', T: [{ L: 'j', n: 2 }, { L: 't', n: 1 }], intro: 'Jisim, M g, sebatang silinder kayu berubah secara langsung dengan kuasa dua jejari, j cm, dan tinggi, t cm.', vu: ['cm', 'cm'], ask: 'jisim silinder', k: [2, 2.5] },
+    { Y: 't', u: 'jam', T: [{ L: 's', n: 1 }, { L: 'v', n: 1, inv: true }], intro: 'Masa, t jam, berubah secara langsung dengan jarak, s km, dan secara songsang dengan laju, v km/j.', vu: ['km', 'km/j'], ask: 'masa yang diambil', k: [1], X: [[60, 120, 180, 240, 300, 360], [40, 50, 60, 80, 90, 100, 120]] },
     { Y: 'F', u: 'N', T: [{ L: 'm', n: 1 }, { L: 'd', n: 2, inv: true }], intro: 'Daya, F N, berubah secara langsung dengan jisim, m kg, dan secara songsang dengan kuasa dua jarak, d m.', vu: ['kg', 'm'], ask: 'daya' }
   ]
 };
 const ubU = (u, v, pre) => (pre ? `${u} ${v}` : `${v} ${u}`);
 UB.masalah = (r, sub, idx) => {
   const list = UBCTX[sub], c = idx == null ? r.p(list) : list[idx % list.length];
-  const g = ubGen(r, c.T, { km: c.km || 4, ymax: 5000 });
+  const g = ubGen(r, c.T, { km: c.km || 4, ymax: 20000, kmax: 1000, k: c.k, X: c.X });
   const rel = ubRel(c.Y, c.T);
   const cond = vs => c.T.map((t, i) => `${t.L} = ${vs[i]}`).join(' dan ');
   const yu = v => (c.u === 'RM' ? `RM${v}` : `${v} ${c.u}`);
   const q = `${c.intro} Diberi ${c.Y} = ${g.y1} apabila ${cond(g.v1)}. Hitung ${c.ask} apabila ${cond(g.v2)}.`;
   const work = [`${rel.prop} → ${rel.eq()}`, `${g.y1} = ${ubSubs(c.T, g.v1)} → k = ${g.k}`, rel.eq(g.k), `${c.Y} = ${ubSubs(c.T, g.v2, g.k)} = ${g.y2}`];
-  return GEN_LQ('masalah', { q, ans: yu(g.y2), work });
+  return ubLQ('masalah', { q, ans: yu(g.y2), work });
 };
 
 /* =================== GEN: Latihan Kelas =================== */
@@ -262,7 +267,7 @@ function ubOptsN(ans, cands, f) {
   const opts = shuffle([A, ...w]);
   return { opts, c: opts.indexOf(A) };
 }
-const ubMcq = (q, o) => ({ type: 'mcq', q, fig: '', opts: o.opts, c: o.c });
+const ubMcq = (q, o) => ({ type: 'mcq', q: ubRb(q), fig: '', opts: o.opts.map(ubRb), c: o.c });
 // variasi hubungan yang salah (untuk pilihan)
 function ubWrongProps(rel) {
   const T = rel.T, out = [];

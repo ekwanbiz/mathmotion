@@ -103,11 +103,11 @@ const kgSud = n => 180 * (n - 2) / n;
 const kgFig = (polys, pts, R = 7, label = 'Satah Cartes') => gSvg(R, polys.map(([p, c, d]) => gPoly(p, c, d)).join('') + (pts || []).map(([x, y, c, l]) => gPt(x, y, c, l)).join(''), label);
 const kgTriFig = (L, info) => {
   const t = (x, y, s, c = 'tx') => `<text x="${x}" y="${y}" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central" style="fill:var(--${c})">${s}</text>`;
-  const A = [[30, 170], [150, 170], [60, 50]], B = [[190, 170], [310, 170], [280, 50]];
+  const A = [[30, 170], [150, 170], [60, 50]], B = [[190, 170], [310, 170], [220, 50]];
   const pl = p => `<polygon points="${p.map(q => q.join(',')).join(' ')}" style="fill:var(--tr);fill-opacity:.15;stroke:var(--tr)" stroke-width="3" stroke-linejoin="round"/>`;
   const pl2 = p => `<polygon points="${p.map(q => q.join(',')).join(' ')}" style="fill:var(--pk);fill-opacity:.15;stroke:var(--pk)" stroke-width="3" stroke-linejoin="round"/>`;
   let s = pl(A) + pl2(B);
-  [[18, 185], [162, 185], [55, 35], [180, 185], [322, 185], [286, 35]].forEach(([x, y], i) => { s += t(x, y, L[i]); });
+  [[18, 185], [162, 185], [55, 35], [180, 185], [322, 185], [215, 35]].forEach(([x, y], i) => { s += t(x, y, L[i]); });
   if (info) s += t(170, 205, info, 'am');
   return `<svg viewBox="0 0 340 215" role="img" aria-label="Dua segi tiga" font-family="Inter, sans-serif">${s}</svg>`;
 };
@@ -115,9 +115,9 @@ const kgTriFig = (L, info) => {
 /* =================== QV: cara tanya =================== */
 const QV = {
   syarat: [
-    d => ({ q: `Dalam Δ${d.t1} dan Δ${d.t2}, ${d.info}. Nyatakan syarat kekongruenan yang dipenuhi.` }),
-    d => ({ q: `Diberi ${d.info} bagi Δ${d.t1} dan Δ${d.t2}. Dengan syarat apakah Δ${d.t1} ≅ Δ${d.t2}?` }),
-    d => ({ q: `Tunjukkan bahawa Δ${d.t1} dan Δ${d.t2} kongruen jika ${d.info}. Namakan syaratnya.` })
+    d => ({ q: `Dalam Δ${d.t1} dan Δ${d.t2}, ${d.info}. Nyatakan sifat kekongruenan segi tiga yang dipenuhi.` }),
+    d => ({ q: `Diberi ${d.info} bagi Δ${d.t1} dan Δ${d.t2}. Apakah sifat kekongruenan yang menunjukkan Δ${d.t1} ≅ Δ${d.t2}?` }),
+    d => ({ q: `Tunjukkan bahawa Δ${d.t1} dan Δ${d.t2} kongruen jika ${d.info}. Namakan sifat kekongruenan itu.` })
   ],
   sepadan: [
     d => ({ q: `Δ${d.t1} ≅ Δ${d.t2}. Diberi ${d.s1} = ${d.v} cm. Cari panjang ${d.s2}.` }),
@@ -132,29 +132,29 @@ const QV = {
   bsK: [
     d => ({ q: `Benar atau palsu: ${d.s}` }),
     d => ({ q: `Tentukan sama ada pernyataan berikut benar atau palsu. "${d.s}"` }),
-    d => { const N = vnama(); return { q: `${N} berkata: "${d.s}" Adakah ${N} betul?` }; }
+    d => { const N = vnama(); return { q: `${N} berkata: "${d.s}" Adakah ${N} betul?`, ans: d.ans === 'Benar' ? 'Ya, betul' : 'Tidak betul' }; }
   ],
   kongYa: [
-    d => ({ q: `Δ${d.t1}: ${d.i1}. Δ${d.t2}: ${d.i2}. Adakah kedua-dua segi tiga itu pasti kongruen? Beri sebab.` }),
+    d => ({ q: `Δ${d.t1}: ${d.i1}. Δ${d.t2}: ${d.i2}. Adakah kedua-dua segi tiga itu pasti kongruen? Berikan sebab.` }),
     d => ({ q: `Diberi Δ${d.t1} dengan ${d.i1} dan Δ${d.t2} dengan ${d.i2}. Tentukan sama ada Δ${d.t1} ≅ Δ${d.t2} dan nyatakan alasan.` }),
     d => ({ q: `Adakah Δ${d.t1} (${d.i1}) dan Δ${d.t2} (${d.i2}) kongruen? Jelaskan.` })
   ],
   pbImej: [
     d => ({ q: `Titik ${d.L}${kgP(d.x, d.y)} dibesarkan pada pusat ${d.cn} dengan faktor skala ${d.k}. Cari koordinat imej ${d.L}′.` }),
-    d => ({ q: `Cari imej bagi titik ${kgP(d.x, d.y)} di bawah pembesaran pada pusat ${d.cn} dengan faktor skala ${d.k}.` }),
+    d => ({ q: `Cari imej bagi titik ${d.L}${kgP(d.x, d.y)} di bawah pembesaran pada pusat ${d.cn} dengan faktor skala ${d.k}.` }),
     d => ({ q: `Satu pembesaran berpusat ${d.cn} dengan faktor skala ${d.k} memetakan ${d.L}${kgP(d.x, d.y)} kepada ${d.L}′. Nyatakan koordinat ${d.L}′.` }),
-    d => ({ q: `Rajah menunjukkan titik ${d.L}${kgP(d.x, d.y)}. Titik ini dibesarkan dengan faktor skala ${d.k} pada pusat ${d.cn}. Tentukan ${d.L}′.` })
+    d => ({ q: `Gambar rajah menunjukkan titik ${d.L}${kgP(d.x, d.y)}. Titik ini dibesarkan dengan faktor skala ${d.k} pada pusat ${d.cn}. Tentukan ${d.L}′.` })
   ],
   pbLuas: [
     d => ({ q: `Luas sebuah objek ialah ${d.a} cm². Objek itu dibesarkan dengan faktor skala ${d.k}. Hitung luas imej.` }),
     d => ({ q: `Sebuah poligon dengan luas ${d.a} cm² mengalami pembesaran berfaktor skala ${d.k}. Berapakah luas imejnya?` }),
-    d => ({ q: `Sekeping gambar seluas ${d.a} cm² dibesarkan dengan faktor skala ${d.k}. Cari luas gambar yang baharu.` }),
+    d => ({ q: `Sebuah segi tiga seluas ${d.a} cm² dibesarkan dengan faktor skala ${d.k}. Cari luas imejnya.` }),
     d => { const N = vnama(); return Object.assign({ q: `Objek seluas ${d.a} cm² dibesarkan dengan faktor skala ${d.k}. ${N} berkata luas imej ialah ${d.salah} cm². Adakah ${N} betul?` }, salah(N, d.ans, `${N} mendarab dengan k, sepatutnya dengan k².`)); }
   ],
   pbK: [
-    d => ({ q: `Panjang sisi objek ialah ${d.o} cm dan panjang sisi imej yang sepadan ialah ${d.i} cm. Cari faktor skala pembesaran (imej di sebelah yang sama dengan objek).` }),
-    d => ({ q: `Sebuah segi empat dengan sisi ${d.o} cm dibesarkan supaya sisi sepadan menjadi ${d.i} cm. Berapakah faktor skala?` }),
-    d => ({ q: `Pembesaran memetakan sisi ${d.o} cm kepada ${d.i} cm di sebelah yang sama dengan pusat. Nyatakan nilai k.` })
+    d => ({ q: `Panjang sisi objek ialah ${d.o} cm dan panjang sisi imej yang sepadan ialah ${d.i} cm. Imej dan objek berada di sebelah yang sama dari pusat pembesaran. Cari faktor skala.` }),
+    d => ({ q: `Sebuah segi empat sama bersisi ${d.o} cm dibesarkan supaya sisi imejnya ialah ${d.i} cm. Faktor skala ialah nombor positif. Berapakah faktor skala itu?` }),
+    d => ({ q: `Suatu pembesaran dengan faktor skala k, k > 0, memetakan sisi ${d.o} cm kepada sisi ${d.i} cm. Nyatakan nilai k.` })
   ],
   pbLuasO: [
     d => ({ q: `Luas imej selepas pembesaran dengan faktor skala ${d.k} ialah ${d.ai} cm². Cari luas objek.` }),
@@ -182,8 +182,8 @@ const QV = {
     d => ({ q: `${d.def} Tentukan imej ${kgP(d.x, d.y)} di bawah gabungan AB dan juga BA.` })
   ],
   gbPu: [
-    d => ({ q: `R ialah putaran ${d.a}° ${d.ar1} pada asalan dan S ialah putaran ${d.b}° ${d.ar2} pada asalan. Huraikan satu transformasi tunggal yang setara dengan SR.` }),
-    d => ({ q: `Gabungan putaran ${d.a}° ${d.ar1} diikuti putaran ${d.b}° ${d.ar2}, kedua-duanya pada asalan, setara dengan satu putaran. Huraikan putaran itu.` }),
+    d => ({ q: `R ialah putaran ${d.a}° ${d.ar1} pada asalan dan S ialah putaran ${d.b}° ${d.ar2} pada asalan. Perihalkan satu transformasi tunggal yang setara dengan SR.` }),
+    d => ({ q: `Gabungan putaran ${d.a}° ${d.ar1} diikuti putaran ${d.b}° ${d.ar2}, kedua-duanya pada asalan, setara dengan satu putaran. Perihalkan putaran itu.` }),
     d => ({ q: `Satu objek diputar ${d.a}° ${d.ar1} pada O, kemudian ${d.b}° ${d.ar2} pada O. Nyatakan putaran tunggal yang setara.` })
   ],
   gbLuas: [
@@ -197,9 +197,9 @@ const QV = {
     d => ({ q: `Sebuah jubin berbentuk ${d.nm}. Cari saiz satu sudut pedalamannya.` })
   ],
   tsBoleh: [
-    d => ({ q: `Adakah ${d.nm} sahaja boleh membentuk teselasi? Beri sebab.` }),
-    d => ({ q: `Tentukan sama ada jubin berbentuk ${d.nm} boleh menutup lantai tanpa ruang dan tanpa bertindih.` }),
-    d => ({ q: `Bolehkah ${d.nm} menteselasi satah secara sendirian? Jelaskan.` })
+    d => ({ q: `Bolehkah satu teselasi dibentuk dengan menggunakan ${d.nm} sahaja? Berikan sebab.` }),
+    d => ({ q: `Tentukan sama ada jubin berbentuk ${d.nm} sahaja boleh menutup lantai tanpa ruang kosong dan tanpa bertindih.` }),
+    d => ({ q: `Bolehkah ${d.nm} memenuhi satu satah tanpa bentuk lain, tanpa ruang kosong dan tanpa bertindih? Jelaskan.` })
   ],
   tsBaki: [
     d => ({ q: `Pada satu bucu teselasi, bertemu ${d.desc}, serta satu poligon sekata yang lain. Cari sudut pedalaman poligon itu dan namakan poligon tersebut.` }),
@@ -208,7 +208,7 @@ const QV = {
   ],
   tsSemak: [
     d => ({ q: `Adakah ${d.desc} boleh bertemu pada satu bucu dalam teselasi? Tunjukkan pengiraan.` }),
-    d => ({ q: `Semak sama ada gabungan ${d.desc} pada satu bucu membentuk teselasi.` }),
+    d => ({ q: `Semak sama ada ${d.desc} boleh mengelilingi satu bucu tanpa ruang kosong dan tanpa bertindih.` }),
     d => ({ q: `Bolehkah ${d.desc} mengelilingi satu bucu tanpa ruang? Buktikan.` })
   ]
 };
@@ -217,7 +217,7 @@ const QV = {
 const KG = {};
 KG.syarat = (r, k) => {
   const L = r.p(kgHUR), [A, B, C, P, Q, R] = L, t1 = A + B + C, t2 = P + Q + R;
-  const s1 = r.i(4, 12), s2 = r.i(4, 12), s3 = r.i(5, 14), a1 = r.i(30, 70), a2 = r.i(40, 80);
+  const s1 = r.i(4, 12), s2 = r.i(4, 12), s3 = Math.max(Math.abs(s1 - s2) + 1, Math.min(s1 + s2 - 1, r.i(5, 14))), a1 = r.i(30, 70), a2 = r.i(40, 80);
   const ty = ['SSS', 'SAS', 'ASA', 'AAS'][k == null ? r.i(0, 3) : k % 4];
   let info;
   if (ty === 'SSS') info = `${A}${B} = ${P}${Q} = ${s1} cm, ${B}${C} = ${Q}${R} = ${s2} cm dan ${A}${C} = ${P}${R} = ${s3} cm`;
@@ -239,12 +239,12 @@ KG.sudutK = r => {
   return GEN_LQ('sudutK', { t1, t2, a1, a2, x, y, tgt, ans: `∠${tgt} = ${z}°`, work: [`∠${tgt} sepadan dengan ∠${L[tgtI]}.`, `∠${L[tgtI]} = 180° − ${x}° − ${y}° = ${z}°`, `Maka ∠${tgt} = ${z}°`] });
 };
 const KGBS1 = [
-  ['Dua segi tiga dengan tiga pasang sudut sepadan yang sama pasti kongruen.', false, 'AAA hanya menjamin segi tiga serupa, bukan kongruen.'],
+  ['Dua segi tiga dengan tiga pasang sudut sepadan yang sama pasti kongruen.', false, 'AAA sahaja hanya menunjukkan segi tiga itu serupa. Luas kedua-duanya mesti sama juga.'],
   ['Imej di bawah putaran sentiasa kongruen dengan objek.', true, 'Putaran ialah isometri: bentuk dan saiz kekal.'],
-  ['SSA ialah syarat kekongruenan segi tiga.', false, 'SSA tidak menjamin kekongruenan; boleh terbentuk dua segi tiga berbeza.'],
+  ['SSA sahaja sudah mencukupi untuk menunjukkan dua segi tiga kongruen.', false, 'SSA sahaja boleh membentuk dua segi tiga berbeza. Luas kedua-duanya mesti sama juga.'],
   ['Bentuk kongruen mempunyai sisi sepadan yang sama panjang.', true, 'Kongruen = bentuk dan saiz sama.'],
   ['Imej di bawah pembesaran dengan faktor skala 2 kongruen dengan objek.', false, 'Saiz imej berubah, jadi imej serupa tetapi tidak kongruen.'],
-  ['Dua segi tiga yang memenuhi syarat AAS adalah kongruen.', true, 'AAS ialah syarat kekongruenan segi tiga.'],
+  ['Dua segi tiga yang memenuhi sifat AAS adalah kongruen.', true, 'AAS ialah sifat kekongruenan segi tiga.'],
   ['Pembesaran dengan faktor skala −1 menghasilkan imej yang kongruen dengan objek.', true, '|k| = 1, maka saiz tidak berubah.'],
   ['Semua segi empat tepat dengan perimeter yang sama adalah kongruen.', false, 'Contoh: 2 × 4 dan 1 × 5 mempunyai perimeter sama tetapi bentuk berbeza.']
 ];
@@ -255,10 +255,10 @@ KG.bs = (r, list, k) => {
 KG.kongYa = (r, k) => {
   const L = r.p(kgHUR), t1 = L.slice(0, 3).join(''), t2 = L.slice(3).join('');
   const a = r.i(35, 75), b = r.i(40, 80), s = r.i(4, 15), mode = k == null ? r.i(0, 2) : k % 3;
-  if (mode === 0) return GEN_LQ('kongYa', { t1, t2, i1: `∠${L[0]} = ${a}°, ∠${L[1]} = ${b}°, ${L[1]}${L[2]} = ${s} cm`, i2: `∠${L[3]} = ${a}°, ∠${L[4]} = ${b}°, ${L[4]}${L[5]} = ${s} cm`, ans: 'Ya, kongruen (AAS)', work: ['Dua pasang sudut sepadan sama.', `Sisi ${L[1]}${L[2]} = ${L[4]}${L[5]} bukan di antara dua sudut itu.`, 'Syarat AAS dipenuhi.'] });
+  if (mode === 0) return GEN_LQ('kongYa', { t1, t2, i1: `∠${L[0]} = ${a}°, ∠${L[1]} = ${b}°, ${L[1]}${L[2]} = ${s} cm`, i2: `∠${L[3]} = ${a}°, ∠${L[4]} = ${b}°, ${L[4]}${L[5]} = ${s} cm`, ans: 'Ya, kongruen (AAS)', work: ['Dua pasang sudut sepadan sama.', `Sisi ${L[1]}${L[2]} = ${L[4]}${L[5]} bukan di antara dua sudut itu.`, 'Sifat AAS dipenuhi.'] });
   if (mode === 1) return GEN_LQ('kongYa', { t1, t2, i1: `∠${L[0]} = ${a}°, ∠${L[1]} = ${b}°, ∠${L[2]} = ${180 - a - b}°`, i2: `∠${L[3]} = ${a}°, ∠${L[4]} = ${b}°, ∠${L[5]} = ${180 - a - b}°`, ans: 'Tidak pasti kongruen (AAA)', work: ['Hanya sudut diketahui (AAA).', 'Segi tiga itu serupa, tetapi saiznya mungkin berbeza.', 'Maka tidak pasti kongruen.'] });
   const p = r.i(5, 12), q = p + r.i(2, 6);
-  return GEN_LQ('kongYa', { t1, t2, i1: `${L[0]}${L[1]} = ${p} cm, ${L[1]}${L[2]} = ${q} cm, ∠${L[1]} = ${a}°`, i2: `${L[3]}${L[4]} = ${p} cm, ${L[4]}${L[5]} = ${q} cm, ∠${L[4]} = ${a}°`, ans: 'Ya, kongruen (SAS)', work: [`∠${L[1]} terletak di antara sisi ${L[0]}${L[1]} dan ${L[1]}${L[2]}.`, 'Dua sisi dan sudut di antaranya sama.', 'Syarat SAS dipenuhi.'] });
+  return GEN_LQ('kongYa', { t1, t2, i1: `${L[0]}${L[1]} = ${p} cm, ${L[1]}${L[2]} = ${q} cm, ∠${L[1]} = ${a}°`, i2: `${L[3]}${L[4]} = ${p} cm, ${L[4]}${L[5]} = ${q} cm, ∠${L[4]} = ${a}°`, ans: 'Ya, kongruen (SAS)', work: [`∠${L[1]} terletak di antara sisi ${L[0]}${L[1]} dan ${L[1]}${L[2]}.`, 'Dua sisi dan sudut di antaranya sama.', 'Sifat SAS dipenuhi.'] });
 };
 /* ---------- 5.2 ---------- */
 const KGK = [[2, 1], [3, 1], [-1, 1], [-2, 1], [1, 2], [-1, 2], [3, 2], [-3, 1]];
@@ -266,9 +266,8 @@ KG.pbImej = (r, pusatLain) => {
   const [kn, kd] = r.p(KGK), cx = pusatLain ? r.n(-3, 3) : 0, cy = pusatLain ? r.n(-3, 3) : 0;
   let dx, dy; do { dx = r.i(-3, 3) * kd; dy = r.i(-3, 3) * kd; } while (!dx && !dy);
   const x = cx + dx, y = cy + dy, X = cx + dx * kn / kd, Y = cy + dy * kn / kd, k = kgFr(kn, kd), Lt = r.p(['A', 'B', 'P', 'Q', 'M']);
-  const cn = pusatLain ? `${r.p(['C', 'E', 'O′'])}${kgP(cx, cy)}` : 'asalan O(0, 0)';
-  const ok = Math.abs(X) <= 9 && Math.abs(Y) <= 9;
-  return GEN_LQ('pbImej', { L: Lt, x, y, cn, k, ans: `${Lt}′${kgP(X, Y)}`, work: [`Vektor dari pusat: (${kgN(dx)}, ${kgN(dy)})`, `Darab dengan k = ${k}: (${kgN(dx * kn / kd)}, ${kgN(dy * kn / kd)})`, `Tambah pada pusat ${kgP(cx, cy)}: ${Lt}′${kgP(X, Y)}`] }, ok && Math.abs(x) <= 6 && Math.abs(y) <= 6 ? { fig: kgFig([], [[cx, cy, 'am', 'pusat'], [x, y, 'tr', Lt]], 7) } : {});
+  const cn = pusatLain ? `${r.p(['C', 'E', 'D'])}${kgP(cx, cy)}` : 'asalan O(0, 0)';
+  return GEN_LQ('pbImej', { L: Lt, x, y, cn, k, ans: `${Lt}′${kgP(X, Y)}`, work: [`Dari pusat ke titik ${Lt}: ${vec(dx, dy)}`, `Darab dengan k = ${k}: ${vec(dx * kn / kd, dy * kn / kd)}`, `Tambah pada pusat ${kgP(cx, cy)}: ${Lt}′${kgP(X, Y)}`] }, { fig: kgFig([], [[cx, cy, 'am', 'pusat'], [x, y, 'tr', Lt]], Math.abs(x) <= 6 && Math.abs(y) <= 6 ? 7 : 10) });
 };
 KG.pbLuas = r => {
   const [kn, kd] = r.p([[2, 1], [3, 1], [-2, 1], [-3, 1], [4, 1], [1, 2], [3, 2], [-1, 2], [5, 2]]);
@@ -288,7 +287,7 @@ KG.pbKLuas = r => {
   return GEN_LQ('pbKLuas', { ao, ai, s, ans: `k = −${kk}; sisi imej = ${s * kk} cm`, work: [`k² = ${ai} ÷ ${ao} = ${kk * kk}`, `|k| = ${kk}; imej di sebelah bertentangan, maka k = −${kk}`, `Panjang sisi imej = |k| × ${s} = ${s * kk} cm`] });
 };
 /* ---------- 5.3 ---------- */
-const kgTv = (a, b) => `(${kgN(a)}, ${kgN(b)})`;
+const kgTv = (a, b) => vec(a, b);
 const KGPT = { // pantulan
   x: [p => [p[0], -p[1]], 'pantulan pada paksi-x'], y: [p => [-p[0], p[1]], 'pantulan pada paksi-y'],
   yx: [p => [p[1], p[0]], 'pantulan pada garis y = x'],
@@ -308,7 +307,7 @@ KG.gbAB = (r, k) => {
 };
 KG.gbTT = r => {
   const a = r.n(-6, 6), b = r.n(-6, 6), c = r.n(-6, 6), d = r.n(-6, 6);
-  return GEN_LQ('gbTT', { t1: kgTv(a, b), t2: kgTv(c, d), ans: `translasi ${kgTv(a + c, b + d)}`, work: ['Tambah komponen translasi.', `(${kgN(a)} + ${par(c)}, ${kgN(b)} + ${par(d)})`, `= ${kgTv(a + c, b + d)}`] });
+  return GEN_LQ('gbTT', { t1: kgTv(a, b), t2: kgTv(c, d), ans: `translasi ${kgTv(a + c, b + d)}`, work: ['Tambah komponen translasi.', vec(`${kgN(a)} + ${par(c)}`, `${kgN(b)} + ${par(d)}`), `= ${kgTv(a + c, b + d)}`] });
 };
 KG.gbDua = r => {
   const { A, B, def } = kgPair(r), x = r.n(-4, 4), y = r.n(-4, 4);
@@ -335,7 +334,7 @@ KG.tsSudut = (r, k) => {
 };
 KG.tsBoleh = (r, k) => {
   const ns = [3, 4, 5, 6, 8, 10, 12, 9], n = k == null ? r.p(ns) : ns[k % ns.length], s = kgSud(n), q = 360 / s, ya = Number.isInteger(q);
-  return GEN_LQ('tsBoleh', { nm: KGPOLI[n], ans: ya ? `Ya, ${q} keping bertemu pada satu bucu` : 'Tidak boleh', work: [`Sudut pedalaman = ${kgN(s)}°`, `360° ÷ ${kgN(s)}° = ${kgN(q)}`, ya ? 'Nombor bulat, maka boleh menteselasi.' : 'Bukan nombor bulat, maka tidak boleh menteselasi sendirian.'] });
+  return GEN_LQ('tsBoleh', { nm: KGPOLI[n], ans: ya ? `Ya, ${q} keping bertemu pada satu bucu` : 'Tidak boleh', work: [`Sudut pedalaman = ${kgN(s)}°`, `360° ÷ ${kgN(s)}° = ${kgN(q)}`, ya ? 'Nombor bulat, maka boleh membentuk teselasi.' : 'Bukan nombor bulat, maka tidak boleh membentuk teselasi tanpa bentuk lain.'] });
 };
 const KGKOMBI = [ // [poligon diketahui], baki
   [[4, 8], 8], [[3, 3, 3, 3], 6], [[3, 12], 12], [[3, 3, 4], 12], [[3, 4, 4], 6], [[6, 6], 6], [[3, 3, 6], 6], [[4, 6], 12], [[3, 3, 3, 4], 4], [[4, 4, 4], 4]
@@ -346,7 +345,7 @@ KG.tsBaki = (r, k) => {
   if (Math.abs(rem - kgSud(b)) > 1e-9) throw new Error('kombi');
   return GEN_LQ('tsBaki', { desc: kgDesc(ns), ans: `${kgN(rem)}°, ${KGPOLI[b]}`, work: [`Jumlah sudut diketahui = ${ns.map(n => kgN(kgSud(n)) + '°').join(' + ')} = ${kgN(sum)}°`, `Baki = 360° − ${kgN(sum)}° = ${kgN(rem)}°`, `Poligon sekata bersudut ${kgN(rem)}° ialah ${KGPOLI[b]}.`] });
 };
-const KGSEMAK = [[3, 3, 4, 4, 3], [5, 5, 10], [4, 8, 8], [5, 5, 5], [3, 12, 12], [6, 6, 6], [4, 6, 12], [8, 8, 5], [3, 3, 3, 3, 3, 3], [5, 6, 6]];
+const KGSEMAK = [[3, 3, 4, 4, 3], [3, 3, 6, 6], [4, 8, 8], [5, 5, 5], [3, 12, 12], [6, 6, 6], [4, 6, 12], [8, 8, 5], [3, 3, 3, 3, 3, 3], [5, 6, 6]];
 KG.tsSemak = (r, k) => {
   const ns = KGSEMAK[k == null ? r.i(0, KGSEMAK.length - 1) : k % KGSEMAK.length], sum = ns.reduce((s, n) => s + kgSud(n), 0), ok = Math.abs(sum - 360) < 1e-9;
   return GEN_LQ('tsSemak', { desc: kgDesc(ns), ans: ok ? 'Ya, jumlah sudut = 360°' : `Tidak, jumlah sudut = ${kgN(sum)}°`, work: [ns.map(n => kgN(kgSud(n)) + '°').join(' + ') + ` = ${kgN(sum)}°`, ok ? 'Tepat 360°, maka boleh.' : (sum < 360 ? 'Kurang daripada 360°: ada ruang kosong.' : 'Lebih daripada 360°: bertindih.')] });
@@ -387,7 +386,7 @@ const CQGEN = {
   kongruen: [
     () => { const ty = pick(['SSS', 'SAS', 'ASA', 'AAS']); const d = KG.syarat(kgRG, ['SSS', 'SAS', 'ASA', 'AAS'].indexOf(ty)); return kgMcq(d.q, d.fig, kgOpts(ty, ['SSS', 'SAS', 'ASA', 'AAS', 'SSA', 'AAA'])); },
     () => { const s = pick(KGBS1); return kgMcq(`Benar atau palsu: ${s[0]}`, kgNoFig('≅ ?'), kgOpts(s[1] ? 'Benar' : 'Palsu', [s[1] ? 'Palsu' : 'Benar', 'Tidak pasti', 'Bergantung pada saiz'])); },
-    () => { let x, y; do { x = ri(30, 90); y = ri(30, 90); } while (x + y >= 160); const z = 180 - x - y; return kgMcq(`ΔABC ≅ ΔPQR, ∠A = ${x}°, ∠B = ${y}°. Cari ∠R.`, kgNoFig('ΔABC ≅ ΔPQR'), kgOpts(`${z}°`, [`${x}°`, `${y}°`, `${180 - x}°`, `${z + 10}°`])); }
+    () => { let x, y; do { x = ri(30, 90); y = ri(30, 90); } while (x + y >= 160); const z = 180 - x - y; return kgMcq(`ΔABC ≅ ΔPQR, ∠A = ${x}°, ∠B = ${y}°. Cari ∠R.`, kgNoFig('ΔABC ≅ ΔPQR'), kgOpts(`${z}°`, [`${x}°`, `${y}°`, `${180 - x}°`, `${z + 10}°`, `${z + 20}°`])); }
   ],
   pembesaran: [
     () => { const k = pick([2, 3, -2, -3, 4]), a = ri(2, 10); return kgMcq(`Luas objek ${a} cm², faktor skala ${fmt(k)}. Luas imej?`, kgNoFig(`k = ${fmt(k)}`), kgOpts(`${a * k * k} cm²`, [`${a * Math.abs(k)} cm²`, `${a * k * k * 2} cm²`, `${a + k * k} cm²`, `${a * (k * k + 1)} cm²`])); },
@@ -395,13 +394,13 @@ const CQGEN = {
     () => { const kk = pick([2, 3, 4]), ao = ri(2, 8); return kgMcq(`Luas objek ${ao} cm², luas imej ${ao * kk * kk} cm². Imej sebelah bertentangan pusat. Nilai k?`, kgNoFig('k = ?'), kgOpts(`−${kk}`, [`${kk}`, `−${kk * kk}`, `${kk * kk}`, `−1/${kk}`])); }
   ],
   gabungan: [
-    () => { const a = nz(-5, 5), b = nz(-5, 5), c = nz(-5, 5), d = nz(-5, 5); return kgMcq(`Translasi ${kgTv(a, b)} diikuti ${kgTv(c, d)} setara dengan?`, kgNoFig('T + U'), kgOpts(kgTv(a + c, b + d), [kgTv(a - c, b - d), kgTv(a * c, b * d), kgTv(a + d, b + c), kgTv(c - a, d - b)])); },
+    () => { const a = nz(-5, 5), b = nz(-5, 5), c = nz(-5, 5), d = nz(-5, 5); return kgMcq(`Translasi ${kgTv(a, b)} diikuti ${kgTv(c, d)} setara dengan?`, kgNoFig('T + U'), kgOpts(kgTv(a + c, b + d), [kgTv(a - c, b - d), kgTv(a * c, b * d), kgTv(a + d, b + c), kgTv(c - a, d - b)], j => kgTv(a + c + j, b + d - j))); },
     () => { const d = KG.gbAB(kgRG), x = d.ans; return kgMcq(d.q, '', kgOpts(x, [], k => { const m = x.match(/\(([^,]+), ([^)]+)\)/); const u = +m[1].replace('−', '-'), v = +m[2].replace('−', '-'); return kgP(u + [1, -1, 0, 2, -2][k % 5], v + [0, 1, -1, 2, 1][k % 5]); })); },
     () => { const s = pick([['Dalam gabungan AB, transformasi yang dilakukan dahulu ialah', 'B'], ['Dalam gabungan BA, transformasi yang dilakukan dahulu ialah', 'A']]); return kgMcq(s[0] + '?', kgNoFig('AB'), kgOpts(s[1], [s[1] === 'A' ? 'B' : 'A', 'Kedua-dua serentak', 'Tidak penting'])); }
   ],
   teselasi: [
     () => { const n = pick([3, 4, 5, 6, 8, 10, 12]); return kgMcq(`Sudut pedalaman ${KGPOLI[n]}?`, kgNoFig(`n = ${n}`), kgOpts(`${kgN(kgSud(n))}°`, [3, 4, 5, 6, 8, 10, 12].filter(m => m !== n).map(m => `${kgN(kgSud(m))}°`))); },
-    () => kgMcq('Poligon sekata manakah boleh menteselasi sendirian?', kgNoFig('360°'), kgOpts(pick(['heksagon sekata', 'segi empat sama', 'segi tiga sama sisi']), ['pentagon sekata', 'oktagon sekata', 'dekagon sekata', 'nonagon sekata'])),
+    () => kgMcq('Poligon sekata manakah boleh membentuk teselasi tanpa bentuk lain?', kgNoFig('360°'), kgOpts(pick(['heksagon sekata', 'segi empat sama', 'segi tiga sama sisi']), ['pentagon sekata', 'oktagon sekata', 'dekagon sekata', 'nonagon sekata'])),
     () => { const i = ri(0, KGKOMBI.length - 1), d = KG.tsBaki(kgRG, i), b = KGKOMBI[i][1]; return kgMcq(`${vcap(kgDesc(KGKOMBI[i][0]))} bertemu pada satu bucu, serta satu poligon sekata lain. Poligon itu?`, kgNoFig('Σ = 360°'), kgOpts(KGPOLI[b], Object.values(KGPOLI))); }
   ]
 };

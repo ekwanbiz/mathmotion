@@ -152,13 +152,12 @@ function tfPlot(o) {
   const W = 340, H = 240, L = 36, R = W - 16, T = 14, B = H - 26;
   const x1 = o.x1 || 360, xs = o.xs || 90, y0 = o.y0, y1 = o.y1;
   const X = x => +(L + x * (R - L) / (x1 + 15)).toFixed(1), Y = y => +(B - (y - y0) * (B - T) / (y1 - y0)).toFixed(1);
-  const tx = (x, y, t, an) => `<text x="${x}" y="${y}" style="fill:var(--mu)" font-size="11.5" font-weight="700" text-anchor="${an || 'middle'}" dominant-baseline="central">${t}</text>`;
+  const tx = (x, y, t, an) => `<text x="${x}" y="${y}" style="fill:var(--mu);stroke:var(--diag)" font-size="11.5" font-weight="700" paint-order="stroke" stroke-width="4" text-anchor="${an || 'middle'}" dominant-baseline="central">${t}</text>`;
   let s = '';
   for (let x = xs; x <= x1; x += xs) s += `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${B}" style="stroke:var(--grid)" stroke-width="1.2"/>`;
   (o.yt || []).forEach(y => { s += `<line x1="${L}" y1="${Y(y)}" x2="${R}" y2="${Y(y)}" style="stroke:var(--grid)" stroke-width="1.2"/>`; if (y) s += tx(L - 5, Y(y), fmt(y), 'end'); });
   const ay = Y(Math.max(y0, Math.min(y1, 0)));
   s += `<line x1="${L}" y1="${ay}" x2="${R}" y2="${ay}" style="stroke:var(--mu)" stroke-width="2"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" style="stroke:var(--mu)" stroke-width="2"/>`;
-  for (let x = xs; x <= x1; x += xs) s += tx(X(x), ay + 12, x + '°');
   s += tx(L - 5, ay + 10, '0', 'end') + tx(R - 2, ay - 10, 'x', 'end') + tx(L + 9, T + 4, 'y', 'start');
   (o.fns || []).forEach(fn => {
     let d = '', pen = false;
@@ -169,6 +168,7 @@ function tfPlot(o) {
     }
     s += `<path d="${d}" fill="none" style="stroke:var(--${fn.c || 'tr'})" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   });
+  for (let x = xs; x <= x1; x += xs) s += tx(X(x), ay + 12, x + '°'); // selepas lengkung supaya label sudut jelas
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Graf fungsi trigonometri')}" font-family="Inter, sans-serif">${s}</svg>`;
 }
 const tfGraf = (a, f, b, c, lab) => {
@@ -189,31 +189,31 @@ const QV = {
   ],
   tanda: [
     ({ f, t }) => ({ q: `Tanpa kalkulator, tentukan sama ada ${f} ${t}° bernilai positif atau negatif.` }),
-    ({ f, t }) => ({ q: `Nyatakan tanda bagi ${f} ${t}°. Beri sebab.` }),
+    ({ f, t }) => ({ q: `Nyatakan tanda bagi ${f} ${t}°. Berikan sebab.` }),
     ({ f, t }) => ({ q: `Adakah nilai ${f} ${t}° positif atau negatif?` }),
     ({ f, t, ans, pos }) => { const N = vnama(); return Object.assign({ q: `${N} berkata ${f} ${t}° bernilai ${pos ? 'negatif' : 'positif'}. Adakah ${N} betul?` }, salah(N, ans, 'Ingat: Semua – Sin – Tan – Kos (Sukuan I hingga IV).')); }
   ],
   rujukan: [
-    ({ t }) => ({ q: `Cari sudut rujukan bagi ${t}°.` }),
-    ({ t }) => ({ q: `Nyatakan sudut rujukan α bagi sudut θ = ${t}°.` }),
+    ({ t }) => ({ q: `Cari sudut rujukan sepadan bagi ${t}°.` }),
+    ({ t }) => ({ q: `Nyatakan sudut rujukan sepadan, α, bagi sudut θ = ${t}°.` }),
     ({ t }) => ({ q: `Sudut ${t}° dilukis pada bulatan unit. Berapakah sudut tirus di antara sisi OP dengan paksi-x?` }),
-    ({ t, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata sudut rujukan bagi ${t}° ialah ${tfRef(t) === 45 ? t : 90 - tfRef(t)}°. Adakah ${N} betul?` }, salah(N, ans, 'Sudut rujukan diukur dari paksi-x, bukan paksi-y.')); }
+    ({ t, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata sudut rujukan sepadan bagi ${t}° ialah ${tfRef(t) === 45 ? t : 90 - tfRef(t)}°. Adakah ${N} betul?` }, salah(N, ans, 'Sudut rujukan sepadan diukur dari paksi-x, bukan paksi-y.')); }
   ],
   nilaiK: [
     ({ f, t }) => ({ q: `Tanpa menggunakan kalkulator, cari nilai tepat ${f} ${t}°.` }),
     ({ f, t }) => ({ q: `Nyatakan nilai tepat bagi ${f} ${t}°.` }),
-    ({ f, t }) => ({ q: `Dengan menggunakan sudut rujukan, tentukan nilai tepat ${f} ${t}°.` })
+    ({ f, t }) => ({ q: `Dengan menggunakan sudut rujukan sepadan, tentukan nilai tepat ${f} ${t}°.` })
   ],
   nilai4: [
     ({ f, t }) => ({ q: `Cari nilai ${f} ${t}° betul kepada 4 tempat perpuluhan.` }),
-    ({ f, t }) => ({ q: `Dengan menggunakan sudut rujukan dan kalkulator, hitung ${f} ${t}° (4 tempat perpuluhan).` }),
-    ({ f, t }) => ({ q: `Nilaikan ${f} ${t}°. Beri jawapan betul kepada 4 tempat perpuluhan.` })
+    ({ f, t }) => ({ q: `Dengan menggunakan sudut rujukan sepadan dan kalkulator, hitung ${f} ${t}° (4 tempat perpuluhan).` }),
+    ({ f, t }) => ({ q: `Nilaikan ${f} ${t}°. Berikan jawapan betul kepada 4 tempat perpuluhan.` })
   ],
   cariTheta: [
     ({ f, v }) => ({ q: `Diberi ${f} θ = ${v} dan 0° ≤ θ ≤ 360°. Cari nilai-nilai θ.` }),
     ({ f, v }) => ({ q: `Selesaikan ${f} θ = ${v} bagi 0° ≤ θ ≤ 360°.` }),
     ({ f, v }) => ({ q: `Cari semua sudut θ dengan keadaan 0° ≤ θ ≤ 360° yang memuaskan ${f} θ = ${v}.` }),
-    ({ f, v, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menyelesaikan ${f} θ = ${v} (0° ≤ θ ≤ 360°) dan hanya memperoleh satu jawapan. Adakah jawapan ${N} lengkap?` }, salah(N, ans, 'Bagi 0° ≤ θ ≤ 360°, cari dalam kedua-dua sukuan yang mempunyai tanda yang sama.')); }
+    ({ f, v, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menyelesaikan ${f} θ = ${v} (0° ≤ θ ≤ 360°) dan hanya memperoleh satu jawapan. Adakah jawapan ${N} lengkap?` }, salah(N, ans, 'Bagi 0° ≤ θ ≤ 360°, cari dalam kedua-dua sukuan yang mempunyai tanda yang sama.'), { ans: `Tidak lengkap. Jawapan yang betul: ${ans}` }); }
   ],
   k61: [
     ({ g, v, syarat }) => ({ q: `Diberi ${g} θ = ${v} dengan ${syarat}. Tanpa kalkulator, cari nilai dua nisbah trigonometri yang lain bagi θ.` }),
@@ -222,36 +222,36 @@ const QV = {
   ],
   /* ---------- 6.2 ---------- */
   ampKala: [
-    ({ e }) => ({ q: `Nyatakan amplitud dan kala bagi graf ${e}.` }),
-    ({ e }) => ({ q: `Bagi fungsi ${e}, tentukan amplitud dan kala graf itu.` }),
-    ({ e }) => ({ q: `Graf ${e} dilukis. Berapakah amplitud dan kalanya?` }),
-    ({ e, ans, kala }) => { const N = vnama(); return Object.assign({ q: `${N} berkata kala bagi graf ${e} ialah ${kala * 4}°. Adakah ${N} betul?` }, salah(N, ans, 'Kala = 360° dibahagi dengan b, bukan didarab.')); }
+    ({ e }) => ({ q: `Nyatakan amplitud dan tempoh bagi graf ${e}.` }),
+    ({ e }) => ({ q: `Bagi fungsi ${e}, tentukan amplitud dan tempoh graf itu.` }),
+    ({ e }) => ({ q: `Graf ${e} dilukis. Berapakah amplitud dan tempohnya?` }),
+    ({ e, ans, b }) => { const N = vnama(); return Object.assign({ q: `${N} berkata tempoh bagi graf ${e} ialah ${b === 1 ? 180 : 360 * b}°. Adakah ${N} betul?` }, salah(N, ans, 'Tempoh = 360° dibahagi dengan b, bukan didarab.')); }
   ],
   maksMin: [
     ({ e }) => ({ q: `Cari nilai maksimum dan nilai minimum bagi ${e}.` }),
     ({ e }) => ({ q: `Tentukan nilai maksimum dan minimum fungsi ${e}.` }),
     ({ e }) => ({ q: `Graf ${e} dilakar. Nyatakan nilai maksimum dan minimumnya.` }),
-    ({ e, ans, A }) => { const N = vnama(); return Object.assign({ q: `${N} berkata nilai maksimum bagi ${e} ialah ${A}. Adakah ${N} betul?` }, salah(N, ans, 'Maksimum = |a| + c; jangan lupa anjakan c.')); }
+    ({ e, ans, A, c }) => { const N = vnama(); return Object.assign({ q: `${N} berkata nilai maksimum bagi ${e} ialah ${c ? A : 2 * A}. Adakah ${N} betul?` }, salah(N, ans, c ? 'Maksimum = a + c; jangan lupa anjakan c.' : 'Maksimum = a + c, bukan 2a.')); }
   ],
   nilaiGraf: [
     ({ e, x }) => ({ q: `Diberi ${e}. Cari nilai y apabila x = ${x}°.` }),
     ({ e, x }) => ({ q: `Hitung nilai y bagi ${e} pada x = ${x}°.` }),
-    ({ e, x }) => ({ q: `Titik (${x}°, k) terletak pada graf ${e}. Cari nilai k.` })
+    ({ e, x, ans }) => ({ q: `Titik (${x}°, k) terletak pada graf ${e}. Cari nilai k.`, ans: ans.replace('y', 'k') })
   ],
   bacaGraf: [
-    ({ f }) => ({ q: `Rajah menunjukkan graf y = a ${f} bx + c bagi 0° ≤ x ≤ 360°, dengan a > 0. Cari nilai a, b dan c.` }),
-    ({ f }) => ({ q: `Berdasarkan graf y = a ${f} bx + c (a > 0) dalam rajah, tentukan persamaan graf itu.` }),
-    ({ f }) => ({ q: `Graf dalam rajah ialah graf y = a ${f} bx + c dengan a > 0. Nyatakan amplitud, kala dan persamaan graf.` })
+    ({ f }) => ({ q: `Gambar rajah menunjukkan graf y = a ${f} bx + c bagi 0° ≤ x ≤ 360°, dengan a > 0. Cari nilai a, b dan c.` }),
+    ({ f }) => ({ q: `Berdasarkan graf y = a ${f} bx + c (a > 0) dalam gambar rajah, tentukan persamaan graf itu.` }),
+    ({ f }) => ({ q: `Graf dalam gambar rajah ialah graf y = a ${f} bx + c dengan a > 0. Nyatakan amplitud, tempoh dan persamaan graf.` })
   ],
   persamaan: [
-    ({ f, M, m, K }) => ({ q: `Graf y = a ${f} bx + c (a > 0, b > 0) mempunyai nilai maksimum ${fmt(M)}, nilai minimum ${fmt(m)} dan kala ${K}°. Cari nilai a, b dan c.` }),
-    ({ f, M, m, K }) => ({ q: `Suatu graf fungsi ${f} berbentuk y = a ${f} bx + c (a > 0, b > 0) berkala ${K}° dengan julat nilai y dari ${fmt(m)} hingga ${fmt(M)}. Tulis persamaan graf itu.` }),
-    ({ f, M, m, K }) => ({ q: `Tulis persamaan y = a ${f} bx + c (a > 0, b > 0) yang mempunyai kala ${K}°, nilai maksimum ${fmt(M)} dan nilai minimum ${fmt(m)}.` })
+    ({ f, M, m, K }) => ({ q: `Graf y = a ${f} bx + c (a > 0, b > 0) mempunyai nilai maksimum ${fmt(M)}, nilai minimum ${fmt(m)} dan tempoh ${K}°. Cari nilai a, b dan c.` }),
+    ({ f, M, m, K }) => ({ q: `Suatu graf fungsi ${f} berbentuk y = a ${f} bx + c (a > 0, b > 0) dengan tempoh ${K}° mempunyai nilai minimum ${fmt(m)} dan nilai maksimum ${fmt(M)}. Tulis persamaan graf itu.` }),
+    ({ f, M, m, K }) => ({ q: `Tulis persamaan y = a ${f} bx + c (a > 0, b > 0) yang mempunyai tempoh ${K}°, nilai maksimum ${fmt(M)} dan nilai minimum ${fmt(m)}.` })
   ],
   k62: [
-    ({ obj, e, u }) => ({ q: `${obj} diberi oleh ${e}, dengan t dalam ${u}. Cari (i) ketinggian maksimum dan minimum, (ii) kala, (iii) ketinggian apabila t = 1.` }),
-    ({ obj, e, u }) => ({ q: `Model ${e} (t dalam ${u}) mewakili ${obj.toLowerCase()}. Tentukan ketinggian maksimum, minimum, kala dan nilai h ketika t = 1.` }),
-    ({ obj, e, u }) => ({ q: `${obj} berubah mengikut ${e} (t dalam ${u}). Hitung nilai maksimum dan minimum h, kala bagi fungsi itu, dan h apabila t = 1.` })
+    ({ obj, e, u }) => ({ q: `${obj} diberi oleh ${e}, dengan t dalam ${u}. Cari (i) ketinggian maksimum dan minimum, (ii) tempoh, (iii) ketinggian apabila t = 1.` }),
+    ({ obj, e, u }) => ({ q: `Model ${e} (t dalam ${u}) mewakili ${obj[0].toLowerCase() + obj.slice(1)}. Tentukan ketinggian maksimum, minimum, tempoh dan nilai h ketika t = 1.` }),
+    ({ obj, e, u }) => ({ q: `${obj} berubah mengikut ${e} (t dalam ${u}). Hitung nilai maksimum dan minimum h, tempoh bagi fungsi itu, dan h apabila t = 1.` })
   ]
 };
 
@@ -280,9 +280,9 @@ TF.nilaiK = (r, i) => {
 TF.nilai4 = (r, i) => {
   const f = i == null ? r.p(['sin', 'kos', 'tan']) : ['sin', 'kos', 'tan'][i % 3];
   let t; do { t = tfSudut(r, r.i(2, 4)); } while (t % 5 && r.f() < .5);
-  const a = tfRef(t), sg = tfSign(f, t), v = TFF[f](t);
-  const ans = `${f} ${t}° = ${tfN(v)}`;
-  return GEN_LQ('nilai4', { f, t, ans, work: [`${t}° dalam Sukuan ${TFROM[tfSuk(t)]}; ${tfRefW(t)}.`, `${f} ${t}° = ${sg > 0 ? '' : '−'}${f} ${a}°`, `= ${tfN(v)}`] });
+  const a = tfRef(t), sg = tfSign(f, t), v = TFF[f](t).toFixed(4).replace('-', '−');
+  const ans = `${f} ${t}° = ${v}`;
+  return GEN_LQ('nilai4', { f, t, ans, work: [`${t}° dalam Sukuan ${TFROM[tfSuk(t)]}; ${tfRefW(t)}.`, `${f} ${t}° = ${sg > 0 ? '' : '−'}${f} ${a}°`, `= ${v}`] });
 };
 TF.cariTheta = (r, i) => {
   const f = i == null ? r.p(['sin', 'kos', 'tan']) : ['sin', 'kos', 'tan'][i % 3];
@@ -292,7 +292,7 @@ TF.cariTheta = (r, i) => {
   for (let t = 0; t <= 360; t++) { const y = TFF[f](t), tgt = (neg ? -1 : 1) * TFF[f](a); if (Math.abs(y - tgt) < 1e-9) sol.push(t); }
   const qs = sol.map(tfSuk).map(q => TFROM[q]);
   const ans = `θ = ${sol[0]}° atau θ = ${sol[1]}°`;
-  return GEN_LQ('cariTheta', { f, v, ans, work: [`Sudut rujukan: ${f} α = ${base} → α = ${a}°.`, `${f} ${neg ? 'negatif' : 'positif'} dalam Sukuan ${qs[0]} dan ${qs[1]}.`, ans] }, { figAns: tfUC(sol[0], { label: 'Salah satu penyelesaian pada bulatan unit' }) });
+  return GEN_LQ('cariTheta', { f, v, ans, work: [`Sudut rujukan sepadan: ${f} α = ${base} → α = ${a}°.`, `${f} ${neg ? 'negatif' : 'positif'} dalam Sukuan ${qs[0]} dan ${qs[1]}.`, ans] }, { figAns: tfUC(sol[0], { label: 'Salah satu penyelesaian pada bulatan unit' }) });
 };
 const TFTRI = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
 TF.k61 = (r, i) => {
@@ -310,18 +310,18 @@ TF.k61 = (r, i) => {
 const TFB = [1, 2, 3, .5];
 const tfAbc = (r, i) => {
   const f = i == null ? r.p(['sin', 'kos']) : ['sin', 'kos'][i % 2];
-  const a = r.p([1, 2, 3, 4, 5, -2, -3]), b = i == null ? r.p(TFB) : TFB[Math.floor(i / 2) % 4], c = r.i(-3, 3);
+  const a = r.p([1, 2, 3, 4, 5, 2, 3]), b = i == null ? r.p(TFB) : TFB[Math.floor(i / 2) % 4], c = r.i(-3, 3);
   return { f, a, b, c, e: tfFx(a, f, b, c) };
 };
 TF.ampKala = (r, i) => {
   const { f, a, b, c, e } = tfAbc(r, i), kala = tfKala(f, b), A = Math.abs(a);
-  const ans = `Amplitud = ${A}, kala = ${kala}°`;
-  return GEN_LQ('ampKala', { e, kala, ans, work: [`a = ${fmt(a)}, b = ${b === .5 ? '½' : b}`, `Amplitud = |a| = ${A}`, `Kala = 360° ÷ ${b === .5 ? '½' : b} = ${kala}°`] }, { figAns: tfGraf(a, f, b, c) });
+  const ans = `Amplitud = ${A}, tempoh = ${kala}°`;
+  return GEN_LQ('ampKala', { e, b, ans, work: [`a = ${fmt(a)}, b = ${b === .5 ? '½' : b}`, `Amplitud = a = ${A}`, `Tempoh = 360° ÷ ${b === .5 ? '½' : b} = ${kala}°`] }, { figAns: tfGraf(a, f, b, c) });
 };
 TF.maksMin = (r, i) => {
   const { f, a, b, c, e } = tfAbc(r, i), A = Math.abs(a), M = A + c, m = -A + c;
   const ans = `Maksimum = ${fmt(M)}, minimum = ${fmt(m)}`;
-  return GEN_LQ('maksMin', { e, A, ans, work: [`Amplitud = |a| = ${A}, c = ${fmt(c)}`, `Maksimum = ${A} + (${fmt(c)}) = ${fmt(M)}`, `Minimum = −${A} + (${fmt(c)}) = ${fmt(m)}`] });
+  return GEN_LQ('maksMin', { e, A, c, ans, work: [`Amplitud = a = ${A}, c = ${fmt(c)}`, `Maksimum = ${A} + ${par(c)} = ${fmt(M)}`, `Minimum = −${A} + ${par(c)} = ${fmt(m)}`] });
 };
 TF.nilaiGraf = (r, i) => {
   const { f, a, b, c, e } = tfAbc(r, i);
@@ -335,19 +335,19 @@ TF.nilaiGraf = (r, i) => {
 TF.bacaGraf = (r, i) => {
   const f = i == null ? r.p(['sin', 'kos']) : ['sin', 'kos'][i % 2], a = r.i(1, 4), b = i == null ? r.p([1, 2]) : [1, 2][Math.floor(i / 2) % 2], c = r.i(-2, 2);
   const kala = 360 / b, e = tfFx(a, f, b, c);
-  return GEN_LQ('bacaGraf', { f, ans: `a = ${a}, b = ${b}, c = ${fmt(c)}; ${e}`, work: [`Maksimum ${fmt(a + c)}, minimum ${fmt(-a + c)} → a = (${fmt(a + c)} − (${fmt(-a + c)})) ÷ 2 = ${a}`, `c = (${fmt(a + c)} + (${fmt(-a + c)})) ÷ 2 = ${fmt(c)}`, `Satu kitaran lengkap dalam ${kala}° → b = 360° ÷ ${kala}° = ${b}`] }, { fig: tfGraf(a, f, b, c, 'Graf y = a ' + f + ' bx + c') });
+  return GEN_LQ('bacaGraf', { f, ans: `a = ${a}, b = ${b}, c = ${fmt(c)}; ${e}`, work: [`Maksimum ${fmt(a + c)}, minimum ${fmt(-a + c)} → a = (${fmt(a + c)} − ${par(-a + c)}) ÷ 2 = ${a}`, `c = (${fmt(a + c)} + ${par(-a + c)}) ÷ 2 = ${fmt(c)}`, `Satu kitaran lengkap dalam ${kala}° → b = 360° ÷ ${kala}° = ${b}`] }, { fig: tfGraf(a, f, b, c, 'Graf y = a ' + f + ' bx + c') });
 };
 TF.persamaan = (r, i) => {
   const f = i == null ? r.p(['sin', 'kos']) : ['sin', 'kos'][i % 2], a = r.i(1, 5), b = r.p([1, 2, 3, 4, .5]), c = r.i(-3, 4), K = 360 / b, M = a + c, m = c - a;
   const ans = `a = ${a}, b = ${b === .5 ? '½' : b}, c = ${fmt(c)}; ${tfFx(a, f, b, c)}`;
-  return GEN_LQ('persamaan', { f, M, m, K, ans, work: [`a = (${fmt(M)} − (${fmt(m)})) ÷ 2 = ${a}`, `c = (${fmt(M)} + (${fmt(m)})) ÷ 2 = ${fmt(c)}`, `b = 360° ÷ ${K}° = ${b === .5 ? '½' : b}`] });
+  return GEN_LQ('persamaan', { f, M, m, K, ans, work: [`a = (${fmt(M)} − ${par(m)}) ÷ 2 = ${a}`, `c = (${fmt(M)} + ${par(m)}) ÷ 2 = ${fmt(c)}`, `b = 360° ÷ ${K}° = ${b === .5 ? '½' : b}`] });
 };
-const TFK62 = [['Ketinggian air pasang, h meter, di sebuah jeti', 'jam'], ['Ketinggian sebuah kabin roda Ferris, h meter, dari tanah', 'minit'], ['Ketinggian hujung bilah kipas, h meter, dari lantai', 'saat'], ['Ketinggian sebuah buai, h meter, dari tanah', 'saat']];
+const TFK62 = [['Ketinggian air laut, h meter, di sebuah jeti', 'jam'], ['Ketinggian sebuah kabin roda Ferris, h meter, dari tanah', 'minit'], ['Ketinggian hujung bilah kincir angin, h meter, dari tanah', 'saat'], ['Ketinggian sebuah kapal ayun di taman tema, h meter, dari tanah', 'saat']];
 TF.k62 = (r, i) => {
-  const [obj, u] = TFK62[i == null ? r.i(0, 3) : i % 4], a = r.i(1, 6), c = a + r.i(2, 9), b = r.p([30, 45, 90]), f = 'sin';
+  const io = i == null ? r.i(0, 3) : i % 4, [obj, u] = TFK62[io], a = r.i(1, io ? 6 : 3), c = a + r.i(2, 9), b0 = r.p([30, 45, 90]), b = io ? b0 : 30; // air laut: tempoh 12 jam
   const e = `h = ${a === 1 ? '' : a + ' '}sin ${b}t + ${c}`, K = 360 / b, h1 = a * tfS(b) + c;
-  const ans = `(i) maksimum ${a + c} m, minimum ${c - a} m; (ii) kala ${tfN(K)} ${u}; (iii) h = ${tfN(h1, 2)} m`;
-  return GEN_LQ('k62', { obj, e, u, ans, work: [`Amplitud = ${a}, c = ${c}`, `Maksimum = ${a} + ${c} = ${a + c}; minimum = ${c} − ${a} = ${c - a}`, `Kala = 360° ÷ ${b}° = ${tfN(K)} ${u}`, `t = 1: h = ${a} sin ${b}° + ${c} = ${tfN(h1, 2)}`] });
+  const ans = `(i) maksimum ${a + c} m, minimum ${c - a} m; (ii) tempoh ${tfN(K)} ${u}; (iii) h = ${tfN(h1, 2)} m`;
+  return GEN_LQ('k62', { obj, e, u, ans, work: [`Amplitud = ${a}, c = ${c}`, `Maksimum = ${a} + ${c} = ${a + c}; minimum = ${c} − ${a} = ${c - a}`, `Tempoh = 360° ÷ ${b}° = ${tfN(K)} ${u}`, `t = 1: h = ${a === 1 ? '' : a + ' '}sin ${b}° + ${c} = ${tfN(h1, 2)}`] });
 };
 
 /* =================== GEN: Latihan Kelas =================== */
@@ -395,13 +395,13 @@ const CQGEN = {
     () => { const f = pick(['sin', 'kos']), t = tfKhas(tfRG); const A = tfN(TFF[f](t)); return tfMcq(`${f} ${t}° = ?`, tfCard(`${f} ${t}°`), tfOpts(A, [A[0] === '−' ? A.slice(1) : '−' + A, '0.5', '−0.5', '0.866', '−0.866', '0.7071', '−0.7071'], k => `${k}`)); }
   ],
   rujukan: [
-    () => { const t = tfSudut(tfRG, ri(2, 4)), a = tfRef(t); return tfMcq(`Sudut rujukan bagi ${t}° ialah`, tfCard(`θ = ${t}°`), tfOpts(`${a}°`, [`${90 - a}°`, `${180 - t > 0 ? 180 - t : t - 180}°`, `${360 - t}°`, `${t - 90}°`], tfDeg(a))); },
-    () => { const a = pick([20, 25, 35, 40, 50, 55, 65, 70]), q = ri(2, 4), t = [0, a, 180 - a, 180 + a, 360 - a][q]; return tfMcq(`Sudut θ dalam Sukuan ${TFROM[q]} mempunyai sudut rujukan ${a}°. Nilai θ ialah`, tfCard(`α = ${a}°`, `Sukuan ${TFROM[q]}`), tfOpts(`${t}°`, [`${180 - a}°`, `${180 + a}°`, `${360 - a}°`, `${90 + a}°`], tfDeg(t))); },
+    () => { const t = tfSudut(tfRG, ri(2, 4)), a = tfRef(t); return tfMcq(`Sudut rujukan sepadan bagi ${t}° ialah`, tfCard(`θ = ${t}°`), tfOpts(`${a}°`, [`${90 - a}°`, `${180 - t > 0 ? 180 - t : t - 180}°`, `${360 - t}°`, `${t - 90}°`], tfDeg(a))); },
+    () => { const a = pick([20, 25, 35, 40, 50, 55, 65, 70]), q = ri(2, 4), t = [0, a, 180 - a, 180 + a, 360 - a][q]; return tfMcq(`Sudut θ dalam Sukuan ${TFROM[q]} mempunyai sudut rujukan sepadan ${a}°. Nilai θ ialah`, tfCard(`α = ${a}°`, `Sukuan ${TFROM[q]}`), tfOpts(`${t}°`, [`${180 - a}°`, `${180 + a}°`, `${360 - a}°`, `${90 + a}°`], tfDeg(t))); },
     () => { const f = pick(['sin', 'kos', 'tan']), a = pick([30, 45, 60]), neg = Math.random() < .5; const tgt = (neg ? -1 : 1) * TFF[f](a), sol = []; for (let t = 0; t <= 360; t++) if (Math.abs(TFF[f](t) - tgt) < 1e-9) sol.push(t); const A = `${sol[0]}°, ${sol[1]}°`; const v = (neg ? '−' : '') + TFEX[f][a]; return tfMcq(`Selesaikan ${f} θ = ${v}, 0° ≤ θ ≤ 360°.`, tfCard(`${f} θ = ${v}`), tfOpts(A, [`${a}°, ${180 - a}°`, `${180 - a}°, ${180 + a}°`, `${180 + a}°, ${360 - a}°`, `${a}°, ${360 - a}°`, `${a}°, ${180 + a}°`], k => `${a + k}°, ${180 + a + k}°`)); }
   ],
   graf: [
-    () => { const f = pick(['sin', 'kos']), a = pick([1, 2, 3, 4, -2, -3]), b = pick([1, 2, 3]), c = ri(-2, 2), e = tfFx(a, f, b, c); const A = `${Math.abs(a)}`; return tfMcq(`Amplitud bagi graf ${e} ialah`, tfCard(e), tfOpts(A, [fmt(a), fmt(b), fmt(c), fmt(Math.abs(a) * 2), fmt(Math.abs(a) + c)], k => fmt(Math.abs(a) + k))); },
-    () => { const f = pick(['sin', 'kos', 'tan']), b = pick([1, 2, 3, 4, .5]), e = tfFx(1, f, b, 0), K = tfKala(f, b); return tfMcq(`Kala bagi graf ${e} ialah`, tfCard(e), tfOpts(`${K}°`, [`${360 * b}°`, `${180 * b}°`, `${360 / b === K ? 180 / b : 360 / b}°`, '360°', '180°'], k => `${K + 30 * k}°`)); },
+    () => { const f = pick(['sin', 'kos']), a = pick([1, 2, 3, 4, 2, 3]), b = pick([1, 2, 3]), c = ri(-2, 2), e = tfFx(a, f, b, c); const A = `${Math.abs(a)}`; return tfMcq(`Amplitud bagi graf ${e} ialah`, tfCard(e), tfOpts(A, [fmt(a), fmt(b), fmt(c), fmt(Math.abs(a) * 2), fmt(Math.abs(a) + c)], k => fmt(Math.abs(a) + k))); },
+    () => { const f = pick(['sin', 'kos', 'tan']), b = pick([1, 2, 3, 4, .5]), e = tfFx(1, f, b, 0), K = tfKala(f, b); return tfMcq(`Tempoh bagi graf ${e} ialah`, tfCard(e), tfOpts(`${K}°`, [`${360 * b}°`, `${180 * b}°`, `${360 / b === K ? 180 / b : 360 / b}°`, '360°', '180°'], k => `${K + 30 * k}°`)); },
     () => { const f = pick(['sin', 'kos']), a = ri(1, 3), b = pick([1, 2]), c = ri(-1, 2), e = tfFx(a, f, b, c); return tfMcq('Persamaan bagi graf yang ditunjukkan ialah', tfGraf(a, f, b, c), tfOpts(e, [tfFx(a, f === 'sin' ? 'kos' : 'sin', b, c), tfFx(a, f, b === 1 ? 2 : 1, c), tfFx(a, f, b, -c || c + 1), tfFx(a + 1, f, b, c)], k => tfFx(a + k + 1, f, b, c + 1))); }
   ]
 };

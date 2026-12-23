@@ -27,7 +27,7 @@ const MXRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n
 const MXRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
 const mxOrd = M => `${M.length} × ${M[0].length}`;
 const MXJ = [['Kedai A', 'Kedai B', 'Kedai C'], ['Kelas 5A', 'Kelas 5B', 'Kelas 5C'], ['Pasukan Merah', 'Pasukan Biru', 'Pasukan Hijau']];
-const MXK = [['epal', 'oren', 'pisang'], ['lelaki', 'perempuan', 'guru'], ['emas', 'perak', 'gangsa']];
+const MXK = [['epal', 'oren', 'pisang'], ['bas', 'kereta', 'basikal'], ['emas', 'perak', 'gangsa']];
 // matriks 2 × 2 dengan penentu bukan sifar (penentu kecil)
 function mxInv2(r, dets) { let A; do { A = [[r.n(-5, 6), r.i(-4, 5)], [r.i(-4, 5), r.n(-5, 6)]]; } while (!dets.includes(mxDet(A))); return A; }
 
@@ -106,8 +106,8 @@ const QV = {
   ],
   k211: [
     ({ L, R }) => ({ q: `Diberi ${mxH(L)} = ${mxH(R)}. (a) Nyatakan peringkat matriks itu. (b) Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>.` }),
-    ({ L, R }) => ({ q: `Matriks ${mxH(L)} dan ${mxH(R)} adalah sama. Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>, kemudian nyatakan unsur <i>a</i><sub>22</sub> matriks itu.` }),
-    ({ L, R }) => ({ q: `Jika ${mxH(L)} = ${mxH(R)}, hitung nilai <i>x</i>, <i>y</i> dan <i>z</i>. Tunjukkan langkah kerja.` })
+    ({ L, R, xyz }) => ({ q: `Matriks ${mxH(L)} dan ${mxH(R)} adalah sama. Cari nilai <i>x</i>, <i>y</i> dan <i>z</i>, kemudian nyatakan unsur <i>a</i><sub>22</sub> matriks itu.`, ans: `${xyz}; <i>a</i><sub>22</sub> = ${fmt(R[1][1])}` }),
+    ({ L, R, xyz }) => ({ q: `Jika ${mxH(L)} = ${mxH(R)}, hitung nilai <i>x</i>, <i>y</i> dan <i>z</i>. Tunjukkan langkah kerja.`, ans: xyz })
   ],
   /* ---------- 2.2.1 ---------- */
   tambah: [
@@ -144,7 +144,7 @@ const QV = {
   /* ---------- 2.2.3 ---------- */
   perAB: [
     ({ a, b }) => ({ q: `Matriks <i>A</i> berperingkat ${a} dan matriks <i>B</i> berperingkat ${b}. Adakah <i>AB</i> tertakrif? Jika ya, nyatakan peringkat <i>AB</i>.` }),
-    ({ a, b }) => ({ q: `Diberi peringkat <i>A</i> ialah ${a} dan peringkat <i>B</i> ialah ${b}. Tentukan sama ada hasil darab <i>AB</i> boleh dilakukan dan peringkatnya.` }),
+    ({ a, b }) => ({ q: `Diberi peringkat <i>A</i> ialah ${a} dan peringkat <i>B</i> ialah ${b}. Tentukan sama ada hasil darab <i>AB</i> boleh dilakukan. Jika boleh, nyatakan peringkatnya.` }),
     ({ a, b }) => ({ q: `Bolehkah matriks ${a} didarab dengan matriks ${b} (dalam tertib itu)? Nyatakan peringkat hasil darab jika boleh.` })
   ],
   darabV: [
@@ -174,7 +174,7 @@ const QV = {
   ],
   /* ---------- 2.2.5 ---------- */
   penentu: [
-    ({ A }) => ({ q: `Cari penentu bagi matriks ${mxH(A)}.` }),
+    ({ A, work }) => ({ q: `Cari penentu bagi matriks ${mxH(A)}.`, ans: `Penentu = ${fmt(mxDet(A))}`, work: work.slice(0, 2) }),
     ({ A }) => ({ q: `Hitung |<i>A</i>| jika <i>A</i> = ${mxH(A)}. Adakah <i>A</i> mempunyai songsang?` }),
     ({ A }) => ({ q: `Tentukan sama ada matriks ${mxH(A)} mempunyai matriks songsang. Beri sebab.` })
   ],
@@ -220,8 +220,8 @@ MX.unsur = r => {
   return o;
 };
 MX.wakil = r => {
-  const t = r.i(0, 2), m = r.i(2, 3), n = r.i(2, 3), rows = MXJ[t].slice(0, m), cols = MXK[t].slice(0, n), M = mxRand(r, m, n, 3, 48);
-  const what = ['bilangan buah yang dijual oleh beberapa kedai', 'bilangan murid dalam beberapa kelas', 'bilangan pingat yang dimenangi oleh beberapa pasukan'][t];
+  const t = r.i(0, 2), m = r.i(2, 3), n = r.i(2, 3), rows = MXJ[t].slice(0, m), cols = MXK[t].slice(0, n), M = mxRand(r, m, n, 3, t === 1 ? 14 : 48);
+  const what = ['bilangan buah yang dijual oleh beberapa kedai', 'bilangan murid beberapa kelas mengikut cara datang ke sekolah', 'bilangan pingat yang dimenangi oleh beberapa pasukan'][t];
   const fig = mxTab(rows, cols, M);
   return GEN_LQ('wakil', { what, ans: `<i>M</i> = ${mxH(M)}, peringkat ${m} × ${n}`, work: ['Setiap baris jadual menjadi satu baris matriks; setiap lajur jadual menjadi satu lajur matriks.', `Peringkat = ${m} baris × ${n} lajur = ${m} × ${n}`] }, { fig });
 };
@@ -242,7 +242,8 @@ MX.k211 = r => {
   const x = r.n(-5, 6), y = r.n(-5, 6), z = r.n(-5, 6), a = r.i(2, 4), b = r.i(2, 5), c = r.i(-8, 8);
   // [ax  c ; x + y  z − y] = [a*x  c ; x+y  z−y]
   const L = [[`${a}<i>x</i>`, c], [`<i>x</i> + <i>y</i>`, `${b}<i>z</i> − <i>y</i>`]], R = [[a * x, c], [x + y, b * z - y]];
-  return GEN_LQ('k211', { L, R, ans: `2 × 2; <i>x</i> = ${fmt(x)}, <i>y</i> = ${fmt(y)}, <i>z</i> = ${fmt(z)}`, work: ['Peringkat 2 × 2.', `${a}<i>x</i> = ${fmt(a * x)} → <i>x</i> = ${fmt(x)}`, `<i>x</i> + <i>y</i> = ${fmt(x + y)} → <i>y</i> = ${fmt(x + y)} − ${par(x)} = ${fmt(y)}`, `${b}<i>z</i> − <i>y</i> = ${fmt(b * z - y)} → ${b}<i>z</i> = ${fmt(b * z)} → <i>z</i> = ${fmt(z)}`, `<i>a</i><sub>22</sub> = ${fmt(b * z - y)}`] });
+  const xyz = `<i>x</i> = ${fmt(x)}, <i>y</i> = ${fmt(y)}, <i>z</i> = ${fmt(z)}`;
+  return GEN_LQ('k211', { L, R, xyz, ans: `2 × 2; ${xyz}`, work: ['Peringkat 2 × 2.', `${a}<i>x</i> = ${fmt(a * x)} → <i>x</i> = ${fmt(x)}`, `<i>x</i> + <i>y</i> = ${fmt(x + y)} → <i>y</i> = ${fmt(x + y)} − ${par(x)} = ${fmt(y)}`, `${b}<i>z</i> − <i>y</i> = ${fmt(b * z - y)} → ${b}<i>z</i> = ${fmt(b * z)} → <i>z</i> = ${fmt(z)}`, `<i>a</i><sub>22</sub> = ${fmt(b * z - y)}`] });
 };
 /* 2.2.1 */
 const mx2 = r => { const m = r.i(1, 3), n = r.i(m === 1 ? 2 : 1, 3); return [m, n]; };
@@ -293,9 +294,7 @@ MX.darab22 = r => {
   return GEN_LQ('darab22', { A, B, ans: mxH(R), work: R.map((row, i) => row.map((v, j) => `(${i + 1}, ${j + 1}): (${fmt(A[i][0])})(${fmt(B[0][j])}) + (${fmt(A[i][1])})(${fmt(B[1][j])}) = ${fmt(v)}`).join('; ')).concat([`= ${mxH(R)}`]) });
 };
 MX.kuasa = r => {
-  const A = mxRand(r, 2, 2, -4, 5), R = mxMul(A, A), wrong = mxSc(1, A.map(row => row.map(v => v * v)));
-  if (mxEq(R, wrong)) A[0][1] = A[0][1] + 1;
-  const R2 = mxMul(A, A), W2 = A.map(row => row.map(v => v * v));
+  let A, R2, W2; do { A = mxRand(r, 2, 2, -4, 5); R2 = mxMul(A, A); W2 = A.map(row => row.map(v => v * v)); } while (mxEq(R2, W2));
   return GEN_LQ('kuasa', { A, wrong: W2, ans: `<i>A</i>² = ${mxH(R2)}`, work: [`<i>A</i>² = ${mxH(A)}${mxH(A)}`].concat(R2.map((row, i) => row.map((v, j) => `(${fmt(A[i][0])})(${fmt(A[0][j])}) + (${fmt(A[i][1])})(${fmt(A[1][j])}) = ${fmt(v)}`).join('; '))).concat([`= ${mxH(R2)}`]) });
 };
 MX.identiti = r => {
@@ -306,7 +305,7 @@ MX.k223 = r => {
   const A = [[r.n(1, 4), r.n(-3, 4)], [r.n(-3, 4), r.n(1, 5)]], h = r.n(-4, 5), k = r.n(-4, 5), Bv = [[h], [k]], R = mxMul(A, Bv);
   if (mxDet(A) === 0) A[1][1]++;
   const R2 = mxMul(A, Bv);
-  return GEN_LQ('k223', { A, B: [['<i>h</i>'], ['<i>k</i>']], R: R2, ans: `<i>h</i> = ${fmt(h)}, <i>k</i> = ${fmt(k)}`, work: [`${fmt(A[0][0])}<i>h</i> ${A[0][1] < 0 ? '−' : '+'} ${Math.abs(A[0][1])}<i>k</i> = ${fmt(R2[0][0])} … (1)`, `${fmt(A[1][0])}<i>h</i> ${A[1][1] < 0 ? '−' : '+'} ${Math.abs(A[1][1])}<i>k</i> = ${fmt(R2[1][0])} … (2)`, `Selesaikan serentak: <i>h</i> = ${fmt(h)}, <i>k</i> = ${fmt(k)}`, `Semak: ${fmt(A[0][0])}(${fmt(h)}) + ${par(A[0][1])}(${fmt(k)}) = ${fmt(R2[0][0])} ✓`] });
+  return GEN_LQ('k223', { A, B: [['<i>h</i>'], ['<i>k</i>']], R: R2, ans: `<i>h</i> = ${fmt(h)}, <i>k</i> = ${fmt(k)}`, work: [`${mxEqn(A[0][0], A[0][1], R2[0][0], 'h', 'k')} … (1)`, `${mxEqn(A[1][0], A[1][1], R2[1][0], 'h', 'k')} … (2)`, `Selesaikan serentak: <i>h</i> = ${fmt(h)}, <i>k</i> = ${fmt(k)}`, `Semak: ${fmt(A[0][0])}(${fmt(h)}) + ${par(A[0][1])}(${fmt(k)}) = ${fmt(R2[0][0])} ✓`] });
 };
 /* 2.2.5 */
 MX.penentu = (r, i) => {
@@ -317,7 +316,7 @@ MX.penentu = (r, i) => {
 };
 MX.songsang = r => {
   const A = mxInv2(r, [1, -1, 2, -2, 3, 4, 5]), d = mxDet(A);
-  return GEN_LQ('songsang', { A, ans: mxInvH(A), work: [`Penentu = (${fmt(A[0][0])})(${fmt(A[1][1])}) − (${fmt(A[0][1])})(${fmt(A[1][0])}) = ${fmt(d)}`, `Tukar <i>a</i> ↔ <i>d</i>, tukar tanda <i>b</i> dan <i>c</i>: ${mxH(mxAdj(A))}`, `<i>A</i><sup>−1</sup> = ${mxK(d)}${mxH(mxAdj(A))}` + (mxInvH(A).startsWith('1/') || mxInvH(A).startsWith('−1/') ? '' : ` = ${mxInvH(A)}`)] });
+  return GEN_LQ('songsang', { A, ans: mxInvH(A), work: [`Penentu = (${fmt(A[0][0])})(${fmt(A[1][1])}) − (${fmt(A[0][1])})(${fmt(A[1][0])}) = ${fmt(d)}`, `Tukar <i>a</i> ↔ <i>d</i>, tukar tanda <i>b</i> dan <i>c</i>: ${mxH(mxAdj(A))}`, `<i>A</i><sup>−1</sup> = ${mxK(d)}${mxH(mxAdj(A))}` + (d === 1 || !mxAdj(A).flat().every(v => v % d === 0) ? '' : ` = ${mxInvH(A)}`)] });
 };
 MX.semakS = (r, i) => {
   const A = mxInv2(r, [1, -1]), ok = i == null ? r.f() < .5 : i % 2 === 0, J = mxSc(mxDet(A), mxAdj(A)).map(row => row.map(v => v + 0));
@@ -325,7 +324,7 @@ MX.semakS = (r, i) => {
   return GEN_LQ('semakS', { A, B, ans: isI ? `Ya, hasil darab = <i>I</i> ${mxH([[1, 0], [0, 1]])}` : `Bukan, hasil darab = ${mxH(P)} ≠ <i>I</i>`, work: [`${mxH(A)}${mxH(B, 'pu')} = ${mxH(P)}`, isI ? 'Hasil darab ialah matriks identiti, maka songsang.' : 'Hasil darab bukan matriks identiti, maka bukan songsang.'] });
 };
 const mxEqn = (p, q, k, u = 'x', v = 'y') => `${p === 1 ? '' : p === -1 ? '−' : fmt(p)}<i>${u}</i> ${q < 0 ? '−' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q)}<i>${v}</i> = ${fmt(k)}`;
-function mxSys(r, dets) { const A = mxInv2(r, dets), x = r.n(-5, 6), y = r.n(-5, 6), b = mxMul(A, [[x], [y]]); return { A, x, y, b, e1: mxEqn(A[0][0], A[0][1], b[0][0]), e2: mxEqn(A[1][0], A[1][1], b[1][0]) }; }
+function mxSys(r, dets) { let A; do A = mxInv2(r, dets); while (A.flat().includes(0)); const x = r.n(-5, 6), y = r.n(-5, 6), b = mxMul(A, [[x], [y]]); return { A, x, y, b, e1: mxEqn(A[0][0], A[0][1], b[0][0]), e2: mxEqn(A[1][0], A[1][1], b[1][0]) }; }
 MX.bentukMx = r => {
   const s = mxSys(r, [1, -1, 2, -2, 3, -3, 5, 7]);
   return GEN_LQ('bentukMx', { e1: s.e1, e2: s.e2, ans: `${mxH(s.A)}${mxH(mxXY, 'pk')} = ${mxH(s.b, 'am')}`, work: ['Pekali <i>x</i> dan <i>y</i> → matriks <i>A</i>; pemboleh ubah → <i>X</i>; pemalar → <i>B</i>.'] });
@@ -341,7 +340,7 @@ const MXSIT = [
 ];
 MX.masalah = (r, i) => {
   let A; do { A = [[r.i(1, 5), r.i(1, 5)], [r.i(1, 5), r.i(1, 5)]]; } while (![1, -1, 2, -2, 3, -3].includes(mxDet(A)));
-  const x = r.i(4, 15), y = r.i(2, 9), b = mxMul(A, [[x], [y]]), t = i == null ? r.i(0, 2) : i % 3, [sit, ans, what] = MXSIT[t](A[0][0], A[0][1], A[1][0], A[1][1], x, y), d = mxDet(A);
+  const t = i == null ? r.i(0, 2) : i % 3, x = r.i(4, 15), y0 = r.i(2, 9), y = t === 2 && y0 >= x ? x - 2 : y0, b = mxMul(A, [[x], [y]]), [sit, ans, what] = MXSIT[t](A[0][0], A[0][1], A[1][0], A[1][1], x, y), d = mxDet(A);
   return GEN_LQ('masalah', { sit: sit + ` Cari ${what}.`, ans, work: [`${mxEqn(A[0][0], A[0][1], b[0][0])}, ${mxEqn(A[1][0], A[1][1], b[1][0])}`, `${mxH(A)}${mxH(mxXY, 'pk')} = ${mxH(b, 'am')}; penentu = ${fmt(d)}`, `${mxH(mxXY, 'pk')} = ${mxK(d)}${mxH(mxAdj(A))}${mxH(b, 'am')} = ${mxH([[x], [y]])}`, ans] });
 };
 
@@ -378,7 +377,7 @@ const CQGEN = {
   asas: [
     () => { const [m, n] = mxDim(MXRG), A = mxRand(MXRG, m, n, -9, 9); return mxMcq('Apakah peringkat matriks ini?', mxCard([['', A]]), mxOpts(`${m} × ${n}`, [`${n} × ${m}`, `${m * n} × 1`, `${m} × ${m}`, `${n} × ${n}`], k => `${m + k} × ${n}`)); },
     () => { const A = mxRand(MXRG, 2, 3, -9, 9), i = ri(1, 2), j = ri(1, 3), v = A[i - 1][j - 1]; return mxMcq(`Bagi matriks <i>A</i>, apakah unsur <i>a</i><sub>${i}${j}</sub>?`, mxCard([['A =', A]]), mxOpts(fmt(v), A.flat().map(fmt).concat(j <= 2 && i <= 3 ? [] : []), k => fmt(v + k))); },
-    () => { const x = nz(-6, 7), p = ri(2, 4), a = ri(-6, 6); return mxMcq(`Diberi [${p}x ${a < 0 ? '−' : '+'} ${Math.abs(a)}  5] = [${fmt(p * x + a)}  5]. Nilai x ialah`, mxCard([['', [[`${p}x${a ? (a < 0 ? '−' : '+') + Math.abs(a) : ''}`, 5]]], ['=', [[p * x + a, 5]]]]), mxOpts(`x = ${fmt(x)}`, [`x = ${fmt(-x)}`, `x = ${fmt(p * x + a)}`, `x = ${fmt(x + 1)}`], k => `x = ${fmt(x + k + 1)}`)); }
+    () => { const x = nz(-6, 7), p = ri(2, 4), a = nz(-6, 6); return mxMcq(`Diberi [${p}x ${a < 0 ? '−' : '+'} ${Math.abs(a)}  5] = [${fmt(p * x + a)}  5]. Nilai x ialah`, mxCard([['', [[`${p}x${a ? (a < 0 ? '−' : '+') + Math.abs(a) : ''}`, 5]]], ['=', [[p * x + a, 5]]]]), mxOpts(`x = ${fmt(x)}`, [`x = ${fmt(-x)}`, `x = ${fmt(p * x + a)}`, `x = ${fmt(x + 1)}`], k => `x = ${fmt(x + k + 1)}`)); }
   ],
   tambah: [
     () => { const A = mxRand(MXRG, 1, 2, -6, 9), B = mxRand(MXRG, 1, 2, -6, 9), S = mxAdd(A, B); return mxMcq('Hitung A + B.', mxCard([['A =', A], ['B =', B]]), mxOpts(mxT(S), [mxT(mxAdd(A, B, -1)), mxT(mxAdd(B, A, -1)), mxT([[S[0][0] + 1, S[0][1]]])], k => mxT([[S[0][0], S[0][1] + k]]))); },

@@ -10,12 +10,12 @@ const pmRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
 const pmN = v => {
   let r = Math.round(v * 100) / 100; if (Object.is(r, -0)) r = 0;
   const [a, b] = String(Math.abs(r)).split('.');
-  const s = a.length > 4 ? a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : a;
+  const s = a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
   return (r < 0 ? '−' : '') + s + (b ? '.' + b : '');
 };
 const pmRM = v => 'RM' + pmN(v);
 const pmD = v => String(+v.toFixed(4));
-const PML = ['Kenal pasti dan definisikan masalah', 'Membuat andaian dan mengenal pasti pemboleh ubah', 'Mengaplikasikan matematik untuk menyelesaikan masalah', 'Menentusahkan dan menafsir penyelesaian dalam konteks masalah', 'Memurnikan (memperhalusi) model matematik', 'Melaporkan dapatan'];
+const PML = ['Mengenal pasti dan mendefinisikan masalah', 'Membuat andaian dan mengenal pasti pemboleh ubah', 'Mengaplikasi matematik untuk menyelesaikan masalah', 'Menentusahkan dan mentafsir penyelesaian dalam konteks masalah', 'Memurnikan model matematik', 'Melaporkan dapatan'];
 const PMLS = ['Kenal pasti masalah', 'Andaian & pemboleh ubah', 'Aplikasi matematik', 'Tentusahkan & tafsir', 'Murnikan model', 'Laporkan dapatan'];
 // aktiviti → langkah
 const PMACT = [
@@ -40,24 +40,24 @@ const PMVAR = [
 // konteks linear: caj asas + kadar
 const PMLIN = [
   { s: 'Sebuah kedai menyewakan basikal dengan caj asas RM{a} dan RM{b} bagi setiap jam.', x: 't', xu: 'jam', y: 'C', a: [3, 4, 5, 6], b: [2, 3, 4, 5], ask: 'masa sewa' },
-  { s: 'Tambang teksi ialah RM{a} bagi caj permulaan dan RM{b} bagi setiap kilometer.', x: 'd', xu: 'km', y: 'T', a: [3, 4, 5], b: [1, 2, 3], ask: 'jarak perjalanan' },
+  { s: 'Tambang teksi ialah RM{a} bagi caj permulaan dan RM{b} bagi setiap kilometer.', x: 'd', xu: 'km', y: 'T', a: [3, 4, 5], b: [2, 3, 4], ask: 'jarak perjalanan' },
   { s: 'Sebuah syarikat mencetak baju dengan caj reka bentuk RM{a} dan RM{b} bagi setiap helai baju.', x: 'n', xu: 'helai', y: 'K', a: [20, 30, 40, 50], b: [12, 15, 18, 20], ask: 'bilangan baju' },
   { s: 'Yuran gim ialah RM{a} untuk pendaftaran dan RM{b} bagi setiap bulan.', x: 'm', xu: 'bulan', y: 'Y', a: [30, 40, 50, 60], b: [25, 30, 35, 40], ask: 'bilangan bulan' },
-  { s: 'Kos menyewa dewan ialah RM{a} untuk deposit dan RM{b} bagi setiap jam.', x: 'h', xu: 'jam', y: 'D', a: [50, 80, 100], b: [40, 45, 60], ask: 'tempoh sewa' }
+  { s: 'Kos menyewa dewan ialah bayaran tetap RM{a} dan RM{b} bagi setiap jam.', x: 'h', xu: 'jam', y: 'D', a: [50, 80, 100], b: [40, 45, 60], ask: 'tempoh sewa' }
 ];
 const pmFill = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => o[k]);
 
 /* =================== QV: cara tanya =================== */
 const QV = {
   langkah: [
-    d => ({ q: `Dalam satu projek pemodelan matematik, ${d.act.toLowerCase()}. Nyatakan langkah proses pemodelan matematik yang terlibat.` }),
+    d => ({ q: `Dalam satu projek pemodelan matematik, ${d.act[0].toLowerCase() + d.act.slice(1)}. Nyatakan langkah proses pemodelan matematik yang terlibat.` }),
     d => ({ q: `“${d.act}.” Aktiviti ini ialah langkah yang mana dalam proses pemodelan matematik?` }),
     d => ({ q: `Kenal pasti langkah proses pemodelan matematik bagi aktiviti berikut: ${d.act}.` })
   ],
   urutan: [
-    d => ({ q: `Dalam proses pemodelan matematik, apakah langkah yang ${d.arah} langkah “${d.L}”?` }),
-    d => ({ q: `Nyatakan langkah proses pemodelan matematik yang ${d.arah} “${d.L}”.` }),
-    d => ({ q: `Seorang murid baru sahaja ${d.arah === 'selepas' ? 'selesai' : 'akan memulakan'} langkah “${d.L}”. Apakah langkah ${d.arah === 'selepas' ? 'seterusnya' : 'sebelumnya'}?` })
+    d => ({ q: `Dalam proses pemodelan matematik, apakah langkah ${d.arah} langkah “${d.L}”?` }),
+    d => ({ q: `Nyatakan langkah proses pemodelan matematik ${d.arah} langkah “${d.L}”.` }),
+    d => ({ q: `Seorang murid ${d.arah === 'selepas' ? 'baru sahaja menyelesaikan' : 'akan memulakan'} langkah “${d.L}”. Apakah langkah ${d.arah === 'selepas' ? 'seterusnya' : 'sebelumnya'}?` })
   ],
   pbu: [
     d => ({ q: `${d.sit} Kenal pasti pemboleh ubah ${d.jenis} dalam situasi ini.` }),
@@ -72,17 +72,17 @@ const QV = {
   tentusah: [
     d => ({ q: `Model ${d.model} digunakan untuk meramal ${d.ap}. Data sebenar menunjukkan ${d.ap} = ${d.obs} apabila ${d.cond}. Hitung nilai daripada model dan nyatakan sama ada model boleh diterima (beza ≤ ${d.tol}).` }),
     d => ({ q: `Tentusahkan model ${d.model}: apabila ${d.cond}, nilai sebenar ialah ${d.obs}. Adakah model ini boleh diterima jika beza yang dibenarkan ialah ${d.tol}?` }),
-    d => ({ q: `Sekumpulan murid membina model ${d.model}. Data yang dikumpul: ${d.cond}, ${d.ap} = ${d.obs}. Dengan had beza ${d.tol}, perlukah model ini diperhalusi?` })
+    d => ({ q: `Sekumpulan murid membina model ${d.model}. Data yang dikumpul: ${d.cond}, ${d.ap} = ${d.obs}. Dengan had beza ${d.tol}, perlukah model ini dimurnikan?` })
   ],
   kitaran: [
     d => ({ q: d.q }),
-    d => ({ q: d.q.replace('Gunakan proses pemodelan matematik', 'Dengan menggunakan langkah pemodelan matematik') }),
+    d => ({ q: d.q.replace('Gunakan proses pemodelan matematik', 'Selesaikan dengan langkah pemodelan matematik') }),
     d => ({ q: d.q.replace('Gunakan proses pemodelan matematik', 'Selesaikan secara pemodelan matematik') })
   ],
   jenisData: [
-    d => ({ q: `Jadual di bawah menunjukkan nilai ${d.Y} bagi beberapa nilai ${d.X}. Tentukan jenis model (linear, kuadratik atau eksponen) yang paling sesuai. Beri sebab.` }),
+    d => ({ q: `Jadual menunjukkan nilai ${d.Y} bagi beberapa nilai ${d.X}. Tentukan jenis model (linear, kuadratik atau eksponen) yang paling sesuai. Berikan sebab.` }),
     d => ({ q: `Berdasarkan data dalam jadual, adakah hubungan antara ${d.X} dan ${d.Y} linear, kuadratik atau eksponen? Tunjukkan ujian anda.` }),
-    d => ({ q: `Seorang murid mengumpul data seperti jadual di bawah. Pilih model matematik yang sesuai untuk data ini dan terangkan.` })
+    d => ({ q: `Seorang murid mengumpul data seperti dalam jadual. Pilih model matematik yang sesuai untuk data ini dan terangkan.` })
   ],
   nilaiLin: [
     d => ({ q: `${d.s} Model: ${d.model}. Hitung ${d.y} apabila ${d.x} = ${d.X}.` }),
@@ -100,8 +100,8 @@ const QV = {
     d => ({ q: `Model ${d.model} menerangkan gerakan sebiji bola (h dalam m, t dalam s). Tentukan tinggi maksimum dan masa bola berada di udara.` })
   ],
   binaModel: [
-    d => ({ q: `Jadual di bawah menunjukkan data ${d.ctx}. Kenal pasti jenis model dan bina model matematik bagi ${d.Y} dalam sebutan ${d.X}.` }),
-    d => ({ q: `Berdasarkan jadual di bawah (${d.ctx}), bina model matematik yang sesuai. Seterusnya, ramalkan ${d.Y} apabila ${d.X} = ${d.xp}.`, ans: d.ans + `; apabila ${d.X} = ${d.xp}, ${d.Y} = ${d.yp}`, work: d.work.concat([`${d.Y} = ${d.yp} apabila ${d.X} = ${d.xp}`]) }),
+    d => ({ q: `Jadual menunjukkan data ${d.ctx}. Kenal pasti jenis model dan bina model matematik bagi ${d.Y} dalam sebutan ${d.X}.` }),
+    d => ({ q: `Berdasarkan jadual (${d.ctx}), bina model matematik yang sesuai. Seterusnya, ramalkan ${d.Y} apabila ${d.X} = ${d.xp}.`, ans: d.ans + `; apabila ${d.X} = ${d.xp}, ${d.Y} = ${d.yp}`, work: d.work.concat([`${d.Y} = ${d.yp} apabila ${d.X} = ${d.xp}`]) }),
     d => ({ q: `Data ${d.ctx} diberikan dalam jadual. Tulis model matematik yang mewakili data itu.` })
   ],
   masalah: [
@@ -150,7 +150,7 @@ PM.tentusah = r => {
   const tol = Math.max(2, Math.round(val * 0.05)), ok = r.p([true, false]);
   const diff = ok ? r.i(1, tol) : tol + r.i(2, Math.max(3, tol));
   const obs = r.p([1, -1]) === 1 ? val + diff : val - diff;
-  return GEN_LQ('tentusah', { model, ap, cond, obs: pmN(obs), tol: pmN(tol), ans: `Nilai model = ${pmN(val)}; beza = ${pmN(diff)}; ${ok ? 'model boleh diterima' : 'model perlu diperhalusi'}`, work: [work0, `Beza = |${pmN(obs)} − ${pmN(val)}| = ${pmN(diff)}`, ok ? `${pmN(diff)} ≤ ${pmN(tol)} → model boleh diterima.` : `${pmN(diff)} > ${pmN(tol)} → model tidak tepat; perhalusi andaian/model.`] });
+  return GEN_LQ('tentusah', { model, ap, cond, obs: pmN(obs), tol: pmN(tol), ans: `Nilai model = ${pmN(val)}; beza = ${pmN(diff)}; ${ok ? 'model boleh diterima' : 'model perlu dimurnikan'}`, work: [work0, `Beza = |${pmN(obs)} − ${pmN(val)}| = ${pmN(diff)}`, ok ? `${pmN(diff)} ≤ ${pmN(tol)} → model boleh diterima.` : `${pmN(diff)} > ${pmN(tol)} → model tidak tepat; murnikan andaian atau model.`] });
 };
 const PMKIT = [
   r => { const p = r.p([8, 10, 12]), n = r.i(150, 320), k = r.p([40, 44, 48]), bus = Math.ceil((n + p) / k);
@@ -160,17 +160,17 @@ const PMKIT = [
     // pelan A: A + a·x, pelan B: B + b·x → sama apabila x = (A−B)/(b−a)
     let x = (A - B) / (b - a); if (!Number.isInteger(x)) { return PMKIT[0](r); }
     return { q: `Gunakan proses pemodelan matematik: Pelan telefon P mengenakan RM${A} sebulan dan RM${a} bagi setiap GB data. Pelan Q mengenakan RM${B} sebulan dan RM${b} bagi setiap GB. Bagi berapa GB data kedua-dua pelan sama kos, dan pelan manakah lebih jimat jika menggunakan ${x + 2} GB?`, ans: `${x} GB; pelan P lebih jimat bagi ${x + 2} GB`,
-      work: [`Andaian: kadar tetap, tiada caj tersembunyi. Pemboleh ubah: g GB, kos RM.`, `Model: P = ${a}g + ${A}, Q = ${b}g + ${B}`, `${a}g + ${A} = ${b}g + ${B} → ${b - a}g = ${A - B} → g = ${x}`, `g = ${x + 2}: P = RM${a * (x + 2) + A}, Q = RM${b * (x + 2) + B}`, `Lapor: pelan P lebih jimat jika penggunaan melebihi ${x} GB.`] }; },
+      work: [`Andaian: kadar tetap, tiada caj tersembunyi. Pemboleh ubah: g GB, kos RM.`, `Model: P = ${a}g + ${A}, Q = ${b}g + ${B}`, `${a}g + ${A} = ${b}g + ${B} → ${b - a === 1 ? '' : `${b - a}g = ${A - B} → `}g = ${x}`, `g = ${x + 2}: P = RM${a * (x + 2) + A}, Q = RM${b * (x + 2) + B}`, `Lapor: pelan P lebih jimat jika penggunaan melebihi ${x} GB.`] }; },
   r => { const a = r.p([100, 200, 500]), t = r.i(3, 6), N = a * 2 ** t;
     return { q: `Gunakan proses pemodelan matematik: Sebuah kolam mempunyai ${a} helai daun teratai. Bilangan daun berganda dua setiap minggu. Ramalkan bilangan daun selepas ${t} minggu dan nyatakan satu batasan model ini.`, ans: `${pmN(N)} helai; batasan: kolam terhad, pertumbuhan tidak boleh berganda selama-lamanya`,
-      work: [`Andaian: kadar pertumbuhan tetap (ganda dua) dan ruang mencukupi.`, `Pemboleh ubah: t minggu, N helai daun.`, `Model: N = ${a}(2ᵗ)`, `N = ${a} × 2^${t} = ${a} × ${2 ** t} = ${pmN(N)}`, `Tentusahkan: kolam ada saiz terhad, jadi model perlu diperhalusi untuk tempoh panjang.`] }; }
+      work: [`Andaian: kadar pertumbuhan tetap (ganda dua) dan ruang mencukupi.`, `Pemboleh ubah: t minggu, N helai daun.`, `Model: N = ${a}(2ᵗ)`, `N = ${a} × 2<sup>${t}</sup> = ${a} × ${2 ** t} = ${pmN(N)}`, `Tentusahkan: kolam ada saiz terhad, jadi model perlu dimurnikan untuk tempoh panjang.`] }; }
 ];
 PM.kitaran = (r, idx) => GEN_LQ('kitaran', (idx == null ? r.p(PMKIT) : PMKIT[idx % PMKIT.length])(r));
 
 /* ---------- 8.1.2 ---------- */
 function pmTable(X, Y, xs, ys) {
   const w = 110 + xs.length * 80, cell = (x, y, t, c) => `<text x="${x}" y="${y}" style="fill:var(--${c})" font-size="20" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central">${t}</text>`;
-  let s = `<rect x="2" y="2" width="${w - 4}" height="116" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/><line x1="2" y1="60" x2="${w - 2}" y2="60" style="stroke:var(--bd)" stroke-width="2"/><line x1="100" y1="2" x2="100" y2="118" style="stroke:var(--bd)" stroke-width="2"/>`;
+  let s = `<rect x="2" y="2" width="${w - 4}" height="116" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/><line x1="2" y1="60" x2="${w - 2}" y2="60" style="stroke:var(--bd)" stroke-width="2"/><line x1="100" y1="2" x2="100" y2="118" style="stroke:var(--bd)" stroke-width="2"/>`;
   s += cell(51, 31, X, 'tr') + cell(51, 89, Y, 'pk');
   xs.forEach((v, i) => { s += cell(140 + i * 80, 31, v, 'tx') + cell(140 + i * 80, 89, pmN(ys[i]), 'tx'); });
   return `<svg viewBox="0 0 ${w} 120" style="max-width:${w}px;width:100%" role="img" aria-label="Jadual nilai ${X} dan ${Y}">${s}</svg>`;
@@ -199,12 +199,12 @@ const PMEKS = [
   { s: 'Populasi bakteria bermula dengan {a} dan berganda dua setiap jam.', a: [100, 150, 200, 300, 500], b: 2, ap: 'bilangan bakteria', tu: 'jam', v: 'N', t: [3, 4, 5, 6] },
   { s: 'Bilangan pengikut sebuah akaun media sosial ialah {a} dan menjadi tiga kali ganda setiap bulan.', a: [20, 40, 50, 100], b: 3, ap: 'bilangan pengikut', tu: 'bulan', v: 'P', t: [2, 3, 4] },
   { s: 'Jisim {a} mg sejenis bahan radioaktif berkurang separuh setiap hari.', a: [640, 800, 960, 1280], b: 0.5, ap: 'jisim bahan', tu: 'hari', v: 'M', t: [2, 3, 4] },
-  { s: 'Bilangan sel yeast ialah {a} dan bertambah empat kali ganda setiap jam.', a: [10, 25, 50], b: 4, ap: 'bilangan sel', tu: 'jam', v: 'N', t: [2, 3] }
+  { s: 'Bilangan sel yis ialah {a} dan bertambah empat kali ganda setiap jam.', a: [10, 25, 50], b: 4, ap: 'bilangan sel', tu: 'jam', v: 'N', t: [2, 3] }
 ];
 PM.nilaiEksp = r => {
   const c = r.p(PMEKS), a = r.p(c.a), t = r.p(c.t), val = a * c.b ** t, bs = c.b === 0.5 ? fr(1, 2) : '' + c.b;
-  const model = `${c.v} = ${a}(${bs})ᵗ`;
-  return GEN_LQ('nilaiEksp', { s: pmFill(c.s, { a }), model, ap: c.ap, t, tu: c.tu, t0: `${c.v} = ${a} apabila t = 0`, ans: `${c.v} = ${pmN(val)}`, work: [`${model}`, `${c.v} = ${a} × (${bs})^${t} = ${a} × ${pmD(c.b ** t)} = ${pmN(val)}`] });
+  const model = `${c.v} = ${pmN(a)}(${bs})ᵗ`;
+  return GEN_LQ('nilaiEksp', { s: pmFill(c.s, { a: pmN(a) }), model, ap: c.ap, t, tu: c.tu, t0: `${c.v} = ${pmN(a)} apabila t = 0`, ans: `${c.v} = ${pmN(val)}`, work: [`${model}`, `${c.v} = ${pmN(a)} × (${bs})<sup>${t}</sup> = ${a} × ${pmD(c.b ** t)} = ${pmN(val)}`] });
 };
 PM.kuad = r => {
   // h = −5t² + vt ; v = 5T  → mendarat T, puncak T/2, hmax = 5(T/2)²
@@ -225,7 +225,7 @@ PM.binaModel = r => {
   const xp = 6, yp = c.kind === 'linear' ? S.m * xp + S.c : S.a * S.b ** xp;
   const work = c.kind === 'linear'
     ? [`Beza pertama tetap = ${pmN(S.m)} → model linear y = mx + c.`, `c = nilai y apabila x = 0 = ${S.c}; m = ${pmN(S.m)}.`, S.model]
-    : [`Nisbah berturutan tetap = ${S.b} → model eksponen y = a(bˣ).`, `a = nilai y apabila x = 0 = ${S.a}; b = ${S.b}.`, S.model];
+    : [`Nisbah berturutan tetap = ${S.b} → model eksponen y = C(aˣ).`, `C = nilai awal, iaitu y apabila x = 0 = ${S.a}; a = ${S.b}.`, S.model];
   return GEN_LQ('binaModel', { ctx: c.ctx, X: 'x', Y: 'y', xp, yp: pmN(yp), ans: `Model ${c.kind}: ${S.model}`, work }, { fig: pmTable('x', 'y', S.xs, S.ys) });
 };
 const PMMAS = [
@@ -237,8 +237,8 @@ const PMMAS = [
     return { q: `Gunakan pemodelan matematik untuk menyelesaikan: Keuntungan harian sebuah gerai, U (RM), apabila harga sebiji burger ialah RM x dimodelkan oleh U = −${pmN(a)}x² + ${b}x. Cari harga burger yang memberi keuntungan maksimum dan keuntungan itu.`, ans: `Harga RM${pmN(xm)}; keuntungan maksimum RM${pmN(hm)}`,
       work: [`Model kuadratik dengan a < 0 → graf ada titik maksimum.`, `x = −b ÷ 2a = −${b} ÷ (2 × −${pmN(a)}) = ${pmN(xm)}`, `U = −${pmN(a)}(${pmN(xm)})² + ${b}(${pmN(xm)}) = ${pmN(hm)}`, `Tafsir: harga RM${pmN(xm)} munasabah untuk sebiji burger.`] }; },
   r => { const L = r.p([600, 800, 900, 1200]), q = r.p([20, 30, 40, 50]), t = L / q;
-    return { q: `Gunakan pemodelan matematik untuk menyelesaikan: Sebuah tangki mengandungi ${L} liter air. Air dialirkan keluar dengan kadar tetap ${q} liter seminit. Bina model isi padu air, V, selepas t minit dan cari masa tangki menjadi kosong.`, ans: `V = ${L} − ${q}t; ${pmN(t)} minit`,
-      work: [`Andaian: kadar aliran tetap; tiada air masuk.`, `Model linear: V = ${L} − ${q}t`, `V = 0: ${q}t = ${L} → t = ${pmN(t)}`, `Tentusahkan: ${L} − ${q}(${pmN(t)}) = 0 ✓`] }; }
+    return { q: `Gunakan pemodelan matematik untuk menyelesaikan: Sebuah tangki mengandungi ${pmN(L)} liter air. Air dialirkan keluar dengan kadar tetap ${q} liter seminit. Bina model isi padu air, V, selepas t minit dan cari masa tangki menjadi kosong.`, ans: `V = ${pmN(L)} − ${q}t; ${pmN(t)} minit`,
+      work: [`Andaian: kadar aliran tetap; tiada air masuk.`, `Model linear: V = ${pmN(L)} − ${q}t`, `V = 0: ${q}t = ${pmN(L)} → t = ${pmN(t)}`, `Tentusahkan: ${pmN(L)} − ${q}(${pmN(t)}) = 0 ✓`] }; }
 ];
 PM.masalah = (r, idx) => GEN_LQ('masalah', (idx == null ? r.p(PMMAS) : PMMAS[idx % PMMAS.length])(r));
 
