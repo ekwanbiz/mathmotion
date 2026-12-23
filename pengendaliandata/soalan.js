@@ -284,7 +284,7 @@ PD.sudut = (r, i) => { const [ay, N, f] = pdSatu([[['badminton', 'orang murid di
 const pdSatu = (S, r, i) => i == null ? r.p(S) : S[i % S.length];
 const PD_LP = [
   ['cara sekumpulan murid pergi ke sekolah', 'Cara Murid Pergi ke Sekolah', 'Cara', 'Bilangan Murid', ['Kereta', 'Bas', 'Basikal', 'Berjalan kaki'], [27, 24, 9, 12]],
-  ['buah tempatan yang digemari oleh sekumpulan pengunjung pesta buah', 'Buah Tempatan yang Digemari', 'Buah', 'Bilangan Pengunjung', ['Durian', 'Manggis', 'Rambutan', 'Langsat'], [35, 15, 22, 18]],
+  ['buah tempatan yang digemari oleh sekumpulan pengunjung pesta buah', 'Buah Tempatan yang Digemari', 'Buah', 'Bilangan|Pengunjung', ['Durian', 'Manggis', 'Rambutan', 'Langsat'], [35, 15, 22, 18]],
   ['permainan yang diminati oleh sekumpulan murid pada waktu petang', 'Permainan yang Diminati', 'Permainan', 'Bilangan Murid', ['Sepak takraw', 'Bola jaring', 'Badminton', 'Catur'], [12, 9, 10, 5]],
   ['tempat yang dipilih oleh sekumpulan murid untuk lawatan sambil belajar', 'Tempat Lawatan Pilihan Murid', 'Tempat', 'Bilangan Murid', ['Zoo', 'Pusat sains', 'Muzium', 'Kebun teh'], [50, 40, 12, 18]],
   ['jenis kad ucapan yang dijual di sebuah kedai buku', 'Jualan Kad Ucapan', 'Jenis Kad', 'Bilangan Kad', ['Hari Raya', 'Hari lahir', 'Hari Guru', 'Deepavali'], [70, 55, 30, 25]]

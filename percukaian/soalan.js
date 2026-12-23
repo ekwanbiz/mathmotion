@@ -23,7 +23,7 @@ const ckTaxWork = ci => {
 // rajah jadual kadar cukai
 const ckTxt = (x, y, t, c, s, a) => `<text x="${x}" y="${y}" style="fill:var(--${c || 'tx'})" font-size="${s || 15}" font-weight="700" font-family="Inter, sans-serif" text-anchor="${a || 'start'}" dominant-baseline="central">${t}</text>`;
 function ckJadualFig() {
-  let s = `<rect x="2" y="2" width="456" height="246" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/>`;
+  let s = `<rect x="2" y="2" width="456" height="246" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>`;
   s += ckTxt(16, 22, 'Pendapatan bercukai (RM)', 'tr', 14) + ckTxt(212, 22, 'Kadar', 'tr', 14) + ckTxt(272, 22, 'Cukai terkumpul (RM)', 'tr', 14);
   CKBAND.forEach((b, i) => { const y = 54 + i * 32; s += `<line x1="10" y1="${y - 16}" x2="450" y2="${y - 16}" style="stroke:var(--bd)" stroke-width="1"/>` + ckTxt(16, y, `${ckN(b[0] === 0 ? 0 : b[0] + 1)} – ${ckN(b[1])}`, 'tx', 15) + ckTxt(212, y, b[2] + '%', 'am', 15) + ckTxt(272, y, `${ckN(b[1])} pertama: ${ckN(ckTax(b[1]))}`, 'mu', 13); });
   return `<svg viewBox="0 0 460 250" style="max-width:460px;width:100%" role="img" aria-label="Jadual kadar cukai pendapatan">${s}</svg>`;
@@ -33,7 +33,7 @@ const CKJALAN = [[0, 1000, 20, 0], [1000, 1200, 55, 0], [1200, 1400, 70, 0], [14
 const ckJ = cc => CKJALAN.find(b => cc <= b[1]);
 const ckJalan = cc => { const b = ckJ(cc); return ckR2(b[2] + (b[3] ? (cc - b[0]) * b[3] : 0)); };
 function ckJalanFig() {
-  let s = `<rect x="2" y="2" width="456" height="290" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/>`;
+  let s = `<rect x="2" y="2" width="456" height="290" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>`;
   s += ckTxt(16, 22, 'Kapasiti enjin (cc)', 'pk', 14) + ckTxt(180, 22, 'Kadar asas', 'pk', 14) + ckTxt(285, 22, 'Kadar progresif', 'pk', 14);
   CKJALAN.forEach((b, i) => { const y = 52 + i * 30; s += `<line x1="10" y1="${y - 15}" x2="450" y2="${y - 15}" style="stroke:var(--bd)" stroke-width="1"/>` + ckTxt(16, y, b[0] === 0 ? '≤ 1 000' : `${ckN(b[0] + 1)} – ${ckN(b[1])}`, 'tx', 15) + ckTxt(180, y, ckRM(b[2]), 'am', 15) + ckTxt(285, y, b[3] ? `+${ckRM(b[3])} / cc > ${ckN(b[0])}` : '–', 'mu', 13); });
   return `<svg viewBox="0 0 460 294" style="max-width:460px;width:100%" role="img" aria-label="Jadual kadar cukai jalan">${s}</svg>`;

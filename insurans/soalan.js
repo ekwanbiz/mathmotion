@@ -61,7 +61,7 @@ const ISKADAR = {
 };
 function isKadarFig() {
   const K = Object.keys(ISKADAR), lab = ['L, bukan perokok', 'L, perokok', 'P, bukan perokok', 'P, perokok'];
-  let s = `<rect x="2" y="2" width="456" height="262" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/>`;
+  let s = `<rect x="2" y="2" width="456" height="262" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>`;
   s += isTxt(230, 20, 'Kadar premium tahunan per RM1 000 (RM)', 'tr', 14, 'middle') + isTxt(16, 46, 'Umur', 'tr', 13);
   lab.forEach((l, j) => { s += isTxt(150 + j * 82, 46, l.split(', ')[0] === 'L' ? 'Lelaki' : 'Perempuan', 'mu', 12, 'middle') + isTxt(150 + j * 82, 62, l.split(', ')[1], 'mu', 11, 'middle'); });
   ISUMUR.forEach((u, i) => { const y = 92 + i * 29; s += `<line x1="10" y1="${y - 15}" x2="450" y2="${y - 15}" style="stroke:var(--bd)" stroke-width="1"/>` + isTxt(16, y, u + ' tahun', 'tx', 14); K.forEach((k, j) => { s += isTxt(150 + j * 82, y, ISKADAR[k][i].toFixed(2), 'am', 15, 'middle'); }); });
@@ -73,7 +73,7 @@ const ISTAMBAH = 26;
 const ISNCD = [25, 30, 38.33, 45, 55];
 const isTarif = cc => ISTARIF.find(b => cc <= b[1]);
 function isTarifFig() {
-  let s = `<rect x="2" y="2" width="456" height="214" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/>`;
+  let s = `<rect x="2" y="2" width="456" height="214" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>`;
   s += isTxt(230, 20, 'Tarif motor (Semenanjung Malaysia)', 'tr', 14, 'middle') + isTxt(16, 48, 'Kapasiti enjin', 'tr', 13) + isTxt(240, 40, 'Komprehensif', 'tr', 13, 'middle') + isTxt(240, 56, '(RM1 000 pertama)', 'mu', 11, 'middle') + isTxt(380, 48, 'Pihak ketiga', 'tr', 13, 'middle');
   ISTARIF.forEach((b, i) => { const y = 88 + i * 28; s += `<line x1="10" y1="${y - 14}" x2="450" y2="${y - 14}" style="stroke:var(--bd)" stroke-width="1"/>` + isTxt(16, y, b[0] ? `${isN(b[0])} – ${isN(b[1])} cc` : `≤ ${isN(b[1])} cc`, 'tx', 14) + isTxt(240, y, isRM2(b[2]), 'am', 15, 'middle') + isTxt(380, y, isRM2(b[3]), 'am', 15, 'middle'); });
   s += isTxt(230, 196, 'Setiap RM1 000 berikutnya (komprehensif): RM26.00', 'gr', 13, 'middle');
@@ -86,7 +86,7 @@ const isAsasWork = (cc, nilai) => { const b = isTarif(cc), n = (nilai - 1000) / 
 // bar: bahagian ditanggung pemegang polisi vs syarikat
 function isBarFig(total, segs, title) {
   const H = 130 + segs.length * 20;
-  let s = `<rect x="2" y="2" width="456" height="${H - 4}" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/>` + isTxt(230, 22, title, 'tx', 15, 'middle');
+  let s = `<rect x="2" y="2" width="456" height="${H - 4}" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>` + isTxt(230, 22, title, 'tx', 15, 'middle');
   let x = 20;
   segs.forEach(([v, lab, c]) => { const w = 420 * v / total; s += `<rect x="${x.toFixed(1)}" y="42" width="${w.toFixed(1)}" height="46" rx="6" style="fill:color-mix(in srgb,var(--${c}) 35%,transparent);stroke:var(--${c})" stroke-width="2"/>`; x += w; });
   segs.forEach(([v, lab, c], i) => { const y = 108 + i * 20; s += `<rect x="24" y="${y - 7}" width="14" height="14" rx="3" style="fill:var(--${c})"/>` + isTxt(46, y, lab, 'tx', 13); });

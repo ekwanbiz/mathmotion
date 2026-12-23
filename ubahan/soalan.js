@@ -170,7 +170,7 @@ UB.cariX = (r, sub) => {
 // jadual nilai (SVG)
 function ubTable(X, Y, xs, ys) {
   const w = 110 + xs.length * 80, cell = (x, y, t, c) => `<text x="${x}" y="${y}" style="fill:var(--${c})" font-size="20" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central">${t}</text>`;
-  let s = `<rect x="2" y="2" width="${w - 4}" height="116" rx="12" style="fill:var(--sf);stroke:var(--bd)" stroke-width="2"/><line x1="2" y1="60" x2="${w - 2}" y2="60" style="stroke:var(--bd)" stroke-width="2"/><line x1="100" y1="2" x2="100" y2="118" style="stroke:var(--bd)" stroke-width="2"/>`;
+  let s = `<rect x="2" y="2" width="${w - 4}" height="116" rx="12" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/><line x1="2" y1="60" x2="${w - 2}" y2="60" style="stroke:var(--bd)" stroke-width="2"/><line x1="100" y1="2" x2="100" y2="118" style="stroke:var(--bd)" stroke-width="2"/>`;
   s += cell(51, 31, X, 'tr') + cell(51, 89, Y, 'pk');
   xs.forEach((v, i) => { s += cell(140 + i * 80, 31, v, 'tx') + cell(140 + i * 80, 89, ys[i], 'tx'); });
   return `<svg viewBox="0 0 ${w} 120" style="max-width:${w}px;width:100%" role="img" aria-label="Jadual nilai ${X} dan ${Y}">${s}</svg>`;
