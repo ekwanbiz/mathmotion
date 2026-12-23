@@ -1,850 +1,470 @@
 'use strict';
-/* =================== BERSKALA · SOALAN BAB 4 LUKISAN BERSKALA (Tingkatan 3) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "bs" / "BS" supaya tidak bertembung dengan teras.
+/* =================== LUKISAN BERSKALA · SOALAN BAB 4 (Tingkatan 3) =================== */
+// Semua nama global berawalan "bs" / "BS". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah harian ditulis penuh satu per satu dalam BSK1 … BSK4 bersama set nombor yang munasabah.
+// Semua rajah dilukis mengikut ukuran (y ke atas). Biru = objek, kuning = lukisan berskala (sama seperti nota).
 
-/* =================== pembantu nombor =================== */
-/* =================== pecahan bertingkat & punca (25 Nov) =================== */
-// bsBt: teks soalan → a/b, ½ … menjadi pecahan bertingkat fr(); √x, √(..), ∛x menjadi rt() bergaris atas.
-// Unit (km/j, m/s, RM/kg …) dan perkataan (dan/atau) tidak diubah. Rajah (fig) tidak disentuh.
-const BSBTG = { '½': [1, 2], '⅓': [1, 3], '⅔': [2, 3], '¼': [1, 4], '¾': [3, 4], '⅕': [1, 5], '⅖': [2, 5], '⅗': [3, 5], '⅘': [4, 5], '⅙': [1, 6], '⅚': [5, 6], '⅛': [1, 8], '⅜': [3, 8], '⅝': [5, 8], '⅞': [7, 8] };
-const BSBTAT = String.raw`(?:\d+(?:\.\d+)?|[A-Za-zθαβ]|\((?:[^()]|\([^()]*\))*\)|\u0004[^\u0006]*\u0006|\u0001[^\u0003]*\u0003)[²³]?`;
-const BSBTRE = new RegExp(String.raw`(?<![\w.>\u0003\u0006])((?:${BSBTAT})+)( ?)\/\2((?:${BSBTAT})+)(?![\w]|\.\d)`);
-const BSBTUN = /^(?:km|m|cm|mm|RM|kg|g|l|ml|sen|kWj|unit|orang|liter)$/, BSBTUD = /^(?:j|jam|s|min|saat|minit|hari|kg|g|m|m²|m³|cm|cm²|cm³|km|l|L|unit|liter|kWj|minggu|bulan|tahun|orang|kotak)$/;
-const bsBtP = x => (/^\((?:[^()]|\([^()]*\))*\)$/.test(x) ? x.slice(1, -1) : x);
-function bsBtTok(s) {
-  s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, c => '\u0001' + BSBTG[c][0] + '\u0002' + BSBTG[c][1] + '\u0003');
-  s = s.replace(/([√∛∜])(\((?:[^()]|\([^()]*\))*\)|\d+(?:\.\d+)?|[A-Za-zθ](?![A-Za-z]))/g, (m, r, x) => '\u0004' + ({ '∛': 3, '∜': 4 }[r] || '') + '\u0005' + bsBtP(x) + '\u0006');
-  let k = 0, m, skip = '';
-  while (k++ < 30 && (m = s.match(BSBTRE))) {
-    const a = m[1], b = m[3];
-    if ((/^[A-Za-z]{3,}$/.test(a) && /^[A-Za-z]{3,}$/.test(b)) || (BSBTUN.test(a) && BSBTUD.test(b)) || (/^[A-Za-z]{2,}$/.test(a) || /^RM/.test(a)) && BSBTUD.test(b)) {
-      skip += s.slice(0, m.index + m[0].length).replace(/\//g, '\u0007'); s = s.slice(m.index + m[0].length); continue;
-    }
-    s = s.slice(0, m.index) + '\u0001' + bsBtP(a) + '\u0002' + bsBtP(b) + '\u0003' + s.slice(m.index + m[0].length);
-  }
-  return (skip + s).replace(/\u0007/g, '/');
-}
-function bsBt(s) {
-  if (typeof s !== 'string' || !/[\/½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞√∛∜]/.test(s)) return s;
-  s = bsBtTok(s);
-  for (let k = 0; k < 12 && /[\u0001\u0004]/.test(s); k++)
-    s = s.replace(/\u0001([^\u0001-\u0006]*)\u0002([^\u0001-\u0006]*)\u0003/g, (m, a, b) => fr(a, b))
-      .replace(/\u0004([^\u0001-\u0006]*)\u0005([^\u0001-\u0006]*)\u0006/g, (m, n, x) => rt(x, n));
-  return s;
-}
-// bsBtSvg: teks rajah SVG dengan pecahan bertingkat & punca; y = garis tengah, st = gaya isi (cth 'style="fill:var(--tx)"')
-function bsBtTree(s) {
-  let i = 0;
-  const run = stop => {
-    const out = []; let buf = '';
-    const fl = () => { if (buf) out.push({ t: 's', v: buf }); buf = ''; };
-    while (i < s.length) {
-      const c = s[i];
-      if (stop.includes(c)) break;
-      if (c === '\u0001') { fl(); i++; const a = run('\u0002'); i++; const b = run('\u0003'); i++; out.push({ t: 'f', a, b }); }
-      else if (c === '\u0004') { fl(); i++; const n = run('\u0005'); i++; const k = run('\u0006'); i++; out.push({ t: 'r', n, k }); }
-      else { buf += c; i++; }
-    }
-    fl(); return out;
-  };
-  return run('');
-}
-const bsBtCW = ch => (ch === ' ' ? .27 : /[()[\].,:;'|]/.test(ch) ? .34 : ch === '1' ? .5 : /\d/.test(ch) ? .6 : /[mwMW]/.test(ch) ? .86 : /[−+=×÷<>≤≥]/.test(ch) ? .64 : /[ijlrtf]/.test(ch) ? .32 : /[A-Z]/.test(ch) ? .68 : ch === '°' ? .4 : .57);
-function bsBtMeas(L, z) {
-  let w = 0, up = z * .5, dn = z * .5;
-  L.forEach(n => {
-    if (n.t === 's') n.w = [...n.v].reduce((a, ch) => a + z * bsBtCW(ch), 0);
-    else if (n.t === 'f') { const z2 = z * .8, A = bsBtMeas(n.a, z2), B = bsBtMeas(n.b, z2); n.A = A; n.B = B; n.w = Math.max(A.w, B.w) + z * .24; up = Math.max(up, A.up + A.dn + z * .12); dn = Math.max(dn, B.up + B.dn + z * .12); }
-    else { const K = bsBtMeas(n.k, z), N = bsBtMeas(n.n, z * .5); n.K = K; n.ix = n.n.length ? Math.max(0, N.w - z * .25) : 0; n.w = K.w + z * .76 + n.ix; up = Math.max(up, K.up + z * .14); }
-    w += n.w;
-  });
-  return { w, up, dn };
-}
-function bsBtDraw(L, x, y, z, st, fw) {
-  let o = '';
-  const r = v => +v.toFixed(1), col = (st.match(/var\(--[\w-]+\)|#[0-9a-fA-F]{3,8}/) || ['currentColor'])[0];
-  L.forEach(n => {
-    if (n.t === 's') o += `<text x="${r(x)}" y="${r(y)}" ${st} font-size="${r(z)}" font-weight="${fw}" dominant-baseline="central">${n.v.replace(/ /g, ' ')}</text>`;
-    else if (n.t === 'f') {
-      o += bsBtDraw(n.a, x + (n.w - n.A.w) / 2, y - z * .12 - n.A.dn, z * .8, st, fw) + bsBtDraw(n.b, x + (n.w - n.B.w) / 2, y + z * .12 + n.B.up, z * .8, st, fw);
-      o += `<line x1="${r(x + z * .06)}" y1="${r(y)}" x2="${r(x + n.w - z * .06)}" y2="${r(y)}" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 14))}"/>`;
-    } else {
-      const x0 = x + n.ix, rw = z * .62, top = y - n.K.up - z * .1;
-      if (n.n.length) o += bsBtDraw(n.n, x, y - z * .38, z * .5, st, fw);
-      o += `<path d="M${r(x0)} ${r(y + z * .05)} L${r(x0 + rw * .3)} ${r(y - z * .05)} L${r(x0 + rw * .6)} ${r(y + z * .5)} L${r(x0 + rw)} ${r(top)} L${r(x + n.w)} ${r(top)}" fill="none" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 13))}" stroke-linejoin="round"/>`;
-      o += bsBtDraw(n.k, x0 + rw + z * .06, y, z, st, fw);
-    }
-    x += n.w;
-  });
-  return o;
-}
-const bsBtW = (t, z) => bsBtMeas(bsBtTree(bsBtTok(String(t))), z).w;
-function bsBtSvg(x, y, t, st, z, anchor = 'middle', fw = 700) {
-  const L = bsBtTree(bsBtTok(String(t))), m = bsBtMeas(L, z), x0 = anchor === 'start' ? x : anchor === 'end' ? x - m.w : x - m.w / 2;
-  return `<g>${bsBtDraw(L, x0, y, z, st, fw)}</g>`;
-}
-function bsBtO(o) {
-  if (typeof o === 'string') return bsBt(o);
-  if (Array.isArray(o)) return o.map(bsBtO);
-  if (o && typeof o === 'object') for (const k in o) if (!/fig|svg|img|^type$|^id$|^key$/i.test(k)) o[k] = bsBtO(o[k]);
-  return o;
-}
-
-const bsGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-// nombor kemas: bundar 4 t.p., tiada −0, ribuan dipisah ruang (≥ 10 000)
-const bsN = x => {
-  let r = Math.round(x * 10000) / 10000; if (Object.is(r, -0) || Math.abs(r) < 1e-12) r = 0;
-  let s = String(Math.abs(r));
-  if (Number.isInteger(r) && Math.abs(r) >= 10000) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  return (r < 0 ? '−' : '') + s;
-};
-// pecahan a/b termudah (b > 0)
-const bsFr = (a, b) => { const g = bsGcd(a, b) || 1; a /= g; b /= g; return b === 1 ? bsN(a) : `${a}/${b}`; };
-// skala 1 : n, n = a/b (rasional)
-const bsSk = (a, b = 1) => `1 : ${bsFr(a, b)}`;
-const bsCm = x => `${bsN(x)} cm`, bsM = x => `${bsN(x)} m`, bsKm = x => `${bsN(x)} km`;
-const bsM2 = x => `${bsN(x)} m²`, bsCm2 = x => `${bsN(x)} cm²`;
-const bsRM = x => `RM${bsN(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}`;
-// cm sebenar → teks unit sesuai
-const bsReal = cm => (cm >= 100000 ? `${bsN(cm)} cm = ${bsN(cm / 100)} m = ${bsN(cm / 100000)} km` : cm >= 100 ? `${bsN(cm)} cm = ${bsN(cm / 100)} m` : `${bsN(cm)} cm`);
-const bsTidy = (x, dp = 2) => Math.abs(x * 10 ** dp - Math.round(x * 10 ** dp)) < 1e-9;
-// rawak: bsRG untuk Latihan Kelas / games, bsRW (berbenih) untuk Lembaran Kerja
+/* =================== pembantu nombor & rawak =================== */
+const bsG = (a, b) => { a = Math.round(a); b = Math.round(b); while (b) [a, b] = [b, a % b]; return a; };
+// tiada sifar mengekor, ribuan dipisah ruang (12 500)
+const bsN = x => { let v = Math.round(x * 1e4) / 1e4; if (Math.abs(v) < 1e-9) v = 0; const [a, b] = String(v).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? '.' + b : ''); };
+const bs1 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? '= ' + bsN(x) : '≈ ' + x.toFixed(1);
+const bsRM = v => 'RM' + (Number.isInteger(Math.round(v * 100) / 100) ? bsN(v) : v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d)\.)/g, '\u00a0'));
 const bsRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
 const bsRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const bsShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const bsSh = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// a/b (dua integer) dalam bentuk termudah
+const bsFr = (a, b) => { const g = bsG(a, b); a /= g; b /= g; return b === 1 ? bsN(a) : fr(bsN(a), bsN(b)); };
+// skala 1 : n dengan n = a/b
+const bsSk = (a, b = 1) => `1 : ${bsFr(a, b)}`;
+const bsX = (a, b) => bsFr(a, b) === fr(a, b) ? '' : ' = ' + bsFr(a, b);   // langkah permudah, jika ada
+const bsI = s => `<i>${s}</i>`, BSN1 = '1 : <i>n</i>';
+const bsDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+const bsJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const bsA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const bsTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const bsTbl2 = (k, b) => bsTbl(k, b.map(x => x.map((c, i) => i === 3 ? `<span style="white-space:nowrap">${c}</span>` : c)));
+const BSNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const BSP = fr(22, 7), BSG = `<span style="white-space:nowrap">(Guna π = ${BSP})</span>`, bsPi = x => x * 22 / 7;
+const BSRS = `Skala = ${fr('Ukuran lukisan berskala', 'Ukuran objek')}`;
+const bsJam = t => { const h = Math.floor(t / 60), m = Math.round(t % 60); return [h ? `${h} jam` : '', m ? `${m} minit` : ''].filter(Boolean).join(' '); };
 
-/* =================== data bersama =================== */
-// bentuk asas pada grid (unit petak, y ke bawah)
-const BSHAPE = [
-  { n: 'segi empat tepat', p: [[0, 0], [3, 0], [3, 2], [0, 2]] },
-  { n: 'L', p: [[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2]] },
-  { n: 'segi tiga bersudut tegak', p: [[0, 0], [0, 2], [3, 2]] },
-  { n: 'rumah', p: [[1, 0], [2, 1], [2, 3], [0, 3], [0, 1]] },
-  { n: 'T', p: [[0, 0], [3, 0], [3, 1], [2, 1], [2, 2], [1, 2], [1, 1], [0, 1]] },
-  { n: 'trapezium', p: [[1, 0], [2, 0], [3, 2], [0, 2]] },
-  { n: 'pentagon', p: [[0, 0], [2, 0], [3, 1], [2, 2], [0, 2]] },
-  { n: 'L', p: [[0, 0], [1, 0], [1, 1], [3, 1], [3, 2], [0, 2]] }
-];
-const BSOBJ = ['sebuah buku', 'sekeping jubin', 'sebuah bingkai gambar', 'sebuah kotak', 'sekeping papan lukis', 'sebuah dulang', 'sekeping kad ucapan', 'sebuah beg'];
-const bsPj = ob => (ob === 'daun' ? 'sehelai' : ob === 'kancing baju' ? 'sebiji' : 'seekor');
-const bsBare = s => s.replace(/^(sebuah|sekeping|sehelai|seekor|sebiji|sebatang) /, '');
-const BSLUAS_S = ['kolam ikan', 'bilik stor', 'pentas', 'petak semaian', 'kotak pasir'];
-const BSLUAS = ['padang', 'tapak rumah', 'kolam ikan', 'dewan', 'taman permainan', 'tempat letak kereta', 'gelanggang', 'kebun sayur'];
-const BSBILIK = ['bilik tidur', 'ruang tamu', 'dapur', 'bilik belajar', 'bilik stor', 'surau', 'makmal', 'pejabat'];
-const BSTEMPAT = [['Kampung Baru', 'Pekan Lama'], ['Bandar A', 'Bandar B'], ['Taman Seri', 'Bukit Indah'], ['Kuala Hijau', 'Sungai Biru'], ['Pekan P', 'Pekan Q'], ['Jeti', 'Air Terjun']];
-const BSKECIL = [['semut', 'panjang'], ['kumbang', 'panjang'], ['daun', 'lebar'], ['lebah', 'panjang'], ['kancing baju', 'diameter'], ['nyamuk', 'panjang']];
-const BSBS1 = [
-  ['Lukisan berskala mempunyai bentuk yang sama dengan objek sebenar.', true, 'Lukisan berskala hanya mengubah saiz, bukan bentuk.'],
-  ['Lukisan berskala sentiasa lebih kecil daripada objek sebenar.', false, 'Lukisan berskala boleh dikecilkan, dibesarkan atau sama saiz dengan objek.'],
-  ['Jika setiap sisi objek ditambah 2 cm, lukisan yang terhasil ialah lukisan berskala.', false, 'Menambah nilai yang sama mengubah nisbah sisi. Lukisan berskala diperoleh dengan mendarab setiap sisi dengan nombor yang sama.'],
-  ['Dalam lukisan berskala, semua sudut adalah sama dengan sudut objek.', true, 'Bentuk tidak berubah, maka semua sudut tidak berubah.'],
-  ['Pelan rumah dan peta ialah contoh lukisan berskala yang dikecilkan.', true, 'Ukuran pada pelan dan peta jauh lebih kecil daripada ukuran sebenar.'],
-  ['Lukisan berskala boleh dihasilkan dengan mendarab panjang sahaja dengan suatu nombor.', false, 'Semua ukuran, bukan panjang sahaja, mesti didarab dengan nombor yang sama.'],
-  ['Lukisan sel dalam buku sains biasanya ialah lukisan berskala yang dibesarkan.', true, 'Sel sangat kecil, jadi lukisannya dibesarkan supaya dapat dilihat.'],
-  ['Nisbah ukuran lukisan kepada ukuran objek adalah sama bagi semua sisi yang sepadan.', true, 'Itulah syarat lukisan berskala.']
-];
-const BSBS2 = [
-  ['Skala 1 : 100 bermaksud 1 cm pada lukisan mewakili 100 cm pada objek sebenar.', true, 'Skala 1 : n bermaksud 1 unit pada lukisan mewakili n unit sebenar.'],
-  ['Skala 1 : 1/2 menghasilkan lukisan yang lebih kecil daripada objek.', false, 'n = 1/2 < 1, maka lukisan dibesarkan (2 kali objek).'],
-  ['Skala ialah nisbah ukuran sebenar kepada ukuran lukisan.', false, 'Skala = ukuran lukisan : ukuran sebenar.'],
-  ['Bagi skala 1 : n dengan n > 1, lukisan itu dikecilkan.', true, 'Setiap ukuran lukisan = ukuran sebenar ÷ n, dengan n > 1.'],
-  ['Skala 1 : 1 bermaksud lukisan sama saiz dengan objek.', true, 'Ukuran lukisan = ukuran sebenar.'],
-  ['Jika lukisan 5 cm mewakili 2 m, maka skalanya ialah 5 : 2.', false, 'Unit mesti sama: 5 cm : 200 cm = 1 : 40.'],
-  ['Skala 1 : 50 000 pada peta bermaksud 1 cm mewakili 0.5 km.', true, '50 000 cm = 500 m = 0.5 km.'],
-  ['Peta berskala 1 : 200 000 menunjukkan kawasan lebih terperinci daripada peta berskala 1 : 50 000.', false, 'Peta 1 : 50 000 lebih besar (n lebih kecil), maka lebih terperinci.']
-];
-
-/* =================== rajah =================== */
+/* =================== enjin rajah =================== */
+// Item (koordinat unit, y ke atas):
+// {p:[[x,y]…], c, v:[huruf bucu], s:[label sisi], ra:[indeks bucu sudut tegak], tk:{sisi:bilangan garisan}, a:{bucu:label sudut}, op, t:teks tengah}
+// {o:[x,y,r], c, op} · {l:[a,b], c, dash, w} · {uk:[a,b], t, c, n:[dx,dy]} · {tx:[x,y,teks,warna,anchor,saiz]} · {f:(X,Y,u)=>svg}
 const bsF = v => +(+v).toFixed(1);
-const bsT = (x, y, t, c = 'tx', sz = 16, a = 'middle', w = 700) => /[\u0001\u0004]/.test(bsBtTok(String(t))) ? bsBtSvg(x, y, t, `style="fill:var(--${c})" font-family="Inter, sans-serif"`, sz, a, w) : `<text x="${bsF(x)}" y="${bsF(y)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Inter, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const bsL = (p, q, c, w = 3, dash) => `<line x1="${bsF(p[0])}" y1="${bsF(p[1])}" x2="${bsF(q[0])}" y2="${bsF(q[1])}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="7 6"' : ''}/>`;
-const bsSvg = (w, h, s, label) => `<svg viewBox="0 0 ${bsF(w)} ${bsF(h)}" role="img" aria-label="${esc(label)}" font-family="Inter, sans-serif">${s}</svg>`;
-// segi empat tepat berlabel, dilukis berkadar: items [{w, h, c, t, wl, hl}]
-function bsRects(items, label, maxH = 140) {
-  const tw = items.reduce((a, it) => a + it.w, 0), mh = Math.max(...items.map(it => it.h));
-  const k = Math.min((440 - 70 * items.length) / tw, maxH / mh), gap = 70;
-  let x = 40, s = '';
-  const H = maxH + 92, base = 40 + maxH;
-  items.forEach(it => {
-    const w = Math.max(it.w * k, 14), h = Math.max(it.h * k, 14), y = base - h;
-    s += `<rect x="${bsF(x)}" y="${bsF(y)}" width="${bsF(w)}" height="${bsF(h)}" rx="3" style="fill:var(--${it.c});fill-opacity:.18;stroke:var(--${it.c})" stroke-width="3"/>`;
-    if (it.t) s += bsT(x + w / 2, 18, it.t, it.c, 16);
-    if (it.wl) s += bsT(x + w / 2, base + 18, it.wl, it.c, 15);
-    if (it.hl) s += bsT(x + w + 7, y + h / 2, it.hl, it.c, 15, 'start');
-    x += w + gap;
-  });
-  return bsSvg(Math.max(x - gap + 60, 300), H, s, label || 'Objek dan lukisan');
+const bsLen = t => String(t).replace(/<[^>]*>/g, '').length;
+const bsIn = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+function bsKanvas() {
+  const K = { s: '', b: [1e9, 1e9, -1e9, -1e9] };
+  K.k = (x, y) => { K.b = [Math.min(K.b[0], x), Math.min(K.b[1], y), Math.max(K.b[2], x), Math.max(K.b[3], y)]; };
+  K.t = (x, y, t, c = 'tx', sz = 16, a = 'middle') => { const w = bsLen(t) * sz * .58, x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; K.k(x0, y - sz * .62); K.k(x0 + w, y + sz * .62); K.s += `<text x="${bsF(x)}" y="${bsF(y)}" style="fill:var(--${c});paint-order:stroke;stroke:var(--diag);stroke-width:4px;stroke-linejoin:round" font-size="${sz}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`; };
+  K.l = (a, b, c = 'tx', w = 2.5, dash) => { K.k(...a); K.k(...b); K.s += `<line x1="${bsF(a[0])}" y1="${bsF(a[1])}" x2="${bsF(b[0])}" y2="${bsF(b[1])}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="${dash ? 'butt' : 'round'}"${dash ? ` stroke-dasharray="${dash === true ? '7 5' : dash}"` : ''}/>`; };
+  K.svg = (label, minW = 340) => { let [x0, y0, x1, y1] = K.b; x0 -= 12; y0 -= 12; x1 += 12; y1 += 12; if (x1 - x0 < minW) { const d = (minW - x1 + x0) / 2; x0 -= d; x1 += d; } return `<svg viewBox="${bsF(x0)} ${bsF(y0)} ${bsF(x1 - x0)} ${bsF(y1 - y0)}" role="img" aria-label="${esc(label || 'Gambar rajah')}" font-family="Inter, sans-serif">${K.s}</svg>`; };
+  return K;
 }
-// titik dalam poligon
-function bsIn(pt, poly) {
-  let c = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i], [xj, yj] = poly[j];
-    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c;
+function bsItem(K, it, X, Y, u) {
+  const P = ([x, y]) => [X(x), Y(y)], c = it.c || 'tr';
+  if (it.p) {
+    const p = it.p, q = p.map(P), n = p.length; q.forEach(z => K.k(...z));
+    K.s += `<polygon points="${q.map(z => z.map(bsF).join(',')).join(' ')}" style="fill:var(--${c});fill-opacity:${it.op ?? .2};stroke:var(--${c})" stroke-width="${it.w || 3}" stroke-linejoin="round"/>`;
+    const nrm = k => { const a = q[k], b = q[(k + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (bsIn([m[0] + nx * 1.5, m[1] + ny * 1.5], q)) { nx = -nx; ny = -ny; } return { m, nx, ny, t: [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }; };
+    (it.ra || []).forEach(k => { const a = q[(k + n - 1) % n], b = q[k], d = q[(k + 1) % n], f = z => { const L = Math.hypot(z[0] - b[0], z[1] - b[1]); return [(z[0] - b[0]) / L * 11, (z[1] - b[1]) / L * 11]; }, e = f(a), g = f(d); K.s += `<path d="M${bsF(b[0] + e[0])} ${bsF(b[1] + e[1])}L${bsF(b[0] + e[0] + g[0])} ${bsF(b[1] + e[1] + g[1])}L${bsF(b[0] + g[0])} ${bsF(b[1] + g[1])}" style="fill:none;stroke:var(--tx)" stroke-width="1.6"/>`; });
+    Object.keys(it.tk || {}).forEach(k => { const { m, nx, ny, t } = nrm(+k), z = it.tk[k]; for (let i = 0; i < z; i++) { const d = (i - (z - 1) / 2) * 5, a = [m[0] + t[0] * d, m[1] + t[1] * d]; K.l([a[0] - nx * 6, a[1] - ny * 6], [a[0] + nx * 6, a[1] + ny * 6], 'tx', 1.8); } });
+    Object.keys(it.a || {}).forEach(k => { k = +k; const b = q[k], a = q[(k + n - 1) % n], d = q[(k + 1) % n], an = z => Math.atan2(z[1] - b[1], z[0] - b[0]); let a0 = an(a), a1 = an(d), df = a1 - a0; while (df > Math.PI) df -= 2 * Math.PI; while (df < -Math.PI) df += 2 * Math.PI; const R = 22, m = a0 + df / 2; K.s += `<path d="M${bsF(b[0] + R * Math.cos(a0))} ${bsF(b[1] + R * Math.sin(a0))}A${R} ${R} 0 0 ${df > 0 ? 1 : 0} ${bsF(b[0] + R * Math.cos(a1))} ${bsF(b[1] + R * Math.sin(a1))}" style="fill:none;stroke:var(--pk)" stroke-width="2"/>`; const R2 = it.ar || 40; K.t(b[0] + R2 * Math.cos(m), b[1] + R2 * Math.sin(m), it.a[k], 'pk', 14); });
+    (it.s || []).forEach((t, k) => { if (!t) return; const { m, nx, ny } = nrm(k), h = Math.abs(nx) > .35, tt = (it.tk || {})[k] ? 4 : 0; K.t(m[0] + nx * (h ? 9 + tt : 0), m[1] + ny * (h ? 11 : 15 + tt), t, it.sc || c, 15, h ? (nx > 0 ? 'start' : 'end') : 'middle'); });
+    const cx = q.reduce((s, z) => s + z[0], 0) / n, cy = q.reduce((s, z) => s + z[1], 0) / n;
+    (it.v || []).forEach((t, k) => { if (!t) return; const a = q[(k + n - 1) % n], b = q[k], d = q[(k + 1) % n], e = z => { const L = Math.hypot(z[0] - b[0], z[1] - b[1]) || 1; return [(z[0] - b[0]) / L, (z[1] - b[1]) / L]; }; let dx = -e(a)[0] - e(d)[0], dy = -e(a)[1] - e(d)[1]; let L = Math.hypot(dx, dy); if (L < .1) { dx = b[0] - cx; dy = b[1] - cy; L = Math.hypot(dx, dy) || 1; } dx /= L; dy /= L; if (bsIn([b[0] + dx * 3, b[1] + dy * 3], q)) { dx = -dx; dy = -dy; } K.t(b[0] + dx * 14, b[1] + dy * 14, `<tspan font-style="italic">${t}</tspan>`, 'tx', 15); });
+    if (it.t) K.t(cx, cy, it.t, 'tx', it.ts || 15);
   }
-  return c;
+  if (it.o) { const [x, y, R] = it.o, a = P([x, y]), k = R * u; K.k(a[0] - k, a[1] - k); K.k(a[0] + k, a[1] + k); K.s += `<circle cx="${bsF(a[0])}" cy="${bsF(a[1])}" r="${bsF(k)}" style="fill:var(--${c});fill-opacity:${it.op ?? .2};stroke:var(--${c})" stroke-width="${it.w || 3}"/>`; }
+  if (it.l) K.l(P(it.l[0]), P(it.l[1]), c, it.w || 2.5, it.dash);
+  if (it.uk) { const a = P(it.uk[0]), b = P(it.uk[1]), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, e = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], kp = (p, s) => K.s += `<path d="M${bsF(p[0] + s * e[0] * 7 - e[1] * 4)} ${bsF(p[1] + s * e[1] * 7 + e[0] * 4)}L${bsF(p[0])} ${bsF(p[1])}L${bsF(p[0] + s * e[0] * 7 + e[1] * 4)} ${bsF(p[1] + s * e[1] * 7 - e[0] * 4)}" style="fill:none;stroke:var(--${it.c || 'mu'})" stroke-width="1.8"/>`; K.l(a, b, it.c || 'mu', 1.8); kp(a, 1); kp(b, -1); const n = it.n || [0, 1], h = Math.abs(n[0]) > .3; K.t((a[0] + b[0]) / 2 + n[0] * 9, (a[1] + b[1]) / 2 - n[1] * 14, it.t, it.tc || 'tx', 15, h ? (n[0] > 0 ? 'start' : 'end') : 'middle'); }
+  if (it.f) K.s += it.f(X, Y, u);
+  if (it.tx) { const [x, y, t, k, a, z] = it.tx; K.t(X(x), Y(y), t, k || 'tx', z || 15, a || 'middle'); }
 }
-// panel grid: { cols, rows, cell, title, tc, shapes:[{pts, c, ox, oy, lab:'unit'|null, pts2}], marks:[{i,j,s,c}] }
-function bsGridFig(panels, label) {
-  let x = 14, s = '', H = 0;
-  const top = panels.some(p => p.title) ? 34 : 12;
+// rajah berukuran: satu skala untuk semua item; muat dalam W × H piksel
+function bsUk(items, o = {}) {
+  const pts = items.flatMap(it => it.p || it.l || it.uk || (it.o ? [[it.o[0] - it.o[2], it.o[1] - it.o[2]], [it.o[0] + it.o[2], it.o[1] + it.o[2]]] : [])).concat(o.pts || []);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0 || 1, h = y1 - Math.min(...ys) || 1;
+  const u = o.u || Math.min((o.W || 320) / w, (o.H || 220) / h), K = bsKanvas();
+  items.forEach(it => bsItem(K, it, x => (x - x0) * u, y => (y1 - y) * u, u));
+  return K.svg(o.label, o.min);
+}
+// panel grid: {g:[lajur, baris], u:px sepetak, d:[item], t:tajuk, tc, sz:'1 cm' (penanda saiz petak)}; tegak = susun menegak
+function bsPan(panels, label, tegak) {
+  const K = bsKanvas(); let ox = 0, oy = 0;
   panels.forEach(p => {
-    const c = p.cell, X = i => x + i * c, Y = j => top + j * c;
-    for (let i = 0; i <= p.cols; i++) s += `<line x1="${bsF(X(i))}" y1="${bsF(Y(0))}" x2="${bsF(X(i))}" y2="${bsF(Y(p.rows))}" style="stroke:var(--mu);stroke-opacity:.4" stroke-width="1.2"/>`;
-    for (let j = 0; j <= p.rows; j++) s += `<line x1="${bsF(X(0))}" y1="${bsF(Y(j))}" x2="${bsF(X(p.cols))}" y2="${bsF(Y(j))}" style="stroke:var(--mu);stroke-opacity:.4" stroke-width="1.2"/>`;
-    if (p.title) s += bsT(x + p.cols * c / 2, 15, p.title, p.tc || 'tx', 15);
-    (p.shapes || []).forEach(sh => {
-      const ox = sh.ox || 0, oy = sh.oy || 0, pts = sh.pts.map(([i, j]) => [i + ox, j + oy]);
-      s += `<polygon points="${pts.map(([i, j]) => bsF(X(i)) + ',' + bsF(Y(j))).join(' ')}" style="fill:var(--${sh.c});fill-opacity:.22;stroke:var(--${sh.c})" stroke-width="3" stroke-linejoin="round"/>`;
-      if (sh.lab) {
-        pts.forEach((a, k) => {
-          const b = pts[(k + 1) % pts.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          if (a[0] !== b[0] && a[1] !== b[1]) return;          // label sisi mengufuk/mencancang sahaja
-          let nx = (b[1] - a[1]) / len, ny = -(b[0] - a[0]) / len; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-          if (bsIn([m[0] + nx * .2, m[1] + ny * .2], pts)) { nx = -nx; ny = -ny; }
-          const d = c < 20 ? 11 : 13;
-          s += bsT(X(m[0]) + nx * (nx ? d + 6 : 0), Y(m[1]) + ny * d, sh.lab(len), sh.c, c < 20 ? 12 : 14, nx > 0 ? 'start' : nx < 0 ? 'end' : 'middle');
-        });
-      }
-      (sh.vl || []).forEach(([k, t]) => {
-        const a = pts[k], cx = pts.reduce((u, q) => u + q[0], 0) / pts.length, cy = pts.reduce((u, q) => u + q[1], 0) / pts.length;
-        const dx = a[0] - cx, dy = a[1] - cy, ln = Math.hypot(dx, dy) || 1;
-        s += `<circle cx="${bsF(X(a[0]))}" cy="${bsF(Y(a[1]))}" r="4.5" style="fill:var(--${sh.c})"/>` + bsT(X(a[0]) + dx / ln * 15, Y(a[1]) + dy / ln * 15, t, 'tx', 16);
-      });
-    });
-    (p.marks || []).forEach(m => { s += bsT(X(m.i), Y(m.j), m.s, m.c || 'tx', m.sz || 16); });
-    H = Math.max(H, top + p.rows * c + 14);
-    x += p.cols * c + (p.gap || 28);
+    const [m, n] = p.g, u = p.u, top = oy + (p.t ? 26 : 0) + (p.sz ? 26 : 0), X = x => ox + x * u, Y = y => top + (n - y) * u;
+    for (let i = 0; i <= m; i++) K.s += `<line x1="${bsF(X(i))}" y1="${bsF(Y(0))}" x2="${bsF(X(i))}" y2="${bsF(Y(n))}" style="stroke:var(--dim)" stroke-width="1.2"/>`;
+    for (let j = 0; j <= n; j++) K.s += `<line x1="${bsF(X(0))}" y1="${bsF(Y(j))}" x2="${bsF(X(m))}" y2="${bsF(Y(j))}" style="stroke:var(--dim)" stroke-width="1.2"/>`;
+    K.k(X(0), oy); K.k(X(m), Y(0));
+    if (p.t) K.t(X(m / 2), oy + 11, p.t, p.tc || 'tx', 15);
+    if (p.sz) { const a = X(m - 1), b = X(m), y = Y(n) - 5; K.s += `<path d="M${bsF(a)} ${bsF(y)}v-6H${bsF(b)}v6" style="fill:none;stroke:var(--tx)" stroke-width="1.6"/>`; K.t(b, y - 15, p.sz, 'tx', 14, 'end'); }
+    (p.d || []).forEach(it => bsItem(K, it, X, Y, u));
+    if (tegak) oy = K.b[3] + 16; else ox = K.b[2] + 26;
   });
-  return bsSvg(x - 14, H, s, label || 'Grid');
+  return K.svg(label || 'Objek dan lukisan berskala pada grid segi empat sama');
 }
-// peta: dua tempat dengan jarak pada peta
-function bsMapFig(A, B, dl, sk, route) {
-  let s = `<rect x="6" y="6" width="348" height="168" rx="16" style="fill:var(--gr);fill-opacity:.08;stroke:var(--mu);stroke-opacity:.5" stroke-width="1.5"/>`;
-  s += `<path d="M6 140 C 90 120, 160 170, 240 140 S 330 110, 354 124" fill="none" style="stroke:var(--tr);stroke-opacity:.45" stroke-width="8"/>`;
-  if (route) {
-    s += bsL([50, 110], [180, 58], 'am', 3.5, true) + bsL([180, 58], [310, 110], 'am', 3.5, true);
-    s += `<circle cx="50" cy="110" r="8" style="fill:var(--pk)"/><circle cx="180" cy="58" r="8" style="fill:var(--pu)"/><circle cx="310" cy="110" r="8" style="fill:var(--pk)"/>`;
-    s += bsT(50, 132, A, 'tx', 14) + bsT(180, 36, route.C, 'tx', 14) + bsT(310, 132, B, 'tx', 14) + bsT(104, 72, route.d1, 'am', 14, 'end') + bsT(256, 72, route.d2, 'am', 14, 'start');
-  } else {
-    s += bsL([60, 80], [300, 80], 'am', 3.5, true) + `<circle cx="60" cy="80" r="8" style="fill:var(--pk)"/><circle cx="300" cy="80" r="8" style="fill:var(--pk)"/>`;
-    s += bsT(60, 56, A, 'tx', 14) + bsT(300, 56, B, 'tx', 14) + (dl ? bsT(180, 102, dl, 'am', 15) : '');
-  }
-  if (sk) s += bsT(180, 160, `Skala ${sk}`, 'mu', 14);
-  return bsSvg(360, 180, s, 'Peta');
-}
-// pelan bilik: rooms [{w, h, t, c}] dalam cm pada pelan, disusun sebaris
-function bsPlanFig(rooms, sk) {
-  const k = Math.min(300 / rooms.reduce((a, r) => a + r.w, 0), 120 / Math.max(...rooms.map(r => r.h)));
-  let x = 30, s = '';
-  rooms.forEach(r => {
-    const w = r.w * k, h = r.h * k;
-    s += `<rect x="${bsF(x)}" y="24" width="${bsF(w)}" height="${bsF(h)}" style="fill:var(--${r.c});fill-opacity:.16;stroke:var(--${r.c})" stroke-width="3"/>`;
-    s += bsT(x + w / 2, 24 + h / 2, r.t, r.c, 14) + bsT(x + w / 2, 24 + h + 16, bsCm(r.w), r.c, 14) + bsT(x + w + 6, 24 + h / 2, bsCm(r.h), r.c, 14, 'start');
-    x += w + (rooms.length > 1 ? 52 : 0);
-  });
-  s += sk ? bsT(x / 2 + 20, 24 + Math.max(...rooms.map(r => r.h)) * k + 40, `Pelan · skala ${sk}`, 'mu', 14) : '';
-  return bsSvg(Math.max(x + 60, 320), Math.max(...rooms.map(r => r.h)) * k + 64, s, 'Pelan');
-}
-// pembaris: lukisan d cm (skala, label)
-function bsBarFig(d, lab, sk, c = 'am') {
-  const k = Math.min(30, 280 / d), w = d * k;
-  let s = `<rect x="30" y="40" width="${bsF(w)}" height="22" rx="4" style="fill:var(--${c});fill-opacity:.25;stroke:var(--${c})" stroke-width="2.5"/>`;
-  for (let i = 0; i <= Math.floor(d); i++) s += bsL([30 + i * k, 62], [30 + i * k, 72], 'mu', 1.5);
-  s += bsT(30 + w / 2, 92, lab, c, 15) + (sk ? bsT(30 + w / 2, 18, sk, 'mu', 14) : '');
-  return bsSvg(Math.max(w + 60, 200), 108, s, 'Ukuran pada lukisan');
-}
+const bsGs = (p, dx = 0, dy = 0, kx = 1, ky = kx) => p.map(([x, y]) => [bsF(x * kx * 1e3) / 1e3 + dx, bsF(y * ky * 1e3) / 1e3 + dy]);   // anjak & skala bentuk
+const bsWH = p => [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))];
+const bsPr = a => a.map(x => x + '′');
+const bsSeg = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 4.1.1 Maksud Lukisan Berskala ---------- */
-  nisbah: [
-    ({ ob, a, b, a2, b2 }) => ({ q: `Sebuah objek berbentuk segi empat tepat berukuran ${a} cm × ${b} cm. Lukisan berskalanya berukuran ${bsN(a2)} cm × ${bsN(b2)} cm. Nyatakan nisbah ukuran lukisan kepada ukuran objek dalam bentuk termudah.` }),
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah objek dan lukisan berskalanya. Cari nisbah panjang lukisan kepada panjang objek dalam bentuk termudah.' }),
-    ({ ob, a, a2 }) => ({ q: `Panjang ${ob} ialah ${a} cm. Dalam sebuah lukisan berskala, panjangnya ialah ${bsN(a2)} cm. Nyatakan nisbah ukuran lukisan kepada ukuran objek.` }),
-    ({ a, b, a2, b2, rev, ans }) => { const N = vnama(); return Object.assign({ q: `Sebuah objek berukuran ${a} cm × ${b} cm dan lukisan berskalanya berukuran ${bsN(a2)} cm × ${bsN(b2)} cm. ${N} berkata nisbah ukuran lukisan kepada ukuran objek ialah ${rev}. Adakah ${N} betul?` }, salah(N, ans, `${N} menulis nisbah ukuran objek kepada ukuran lukisan. Sepatutnya lukisan : objek.`)); }
-  ],
-  kali: [
-    ({ a, a2, nm }) => ({ q: `Sisi ${nm} sebuah objek ialah ${a} cm, manakala sisi yang sepadan pada lukisan berskalanya ialah ${bsN(a2)} cm. Adakah lukisan itu dikecilkan atau dibesarkan? Setiap ukuran lukisan ialah berapa kali ukuran objek?` }),
-    ({ a, a2, f }) => ({ q: `Lengkapkan: Objek ${a} cm, lukisan ${bsN(a2)} cm. Setiap ukuran lukisan = ___ × ukuran objek.`, ans: f }),
-    ({ ob, a, a2 }) => ({ q: `Panjang ${ob} ialah ${a} cm dan panjang lukisan berskalanya ialah ${bsN(a2)} cm. Huraikan hubungan antara ukuran lukisan dengan ukuran objek.` }),
-    ({ a, a2 }) => ({ q: `Sebuah lukisan berskala dibina dengan panjang ${bsN(a2)} cm bagi objek yang panjangnya ${a} cm. Lukisan itu dikecilkan, dibesarkan atau sama saiz? Berapa kali?` })
-  ],
-  kenal: [
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah objek dan tiga lukisan, A, B dan C, pada grid yang sama. Lukisan manakah ialah lukisan berskala bagi objek itu?' }),
-    () => ({ q: 'Antara lukisan A, B dan C dalam rajah di bawah, yang manakah mempunyai bentuk yang sama dengan objek, iaitu lukisan berskala bagi objek itu?' }),
-    ({ X, kt }) => ({ q: 'Kenal pasti lukisan berskala bagi objek dalam rajah di bawah. Berikan sebab anda.', ans: `Lukisan ${X}, kerana setiap sisinya ialah ${kt} sisi objek yang sepadan` }),
-    ({ Y, X }) => { const N = vnama(); return Object.assign({ q: `${N} berkata lukisan ${Y} dalam rajah di bawah ialah lukisan berskala bagi objek itu. Adakah ${N} betul?` }, salah(N, `Lukisan ${X}`, `Lukisan ${Y} diregangkan secara berbeza pada arah mengufuk dan mencancang, jadi bentuknya berubah.`)); }
-  ],
-  sisiHilang: [
-    ({ ob, a, b, a2 }) => ({ q: `${vcap(ob)} berukuran ${a} cm × ${b} cm dilukis sebagai lukisan berskala. Panjang lukisan ialah ${bsN(a2)} cm. Hitung lebar lukisan itu.` }),
-    ({ a, b, a2 }) => ({ q: `Sebuah segi empat tepat berukuran ${a} cm × ${b} cm. Lukisan berskalanya mempunyai panjang ${bsN(a2)} cm. Berapakah lebar lukisan itu?` }),
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah objek dan lukisan berskalanya. Cari nilai x.' }),
-    ({ a, b, a2 }) => ({ q: `Lengkapkan: Objek ${a} cm × ${b} cm → lukisan ${bsN(a2)} cm × ___ cm (lukisan berskala).` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  semak: [
-    ({ ob, a, b, a2, b2 }) => ({ q: `${vcap(ob)} berukuran ${a} cm × ${b} cm. Sebuah lukisan berukuran ${bsN(a2)} cm × ${bsN(b2)} cm. Tentukan sama ada lukisan itu ialah lukisan berskala bagi objek tersebut. Tunjukkan pengiraan anda.` }),
-    () => ({ q: 'Berdasarkan ukuran dalam rajah di bawah, adakah lukisan itu lukisan berskala bagi objek? Berikan sebab.' }),
-    ({ a, b, a2, b2 }) => { const N = vnama(); return { q: `${N} melukis sebuah segi empat tepat berukuran ${bsN(a2)} cm × ${bsN(b2)} cm untuk mewakili objek berukuran ${a} cm × ${b} cm. Adakah lukisan ${N} lukisan berskala?` }; },
-    ({ a, b, a2, b2 }) => ({ q: `Objek: ${a} cm × ${b} cm. Lukisan: ${bsN(a2)} cm × ${bsN(b2)} cm. Bandingkan nisbah panjang dan nisbah lebar. Adakah lukisan itu berskala?` })
-  ],
-  segitiga: [
-    ({ s1, s2, s3, d1 }) => ({ q: `Sisi-sisi sebuah segi tiga ialah ${s1} cm, ${s2} cm dan ${s3} cm. Dalam lukisan berskalanya, sisi yang sepadan dengan ${s1} cm ialah ${bsN(d1)} cm. Hitung panjang dua sisi lukisan yang lain.` }),
-    ({ s1, s2, s3, d1 }) => ({ q: `Sebuah papan tanda berbentuk segi tiga mempunyai sisi ${s1} cm, ${s2} cm dan ${s3} cm. Papan tanda itu dilukis supaya sisi ${s1} cm menjadi ${bsN(d1)} cm. Cari panjang sisi-sisi lain dalam lukisan.` }),
-    () => ({ q: 'Rajah di bawah menunjukkan segi tiga objek dan lukisan berskalanya. Cari nilai x dan nilai y.' }),
-    ({ s1, s2, s3, d1, per }) => ({ q: `Segi tiga bersisi ${s1} cm, ${s2} cm dan ${s3} cm dilukis secara berskala dengan sisi ${s1} cm menjadi ${bsN(d1)} cm. Hitung perimeter lukisan itu.`, ans: bsCm(per) })
-  ],
-  k411: [
-    ({ pw, ph, W, H, P2 }) => ({ q: `Sekeping foto berukuran ${pw} cm × ${ph} cm dibesarkan secara berskala supaya lebarnya menjadi ${W} cm. (a) Hitung tinggi foto yang dibesarkan. (b) Setiap ukuran foto baharu ialah berapa kali ukuran asal? (c) Hitung perimeter foto baharu.`, ans: `(a) ${bsCm(H)} (b) ${bsFr(W, pw)} kali (c) ${bsCm(P2)}`, work: [`(a) Faktor = ${W} ÷ ${pw} = ${bsFr(W, pw)}; tinggi = ${ph} × ${bsFr(W, pw)} = ${bsN(H)} cm`, `(b) Setiap ukuran didarab dengan ${bsFr(W, pw)}`, `(c) Perimeter = 2 × (${W} + ${bsN(H)}) = ${bsN(P2)} cm`] }),
-    ({ ra, rb, k, da, db, A1, A2 }) => ({ q: `Sebuah segi empat tepat berukuran ${ra} cm × ${rb} cm dilukis secara berskala dengan setiap sisi menjadi ${bsFr(k[0], k[1])} kali sisi asal. (a) Nyatakan ukuran lukisan. (b) Hitung luas objek dan luas lukisan. (c) Luas lukisan ialah berapa kali luas objek?`, ans: `(a) ${bsN(da)} cm × ${bsN(db)} cm (b) ${bsCm2(A1)} dan ${bsCm2(A2)} (c) ${bsFr(k[0] * k[0], k[1] * k[1])} kali`, work: [`(a) ${ra} × ${bsFr(k[0], k[1])} = ${bsN(da)} cm, ${rb} × ${bsFr(k[0], k[1])} = ${bsN(db)} cm`, `(b) Luas objek = ${ra} × ${rb} = ${bsN(A1)} cm²; luas lukisan = ${bsN(da)} × ${bsN(db)} = ${bsN(A2)} cm²`, `(c) ${bsN(A2)} ÷ ${bsN(A1)} = ${bsFr(k[0] * k[0], k[1] * k[1])}, iaitu (${bsFr(k[0], k[1])})²`] }),
-    ({ X, Y, ta, tb, xa, xb, ya, yb, good, kt }) => ({ q: `Sebuah objek berbentuk segi empat tepat berukuran ${ta} cm × ${tb} cm. Lukisan ${X} berukuran ${bsN(xa)} cm × ${bsN(xb)} cm dan lukisan ${Y} berukuran ${bsN(ya)} cm × ${bsN(yb)} cm. (a) Lukisan manakah ialah lukisan berskala bagi objek itu? (b) Nyatakan nisbah ukuran lukisan itu kepada ukuran objek.`, ans: `(a) Lukisan ${good} (b) ${kt}`, work: [`${X}: ${bsN(xa)} ÷ ${ta} = ${bsFr(Math.round(xa * 10), ta * 10)}, ${bsN(xb)} ÷ ${tb} = ${bsFr(Math.round(xb * 10), tb * 10)}`, `${Y}: ${bsN(ya)} ÷ ${ta} = ${bsFr(Math.round(ya * 10), ta * 10)}, ${bsN(yb)} ÷ ${tb} = ${bsFr(Math.round(yb * 10), tb * 10)}`, `Hanya lukisan ${good} mempunyai nisbah yang sama bagi panjang dan lebar.`] }),
-    ({ s1, s2, s3, dl, k2 }) => {
-      const f = bsFr(k2[0], k2[1]), P1 = s1 + s2 + s3, P2 = dl[0] + dl[1] + dl[2];
-      return { q: `Sebuah segi tiga mempunyai sisi ${s1} cm, ${s2} cm dan ${s3} cm. Sebuah lukisan berskala dibina supaya sisi terpanjangnya ${bsN(dl[2])} cm. (a) Cari panjang dua sisi lain. (b) Hitung perimeter objek dan perimeter lukisan. (c) Apakah hubungan antara kedua-dua perimeter itu?`, ans: `(a) ${bsCm(dl[0])} dan ${bsCm(dl[1])} (b) ${bsCm(P1)} dan ${bsCm(P2)} (c) Perimeter lukisan = ${f} × perimeter objek`, work: [`Faktor = ${bsN(dl[2])} ÷ ${s3} = ${f}`, `(a) ${s1} × ${f} = ${bsN(dl[0])} cm, ${s2} × ${f} = ${bsN(dl[1])} cm`, `(b) Objek: ${P1} cm; lukisan: ${bsN(P2)} cm`, `(c) ${bsN(P2)} ÷ ${P1} = ${f}`] };
-    }
-  ],
+const bsNb = t => String(t).replace(/(\d) : (?=[\d<])/g, '$1\u00a0:\u00a0').replace(/(\d) (mm|cm²|cm³|cm|km\/j|km|m²|m³|m)(?![\w])/g, '$1\u00a0$2');   // skala dan unit tidak terputus baris
+const BS1 = d => ({ q: d.q });
+const QV = { maksud: [BS1], skala: [BS1], ukuran: [BS1], lukis: [BS1], masalah: [BS1], cerita: [BS1] };
+const bsQ = (key, q, ans, work, fig, figAns) => GEN_LQ(key, { q: bsNb(q), ans: bsNb(ans), work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const bsLk = (q, ans, work, fig, figAns) => Object.assign(bsQ('lukis', q, ans, work, fig, figAns), { kind: 'lukis' });
+const bsAt = (r, i, a) => a[i == null ? r.i(0, a.length - 1) : i % a.length](r);
 
-  /* ---------- 4.1.2 Mentafsir Skala ---------- */
-  tafsir: [
-    ({ n, rt }) => ({ q: `Terangkan maksud skala ${bsSk(n)}.`, ans: `1 cm pada lukisan mewakili ${rt} pada objek sebenar` }),
-    ({ n, ru }) => ({ q: `Lengkapkan: Skala ${bsSk(n)} bermaksud 1 cm pada lukisan mewakili ___ sebenar.`, ans: ru }),
-    ({ n, ru, ctx }) => ({ q: `Sebuah ${ctx} dilukis dengan skala ${bsSk(n)}. Berapakah jarak sebenar yang diwakili oleh 1 cm pada ${ctx} itu?`, ans: ru }),
-    ({ n, ru }) => ({ q: `Pada sebuah lukisan berskala, 1 cm mewakili ${ru}. Tuliskan skala lukisan itu dalam bentuk 1 : n.`, ans: bsSk(n), work: (n >= 100 ? [`${ru} = ${bsN(n)} cm`] : []).concat([`Skala = 1 : ${bsN(n)}`]) })
-  ],
-  jenisSkala: [
-    ({ sk }) => ({ q: `Sebuah lukisan dilukis dengan skala ${sk}. Adakah lukisan itu dikecilkan, dibesarkan atau sama saiz dengan objek sebenar?` }),
-    ({ sk, ob }) => ({ q: `${vcap(ob)} dilukis dengan skala ${sk}. Nyatakan sama ada lukisan itu lebih kecil, lebih besar atau sama saiz dengan ${bsBare(ob)} itu.` }),
-    ({ sk }) => ({ q: `Skala sebuah lukisan ialah ${sk}. Apakah yang dapat anda katakan tentang saiz lukisan berbanding saiz objek?` }),
-    ({ sk, claim, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata lukisan berskala ${sk} adalah ${claim} daripada objek. Adakah ${N} betul?` }, salah(N, ans, 'Bagi skala 1 : n, n > 1 bermaksud dikecilkan, n = 1 sama saiz dan 0 < n < 1 bermaksud dibesarkan.')); }
-  ],
-  sebenar: [
-    ({ d, sk, ctx }) => ({ q: `Pada sebuah pelan berskala ${sk}, panjang ${ctx} ialah ${bsN(d)} cm. Hitung panjang sebenar ${ctx} itu dalam meter.` }),
-    ({ d, sk }) => ({ q: `Sebuah lukisan berskala ${sk}. Satu garis pada lukisan itu berukuran ${bsN(d)} cm. Berapakah panjang sebenar yang diwakilinya, dalam meter?` }),
-    ({ d, sk }) => ({ q: 'Ukuran pada lukisan dalam rajah di bawah dilukis dengan skala ' + sk + '. Cari panjang sebenar dalam meter.' }),
-    ({ d, sk, n, ans }) => { const N = vnama(); return Object.assign({ q: `Panjang sebuah koridor pada pelan berskala ${sk} ialah ${bsN(d)} cm. ${N} berkata panjang sebenar koridor ialah ${bsN(d * n)} m. Adakah ${N} betul?` }, salah(N, ans, `${N} lupa menukar sentimeter kepada meter: ${bsN(d)} × ${bsN(n)} = ${bsN(d * n)} cm, bukan ${bsN(d * n)} m.`)); }
-  ],
-  lukisan: [
-    ({ R, sk, ctx }) => ({ q: `Panjang sebenar ${ctx} ialah ${bsN(R)} m. Hitung panjangnya pada pelan berskala ${sk}, dalam cm.` }),
-    ({ R, sk }) => ({ q: `Sebatang jalan sepanjang ${bsN(R)} m dilukis dengan skala ${sk}. Berapakah panjang jalan itu pada lukisan?` }),
-    ({ R, sk }) => ({ q: `Lengkapkan: Ukuran sebenar ${bsN(R)} m, skala ${sk}. Ukuran lukisan = ___ cm.` }),
-    ({ R, sk, ctx }) => ({ q: `Seorang arkitek melukis ${ctx} yang panjangnya ${bsN(R)} m dengan skala ${sk}. Berapakah panjang ${ctx} dalam lukisan arkitek itu?` })
-  ],
-  cariSkala: [
-    ({ dt, rt }) => ({ q: `Panjang sebuah objek ialah ${rt} dan panjang lukisannya ialah ${dt}. Tentukan skala lukisan itu dalam bentuk 1 : n.` }),
-    ({ dt, rt, thing }) => ({ q: `${vcap(thing)} yang panjangnya ${rt} dilukis dengan panjang ${dt}. Apakah skala lukisan itu?` }),
-    ({ dt, rt }) => ({ q: `Lengkapkan: Lukisan ${dt} mewakili ${rt}. Skala = 1 : ___` }),
-    ({ dt, rt, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `Lukisan ${dt} mewakili ukuran sebenar ${rt}. ${N} menulis skalanya sebagai ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak menukar kedua-dua ukuran kepada unit yang sama.`)); }
-  ],
-  peta: [
-    ({ d, sk, A, B }) => ({ q: `Jarak antara ${A} dan ${B} pada sebuah peta berskala ${sk} ialah ${bsN(d)} cm. Hitung jarak sebenar dalam km.` }),
-    ({ d, sk }) => ({ q: `Pada sebuah peta berskala ${sk}, panjang sebatang sungai ialah ${bsN(d)} cm. Berapakah panjang sebenar sungai itu, dalam km?` }),
-    ({ km, sk, A, B }) => ({ q: `Jarak sebenar antara ${A} dan ${B} ialah ${bsN(km)} km. Berapakah jarak itu pada peta berskala ${sk}?` }),
-    () => ({ q: 'Rajah di bawah menunjukkan dua tempat pada sebuah peta. Hitung jarak sebenar antara kedua-dua tempat itu dalam km.' })
-  ],
-  besar: [
-    ({ ob, ukur, sk, d }) => ({ q: `Lukisan ${bsPj(ob)} ${ob} dalam sebuah buku dibesarkan dengan skala ${sk}. ${vcap(ukur)} ${ob} pada lukisan ialah ${bsN(d)} cm. Hitung ${ukur} sebenar ${ob} itu.` }),
-    ({ ob, ukur, sk, R }) => ({ q: `${vcap(ukur)} sebenar sejenis ${ob} ialah ${bsN(R)} cm. ${vcap(ob)} itu dilukis dengan skala ${sk}. Berapakah ${ukur}nya pada lukisan?` }),
-    ({ ob, ukur, d, R }) => ({ q: `${vcap(ukur)} ${ob} ialah ${bsN(R)} cm, tetapi dalam lukisan ${ukur}nya ialah ${bsN(d)} cm. Tentukan skala lukisan itu.` })
-  ],
-  k412: [
-    ({ A, B, n1, d1, d2, n2 }) => ({ q: `Jarak antara ${A} dan ${B} ialah ${bsN(d1)} cm pada peta berskala ${bsSk(n1)}. Pada peta kedua, jarak yang sama ialah ${bsN(d2)} cm. (a) Hitung jarak sebenar dalam km. (b) Tentukan skala peta kedua.`, ans: `(a) ${bsKm(d1 * n1 / 100000)} (b) ${bsSk(n2)}`, work: [`(a) ${bsN(d1)} × ${bsN(n1)} = ${bsN(d1 * n1)} cm = ${bsN(d1 * n1 / 100000)} km`, `(b) ${bsN(d2)} : ${bsN(d1 * n1)}`, `= 1 : ${bsN(n2)}`] }),
-    ({ Lr, Ld, n, Wd, Wr }) => ({ q: `Panjang sebenar sebuah dewan ialah ${bsN(Lr)} m dan panjangnya pada pelan ialah ${bsN(Ld)} cm. (a) Tentukan skala pelan itu. (b) Lebar dewan pada pelan ialah ${bsN(Wd)} cm. Hitung lebar sebenar dewan. (c) Hitung luas sebenar lantai dewan.`, ans: `(a) ${bsSk(n)} (b) ${bsM(Wr)} (c) ${bsM2(Lr * Wr)}`, work: [`(a) ${bsN(Lr)} m = ${bsN(Lr * 100)} cm; ${bsN(Ld)} : ${bsN(Lr * 100)} = 1 : ${bsN(n)}`, `(b) ${bsN(Wd)} × ${bsN(n)} = ${bsN(Wd * n)} cm = ${bsN(Wr)} m`, `(c) Luas = ${bsN(Lr)} × ${bsN(Wr)} = ${bsN(Lr * Wr)} m²`] }),
-    ({ a, km, nn, dd, Rr }) => ({ q: `Skala sebuah peta ditulis sebagai "${a} cm mewakili ${km} km". (a) Tuliskan skala peta itu dalam bentuk 1 : n. (b) Jarak dua bandar pada peta itu ialah ${bsN(dd)} cm. Hitung jarak sebenar.`, ans: `(a) ${bsSk(nn)} (b) ${bsKm(Rr)}`, work: [`(a) ${km} km = ${bsN(km * 100000)} cm; ${a} : ${bsN(km * 100000)} = 1 : ${bsN(nn)}`, `(b) ${bsN(dd)} × ${bsN(nn)} = ${bsN(dd * nn)} cm = ${bsN(Rr)} km`] }),
-    ({ ob, q1, e1, Re, q2, e2 }) => ({ q: `Lukisan ${bsPj(ob)} ${ob} dibesarkan dengan skala 1 : 1/${q1}. Panjang ${ob} pada lukisan ialah ${bsN(e1)} cm. (a) Hitung panjang sebenar ${ob} itu. (b) Jika ${ob} yang sama dilukis dengan skala 1 : 1/${q2}, berapakah panjangnya pada lukisan baharu?`, ans: `(a) ${bsCm(Re)} (b) ${bsCm(e2)}`, work: [`(a) Ukuran sebenar = ${bsN(e1)} × 1/${q1} = ${bsN(Re)} cm`, `(b) Ukuran lukisan = ${bsN(Re)} ÷ 1/${q2} = ${bsN(Re)} × ${q2} = ${bsN(e2)} cm`] })
-  ],
+/* =================== bentuk =================== */
+// koordinat genap: boleh didarab 1/2 dan 3/2
+const BSGNP = [
+  { v: 'ABCDE', p: [[0, 0], [0, 2], [2, 2], [2, 4], [6, 0]] },
+  { v: 'PQRST', p: [[0, 0], [0, 2], [2, 4], [4, 2], [4, 0]] },
+  { v: 'JKLM', p: [[0, 0], [0, 4], [2, 4], [6, 0]] },
+  { v: 'ABCDEF', p: [[0, 0], [0, 4], [2, 4], [2, 2], [4, 2], [4, 0]] },
+  { v: 'PQRST', p: [[0, 0], [0, 4], [2, 4], [4, 2], [4, 0]] },
+  { v: 'KLMN', p: [[0, 2], [2, 4], [6, 2], [2, 0]] },
+  { v: 'DEFGH', p: [[0, 0], [0, 4], [2, 2], [4, 4], [4, 0]] }
+];
+// bentuk kecil untuk dibesarkan
+const BSKCL = [
+  { v: 'PQRS', p: [[0, 0], [2, 0], [2, 2], [0, 1]] }, { v: 'KLM', p: [[0, 0], [1, 3], [3, 0]] }, { v: 'ABCD', p: [[0, 0], [3, 0], [2, 2], [0, 2]] },
+  { v: 'PQRST', p: [[0, 0], [0, 2], [1, 3], [2, 2], [2, 0]] }, { v: 'JKLM', p: [[0, 1], [1, 3], [2, 1], [1, 0]] }, { v: 'ABCDEF', p: [[0, 0], [0, 3], [1, 3], [1, 1], [3, 1], [3, 0]] }
+];
+// bentuk besar untuk dikecilkan
+const BSBSR = { 2: BSGNP, 3: [{ v: 'PQRS', p: [[0, 0], [6, 0], [6, 6], [0, 3]] }, { v: 'KLM', p: [[0, 0], [3, 6], [9, 0]] }, { v: 'ABCD', p: [[0, 0], [9, 0], [6, 6], [0, 6]] }, { v: 'PQRST', p: [[0, 0], [0, 3], [3, 6], [6, 3], [6, 0]] }, { v: 'ABCDEF', p: [[0, 0], [0, 6], [3, 6], [3, 3], [9, 3], [9, 0]] }] };
+const bsV = s => [...s.v];
 
-  /* ---------- 4.1.3 Melukis Lukisan Berskala ---------- */
-  lukis: [
-    ({ L, sk }) => ({ q: `Rajah di bawah menunjukkan objek ${L} yang dilukis pada grid segi empat sama bersisi 1 cm. Pada grid yang disediakan, lukis lukisan berskala bagi objek ${L} dengan skala ${sk}.` }),
-    ({ L, sk }) => ({ q: `Objek ${L} dilukis pada grid berpetak 1 cm. Lukis semula objek ${L} pada grid kosong dengan skala ${sk}.` }),
-    ({ L, sk, nm }) => ({ q: `Rajah di bawah menunjukkan objek ${L} yang berbentuk ${nm} pada grid bersisi 1 cm. Dengan menggunakan skala ${sk}, lukis lukisan berskala ${L} pada grid di sebelahnya.` })
-  ],
-  ukuranLukisan: [
-    ({ tp, L, W, sk }) => ({ q: `Sebuah ${tp} berbentuk segi empat tepat berukuran ${bsN(L)} m × ${bsN(W)} m. Hitung panjang dan lebarnya pada lukisan berskala ${sk}.` }),
-    ({ tp, L, W, sk }) => ({ q: `Pelan ${tp} berukuran ${bsN(L)} m × ${bsN(W)} m hendak dilukis dengan skala ${sk}. Apakah ukuran ${tp} itu pada pelan?` }),
-    ({ tp, L, W, sk }) => ({ q: `Lengkapkan: ${vcap(tp)} ${bsN(L)} m × ${bsN(W)} m, skala ${sk} → lukisan ___ cm × ___ cm.` }),
-    ({ tp, L, W, sk, n, ans }) => { const N = vnama(); return Object.assign({ q: `${N} melukis ${tp} berukuran ${bsN(L)} m × ${bsN(W)} m dengan skala ${sk}. ${N} mengira panjang lukisan sebagai ${bsN(L)} ÷ ${bsN(n)} = ${bsN(L / n)} cm. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak menukar meter kepada sentimeter sebelum membahagi dengan n.`)); }
-  ],
-  bacaGrid: [
-    ({ sk, P1, P2 }) => ({ q: `Rajah di bawah menunjukkan pelan sebidang tanah yang dilukis pada grid segi empat sama bersisi 1 cm dengan skala ${sk}. Hitung panjang sebenar sisi ${P1}${P2} dalam meter.` }),
-    ({ sk, P1, P2 }) => ({ q: `Pelan dalam rajah di bawah dilukis pada grid berpetak 1 cm dengan skala ${sk}. Berapakah panjang sebenar pagar ${P1}${P2}?` }),
-    ({ sk, P1, P2 }) => ({ q: `Berdasarkan lukisan berskala ${sk} pada grid berpetak 1 cm di bawah, cari jarak sebenar dari ${P1} ke ${P2}.` })
-  ],
-  gridBeza: [
-    ({ a, b }) => ({ q: `Sebuah objek dilukis pada grid segi empat sama bersisi ${bsN(a)} cm. Lukisan berskalanya dilukis pada grid bersisi ${bsN(b)} cm dengan bilangan petak yang sama. Tentukan skala lukisan itu.` }),
-    () => ({ q: 'Rajah di bawah menunjukkan objek dan lukisannya. Kedua-dua bentuk mempunyai bilangan petak yang sama. Tentukan skala lukisan itu.' }),
-    ({ a, b }) => ({ q: `Lengkapkan: Objek pada grid ${bsN(a)} cm, lukisan pada grid ${bsN(b)} cm (bilangan petak sama). Skala = ___` }),
-    ({ a, b, ans }) => { const N = vnama(); return Object.assign({ q: `Objek pada grid bersisi ${bsN(a)} cm disalin ke grid bersisi ${bsN(b)} cm dengan bilangan petak yang sama. ${N} berkata skalanya ialah ${bsSk(b, a)}. Adakah ${N} betul?` }, salah(N, ans, `${N} menulis nisbah sebenar : lukisan. Skala = sisi petak lukisan : sisi petak objek.`)); }
-  ],
-  bentukL: [
-    ({ a, b, c, d, sk }) => ({ q: `Sebidang tanah berbentuk L. Empat sisinya ialah ${bsN(a)} m, ${bsN(b)} m, ${bsN(c)} m dan ${bsN(d)} m. Hitung panjang setiap sisi itu pada pelan berskala ${sk}.` }),
-    ({ sk }) => ({ q: `Rajah di bawah menunjukkan ukuran sebenar sebidang tanah berbentuk L. Hitung ukuran sisi-sisi yang dilabel pada lukisan berskala ${sk}.` }),
-    ({ a, b, c, d, sk }) => ({ q: `Tapak sebuah rumah berbentuk L dengan sisi ${bsN(a)} m, ${bsN(b)} m, ${bsN(c)} m dan ${bsN(d)} m. Seorang pelukis pelan menggunakan skala ${sk}. Senaraikan ukuran keempat-empat sisi itu pada pelan.` })
-  ],
-  k413: [
-    ({ sk, n, P, A }) => ({ q: `Rajah di bawah menunjukkan pelan sebidang tanah berbentuk L yang dilukis pada grid berpetak 1 cm dengan skala ${sk}. (a) Hitung perimeter sebenar tanah itu. (b) Hitung luas sebenar tanah itu.`, ans: `(a) ${bsM(P)} (b) ${bsM2(A)}` }),
-    ({ L, W, n1, n2, L2, W2, RL, RW }) => ({ q: `Sebuah segi empat tepat berukuran ${bsN(L)} cm × ${bsN(W)} cm ialah lukisan sebuah gelanggang dengan skala ${bsSk(n1)}. (a) Hitung ukuran sebenar gelanggang itu. (b) Gelanggang itu dilukis semula dengan skala ${bsSk(n2)}. Nyatakan ukuran lukisan baharu.`, ans: `(a) ${bsN(RL)} m × ${bsN(RW)} m (b) ${bsN(L2)} cm × ${bsN(W2)} cm`, work: [`(a) ${bsN(L)} × ${bsN(n1)} = ${bsN(L * n1)} cm = ${bsN(RL)} m; ${bsN(W)} × ${bsN(n1)} = ${bsN(W * n1)} cm = ${bsN(RW)} m`, `(b) ${bsN(L * n1)} ÷ ${bsN(n2)} = ${bsN(L2)} cm; ${bsN(W * n1)} ÷ ${bsN(n2)} = ${bsN(W2)} cm`] }),
-    ({ a, b, w, h, k, A1, A2, sk3: sk }) => ({ q: `Objek berbentuk segi empat tepat ${w} petak × ${h} petak dilukis pada grid bersisi ${bsN(a)} cm. Objek itu disalin ke grid bersisi ${bsN(b)} cm dengan bilangan petak yang sama. (a) Tentukan skala lukisan itu. (b) Hitung luas objek dan luas lukisan. (c) Luas lukisan ialah berapa kali luas objek?`, ans: `(a) ${sk} (b) ${bsCm2(A1)} dan ${bsCm2(A2)} (c) ${k} kali`, work: [`(a) Skala = sisi petak lukisan : sisi petak objek = ${bsN(b)} : ${bsN(a)}${`${bsN(b)} : ${bsN(a)}` === sk ? '' : ` = ${sk}`}`, `(b) Objek: ${bsN(w * a)} × ${bsN(h * a)} = ${bsN(A1)} cm²; lukisan: ${bsN(w * b)} × ${bsN(h * b)} = ${bsN(A2)} cm²`, `(c) ${bsN(A2)} ÷ ${bsN(A1)} = ${k}`] })
-  ],
-
-  /* ---------- 4.1.4 Penyelesaian Masalah ---------- */
-  luasBilik: [
-    ({ bl, l, w, sk }) => ({ q: `Pada pelan berskala ${sk}, ${bl} berbentuk segi empat tepat berukuran ${bsN(l)} cm × ${bsN(w)} cm. Hitung luas sebenar ${bl} itu dalam m².` }),
-    ({ bl, sk }) => ({ q: `Rajah di bawah menunjukkan pelan ${bl} dengan skala ${sk}. Berapakah luas lantai sebenar ${bl} itu?` }),
-    ({ bl, l, w, sk }) => ({ q: `Encik Rahman melihat pelan rumah barunya yang berskala ${sk}. ${vcap(bl)} berukuran ${bsN(l)} cm × ${bsN(w)} cm pada pelan. Berapakah luas sebenar ${bl} itu?` }),
-    ({ bl, l, w, sk, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${vcap(bl)} berukuran ${bsN(l)} cm × ${bsN(w)} cm pada pelan berskala ${sk}. ${N} berkata luas sebenarnya ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${N} hanya mendarab luas pada pelan dengan n. Cari panjang dan lebar sebenar dahulu, kemudian darab.`)); }
-  ],
-  laluan: [
-    ({ A, B, C, d1, d2, sk }) => ({ q: `Pada peta berskala ${sk}, jarak dari ${A} ke ${C} ialah ${bsN(d1)} cm dan dari ${C} ke ${B} ialah ${bsN(d2)} cm. Hitung jumlah jarak sebenar perjalanan dari ${A} ke ${B} melalui ${C}, dalam km.` }),
-    ({ A, B, C, sk }) => ({ q: `Rajah di bawah menunjukkan laluan dari ${A} ke ${B} melalui ${C} pada peta berskala ${sk}. Berapakah jumlah jarak sebenar laluan itu?` }),
-    ({ A, B, C, d1, d2, sk }) => ({ q: `Sebuah bas bergerak dari ${A} ke ${C}, kemudian ke ${B}. Pada peta berskala ${sk}, kedua-dua bahagian laluan itu ialah ${bsN(d1)} cm dan ${bsN(d2)} cm. Berapa jauhkah bas itu bergerak?` })
-  ],
-  model: [
-    ({ thing, ml, R }) => ({ q: `Panjang sebuah model ${thing} ialah ${bsN(ml)} cm, manakala panjang ${thing} sebenar ialah ${bsN(R)} m. Tentukan skala model itu.` }),
-    ({ thing, n, R }) => ({ q: `Sebuah model ${thing} dibina dengan skala ${bsSk(n)}. Jika panjang ${thing} sebenar ialah ${bsN(R)} m, berapakah panjang model itu?` }),
-    ({ thing, n, ml }) => ({ q: `Sebuah model ${thing} berskala ${bsSk(n)} panjangnya ${bsN(ml)} cm. Hitung panjang ${thing} sebenar dalam meter.` })
-  ],
-  luasN: [
-    ({ Ad, sk }) => ({ q: `Luas sebuah taman pada lukisan berskala ${sk} ialah ${bsN(Ad)} cm². Hitung luas sebenar taman itu dalam m².` }),
-    ({ Ad, sk, tp }) => ({ q: `Pada sebuah pelan berskala ${sk}, luas ${tp} ialah ${bsN(Ad)} cm². Berapakah luas sebenar ${tp} itu?` }),
-    ({ Ar, sk, tp }) => ({ q: `Luas sebenar ${tp} ialah ${bsN(Ar)} m². Berapakah luasnya pada pelan berskala ${sk}, dalam cm²?` }),
-    ({ Ad, sk, n, ans }) => { const N = vnama(); return Object.assign({ q: `Luas sebuah kawasan pada pelan berskala ${sk} ialah ${bsN(Ad)} cm². ${N} berkata luas sebenarnya ialah ${bsN(Ad * n)} cm². Adakah ${N} betul?` }, salah(N, ans, `${N} mendarab dengan n sahaja. Bagi luas, darab dengan n².`)); }
-  ],
-  kos: [
-    ({ bl, l, w, sk, h, A }) => ({ q: `${vcap(bl)} berukuran ${bsN(l)} cm × ${bsN(w)} cm pada pelan berskala ${sk}. Kos memasang permaidani ialah RM${h} bagi setiap meter persegi. Hitung kos memasang permaidani di seluruh lantai ${bl} itu.` }),
-    ({ tp, l, w, sk, h }) => ({ q: `Sebuah ${tp} berukuran ${bsN(l)} cm × ${bsN(w)} cm pada pelan berskala ${sk}. Pagar akan dipasang di sekeliling ${tp} itu dengan kos RM${h} semeter. Berapakah kos memagar?`, per: true }),
-    ({ bl, l, w, sk, h }) => ({ q: `Pelan berskala ${sk} menunjukkan lantai ${bl} berukuran ${bsN(l)} cm × ${bsN(w)} cm. Jika harga jubin ialah RM${h} semeter persegi, berapakah kos jubin untuk lantai itu?` })
-  ],
-  masa: [
-    ({ A, B, d, sk, v }) => ({ q: `Jarak dari ${A} ke ${B} pada peta berskala ${sk} ialah ${bsN(d)} cm. Sebuah kereta bergerak pada laju purata ${v} km/j. Berapakah masa yang diambil, dalam minit?` }),
-    ({ A, B, d, sk, v }) => ({ q: `Pada peta berskala ${sk}, panjang jalan dari ${A} ke ${B} ialah ${bsN(d)} cm. Puan Lim menunggang motosikal pada laju ${v} km/j. Hitung masa perjalanannya dalam minit.` }),
-    ({ A, B, d, sk, t }) => ({ q: `Jarak ${A} ke ${B} pada peta berskala ${sk} ialah ${bsN(d)} cm. Sebuah bas mengambil masa ${t} minit untuk perjalanan itu. Hitung laju purata bas dalam km/j.`, inv: true })
-  ],
-  k414: [
-    ({ sk, n, r1, r2, h }) => ({ q: `Pelan sebuah rumah dilukis dengan skala ${sk}. ${vcap(r1.t)} berukuran ${bsN(r1.l)} cm × ${bsN(r1.w)} cm dan ${r2.t} berukuran ${bsN(r2.l)} cm × ${bsN(r2.w)} cm pada pelan. (a) Hitung luas sebenar setiap bilik. (b) Kos memasang lantai vinil ialah RM${h} semeter persegi. Hitung jumlah kos untuk kedua-dua bilik.` }),
-    ({ sk, A, B, C, d1, d2, d3, v }) => ({ q: `Pada peta berskala ${sk}, laluan pertama dari ${A} ke ${B} ialah jalan terus sepanjang ${bsN(d1)} cm. Laluan kedua melalui ${C}: ${bsN(d2)} cm dan ${bsN(d3)} cm. (a) Hitung jarak sebenar setiap laluan. (b) Jika laju purata ialah ${v} km/j, berapa minit dapat dijimatkan dengan memilih laluan yang lebih pendek?` }),
-    ({ sk, l, w, g, h }) => ({ q: `Sebuah kebun berbentuk segi empat tepat berukuran ${bsN(l)} cm × ${bsN(w)} cm pada pelan berskala ${sk}. Pagar akan dipasang di sekeliling kebun kecuali pintu pagar selebar ${bsN(g)} m. (a) Hitung perimeter sebenar kebun. (b) Kos pagar ialah RM${h} semeter. Hitung kos memasang pagar itu.` })
-  ]
-};
-
-/* =================== pembina soalan (r = bsRG atau bsRW) =================== */
 const BS = {};
-// faktor lukisan k = [p, q] (lukisan = objek × p/q)
-const BSK_KECIL = [[1, 2], [1, 3], [1, 4], [1, 5], [2, 3], [3, 4]], BSK_BESAR = [[2, 1], [3, 1], [3, 2], [4, 1], [5, 2]];
-const bsKtxt = ([p, q]) => (q === 1 ? `${p} kali` : `${p}/${q} kali`);
-const bsRatio = ([p, q]) => `${p} : ${q}`;    // lukisan : objek, termudah
-// objek a × b (integer) dengan faktor k menghasilkan lukisan kemas (≤ 1 t.p.)
-function bsPair(r, big) {
-  let k, a, b, a2, b2;
-  do {
-    k = r.p(big == null ? (r.f() < .7 ? BSK_KECIL : BSK_BESAR) : big ? BSK_BESAR : BSK_KECIL);
-    a = r.i(2, big ? 9 : 30); b = r.i(2, big ? 8 : 24); a2 = a * k[0] / k[1]; b2 = b * k[0] / k[1];
-  } while (a === b || a < b || a > 3 * b || !bsTidy(a2, 1) || !bsTidy(b2, 1) || a2 > 40);
-  return { k, a, b, a2, b2 };
-}
-/* ---------- 4.1.1 ---------- */
-BS.nisbah = (r, big) => {
-  const { k, a, b, a2, b2 } = bsPair(r, big), ob = r.p(BSOBJ), ans = bsRatio(k), rev = bsRatio([k[1], k[0]]);
-  const work = [`Lukisan : objek = ${bsN(a2)} : ${a}`, `= ${bsRatio(k)} (bahagi dengan faktor sepunya)`, `Semak lebar: ${bsN(b2)} : ${b} = ${bsRatio(k)}`];
-  return GEN_LQ('nisbah', { ob, a, b, a2, b2, rev, ans, work }, { fig: bsRects([{ w: a, h: b, c: 'tr', t: 'Objek', wl: bsCm(a), hl: bsCm(b) }, { w: a2, h: b2, c: 'am', t: 'Lukisan', wl: bsCm(a2), hl: bsCm(b2) }], 'Objek dan lukisan berskala') });
-};
-BS.kali = r => {
-  const { k, a, a2 } = bsPair(r), ob = r.p(BSOBJ), nm = r.p(['terpanjang', 'tapak', 'atas', 'kiri']);
-  const small = k[0] < k[1], ans = `${small ? 'Dikecilkan' : 'Dibesarkan'}; setiap ukuran lukisan = ${bsKtxt(k)} ukuran objek`;
-  return GEN_LQ('kali', { a, a2, ob, nm, f: bsFr(k[0], k[1]), ans, work: [`${bsN(a2)} ÷ ${a} = ${bsFr(k[0], k[1])}`, small ? `${bsFr(k[0], k[1])} < 1, maka lukisan dikecilkan.` : `${bsFr(k[0], k[1])} > 1, maka lukisan dibesarkan.`] });
-};
-// objek + tiga calon (satu berskala, dua diregang)
-function bsKenalData(r) {
-  for (;;) {
-    const sh = r.p(BSHAPE), kc = r.p([1, 3]), kd = r.p([1, 2, 3].filter(x => x !== kc));
-    const W = Math.max(...sh.p.map(p => p[0])), H = Math.max(...sh.p.map(p => p[1])), ar = W / H;
-    const st = [[kc, kc], [kc, kd], [kd, kc]];
-    // calon diregang tidak boleh sebentuk (nisbah kotak sama atau songsang)
-    if (st.slice(1).some(([sx, sy]) => { const a2 = (W * sx) / (H * sy); return Math.abs(a2 - ar) < 1e-9 || Math.abs(a2 - 1 / ar) < 1e-9; })) continue;
-    const order = bsShuf(r, [0, 1, 2]), L = ['A', 'B', 'C'];
-    const X = L[order.indexOf(0)], Y = L[order.indexOf(r.p([1, 2]))];
-    const cell = 13, mk = ([sx, sy], c, t) => ({ cols: W * 3 + 2, rows: H * 3 + 2, cell, title: t, tc: c, shapes: [{ pts: sh.p.map(([i, j]) => [i * sx, j * sy]), c, ox: 1, oy: 1 }], gap: 18 });
-    const panels = [Object.assign(mk([2, 2], 'tr', 'Objek'), { gap: 30 })].concat(order.map((o, i) => mk(st[o], 'am', L[i])));
-    return { sh, kc, X, Y, kt: bsKtxt([kc, 2]), fig: bsGridFig(panels, 'Objek dan tiga lukisan A, B dan C') };
-  }
-}
+/* =================== maksud lukisan berskala · mudah =================== */
+// objek dan empat lukisan pada satu grid; dua sahaja lukisan berskala
 BS.kenal = r => {
-  const d = bsKenalData(r);
-  return GEN_LQ('kenal', { X: d.X, Y: d.Y, kt: d.kt, ans: `Lukisan ${d.X}`, work: [`Lukisan ${d.X}: setiap sisi = ${d.kt} sisi objek yang sepadan, jadi bentuknya sama.`, 'Dua lukisan lain diregangkan secara berbeza pada arah mengufuk dan mencancang, jadi bentuknya berubah.'] }, { fig: d.fig });
+  const S = r.p(BSGNP), ok = bsSh(r, [[.5, .5], [1.5, 1.5], [1, 1], [2, 2]]).slice(0, 2), no = bsSh(r, [[.5, 1], [1.5, 1], [1, 1.5], [1, .5], [2, 1]]).slice(0, 2), L = bsSh(r, ok.map(k => [k, 1]).concat(no.map(k => [k, 0])));
+  const kotak = [{ p: S.p, o: 1 }].concat(L.map(([k, y], i) => ({ p: bsGs(S.p, 0, 0, k[0], k[1]), k, y, i: i + 1 }))), COL = 20; let x = 1, brs = [[]], w = 1;
+  kotak.forEach(b => { const [a] = bsWH(b.p); if (x + a + 1 > COL) { brs.push([]); x = 1; } b.x = x; brs[brs.length - 1].push(b); x += a + 2; });
+  let y = 0; brs.slice().reverse().forEach(R => { y += 2; R.forEach(b => { b.y0 = y; }); y += Math.max(...R.map(b => bsWH(b.p)[1])); }); y += 1;
+  const d = kotak.flatMap(b => [{ p: bsGs(b.p, b.x, b.y0), c: b.o ? 'tr' : 'am', v: b.o ? bsV(S) : null }, { tx: [b.x + bsWH(b.p)[0] / 2, b.y0 - 1.1, b.o ? 'Objek' : `Rajah ${b.i}`, b.o ? 'tr' : 'am'] }]);
+  const J = L.map((z, i) => z[1] ? `Rajah ${i + 1}` : 0).filter(Boolean);
+  return bsQ('maksud', `Gambar rajah menunjukkan objek <i>${S.v}</i> dan empat lukisan yang mewakili objek itu pada grid segi empat sama.<br>Nyatakan rajah yang merupakan lukisan berskala bagi objek <i>${S.v}</i>.`, bsDan(J),
+    ['Lukisan berskala: semua sisi mesti berkadaran dengan sisi objek.'].concat(L.map(([k, y], i) => y ? `Rajah ${i + 1}: semua sisi ialah ${k[0] === 1 ? '1' : bsFr(k[0] * 2, 2)} kali sisi objek. Maka, lukisan berskala.` : `Rajah ${i + 1}: sisi mengufuk ialah ${bsFr(k[0] * 2, 2)} kali, tetapi sisi mencancang ialah ${bsFr(k[1] * 2, 2)} kali sisi objek. Maka, bukan lukisan berskala.`)), bsPan([{ g: [COL, y], u: 22, d }], 'Objek dan empat lukisan pada grid'));
 };
-BS.sisiHilang = r => {
-  const { k, a, b, a2, b2 } = bsPair(r), ob = r.p(BSOBJ);
-  return GEN_LQ('sisiHilang', { ob, a, b, a2, ans: bsCm(b2), work: [`Faktor = ${bsN(a2)} ÷ ${a} = ${bsFr(k[0], k[1])}`, `Lebar lukisan = ${b} × ${bsFr(k[0], k[1])} = ${bsN(b2)} cm`] },
-    { fig: bsRects([{ w: a, h: b, c: 'tr', t: 'Objek', wl: bsCm(a), hl: bsCm(b) }, { w: a2, h: b2, c: 'am', t: 'Lukisan', wl: bsCm(a2), hl: 'x cm' }], 'Objek dan lukisan dengan sisi x') });
+BS.semula = r => {
+  const S = r.p(BSGNP.filter(s => bsWH(s.p)[0] <= 4)), kb = r.p([1.5, 2]), [w, h] = bsWH(S.p), W = 1 + w + 2 + w / 2 + 2 + w * kb + 1, H = Math.max(h * kb, h) + 2, o = { p: bsGs(S.p, 1, 1), c: 'tr' };
+  const A = [{ p: bsGs(S.p, w + 3, 1, .5), c: 'am' }, { p: bsGs(S.p, w * 1.5 + 5, 1, kb), c: 'gr' }, { tx: [w + 3 + w / 4, h / 2 + 1.7, '(a)', 'am'] }, { tx: [w * 1.5 + 5 + w * kb / 2, h * kb + 1.55, '(b)', 'gr'] }];
+  return bsLk(bsJ('Gambar rajah menunjukkan suatu bentuk pada grid segi empat sama. Pada grid yang sama, lukis semula bentuk itu dengan menggunakan', 'saiz yang lebih kecil,', 'saiz yang lebih besar.'), 'Contoh lukisan ditunjukkan dalam gambar rajah.', [`(a) Darab setiap sisi dengan ${fr(1, 2)}.`, `(b) Darab setiap sisi dengan ${bsFr(kb * 2, 2)}.`, 'Semua sudut dikekalkan. Nombor lain juga boleh digunakan jika semua sisi didarab dengan nombor yang sama.'], bsPan([{ g: [W, H], u: 22, d: [o] }]), bsPan([{ g: [W, H], u: 22, d: [o].concat(A) }]));
 };
-BS.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-BS.semak = (r, yes) => {
-  yes = yes == null ? r.f() < .5 : yes;
-  let { k, a, b, a2, b2 } = bsPair(r), ob = r.p(BSOBJ);
-  if (!yes) { const d = r.p([1, 2, -1]); b2 = b2 + d > 0 && b2 + d !== b2 ? b2 + d : b2 + 1; }
-  const ra = a2 / a, rb = b2 / b, same = Math.abs(ra - rb) < 1e-9;
-  const ans = same ? `Ya, kerana nisbah panjang dan nisbah lebar sama (${bsRatio(k)})` : `Bukan, kerana nisbah panjang (${bsFr(Math.round(a2 * 10), a * 10)}) tidak sama dengan nisbah lebar (${bsFr(Math.round(b2 * 10), b * 10)})`;
-  return GEN_LQ('semak', { ob, a, b, a2, b2, ans, work: [`Panjang: ${bsN(a2)} ÷ ${a} = ${bsFr(Math.round(a2 * 10), a * 10)}`, `Lebar: ${bsN(b2)} ÷ ${b} = ${bsFr(Math.round(b2 * 10), b * 10)}`, same ? 'Kedua-dua nisbah sama, maka lukisan itu berskala.' : 'Nisbah berbeza, maka bentuk berubah dan lukisan itu bukan lukisan berskala.'] },
-    { fig: bsRects([{ w: a, h: b, c: 'tr', t: 'Objek', wl: bsCm(a), hl: bsCm(b) }, { w: a2, h: b2, c: 'am', t: 'Lukisan', wl: bsCm(a2), hl: bsCm(b2) }], 'Objek dan lukisan') });
+// jadual sisi (Cetusan Minda)
+BS.banding = r => {
+  const [a, b] = r.p([[2, 1], [3, 1], [1, 2]]), S = r.p([{ v: 'PQR', p: [[0, 0], [4, 0], [0, 2]] }, { v: 'KLM', p: [[0, 0], [2, 0], [0, 4]] }, { v: 'ABCD', p: [[0, 0], [4, 0], [4, 2], [0, 2]] }]), k = a / b, v = bsV(S), n = v.length, [w, h] = bsWH(S.p), e = [[0, 1], [0, n - 1]], L = e.map(([i, j]) => bsSeg(S.p[i], S.p[j]));
+  const fig = bsPan([{ g: [w + w * k + 4, Math.max(h, h * k) + 2], u: 24, d: [{ p: bsGs(S.p, 1, 1), c: 'tr', v }, { p: bsGs(S.p, w + 3, 1, k), c: 'am', v: bsPr(v) }] }]);
+  const nm = ([i, j], q = '') => `<i>${v[i]}${q}${v[j]}${q}</i>`;
+  return bsQ('maksud', bsJ(`Gambar rajah menunjukkan objek <i>${S.v}</i> dan lukisan berskala <i>${bsPr(v).join('')}</i> pada grid segi empat sama.`, `Nyatakan panjang, dalam unit, sisi ${nm(e[0])}, ${nm(e[0], '′')}, ${nm(e[1])} dan ${nm(e[1], '′')}.`, `Lengkapkan ayat ini: Setiap sisi lukisan berskala ialah ___ kali sisi objek yang sepadan.`), bsA(e.map((x, i) => `${nm(x)} = ${L[i]} unit, ${nm(x, '′')} = ${bsN(L[i] * k)} unit`).join('<br>'), bsFr(a, b)),
+    e.map((x, i) => `${fr(nm(x, '′'), nm(x))} = ${fr(bsN(L[i] * k), L[i])}${bsFr(L[i] * k, L[i]) === fr(bsN(L[i] * k), L[i]) ? '' : ` = ${bsFr(a, b)}`}`).concat(['Kedua-dua nisbah adalah sama.']), fig);
 };
-const BSTRI = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [4, 6, 8], [6, 9, 12], [8, 10, 14], [9, 12, 15], [10, 12, 16], [4, 5, 6]];
-BS.segitiga = r => {
-  let t, k, d; do { t = r.p(BSTRI); k = r.p(BSK_KECIL.concat(BSK_BESAR)); d = t.map(x => x * k[0] / k[1]); } while (!d.every(x => bsTidy(x, 1)) || d[2] > 40);
-  const [s1, s2, s3] = t, per = d[0] + d[1] + d[2];
-  // rajah: segi tiga objek & lukisan (bentuk lebih kurang)
-  const tri = (x0, sc, c, l) => {
-    const A = [x0, 150], Bp = [x0 + s3 * sc, 150], ca = (s2 * s2 + s3 * s3 - s1 * s1) / (2 * s2 * s3), sa = Math.sqrt(1 - ca * ca), Cp = [x0 + s2 * sc * ca, 150 - s2 * sc * sa];
-    return `<polygon points="${[A, Bp, Cp].map(p => bsF(p[0]) + ',' + bsF(p[1])).join(' ')}" style="fill:var(--${c});fill-opacity:.18;stroke:var(--${c})" stroke-width="3" stroke-linejoin="round"/>`
-      + bsT((A[0] + Bp[0]) / 2, 166, l[2], c, 14) + bsT((A[0] + Cp[0]) / 2 - 10, (A[1] + Cp[1]) / 2, l[1], c, 14, 'end') + bsT((Bp[0] + Cp[0]) / 2 + 10, (Bp[1] + Cp[1]) / 2, l[0], c, 14, 'start');
-  };
-  const f = k[0] / k[1], so = f > 1 ? 120 / s3 / Math.min(f, 1.5) : 120 / s3, sd = so * Math.max(.55, Math.min(1.5, f));
-  const fig = bsSvg(420, 180, bsT(100, 14, 'Objek', 'tr', 15) + bsT(320, 14, 'Lukisan', 'am', 15) + tri(40, so, 'tr', [bsCm(s1), bsCm(s2), bsCm(s3)]) + tri(250, sd, 'am', [bsCm(d[0]), 'x cm', 'y cm']), 'Segi tiga objek dan lukisan');
-  return GEN_LQ('segitiga', { s1, s2, s3, d1: d[0], per, ans: `${bsCm(d[1])} dan ${bsCm(d[2])}`, work: [`Faktor = ${bsN(d[0])} ÷ ${s1} = ${bsFr(k[0], k[1])}`, `${s2} × ${bsFr(k[0], k[1])} = ${bsN(d[1])} cm`, `${s3} × ${bsFr(k[0], k[1])} = ${bsN(d[2])} cm`].concat([`(Perimeter lukisan = ${bsN(per)} cm)`]) }, { fig });
+BS.sudut = r => {
+  const [t, k] = r.p([[35, 1.6], [40, 1.7], [50, .6], [55, .55], [65, .5], [30, 1.8], [25, 1.6]]), jenis = r.i(0, 1), N = r.p(BSNAMA), H = 4 * Math.tan(t * Math.PI / 180), s = Math.min(1, 4 / H), p = [[0, 0], [4 * s, 0], [4 * s, H * s]], w = 4 * s;
+  const mk = (kk, dx, c, v, a) => ({ p: bsGs(p, dx, 0, kk), c, v, ra: [1], a });
+  const fig = bsUk([mk(1, 0, 'tr', ['P', 'Q', 'R'], { 0: t + '°' }), mk(k, w + 1.6, 'am', ["P′", "Q′", "R′"], null), { tx: [w / 2, -1.2, 'Objek', 'tr'] }, { tx: [w + 1.6 + w * k / 2, -1.2, 'Lukisan berskala', 'am'] }], { W: 330, H: 200 });
+  return jenis ? bsQ('maksud', `Segi tiga <i>P′Q′R′</i> ialah lukisan berskala bagi segi tiga <i>PQR</i>.<br>Diberi ∠<i>QPR</i> = ${t}°, nyatakan saiz ∠<i>Q′P′R′</i> dan ∠<i>P′R′Q′</i>.`, `∠<i>Q′P′R′</i> = ${t}°, ∠<i>P′R′Q′</i> = ${90 - t}°`, ['Saiz sudut dalam lukisan berskala sama dengan saiz sudut objek.', `∠<i>Q′P′R′</i> = ∠<i>QPR</i> = ${t}°`, `∠<i>P′R′Q′</i> = 180° − 90° − ${t}° = ${90 - t}°`], fig)
+    : bsQ('maksud', `Segi tiga <i>P′Q′R′</i> ialah lukisan berskala bagi segi tiga <i>PQR</i>. ${N} berkata, “∠<i>Q′P′R′</i> ${k > 1 ? 'lebih besar' : 'lebih kecil'} daripada ${t}° kerana lukisan itu ${k > 1 ? 'lebih besar' : 'lebih kecil'} daripada objek.”<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Saiz sudut tidak berubah dalam lukisan berskala, maka ∠<i>Q′P′R′</i> = ${t}°.`, ['Dalam lukisan berskala, panjang sisi berubah mengikut kadaran.', 'Saiz sudut sentiasa sama dengan objek.'], fig);
 };
-BS.k411 = (r, v) => {
-  let pw, ph, W; do { pw = r.p([4, 5, 6, 8, 10, 12, 15]); ph = r.p([3, 4, 6, 8, 9, 10]); W = pw * r.p([2, 3, 4, 1.5, 2.5]); } while (pw === ph || !Number.isInteger(W) || !bsTidy(ph * W / pw, 1));
-  const H = ph * W / pw, P2 = 2 * (W + H);
-  const kk = r.p([[1, 2], [2, 1], [3, 1], [1, 3], [3, 2]]); let ra, rb; do { ra = r.i(4, 15); rb = r.i(3, 12); } while (ra === rb || !bsTidy(ra * kk[0] / kk[1], 1) || !bsTidy(rb * kk[0] / kk[1], 1));
-  const da = ra * kk[0] / kk[1], db = rb * kk[0] / kk[1];
-  const { k, a: ta, b: tb, a2: xa0, b2: xb0 } = bsPair(r), good = r.f() < .5 ? 'P' : 'Q';
-  const bad = [xa0, xb0 + (xb0 > 2 ? -1 : 1)];
-  const [xa, xb] = good === 'P' ? [xa0, xb0] : bad, [ya, yb] = good === 'P' ? bad : [xa0, xb0];
-  let t, kt2, dl; do { t = r.p(BSTRI); kt2 = r.p([[1, 2], [2, 1], [3, 1], [3, 2], [5, 2]]); dl = t.map(x => x * kt2[0] / kt2[1]); } while (!dl.every(x => bsTidy(x, 1)));
-  return GEN_LQ('k411', { pw, ph, W, H, P2, ra, rb, k: kk, da, db, A1: ra * rb, A2: da * db, X: 'P', Y: 'Q', ta, tb, xa, xb, ya, yb, good, kt: bsRatio(k), s1: t[0], s2: t[1], s3: t[2], dl, k2: kt2 });
+const BSBS = [
+  ['Semua ukuran dalam lukisan berskala adalah berkadaran dengan ukuran objek.', 1, 'Itulah maksud lukisan berskala.'],
+  ['Lukisan berskala mesti lebih kecil daripada objek.', 0, 'Lukisan berskala boleh lebih besar, lebih kecil atau sama saiz dengan objek.'],
+  ['Saiz sudut dalam lukisan berskala sama dengan saiz sudut objek.', 1, 'Hanya panjang sisi berubah mengikut kadaran.'],
+  ['Jika panjang setiap sisi objek ditambah 3 cm, lukisan berskala sentiasa diperoleh.', 0, 'Setiap sisi mesti didarab dengan nombor yang sama, bukan ditambah.'],
+  ['Peta sebuah negeri yang dilukis dengan skala 1 cm : 20 km ialah lukisan berskala.', 1, 'Semua jarak pada peta itu berkadaran dengan jarak sebenar.'],
+  ['Jika panjang objek didarab dengan 2 dan lebarnya didarab dengan 3, lukisan berskala diperoleh.', 0, 'Panjang dan lebar mesti didarab dengan nombor yang sama.'],
+  ['Lukisan yang sama saiz dengan objek juga ialah lukisan berskala.', 1, 'Skalanya ialah 1 : 1.'],
+  ['Bentuk lukisan berskala boleh berbeza daripada bentuk objek.', 0, 'Bentuk tidak berubah kerana semua sudut dikekalkan dan semua sisi berkadaran.']
+];
+BS.bs = r => { const [s, ok, w] = r.p(BSBS); return bsQ('maksud', `Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>${s}`, `${ok ? 'Betul' : 'Salah'}. ${w}`, ['Dalam lukisan berskala, setiap sisi objek didarab dengan nombor yang sama dan saiz sudut tidak berubah.', `Maka, pernyataan itu ${ok ? 'betul' : 'salah'}.`]); };
+
+/* =================== maksud · sederhana =================== */
+const BSDUA = (a, b, c, d, o = {}) => bsUk([{ p: [[0, 0], [a, 0], [a, b], [0, b]], c: 'tr', s: [`${bsN(a)} cm`, `${bsN(b)} cm`] }, { p: bsGs([[0, 0], [c, 0], [c, d], [0, d]], a + (a + c) * .32, 0), c: 'am', s: [o.x || `${bsN(c)} cm`, o.y || `${bsN(d)} cm`] }].concat(o.tanpa ? [] : [{ tx: [a / 2, -(a + c) * .16, 'Objek', 'tr'] }, { tx: [a + (a + c) * .32 + c / 2, -(a + c) * .16, 'Lukisan', 'am'] }]), { W: 330, H: 190 });
+BS.semak = r => {
+  const [a, b, c, d] = r.p([[12, 8, 9, 6], [10, 6, 15, 9], [8, 5, 12, 8], [12, 9, 8, 6], [15, 10, 9, 5], [6, 4, 9, 6], [14, 8, 7, 5], [10, 8, 5, 4], [9, 6, 12, 9]]), ok = a * d === b * c;
+  return bsQ('maksud', 'Gambar rajah menunjukkan sebuah segi empat tepat dan lukisannya.<br>Tentukan sama ada lukisan itu lukisan berskala atau bukan. Berikan sebab untuk jawapan anda.', ok ? `Ya. Panjang dan lebar lukisan masing-masing ialah ${bsFr(c, a)} kali panjang dan lebar objek.` : 'Bukan. Panjang dan lebar lukisan tidak mengikut kadaran yang sama.', [`Nisbah panjang: ${fr(c, a)}${bsFr(c, a) === fr(c, a) ? '' : ` = ${bsFr(c, a)}`}`, `Nisbah lebar: ${fr(d, b)}${bsFr(d, b) === fr(d, b) ? '' : ` = ${bsFr(d, b)}`}`, ok ? 'Kedua-dua nisbah adalah sama.' : 'Kedua-dua nisbah tidak sama.'], BSDUA(a, b, c, d));
 };
-/* ---------- 4.1.2 ---------- */
-const BSN_PELAN = [20, 25, 40, 50, 80, 100, 200, 250, 300, 400, 500, 1000];
-const BSN_PETA = [10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000];
-const bsRu = n => (n >= 100000 ? `${bsN(n / 100000)} km` : n >= 100 ? `${bsN(n / 100)} m` : `${bsN(n)} cm`);
-BS.tafsir = r => {
-  const n = r.p(BSN_PELAN.concat(BSN_PETA)), ctx = n >= 10000 ? 'peta' : r.p(['pelan', 'lukisan']);
-  return GEN_LQ('tafsir', { n, rt: bsReal(n), ru: bsRu(n), ctx, ans: bsRu(n), work: [`Skala ${bsSk(n)}: 1 cm mewakili ${bsN(n)} cm`, `${bsReal(n)}`] });
+BS.cariX = r => {
+  const [a, b, c, d] = r.p([[12, 8, 9, 6], [10, 6, 15, 9], [8, 6, 12, 9], [15, 9, 10, 6], [12, 7, 6, 3.5], [9, 6, 12, 8], [14, 10, 7, 5], [16, 10, 8, 5], [10, 4, 15, 6]]), t = r.i(0, 1);
+  return bsQ('maksud', 'Gambar rajah menunjukkan sebuah segi empat tepat dan lukisan berskalanya.<br>Hitung nilai <i>x</i>.', `<i>x</i> = ${bsN(t ? d : c)}`, t ? [`${fr(bsI('x'), b)} = ${fr(bsN(c), a)}`, `<i>x</i> = ${fr(bsN(c), a)} × ${b} = ${bsN(d)}`] : [`${fr(bsI('x'), a)} = ${fr(bsN(d), b)}`, `<i>x</i> = ${fr(bsN(d), b)} × ${a} = ${bsN(c)}`], BSDUA(a, b, c, d, t ? { y: '<tspan font-style="italic">x</tspan> cm' } : { x: '<tspan font-style="italic">x</tspan> cm' }));
 };
-const BSSK_J = [[[40, 1], 'k'], [[200, 1], 'k'], [[5, 1], 'k'], [[1, 1], 's'], [[1, 2], 'b'], [[1, 3], 'b'], [[1, 4], 'b'], [[1, 10], 'b'], [[3, 2], 'k'], [[2, 5], 'b']];
-const BSJ_TXT = { k: ['Dikecilkan', 'lebih kecil'], s: ['Sama saiz', 'sama saiz'], b: ['Dibesarkan', 'lebih besar'] };
-BS.jenisSkala = (r, k) => {
-  const [[a, b], j] = k == null ? r.p(BSSK_J) : BSSK_J[k % BSSK_J.length], sk = bsSk(a, b), ob = r.p(BSOBJ.concat(['seekor rama-rama', 'sebuah bangunan']));
-  const claim = j === 'k' ? 'lebih besar' : 'lebih kecil', nv = bsFr(a, b);
-  const ans = j === 'k' ? `${BSJ_TXT.k[0]}, kerana n = ${nv} > 1` : j === 's' ? `${BSJ_TXT.s[0]}, kerana n = 1` : `${BSJ_TXT.b[0]}, kerana 0 < n = ${nv} < 1`;
-  return GEN_LQ('jenisSkala', { sk, ob, claim, ans, work: [`n = ${nv}`, j === 'k' ? 'n > 1: ukuran lukisan = ukuran sebenar ÷ n, lebih kecil.' : j === 's' ? 'n = 1: ukuran lukisan = ukuran sebenar.' : `0 < n < 1: ukuran lukisan = ukuran sebenar × ${bsFr(b, a)}, lebih besar.`] });
+BS.tigaXY = r => {
+  const [a, b, c, k] = r.p([[6, 8, 10, 1.5], [6, 8, 10, .5], [9, 12, 15, 2 / 3], [5, 12, 13, .5], [8, 6, 10, 1.5], [12, 9, 15, 2 / 3], [4, 3, 5, 2]]), p = [[0, 0], [b, 0], [0, a]], x = '<tspan font-style="italic">x</tspan> cm', y = '<tspan font-style="italic">y</tspan> cm', K = bsFr(Math.round(k * 6), 6);
+  return bsQ('maksud', 'Gambar rajah menunjukkan sebuah segi tiga dan lukisan berskalanya.<br>Hitung nilai <i>x</i> dan nilai <i>y</i>.', `<i>x</i> = ${bsN(b * k)}, <i>y</i> = ${bsN(c * k)}`, [`${fr(bsN(a * k), a)} = ${K}, maka setiap sisi lukisan berskala ialah ${K} kali sisi objek.`, `<i>x</i> = ${K} × ${b} = ${bsN(b * k)}`, `<i>y</i> = ${K} × ${c} = ${bsN(c * k)}`], bsUk([{ p, c: 'tr', ra: [0], s: [`${b} cm`, `${c} cm`, `${a} cm`] }, { p: bsGs(p, b * 1.55, 0, k), c: 'am', ra: [0], s: [x, y, `${bsN(a * k)} cm`] }], { W: 330, H: 190 }));
 };
-BS.sebenar = r => {
-  let n, d; do { n = r.p(BSN_PELAN); d = r.p([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 1.5, 2.5, 3.5, 4.5, 6.5, 7.5]); } while (!bsTidy(d * n / 100, 2));
-  const R = d * n / 100, ctx = r.p(['dewan', 'koridor', 'padang', 'kolam renang', 'bilik darjah', 'kantin']);
-  return GEN_LQ('sebenar', { d, n, sk: bsSk(n), ctx, ans: bsM(R), work: [`Ukuran sebenar = ukuran lukisan × n`, `= ${bsN(d)} × ${bsN(n)} = ${bsN(d * n)} cm`, `= ${bsN(R)} m`] }, { fig: bsBarFig(d, bsCm(d), `Skala ${bsSk(n)}`) });
-};
-BS.lukisan = r => {
-  let n, d; do { n = r.p(BSN_PELAN); d = r.p([2, 3, 4, 5, 6, 8, 10, 12, 1.5, 2.5, 4.5, 7.5]); } while (!bsTidy(d * n / 100, 2) || d * n / 100 < 1);
-  const R = d * n / 100, ctx = r.p(['dewan', 'pagar', 'tembok', 'balkoni', 'jambatan kecil', 'landasan']);
-  return GEN_LQ('lukisan', { R, n, sk: bsSk(n), ctx, ans: bsCm(d), work: [`${bsN(R)} m = ${bsN(R * 100)} cm`, `Ukuran lukisan = ukuran sebenar ÷ n = ${bsN(R * 100)} ÷ ${bsN(n)}`, `= ${bsN(d)} cm`] });
-};
-BS.cariSkala = (r, kind) => {
-  kind = kind || r.p(['m', 'm', 'km', 'besar']);
-  let dcm, rcm, dt, rt, thing, wrong;
-  if (kind === 'm') { const n = r.p(BSN_PELAN); dcm = r.p([2, 4, 5, 6, 8, 10, 12, 15]); rcm = dcm * n; if (!bsTidy(rcm / 100, 2)) return BS.cariSkala(r, kind); dt = bsCm(dcm); rt = bsM(rcm / 100); thing = r.p(['sebuah bas', 'sebuah dewan', 'sebuah bot', 'sebatang tiang', 'sebuah kontena']); wrong = bsSk(rcm / 100, dcm); }
-  else if (kind === 'km') { const n = r.p(BSN_PETA); dcm = r.p([2, 3, 4, 5, 6, 8]); rcm = dcm * n; if (!bsTidy(rcm / 100000, 2)) return BS.cariSkala(r, kind); dt = bsCm(dcm); rt = bsKm(rcm / 100000); thing = 'jarak dua bandar'; wrong = bsSk(rcm / 100000, dcm); }
-  else { const q = r.p([2, 4, 5, 8, 10]); rcm = r.p([0.5, 0.8, 1.2, 1.5, 2, 2.5]); dcm = rcm * q; if (!bsTidy(dcm, 1)) return BS.cariSkala(r, kind); dt = bsCm(dcm); rt = bsCm(rcm); thing = r.p(['seekor semut', 'seekor kumbang', 'sebiji butang']); wrong = bsSk(q, 1); }
-  const g = 1, num = Math.round(rcm * 10), den = Math.round(dcm * 10), ans = bsSk(num, den);
-  const work = [kind === 'm' ? `${rt} = ${bsN(rcm)} cm` : kind === 'km' ? `${rt} = ${bsN(rcm)} cm` : 'Kedua-dua ukuran sudah dalam cm.', `Skala = ${bsN(dcm)} : ${bsN(rcm)}`, `= 1 : ${bsN(rcm)} ÷ ${bsN(dcm)} = ${ans}`];
-  return GEN_LQ('cariSkala', { dt, rt, thing, wrong: wrong === ans ? bsSk(num * 10, den) : wrong, ans, work });
-};
-BS.peta = r => {
-  let n, d; do { n = r.p(BSN_PETA); d = r.p([2, 3, 4, 5, 6, 8, 2.5, 3.5, 4.5, 7.5, 1.5]); } while (!bsTidy(d * n / 100000, 2));
-  const km = d * n / 100000, [A, B] = r.p(BSTEMPAT), sk = bsSk(n);
-  const work = [`1 cm mewakili ${bsN(n)} cm = ${bsN(n / 100000)} km`, `Jarak sebenar = ${bsN(d)} × ${bsN(n / 100000)} = ${bsN(km)} km`];
-  const o = GEN_LQ('peta', { d, n, km, sk, A, B, ans: bsKm(km), work }, { fig: bsMapFig(A, B, bsCm(d), sk) });
-  if (o.q.startsWith('Jarak sebenar antara')) { o.ans = bsCm(d); o.work = [`${bsN(km)} km = ${bsN(km * 100000)} cm`, `Jarak pada peta = ${bsN(km * 100000)} ÷ ${bsN(n)} = ${bsN(d)} cm`]; o.fig = bsMapFig(A, B, '? cm', sk); }
-  return o;
-};
-BS.besar = r => {
-  let q, R, d; do { q = r.p([2, 3, 4, 5, 8, 10]); R = r.p([0.5, 0.6, 0.8, 1.2, 1.5, 2, 2.5, 3]); d = R * q; } while (!bsTidy(d, 1) || d > 20);
-  const [ob, ukur] = r.p(BSKECIL), sk = bsSk(1, q);
-  const o = GEN_LQ('besar', { ob, ukur, sk, d, R, ans: bsCm(R), work: [`Skala ${sk}: ukuran sebenar = ukuran lukisan × 1/${q}`, `= ${bsN(d)} ÷ ${q} = ${bsN(R)} cm`] });
-  if (o.q.includes('sebenar sejenis ' + ob + ' ialah')) { o.ans = bsCm(d); o.work = [`Ukuran lukisan = ukuran sebenar ÷ 1/${q} = ukuran sebenar × ${q}`, `= ${bsN(R)} × ${q} = ${bsN(d)} cm`]; }
-  else if (o.q.includes('Tentukan skala')) { o.ans = sk; o.work = [`Skala = ${bsN(d)} : ${bsN(R)}`, `= 1 : ${bsN(R)}/${bsN(d)} = ${sk}`]; }
-  return o;
-};
-BS.k412 = r => {
-  const [A, B] = r.p(BSTEMPAT);
-  let n1, d1, n2, d2; do { n1 = r.p([50000, 100000, 200000, 250000]); d1 = r.p([3, 4, 5, 6, 8, 2.5, 4.5]); d2 = d1 * r.p([2, 0.5, 4, 2.5]); n2 = d1 * n1 / d2; } while (!bsTidy(d1 * n1 / 100000, 2) || !Number.isInteger(n2) || !bsTidy(d2, 1));
-  let n, Ld, Wd; do { n = r.p([100, 200, 250, 400, 500]); Ld = r.p([6, 8, 9, 10, 12, 7.5]); Wd = r.p([3, 4, 5, 6, 4.5, 2.5]); } while (Wd >= Ld || !bsTidy(Ld * n / 100, 2) || !bsTidy(Wd * n / 100, 2));
-  let a, km, d; do { a = r.p([2, 4, 5]); km = r.p([1, 3, 5, 10, 15]); d = r.p([3, 6, 7, 8, 9, 12, 2.5]); } while (!Number.isInteger(km * 100000 / a) || !bsTidy(d * km / a, 2));
-  const nn = km * 100000 / a, [ob] = r.p(BSKECIL);
-  let q1, q2, R, e1; do { q1 = r.p([2, 3, 4, 5]); q2 = r.p([2, 3, 4, 6, 8, 10]); R = r.p([0.5, 0.8, 1.2, 1.5, 2, 2.5, 3]); e1 = R * q1; } while (q1 === q2 || !bsTidy(e1, 1) || !bsTidy(R * q2, 1));
-  return GEN_LQ('k412', { A, B, n1, d1, d2, n2, Lr: Ld * n / 100, Ld, n, Wd, Wr: Wd * n / 100, a, km, nn, dd: d, Rr: d * nn / 100000, ob, q1, e1, q2, Re: R, e2: R * q2 });
+BS.tambah = r => {
+  const [a, b, t] = r.p([[10, 6, 2], [8, 4, 2], [12, 8, 4], [9, 6, 3], [10, 5, 5], [6, 4, 2]]), kur = r.i(0, 1) && a - t > 3 && b - t > 1, c = kur ? a - t : a + t, d = kur ? b - t : b + t, N = r.p(BSNAMA);
+  return bsQ('maksud', `Sekeping kad berbentuk segi empat tepat berukuran ${a} cm × ${b} cm. ${N} ${kur ? 'menolak' : 'menambah'} ${t} cm ${kur ? 'daripada' : 'pada'} panjang dan lebar kad itu, lalu melukis segi empat tepat berukuran ${c} cm × ${d} cm.<br>Adakah lukisan ${N} ialah lukisan berskala bagi kad tersebut? Berikan sebab untuk jawapan anda.`, `Bukan. ${fr(c, a)} tidak sama dengan ${fr(d, b)}, maka panjang dan lebar lukisan tidak berkadaran dengan kad itu.`, [`Nisbah panjang: ${fr(c, a)}${bsFr(c, a) === fr(c, a) ? '' : ` = ${bsFr(c, a)}`}`, `Nisbah lebar: ${fr(d, b)}${bsFr(d, b) === fr(d, b) ? '' : ` = ${bsFr(d, b)}`}`, 'Setiap sisi mesti didarab dengan nombor yang sama, bukan ditambah atau ditolak.'], BSDUA(a, b, c, d));
 };
 
-/* ---------- 4.1.3 ---------- */
-// lukis: mode 'x2' (1 : 1/2), 'd2' (1 : 2), 'x3' (1 : 1/3), 'd15' (1 : 1.5 → × 2/3)
-const BSLUKIS = { x2: [1, 2, 'Setiap sisi objek didarab dengan 2', 'Skala 1 : 1/2: ukuran lukisan = ukuran objek ÷ 1/2 = ukuran objek × 2.'], d2: [2, 1, 'Setiap sisi objek dibahagi dengan 2', 'Skala 1 : 2: ukuran lukisan = ukuran objek ÷ 2.'], x3: [1, 3, 'Setiap sisi objek didarab dengan 3', 'Skala 1 : 1/3: ukuran lukisan = ukuran objek × 3.'], d15: [3, 2, 'Setiap sisi objek didarab dengan 2/3', 'Skala 1 : 1.5: ukuran lukisan = ukuran objek ÷ 1.5 = ukuran objek × 2/3.'] };
-BS.lukis = (r, mode) => {
-  const [ko, kd, how, why] = BSLUKIS[mode], sh = r.p(BSHAPE), L = r.p(['P', 'Q', 'R', 'S', 'K', 'M']);
-  const sk = mode === 'x2' ? '1 : 1/2' : mode === 'd2' ? '1 : 2' : mode === 'x3' ? '1 : 1/3' : '1 : 1.5';
-  const obj = sh.p.map(([i, j]) => [i * ko, j * ko]), drw = sh.p.map(([i, j]) => [i * kd, j * kd]);
-  const ow = Math.max(...obj.map(p => p[0])), oh = Math.max(...obj.map(p => p[1])), dw = Math.max(...drw.map(p => p[0])), dh = Math.max(...drw.map(p => p[1]));
-  const tc = Math.max(dw + 3, 8), tr = Math.max(dh + 3, 7), cell = Math.min(22, 300 / tc);
-  const lab = len => `${bsN(len)}`;
-  const po = { cols: ow + 2, rows: Math.max(oh + 2, tr), cell, title: `Objek ${L}`, tc: 'tr', shapes: [{ pts: obj, c: 'tr', ox: 1, oy: 1, lab: null }] };
-  const pt = { cols: tc, rows: tr, cell, title: 'Lukisan', tc: 'am', shapes: [] };
-  const fig = bsGridFig([po, pt], `Objek ${L} pada grid dan grid kosong`);
-  const figAns = bsGridFig([po, Object.assign({}, pt, { shapes: [{ pts: drw, c: 'am', ox: 1, oy: 1, lab }] })], `Objek ${L} dan lukisan berskalanya`);
-  return GEN_LQ('lukis', { L, sk, nm: sh.n, ans: `${how}: lebar ${ow} cm → ${dw} cm, tinggi ${oh} cm → ${dh} cm (lihat rajah jawapan)`, work: [why, 'Mulakan dari satu bucu, kira petak bagi setiap sisi dan kekalkan semua sudut.'] }, { kind: 'lukis', fig, figAns });
+/* =================== maksud · sukar =================== */
+const BSK1 = [
+  r => { const [a, b, L] = r.p([[2, 3, [[1, 1.5], [3, 5], [4, 6], [2.5, 4.5]]], [4, 3, [[2, 1.5], [6, 5], [8, 6], [5, 3]]], [3, 5, [[4.5, 7.5], [2, 3], [6, 10], [4, 7]]], [6, 4, [[3, 2], [4, 3], [9, 6], [8, 5]]]]), R = ['I', 'II', 'III', 'IV'], ok = L.map((z, i) => [z, i]).filter(([z]) => Math.abs(z[0] * b - z[1] * a) < 1e-9);
+    let x = a + 1.1 * Math.max(a, b) * .4; const g = Math.max(a, b) * .42, it = [{ p: [[0, 0], [a, 0], [a, b], [0, b]], c: 'tr', t: '<tspan font-style="italic">S</tspan>', s: [`${a} cm`, null, null, `${b} cm`] }]; x = a + g * 1.7; let row = 0; const HT = Math.max(b, ...L.slice(0, 2).map(z => z[1]));
+    L.forEach((z, i) => { if (i === 2) { x = 0; row = -(Math.max(L[2][1], L[3][1]) + g * 1.1); } x += i === 2 ? 0 : g * .55; it.push({ p: bsGs([[0, 0], [z[0], 0], [z[0], z[1]], [0, z[1]]], x, row), c: 'am', t: R[i], s: [`${bsN(z[0])} cm`, null, null, `${bsN(z[1])} cm`] }); x += z[0] + g; });
+    return bsQ('maksud', bsJ('Gambar rajah menunjukkan lima buah segi empat tepat.', 'Antara segi empat tepat I, II, III dan IV, yang manakah merupakan lukisan berskala bagi segi empat tepat <i>S</i>?', 'Bagi setiap jawapan anda di (a), nyatakan skala dalam bentuk 1 : <i>n</i>.', 'Cari nisbah luas lukisan berskala kepada luas <i>S</i>. Apakah hubungan antara nisbah luas dengan nisbah panjang sisi?'), bsA(bsDan(ok.map(z => R[z[1]])), ok.map(([z, i]) => `${R[i]}: ${bsSk(a * 2, z[0] * 2)}`).join(', '), ok.map(([z, i]) => `${R[i]}: ${(x => { const g = bsG(x * 4, a * b * 4); return `${x * 4 / g} : ${a * b * 4 / g}`; })(z[0] * z[1])}`).join(', ') + '. Nisbah luas ialah kuasa dua bagi nisbah panjang sisi.'), L.map((z, i) => `${R[i]}: ${fr(bsN(z[0]), a)} dan ${fr(bsN(z[1]), b)} ${ok.some(o => o[1] === i) ? `= ${bsFr(z[0] * 2, a * 2)}, sama` : 'tidak sama'}`).concat(ok.map(([z, i]) => `Luas ${R[i]} : luas <i>S</i> = ${bsN(z[0] * z[1])} : ${a * b}; ${fr(bsN(z[0] * z[1]), a * b)} = ${(f => /</.test(f) ? `(${f})²` : f + '²')(bsFr(z[0] * 2, a * 2))}`)), bsUk(it, { W: 340, H: 330 })); },
+  r => { const [a, b, P, Q] = r.p([[10, 15, 24, 33], [12, 18, 28, 45], [10, 15, 30, 42], [9, 12, 21, 32]]), k1 = P / a, k2 = Q / b, k = Math.min(k1, k2), kt = k1 < k2 ? bsFr(P, a) : bsFr(Q, b), N = r.p(['Suhaila', 'Yi Ling', 'Devi']); return bsQ('cerita', bsJ(`Sekeping gambar berukuran ${a} cm × ${b} cm. ${N} ingin membesarkan gambar itu supaya boleh dimuatkan ke dalam bingkai berukuran ${P} cm × ${Q} cm. Bentuk gambar tidak boleh berubah dan tiada bahagian gambar yang dipotong.`, 'Hitung ukuran terbesar gambar yang boleh dimuatkan ke dalam bingkai itu.', 'Adakah gambar itu memenuhi seluruh ruang bingkai? Tunjukkan pengiraan anda.'), bsA(`${bsN(a * k)} cm × ${bsN(b * k)} cm`, `Tidak. Masih ada ruang selebar ${bsN(k1 < k2 ? Q - b * k : P - a * k)} cm pada ${k1 < k2 ? 'panjang' : 'lebar'} bingkai.`), [`${fr(P, a)}${bsX(P, a)} dan ${fr(Q, b)}${bsX(Q, b)}`, `Kedua-dua sisi mesti didarab dengan nombor yang sama. Nombor terbesar yang boleh digunakan ialah ${kt}.`, `Ukuran gambar: ${a} × ${kt} = ${bsN(a * k)} cm dan ${b} × ${kt} = ${bsN(b * k)} cm`, k1 < k2 ? `${Q} − ${bsN(b * k)} = ${bsN(Q - b * k)} cm` : `${P} − ${bsN(a * k)} = ${bsN(P - a * k)} cm`]); },
+  r => { const [a, b, c, N] = r.p([[16, 9, 12, 'Mei Ling'], [20, 12, 15, 'Amirul'], [18, 10, 9, 'Shanti'], [24, 15, 16, 'Jeffrey']]), d = b * c / a; return bsQ('cerita', bsJ(`${N} memasukkan sekeping gambar berukuran ${a} cm × ${b} cm ke dalam slaid. Dia mengubah panjang gambar itu kepada ${c} cm tetapi lebarnya kekal ${b} cm.`, 'Mengapakah gambar itu bukan lagi lukisan berskala bagi gambar asal?', 'Berapakah lebar, dalam cm, yang sepatutnya digunakan?'), bsA(`Panjang gambar menjadi ${bsFr(c, a)} kali panjang asal, tetapi lebarnya tidak berubah. Maka, sisinya tidak berkadaran.`, `${bsN(d)} cm`), [`Nisbah panjang: ${fr(c, a)} = ${bsFr(c, a)}`, `Nisbah lebar: ${fr(b, b)} = 1`, `Lebar yang betul = ${bsFr(c, a)} × ${b} = ${bsN(d)} cm`]); },
+  r => { const [p, a, b] = r.p([[80, 15, 10], [75, 24, 16], [120, 15, 10], [150, 12, 8]]), k = p / 100; return bsQ('cerita', bsJ(`Encik Raju menyalin sebuah lukisan berukuran ${a} cm × ${b} cm dengan mesin fotostat. Mesin itu ditetapkan supaya setiap panjang dalam salinan ialah ${p}% daripada panjang asal.`, 'Hitung ukuran salinan lukisan itu.', 'Adakah salinan itu lukisan berskala bagi lukisan asal? Berikan sebab.', `Encik Raju menyalin salinan itu sekali lagi dengan tetapan yang sama. Hitung ukuran salinan kedua.`), bsA(`${bsN(a * k)} cm × ${bsN(b * k)} cm`, `Ya. Semua panjang didarab dengan ${bsN(k)}.`, `${bsN(a * k * k)} cm × ${bsN(b * k * k)} cm`), [`${p}% = ${bsN(k)}`, `${a} × ${bsN(k)} = ${bsN(a * k)} cm, ${b} × ${bsN(k)} = ${bsN(b * k)} cm`, `Salinan kedua: ${bsN(a * k)} × ${bsN(k)} = ${bsN(a * k * k)} cm, ${bsN(b * k)} × ${bsN(k)} = ${bsN(b * k * k)} cm`]); },
+  r => { const [a, b, c, m] = r.p([[6, 8, 10, 36], [5, 12, 13, 45], [9, 12, 15, 24], [7, 10, 11, 42]]), P = a + b + c, k = m / P; return bsQ('maksud', `Sisi sebuah segi tiga ialah ${a} cm, ${b} cm dan ${c} cm. Perimeter lukisan berskala bagi segi tiga itu ialah ${m} cm.<br>Hitung panjang setiap sisi lukisan berskala tersebut.`, `${bsDan([a, b, c].map(x => `${bsN(x * k)} cm`))}`, [`Perimeter objek = ${a} + ${b} + ${c} = ${P} cm`, `Setiap ukuran lukisan ialah ${fr(m, P)} = ${bsFr(m, P)} kali ukuran objek.`, ...[a, b, c].map(x => `${bsFr(m, P)} × ${x} = ${bsN(x * k)} cm`)]); }
+];
+BS.k1 = (r, i) => bsAt(r, i, BSK1);
+
+/* =================== skala & ukuran · mudah =================== */
+BS.tafsir = r => { const n = r.p([20, 25, 50, 80, 100, 200, 250, 500, 1000, 50000, 100000, 150000, 250000, 300000, 400000]), km = n >= 50000, v = km ? n / 1e5 : n / 100; return bsQ('skala', `${km ? 'Skala sebuah peta' : 'Skala sebuah pelan'} ialah 1 : ${bsN(n)}. Lengkapkan ayat yang berikut.<br>1 cm pada ${km ? 'peta' : 'pelan'} mewakili ___ cm, iaitu ___ ${km ? 'km' : 'm'}, pada ${km ? 'jarak' : 'ukuran'} sebenar.`, `${bsN(n)}, ${bsN(v)}`, [`1 : ${bsN(n)} bermaksud 1 cm mewakili ${bsN(n)} cm.`, km ? `${bsN(n)} cm ÷ 100 000 = ${bsN(v)} km` : `${bsN(n)} cm ÷ 100 = ${bsN(v)} m`]); };
+BS.jenis = r => {
+  const K = [[1, r.p([2, 3, 4, 5, 10]), 'lebih besar daripada', '&lt; 1'], [r.p([2, 5, 20, 50, 400]), 1, 'lebih kecil daripada', '&gt; 1'], r.i(0, 1) ? [1, 1, 'sama dengan', '= 1'] : r.p([[3, 2, 'lebih kecil daripada', '&gt; 1'], [2, 3, 'lebih besar daripada', '&lt; 1'], [5, 4, 'lebih kecil daripada', '&gt; 1']])], k = bsSh(r, K);
+  return bsQ('skala', bsJ('Bagi setiap skala yang berikut, nyatakan sama ada saiz lukisan berskala lebih besar daripada, lebih kecil daripada atau sama dengan saiz objek.', ...k.map(z => bsSk(z[0], z[1]))), bsA(...k.map(z => vcap(z[2]) + ' saiz objek')), k.map(z => `${bsSk(z[0], z[1])}: <i>n</i> ${z[3]}`));
 };
-BS.ukuranLukisan = r => {
-  let n, dl, dw; do { n = r.p([100, 200, 250, 400, 500, 1000, 50]); dl = r.p([4, 5, 6, 8, 10, 12, 7.5, 4.5]); dw = r.p([2, 3, 4, 5, 6, 2.5, 3.5]); } while (dw >= dl || !bsTidy(dl * n / 100, 2) || !bsTidy(dw * n / 100, 2));
-  const L = dl * n / 100, W = dw * n / 100, tp = r.p(L < 12 ? BSLUAS_S : BSLUAS), sk = bsSk(n);
-  return GEN_LQ('ukuranLukisan', { tp, L, W, n, sk, ans: `${bsCm(dl)} × ${bsCm(dw)}`, work: [`${bsN(L)} m = ${bsN(L * 100)} cm, ${bsN(W)} m = ${bsN(W * 100)} cm`, `Panjang lukisan = ${bsN(L * 100)} ÷ ${bsN(n)} = ${bsN(dl)} cm`, `Lebar lukisan = ${bsN(W * 100)} ÷ ${bsN(n)} = ${bsN(dw)} cm`] });
+const BSBTK = [['4 : 1', 4, 1], ['3 : 12', 3, 12], ['5 cm : 2 m', 5, 200], ['1 cm : 5 km', 1, 5e5], ['1.5 : 1', 1.5, 1], ['0.5 cm : 1 cm', .5, 1], ['4 cm : 10 km', 4, 1e6], ['2 cm : 3 m', 2, 300], ['6 : 2', 6, 2], ['8 cm : 20 cm', 8, 20], ['2.5 cm : 1 cm', 2.5, 1], ['3 cm : 6 km', 3, 6e5], ['0.5 cm : 4 m', .5, 400], ['5 : 20', 5, 20]];
+BS.bentuk = r => { const [x, y] = bsSh(r, BSBTK), w = z => { const u = z[0].split(' : '), A = [bsN(z[1]), bsN(z[2])], tk = /m$/.test(u[1]) && !/cm$/.test(u[1]); return `${z[0]} = ${tk ? `${u[0]} : ${A[1]} cm = ` : ''}${z[1] === 1 ? '' : `${fr(A[0], A[0])} : ${fr(A[1], A[0])} = `}${bsSk(z[2] * 2, z[1] * 2)}`; }; return bsQ('skala', bsJ(`Tuliskan setiap skala yang berikut dalam bentuk ${BSN1}.`, x[0], y[0]), bsA(bsSk(x[2] * 2, x[1] * 2), bsSk(y[2] * 2, y[1] * 2)), ['Tukar kepada unit yang sama jika perlu. Kemudian, bahagikan kedua-dua bahagian dengan nombor di sebelah kiri.', w(x), w(y)]); };
+const bsNis = (p, q, v, i, j, a, b, sat) => { const A = bsSeg(p[i], p[j]), B = bsSeg(q[i], q[j]), f = fr(bsN(B) + sat, bsN(A) + sat), s = bsFr(a, b); return `Skala = ${fr(`<i>${v[i]}′${v[j]}′</i>`, `<i>${v[i]}${v[j]}</i>`)} = ${f}${f === s ? '' : ` = ${b === 1 ? fr(a, 1) : s}`}`; };
+const bsMaka = (a, b) => a === 1 ? `Maka, skala = 1 : ${b}` : `Maka, skala = ${a} : ${b} = ${bsSk(b, a)}`;
+BS.skGrid = r => {
+  const [a, b] = r.p([[2, 1], [3, 1], [1, 2], [1, 3], [2, 1], [1, 2]]), S = r.p(b === 1 ? BSKCL.filter(s => a < 3 || bsWH(s.p)[1] < 4) : BSBSR[b].filter(s => bsWH(s.p)[0] < 9 || b > 2)), k = a / b, v = bsV(S), [w, h] = bsWH(S.p);
+  let i = 0, j = 1; for (let x = 0; x < v.length; x++) { const y = (x + 1) % v.length; if (S.p[x][0] === S.p[y][0] || S.p[x][1] === S.p[y][1]) { i = x; j = y; break; } }
+  if (S.p[i][0] !== S.p[j][0] && S.p[i][1] !== S.p[j][1]) { i = 0; j = S.p.findIndex((z, n) => n && (z[0] === S.p[0][0] || z[1] === S.p[0][1])); if (j < 0) { i = 1; j = 3; } }
+  const q = bsGs(S.p, 0, 0, k), diag = Math.abs(i - j) > 1 && Math.abs(i - j) < v.length - 1;
+  return bsQ('skala', `Gambar rajah menunjukkan objek <i>${S.v}</i> dan lukisan berskala <i>${bsPr(v).join('')}</i> yang dilukis pada grid segi empat sama.<br>Nyatakan skala yang digunakan dalam bentuk ${BSN1}.`, bsSk(b, a), [diag ? `Bandingkan jarak <i>${v[i]}′${v[j]}′</i> dengan jarak <i>${v[i]}${v[j]}</i>.` : 'Bandingkan sisi yang sepadan.', bsNis(S.p, q, v, i, j, a, b, ''), bsMaka(a, b)], bsPan([{ g: [w + w * k + 4, Math.max(h, h * k) + 2], u: Math.min(26, 440 / (w + w * k + 4)), d: [{ p: bsGs(S.p, 1, 1), c: 'tr', v }, { p: bsGs(q, w + 3, 1), c: 'am', v: bsPr(v) }] }]));
 };
-// pelan L pada grid: lebar W, tinggi H, takuk (cw, ch) di bucu kanan atas
-function bsLShape(r) {
-  const W = r.i(4, 7), H = r.i(3, 5), cw = r.i(1, W - 2), ch = r.i(1, H - 2);
-  return { W, H, cw, ch, pts: [[0, 0], [W - cw, 0], [W - cw, ch], [W, ch], [W, H], [0, H]] };
+BS.skGridL = r => {
+  const [o, l] = r.p([[1, 2], [1, 3], [1, .5], [2, 1], [.5, 1], [2, .5], [.5, 1.5], [1.5, .5]]), S = r.p(BSKCL.filter(s => s.v !== 'JKLM')), v = bsV(S), [w, h] = bsWH(S.p), u = 62 / Math.max(o, l), g = bsG(o * 2, l * 2), a = l * 2 / g, b = o * 2 / g, U = [Math.max(16, u * o), Math.max(16, u * l)];
+  const pn = (sz, t, tc, uu, lab) => ({ g: [w + 1, h + 1], u: uu, sz: `${bsN(sz)} cm`, t, tc, d: [{ p: S.p, c: tc, v: uu > 20 ? lab : null }] });
+  return bsQ('skala', `Gambar rajah menunjukkan sebuah objek dan lukisan berskalanya yang dilukis pada grid segi empat sama yang berlainan saiz.<br>Tentukan skala yang digunakan dalam bentuk ${BSN1}.`, bsSk(b, a), ['Bilangan unit sisi objek dan sisi lukisan berskala adalah sama. Maka, bandingkan saiz grid.', `Skala = ${fr('Saiz grid lukisan berskala', 'Saiz grid objek')} = ${fr(`${bsN(l)} cm`, `${bsN(o)} cm`)}${l === 1 && o === 1 ? '' : ` = ${fr(a, b)}`}`, bsMaka(a, b)], bsPan([pn(o, 'Objek', 'tr', U[0], v), pn(l, 'Lukisan berskala', 'am', U[1], bsPr(v))]));
+};
+BS.skUkur = r => {
+  const [a, b] = r.p([[1, 2], [1, 3], [2, 1], [3, 2], [2, 3], [1, 2], [5, 2]]), B = 2 * b, J = r.p([
+    () => ({ p: [[0, 0], [2 * B, 0], [B, B], [0, B]], ra: [0, 3], s: k => [`${bsN(2 * B * k)} cm`, null, `${bsN(B * k)} cm`] }),
+    () => ({ p: [[0, 0], [2 * B, 0], [0, 1.5 * B]], ra: [0], s: k => [`${bsN(2 * B * k)} cm`, null, `${bsN(1.5 * B * k)} cm`] }),
+    () => ({ p: [[0, 0], [2 * B, 0], [2 * B, B], [0, B]], ra: [0, 1, 2, 3], s: k => [`${bsN(2 * B * k)} cm`, `${bsN(B * k)} cm`] }),
+    () => ({ p: [[0, 0], [1.5 * B, 0], [2.5 * B, B], [B, B]], s: k => [`${bsN(1.5 * B * k)} cm`, `${bsN(Math.SQRT2 * B * k)}`], pg: 1 })
+  ].slice(0, 3))(), k = a / b, w = bsWH(J.p)[0];
+  return bsQ('skala', `Gambar rajah menunjukkan sebuah objek dan lukisan berskalanya.<br>Tentukan skala yang digunakan dalam bentuk ${BSN1}.`, bsSk(b, a), [`Bandingkan sisi yang sepadan: ${bsN(2 * B * k)} cm dan ${bsN(2 * B)} cm.`, `Skala = ${fr(`${bsN(2 * B * k)} cm`, `${bsN(2 * B)} cm`)} = ${fr(a, b)}`, bsMaka(a, b)], bsUk([{ p: J.p, c: 'tr', ra: J.ra, s: J.s(1) }, { p: bsGs(J.p, w * 1.34 + w * k * .3, 0, k), c: 'am', ra: J.ra, s: J.s(k) }, { tx: [w / 2, -(w + w * k) * .16, 'Objek', 'tr'] }, { tx: [w * 1.34 + w * k * .8, -(w + w * k) * .16, 'Lukisan berskala', 'am'] }], { W: 330, H: 190 }));
+};
+const BSPETA = [['Panjang sebatang sungai pada peta itu ialah', 'panjang sebenar', 'sungai tersebut'], ['Panjang sebatang jalan raya pada peta itu ialah', 'panjang sebenar', 'jalan raya tersebut'], ['Jarak di antara dua buah pekan pada peta itu ialah', 'jarak sebenar', 'di antara dua buah pekan tersebut'], ['Panjang laluan kereta api pada peta itu ialah', 'panjang sebenar', 'laluan kereta api tersebut']];
+BS.peta = r => { const n = r.p([50000, 100000, 200000, 250000, 300000, 400000, 500000]), d = r.p([2, 2.5, 3, 3.5, 4, 4.5, 6, 7, 8]), c = r.p(BSPETA), v = d * n; return bsQ('ukuran', `Sebuah peta dilukis dengan skala 1 : ${bsN(n)}. ${c[0]} ${bsN(d)} cm.<br>Hitung ${c[1]}, dalam km, ${c[2]}.`, `${bsN(v / 1e5)} km`, [`1 cm mewakili ${bsN(n)} cm = ${bsN(n / 1e5)} km`, `${bsN(d)} cm mewakili ${bsN(d)} × ${bsN(n / 1e5)} km = ${bsN(v / 1e5)} km`]); };
+const BSNEG = [['Kuala Lumpur', 'Kuantan', 50, 4], ['Kuala Lumpur', 'Melaka', 40, 3], ['Johor Bahru', 'Mersing', 30, 3.5], ['Kota Kinabalu', 'Sandakan', 25, 9], ['George Town', 'Ipoh', 20, 6], ['Kuching', 'Sibu', 40, 4.5], ['Kuantan', 'Kuala Terengganu', 40, 4.25]];
+BS.petaKm = r => { const [A, B, k, d] = r.p(BSNEG), t = r.i(0, 1), D = k * d; return t ? bsQ('ukuran', `Sebuah peta dilukis dengan skala 1 cm kepada ${k} km. Jarak di antara ${A} dengan ${B} pada peta itu ialah ${bsN(d)} cm.<br>Hitung jarak sebenar, dalam km, di antara ${A} dengan ${B}.`, `${bsN(D)} km`, [`${fr('1 cm', `${k} km`)} = ${fr(`${bsN(d)} cm`, 'Jarak sebenar')}`, `Jarak sebenar = ${bsN(d)} × ${k} = ${bsN(D)} km`]) : bsQ('ukuran', `Jarak sebenar di antara ${A} dengan ${B} ialah ${bsN(D)} km. Sebuah peta dilukis dengan skala 1 cm : ${k} km.<br>Hitung jarak, dalam cm, di antara ${A} dengan ${B} pada peta itu.`, `${bsN(d)} cm`, [`${fr('1 cm', `${k} km`)} = ${fr('Jarak pada peta', `${bsN(D)} km`)}`, `Jarak pada peta = ${bsN(D)} ÷ ${k} = ${bsN(d)} cm`]); };
+BS.poster = r => { const [ob, a, b, n] = r.p([['Sekeping poster', 60, 40, 5], ['Sebuah papan kenyataan', 180, 120, 20], ['Sekeping kain pemidang', 240, 90, 30], ['Sebuah meja', 150, 75, 25], ['Sehelai tikar', 200, 120, 40], ['Sebuah pintu', 210, 90, 30], ['Sekeping sampul surat', 24, 12, 4]]), x = ob.replace(/^\S+ /, ''); return bsQ('ukuran', `${ob} berukuran ${a} cm panjang dan ${b} cm lebar.<br>Hitung panjang dan lebar, dalam cm, lukisan berskala ${x} itu yang dilukis mengikut skala 1 : ${n}.`, `Panjang = ${bsN(a / n)} cm, lebar = ${bsN(b / n)} cm`, [`Skala 1 : ${n}, maka setiap ukuran dibahagi dengan ${n}.`, `Panjang = ${a} ÷ ${n} = ${bsN(a / n)} cm`, `Lebar = ${b} ÷ ${n} = ${bsN(b / n)} cm`]); };
+
+/* =================== skala & ukuran · sederhana =================== */
+BS.pecahan = r => {
+  const [a, b] = r.p([[1, 2], [1, 3], [1, 4], [2, 3], [2, 5]]), x = r.i(2, 6) * a, L = x * b / a, t = r.i(0, 1), c = r.p([['segi empat sama', 'sisi'], ['segi tiga bersudut tegak', 'hipotenus'], ['bulatan', 'diameter'], ['segi empat tepat', 'pepenjuru']]), N = r.p(BSNAMA);
+  return t ? bsQ('ukuran', `${N} melukis sebuah ${c[0]} dengan skala ${bsSk(a, b)}. Panjang ${c[1]} pada lukisan berskala itu ialah ${bsN(L)} cm.<br>Hitung panjang sebenar, dalam cm, ${c[1]} ${c[0]} tersebut.`, `${bsN(x)} cm`, [`1 cm pada lukisan berskala mewakili ${fr(a, b)} cm pada objek.`, `Panjang sebenar = ${bsN(L)} × ${fr(a, b)} = ${bsN(x)} cm`])
+    : bsQ('ukuran', `Panjang sebenar ${c[1]} sebuah ${c[0]} ialah ${bsN(x)} cm. ${N} melukis ${c[0]} itu dengan skala ${bsSk(a, b)}.<br>Hitung panjang ${c[1]}, dalam cm, pada lukisan berskala tersebut.`, `${bsN(L)} cm`, [`${fr(1, fr(a, b))} = ${fr(`Panjang ${c[1]} lukisan`, `${bsN(x)} cm`)}`, `Panjang ${c[1]} lukisan = ${bsN(x)} ÷ ${fr(a, b)} = ${bsN(x)} × ${bsFr(b, a)} = ${bsN(L)} cm`]);
+};
+const bsKj = l => `<span style="display:block;margin:.4em 0 .4em .2em;padding-left:.8em;border-left:3px solid var(--mu)">${l.join('<br>')}</span>`;
+const BSSLP = [
+  (r, N) => { const [a, b] = r.p([[5, 2], [4, 3], [2, 5], [8, 4]]), g = bsG(a, b * 100); return [`Panjang sebuah bilik ialah ${b} m. Panjang bilik itu pada lukisan berskala ialah ${a} cm. ${N} menentukan skala lukisan seperti yang berikut.`, [`Skala = ${a} : ${b}`, `= ${bsSk(b, a)}`], `${N} tidak menukar ukuran kepada unit yang sama.`, `Skala yang betul ialah ${bsSk(b * 100, a)}.`, [`${b} m = ${b * 100} cm`, `Skala = ${a} : ${b * 100} = ${bsSk(b * 100, a)}`]]; },
+  (r, N) => { const [a, b] = r.p([[6, 18], [4, 20], [5, 15], [3, 12]]); return [`Panjang sebatang pensel ialah ${b} cm. Panjang pensel itu pada lukisan berskala ialah ${a} cm. ${N} menentukan skala lukisan seperti yang berikut.`, [`Skala = ${b} : ${a}`, `= ${bsSk(a, b)}`], `${N} menulis ukuran objek dahulu. Skala ialah nisbah ukuran lukisan berskala kepada ukuran objek.`, `Skala yang betul ialah ${bsSk(b, a)}.`, [`Skala = ${a} : ${b} = ${bsSk(b, a)}`]]; },
+  (r, N) => { const [n, d] = r.p([[200000, 3], [300000, 4], [500000, 5], [400000, 6]]), v = n * d; return [`Skala sebuah peta ialah 1 : ${bsN(n)}. Jarak di antara dua buah kampung pada peta itu ialah ${d} cm. ${N} menghitung jarak sebenar seperti yang berikut.`, [`Jarak sebenar = ${d} × ${bsN(n)} cm`, `= ${bsN(v)} cm`, `= ${bsN(v / 1000)} km`], `${N} membahagi dengan 1 000. 1 km bersamaan dengan 100 000 cm.`, `Jarak sebenar yang betul ialah ${bsN(v / 1e5)} km.`, ['1 km = 1 000 m = 100 000 cm', `${bsN(v)} cm ÷ 100 000 = ${bsN(v / 1e5)} km`]]; },
+  (r, N) => { const [x, b] = r.p([[6, 3], [8, 4], [10, 5], [12, 2]]); return [`Panjang sebenar sehelai daun ialah ${x} cm. ${N} ingin melukis daun itu dengan skala ${bsSk(1, b)}. Dia menghitung panjang daun pada lukisan seperti yang berikut.`, [`Panjang lukisan = ${x} × ${fr(1, b)}`, `= ${bsN(x / b)} cm`], `Bagi skala ${bsSk(1, b)}, <i>n</i> &lt; 1. Lukisan mesti lebih besar daripada objek.`, `Panjang lukisan yang betul ialah ${x * b} cm.`, [`${fr(1, b)} cm pada objek diwakili oleh 1 cm pada lukisan.`, `Panjang lukisan = ${x} ÷ ${fr(1, b)} = ${x} × ${b} = ${x * b} cm`]]; }
+];
+BS.silap = (r, i) => { const N = r.p(BSNAMA), [q, k, s, b, w] = BSSLP[i == null ? r.i(0, 3) : i % 4](r, N); return bsQ('skala', `<span class="qj">${q}${bsKj(k)}Kenal pasti kesilapan ${N} dan nyatakan jawapan yang betul.</span>`, `${s} ${b}`, w); };
+BS.garis = r => {
+  const [c, km, d] = r.p([[2, 5, 6], [2, 10, 7], [1, 4, 5.5], [2, 3, 5], [1, 2, 6.5], [2, 1, 7], [1, 5, 6]]), n = km * 1e5 / c, V = ['P', 'Q'], h = 1.4, dx = Math.sqrt(d * d - h * h), it = v => `<tspan font-style="italic">${v}</tspan>`;
+  const fig = bsUk([{ p: [[-.7, -.2], [7.6, -.2], [7.6, 4.2], [-.7, 4.2]], c: 'gr', op: .08, w: 1.5 }, { l: [[0, 1.7], [dx, 1.7 + h]], c: 'am', dash: true }, { o: [0, 1.7, .1], c: 'pk', op: 1 }, { o: [dx, 1.7 + h, .1], c: 'pk', op: 1 }, { tx: [0, 2.1, it('P')] }, { tx: [dx, 2.15 + h, it('Q')] }, { tx: [dx / 2 - .1, 2.05 + h / 2 + .1, `${bsN(d)} cm`, 'am'] }, { l: [[0, .45], [c, .45]], w: 4, c: 'tx' }, { l: [[0, .3], [0, .6]], c: 'tx' }, { l: [[c, .3], [c, .6]], c: 'tx' }, { tx: [0, .9, '0', 'tx', 'middle', 14] }, { tx: [c, .9, `${km} km`, 'tx', 'middle', 14] }], { W: 400, H: 300 });
+  return bsQ('skala', bsJ(`Gambar rajah menunjukkan kedudukan dua buah pekan, <i>P</i> dan <i>Q</i>, pada sebuah peta. Garis skala sepanjang ${c} cm pada peta itu mewakili ${km} km.`, `Tuliskan skala peta itu dalam bentuk ${BSN1}.`, 'Hitung jarak sebenar, dalam km, di antara <i>P</i> dengan <i>Q</i>.'), bsA(`1 : ${bsN(n)}`, `${bsN(d * km / c)} km`), [`${c} cm : ${km} km = ${c} cm : ${bsN(km * 1e5)} cm = 1 : ${bsN(n)}`, `1 cm mewakili ${bsN(km / c)} km`, `Jarak sebenar = ${bsN(d)} × ${bsN(km / c)} = ${bsN(d * km / c)} km`], fig);
+};
+BS.jadual = r => {
+  const A = bsSh(r, [['Lebar pintu', 90, 30], ['Tinggi botol', 24, 4], ['Panjang meja', 160, 20], ['Tinggi almari', 200, 25], ['Panjang kasut', 27, 3]])[0], B = bsSh(r, [['Panjang semut', .5, 1, 6], ['Lebar setem', 2, 1, 3], ['Diameter butang', 1.5, 1, 4], ['Panjang kumbang', 1.2, 1, 5]])[0], C = bsSh(r, [['Panjang bilik darjah', 9, 6, 150], ['Panjang gelanggang', 28, 14, 200], ['Lebar jalan', 8, 4, 200], ['Panjang bas', 12, 8, 150]])[0];
+  const T = b => bsTbl2(['Ukuran', 'Objek', 'Lukisan berskala', 'Skala'], [[A[0], `${A[1]} cm`, b ? `<b>${bsN(A[1] / A[2])} cm</b>` : '<i>p</i>', `1 : ${A[2]}`], [B[0], b ? `<b>${bsN(B[1])} cm</b>` : '<i>q</i>', `${bsN(B[1] * B[3])} cm`, bsSk(1, B[3])], [C[0], `${C[1]} m`, `${C[2]} cm`, b ? `<b>1 : ${C[3]}</b>` : '1 : <i>r</i>']]);
+  return bsQ('ukuran', 'Jadual menunjukkan ukuran objek, ukuran lukisan berskala dan skala yang digunakan.<br>Cari nilai <i>p</i>, <i>q</i> dan <i>r</i>.', `<i>p</i> = ${bsN(A[1] / A[2])} cm, <i>q</i> = ${bsN(B[1])} cm, <i>r</i> = ${C[3]}`, [`<i>p</i> = ${A[1]} ÷ ${A[2]} = ${bsN(A[1] / A[2])} cm`, `<i>q</i> = ${bsN(B[1] * B[3])} × ${fr(1, B[3])} = ${bsN(B[1])} cm`, `${C[1]} m = ${bsN(C[1] * 100)} cm, <i>r</i> = ${bsN(C[1] * 100)} ÷ ${C[2]} = ${C[3]}`], T(0), T(1));
+};
+BS.duaPeta = r => { const [n, d, e] = r.p([[300000, 4, 6], [500000, 3, 5], [250000, 6, 3], [200000, 9, 6], [400000, 5, 8], [150000, 8, 6]]), D = n * d; return bsQ('ukuran', bsJ(`Jarak di antara Bandar <i>P</i> dengan Bandar <i>Q</i> pada sebuah peta berskala 1 : ${bsN(n)} ialah ${d} cm.`, 'Hitung jarak sebenar, dalam km, di antara dua buah bandar itu.', `Pada peta yang lain, jarak di antara dua buah bandar itu ialah ${e} cm. Tentukan skala peta tersebut dalam bentuk ${BSN1}.`), bsA(`${bsN(D / 1e5)} km`, `1 : ${bsN(D / e)}`), [`Jarak sebenar = ${d} × ${bsN(n)} cm = ${bsN(D)} cm = ${bsN(D / 1e5)} km`, `Skala = ${e} : ${bsN(D)} = 1 : ${bsN(D / e)}`]); };
+
+/* =================== skala & ukuran · sukar =================== */
+const BSK2 = [
+  r => { const [x, mm, n, a] = r.p([['semut', 5, 12, 2.4], ['kumbang', 8, 10, 3], ['lalat', 7, 8, 2], ['kutu daun', 2, 40, 3.2]]); return bsQ('cerita', bsJ(`Panjang sebenar seekor ${x} ialah ${mm} mm. ${r.p(BSNAMA)} melukis ${x} itu dengan skala ${bsSk(1, n)} untuk buku skrap Sains.`, `Hitung panjang ${x}, dalam cm, pada lukisan itu.`, `Panjang kaki ${x} pada lukisan ialah ${bsN(a)} cm. Hitung panjang sebenar kaki itu dalam mm.`), bsA(`${bsN(mm * n / 10)} cm`, `${bsN(a * 10 / n)} mm`), [`Lukisan ialah ${n} kali lebih besar daripada objek.`, `(a) ${mm} mm × ${n} = ${mm * n} mm = ${bsN(mm * n / 10)} cm`, `(b) ${bsN(a)} cm = ${bsN(a * 10)} mm, ${bsN(a * 10)} ÷ ${n} = ${bsN(a * 10 / n)} mm`]); },
+  r => { const [N, W, H, S] = r.p([['Puan Lim', 90, 50, [200, 400, 1000]], ['Encik Azman', 100, 60, [250, 400, 800]], ['Cikgu Kumar', 60, 40, [150, 250, 500]], ['Puan Salmah', 28, 15, [50, 100, 200]]]), ok = S.find(n => W * 100 / n <= 29.7 && H * 100 / n <= 21); return bsQ('cerita', bsJ(`${N} ingin melukis pelan sebuah ${W < 30 ? 'gelanggang' : 'padang'} berukuran ${W} m × ${H} m pada sehelai kertas A4 yang berukuran 29.7 cm × 21 cm. Beliau mempertimbangkan skala 1 : ${bsN(S[0])}, 1 : ${bsN(S[1])} dan 1 : ${bsN(S[2])}.<br>Skala yang manakah patut dipilih supaya pelan itu muat pada kertas dan sebesar yang mungkin? Tunjukkan pengiraan anda.`), `1 : ${bsN(ok)}, kerana pelan berukuran ${bsN(W * 100 / ok)} cm × ${bsN(H * 100 / ok)} cm muat pada kertas dan lebih besar daripada pelan dengan skala 1 : ${bsN(S[2])}.`, S.map(n => `1 : ${bsN(n)} → ${bsN(W * 100)} ÷ ${bsN(n)} ${bs1(W * 100 / n)} cm, ${bsN(H * 100)} ÷ ${bsN(n)} ${bs1(H * 100 / n)} cm (${W * 100 / n <= 29.7 && H * 100 / n <= 21 ? 'muat' : 'tidak muat'})`)); },
+  r => { const [a, b, L] = r.p([[24, 18, 18], [36, 24, 12], [32, 24, 15], [18, 12, 24]]), D = a * L; return bsQ('cerita', bsJ(`${r.p(['Hafiz', 'Jia Hao', 'Prakash'])} mengumpul model kereta. Sebuah model yang dibina dengan skala 1 : ${a} mempunyai panjang ${L} cm.`, 'Hitung panjang sebenar, dalam m, kereta itu.', `Model kedua bagi kereta yang sama dibina dengan skala 1 : ${b}. Berapakah beza panjang, dalam cm, antara dua model itu?`), bsA(`${bsN(D / 100)} m`, `${bsN(Math.abs(D / b - L))} cm`), [`(a) ${L} × ${a} = ${D} cm = ${bsN(D / 100)} m`, `(b) Panjang model kedua = ${D} ÷ ${b} = ${bsN(D / b)} cm`, `Beza = ${bsN(D / b)} − ${L} = ${bsN(D / b - L)} cm`]); },
+  r => { const [n, p, L] = r.p([[50, 200, 6], [100, 50, 8], [200, 80, 5], [300, 150, 4]]), m = n * 100 / p; return bsQ('cerita', bsJ(`Pelan sebuah rumah dilukis dengan skala 1 : ${n}. Cikgu Farah mencetak semula pelan itu dengan setiap panjang menjadi ${p}% daripada panjang asal.`, `Panjang dinding dapur pada pelan asal ialah ${L} cm. Hitung panjang dinding itu, dalam cm, pada pelan baharu.`, `Nyatakan skala pelan baharu dalam bentuk ${BSN1}.`), bsA(`${bsN(L * p / 100)} cm`, `1 : ${bsN(m)}`), [`(a) ${p}% × ${L} = ${bsN(L * p / 100)} cm`, `(b) Panjang sebenar dinding = ${L} × ${n} = ${bsN(L * n)} cm`, `Skala = ${bsN(L * p / 100)} : ${bsN(L * n)} = 1 : ${bsN(m)}`]); },
+  r => { const [n, m, D, w] = r.p([[50000, 250000, 18, 20], [100000, 400000, 32, 25], [50000, 200000, 14, 20], [25000, 100000, 9, 25]]); return bsQ('cerita', bsJ(`Kelab Berbasikal merancang laluan sepanjang ${D} km yang hampir lurus. Peta <i>X</i> berskala 1 : ${bsN(n)} dan Peta <i>Y</i> berskala 1 : ${bsN(m)}. Kedua-dua peta dicetak pada kertas yang lebarnya ${w} cm.`, 'Hitung panjang laluan itu, dalam cm, pada setiap peta.', 'Peta yang manakah boleh menunjukkan seluruh laluan pada sehelai kertas?', 'Nyatakan satu kelebihan peta yang satu lagi.'), bsA(`Peta <i>X</i>: ${bsN(D * 1e5 / n)} cm, Peta <i>Y</i>: ${bsN(D * 1e5 / m)} cm`, 'Peta <i>Y</i>', 'Peta <i>X</i> lebih besar, maka butiran jalan lebih jelas.'), [`${D} km = ${bsN(D * 1e5)} cm`, `Peta <i>X</i>: ${bsN(D * 1e5)} ÷ ${bsN(n)} = ${bsN(D * 1e5 / n)} cm (lebih daripada ${w} cm)`, `Peta <i>Y</i>: ${bsN(D * 1e5)} ÷ ${bsN(m)} = ${bsN(D * 1e5 / m)} cm (kurang daripada ${w} cm)`]); },
+  r => { const [a, b, x, n] = r.p([[3, 2, 20, 50], [5, 3, 20, 100], [4, 3, 35, 50], [2, 1, 30, 100]]), P = 2 * (a + b) * x; return bsQ('ukuran', bsJ(`Nisbah panjang kepada lebar sebuah bilik berbentuk segi empat tepat ialah ${a} : ${b}. Perimeter lukisan berskala bilik itu ialah ${bsN(P / 10)} cm dan skalanya ialah 1 : ${n}.<br>Hitung panjang sebenar dan lebar sebenar, dalam m, bilik tersebut.`), `Panjang = ${bsN(a * x / 10 * n / 100)} m, lebar = ${bsN(b * x / 10 * n / 100)} m`, [`Panjang + lebar pada lukisan = ${bsN(P / 10)} ÷ 2 = ${bsN(P / 20)} cm`, `Panjang pada lukisan = ${fr(a, a + b)} × ${bsN(P / 20)} = ${bsN(a * x / 10)} cm`, `Lebar pada lukisan = ${bsN(P / 20)} − ${bsN(a * x / 10)} = ${bsN(b * x / 10)} cm`, `Panjang sebenar = ${bsN(a * x / 10)} × ${n} = ${bsN(a * x / 10 * n)} cm = ${bsN(a * x / 10 * n / 100)} m`, `Lebar sebenar = ${bsN(b * x / 10)} × ${n} = ${bsN(b * x / 10 * n)} cm = ${bsN(b * x / 10 * n / 100)} m`]); }
+];
+BS.k2 = (r, i) => bsAt(r, i, BSK2);
+
+/* =================== melukis · mudah =================== */
+const bsKa = (a, b) => { const g = bsG(a, b); return `Skala ${bsSk(b, a)}, maka setiap sisi lukisan berskala ialah ${a / g === 1 && b / g === 1 ? 'sama panjang dengan' : bsFr(a, b) + ' kali'} sisi objek.`; };
+// satu grid: bentuk asal di kiri, ruang di kanan
+const bsSatu = (S, k, c1, c2, v1, v2, t) => { const [w, h] = bsWH(S.p), g = [w + Math.ceil(w * k) + 4, Math.max(h, Math.ceil(h * k)) + 2], u = Math.min(26, 440 / g[0]), o = { p: bsGs(S.p, 1, 1), c: c1, v: v1 }, j = { p: bsGs(S.p, w + 3, 1, k), c: c2, v: v2 }; return t ? bsPan([{ g, u, d: [o, j] }]) : bsPan([{ g, u, d: [o] }]); };
+const bsSisi = (p, v, k) => { const e = p.map((z, i) => [i, (i + 1) % p.length]).filter(([i, j]) => p[i][0] === p[j][0] || p[i][1] === p[j][1]).slice(0, 3); return e.length ? e.map(([i, j]) => `<i>${v[i]}′${v[j]}′</i> = ${bsFr(Math.round(k * 6), 6)} × ${bsSeg(p[i], p[j])} = ${bsN(bsSeg(p[i], p[j]) * k)} unit`) : []; };
+BS.lukisG = r => {
+  const [a, b] = r.p([[2, 1], [3, 1], [1, 2], [1, 3], [2, 1], [1, 2]]), S = r.p(b === 1 ? BSKCL : BSBSR[b]), k = a / b, v = bsV(S);
+  return bsLk(`Gambar rajah menunjukkan objek <i>${S.v}</i> pada grid segi empat sama.<br>Pada grid yang sama, lukiskan lukisan berskala bagi objek itu dengan skala ${bsSk(b, a)}.`, 'Lukisan berskala ditunjukkan dalam gambar rajah.', [bsKa(a, b), ...bsSisi(S.p, v, k), 'Semua sudut dikekalkan.'], bsSatu(S, k, 'tr', 'am', v, bsPr(v)), bsSatu(S, k, 'tr', 'am', v, bsPr(v), 1));
+};
+BS.objekG = r => {
+  const [a, b] = r.p([[2, 1], [3, 1], [1, 2], [1, 3], [2, 1], [1, 2]]), S = r.p(b === 1 ? BSKCL : BSBSR[b]), k = a / b, v = bsV(S);   // objek = k × lukisan, skala 1 : k
+  return bsLk(`Gambar rajah menunjukkan lukisan berskala <i>${bsPr(v).join('')}</i> yang dilukis pada grid segi empat sama dengan skala ${bsSk(a, b)}.<br>Pada grid yang sama, lukiskan objek sebenar <i>${S.v}</i>.`, 'Objek sebenar ditunjukkan dalam gambar rajah.', [`Skala ${bsSk(a, b)}, maka setiap sisi objek ialah ${bsFr(a, b)} kali sisi lukisan berskala.`, ...bsSisi(S.p, v, k).map(x => x.replace(/′/g, '')), 'Semua sudut dikekalkan.'], bsSatu(S, k, 'am', 'tr', bsPr(v), v), bsSatu(S, k, 'am', 'tr', bsPr(v), v, 1));
+};
+const BSGMB = [
+  ['sebuah perahu layar', [6, 6], c => [{ p: [[0, 2], [6, 2], [5, 0], [1, 0]], c }, { p: [[3, 2], [3, 6], [1, 2]], c }, { p: [[3, 2], [5, 2], [3, 5]], c }]],
+  ['seekor ikan', [6, 4], c => [{ p: [[0, 2], [2, 4], [4, 2], [2, 0]], c }, { p: [[4, 2], [6, 4], [6, 0]], c }, { o: [1, 2, .2], c, op: 1 }]],
+  ['sebuah roket', [4, 6], c => [{ p: [[1, 1], [1, 4], [3, 4], [3, 1]], c }, { p: [[1, 4], [2, 6], [3, 4]], c }, { p: [[0, 0], [1, 1], [1, 3]], c }, { p: [[4, 0], [3, 1], [3, 3]], c }, { o: [2, 3, .5], c }]],
+  ['sebuah rumah', [6, 5], c => [{ p: [[0, 0], [0, 3], [6, 3], [6, 0]], c }, { p: [[0, 3], [3, 5], [6, 3]], c }, { p: [[2, 0], [2, 2], [3, 2], [3, 0]], c }, { p: [[4, 1], [4, 2], [5, 2], [5, 1]], c }]],
+  ['sebatang anak panah', [6, 4], c => [{ p: [[0, 1], [0, 3], [3, 3], [3, 4], [6, 2], [3, 0], [3, 1]], c }]],
+  ['sebuah cawan', [5, 4], c => [{ p: [[0, 4], [4, 4], [3, 0], [1, 0]], c }, { p: [[4, 3], [5, 3], [5, 1], [3, 1]].map((z, i) => i === 0 ? [3.75, 3] : i === 3 ? [3.25, 1] : z), c, op: .06 }]]
+];
+BS.gridL = r => {
+  const [nm, g, f] = r.p(BSGMB), [o, l] = r.p([[1, 2], [1, .5], [1, 1.5], [2, 1], [1, 3], [2, .5], [2, 3]]), u = Math.min(150 / Math.max(g[0] * Math.min(o, l), 1), 270 / (g[0] * Math.max(o, l)), 230 / (g[1] * Math.max(o, l))), n = bsG(o * 2, l * 2), a = l * 2 / n, b = o * 2 / n, pn = (sz, t, tc, d) => ({ g, u: u * sz, sz: `${bsN(sz)} cm`, t, tc, d });
+  const P = j => bsPan([pn(o, 'Objek', 'tr', f('tr')), pn(l, 'Lukisan', 'am', j ? f('am') : [])], 'Dua grid berlainan saiz', g[0] * (o + l) * u > 400);
+  return bsLk(bsJ(`Gambar rajah menunjukkan ${nm} yang dilukis pada grid ${bsN(o)} cm × ${bsN(o)} cm.`, `Lukiskan semula gambar itu pada grid ${bsN(l)} cm × ${bsN(l)} cm.`, `Hitung skala yang digunakan dalam bentuk ${BSN1}.`), bsA('Lukisan ditunjukkan dalam gambar rajah.', bsSk(b, a)), ['Bilangan petak bagi setiap sisi adalah sama pada kedua-dua grid.', `Skala = ${fr('Saiz grid lukisan berskala', 'Saiz grid objek')} = ${fr(`${bsN(l)} cm`, `${bsN(o)} cm`)}`, bsMaka(a, b)], P(0), P(1));
+};
+const bsG1 = (g, d, o = {}) => ({ g, u: Math.min(28, 400 / g[0]), sz: '1 cm', t: o.t, tc: o.tc, d });
+// objek berukuran di atas, grid 1 cm di bawah
+function bsTindih(ob, g, j) {
+  const K = bsKanvas(), pts = ob.flatMap(it => it.p || it.l || it.uk || (it.o ? [[it.o[0] - it.o[2], it.o[1] - it.o[2]], [it.o[0] + it.o[2], it.o[1] + it.o[2]]] : [])), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0, h = y1 - Math.min(...ys), GU = Math.min(28, 400 / g[0]), u = Math.min(230 / w, 150 / h), off = (g[0] * GU - w * u) / 2;
+  K.t(g[0] * GU / 2, -34, 'Objek', 'tr', 15);
+  ob.forEach(it => bsItem(K, it, x => off + (x - x0) * u, y => (y1 - y) * u, u));
+  const top = K.b[3] + 46, X = x => x * GU, Y = y => top + (g[1] - y) * GU;
+  for (let i = 0; i <= g[0]; i++) K.s += `<line x1="${bsF(X(i))}" y1="${bsF(Y(0))}" x2="${bsF(X(i))}" y2="${bsF(Y(g[1]))}" style="stroke:var(--dim)" stroke-width="1.2"/>`;
+  for (let i = 0; i <= g[1]; i++) K.s += `<line x1="${bsF(X(0))}" y1="${bsF(Y(i))}" x2="${bsF(X(g[0]))}" y2="${bsF(Y(i))}" style="stroke:var(--dim)" stroke-width="1.2"/>`;
+  K.k(X(0), Y(0)); K.k(X(g[0]), Y(g[1]));
+  K.s += `<path d="M${bsF(X(g[0] - 1))} ${bsF(top - 5)}v-6H${bsF(X(g[0]))}v6" style="fill:none;stroke:var(--tx)" stroke-width="1.6"/>`; K.t(X(g[0]), top - 20, '1 cm', 'tx', 14, 'end');
+  K.t(X(g[0] / 2), top - 18, j.length ? 'Lukisan berskala' : 'Grid 1 cm × 1 cm', j.length ? 'am' : 'mu', 14);
+  j.forEach(it => bsItem(K, it, X, Y, GU));
+  return K.svg('Objek dan grid 1 cm');
 }
-BS.bacaGrid = r => {
-  const s = bsLShape(r), n = r.p([100, 200, 250, 300, 400, 500, 1000]);
-  const V = ['A', 'B', 'C', 'D', 'E', 'F'], k = r.i(0, 5), a = s.pts[k], b = s.pts[(k + 1) % 6], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const fig = bsGridFig([{ cols: s.W + 2, rows: s.H + 2, cell: 26, shapes: [{ pts: s.pts, c: 'gr', ox: 1, oy: 1, vl: s.pts.map((p, i) => [i, V[i]]) }] }], 'Pelan tanah berbentuk L pada grid');
-  return GEN_LQ('bacaGrid', { sk: bsSk(n), P1: V[k], P2: V[(k + 1) % 6], ans: bsM(len * n / 100), work: [`${V[k]}${V[(k + 1) % 6]} = ${len} petak = ${len} cm pada pelan`, `Panjang sebenar = ${len} × ${bsN(n)} = ${bsN(len * n)} cm`, `= ${bsN(len * n / 100)} m`] }, { fig });
+BS.ukurG = r => {
+  const J = r.p([['sebuah taman bunga', 'm', 100], ['sekeping papan tanda', 'cm', 10], ['sebuah bilik', 'm', 50], ['sebuah pentas', 'm', 200]]), t = r.p([[8, 5], [6, 4], [9, 5], [7, 3], [6, 5]]), sg = r.i(0, 1), rl = t.map(x => J[1] === 'm' ? x * J[2] / 100 : x * J[2]), U = J[1], L = rl.map(x => `${bsN(x)} ${U}`);
+  const mk = (w, h, c, s, dx = 0, dy = 0) => ({ p: bsGs(sg ? [[0, 0], [w, 0], [0, h]] : [[0, 0], [w, 0], [w, h], [0, h]], dx, dy), c, ra: [0], s: sg ? [s[0], null, s[1]] : [s[0], s[1]] }), ob = [mk(...rl, 'tr', L)], g = [t[0] + 3, t[1] + 2];
+  return bsLk(`Gambar rajah menunjukkan ${J[0]} yang berbentuk ${sg ? 'segi tiga bersudut tegak' : 'segi empat tepat'}.<br>Pada grid 1 cm × 1 cm, lukiskan lukisan berskala bagi ${J[0].replace(/^\S+ /, '')} itu dengan skala 1 : ${J[2]}.`, `Lukisan berskala berukuran ${t[0]} cm dan ${t[1]} cm seperti dalam gambar rajah.`, t.map((x, i) => U === 'm' ? `${L[i]} = ${bsN(rl[i] * 100)} cm, ${bsN(rl[i] * 100)} ÷ ${J[2]} = ${x} cm` : `${bsN(rl[i])} ÷ ${J[2]} = ${x} cm`), bsTindih(ob, g, []), bsTindih(ob, g, [mk(t[0], t[1], 'am', t.map(x => `${x} cm`), 1.5, 1)]));
 };
-const BSGRID = [[1, 2], [1, 0.5], [2, 1], [1, 3], [2, 0.5], [0.5, 1], [0.5, 2], [2, 3], [3, 1]];
-BS.gridBeza = r => {
-  const [a, b] = r.p(BSGRID), ans = bsSk(Math.round(a * 10), Math.round(b * 10)), sh = r.p(BSHAPE);
-  const cA = 15 * a > 34 ? 34 : 15 * a, cB = 15 * b > 34 ? 34 : 15 * b, sz = Math.max(...sh.p.flat()) + 2;
-  const fig = bsGridFig([{ cols: sz + 1, rows: sz, cell: cA * (a >= b ? 1 : 1), title: `Objek (petak ${bsN(a)} cm)`, tc: 'tr', shapes: [{ pts: sh.p, c: 'tr', ox: 1, oy: 1 }] }, { cols: sz + 1, rows: sz, cell: cB, title: `Lukisan (petak ${bsN(b)} cm)`, tc: 'am', shapes: [{ pts: sh.p, c: 'am', ox: 1, oy: 1 }] }], 'Objek dan lukisan pada grid berlainan saiz');
-  return GEN_LQ('gridBeza', { a, b, ans, work: [`Skala = sisi petak lukisan : sisi petak objek = ${bsN(b)} : ${bsN(a)}`, `= 1 : ${bsN(a)} ÷ ${bsN(b)} = ${ans}`, b > a ? 'Lukisan dibesarkan.' : 'Lukisan dikecilkan.'] }, { fig });
-};
-BS.bentukL = r => {
-  const n = r.p([100, 200, 250, 400, 500]), s = bsLShape(r);
-  const u = r.p([1, 2, 3, 4, 5]); // 1 petak = u m sebenar
-  const a = s.W * u, b = s.H * u, c = (s.W - s.cw) * u, d = (s.H - s.ch) * u;
-  const dl = x => x * 100 / n;
-  if (![a, b, c, d].every(x => bsTidy(dl(x), 2))) return BS.bentukL(r);
-  const sk = bsSk(n);
-  const fig = bsGridFig([{ cols: s.W + 4, rows: s.H + 2, cell: 26, shapes: [{ pts: s.pts, c: 'gr', ox: 1, oy: 1 }], marks: [{ i: 1 + s.W / 2, j: 1 + s.H + .5, s: bsM(a), c: 'gr', sz: 14 }, { i: .5, j: 1 + s.H / 2, s: bsM(b), c: 'gr', sz: 14 }, { i: 1 + (s.W - s.cw) / 2, j: .5, s: bsM(c), c: 'gr', sz: 14 }, { i: 1 + s.W + 1.3, j: 1 + s.ch + (s.H - s.ch) / 2, s: bsM(d), c: 'gr', sz: 14 }] }], 'Tanah berbentuk L dengan ukuran sebenar');
-  return GEN_LQ('bentukL', { a, b, c, d, sk, ans: `${bsM(a)} → ${bsCm(dl(a))}, ${bsM(b)} → ${bsCm(dl(b))}, ${bsM(c)} → ${bsCm(dl(c))}, ${bsM(d)} → ${bsCm(dl(d))}`, work: [`Ukuran lukisan = ukuran sebenar (cm) ÷ ${bsN(n)}`, `${bsN(a * 100)} ÷ ${bsN(n)} = ${bsN(dl(a))} cm; ${bsN(b * 100)} ÷ ${bsN(n)} = ${bsN(dl(b))} cm`, `${bsN(c * 100)} ÷ ${bsN(n)} = ${bsN(dl(c))} cm; ${bsN(d * 100)} ÷ ${bsN(n)} = ${bsN(dl(d))} cm`] }, { fig });
-};
-BS.k413 = r => {
-  const s = bsLShape(r), n = r.p([100, 200, 300, 400, 500]), u = n / 100;
-  const P = 2 * (s.W + s.H) * u, A = (s.W * s.H - s.cw * s.ch) * u * u;
-  const fig = bsGridFig([{ cols: s.W + 2, rows: s.H + 2, cell: 26, shapes: [{ pts: s.pts, c: 'gr', ox: 1, oy: 1, lab: len => `${len}` }] }], 'Pelan tanah berbentuk L');
-  let L, W, n1, n2; do { L = r.p([4, 5, 6, 8, 10, 12]); W = r.p([2, 3, 4, 5, 6]); n1 = r.p([100, 200, 400, 500]); n2 = n1 * r.p([2, 0.5, 4, 2.5]); } while (W >= L || !Number.isInteger(n2) || !bsTidy(L * n1 / n2, 1) || !bsTidy(W * n1 / n2, 1));
-  let a, b, w, h; do { [a, b] = r.p([[1, 2], [1, 3], [2, 1], [1, 0.5], [0.5, 1.5]]); w = r.i(2, 5); h = r.i(2, 4); } while (w === h);
-  const k = bsFr(Math.round(b * 10) ** 2, Math.round(a * 10) ** 2), sk3 = bsSk(Math.round(a * 10), Math.round(b * 10));
-  const v = vq('k413', { sk: bsSk(n), n, P, A, L, W, n1, n2, L2: L * n1 / n2, W2: W * n1 / n2, RL: L * n1 / 100, RW: W * n1 / 100, a, b, w, h, k, sk3, A1: w * a * h * a, A2: w * b * h * b });
-  let work = v.work;
-  if (v.q.includes('berbentuk L')) work = [`1 cm pada pelan mewakili ${bsN(n)} cm = ${bsN(u)} m`, `(a) Perimeter pada pelan = 2 × (${s.W} + ${s.H}) = ${2 * (s.W + s.H)} cm; sebenar = ${2 * (s.W + s.H)} × ${bsN(u)} = ${bsN(P)} m`, `(b) Luas pada pelan = ${s.W} × ${s.H} − ${s.cw} × ${s.ch} = ${s.W * s.H - s.cw * s.ch} cm²`, `Luas sebenar = ${s.W * s.H - s.cw * s.ch} × ${bsN(u)}² = ${bsN(A)} m²`];
-  return Object.assign({ q: v.q, ans: v.ans, work }, v.q.includes('berbentuk L') ? { fig } : {});
+BS.siap = r => {
+  const [a, b] = r.p([[2, 1], [3, 1], [1, 2]]), S = r.p(b === 1 ? BSKCL.filter(s => s.v.length > 3 && s.v !== 'JKLM') : BSGNP.filter(s => s.v !== 'KLMN')), k = a / b, v = bsV(S), n = v.length, [w, h] = bsWH(S.p), q = bsGs(S.p, w + 3, 1, k), g = [w + w * k + 4, Math.max(h, h * k) + 2], u = Math.min(26, 440 / g[0]), i = n - 1, o = { p: bsGs(S.p, 1, 1), c: 'tr', v }, sd = [q[n - 1], q[0], q[1]], nm = [v[n - 1], v[0], v[1]];
+  const L = bsSeg(S.p[n - 1], S.p[0]), hv = nm.map((x, j) => ({ tx: [sd[j][0] + (j === 0 ? .5 : j === 1 ? -.45 : -.45), sd[j][1] + (j === 0 ? -.5 : j === 1 ? -.5 : .4), `<tspan font-style="italic">${x}′</tspan>`] }));
+  return bsLk(`Gambar rajah menunjukkan objek <i>${S.v}</i> dan sebahagian daripada lukisan berskalanya pada grid segi empat sama.<br>Tentukan skala yang digunakan dalam bentuk ${BSN1}. Seterusnya, lengkapkan lukisan berskala itu.`, `Skala = ${bsSk(b, a)}. Lukisan yang lengkap ditunjukkan dalam gambar rajah.`, [`Skala = ${fr(`<i>${v[0]}′${v[n - 1]}′</i>`, `<i>${v[0]}${v[n - 1]}</i>`)} = ${fr(bsN(L * k), L)}${bsFr(L * k, L) === fr(bsN(L * k), L) ? '' : ` = ${fr(a, b)}`}`, bsMaka(a, b), bsKa(a, b)], bsPan([{ g, u, d: [o, { l: [sd[0], sd[1]], c: 'am', w: 3 }, { l: [sd[1], sd[2]], c: 'am', w: 3 }, ...hv] }]), bsPan([{ g, u, d: [o, { p: q, c: 'am', v: bsPr(v) }] }]));
 };
 
-/* ---------- 4.1.4 ---------- */
-// ukuran pelan (cm) yang menghasilkan ukuran sebenar kemas
-function bsPlanDims(r, big) {
-  let n, l, w, L, W; do {
-    n = r.p(big ? [200, 250, 400, 500] : [100, 200, 250]); l = r.p([2, 3, 4, 5, 6, 2.5, 3.5, 4.5, 1.5]); w = r.p([1.5, 2, 2.5, 3, 4, 1.2]); L = l * n / 100; W = w * n / 100;
-  } while (w >= l || !bsTidy(L, 2) || !bsTidy(W, 2) || !bsTidy(L * W, 1) || (!big && (L > 8 || W < 2.4)) || (big && L < 8));
-  return { n, l, w, L, W };
+/* =================== melukis · sederhana =================== */
+BS.duaSk = r => {
+  const S = r.p([{ v: 'PQRS', p: [[0, 0], [0, 6], [3, 3], [3, 0]] }, { v: 'KLM', p: [[0, 0], [3, 6], [3, 0]] }, { v: 'ABCD', p: [[0, 0], [0, 3], [3, 6], [3, 0]] }, { v: 'PQRS', p: [[0, 3], [0, 6], [3, 6], [3, 0]] }, { v: 'JKLM', p: [[0, 0], [0, 6], [3, 6], [3, 3]] }]), v = bsV(S), g = [16, 14], u = 26, o = { p: bsGs(S.p, 1, 1), c: 'tr', v };
+  return bsLk(bsJ(`Gambar rajah menunjukkan objek <i>${S.v}</i> pada grid segi empat sama. Pada grid yang sama, lukiskan lukisan berskala bagi objek itu dengan skala`, '1 : 3,', `${bsSk(1, 2)}.`), 'Kedua-dua lukisan berskala ditunjukkan dalam gambar rajah.', [`(a) Setiap sisi ialah ${fr(1, 3)} kali sisi objek: 6 unit menjadi 2 unit dan 3 unit menjadi 1 unit.`, '(b) Setiap sisi ialah 2 kali sisi objek: 6 unit menjadi 12 unit dan 3 unit menjadi 6 unit.'], bsPan([{ g, u, d: [o] }]), bsPan([{ g, u, d: [o, { p: bsGs(S.p, 6, 1, 1 / 3), c: 'am' }, { p: bsGs(S.p, 9, 1, 2), c: 'gr' }, { tx: [6.5, 3.7, '(a)', 'am'] }, { tx: [8.2, 7, '(b)', 'gr'] }] }]));
+};
+const bsLg = (cx, cy, R, a0, a1) => Array.from({ length: 25 }, (_, i) => { const t = (a0 + (a1 - a0) * i / 24) * Math.PI / 180; return [cx + R * Math.cos(t), cy + R * Math.sin(t)]; });
+// bentuk berlengkok: titik sepanjang lengkok (unit petak)
+const BSLGK = [
+  ['sebuah semibulatan dan sebuah segi tiga', [2, 4], [{ p: [[0, 3], [2, 3], [1, 0]] }, { p: bsLg(1, 3, 1, 0, 180) }]],
+  ['sebuah bulatan dan sebuah segi empat sama', [2, 4], [{ p: [[0, 0], [2, 0], [2, 2], [0, 2]] }, { o: [1, 3, 1] }]],
+  ['sebuah segi empat tepat dan sebuah semibulatan', [3, 2], [{ p: [[0, 0], [2, 0], [2, 2], [0, 2]] }, { p: bsLg(2, 1, 1, -90, 90) }]],
+  ['dua buah sukuan bulatan dan sebuah segi empat sama', [3, 2], [{ p: [[1, 0], [3, 0], [3, 1], [1, 1]] }, { p: [[1, 0]].concat(bsLg(1, 0, 1, 90, 180)) }, { p: [[1, 1]].concat(bsLg(1, 1, 1, 0, 90)) }]],
+  ['sebuah segi tiga dan dua buah bulatan', [4, 3], [{ p: [[0, 1], [4, 1], [2, 3]] }, { o: [1, .5, .5] }, { o: [3, .5, .5] }]]
+];
+BSLGK[3][0] = 'sebuah segi empat tepat dan dua buah sukuan bulatan';
+const bsSk2 = (its, k, dx, dy, c) => its.map(it => it.o ? { o: [it.o[0] * k + dx, it.o[1] * k + dy, it.o[2] * k], c } : { p: bsGs(it.p, dx, dy, k), c });
+BS.lengkok = r => {
+  const [nm, [w, h], its] = r.p(BSLGK), t = r.i(0, 1), k0 = r.p([2, 4 / w >= 1.9 && h <= 3 ? 3 : 2]), k = Math.min(k0, Math.floor(8 / h)), g = [w + w * k + 4, Math.max(h, h * k) + 2], u = Math.min(28, 440 / g[0]), A = [bsSk2(its, 1, 1, 1, t ? 'am' : 'tr')], B = bsSk2(its, k, w + 3, 1, t ? 'tr' : 'am');
+  return bsLk(t ? `Gambar rajah menunjukkan lukisan berskala bagi gabungan ${nm}. Lukisan itu dilukis pada grid segi empat sama dengan skala 1 : ${k}.<br>Pada grid yang sama, lukiskan objek sebenar bagi bentuk tersebut.` : `Gambar rajah menunjukkan gabungan ${nm} pada grid segi empat sama.<br>Pada grid yang sama, lukiskan lukisan berskala bagi bentuk itu dengan skala ${bsSk(1, k)}.`, `${t ? 'Objek sebenar' : 'Lukisan berskala'} ditunjukkan dalam gambar rajah.`, [t ? `Skala 1 : ${k}, maka setiap ukuran objek ialah ${k} kali ukuran lukisan berskala.` : `Skala ${bsSk(1, k)}, maka setiap ukuran lukisan berskala ialah ${k} kali ukuran objek.`, `Jejari ${/dua buah bulatan/.test(nm) ? bsN(.5) : 1} unit menjadi ${/dua buah bulatan/.test(nm) ? bsN(.5 * k) : k} unit.`, 'Tandakan bucu dan pusat bulatan dahulu, kemudian lukis sisi dan lengkok.'], bsPan([{ g, u, d: A[0] }]), bsPan([{ g, u, d: A[0].concat(B) }]));
+};
+const BSUKR = [
+  r => { const [a, b, c, n] = r.p([[5, 4, 2, 200], [6, 4, 2, 100], [7, 5, 2, 200], [6, 5, 3, 150]]), m = x => x * n / 100, P = (k, dx, dy, c2, s) => ({ p: bsGs([[0, 0], [a, 0], [a, b], [a - c, b], [a - c, b - c], [0, b - c]], dx, dy, k), c: c2, ra: [0, 1, 2, 3, 5], s }), ob = [P(m(1), 0, 0, 'tr', [`${bsN(m(a))} m`, `${bsN(m(b))} m`, `${bsN(m(c))} m`, `${bsN(m(c))} m`])]; return [`Gambar rajah menunjukkan pelan lantai sebuah dewan kecil.`, 'pelan lantai itu', `1 : ${n}`, ob, [a + 3, b + 2], [P(1, 1.5, 1, 'am', [`${a} cm`, `${b} cm`, `${c} cm`, `${c} cm`])], [a, b, c].map(x => `${bsN(m(x))} m = ${bsN(m(x) * 100)} cm, ${bsN(m(x) * 100)} ÷ ${n} = ${x} cm`)]; },
+  r => { const [j, t, n] = r.p([[1, 3, 3], [2, 5, 2], [1, 4, 3], [2, 4, 3], [1, 3, 4]]), P = (k, dx, dy, c, s) => [{ p: bsGs([[0, 0], [2 * j, 0], [j, -t]], dx, dy, k), c }, { p: bsGs(bsLg(j, 0, j, 0, 180), dx, dy, k), c }, { l: [[dx + j * k, dy], [dx + j * k, dy - t * k]], c: 'tx', dash: true, w: 1.8 }, { tx: [dx + 1.5 * j * k, dy + j * k * .28, s[0], 'tx', 'middle', 14] }, { uk: [[dx + 2 * j * k + j * k * .5, dy - t * k], [dx + 2 * j * k + j * k * .5, dy]], t: s[1], n: [1, 0] }], ob = P(n, 0, 0, 'tr', [`${j * n} cm`, `${t * n} cm`]); return ['Gambar rajah menunjukkan gabungan sebuah semibulatan dan sebuah segi tiga sama kaki.', 'bentuk itu', `1 : ${n}`, ob, [2 * j + 5, t + j + 2], P(1, 2, t + 1, 'am', [`${j} cm`, `${t} cm`]), [`Jejari semibulatan = ${j * n} ÷ ${n} = ${j} cm`, `Tinggi segi tiga = ${t * n} ÷ ${n} = ${t} cm`]]; },
+  r => { const [a, b, t, n] = r.p([[6, 3, 4, 2], [8, 4, 4, 3], [4, 2, 3, 2], [7, 4, 4, 2]]), P = (k, dx, dy, c, s) => [{ p: bsGs([[0, 0], [a, 0], [b, t], [0, t]], dx, dy, k), c, ra: [0, 3], s }], ob = P(1 / n, 0, 0, 'tr', [`${bsN(a / n)} cm`, null, `${bsN(b / n)} cm`, `${bsN(t / n)} cm`]); return ['Gambar rajah menunjukkan sekeping kad kecil berbentuk trapezium.', 'kad itu', bsSk(1, n), ob, [a + 3, t + 2], P(1, 1.5, 1, 'am', [`${a} cm`, null, `${b} cm`, `${t} cm`]), [a, b, t].map(x => `${bsN(x / n)} ÷ ${fr(1, n)} = ${bsN(x / n)} × ${n} = ${x} cm`)]; },
+  r => { const [a, h, t, n] = r.p([[4, 3, 2, 100], [6, 3, 2, 200], [6, 4, 3, 150], [8, 3, 3, 100]]), m = x => x * n / 100, P = (k, dx, dy, c, s) => [{ p: bsGs([[0, 0], [a, 0], [a, h], [a / 2, h + t], [0, h]], dx, dy, k), c, ra: [0, 1], tk: { 2: 1, 3: 1 }, s: [s[0], null, null, null, s[1]] }, { uk: [[dx + a * k * 1.12, dy], [dx + a * k * 1.12, dy + (h + t) * k]], t: s[2], n: [1, 0] }], ob = P(m(1), 0, 0, 'tr', [a, h, h + t].map(x => `${bsN(m(x))} m`)); return ['Gambar rajah menunjukkan dinding hadapan sebuah stor.', 'dinding itu', `1 : ${n}`, ob, [a + 4, h + t + 2], P(1, 1.5, 1, 'am', [a, h, h + t].map(x => `${x} cm`)), [a, h, h + t].map(x => `${bsN(m(x))} m = ${bsN(m(x) * 100)} cm, ${bsN(m(x) * 100)} ÷ ${n} = ${x} cm`)]; }
+];
+BS.ukurK = (r, i) => { const [q, ob, sk, O, g, J, w] = bsAt(r, i, BSUKR); return bsLk(`${q}<br>Pada grid 1 cm × 1 cm, lukiskan lukisan berskala bagi ${ob} dengan skala ${sk}.`, 'Lukisan berskala ditunjukkan dalam gambar rajah.', w, bsTindih(O, g, []), bsTindih(O, g, J)); };
+BS.silapL = r => {
+  const [v, p, j, x, y] = r.p([['ABCDE', [[0, 0], [0, 2], [2, 3], [3, 2], [3, 0]], 2, 3, 6], ['PQRS', [[0, 0], [0, 3], [2, 3], [3, 0]], 2, 6, 6], ['PQRST', [[0, 0], [0, 2], [1, 3], [2, 2], [2, 0]], 2, 2, 5], ['ABCD', [[0, 0], [3, 0], [2, 2], [0, 2]], 2, 5, 4], ['KLMN', [[0, 0], [0, 3], [2, 2], [2, 0]], 1, 0, 5]]), N = r.p(BSNAMA), V = [...v], q = bsGs(p, 0, 0, 2), e = q.map((z, i) => i === j ? [x, y] : z), S = { v, p }, [w, h] = bsWH(p), g = [w * 3 + 4, h * 2 + 2], u = Math.min(28, 440 / g[0]), o = { p: bsGs(p, 1, 1), c: 'tr', v: V }, ar = (d, n) => d ? `${Math.abs(d)} unit ke ${n ? (d > 0 ? 'atas' : 'bawah') : d > 0 ? 'kanan' : 'kiri'}` : '';
+  return bsLk(`Gambar rajah menunjukkan objek <i>${v}</i> dan lukisan yang dilukis oleh ${N} dengan skala 1 : ${fr(1, 2)}. Satu bucu dalam lukisan ${N} berada di kedudukan yang salah.<br>Kenal pasti bucu itu. Seterusnya, lukiskan lukisan berskala yang betul.`, `Bucu <i>${V[j]}′</i>. Lukisan yang betul ditunjukkan dalam gambar rajah.`, [`Setiap sisi lukisan berskala mesti dua kali sisi objek.`, `Dari <i>${V[0]}</i>, bucu <i>${V[j]}</i> berada ${[ar(p[j][0], 0), ar(p[j][1], 1)].filter(Boolean).join(' dan ')}.`, `Maka, dari <i>${V[0]}′</i>, bucu <i>${V[j]}′</i> mesti berada ${[ar(q[j][0], 0), ar(q[j][1], 1)].filter(Boolean).join(' dan ')}.`], bsPan([{ g, u, d: [o, { p: bsGs(e, w + 3, 1), c: 'rd', v: bsPr(V) }] }], `Objek dan lukisan ${N}`), bsPan([{ g, u, d: [o, { p: bsGs(q, w + 3, 1), c: 'am', v: bsPr(V) }] }]));
+};
+
+/* =================== melukis · sukar =================== */
+// pembinaan segi tiga ikut skala: objek dan lukisan pada skala piksel yang sama
+function bsBina(jenis, L, k) {
+  // L: SAS {pq, pr, P}; SSS {pq, pr, qr}; ASA {pq, P, Q}
+  const R2 = (() => { if (jenis === 'SAS') { const t = L.P * Math.PI / 180; return [L.pr * Math.cos(t), L.pr * Math.sin(t)]; } if (jenis === 'SSS') { const x = (L.pr ** 2 - L.qr ** 2 + L.pq ** 2) / (2 * L.pq); return [x, Math.sqrt(L.pr ** 2 - x * x)]; } const a = Math.tan(L.P * Math.PI / 180), b = Math.tan(L.Q * Math.PI / 180), x = L.pq * b / (a + b); return [x, a * x]; })();
+  const p = [[0, 0], [L.pq, 0], R2], cm = x => `${bsN(x)} cm`, sl = m => [cm(L.pq * m), L.qr ? cm(L.qr * m) : null, L.pr ? cm(L.pr * m) : null], ag = {}; if (L.P) ag[0] = L.P + '°'; if (L.Q) ag[1] = L.Q + '°';
+  const u = Math.min(26, 230 / Math.max(L.pq, R2[0], L.pq * k, R2[0] * k), 300 / (R2[1] * (1 + k))), O = { p, c: 'tr', v: ['P', 'Q', 'R'], s: sl(1), a: ag };
+  const K0 = j => { const K = bsKanvas(), w = L.pq * u, y1 = R2[1] * u; bsItem(K, O, x => x * u, y => y1 - y * u, u); K.t(-34, -6, 'Objek', 'tr', 15, 'middle'); if (j) { const top = K.b[3] + 34, q = bsGs(p, 0, 0, k), h = q[2][1], X = x => x * u, Y = y => top + (h - y) * u, arc = (c, R, t) => bsLg(c[0], c[1], R, t - 13, t + 13), an = (c, z) => Math.atan2(z[1] - c[1], z[0] - c[0]) * 180 / Math.PI, gar = a => { K.s += `<polyline points="${a.map(z => bsF(X(z[0])) + ',' + bsF(Y(z[1]))).join(' ')}" style="fill:none;stroke:var(--pk)" stroke-width="1.8"/>`; };
+      const jln = (c, z) => { const d = bsSeg(c, z), e = [z[0] + (z[0] - c[0]) / d * .9, z[1] + (z[1] - c[1]) / d * .9]; K.l([X(c[0]), Y(c[1])], [X(e[0]), Y(e[1])], 'mu', 1.6); };
+      if (jenis !== 'SSS') jln(q[0], q[2]); if (jenis === 'ASA') jln(q[1], q[2]);
+      bsItem(K, { p: q, c: 'am', v: ['P′', 'Q′', 'R′'], s: sl(k), a: ag }, X, Y, u);
+      if (L.pr) gar(arc(q[0], L.pr * k, an(q[0], q[2]))); if (L.qr) gar(arc(q[1], L.qr * k, an(q[1], q[2]))); K.t(-34, top - 6, 'Lukisan', 'am', 15, 'middle'); } return K.svg(j ? 'Objek dan lukisan berskala yang dibina' : 'Segi tiga PQR'); };
+  return [K0(0), K0(1), p];
 }
-BS.luasBilik = r => {
-  const { n, l, w, L, W } = bsPlanDims(r), bl = r.p(BSBILIK), sk = bsSk(n), A = L * W;
-  return GEN_LQ('luasBilik', { bl, l, w, sk, wrong: bsM2(l * w * n / 10000) === bsM2(A) ? bsM2(A * 2) : `${bsN(l * w * n)} cm²`, ans: bsM2(A), work: [`1 cm mewakili ${bsN(n)} cm = ${bsN(n / 100)} m`, `Panjang sebenar = ${bsN(l)} × ${bsN(n / 100)} = ${bsN(L)} m; lebar sebenar = ${bsN(w)} × ${bsN(n / 100)} = ${bsN(W)} m`, `Luas sebenar = ${bsN(L)} × ${bsN(W)} = ${bsN(A)} m²`] }, { fig: bsPlanFig([{ w: l, h: w, t: vcap(bl), c: 'pk' }], sk) });
+const BSBINA = [
+  ['SAS', [{ pq: 8, pr: 6, P: 60, k: .5 }, { pq: 10, pr: 8, P: 45, k: .5 }, { pq: 12, pr: 9, P: 30, k: 1 / 3 }, { pq: 3, pr: 2.5, P: 60, k: 2 }]],
+  ['SSS', [{ pq: 12, pr: 10, qr: 8, k: .5 }, { pq: 9, pr: 7.5, qr: 6, k: 2 / 3 }, { pq: 3, pr: 2, qr: 2.5, k: 2 }, { pq: 15, pr: 12, qr: 9, k: 1 / 3 }]],
+  ['ASA', [{ pq: 10, P: 60, Q: 45, k: .5 }, { pq: 12, P: 45, Q: 30, k: .5 }, { pq: 3, P: 60, Q: 60, k: 2 }, { pq: 9, P: 30, Q: 60, k: 2 / 3 }]]
+];
+BS.bina = (r, i) => {
+  const [j, D] = BSBINA[i == null ? r.i(0, 2) : i % 3], d = r.p(D), k = d.k, a = Math.round(k * 6), g = bsG(a, 6), m = x => bsN(x * k), [f, fa, p] = bsBina(j, d, k), J = { SAS: [`Lukis garis <i>P′Q′</i> = ${m(d.pq)} cm.`, `Bina ∠<i>Q′P′R′</i> = ${d.P}° di <i>P′</i>.`, `Dengan <i>P′</i> sebagai pusat, lukis lengkok berjejari ${m(d.pr)} cm yang menyilang garis sudut itu di <i>R′</i>.`, 'Sambungkan <i>Q′R′</i>.'], SSS: [`Lukis garis <i>P′Q′</i> = ${m(d.pq)} cm.`, `Dengan <i>P′</i> sebagai pusat, lukis lengkok berjejari ${m(d.pr)} cm.`, `Dengan <i>Q′</i> sebagai pusat, lukis lengkok berjejari ${m(d.qr)} cm yang menyilang lengkok pertama di <i>R′</i>.`, 'Sambungkan <i>P′R′</i> dan <i>Q′R′</i>.'], ASA: [`Lukis garis <i>P′Q′</i> = ${m(d.pq)} cm.`, `Bina ∠<i>Q′P′R′</i> = ${d.P}° di <i>P′</i>.`, `Bina ∠<i>P′Q′R′</i> = ${d.Q}° di <i>Q′</i>.`, 'Kedua-dua garis sudut itu bertemu di <i>R′</i>.'] }[j];
+  return bsLk(`Gambar rajah menunjukkan segi tiga <i>PQR</i>.<br>Dengan menggunakan ${j === 'SSS' ? 'pembaris dan jangka lukis' : 'alat geometri'}, bina lukisan berskala bagi segi tiga itu dengan skala ${bsSk(6 / g, a / g)}.`, `Lukisan berskala dengan <i>P′Q′</i> = ${m(d.pq)} cm ditunjukkan dalam gambar rajah.`, [`Skala ${bsSk(6 / g, a / g)}, maka setiap sisi didarab dengan ${bsFr(a, 6)}. Saiz sudut tidak berubah.`, ...J], f, fa);
 };
-BS.laluan = r => {
-  let n, d1, d2; do { n = r.p(BSN_PETA.slice(2)); d1 = r.p([2, 3, 4, 5, 2.5, 3.5, 1.5]); d2 = r.p([2, 3, 4, 6, 4.5, 1.5]); } while (!bsTidy((d1 + d2) * n / 100000, 2) || !bsTidy(d1 * n / 100000, 2) || !bsTidy(d2 * n / 100000, 2));
-  const [A, B] = r.p(BSTEMPAT), C = r.p(['Simpang Empat', 'Pekan Rabu', 'Batu Lima', 'Jambatan']), sk = bsSk(n), k1 = n / 100000;
-  return GEN_LQ('laluan', { A, B, C, d1, d2, sk, ans: bsKm((d1 + d2) * k1), work: [`Jumlah jarak pada peta = ${bsN(d1)} + ${bsN(d2)} = ${bsN(d1 + d2)} cm`, `1 cm mewakili ${bsN(n)} cm = ${bsN(k1)} km`, `Jarak sebenar = ${bsN(d1 + d2)} × ${bsN(k1)} = ${bsN((d1 + d2) * k1)} km`] }, { fig: bsMapFig(A, B, '', sk, { C, d1: bsCm(d1), d2: bsCm(d2) }) });
-};
-BS.model = r => {
-  const [thing, Rs] = r.p([['kereta', [4, 4.5, 3.6, 4.2]], ['bas', [12, 10, 9]], ['kapal terbang', [36, 40, 30]], ['lori', [8, 9, 7.2]], ['bot', [6, 4.8, 7.5]], ['kereta api', [20, 24, 18]]]);
-  let R, n, ml; do { R = r.p(Rs); n = r.p([10, 12, 18, 20, 24, 25, 30, 40, 50, 100, 200]); ml = R * 100 / n; } while (!bsTidy(ml, 1) || ml < 5 || ml > 60);
-  const v = vq('model', { thing, ml, R, n });
-  let ans, work;
-  if (v.q.startsWith('Panjang sebuah model')) { ans = bsSk(n); work = [`${bsN(R)} m = ${bsN(R * 100)} cm`, `Skala = ${bsN(ml)} : ${bsN(R * 100)} = 1 : ${bsN(n)}`]; }
-  else if (v.q.includes('berapakah panjang model')) { ans = bsCm(ml); work = [`${bsN(R)} m = ${bsN(R * 100)} cm`, `Panjang model = ${bsN(R * 100)} ÷ ${bsN(n)} = ${bsN(ml)} cm`]; }
-  else { ans = bsM(R); work = [`Panjang sebenar = ${bsN(ml)} × ${bsN(n)} = ${bsN(ml * n)} cm`, `= ${bsN(R)} m`]; }
-  return { q: v.q, ans, work };
-};
-BS.luasN = r => {
-  let n, Ad; do { n = r.p([10, 20, 50, 100, 200, 250, 500, 1000]); Ad = r.p([4, 5, 6, 8, 9, 12, 15, 20, 24, 2.5, 7.5]); } while (!bsTidy(Ad * n * n / 10000, 2));
-  const Ar = Ad * n * n / 10000, sk = bsSk(n), tp = r.p(BSLUAS);
-  const v = vq('luasN', { Ad, Ar, n, sk, tp, ans: bsM2(Ar) });
-  let ans = v.ans, work = [`Luas sebenar = luas lukisan × n² = ${bsN(Ad)} × ${bsN(n)}²`, `= ${bsN(Ad * n * n)} cm²`, `= ${bsN(Ad * n * n)} ÷ 10${' '}000 = ${bsN(Ar)} m²`];
-  if (v.q.startsWith('Luas sebenar')) { ans = bsCm2(Ad); work = [`${bsN(Ar)} m² = ${bsN(Ar * 10000)} cm²`, `Luas lukisan = luas sebenar ÷ n² = ${bsN(Ar * 10000)} ÷ ${bsN(n * n)}`, `= ${bsN(Ad)} cm²`]; }
-  else if (v.work && v.work.length && v.q.includes('Adakah')) work = v.work.slice(0, 1).concat(work);
-  return { q: v.q, ans, work };
-};
-BS.kos = r => {
-  const v0 = vq('kos', { bl: '#B', tp: '#T', l: 0, w: 0, sk: '#S', n: 0, h: 0 }), per = v0.q.includes('memagar');
-  const { n, l, w, L, W } = bsPlanDims(r, per), bl = r.p(BSBILIK), tp = r.p(BSLUAS), sk = bsSk(n);
-  const v = { q: QV.kos.find(f => { const t = f({ bl: '#B', tp: '#T', l: 0, w: 0, sk: '#S', n: 0, h: 0 }).q; return t === v0.q; })({ bl, tp, l, w, sk, n, h: 0 }).q };
-  const h = per ? r.p([15, 20, 25, 30, 40]) : r.p([20, 25, 30, 35, 40, 45, 50, 60]);
-  const q = v.q.replace(/RM0/g, `RM${h}`), A = L * W, Pm = 2 * (L + W);
-  if (per) return { q, ans: bsRM(Pm * h), work: [`Panjang sebenar = ${bsN(l)} × ${bsN(n)} = ${bsN(l * n)} cm = ${bsN(L)} m; lebar sebenar = ${bsN(w * n)} cm = ${bsN(W)} m`, `Perimeter = 2 × (${bsN(L)} + ${bsN(W)}) = ${bsN(Pm)} m`, `Kos = ${bsN(Pm)} × RM${h} = ${bsRM(Pm * h)}`] };
-  return { q, ans: bsRM(A * h), work: [`Panjang sebenar = ${bsN(l)} × ${bsN(n)} = ${bsN(l * n)} cm = ${bsN(L)} m; lebar sebenar = ${bsN(w * n)} cm = ${bsN(W)} m`, `Luas = ${bsN(L)} × ${bsN(W)} = ${bsN(A)} m²`, `Kos = ${bsN(A)} × RM${h} = ${bsRM(A * h)}`] };
-};
-BS.masa = r => {
-  let n, d, v; do { n = r.p([100000, 200000, 250000, 500000]); d = r.p([2, 3, 4, 5, 6, 8, 2.5, 4.5, 7.5]); v = r.p([40, 45, 50, 60, 72, 80, 90]); } while (!Number.isInteger(d * n / 100000 / v * 60) || !bsTidy(d * n / 100000, 2));
-  const km = d * n / 100000, t = km / v * 60, [A, B] = r.p(BSTEMPAT), sk = bsSk(n);
-  const o = vq('masa', { A, B, d, sk, v, t });
-  if (o.q.includes('laju purata bas')) return { q: o.q, ans: `${bsN(v)} km/j`, work: [`Jarak sebenar = ${bsN(d)} × ${bsN(n / 100000)} = ${bsN(km)} km`, `${t} minit = ${bsFr(t, 60)} jam`, `Laju = ${bsN(km)} ÷ ${bsFr(t, 60)} = ${bsN(km)} × ${bsFr(60, t)} = ${bsN(v)} km/j`] };
-  return { q: o.q, ans: `${bsN(t)} minit`, work: [`Jarak sebenar = ${bsN(d)} × ${bsN(n / 100000)} = ${bsN(km)} km`, `Masa = ${bsN(km)} ÷ ${v} = ${bsFr(Math.round(km * 100), v * 100)} jam`, `= ${bsFr(Math.round(km * 100), v * 100)} × 60 = ${bsN(t)} minit`] };
-};
-BS.k414 = r => {
-  // (1) dua bilik + kos
-  let p1, p2; do { p1 = bsPlanDims(r); p2 = bsPlanDims(r); p2.n = p1.n; p2.L = p2.l * p1.n / 100; p2.W = p2.w * p1.n / 100; } while (!bsTidy(p2.L, 2) || !bsTidy(p2.W, 2) || !bsTidy(p2.L * p2.W, 1) || p2.L > 8 || p2.W < 2.4 || (p1.l === p2.l && p1.w === p2.w));
-  const [t1, t2] = bsShuf(r, BSBILIK).slice(0, 2), h1 = r.p([25, 30, 35, 40, 45]);
-  // (2) dua laluan
-  let n2, d1, d2, d3, v; do { n2 = r.p([100000, 200000, 250000]); d1 = r.p([5, 6, 7, 8, 9]); d2 = r.p([3, 4, 5, 2.5]); d3 = r.p([3, 4, 5, 3.5]); v = r.p([40, 50, 60, 80]); } while (d2 + d3 <= d1 || !Number.isInteger((d2 + d3 - d1) * n2 / 100000 / v * 60));
-  const [A, B] = r.p(BSTEMPAT), C = r.p(['Simpang Empat', 'Pekan Rabu', 'Batu Lima']);
-  // (3) pagar
-  let n3, l3, w3, g; do { n3 = r.p([200, 250, 400, 500]); l3 = r.p([4, 5, 6, 8, 4.5]); w3 = r.p([2, 3, 4, 2.5]); g = r.p([1, 1.5, 2, 3]); } while (w3 >= l3 || !bsTidy(l3 * n3 / 100, 2) || !bsTidy(w3 * n3 / 100, 2));
-  const h3 = r.p([15, 20, 25, 30]);
-  const d = { sk: bsSk(p1.n), n: p1.n, r1: { t: t1, l: p1.l, w: p1.w }, r2: { t: t2, l: p2.l, w: p2.w }, h: h1 };
-  const v1 = vq('k414', Object.assign(d, { A, B, C, d1, d2, d3, v, l: l3, w: w3, g }));
-  if (v1.q.startsWith('Pelan sebuah rumah')) {
-    const a1 = p1.L * p1.W, a2 = p2.L * p2.W;
-    return { q: v1.q, ans: `(a) ${vcap(t1)}: ${bsM2(a1)}, ${t2}: ${bsM2(a2)} (b) ${bsRM((a1 + a2) * h1)}`, work: [`1 cm mewakili ${bsN(p1.n / 100)} m`, `(a) ${vcap(t1)}: ${bsN(p1.L)} m × ${bsN(p1.W)} m = ${bsN(a1)} m²; ${t2}: ${bsN(p2.L)} m × ${bsN(p2.W)} m = ${bsN(a2)} m²`, `(b) Jumlah luas = ${bsN(a1 + a2)} m²; kos = ${bsN(a1 + a2)} × RM${h1} = ${bsRM((a1 + a2) * h1)}`] };
-  }
-  if (v1.q.startsWith('Pada peta')) {
-    const q = v1.q.replace(/skala 1 : [\d ]+/, `skala ${bsSk(n2)}`), k = n2 / 100000, R1 = d1 * k, R2 = (d2 + d3) * k, save = (R2 - R1) / v * 60;
-    return { q, ans: `(a) Laluan pertama ${bsKm(R1)}, laluan kedua ${bsKm(R2)} (b) ${bsN(save)} minit`, work: [`1 cm mewakili ${bsN(k)} km`, `(a) Laluan pertama = ${bsN(d1)} × ${bsN(k)} = ${bsN(R1)} km; laluan kedua = (${bsN(d2)} + ${bsN(d3)}) × ${bsN(k)} = ${bsN(R2)} km`, `(b) Beza jarak = ${bsN(R2 - R1)} km; masa dijimatkan = ${bsN(R2 - R1)} ÷ ${v} × 60 = ${bsN(save)} minit`] };
-  }
-  const q = v1.q.replace(/skala 1 : [\d ]+/, `skala ${bsSk(n3)}`).replace(/RM\d+ semeter/, `RM${h3} semeter`), L = l3 * n3 / 100, W = w3 * n3 / 100, P = 2 * (L + W);
-  return { q, ans: `(a) ${bsM(P)} (b) ${bsRM((P - g) * h3)}`, work: [`Panjang sebenar = ${bsN(l3)} × ${bsN(n3)} = ${bsN(l3 * n3)} cm = ${bsN(L)} m; lebar = ${bsN(w3 * n3)} cm = ${bsN(W)} m`, `(a) Perimeter = 2 × (${bsN(L)} + ${bsN(W)}) = ${bsN(P)} m`, `(b) Panjang pagar = ${bsN(P)} − ${bsN(g)} = ${bsN(P - g)} m; kos = ${bsN(P - g)} × RM${h3} = ${bsRM((P - g) * h3)}`] };
-};
+const BSKL = [
+  r => { const [a, b, n, k, l, m, t, u2] = r.p([[8, 6, 50, 4, 2, 3, 1, 2], [9, 7, 50, 4, 3, 4, 1, 2], [10, 7, 40, 5, 3, 3, 1, 2]]), M = x => `${bsN(x * n)} cm`, g = [a + 2, b + 2], D = [{ p: bsGs([[0, 0], [a, 0], [a, b], [0, b]], 1, 1), c: 'am', op: .08, w: 4 }, { p: bsGs([[0, 0], [k, 0], [k, l], [0, l]], 1, 1 + b - l), c: 'tr', t: 'Katil' }, { p: bsGs([[0, 0], [m, 0], [m, t], [0, t]], 1 + a - m, 1), c: 'gr', t: 'Meja' }, { p: bsGs([[0, 0], [t, 0], [t, u2], [0, u2]], 1, 1), c: 'pk', t: '', tv: 1 }, { tx: [1.5, 1 + u2 / 2, 'Almari', 'tx', 'middle', u2 > 1 ? 11 : 11] }], fig = j => bsPan([{ g, u: Math.min(38, 420 / g[0]), sz: '1 cm', d: j ? D : [] }], 'Grid 1 cm untuk melukis pelan bilik'); return bsLk(bsJ(`Bilik tidur ${r.p(['Nurin', 'Kavitha', 'Mei Xin'])} berbentuk segi empat tepat dengan ukuran ${bsN(a * n / 100)} m × ${bsN(b * n / 100)} m. Di dalam bilik itu terdapat sebuah katil (${M(k)} × ${M(l)}), sebuah meja (${M(m)} × ${M(t)}) dan sebuah almari (${M(t)} × ${M(u2)}). Setiap perabot diletakkan di penjuru bilik yang berlainan.<br>Pada grid 1 cm × 1 cm, lukiskan pelan bilik itu bersama perabotnya dengan skala 1 : ${n}.`), 'Contoh pelan ditunjukkan dalam gambar rajah. Kedudukan perabot boleh berbeza.', [`Bilik: ${bsN(a * n)} ÷ ${n} = ${a} cm dan ${bsN(b * n)} ÷ ${n} = ${b} cm`, `Katil: ${k} cm × ${l} cm`, `Meja: ${m} cm × ${t} cm`, `Almari: ${t} cm × ${u2} cm`], fig(0), fig(1)); },
+  r => { const [x, y, z, n, N] = r.p([[3, 4, 5, 50000, 'Haziq'], [8, 6, 10, 100000, 'Suresh'], [6, 8, 10, 100000, 'Wei Jie'], [4, 3, 5, 50000, 'Sarah']]), k = 1e5 / n, a = x * k, b = y * k, g = [a + 3, b + 3], T = s => `<tspan font-style="italic">${s}</tspan>`, u = Math.min(30, 330 / Math.max(g[0], g[1] * .95)), A = [[1, 1], [1 + a, 1], [1 + a, 1 + b]], dt = q => ({ o: [q[0], q[1], .14], c: 'pk', op: 1 }), mula = [dt(A[0]), { tx: [.55, .55, T('P')] }, { l: [[g[0] - .7, g[1] - 1.6], [g[0] - .7, g[1] - .5]], c: 'tx' }, { f: (X, Y) => `<path d="M${bsF(X(g[0] - .7) - 5)} ${bsF(Y(g[1] - .5) + 7)}L${bsF(X(g[0] - .7))} ${bsF(Y(g[1] - .5))}L${bsF(X(g[0] - .7) + 5)} ${bsF(Y(g[1] - .5) + 7)}" style="fill:none;stroke:var(--tx)" stroke-width="2.5"/>` }, { tx: [g[0] - 1.25, g[1] - .7, 'U'] }], fig = j => bsPan([{ g, u, sz: '1 cm', d: j ? [{ l: [A[0], A[1]], c: 'am', w: 3.5 }, { l: [A[1], A[2]], c: 'am', w: 3.5 }, { l: [A[0], A[2]], c: 'gr', dash: true, w: 2.5 }, dt(A[1]), dt(A[2]), { tx: [1 + a, .5, T('Q')] }, { tx: [1 + a + .55, 1 + b, T('R')] }, { tx: [1 + a / 2, .45, `${a} cm`, 'am'] }, { tx: [1 + a + .15, 1 + b / 2, `${b} cm`, 'am', 'start'] }, { tx: [1 + a / 2 - .3, 1 + b / 2 + .5, `${z * k} cm`, 'gr', 'end'] }, ...mula] : mula }], 'Grid 1 cm dan arah utara'); return bsLk(bsJ(`${N} mengayuh basikal dari <i>P</i> sejauh ${x} km ke timur hingga ke <i>Q</i>. Kemudian, dia mengayuh sejauh ${y} km ke utara hingga ke <i>R</i>.`, `Pada grid 1 cm × 1 cm, lukiskan laluan ${N} dengan skala 1 : ${bsN(n)}.`, 'Ukur jarak <i>PR</i> pada lukisan itu. Seterusnya, hitung jarak sebenar, dalam km, dari <i>P</i> terus ke <i>R</i>.'), bsA('Laluan ditunjukkan dalam gambar rajah.', `<i>PR</i> pada lukisan = ${z * k} cm, jarak sebenar = ${z} km`), [`1 cm mewakili ${bsN(n)} cm = ${bsN(n / 1e5)} km`, `<i>PQ</i> = ${x} ÷ ${bsN(1 / k)} = ${a} cm, <i>QR</i> = ${y} ÷ ${bsN(1 / k)} = ${b} cm`, `Jarak sebenar <i>PR</i> = ${z * k} × ${bsN(1 / k)} = ${z} km`, `Semak dengan teorem Pythagoras: √(${x}² + ${y}²) = ${z} km`], fig(0), fig(1)); },
+  r => { const [v, p, n1, k] = r.p([['PQRS', [[0, 0], [0, 2], [2, 2], [4, 0]], 4, 2], ['ABCD', [[0, 0], [0, 4], [2, 4], [2, 0]], 6, 3], ['KLMNP', [[0, 0], [0, 2], [2, 4], [4, 2], [4, 0]], 6, 4], ['PQR', [[0, 0], [2, 4], [4, 0]], 4, 2]]), f = n1 / k, V = [...v], S = { v, p }; return bsLk(bsJ(`Gambar rajah menunjukkan lukisan berskala bagi suatu objek yang dilukis dengan skala 1 : ${n1}. Lukisan itu perlu dilukis semula supaya skalanya menjadi 1 : ${k}.`, 'Setiap sisi lukisan baharu ialah berapa kali sisi lukisan asal?', 'Lukiskan lukisan baharu itu pada grid yang sama.'), bsA(`${bsFr(n1, k)} kali`, 'Lukisan baharu ditunjukkan dalam gambar rajah.'), [`Lukisan asal ialah ${fr(1, n1)} kali objek. Lukisan baharu ialah ${fr(1, k)} kali objek.`, `${fr(1, k)} ÷ ${fr(1, n1)} = ${bsFr(n1, k)}`, `Sisi 2 unit menjadi ${2 * f} unit dan sisi 4 unit menjadi ${4 * f} unit.`], bsSatu(S, f, 'am', 'gr', V, null), bsSatu(S, f, 'am', 'gr', V, null, 1)); },
+  r => { const [W, H, S, ok, N] = r.p([[24, 16, [100, 200, 500], 200, 'Encik Raju'], [45, 30, [200, 500, 1000], 500, 'Puan Hasnah'], [36, 28, [200, 400, 1000], 400, 'Encik Lim'], [15, 10, [50, 100, 250], 250, 'Cikgu Zainal']]), g = [14, 9], n = S.find(x => W * 100 / x <= 13 && H * 100 / x <= 8), a = W * 100 / n, b = H * 100 / n; return bsLk(bsJ(`${N} mempunyai sebidang kebun sayur berbentuk segi empat tepat yang berukuran ${W} m × ${H} m. Beliau ingin melukis pelan kebun itu pada grid 1 cm × 1 cm yang berukuran 14 cm × 9 cm.`, `Antara skala 1 : ${S[0]}, 1 : ${S[1]} dan 1 : ${bsN(S[2])}, yang manakah menghasilkan pelan terbesar yang muat pada grid itu?`, 'Lukiskan pelan kebun tersebut dengan menggunakan skala di (a).'), bsA(`1 : ${n}`, `Pelan berukuran ${bsN(a)} cm × ${bsN(b)} cm ditunjukkan dalam gambar rajah.`), S.map(x => `1 : ${bsN(x)}: panjang ${bs1(W * 100 / x)} cm, lebar ${bs1(H * 100 / x)} cm (${W * 100 / x <= 14 && H * 100 / x <= 9 ? 'muat' : 'tidak muat'})`), bsPan([bsG1(g, [])], 'Grid 1 cm'), bsPan([bsG1(g, [{ p: bsGs([[0, 0], [a, 0], [a, b], [0, b]], 1, (9 - b) / 2 >= 1 ? 1 : .5), c: 'am', t: `${bsN(a)} cm × ${bsN(b)} cm` }])], 'Pelan kebun')); }
+];
+BS.k3 = (r, i) => bsAt(r, i, BSKL);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== masalah · mudah =================== */
+const bsRt = (a, b, sa, sb, c = 'tr', t) => bsUk([{ p: [[0, 0], [a, 0], [a, b], [0, b]], c, ra: [0, 1, 2, 3], s: [sa, sb], t }], { W: 300, H: 180 });
+BS.perimL = r => { const [nm, a, b, n] = r.p([['bilik', 5, 3.5, 50], ['dewan', 24, 18, 200], ['bilik darjah', 9, 7.5, 100], ['pejabat', 6, 4.5, 50], ['makmal', 14, 10, 200], ['surau', 12, 9, 150]]), x = a * 100 / n, y = b * 100 / n; return bsQ('masalah', `Gambar rajah menunjukkan lantai sebuah ${nm} yang berbentuk segi empat tepat.<br>Hitung perimeter, dalam cm, lukisan berskala lantai itu yang dilukis dengan skala 1 : ${n}.`, `${bsN(2 * (x + y))} cm`, [`Panjang lukisan = ${bsN(a * 100)} ÷ ${n} = ${bsN(x)} cm`, `Lebar lukisan = ${bsN(b * 100)} ÷ ${n} = ${bsN(y)} cm`, `Perimeter = 2 × (${bsN(x)} + ${bsN(y)}) = ${bsN(2 * (x + y))} cm`], bsRt(a, b, `${bsN(a)} m`, `${bsN(b)} m`)); };
+BS.luasS = r => { const [nm, a, b, n] = r.p([['stor', 6, 4, 100], ['kantin', 8, 5, 200], ['dewan', 7, 5, 400], ['padang', 9, 6, 1000], ['kolam ikan', 5, 3, 200], ['taman permainan', 8, 6, 500], ['bilik mesyuarat', 6, 5, 150]]), x = a * n / 100, y = b * n / 100; return bsQ('masalah', `Ukuran sebuah ${nm} berbentuk segi empat tepat pada lukisan berskala ialah ${a} cm × ${b} cm. Skala yang digunakan ialah 1 : ${bsN(n)}.<br>Hitung luas sebenar, dalam m², ${nm} tersebut.`, `${bsN(x * y)} m²`, [`Panjang sebenar = ${a} × ${bsN(n)} = ${bsN(a * n)} cm = ${bsN(x)} m`, `Lebar sebenar = ${b} × ${bsN(n)} = ${bsN(b * n)} cm = ${bsN(y)} m`, `Luas sebenar = ${bsN(x)} × ${bsN(y)} = ${bsN(x * y)} m²`]); };
+BS.luasL = r => { const [a, b, p, q] = r.p([[12, 9, 1, 2], [8, 6, 1, 3], [24, 18, 3, 1], [30, 20, 5, 1], [16, 12, 4, 1], [6, 5, 1, 4], [10, 8, 2, 3]]), x = a * q / p, y = b * q / p; return bsQ('masalah', `Gambar rajah menunjukkan sebuah segi tiga bersudut tegak. Lukisan berskala bagi segi tiga itu dilukis dengan skala ${bsSk(p, q)}.<br>Hitung luas, dalam cm², lukisan berskala itu.`, `${bsN(x * y / 2)} cm²`, [`Tapak lukisan = ${a} ÷ ${bsFr(p, q)} = ${bsN(x)} cm`, `Tinggi lukisan = ${b} ÷ ${bsFr(p, q)} = ${bsN(y)} cm`, `Luas = ${fr(1, 2)} × ${bsN(x)} × ${bsN(y)} = ${bsN(x * y / 2)} cm²`], bsUk([{ p: [[0, 0], [a, 0], [0, b]], c: 'tr', ra: [0], s: [`${a} cm`, null, `${b} cm`] }], { W: 280, H: 180 })); };
+BS.perimS = r => { const [nm, a, b, n] = r.p([['tapak perkhemahan', 8, 5, 500], ['kebun getah', 6, 4, 2000], ['tempat letak kereta', 9, 5, 400], ['taman herba', 7, 4, 150], ['ladang kambing', 10, 6, 1000]]), x = a * n / 100, y = b * n / 100; return bsQ('masalah', `Gambar rajah menunjukkan lukisan berskala sebuah ${nm} yang dilukis dengan skala 1 : ${bsN(n)}.<br>Hitung perimeter sebenar, dalam m, ${nm} itu.`, `${bsN(2 * (x + y))} m`, [`Perimeter lukisan = 2 × (${a} + ${b}) = ${2 * (a + b)} cm`, `Perimeter sebenar = ${2 * (a + b)} × ${bsN(n)} = ${bsN(2 * (a + b) * n)} cm = ${bsN(2 * (x + y))} m`], bsRt(a, b, `${a} cm`, `${b} cm`, 'am')); };
+BS.sekata = r => { const [e, a, p, q] = r.p([[60, 12, 4, 1], [72, 15, 5, 1], [45, 10, 2, 1], [40, 6, 3, 1], [36, 8, 4, 1], [72, 4, 1, 2], [60, 3, 1, 3], [30, 10, 5, 1]]), n = 360 / e, x = a * q / p; return bsQ('masalah', `Suatu poligon sekata mempunyai sudut peluaran ${e}° dan panjang sisi ${a} cm. Poligon itu dilukis semula dengan skala ${bsSk(p, q)}.<br>Hitung perimeter, dalam cm, lukisan berskala poligon tersebut.`, `${bsN(n * x)} cm`, [`Bilangan sisi = 360° ÷ ${e}° = ${n}`, `Panjang sisi lukisan = ${a} ÷ ${bsFr(p, q)} = ${bsN(x)} cm`, `Perimeter = ${n} × ${bsN(x)} = ${bsN(n * x)} cm`]); };
+
+/* =================== masalah · sederhana =================== */
+const bsPadang = (a, b, sa, sb) => bsUk([{ p: [[0, 0], [a, 0], [a, b], [0, b]], c: 'gr', s: [sa, sb], sc: 'am' }, { l: [[a / 2, 0], [a / 2, b]], c: 'gr', w: 1.8 }, { o: [a / 2, b / 2, b * .14], c: 'gr', op: 0, w: 1.8 }, { p: [[0, b * .3], [a * .1, b * .3], [a * .1, b * .7], [0, b * .7]], c: 'gr', op: 0, w: 1.8 }, { p: [[a, b * .3], [a * .9, b * .3], [a * .9, b * .7], [a, b * .7]], c: 'gr', op: 0, w: 1.8 }], { W: 300, H: 190 });
+BS.nisbahLuas = r => { const [q, k] = r.p([[2, 5], [8, 3], [4.5, 4], [18, 2], [12.5, 2], [2, 6]]), b = r.i(0, 1), P = b ? q : q * k * k, Q = b ? q * k * k : q, s = Math.sqrt(k), t = [[0, 0], [1, 0], [0, 1]], f = b ? k : 1, g = b ? 1 : k; return bsQ('masalah', `Gambar rajah menunjukkan dua buah segi tiga bersudut tegak yang sama kaki. Segi tiga <i>P</i> ialah lukisan berskala bagi segi tiga <i>Q</i> dengan skala 1 : <i>n</i>. Luas segi tiga <i>P</i> ialah ${bsN(P)} cm² dan luas segi tiga <i>Q</i> ialah ${bsN(Q)} cm².<br>Hitung nilai <i>n</i>.`, `<i>n</i> = ${b ? k : fr(1, k)}`, [`Katakan panjang dua sisi tegak <i>P</i> ialah <i>p</i> cm.`, `${fr(1, 2)} × <i>p</i>² = ${bsN(P)}, <i>p</i>² = ${bsN(2 * P)}, <i>p</i> = ${bsN(Math.sqrt(2 * P))}`, `Bagi segi tiga <i>Q</i>, sisi yang sepadan ialah √${bsN(2 * Q)} = ${bsN(Math.sqrt(2 * Q))} cm.`, `Skala = ${bsN(Math.sqrt(2 * P))} : ${bsN(Math.sqrt(2 * Q))} = 1 : ${b ? k : fr(1, k)}`], bsUk([{ p: bsGs(t, 0, 0, g), c: 'am', ra: [0], tk: { 0: 1, 2: 1 } }, { p: bsGs(t, g + Math.max(f, g) * .35, 0, f), c: 'tr', ra: [0], tk: { 0: 2, 2: 2 } }, { tx: [g * .27, g > 1 || k < 4 ? g * .27 : -.3, '<tspan font-style="italic">P</tspan>'] }, { tx: [g + Math.max(f, g) * .35 + f * .27, f > 1 || k < 4 ? f * .27 : -.3, '<tspan font-style="italic">Q</tspan>'] }], { W: 320, H: 210 })); };
+BS.jalan = r => { const [A, B, d, k, n, v, N] = r.p([['Kuala Lumpur', 'Ipoh', 4, 50, 2000000, 80, 'Encik Kamal'], ['Kuala Lumpur', 'Seremban', 3, 20, 500000, 80, 'Puan Rina'], ['Kuantan', 'Kemaman', 3, 20, 400000, 80, 'Encik Yong'], ['Alor Setar', 'Sungai Petani', 2.5, 20, 250000, 75, 'Puan Kamala'], ['Miri', 'Bintulu', 4, 50, 4000000, 80, 'Encik Jimbau']]), D = d * k; return bsQ('cerita', bsJ(`Panjang jalan dari ${A} ke ${B} pada sebuah peta ialah ${bsN(d)} cm. Skala peta itu ialah 1 cm : ${k} km.`, `Hitung panjang sebenar, dalam km, jalan dari ${A} ke ${B}.`, `Jika peta itu dilukis semula dengan skala 1 : ${bsN(n)}, hitung panjang jalan tersebut, dalam cm, pada peta baharu.`, `${N} memandu dari ${A} ke ${B} dengan laju purata ${v} km/j. Hitung masa, dalam jam dan minit, yang diambil.`), bsA(`${bsN(D)} km`, `${bsN(D * 1e5 / n)} cm`, bsJam(D / v * 60)), [`(a) Panjang sebenar = ${bsN(d)} × ${k} = ${bsN(D)} km`, `(b) ${bsN(D)} km = ${bsN(D * 1e5)} cm, ${bsN(D * 1e5)} ÷ ${bsN(n)} = ${bsN(D * 1e5 / n)} cm`, `(c) Masa = ${fr('Jarak', 'Laju')} = ${fr(bsN(D), v)} = ${bsN(D / v)} jam = ${bsJam(D / v * 60)}`]); };
+BS.rumput = r => { const [a, b, n, L, t, N] = r.p([[6, 4, 1500, 450, 10, 'Encik Dollah'], [5, 3, 2000, 500, 10, 'Encik Muthu'], [9, 6, 1000, 300, 5, 'Encik Chong'], [8, 5, 1000, 400, 12, 'Encik Rosli']]), x = a * n / 100, y = b * n / 100, A = x * y; return bsQ('cerita', bsJ('Gambar rajah menunjukkan lukisan berskala sebuah padang berbentuk segi empat tepat.', `Jika skala yang digunakan ialah 1 : ${bsN(n)}, hitung luas sebenar padang itu dalam m².`, `${N} memotong rumput dengan kadar ${L} m² dalam masa ${t} minit. Hitung masa, dalam jam dan minit, yang diperlukan untuk memotong rumput di seluruh padang itu.`), bsA(`${bsN(A)} m²`, bsJam(A / L * t)), [`(a) Panjang = ${a} × ${bsN(n)} cm = ${bsN(x)} m, lebar = ${b} × ${bsN(n)} cm = ${bsN(y)} m`, `Luas = ${bsN(x)} × ${bsN(y)} = ${bsN(A)} m²`, `(b) Masa = ${bsN(A)} ÷ ${L} × ${t} = ${bsN(A / L * t)} minit = ${bsJam(A / L * t)}`], bsPadang(a, b, `${a} cm`, `${b} cm`)); };
+BS.terbang = r => { const [A, B, d, k, t1, t2] = r.p([['Kuala Lumpur', 'Kota Bharu', 4.4, 75, '1015', '1055'], ['Kuching', 'Kota Kinabalu', 5.6, 150, '0920', '1040'], ['Kuching', 'Miri', 4.5, 100, '1430', '1515'], ['Pulau Pinang', 'Johor Bahru', 5.5, 100, '0815', '0915'], ['Kuala Lumpur', 'Kuching', 6.5, 150, '1110', '1240']]), D = d * k, m = z => +z.slice(0, 2) * 60 + +z.slice(2), t = m(t2) - m(t1); return bsQ('cerita', `Jarak laluan penerbangan dari ${A} ke ${B} pada sebuah peta ialah ${bsN(d)} cm. Skala peta itu ialah 1 cm : ${k} km. Sebuah pesawat berlepas dari ${A} pada jam ${t1} dan tiba di ${B} pada jam ${t2}.<br>Hitung laju purata, dalam km/j, pesawat tersebut.`, `${bsN(D * 60 / t)} km/j`, [`Jarak sebenar = ${bsN(d)} × ${k} = ${bsN(D)} km`, `Masa = ${bsJam(t)} = ${fr(t, 60)} jam`, `Laju purata = ${bsN(D)} ÷ ${fr(t, 60)} = ${bsN(D * 60 / t)} km/j`]); };
+BS.kolam = r => { const [a, b, n, t, nm] = r.p([[10, 5, 250, 1.2, 'kolam renang'], [6, 4, 50, .5, 'kolam ikan'], [8, 5, 100, 1.5, 'tangki air'], [5, 4, 150, .8, 'kolam ikan']]), x = a * n / 100, y = b * n / 100, V = x * y * t; return bsQ('cerita', bsJ(`Tapak sebuah ${nm} berbentuk kuboid dilukis dengan skala 1 : ${n}. Ukuran tapak pada lukisan ialah ${a} cm × ${b} cm. Dalam sebenar ${nm} itu ialah ${bsN(t)} m.`, 'Hitung panjang sebenar dan lebar sebenar, dalam m, tapak itu.', `Hitung isi padu air, dalam m³, apabila ${nm} itu diisi penuh.`), bsA(`${bsN(x)} m dan ${bsN(y)} m`, `${bsN(V)} m³`), [`Panjang = ${a} × ${n} = ${bsN(a * n)} cm = ${bsN(x)} m`, `Lebar = ${b} × ${n} = ${bsN(b * n)} cm = ${bsN(y)} m`, `Isi padu = ${bsN(x)} × ${bsN(y)} × ${bsN(t)} = ${bsN(V)} m³`]); };
+
+/* =================== masalah · sukar =================== */
+const BSK4 = [
+  r => { const [a, b, c, n, h1, h2, N] = r.p([[12, 16, 6, 50, 2.7, 6.8, 'Puan Farah'], [15, 18, 6, 50, 3.6, 8.5, 'Puan Letchumi'], [9, 12, 3, 100, 3.2, 9.2, 'Puan Siew Ling'], [16, 14, 8, 50, 3, 7.5, 'Puan Mages']]), m = n / 100, A = (a * b + (a - c) * c) * m * m, k1 = Math.ceil(A / .09 - 1e-9), k2 = Math.ceil(A / .25 - 1e-9), R1 = k1 * h1, R2 = k2 * h2, w = R1 < R2; return bsQ('cerita', bsJ(`Gambar rajah menunjukkan lukisan berskala ruang tamu ${N} yang dilukis dengan skala 1 : ${n}. Beliau ingin memasang jubin pada seluruh lantai ruang tamu itu. Jubin <i>P</i> berukuran 30 cm × 30 cm dan berharga ${bsRM(h1)} sekeping. Jubin <i>Q</i> berukuran 50 cm × 50 cm dan berharga ${bsRM(h2)} sekeping.<br>Dengan membandingkan luas lantai dan luas jubin, jubin yang manakah patut dipilih jika ${N} ingin berjimat? Tunjukkan pengiraan anda.`), `Jubin <i>${w ? 'P' : 'Q'}</i>, kerana kosnya kurang ${bsRM(Math.abs(R1 - R2))}.`, [`Luas lukisan = (${a} × ${b}) + (${a - c} × ${c}) = ${a * b + (a - c) * c} cm²`, `1 cm mewakili ${bsN(m)} m, maka 1 cm² mewakili ${bsN(m * m)} m².`, `Luas sebenar = ${a * b + (a - c) * c} × ${bsN(m * m)} = ${bsN(A)} m²`, `Jubin <i>P</i>: ${bsN(A)} ÷ 0.09 ${Number.isInteger(+(A / .09).toFixed(6)) ? '=' : '→'} ${bsN(k1)} keping, ${bsN(k1)} × ${bsRM(h1)} = ${bsRM(R1)}`, `Jubin <i>Q</i>: ${bsN(A)} ÷ 0.25 ${Number.isInteger(+(A / .25).toFixed(6)) ? '=' : '→'} ${bsN(k2)} keping, ${bsN(k2)} × ${bsRM(h2)} = ${bsRM(R2)}`], bsUk([{ p: [[0, 0], [a - c, 0], [a - c, c], [a, c], [a, b + c], [0, b + c]], c: 'am', ra: [0, 1, 3, 4, 5], tk: { 1: 2, 2: 2 }, s: [null, null, `${c} cm`, `${b} cm`, `${a} cm`] }], { W: 240, H: 260 })); },
+  r => { const [P, L, d, k, j, n, h] = r.p([[10, 8, 4, 4, 3, 2000, 5.5], [12, 9, 5, 5, 3.5, 1000, 6], [11, 7, 4, 3, 2.1, 2000, 8], [14, 10, 6, 6, 3.5, 1000, 7.5]]), m = n / 100, kol = bsPi((j * m) ** 2) / 4, D = d * L / 2, S = (P - d) * k / 2, pis = P * L - D - S, lap = S * m * m - kol, km = 2 * (P + L) * m; return bsQ('cerita', bsJ(`Gambar rajah menunjukkan lukisan berskala kebun Pak Hassan yang berbentuk segi empat tepat. Skala lukisan itu ialah 1 : ${bsN(n)}. Kolam ikan berbentuk sukuan bulatan. ${BSG}`, `Hitung luas sebenar kolam ikan dalam m²${Number.isInteger(+kol.toFixed(6)) ? '' : ', betul kepada integer terhampir'}.`, 'Cari nisbah luas kawasan pokok durian kepada luas kawasan pokok pisang.', `Pak Hassan ingin memagar keliling kebunnya. Kos pagar ialah ${bsRM(h)} semeter. Hitung jumlah kos pagar itu.`), bsA(`${bsN(Math.round(kol))} m²`, `${bsN(D * 2 / bsG(D * 2, pis * 2))} : ${bsN(pis * 2 / bsG(D * 2, pis * 2))}`, bsRM(km * h)), [`(a) Jejari sebenar = ${bsN(j)} × ${bsN(n)} cm = ${bsN(j * m)} m`, `Luas kolam = ${fr(1, 4)} × ${BSP} × ${bsN(j * m)}² ${Number.isInteger(+kol.toFixed(6)) ? '=' : '≈'} ${bsN(Math.round(kol))} m²`, `(b) Luas durian pada lukisan = ${fr(1, 2)} × ${d} × ${L} = ${bsN(D)} cm²`, `Luas pisang pada lukisan = (${P} × ${L}) − ${bsN(D)} − (${fr(1, 2)} × ${P - d} × ${k}) = ${bsN(pis)} cm²`, `(c) Perimeter sebenar = 2 × (${bsN(P * m)} + ${bsN(L * m)}) = ${bsN(km)} m`, `Kos = ${bsN(km)} × ${bsRM(h)} = ${bsRM(km * h)}`], bsUk([{ p: [[0, 0], [P, 0], [P, L], [0, L]], c: 'gr', op: .06, s: [null, null, `${P} cm`, `${L} cm`], sc: 'am' }, { p: [[0, 0], [d, 0], [0, L]], c: 'gr', w: 2 }, { p: [[d, 0], [P, 0], [P, k]], c: 'mu', op: .1, w: 2 }, { p: [[P, 0]].concat(bsLg(P, 0, j, 90, 180)), c: 'tr', op: .35, w: 2 }, { tx: [d * .33, L * .27, 'Durian', 'tx', 'middle', 14] }, { tx: [P * .55, L * .66, 'Pisang', 'tx', 'middle', 14] }, { tx: [P - j * .46, j * .36, 'Kolam', 'tx', 'middle', 14] }, { uk: [[0, -L * .1], [d, -L * .1]], t: `${d} cm`, n: [0, -1] }, { uk: [[P - j, -L * .1], [P, -L * .1]], t: `${bsN(j)} cm`, n: [0, -1] }, { uk: [[P + L * .1, 0], [P + L * .1, k]], t: `${k} cm`, n: [1, 0] }], { W: 320, H: 250 })); },
+  r => { const [a, b, x, y, n, t] = r.p([[4, 7, 1.5, 2, 400, 3.5], [5, 8, 2, 2.5, 200, 4], [6, 10, 2, 3, 250, 3], [5, 6, 1, 2, 300, 4.2]]), m = n / 100, A = a * b, B = x * y, g = bsG(A * 2, B * 2); return bsQ('cerita', bsJ(`Gambar rajah menunjukkan lukisan berskala tapak sebuah kedai runcit. Skala yang digunakan ialah 1 : ${n}.`, 'Hitung luas sebenar bilik stor, dalam m².', 'Cari nisbah luas tapak kedai kepada luas bilik stor.', `Tinggi sebenar kedai itu ialah ${bsN(t)} m. Jika kedai itu berbentuk kuboid, hitung isi padunya dalam m³.`), bsA(`${bsN(B * m * m)} m²`, `${bsN(A * 2 / g)} : ${bsN(B * 2 / g)}`, `${bsN(A * m * m * t)} m³`), [`(a) ${bsN(x)} cm → ${bsN(x * m)} m, ${bsN(y)} cm → ${bsN(y * m)} m`, `Luas stor = ${bsN(x * m)} × ${bsN(y * m)} = ${bsN(B * m * m)} m²`, `(b) ${a} × ${b} : ${bsN(x)} × ${bsN(y)} = ${A} : ${bsN(B)} = ${bsN(A * 2 / g)} : ${bsN(B * 2 / g)}`, `(c) Tapak sebenar: ${bsN(a * m)} m × ${bsN(b * m)} m`, `Isi padu = ${bsN(a * m)} × ${bsN(b * m)} × ${bsN(t)} = ${bsN(A * m * m * t)} m³`], bsUk([{ p: [[0, 0], [a, 0], [a, b], [0, b]], c: 'am', s: [`${a} cm`, null, null, `${b} cm`] }, { p: [[a - x, b - y], [a, b - y], [a, b], [a - x, b]], c: 'pk', t: 'Stor', s: [null, `${bsN(y)} cm`, `${bsN(x)} cm`] }], { W: 200, H: 250 })); },
+  r => { const [a, b, n, l, p, q, s, d] = r.p([[12, 7, 1000, 10, 5, 4, 120, 6], [10, 6, 1000, 6, 4, 3, 90, 5], [9, 6, 1000, 5, 5, 3, 100, 7], [11, 6, 1000, 8, 5, 4, 110, 5]]), P = a * n / 100, L = b * n / 100, w = l / (n / 100), k = 2 * Math.floor(P / p) * Math.floor(l / q), K = k * s * d; return bsQ('cerita', bsJ(`Gambar rajah menunjukkan lukisan berskala sebuah padang sekolah yang dilukis dengan skala 1 : ${bsN(n)}. Dua kawasan berlorek di tepi padang dijadikan tapak khemah untuk Hari Kantin.`, 'Hitung panjang sebenar dan lebar sebenar, dalam m, setiap tapak khemah.', `Setiap khemah berukuran ${p} m × ${q} m. Khemah disusun dengan sisi ${p} m selari dengan sisi panjang padang. Hitung bilangan maksimum khemah yang boleh didirikan.`, `Sewa sebuah khemah ialah RM${s} sehari. Diskaun 25% diberikan untuk sewaan lima hari atau lebih. Hitung jumlah sewa bagi semua khemah itu selama ${d} hari.`), bsA(`${bsN(P)} m dan ${l} m`, `${k} buah khemah`, bsRM(K * .75)), [`(a) ${a} × ${bsN(n)} cm = ${bsN(P)} m, ${bsN(w)} × ${bsN(n)} cm = ${l} m`, `(b) Setiap tapak: ${bsN(P)} ÷ ${p} = ${bsN(Math.floor(P / p))} khemah sebaris, ${l} ÷ ${q} → ${Math.floor(l / q)} baris`, `Jumlah = 2 × ${Math.floor(P / p)} × ${Math.floor(l / q)} = ${k} buah`, `(c) Sewa asal = ${k} × RM${s} × ${d} = ${bsRM(K)}`, `Selepas diskaun = 75% × ${bsRM(K)} = ${bsRM(K * .75)}`], bsUk([{ p: [[0, 0], [a, 0], [a, b], [0, b]], c: 'gr', op: .08, s: [`${a} cm`, null, null, `${b} cm`], sc: 'am' }, { p: [[0, 0], [a, 0], [a, w], [0, w]], c: 'pk', op: .3, w: 2 }, { p: [[0, b - w], [a, b - w], [a, b], [0, b]], c: 'pk', op: .3, w: 2 }, { tx: [a / 2, w / 2, 'Tapak khemah', 'tx', 'middle', 13] }, { tx: [a / 2, b - w / 2, 'Tapak khemah', 'tx', 'middle', 13] }, { uk: [[a + .4, 0], [a + .4, w]], t: `${bsN(w)} cm`, n: [1, 0] }, { uk: [[a + .4, b - w], [a + .4, b]], t: `${bsN(w)} cm`, n: [1, 0] }], { W: 320, H: 230 })); },
+  r => { const [c, q, n] = r.p([[10, 6, 3], [10, 8, 2], [5, 3, 4], [13, 5, 2]]), p = Math.sqrt(c * c - q * q), PR = p * n, D = c * n, QP = q * n, B = bsPi(D * D / 4), T = PR * QP / 2, V = B - T, ex = Math.abs(V * 100 - Math.round(V * 100)) < 1e-6, th = Math.atan2(p, q), y = .35, O = [0, 0], R = c / 2, Q = [-R * Math.cos(y), -R * Math.sin(y)], RR = [R * Math.cos(y), R * Math.sin(y)], e = [(RR[0] - Q[0]) / c, (RR[1] - Q[1]) / c], Pp = [Q[0] + q * (e[0] * Math.cos(-th) - e[1] * Math.sin(-th)), Q[1] + q * (e[0] * Math.sin(-th) + e[1] * Math.cos(-th))]; return bsQ('masalah', bsJ(`Gambar rajah menunjukkan lukisan berskala sebuah bulatan berpusat <i>O</i> dan segi tiga <i>PQR</i>. Diameter bulatan pada lukisan ialah ${c} cm dan skala lukisan ialah 1 : ${n}. ${BSG}`, 'Hitung panjang sebenar <i>PR</i>, dalam cm.', `Hitung luas sebenar kawasan berlorek, dalam cm².${ex ? '' : ' Berikan jawapan betul kepada dua tempat perpuluhan.'}`), bsA(`${bsN(PR)} cm`, `${ex ? bsN(V) : V.toFixed(2)} cm²`), [`(a) <i>PR</i> pada lukisan = √(${c}² − ${q}²) = ${p} cm`, `<i>PR</i> sebenar = ${p} × ${n} = ${PR} cm`, `(b) Jejari sebenar = ${bsN(c / 2)} × ${n} = ${bsN(D / 2)} cm, <i>PQ</i> sebenar = ${q} × ${n} = ${QP} cm`, `Luas bulatan = ${BSP} × ${bsN(D / 2)}² ${ex ? '=' : '≈'} ${ex ? bsN(B) : B.toFixed(2)} cm²`, `Luas segi tiga = ${fr(1, 2)} × ${QP} × ${PR} = ${bsN(T)} cm²`, `Luas kawasan berlorek ${ex ? '=' : '≈'} ${ex ? bsN(V) : V.toFixed(2)} cm²`], bsUk([{ o: [0, 0, R], c: 'pk', op: .3 }, { f: (X, Y) => `<polygon points="${[Q, Pp, RR].map(z => bsF(X(z[0])) + ',' + bsF(Y(z[1]))).join(' ')}" style="fill:var(--diag);stroke:none"/>` }, { p: [Q, Pp, RR], c: 'am', op: 0, ra: [1], v: ['Q', 'P', 'R'] }, { o: [0, 0, R * .025], c: 'tx', op: 1 }, { tx: [-R * .06, R * .16, '<tspan font-style="italic">O</tspan>'] }, { tx: [(Q[0] + Pp[0]) / 2 + R * .22, (Q[1] + Pp[1]) / 2 + R * .08, `${q} cm`, 'am', 'middle', 14] }], { W: 240, H: 230 })); },
+  r => { const [a, b, n, w, h, N] = r.p([[12, 8, 100, 1, 45, 'Encik Azhar'], [10, 7, 200, 1.5, 38, 'Puan Vimala'], [9, 6, 200, 2, 40, 'Encik Tan'], [15, 10, 100, 2, 52, 'Puan Zainab']]), m = n / 100, c = w / m, P = a * m, L = b * m, A = P * L - (P - 2 * w) * (L - 2 * w); return bsQ('cerita', bsJ(`${N} melukis pelan sebuah taman dengan skala 1 : ${n}. Taman itu dikelilingi oleh laluan pejalan kaki yang lebarnya seragam. Ukuran pada pelan ditunjukkan dalam gambar rajah.`, 'Hitung lebar sebenar laluan itu, dalam m.', 'Hitung luas sebenar laluan itu, dalam m².', `Kos menurap laluan ialah RM${h} semeter persegi. Hitung jumlah kos menurap seluruh laluan itu.`), bsA(`${bsN(w)} m`, `${bsN(A)} m²`, bsRM(A * h)), [`(a) ${bsN(c)} × ${n} = ${bsN(c * n)} cm = ${bsN(w)} m`, `(b) Luas keseluruhan = ${bsN(P)} × ${bsN(L)} = ${bsN(P * L)} m²`, `Luas taman = (${bsN(P)} − ${bsN(2 * w)}) × (${bsN(L)} − ${bsN(2 * w)}) = ${bsN((P - 2 * w) * (L - 2 * w))} m²`, `Luas laluan = ${bsN(P * L)} − ${bsN((P - 2 * w) * (L - 2 * w))} = ${bsN(A)} m²`, `(c) Kos = ${bsN(A)} × RM${h} = ${bsRM(A * h)}`], bsUk([{ p: [[0, 0], [a, 0], [a, b], [0, b]], c: 'am', op: .35, s: [`${a} cm`, null, null, `${b} cm`] }, { f: (X, Y, u) => `<rect x="${bsF(X(c))}" y="${bsF(Y(b - c))}" width="${bsF((a - 2 * c) * u)}" height="${bsF((b - 2 * c) * u)}" style="fill:var(--diag)"/>` }, { p: [[c, c], [a - c, c], [a - c, b - c], [c, b - c]], c: 'gr', op: .2, t: 'Taman' }, { uk: [[a + .35, 0], [a + .35, c]], t: `${bsN(c)} cm`, n: [1, 0] }], { W: 310, H: 220 })); },
+  r => { const [n, d1, d2, v1, v2, N] = r.p([[200000, 6, 9, 60, 45, 'Encik Faizal'], [300000, 5, 6, 60, 40, 'Puan Ting'], [250000, 8, 4, 80, 40, 'Encik Siva'], [500000, 9, 4, 90, 50, 'Puan Aminah']]), D1 = n * d1 / 1e5, D2 = n * d2 / 1e5, T = (D1 / v1 + D2 / v2) * 60; return bsQ('cerita', bsJ(`Pada sebuah peta berskala 1 : ${bsN(n)}, panjang jalan dari Pekan <i>P</i> ke Pekan <i>Q</i> ialah ${d1} cm dan panjang jalan dari Pekan <i>Q</i> ke Pekan <i>R</i> ialah ${d2} cm. ${N} memandu dari <i>P</i> ke <i>Q</i> dengan laju purata ${v1} km/j. Kemudian, beliau terus memandu ke <i>R</i> dengan laju purata ${v2} km/j.`, 'Hitung jumlah jarak sebenar, dalam km, dari <i>P</i> ke <i>R</i> melalui <i>Q</i>.', `${N} bertolak dari <i>P</i> pada pukul 9:00 pagi. Pada pukul berapakah beliau tiba di <i>R</i>?`), bsA(`${bsN(D1 + D2)} km`, `Pukul ${9 + Math.floor(Math.round(T) / 60)}:${String(Math.round(T) % 60).padStart(2, '0')} pagi`), [`1 cm mewakili ${bsN(n / 1e5)} km`, `<i>PQ</i> = ${d1} × ${bsN(n / 1e5)} = ${bsN(D1)} km, <i>QR</i> = ${d2} × ${bsN(n / 1e5)} = ${bsN(D2)} km`, `Masa <i>PQ</i> = ${fr(bsN(D1), v1)} jam = ${bsN(D1 / v1 * 60)} minit`, `Masa <i>QR</i> = ${fr(bsN(D2), v2)} jam = ${bsN(D2 / v2 * 60)} minit`, `Jumlah masa = ${bsN(Math.round(T))} minit`]); },
+  r => { const [A, B, n, w, N] = r.p([[600, 24, 500, 6, 'Puan Rohani'], [2000, 20, 1000, 5, 'Encik Wong'], [1350, 24, 750, 6, 'Encik Gopal'], [288, 32, 300, 8, 'Puan Sarimah']]), m = n / 100; return bsQ('cerita', bsJ(`Luas sebenar sebidang tanah berbentuk segi empat tepat milik ${N} ialah ${bsN(A)} m². Luas tanah itu pada lukisan berskala ialah ${B} cm² dan panjangnya pada lukisan ialah ${w} cm.`, 'Hitung lebar tanah itu, dalam cm, pada lukisan.', `Cari skala lukisan itu dalam bentuk ${BSN1}.`), bsA(`${B / w} cm`, `1 : ${bsN(n)}`), [`(a) Lebar = ${B} ÷ ${w} = ${B / w} cm`, `(b) Katakan 1 cm pada lukisan mewakili <i>k</i> m. Maka, 1 cm² mewakili <i>k</i>² m².`, `<i>k</i>² = ${bsN(A)} ÷ ${B} = ${bsN(A / B)}, <i>k</i> = ${bsN(m)}`, `1 cm : ${bsN(m)} m = 1 cm : ${bsN(n)} cm, maka skala = 1 : ${bsN(n)}`]); },
+  r => { const [a, b, n, l, p, h, N] = r.p([[8, 5, 100, 3, 1.5, 80, 'Encik Halim'], [9, 6, 100, 1.5, 1, 45, 'Cikgu Lim'], [10, 6, 100, 3, 2, 95, 'Puan Devi'], [12, 7, 100, 2, 1.5, 50, 'Encik Subra']]), m = n / 100, P = a * m, L = b * m, A = P * L, U = A - l * p; return bsQ('cerita', bsJ(`${N} melukis sebidang dinding dengan skala 1 : ${n}. Dinding itu berbentuk segi empat tepat dan berukuran ${a} cm × ${b} cm pada lukisan. Sebuah tingkap kaca yang luas sebenarnya ${bsN(l * p)} m² dipasang pada dinding tersebut.`, 'Hitung luas sebenar bahagian dinding, dalam m², yang perlu dicat.', `Setiap tin cat cukup untuk mengecat 24 m² dan berharga RM${h}. Hitung kos cat yang diperlukan untuk satu lapisan.`), bsA(`${bsN(U)} m²`, bsRM(Math.ceil(U / 24) * h)), [`Panjang sebenar = ${a} × ${n} = ${bsN(a * n)} cm = ${bsN(P)} m`, `Tinggi sebenar = ${b} × ${n} = ${bsN(b * n)} cm = ${bsN(L)} m`, `(a) Luas = (${bsN(P)} × ${bsN(L)}) − ${bsN(l * p)} = ${bsN(U)} m²`, `(b) ${bsN(U)} ÷ 24 = ${(U / 24).toFixed(2)}, maka ${Math.ceil(U / 24)} tin diperlukan.`, `Kos = ${Math.ceil(U / 24)} × RM${h} = ${bsRM(Math.ceil(U / 24) * h)}`]); },
+  r => { const [a, b, n, k, N] = r.p([[14, 9, 250, 1, 'Cikgu Suhaimi'], [12, 10, 200, 1, 'Cikgu Mei Fong'], [16, 10, 250, 2, 'Cikgu Ravi'], [13, 8, 250, 1, 'Cikgu Hidayah']]), m = n / 100, P = a * m, L = b * m, W = 2.5, D = 5, z = Math.floor(P / W); return bsQ('cerita', bsJ(`${N} merancang sebuah tempat letak kereta berbentuk segi empat tepat. Pelannya dilukis dengan skala 1 : ${n} dan berukuran ${a} cm × ${b} cm. Setiap petak kereta berukuran 2.5 m × 5 m. Dua baris petak disediakan di sepanjang kedua-dua sisi panjang pelan itu, dengan sisi 5 m berserenjang dengan sisi panjang. Ruang di antara dua baris itu ialah laluan kereta.`, 'Hitung bilangan maksimum petak kereta yang boleh disediakan.', 'Hitung lebar sebenar laluan kereta, dalam m.', 'Berapakah lebar laluan itu, dalam cm, pada pelan?'), bsA(`${2 * z} petak`, `${bsN(L - 2 * D)} m`, `${bsN((L - 2 * D) / m)} cm`), [`Ukuran sebenar: ${a} × ${n} cm = ${bsN(P)} m, ${b} × ${n} cm = ${bsN(L)} m`, `(a) Petak sebaris: ${bsN(P)} ÷ 2.5 = ${bsN(P / W)}${P / W === z ? '' : `, iaitu ${z} petak penuh`}. Dua baris = ${2 * z} petak`, `(b) Lebar laluan = ${bsN(L)} − 5 − 5 = ${bsN(L - 10)} m`, `(c) ${bsN((L - 10) * 100)} cm ÷ ${n} = ${bsN((L - 10) / m)} cm`]); }
+];
+BS.k4 = (r, i) => bsAt(r, i, BSK4);
+
+/* =================== GEN / WG / WSPLAN =================== */
+// kunci subtopik asal dikekalkan; BAB.gabung menyatukannya sebagai 4.1
+const bsGen = (...k) => k.map(n => () => BS[n](bsRG));
 const GEN = {
-  '4.1.1': {
-    m: [() => BS.nisbah(bsRG), () => BS.kali(bsRG), () => BS.kenal(bsRG), () => BS.sisiHilang(bsRG), () => BS.bs(bsRG, BSBS1)],
-    s: [() => BS.semak(bsRG), () => BS.segitiga(bsRG)],
-    k: [() => BS.k411(bsRG)]
-  },
-  '4.1.2': {
-    m: [() => BS.tafsir(bsRG), () => BS.jenisSkala(bsRG), () => BS.sebenar(bsRG), () => BS.lukisan(bsRG), () => BS.bs(bsRG, BSBS2)],
-    s: [() => BS.cariSkala(bsRG), () => BS.peta(bsRG), () => BS.besar(bsRG)],
-    k: [() => BS.k412(bsRG)]
-  },
-  '4.1.3': {
-    m: [() => BS.lukis(bsRG, pick(['x2', 'd2'])), () => BS.ukuranLukisan(bsRG), () => BS.bacaGrid(bsRG)],
-    s: [() => BS.gridBeza(bsRG), () => BS.lukis(bsRG, pick(['x3', 'd15'])), () => BS.bentukL(bsRG)],
-    k: [() => BS.k413(bsRG)]
-  },
-  '4.1.4': {
-    m: [() => BS.luasBilik(bsRG), () => BS.laluan(bsRG), () => BS.model(bsRG)],
-    s: [() => BS.luasN(bsRG), () => BS.kos(bsRG), () => BS.masa(bsRG)],
-    k: [() => BS.k414(bsRG)]
-  }
+  '4.1.1': { m: bsGen('kenal', 'semula', 'banding', 'sudut', 'bs'), s: bsGen('semak', 'cariX', 'tigaXY', 'tambah'), k: BSK1.map(f => () => f(bsRG)) },
+  '4.1.2': { m: bsGen('tafsir', 'jenis', 'bentuk', 'skGrid', 'skGridL', 'skUkur', 'peta', 'petaKm', 'poster'), s: bsGen('pecahan', 'silap', 'garis', 'jadual', 'duaPeta'), k: BSK2.map(f => () => f(bsRG)) },
+  '4.1.3': { m: bsGen('lukisG', 'objekG', 'gridL', 'ukurG', 'siap'), s: bsGen('duaSk', 'lengkok', 'ukurK', 'silapL'), k: [() => BS.bina(bsRG)].concat(BSKL.map(f => () => f(bsRG))) },
+  '4.1.4': { m: bsGen('perimL', 'perimS', 'luasL', 'luasS', 'sekata'), s: bsGen('nisbahLuas', 'jalan', 'rumput', 'terbang', 'kolam'), k: BSK4.map(f => () => f(bsRG)) }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 4.1.1
-WG.nisbahK = () => BS.nisbah(bsRW, false);
-WG.nisbahB = () => BS.nisbah(bsRW, true);
-WG.kali = () => BS.kali(bsRW);
-WG.kenal = () => BS.kenal(bsRW);
-WG.sisiHilang = () => BS.sisiHilang(bsRW);
-WG.bs1 = i => BS.bs(bsRW, BSBS1, [1, 2][i % 2] + wri(0, 1) * 4);
-WG.semak = i => BS.semak(bsRW, i % 2 === 0);
-WG.segitiga = () => BS.segitiga(bsRW);
-WG.k411 = () => BS.k411(bsRW);
-// 4.1.2
-WG.tafsir = () => BS.tafsir(bsRW);
-WG.jenisSkala = i => BS.jenisSkala(bsRW, [0, 4, 3, 6, 8][i % 5]);
-WG.sebenar = () => BS.sebenar(bsRW);
-WG.lukisan = () => BS.lukisan(bsRW);
-WG.bs2 = i => BS.bs(bsRW, BSBS2, [1, 5][i % 2] + wri(0, 1) * 2);
-WG.cariSkala = i => BS.cariSkala(bsRW, ['m', 'km', 'besar', 'm'][i % 4]);
-WG.peta = () => BS.peta(bsRW);
-WG.besar = () => BS.besar(bsRW);
-WG.k412 = () => BS.k412(bsRW);
-// 4.1.3
-WG.lukisM = i => BS.lukis(bsRW, ['x2', 'd2'][i % 2]);
-WG.lukisS = i => BS.lukis(bsRW, ['x3', 'd15'][i % 2]);
-WG.ukuranLukisan = () => BS.ukuranLukisan(bsRW);
-WG.bacaGrid = () => BS.bacaGrid(bsRW);
-WG.gridBeza = () => BS.gridBeza(bsRW);
-WG.bentukL = () => BS.bentukL(bsRW);
-WG.k413 = () => BS.k413(bsRW);
-// 4.1.4
-WG.luasBilik = () => BS.luasBilik(bsRW);
-WG.laluan = () => BS.laluan(bsRW);
-WG.model = () => BS.model(bsRW);
-WG.luasN = () => BS.luasN(bsRW);
-WG.kos = () => BS.kos(bsRW);
-WG.masa = () => BS.masa(bsRW);
-WG.k414 = () => BS.k414(bsRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(BS).forEach(n => { WG[n] = i => BS[n](bsRW, i); });
 const WSPLAN = {
-  '4.1.1': [['m', 'nisbahK', 3], ['m', 'nisbahB', 2], ['m', 'kali', 4], ['m', 'kenal', 4], ['m', 'sisiHilang', 3], ['m', 'bs1', 2], ['s', 'semak', 5], ['s', 'segitiga', 4], ['k', 'k411', 3]],
-  '4.1.2': [['m', 'tafsir', 5], ['m', 'jenisSkala', 4], ['m', 'sebenar', 4], ['m', 'lukisan', 3], ['m', 'bs2', 2], ['s', 'cariSkala', 4], ['s', 'peta', 3], ['s', 'besar', 2], ['k', 'k412', 3]],
-  '4.1.3': [['m', 'lukisM', 5], ['m', 'ukuranLukisan', 7], ['m', 'bacaGrid', 6], ['s', 'gridBeza', 3], ['s', 'lukisS', 3], ['s', 'bentukL', 3], ['k', 'k413', 3]],
-  '4.1.4': [['m', 'luasBilik', 6], ['m', 'laluan', 6], ['m', 'model', 6], ['s', 'luasN', 3], ['s', 'kos', 3], ['s', 'masa', 3], ['k', 'k414', 3]]
+  '4.1.1': [['m', 'kenal', 3], ['m', 'semula', 2], ['m', 'banding', 2], ['m', 'sudut', 2], ['m', 'bs', 3], ['s', 'semak', 2], ['s', 'cariX', 2], ['s', 'tigaXY', 2], ['s', 'tambah', 2], ['k', 'k1', 5]],
+  '4.1.2': [['m', 'tafsir', 3], ['m', 'jenis', 2], ['m', 'bentuk', 3], ['m', 'skGrid', 3], ['m', 'skGridL', 3], ['m', 'skUkur', 3], ['m', 'peta', 3], ['m', 'petaKm', 3], ['m', 'poster', 2], ['s', 'pecahan', 3], ['s', 'silap', 4], ['s', 'garis', 2], ['s', 'jadual', 2], ['s', 'duaPeta', 2], ['k', 'k2', 6]],
+  '4.1.3': [['m', 'lukisG', 4], ['m', 'objekG', 3], ['m', 'gridL', 3], ['m', 'ukurG', 2], ['m', 'siap', 2], ['s', 'duaSk', 2], ['s', 'lengkok', 3], ['s', 'ukurK', 4], ['s', 'silapL', 2], ['k', 'bina', 3], ['k', 'k3', 4]],
+  '4.1.4': [['m', 'perimL', 2], ['m', 'perimS', 2], ['m', 'luasL', 2], ['m', 'luasS', 3], ['m', 'sekata', 2], ['s', 'nisbahLuas', 2], ['s', 'jalan', 2], ['s', 'rumput', 2], ['s', 'terbang', 2], ['s', 'kolam', 2], ['k', 'k4', 10]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan teks unik: jawapan + calon (diambil 3 yang berbeza), ditambah dengan fn isi jika kurang
-function bsOpts(ans, cands, fill) {
-  const seen = new Set([ans]), w = [];
-  for (const c of shuffle(cands)) { if (c == null || /NaN|undefined|Infinity/.test(String(c))) continue; if (!seen.has(c)) { seen.add(c); w.push(c); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const c = fill(k); if (!seen.has(c)) { seen.add(c); w.push(c); } }
-  const opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
+/* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim; tambahan hanya jika kurang daripada tiga
+function bsMcq(q, fig, ans, salahs, lebih) {
+  const A = String(ans), seen = new Set([A]), w = [];
+  for (const c of shuffle(salahs.map(String))) { if (seen.has(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
+  for (let k = 2; w.length < 3 && k < 40; k++) { const c = String(lebih(k)); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(A) };
 }
-const bsMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const bsNF = (v, u) => `${bsN(v)} ${u}`;
+const bsKmO = v => `${bsN(v)} km`, bsMO = v => `${bsN(v)} m`, bsCmO = v => `${bsN(v)} cm`;
 const CQGEN = {
-  maksud: [
-    () => { const d = bsKenalData(bsRG); return { type: 'mcq', q: 'Lukisan manakah ialah <b>lukisan berskala</b> bagi objek?', fig: d.fig, opts: ['A', 'B', 'C'].concat([]).slice(0, 3).concat(['Tiada']), c: 'ABC'.indexOf(d.X) }; },
-    () => { const { k, a, b, a2, b2 } = bsPair(bsRG); return bsMcq('Nisbah ukuran lukisan kepada ukuran objek ialah', bsRects([{ w: a, h: b, c: 'tr', t: 'Objek', wl: bsCm(a), hl: bsCm(b) }, { w: a2, h: b2, c: 'am', t: 'Lukisan', wl: bsCm(a2), hl: bsCm(b2) }]), bsOpts(bsRatio(k), [[k[1], k[0]], [1, a], [k[0], k[1] + 1], [k[0] + 1, k[1]], [k[0], 2 * k[1] + 1]].map(([x, y]) => { const g = bsGcd(x, y); return x === y ? null : bsRatio([x / g, y / g]); }), i => bsRatio([1, k[1] + i + 1]))); },
-    () => { const { k, a, b, a2, b2 } = bsPair(bsRG); return bsMcq(`Objek ${a} cm × ${b} cm. Lukisan berskala panjangnya ${bsN(a2)} cm. Berapakah lebarnya?`, bsRects([{ w: a, h: b, c: 'tr', t: 'Objek', wl: bsCm(a), hl: bsCm(b) }, { w: a2, h: b2, c: 'am', t: 'Lukisan', wl: bsCm(a2), hl: '?' }]), bsOpts(bsCm(b2), [bsCm(b + a2 - a), bsCm(b * k[1] / k[0]), bsCm(b2 + 1), bsCm(Math.max(1, b2 - 1)), bsCm(a2 * a / b)].filter(s => /^\d+(\.\d)? cm$/.test(s)), i => bsCm(b2 + i + 1))); }
-  ],
-  skala: [
-    () => { const n = pick(BSN_PELAN.concat(BSN_PETA)); return bsMcq(`Skala <b>${bsSk(n)}</b> bermaksud 1 cm pada lukisan mewakili`, bsBarFig(1, '1 cm', `Skala ${bsSk(n)}`), bsOpts(bsRu(n), [bsRu(n * 10), bsRu(n / 10 >= 1 ? n / 10 : n * 100), `${bsN(n)} m`, `${bsN(n)} km`, bsRu(n * 100)], i => bsRu(n * (i + 2)))); },
-    () => { const [[a, b], j] = pick(BSSK_J); return bsMcq(`Lukisan berskala <b>${bsSk(a, b)}</b> adalah`, bsBarFig(3, 'lukisan', `Skala ${bsSk(a, b)}`), bsOpts(['Lebih kecil daripada objek', 'Sama saiz dengan objek', 'Lebih besar daripada objek'][{ k: 0, s: 1, b: 2 }[j]], ['Lebih kecil daripada objek', 'Sama saiz dengan objek', 'Lebih besar daripada objek', 'Tidak dapat ditentukan'], () => 'Tidak dapat ditentukan')); },
-    () => {
-      const kind = pick(['m', 'km', 'besar']); let d, R, rt, wrong;
-      if (kind === 'm') { const n = pick([20, 25, 40, 50, 100, 200, 250, 500]); d = pick([2, 4, 5, 8, 10]); R = d * n; rt = bsM(R / 100); wrong = bsSk(R / 100, d); }
-      else if (kind === 'km') { const n = pick([20000, 50000, 100000, 200000]); d = pick([2, 3, 4, 5]); R = d * n; rt = bsKm(R / 100000); wrong = bsSk(R / 100000, d); }
-      else { const q = pick([2, 4, 5, 10]); R = pick([0.5, 1, 1.5, 2]); d = R * q; rt = bsCm(R); wrong = bsSk(q); }
-      const ans = bsSk(Math.round(R * 10), Math.round(d * 10)), rev = `${bsFr(Math.round(R * 10), Math.round(d * 10))} : 1`;
-      return bsMcq(`Lukisan <b>${bsCm(d)}</b> mewakili <b>${rt}</b>. Skala lukisan ialah`, bsBarFig(d, bsCm(d), 'Lukisan'), bsOpts(ans, [wrong, rev, bsSk(Math.round(R * 100), Math.round(d * 10)), bsSk(Math.round(d * 10), Math.round(R * 10))], i => bsSk(i * 25)));
-    }
-  ],
-  lukis: [
-    () => { let n, d; do { n = pick(BSN_PELAN); d = pick([2, 3, 4, 5, 6, 8, 2.5, 1.5]); } while (!bsTidy(d * n / 100, 2)); const R = d * n / 100; return bsMcq(`Panjang sebenar = <b>${bsN(R)} m</b>, skala <b>${bsSk(n)}</b>. Berapakah panjang lukisan?`, bsBarFig(d, '? cm', `Skala ${bsSk(n)}`), bsOpts(bsCm(d), [bsCm(R * n), bsCm(R / n), bsCm(d * 10), bsCm(d / 10), bsCm(d + 1)], i => bsCm(d + i + 1))); },
-    () => { let n, d; do { n = pick(BSN_PELAN); d = pick([2, 3, 4, 5, 6, 8, 2.5, 1.5, 3.5]); } while (!bsTidy(d * n / 100, 2)); const R = d * n / 100; return bsMcq(`Pada lukisan berskala <b>${bsSk(n)}</b>, panjang = <b>${bsN(d)} cm</b>. Berapakah panjang sebenar?`, bsBarFig(d, bsCm(d), `Skala ${bsSk(n)}`), bsOpts(bsM(R), [bsM(R * 10), bsM(R / 10), bsM(d * n), bsCm(d / n), bsM(R + 1)], i => bsM(R + i + 1))); },
-    () => { const [a, b] = pick(BSGRID), ans = bsSk(Math.round(a * 10), Math.round(b * 10)), sh = pick(BSHAPE); const sz = Math.max(...sh.p.flat()) + 2; return bsMcq(`Objek pada grid <b>${bsN(a)} cm</b> disalin ke grid <b>${bsN(b)} cm</b> (bilangan petak sama). Skalanya ialah`, bsGridFig([{ cols: sz, rows: sz, cell: Math.min(34, 15 * a), title: `${bsN(a)} cm`, tc: 'tr', shapes: [{ pts: sh.p, c: 'tr', ox: 1, oy: 1 }] }, { cols: sz, rows: sz, cell: Math.min(34, 15 * b), title: `${bsN(b)} cm`, tc: 'am', shapes: [{ pts: sh.p, c: 'am', ox: 1, oy: 1 }] }]), bsOpts(ans, [bsSk(Math.round(b * 10), Math.round(a * 10)), bsSk(Math.round(a * b * 10), 10), '1 : 1', bsSk(Math.round(a * 20), Math.round(b * 10))], i => bsSk(i + 4))); }
-  ],
-  masalah: [
-    () => { let n, d; do { n = pick(BSN_PETA); d = pick([2, 3, 4, 5, 6, 2.5, 3.5]); } while (!bsTidy(d * n / 100000, 2)); const km = d * n / 100000, [A, B] = pick(BSTEMPAT); return bsMcq(`Jarak pada peta = <b>${bsN(d)} cm</b>, skala <b>${bsSk(n)}</b>. Berapakah jarak sebenar?`, bsMapFig(A, B, bsCm(d), bsSk(n)), bsOpts(bsKm(km), [bsKm(km * 10), bsKm(km / 10), bsKm(km * 100), `${bsN(km)} m`, bsKm(n / 100000)], i => bsKm(km + i))); },
-    () => { const { n, l, w, L, W } = bsPlanDims(bsRG); return bsMcq(`Pelan berskala <b>${bsSk(n)}</b>: bilik ${bsN(l)} cm × ${bsN(w)} cm. Berapakah luas sebenar?`, bsPlanFig([{ w: l, h: w, t: 'Bilik', c: 'pk' }], bsSk(n)), bsOpts(bsM2(L * W), [bsM2(L * W * 10), bsM2(l * w * n / 100), bsM2(2 * (L + W)), bsM2(L * W / 10), bsM2(L + W)], i => bsM2(L * W + i))); },
-    () => { let n, Ad; do { n = pick([10, 20, 50, 100, 200]); Ad = pick([4, 5, 6, 8, 12, 15, 20]); } while (!bsTidy(Ad * n * n / 10000, 2)); const Ar = Ad * n * n / 10000; return bsMcq(`Luas pada lukisan berskala <b>${bsSk(n)}</b> = <b>${bsN(Ad)} cm²</b>. Berapakah luas sebenar?`, bsBarFig(4, `${bsN(Ad)} cm²`, `Skala ${bsSk(n)}`, 'pk'), bsOpts(bsM2(Ar), [bsM2(Ad * n / 100), bsM2(Ad * n / 10000), bsM2(Ar * 10), bsM2(Ar / 10), bsM2(Ad * n)], i => bsM2(Ar * (i + 2)))); }
-  ]
+  maksud: L => {
+    if (L === 0) { const [a, b] = pick([[6, 4], [8, 6], [9, 6], [10, 4], [12, 8], [10, 6]]), k = pick([.5, 1.5, 2]), f = (x, y) => `${bsN(x)} cm × ${bsN(y)} cm`; return bsMcq(`Sebuah segi empat tepat berukuran ${a} cm × ${b} cm. Yang manakah lukisan berskalanya?`, '', f(a * k, b * k), [f(a + 2, b + 2), f(a * k, b * k + 1), f(a * 2, b), f(a - 2, b - 2), f(a * 3, b * 2)].filter(z => { const [x, y] = z.replace(/ cm/g, '').split(' × ').map(Number); return x * b !== y * a; })); }
+    if (L === 1) { const [a, b, c, d] = pick([[12, 8, 9, 6], [10, 6, 15, 9], [8, 6, 12, 9], [15, 9, 10, 6], [9, 6, 12, 8], [14, 10, 7, 5], [16, 10, 8, 5]]); return bsMcq('Gambar rajah menunjukkan objek dan lukisan berskalanya. Berapakah nilai <i>x</i>?', BSDUA(a, b, c, d, { y: '<tspan font-style="italic">x</tspan> cm' }), d, [b + c - a, b, Math.round(b * a / c * 2) / 2, c - 2, d + 1].filter(v => v > 0 && v !== d).map(bsN), k => d + k); }
+    const [q, k] = pick([[4, 2], [5, 3], [6, 2], [2, 4], [3, 3], [8, 2.5]]), A = q * k * k; return bsMcq(`Setiap sisi lukisan berskala ialah ${bsN(k)} kali sisi objek. Luas objek ialah ${q} cm². Berapakah luas lukisan?`, '', `${bsN(A)} cm²`, [q * k, q + k, 2 * q * k, q * k * 4].filter(v => v !== A).map(v => `${bsN(v)} cm²`), z => `${bsN(A + z)} cm²`);
+  },
+  skala: L => {
+    if (L === 0) { const n = pick([20, 50, 100, 200, 500]); if (ri(0, 1)) return bsMcq(`Skala sebuah pelan ialah 1 : ${n}. 1 cm pada pelan mewakili`, '', bsMO(n / 100), [bsMO(n), bsMO(n / 10), bsCmO(n / 100), bsMO(n * 10)]); const k = pick([2, 3, 4, 5]), t = ri(0, 1); return bsMcq(`Lukisan dengan skala ${t ? `1 : ${k}` : bsSk(1, k)} adalah`, '', t ? 'lebih kecil daripada objek' : 'lebih besar daripada objek', ['lebih kecil daripada objek', 'lebih besar daripada objek', 'sama saiz dengan objek', 'berbeza bentuk daripada objek']); }
+    if (L === 1) { const [a, b] = pick([[5, 2], [4, 3], [2, 5], [10, 3], [3, 6], [4, 10], [5, 4]]), n = b * 100 / a; return bsMcq(`Panjang ${b} m diwakili oleh ${a} cm pada lukisan. Apakah skalanya?`, '', `1 : ${bsN(n)}`, [bsSk(b, a), bsSk(b * 10, a), `1 : ${bsN(n * 10)}`, bsSk(a * 100, b)], k => `1 : ${bsN(n * k)}`); }
+    const [o, l] = pick([[6, 9], [4, 10], [8, 12], [6, 15], [10, 15], [4, 6], [6, 8], [5, 20], [3, 12]]); return bsMcq(`Panjang objek ialah ${o} cm. Panjang lukisannya ialah ${l} cm. Apakah skala dalam bentuk ${BSN1}?`, '', bsSk(o, l), [bsSk(l, o), `1 : ${l - o}`, bsSk(o, l + o), bsSk(o, 2 * l), bsSk(2 * o, l)], k => bsSk(o, l * k));
+  },
+  lukis: L => {
+    if (L === 0) { const n = pick([2, 3, 4, 5, 10]), x = ri(2, 9) * n; return bsMcq(`Panjang objek ialah ${x} cm. Berapakah panjangnya pada lukisan dengan skala 1 : ${n}?`, '', bsCmO(x / n), [bsCmO(x * n), bsCmO(x - n), bsCmO(x + n), bsCmO(x / n + 1)].filter(z => z !== bsCmO(0)), k => bsCmO(x / n + k)); }
+    if (L === 1) { const S = pick(BSKCL.filter(s => s.v !== 'JKLM' && s.v !== 'KLM')), k = pick([2, 3]), t = ri(0, 1), i = S.p.length - 1, a = bsSeg(S.p[0], S.p[i]), v = bsV(S); return bsMcq(`Gambar rajah menunjukkan objek <i>${S.v}</i> pada grid. Berapakah panjang <i>${v[0]}′${v[i]}′</i> jika skalanya ialah ${t ? bsSk(1, k) : `1 : ${bsFr(1, k)}`}?`, bsPan([{ g: [bsWH(S.p)[0] + 2, bsWH(S.p)[1] + 2], u: 40, d: [{ p: bsGs(S.p, 1, 1), c: 'tr', v }] }]), `${bsN(a * k)} unit`, [`${bsFr(a, k)} unit`, `${a + k} unit`, `${a} unit`, `${a * k + 2} unit`], z => `${a * k + z + 1} unit`); }
+    const [o, l] = pick([[1, 2], [2, 1], [1, .5], [1, 3], [2, .5], [.5, 2], [1, 1.5], [2, 3]]), c = ri(2, 6) * 2; return bsMcq(`Objek pada grid ${bsN(o)} cm dilukis semula pada grid ${bsN(l)} cm. Satu sisi objek ialah ${bsN(c * o)} cm. Berapakah panjang sisi itu pada lukisan?`, '', bsCmO(c * l), [bsCmO(c * o * o / l), bsCmO(c * o), bsCmO(c * o + l), bsCmO(c * o * 2), bsCmO(c * l + 1)].filter(z => !/\.\d{3,}/.test(z)), k => bsCmO(c * l + k));
+  },
+  masalah: L => {
+    if (L === 0) { const k = pick([5, 10, 15, 20, 25, 50]), d = ri(2, 9); return bsMcq(`Skala peta: 1 cm mewakili ${k} km. Berapakah jarak sebenar bagi ${d} cm?`, '', bsKmO(k * d), [bsKmO(k + d), bsKmO(k * d / 10), bsKmO(k * d * 10), bsKmO(k * (d - 1))].filter(z => z !== bsKmO(k * d))); }
+    if (L === 1) { const n = pick([50000, 100000, 200000, 250000, 300000, 400000]), d = pick([2, 3, 4, 5, 6, 8]), v = n * d / 1e5; return bsMcq(`Skala sebuah peta ialah 1 : ${bsN(n)}. Berapakah jarak sebenar bagi ${d} cm?`, '', bsKmO(v), [bsKmO(v * 10), bsKmO(v / 10), bsKmO(v * 100), bsKmO(v / d)].filter(z => z !== bsKmO(v))); }
+    const n = pick([50, 100, 200, 400, 500]), [a, b] = pick([[4, 3], [6, 4], [5, 4], [8, 5], [7, 4], [6, 5]]), A = a * b * (n / 100) ** 2; return bsMcq(`Pelan berukuran ${a} cm × ${b} cm dilukis dengan skala 1 : ${n}. Berapakah luas sebenar?`, '', `${bsN(A)} m²`, [a * b * n / 100, a * b * n, A * 10, A / 10, 2 * (a + b) * n / 100].filter(v => v !== A).map(v => `${bsN(v)} m²`), k => `${bsN(A * (k + 1))} m²`);
+  }
 };
 const CQT = { maksud: 'Maksud lukisan berskala', skala: 'Mentafsir skala', lukis: 'Ukuran lukisan & sebenar', masalah: 'Pelan & peta' };
-function bsCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.skala;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['maksud', 'skala', 'skala', 'lukis', 'masalah'] : Object.keys(CQT);
-  return bsCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return bsCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
-
-/* pecahan bertingkat & punca (25 Nov): semua soalan Latihan, Lembaran, game & kuiz melalui bsBtO */
-for (const s in GEN) for (const l in GEN[s]) GEN[s][l] = GEN[s][l].map(f => (...a) => bsBtO(f(...a)));
-if (typeof WG === 'object') for (const k in WG) { const f = WG[k]; WG[k] = (...a) => bsBtO(f(...a)); }
-{ const c0 = cq, g0 = gq; cq = (...a) => bsBtO(c0(...a)); gq = (...a) => bsBtO(g0(...a)); }
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
