@@ -1,5 +1,6 @@
 /* hp.css: susun atur simulasi untuk telefon (skrin tegak, lebar <=600px).
    Paparan laptop/projektor tidak terjejas. Dipakai bersama hp.js. */
+.hp-i{display:none}
 @media (max-width:600px) and (orientation:portrait){
  .wrap{position:relative;gap:8px !important;padding:8px 8px calc(8px + env(safe-area-inset-bottom)) !important}
  /* butang bunyi terapung di penjuru rajah */
@@ -13,7 +14,7 @@
  .info b.t{font-size:16.5px !important;margin-bottom:1px !important}
  .info .tip{display:none}
  body.hp-tip .info .tip{display:block}
- .hp-i{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd2,#2E3E5C);background:var(--sf2,#1A2540);color:var(--mu,#94A3B8);font:800 14px/1 Georgia,serif;font-style:italic;padding:0;display:flex;align-items:center;justify-content:center}
+ .hp-i{display:block;position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd2,#2E3E5C);background:var(--sf2,#1A2540);color:var(--mu,#94A3B8);font:800 14px/1 Georgia,serif;font-style:italic;padding:0;display:flex;align-items:center;justify-content:center}
  body.hp-tip .hp-i{background:var(--c2,#38BDF8);border-color:var(--c2,#38BDF8);color:#04263a}
  /* butang padat */
  .ctrl{display:flex !important;flex-wrap:wrap;gap:6px !important}

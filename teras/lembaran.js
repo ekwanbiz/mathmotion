@@ -101,10 +101,12 @@ function wsDocHTML() {
   const head = `<header class="wshead"><h1>Lembaran Kerja · Bab ${BAB.no}: ${BAB.tajuk}</h1>
     <div class="wsfields"><span>Nama: <i></i></span><span>Kelas: <i></i></span><span>Tarikh: <i></i></span></div></header>`;
   const body = qs.map((q, i) => {
-    const sp = q.kind === 'lukis' ? '' : `<div class="wspace sp-${q.lvl}"></div>`;
+    const luk = q.kind === 'lukis', kira = !luk || /class="bh"|Tentukan|Hitung|Nyatakan/.test(q.q);   // soalan melukis tanpa rajah perlu kotak kosong; bahagian (a), (b) perlu ruang kira
+    const kotak = luk && (!/<svg/.test(q.fig) || /Lukis (satu|dua|tiga) (subgraf|pokok)/.test(q.q));
+    const sp = (kotak ? '<div class="wslukis"></div>' : '') + (kira ? `<div class="wspace sp-${luk ? 'm' : q.lvl}"></div>` : '');
     return `<section class="wsq"><div class="wsqh"><b>${i + 1}.</b><span class="wsqt">${q.q}</span><span class="wslv">[${LVLN[q.lvl][0]}]</span></div>
       ${q.fig ? `<div class="wsfig${q.kind === 'lukis' ? ' big' : ''}">${q.fig}</div>` : ''}
-      ${sp}${q.kind === 'lukis' ? '' : '<div class="wsans">Jawapan: <i></i></div>'}</section>`;
+      ${sp}${kira ? '<div class="wsans">Jawapan: <i></i></div>' : ''}</section>`;
   }).join('');
   let key = '';
   if (WS.key) key = `<div class="wskey"><header class="wshead"><h1>Skema Jawapan · Bab ${BAB.no}: ${BAB.tajuk}</h1><p>Untuk kegunaan guru</p></header>

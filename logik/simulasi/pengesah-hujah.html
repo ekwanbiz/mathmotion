@@ -118,7 +118,7 @@ function T(x,y,t,c=TX,s=18,a='middle',w=800){return `<text x="${x}" y="${y}" fil
 function R(x,y,w,h,f,s,rx=12,sw=2,d=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"${d?` stroke-dasharray="${d}"`:''}/>`}
 function wrapT(t,max){const w=t.split(' ');const L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max){L.push(c.trim());c=x}else c+=' '+x});if(c.trim())L.push(c.trim());return L}
 function tag(x,y,v){if(v===null)return T(x,y,'andaian',MU,12,'end',700);return T(x,y,v?'B':'P',v?OK:BAD,17,'end',900)}
-function box(y,lab,txt,col,v,dash){const L=wrapT(txt,40);const h=28+L.length*20;let g=R(10,y,380,h,SF,col,13,2.5,dash?'7 6':'')+T(24,y+15,lab,col,13,'start',900)+tag(376,y+15,v);
+function box(y,lab,txt,col,v,dash){const L=wrapT(txt,34);const h=28+L.length*20;let g=R(10,y,380,h,SF,col,13,2.5,dash?'7 6':'')+T(24,y+15,lab,col,13,'start',900)+tag(376,y+15,v);
  L.forEach((l,i)=>g+=T(24,y+36+i*20,l,TX,15.5,'start',700));return{g,h}}
 function dedSVG(){
  const it=DED[S.di],o=it.objs[S.oi];let g='';

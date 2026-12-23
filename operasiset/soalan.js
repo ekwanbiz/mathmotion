@@ -39,7 +39,7 @@ function osMask(E, nm) {
 }
 const osVal = (E, U, S) => osEval(typeof E === 'string' ? osParse(E) : E, { s: v => S[v], n: x => U.filter(e => !x.includes(e)), i: (x, y) => x.filter(e => y.includes(e)), u: (x, y) => U.filter(e => x.includes(e) || y.includes(e)) });
 const osRen = (E, nm) => E.replace(/[ABC]/g, c => nm['ABC'.indexOf(c)]);
-const osI = E => E.replace(/[A-Z]/g, '<i>$&</i>');                     // nama set condong
+const osI = E => `<span style="white-space:nowrap">${E.replace(/[A-Z]/g, '<i>$&</i>')}</span>`;   // nama set condong, ungkapan tidak terputus di hujung baris
 const osNn = E => /^\([^()]*\)′$/.test(E) ? `<i>n</i>${osI(E)}` : `<i>n</i>(${osI(E)})`;
 const osFS = a => a.length ? `{${a.join(', ')}}` : '{ }';
 const osEq = (E, v) => `${osI(E)} = ${osFS(v)}`;
