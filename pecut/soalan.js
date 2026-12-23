@@ -1,53 +1,34 @@
 'use strict';
-/* =================== PECUT · SOALAN BAB 9 LAJU DAN PECUTAN (Tingkatan 2) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "pc" / "PC" supaya tidak bertembung dengan teras.
+/* =================== LAJU DAN PECUTAN · SOALAN BAB 9 (Tingkatan 2) =================== */
+// Semua nama global berawalan "pc" / "PC". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Setiap situasi ditulis penuh satu per satu bersama set nombor yang dipilih supaya munasabah (tiada ayat bercantum rawak).
 
 /* =================== pembantu nombor, unit & masa =================== */
-// nombor kemas: bundar 3 t.p., tiada −0, tanda tolak sebenar (−)
-const pcN = x => { let v = Math.round(x * 1000) / 1000; if (v === 0) v = 0; return v < 0 ? '−' + (-v) : String(v); };
-const pcU = (x, u) => `${pcN(x)} ${u}`;
-const pcP = x => (x < 0 ? `(${pcN(x)})` : pcN(x));
+const pcN = x => { let v = Math.round(x * 100 + (x < 0 ? -1e-7 : 1e-7)) / 100; if (v === 0) v = 0; const [a, b] = String(Math.abs(v)).split('.'), g = a.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (v < 0 ? '−' : '') + g + (b ? '.' + b : ''); };
+const pcEx = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;
+const pcTP = x => (pcEx(x) ? '' : ' Berikan jawapan betul kepada dua tempat perpuluhan.');
 const pcGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 const pcFr = (n, d) => { const g = pcGcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : fr(n, d); };
-// minit → "2 jam 30 minit"
-const pcJM = m => { const h = Math.floor(m / 60), mm = m % 60; return h && mm ? `${h} jam ${mm} minit` : h ? `${h} jam` : `${mm} minit`; };
-// minit → nilai jam (perpuluhan tepat jika boleh, jika tidak pecahan)
-const pcJamX = m => ((m * 1000) % 60 === 0 ? pcN(m / 60) : pcFr(m, 60));
-const pcIsDec = (num, den, dp) => (num * Math.pow(10, dp)) % den === 0; // num/den tepat dalam dp tempat perpuluhan
-const pcClock = min => { const h = Math.floor(min / 60), mm = min % 60, sf = h < 12 ? 'pagi' : h < 13 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'; return `${h > 12 ? h - 12 : h}:${String(mm).padStart(2, '0')} ${sf}`; };
-// rawak: pcRG untuk Latihan Kelas / games, pcRW (berbenih) untuk Lembaran Kerja
+const pcJM = m => { const h = Math.floor(m / 60), k = m % 60; return h && k ? `${h} jam ${k} minit` : h ? `${h} jam` : `${k} minit`; };
+// minit kepada jam: perpuluhan jika tepat, jika tidak pecahan
+const pcJam = m => (pcEx(m / 60) ? pcN(m / 60) : m > 60 ? `${Math.floor(m / 60)}${pcFr(m % 60, 60)}` : pcFr(m, 60));
+const pcJMj = m => (m % 60 ? `${pcJM(m)} = ${pcJam(m)} j` : pcJM(m));
+const pcClock = t => { const h = Math.floor(t / 60) % 24, k = t % 60; return `${h > 12 ? h - 12 : h}:${String(k).padStart(2, '0')} ${h < 12 ? 'pagi' : h < 13 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'}`; };
+const pc24 = t => String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
 const pcRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
 const pcRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const pcCap = s => s[0].toUpperCase() + s.slice(1);
-const pcNama = ex => { let N, k = 0; do { N = vnama(); k++; } while (N === ex && k < 12); return N; };
-
-/* =================== data konteks =================== */
-// [Pengenalan (awal ayat), rujukan, kata kerja]
-const PCSUBJ = {
-  ms: [['Seorang pelari', 'pelari itu', 'berlari'], ['Seekor kuda', 'kuda itu', 'berlari'], ['Seorang penunggang basikal', 'penunggang basikal itu', 'berkayuh'], ['Sebuah kereta kawalan jauh', 'kereta kawalan jauh itu', 'bergerak'], ['Seekor anjing', 'anjing itu', 'berlari']],
-  kmj: [['Sebuah bas', 'bas itu', 'bergerak'], ['Sebuah kereta', 'kereta itu', 'bergerak'], ['Sebuah kereta api', 'kereta api itu', 'bergerak'], ['Sebuah lori', 'lori itu', 'bergerak'], ['Sebuah motosikal', 'motosikal itu', 'bergerak'], ['Sebuah van', 'van itu', 'bergerak']],
-  mmin: [['Seorang murid', 'murid itu', 'berjalan'], ['Seorang pejalan kaki', 'pejalan kaki itu', 'berjalan'], ['Seorang atlet lumba jalan', 'atlet itu', 'berjalan'], ['Seorang pengawal keselamatan', 'pengawal itu', 'meronda']]
-};
-const PCUNIT = { ms: { du: 'm', tu: 's', vu: 'm/s', t1: 'saat' }, kmj: { du: 'km', tu: 'jam', vu: 'km/j', t1: 'jam' }, mmin: { du: 'm', tu: 'minit', vu: 'm/min', t1: 'minit' } };
-const PCTEMPAT = ['P', 'Q', 'R', 'S', 'T', 'K', 'L', 'M', 'A', 'B', 'D', 'E'].map(h => 'bandar ' + h);
-const pcHur = t => t.slice(-1); // label rajah: 'bandar P' → 'P'
-const PCLOKASI = { ms: ['garisan mula', 'garisan penamat'], kmj: null, mmin: ['rumah', 'sekolah'] };
-const PCKEND = [['Sebuah kereta', 'kereta itu'], ['Sebuah motosikal', 'motosikal itu'], ['Sebuah bas', 'bas itu'], ['Sebuah lori', 'lori itu'], ['Sebuah van', 'van itu'], ['Sebuah teksi', 'teksi itu']];
-const PCGERAK = [['Sebuah kereta', 'kereta itu'], ['Sebuah motosikal', 'motosikal itu'], ['Sebuah kereta lumba', 'kereta lumba itu'], ['Sebuah kereta api', 'kereta api itu'], ['Sebuah bot laju', 'bot laju itu'], ['Sebuah van', 'van itu']];
-function pcSubj(r, kind) {
-  const [S, s, act] = r.p(PCSUBJ[kind]);
-  if (kind !== 'kmj' && r.f() < .35) { const N = vnama(); return { S: N, s: N, sl: N, act, nm: N }; }
-  return { S, s, sl: S[0].toLowerCase() + S.slice(1), act, nm: '' };
-}
-const pcObj = (r, list) => { const [S, s] = r.p(list); return { S, s, sl: S[0].toLowerCase() + S.slice(1) }; };
-const pcTowns = (r, n) => { const a = PCTEMPAT.slice(), o = []; while (o.length < n) o.push(a.splice(Math.floor(r.f() * a.length), 1)[0]); return o; };
+const pcSh = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pcAt = (r, i, a) => i == null ? r.p(a) : a[i % a.length];
+const PCNM = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const pcJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const pcA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const pcTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const pcI = t => `<tspan font-style="italic">${t}</tspan>`;
 
 /* =================== rajah (warna tema var(--…)) =================== */
 const pcSvg = (w, h, s, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="Inter, sans-serif">${s}</svg>`;
 const pcT = (x, y, t, c = 'tx', sz = 15, a = 'middle', fw = 700) => `<text x="${+(+x).toFixed(1)}" y="${+(+y).toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${fw}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
 const pcLn = (x1, y1, x2, y2, c, w = 3, dash) => `<line x1="${+x1.toFixed(1)}" y1="${+y1.toFixed(1)}" x2="${+x2.toFixed(1)}" y2="${+y2.toFixed(1)}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-const pcCar = (x, y, c) => `<g><path d="M${x - 24} ${y - 7}v-9h10l7-8h15l8 8h8v9z" style="fill:var(--${c});stroke:var(--tx)" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${x - 13}" cy="${y - 5}" r="5" style="fill:var(--tx)"/><circle cx="${x + 12}" cy="${y - 5}" r="5" style="fill:var(--tx)"/></g>`;
 // perjalanan berperingkat: stops = nama hentian, segs = [{d, t}], rest = { indeksHentian: 'teks' }
 function pcTrip(stops, segs, rest, c = 'rd') {
   const n = segs.length, x0 = 34, x1 = 306, xs = stops.map((_, i) => x0 + (x1 - x0) * i / n), yR = 98;
@@ -62,8 +43,8 @@ function pcTrip(stops, segs, rest, c = 'rd') {
     s += pcT(xs[i], 124, nm, 'tx', 14, i === 0 ? 'start' : i === n ? 'end' : 'middle');
     if (rest && rest[i]) s += pcT(xs[i], 144, rest[i], 'tr', 13);
   });
-  if (n === 1) s += pcCar(x0 + 40, yR - 8, c);
-  return pcSvg(340, 156, s, 'Rajah perjalanan');
+  s += pcT(170, 164, 'Rajah tidak mengikut skala', 'mu', 12, 'middle', 500);
+  return pcSvg(340, 174, s, 'Rajah perjalanan');
 }
 // kedudukan objek setiap 1 saat
 function pcDots(incs, c = 'rd', u = 'm') {
@@ -78,31 +59,21 @@ function pcDots(incs, c = 'rd', u = 'm') {
   });
   return pcSvg(340, 146, s, 'Kedudukan objek setiap 1 saat');
 }
-// jadual mengufuk: rows = [[tajuk, nilai…], …]
-function pcTable(rows, c = 'rd') {
-  const n = rows[0].length - 1, w0 = 112, w = Math.min(52, Math.floor(216 / n)), H = 38, W = w0 + w * n;
-  let s = '';
-  rows.forEach((row, ri2) => row.forEach((v, j) => {
-    const x = j === 0 ? 0 : w0 + w * (j - 1), cw = j === 0 ? w0 : w, y = ri2 * H;
-    s += `<rect x="${x + 1}" y="${y + 1}" width="${cw}" height="${H}" style="fill:${j === 0 ? `var(--${c})` : 'var(--surf2)'};fill-opacity:${j === 0 ? .18 : 1};stroke:var(--mu)" stroke-width="1.5"/>`;
-    s += pcT(x + cw / 2 + 1, y + H / 2 + 1, v, j === 0 ? c : 'tx', j === 0 ? 13 : 15, 'middle', j === 0 ? 700 : 600);
-  }));
-  return pcSvg(W + 2, rows.length * H + 2, s, 'Jadual');
+// graf garis: o = { xm, ym (nilai maksimum paksi), xt, yt (nilai yang ditanda), grid: [dx, dy], S: [{p: [[x, y]…], c, titik}], pandu: [[x, y]…], L: [[x, y, teks, dx, dy, warna]], xl, yl }
+function pcGraf(o) {
+  const W = 360, H = 250, ox = 58, oy = 204, PW = 250, PH = 160, X = x => ox + PW * x / o.xm, Y = y => oy - PH * y / o.ym; let s = '';
+  if (o.grid) { for (let x = o.grid[0]; x <= o.xm + 1e-9; x += o.grid[0]) s += pcLn(X(x), oy, X(x), oy - PH, 'dim', 1); for (let y = o.grid[1]; y <= o.ym + 1e-9; y += o.grid[1]) s += pcLn(ox, Y(y), ox + PW, Y(y), 'dim', 1); }
+  (o.pandu || []).forEach(([x, y]) => { s += pcLn(ox, Y(y), X(x), Y(y), 'mu', 1.4, '5 4') + pcLn(X(x), oy, X(x), Y(y), 'mu', 1.4, '5 4'); });
+  s += pcLn(ox, oy, ox + PW + 16, oy, 'tx', 2) + pcLn(ox, oy, ox, oy - PH - 16, 'tx', 2) + `<path d="M${ox + PW + 11} ${oy - 4}l8 4-8 4M${ox - 4} ${oy - PH - 11}l4-8 4 8" style="fill:none;stroke:var(--tx)" stroke-width="2"/>` + pcT(ox - 9, oy + 11, pcI('O'), 'tx', 14);
+  (o.xt || []).forEach(x => { const [v, t] = Array.isArray(x) ? x : [x, pcN(x)]; s += pcLn(X(v), oy, X(v), oy + 4, 'tx', 1.6) + pcT(X(v), oy + 15, t, 'tx', 13); });
+  (o.yt || []).forEach(y => { const [v, t] = Array.isArray(y) ? y : [y, pcN(y)]; s += pcLn(ox - 4, Y(v), ox, Y(v), 'tx', 1.6) + pcT(ox - 8, Y(v), t, 'tx', 13, 'end'); });
+  (o.S || []).forEach(g => { s += `<polyline points="${g.p.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}" style="fill:none;stroke:var(--${g.c || 'rd'})" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`; if (g.titik) g.p.forEach(([x, y]) => { s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4" style="fill:var(--${g.c || 'rd'})"/>`; }); });
+  (o.L || []).forEach(([x, y, t, dx, dy, c]) => { s += pcT(X(x) + (dx || 0), Y(y) + (dy || -12), t, c || 'tx', 14); });
+  s += pcT(ox - 40, 14, o.yl, 'tx', 13, 'start') + pcT(ox + PW + 20, oy + 34, o.xl, 'tx', 13, 'end');
+  return pcSvg(W, H, s, o.label || 'Graf');
 }
-// graf garis lurus berpaksi bernama (jarak-masa / laju-masa)
-function pcGraph(o) {
-  const ox = 56, oy = 184, PW = 254, PH = 150, X = x => ox + PW * x / o.xmax, Y = y => oy - PH * y / o.ymax, c = o.c || 'rd';
-  let s = '';
-  for (let x = o.xstep; x <= o.xmax + 1e-9; x += o.xstep) s += pcLn(X(x), oy, X(x), oy - PH, 'grid', 1.2) + pcT(X(x), oy + 14, pcN(x), 'mu', 12);
-  for (let y = o.ystep; y <= o.ymax + 1e-9; y += o.ystep) s += pcLn(ox, Y(y), ox + PW, Y(y), 'grid', 1.2) + pcT(ox - 7, Y(y), pcN(y), 'mu', 12, 'end');
-  s += pcLn(ox, oy, ox + PW + 8, oy, 'mu', 2.5) + pcLn(ox, oy, ox, oy - PH - 8, 'mu', 2.5) + pcT(ox - 7, oy + 12, '0', 'mu', 12, 'end');
-  (o.pts || []).forEach(([x, y]) => { if (x > 0 || y > 0) { if (y > 0) s += pcLn(ox, Y(y), X(x), Y(y), 'mu', 1.3, '4 4'); if (x > 0) s += pcLn(X(x), oy, X(x), Y(y), 'mu', 1.3, '4 4'); } });
-  s += `<polyline points="${o.pts.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}" style="fill:none;stroke:var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-  o.pts.forEach(([x, y]) => { s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5" style="fill:var(--${c})"/>`; });
-  (o.labs || []).forEach(([x, y, t]) => { s += pcT(X(x), Y(y) - 13, t, 'tx', 15); });
-  s += pcT(8, 14, o.yl, 'tx', 13, 'start') + pcT(330, 214, o.xl, 'tx', 13, 'end');
-  return pcSvg(336, 222, s, o.label || 'Graf');
-}
+const PCJMg = (km = 1) => ({ xl: km ? 'Masa (jam)' : 'Masa (minit)', yl: km ? 'Jarak (km)' : 'Jarak (m)', label: 'Graf jarak-masa' }), PCLMg = { xl: 'Masa (s)', yl: 'Laju (m/s)', label: 'Graf laju-masa' };
+
 // dua meter laju (awal → akhir)
 function pcGauge(cx, cy, v, max, lab, u, c) {
   const R = 46, ang = Math.PI * (1 - Math.min(v, max) / max), nx = cx + (R - 10) * Math.cos(ang), ny = cy - (R - 10) * Math.sin(ang);
@@ -119,487 +90,232 @@ function pcGauges(u, v, t, un = 'm/s', c = 'am') {
   return pcSvg(340, 140, s, 'Meter laju awal dan akhir');
 }
 
-/* =================== jalan kerja bersama =================== */
-const pcWLaju = (d, du, t, tu, v, vu) => ['Laju = jarak ÷ masa', `= ${d} ${du} ÷ ${t} ${tu}`, `= ${pcN(v)} ${vu}`];
-const pcWPec = (u, v, t, un = 'm/s', tu = 's', au = 'm/s²') => ['Pecutan = (laju akhir − laju awal) ÷ masa', `= (${pcN(v)} − ${pcN(u)}) ÷ ${t}`, `= ${pcN(v - u)} ÷ ${t}`, `= ${pcN((v - u) / t)} ${au}`];
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 9.1 Laju ---------- */
-  lajuKira: [
-    ({ S, s, act, d, du, t, tu }) => ({ q: `${S} ${act} sejauh ${d} ${du} dalam masa ${t} ${tu}. Hitung laju ${s}.` }),
-    ({ sl, act, d, du, t, tu }) => ({ q: `Berapakah laju ${sl} yang ${act} sejauh ${d} ${du} dalam masa ${t} ${tu}?` }),
-    ({ d, du, t, tu, vu }) => ({ q: `Lengkapkan: Laju = ${d} ${du} ÷ ${t} ${tu} = ___ ${vu}` }),
-    ({ S, s, act, d, du, t, tu, vu, ans, nm }) => { const N = pcNama(nm); return Object.assign({ q: `${S} ${act} sejauh ${d} ${du} dalam masa ${t} ${tu}. ${N} mengira laju ${s} sebagai ${d} × ${t} = ${d * t} ${vu}. Adakah ${N} betul?` }, salah(N, ans, `${N} mendarab jarak dengan masa. Sepatutnya laju = jarak ÷ masa.`)); },
-    ({ S, s, act, d, du, t, tu, t1, v, vu }) => ({ q: `${S} ${act} sejauh ${d} ${du} dalam masa ${t} ${tu} dengan laju seragam. Berapakah jarak yang dilalui oleh ${s} dalam setiap 1 ${t1}?`, ans: `${v} ${du} setiap ${t1}, iaitu laju ${v} ${vu}` })
-  ],
-  jarakKira: [
-    ({ S, act, v, vu, tTxt }) => ({ q: `${S} ${act} dengan laju seragam ${v} ${vu} selama ${tTxt}. Hitung jarak yang dilalui.` }),
-    ({ sl, act, v, vu, tTxt }) => ({ q: `Berapakah jarak yang dilalui oleh ${sl} yang ${act} pada laju ${v} ${vu} selama ${tTxt}?` }),
-    ({ v, vu, tV, tu, du }) => ({ q: `Lengkapkan: Jarak = laju × masa = ${v} ${vu} × ${tV} ${tu} = ___ ${du}` }),
-    ({ S, s, act, v, vu, tTxt, tV, du, ans, nm }) => { const N = pcNama(nm), dv = (v * 1000) % (+tV * 1000) === 0; return Object.assign({ q: `${S} ${act} pada laju ${v} ${vu} selama ${tTxt}. ${N} berkata jarak yang dilalui oleh ${s} ialah ${dv ? pcN(v / tV) : pcN(v + +tV)} ${du}. Adakah ${N} betul?` }, salah(N, ans, `${N} ${dv ? 'membahagikan laju dengan masa' : 'menambah laju dengan masa'}. Sepatutnya jarak = laju × masa.`)); }
-  ],
-  masaKira: [
-    ({ S, s, act, d, du, v, vu }) => ({ q: `${S} ${act} sejauh ${d} ${du} dengan laju seragam ${v} ${vu}. Berapakah masa yang diambil oleh ${s}?` }),
-    ({ P1, P2, d, du, S, s, act, v, vu }) => ({ q: `Jarak dari ${P1} ke ${P2} ialah ${d} ${du}. ${S} ${act} dengan laju seragam ${v} ${vu}. Berapa lamakah masa yang diambil oleh ${s} untuk sampai ke ${P2}?` }),
-    ({ d, du, v, vu, tu }) => ({ q: `Lengkapkan: Masa = jarak ÷ laju = ${d} ${du} ÷ ${v} ${vu} = ___ ${tu}` }),
-    ({ sl, act, d, du, v, vu, kind }) => ({ q: `Hitung masa yang diperlukan oleh ${sl} yang ${act} pada laju ${v} ${vu} untuk melalui jarak ${d} ${du}.${kind === 'kmj' ? ' Beri jawapan dalam jam dan minit.' : ''}` })
-  ],
-  seragam: [
-    ({ sl, s }) => ({ q: `Rajah di bawah menunjukkan kedudukan ${sl} pada setiap 1 saat. Adakah ${s} bergerak dengan laju seragam atau laju tak seragam?` }),
-    ({ sl, s }) => ({ q: `Jadual di bawah menunjukkan jarak ${sl} dari titik permulaan pada setiap saat. Nyatakan sama ada ${s} bergerak dengan laju seragam atau laju tak seragam.` }),
-    ({ sl, s, claim, ans, nm }) => { const N = pcNama(nm); return Object.assign({ q: `Rajah di bawah menunjukkan kedudukan ${sl} pada setiap 1 saat. ${N} berkata ${s} bergerak dengan ${claim.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, `Bandingkan jarak yang dilalui dalam setiap 1 saat.`)); },
-    ({ s, ans, why }) => ({ q: `Berdasarkan jadual di bawah, nyatakan jenis laju ${s}. Beri sebab.`, ans: `${ans}, kerana ${why}` })
-  ],
-  tukarUnit: [
-    ({ from, toU }) => ({ q: `Tukarkan ${from} kepada ${toU}.` }),
-    ({ obj, from, toU }) => ({ q: `Laju ${obj} ialah ${from}. Nyatakan laju itu dalam ${toU}.` }),
-    ({ from, toU }) => ({ q: `Lengkapkan: ${from} = ___ ${toU}` }),
-    ({ from, toU, wrong, why, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menukar ${from} kepada ${toU} dan mendapat ${wrong}. Adakah ${N} betul?` }, salah(N, ans, why.replace(/\$N/g, N))); }
-  ],
-  masaMinit: [
-    ({ S, s, act, d, tm }) => ({ q: `${S} ${act} sejauh ${d} km dalam masa ${tm} minit. Hitung laju ${s} dalam km/j.` }),
-    ({ sl, d, tm }) => ({ q: `Berapakah laju, dalam km/j, ${sl} yang melalui jarak ${d} km dalam ${tm} minit?` }),
-    ({ S, s, act, d, tm, ans, wr }) => { const N = vnama(); return Object.assign({ q: `${S} ${act} sejauh ${d} km dalam ${tm} minit. ${N} berkata laju ${s} ialah ${d} ÷ ${tm} = ${wr} km/j. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak menukar minit kepada jam. ${tm} minit = ${fr(tm, 60)} jam.`)); },
-    ({ d, tm }) => ({ q: `Lengkapkan: Laju = ${d} km ÷ ${fr(tm, 60)} jam = ___ km/j` })
-  ],
-  lajuPurata: [
-    ({ S, s, A, B, C, d1, d2, t1, t2, r }) => ({ q: `${S} bergerak dari ${A} ke ${B} sejauh ${d1} km dalam masa ${pcJM(t1)}. ${pcCap(s)} berhenti rehat di ${B} selama ${pcJM(r)}, kemudian bergerak sejauh ${d2} km lagi ke ${C} dalam masa ${pcJM(t2)}. Hitung laju purata ${s} bagi seluruh perjalanan.` }),
-    ({ sl, s, A, B, C }) => ({ q: `Rajah di bawah menunjukkan perjalanan ${sl} dari ${A} ke ${C} melalui ${B}, termasuk masa rehat di ${B}. Cari laju purata ${s} bagi seluruh perjalanan dalam km/j.` }),
-    ({ S, s, A, B, C, d1, d2, t1, t2, r, D, ans }) => { const N = vnama(); return Object.assign({ q: `${S} bergerak ${d1} km dari ${A} ke ${B} dalam ${pcJM(t1)}, berhenti ${pcJM(r)} di ${B}, kemudian bergerak ${d2} km ke ${C} dalam ${pcJM(t2)}. ${N} mengira laju purata ${s} dengan membahagikan ${D} km dengan ${pcJM(t1 + t2)}. Adakah ${N} betul?` }, salah(N, ans, `${N} tidak memasukkan masa rehat. Jumlah masa mesti termasuk masa berhenti.`)); },
-    ({ sl, A, B, C, d1, d2, t1, t2, r }) => ({ q: `Seorang pemandu memandu ${sl} dari ${A} ke ${C}. Dia memandu ${d1} km dalam ${pcJM(t1)} pertama, berehat selama ${pcJM(r)} di ${B}, dan memandu ${d2} km lagi dalam ${pcJM(t2)}. Berapakah laju purata bagi perjalanan itu?` })
-  ],
-  purataLaju: [
-    ({ S, s, v1, v2, t1, t2 }) => ({ q: `${S} bergerak dengan laju purata ${v1} km/j selama ${pcJM(t1)}, kemudian dengan laju purata ${v2} km/j selama ${pcJM(t2)}. Hitung laju purata ${s} bagi keseluruhan perjalanan.` }),
-    ({ S, s, v1, v2, t1, t2, ans }) => { const N = vnama(); return Object.assign({ q: `${S} bergerak pada ${v1} km/j selama ${pcJM(t1)}, kemudian pada ${v2} km/j selama ${pcJM(t2)}. ${N} berkata laju purata ${s} ialah (${v1} + ${v2}) ÷ 2 = ${pcN((v1 + v2) / 2)} km/j. Adakah ${N} betul?` }, salah(N, ans, 'Laju purata bukan purata dua nilai laju. Laju purata = jumlah jarak ÷ jumlah masa.')); },
-    ({ sl, v1, v2, t1, t2, D, avg }) => ({ q: `Seorang pemandu memandu ${sl} pada laju purata ${v1} km/j bagi ${pcJM(t1)} pertama dan ${v2} km/j bagi ${pcJM(t2)} berikutnya. Hitung jumlah jarak yang dilalui dan laju purata bagi seluruh perjalanan.`, ans: `Jumlah jarak = ${D} km, laju purata = ${pcN(avg)} km/j` })
-  ],
-  grafJM: [
-    ({ sl, s, t1, du, tu }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${sl}. Hitung laju ${s} dalam ${t1} ${tu} pertama.` }),
-    ({ s, rest, tu }) => ({ q: `Berdasarkan graf jarak-masa di bawah, berapa lamakah ${s} berhenti? Terangkan bagaimana anda mengetahuinya.`, ans: `${rest} ${tu}, kerana bahagian graf itu mengufuk (jarak tidak berubah)` }),
-    ({ sl, s, a3, vu }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${sl}. Hitung laju purata ${s} bagi seluruh perjalanan.`, ans: `${pcN(a3)} ${vu}` }),
-    ({ s, t2, t3, v3, vu, tu }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${s}. Hitung laju ${s} dari ${tu === 'jam' ? 'jam' : 'minit'} ke-${t2} hingga ${tu === 'jam' ? 'jam' : 'minit'} ke-${t3}.`, ans: `${pcN(v3)} ${vu}` })
-  ],
-  k91: [
-    ({ jm }) => ({ q: `Sebuah ${jm.kend} bertolak dari ${jm.A} pada ${pcClock(jm.dep)} dan tiba di ${jm.B} pada ${pcClock(jm.dep + jm.dur)}. Jarak perjalanan ialah ${jm.D} km. (a) Berapakah masa perjalanan? (b) Hitung laju purata ${jm.kend} itu dalam km/j. (c) Nyatakan laju purata itu dalam m/s.`, ans: `(a) ${pcJM(jm.dur)} (b) ${jm.v} km/j (c) ${jm.v * 5 / 18} m/s`, work: [`(a) Masa = ${pcClock(jm.dep + jm.dur)} − ${pcClock(jm.dep)} = ${pcJM(jm.dur)} = ${pcJamX(jm.dur)} jam`, `(b) Laju purata = ${jm.D} ÷ ${pcJamX(jm.dur)} = ${jm.v} km/j`, `(c) ${jm.v} km/j = ${jm.v} × 1000 m ÷ 3600 s = ${jm.v * 5 / 18} m/s`] }),
-    ({ rt }) => ({ q: `${rt.N} memandu sejauh ${rt.D} km dari ${rt.A} ke ${rt.B} dengan laju purata ${rt.v1} km/j. Dia kembali ke ${rt.A} melalui jalan yang sama dengan laju purata ${rt.v2} km/j. (a) Hitung jumlah masa perjalanan pergi dan balik. (b) Hitung laju purata bagi seluruh perjalanan. (c) Adakah laju purata itu sama dengan (${rt.v1} + ${rt.v2}) ÷ 2?`, ans: `(a) ${rt.t1 + rt.t2} jam (b) ${pcN(rt.avg)} km/j (c) Tidak, kerana (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/j`, work: [`(a) Masa pergi = ${rt.D} ÷ ${rt.v1} = ${rt.t1} jam; masa balik = ${rt.D} ÷ ${rt.v2} = ${rt.t2} jam`, `Jumlah masa = ${rt.t1} + ${rt.t2} = ${rt.t1 + rt.t2} jam`, `(b) Jumlah jarak = 2 × ${rt.D} = ${2 * rt.D} km`, `Laju purata = ${2 * rt.D} ÷ ${rt.t1 + rt.t2} = ${pcN(rt.avg)} km/j`, `(c) (${rt.v1} + ${rt.v2}) ÷ 2 = ${pcN((rt.v1 + rt.v2) / 2)} km/j ≠ ${pcN(rt.avg)} km/j, kerana masa pergi dan balik tidak sama.`] }),
-    ({ tg }) => ({ q: `Sebuah bas perlu menempuh ${tg.D} km dengan laju purata ${tg.V} km/j. Dalam ${pcJM(tg.t1)} pertama, bas itu bergerak sejauh ${tg.d1} km. (a) Berapakah jumlah masa yang dibenarkan bagi seluruh perjalanan? (b) Berapakah laju purata yang diperlukan bagi baki perjalanan?`, ans: `(a) ${pcJM(tg.T)} (b) ${pcN(tg.v2)} km/j`, work: [`(a) Masa = jarak ÷ laju = ${tg.D} ÷ ${tg.V} = ${pcJamX(tg.T)} jam = ${pcJM(tg.T)}`, `(b) Baki jarak = ${tg.D} − ${tg.d1} = ${tg.D - tg.d1} km`, `Baki masa = ${pcJM(tg.T)} − ${pcJM(tg.t1)} = ${pcJM(tg.T - tg.t1)} = ${pcJamX(tg.T - tg.t1)} jam`, `Laju diperlukan = ${tg.D - tg.d1} ÷ ${pcJamX(tg.T - tg.t1)} = ${pcN(tg.v2)} km/j`] }),
-    ({ ch }) => ({ q: `Seekor cheetah berlari sejauh ${ch.d} m dalam ${ch.t} s. Seekor kuda berlari dengan laju ${ch.kh} km/j. (a) Hitung laju cheetah itu dalam km/j. (b) Haiwan manakah lebih laju, dan berapakah beza laju mereka dalam m/s?`, ans: `(a) ${pcN(ch.vc * 3.6)} km/j (b) ${ch.vc > ch.vk ? 'Cheetah' : 'Kuda'}; beza ${Math.abs(ch.vc - ch.vk)} m/s`, work: [`(a) Laju cheetah = ${ch.d} ÷ ${ch.t} = ${ch.vc} m/s`, `${ch.vc} m/s = ${ch.vc} × 3600 ÷ 1000 = ${pcN(ch.vc * 3.6)} km/j`, `(b) Laju kuda = ${ch.kh} × 1000 ÷ 3600 = ${ch.vk} m/s`, `Beza = ${Math.max(ch.vc, ch.vk)} − ${Math.min(ch.vc, ch.vk)} = ${Math.abs(ch.vc - ch.vk)} m/s, maka ${ch.vc > ch.vk ? 'cheetah' : 'kuda'} lebih laju.`] })
-  ],
-
-  /* ---------- 9.2 Pecutan ---------- */
-  pecutanKira: [
-    ({ sl, s, u, v, t }) => ({ q: `Laju ${sl} bertambah daripada ${u} m/s kepada ${v} m/s dalam masa ${t} s. Hitung pecutan ${s}.` }),
-    ({ S, u, v, t }) => ({ q: `${S} ${u === 0 ? 'bermula dari keadaan pegun dan mencapai' : `memecut daripada ${u} m/s hingga mencapai`} laju ${v} m/s dalam ${t} saat. Berapakah pecutannya?` }),
-    ({ u, v, t }) => ({ q: `Lengkapkan: Pecutan = (${v} − ${u}) m/s ÷ ${t} s = ___ m/s²` }),
-    ({ S, s, u, v, t, ans }) => { const N = vnama(); return Object.assign({ q: `Laju ${S[0].toLowerCase() + S.slice(1)} bertambah daripada ${u} m/s kepada ${v} m/s dalam ${t} s. ${N} berkata pecutan ${s} ialah ${v - u} m/s². Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa membahagikan perubahan laju dengan masa.`)); },
-    ({ sl, s, t }) => ({ q: `Rajah di bawah menunjukkan bacaan meter laju ${sl} pada awal dan akhir tempoh ${t} saat. Hitung pecutan ${s}.` })
-  ],
-  nyahpecutan: [
-    ({ S, s, u, v, t }) => ({ q: `${S} membrek. Lajunya berkurang daripada ${u} m/s kepada ${v} m/s dalam masa ${t} s. Hitung nyahpecutan ${s}.` }),
-    ({ sl, u, v, t, a }) => ({ q: `Hitung pecutan ${sl} yang lajunya berkurang daripada ${u} m/s kepada ${v} m/s dalam ${t} s. Nyatakan sama ada gerakan itu mengalami pecutan atau nyahpecutan.`, ans: `−${a} m/s², iaitu nyahpecutan` }),
-    ({ S, s, u, v, t }) => ({ q: `${S} bergerak pada laju ${u} m/s. Pemandunya menekan brek dan ${s} ${v === 0 ? 'berhenti' : `menjadi perlahan hingga ${v} m/s`} selepas ${t} saat. Cari nyahpecutan ${s}.` }),
-    ({ sl, s, u, v, t, a, ans }) => { const N = vnama(); return Object.assign({ q: `Laju ${sl} berkurang daripada ${u} m/s kepada ${v} m/s dalam ${t} s. ${N} berkata pecutan ${s} ialah ${a} m/s². Adakah ${N} betul?` }, salah(N, ans, 'Laju berkurang, maka pecutan bernilai negatif. Pecutan = (laju akhir − laju awal) ÷ masa.')); },
-    ({ sl, s, t }) => ({ q: `Rajah di bawah menunjukkan bacaan meter laju ${sl} sebelum dan selepas membrek selama ${t} saat. Hitung nyahpecutan ${s}.` })
-  ],
-  jenisP: [
-    ({ sl, s }) => ({ q: `Jadual di bawah menunjukkan laju ${sl} pada setiap saat. Adakah ${s} mengalami pecutan, nyahpecutan atau pecutan sifar?` }),
-    ({ sl, s, desc }) => ({ q: `Laju ${sl} ${desc}. Nyatakan sama ada ${s} mengalami pecutan, nyahpecutan atau pecutan sifar, dan hitung nilai pecutannya.` }),
-    ({ sl, s, claim, ans }) => { const N = vnama(); return Object.assign({ q: `Jadual di bawah menunjukkan laju ${sl} pada setiap saat. ${N} berkata ${s} mengalami ${claim.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, 'Lihat perubahan laju dalam setiap saat.')); }
-  ],
-  unitKmjs: [
-    ({ sl, s, u, v, t }) => ({ q: `Laju ${sl} bertambah daripada ${u} km/j kepada ${v} km/j dalam ${t} saat. Hitung pecutan ${s} dalam km/j per s.` }),
-    ({ S, u, v, t }) => ({ q: `${S} ${u === 0 ? 'bermula dari keadaan pegun dan mencapai' : `memecut daripada ${u} km/j hingga`} ${v} km/j dalam ${t} s. Berapakah pecutannya dalam km/j per s?` }),
-    ({ u, v, t }) => ({ q: `Lengkapkan: Pecutan = (${v} − ${u}) km/j ÷ ${t} s = ___ km/j per s` })
-  ],
-  bs: [
-    ({ st, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${st}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ st, ok }) => ({ q: `Betul atau salah? ${st}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ st, ok }) => { const N = vnama(); return { q: `${N} berkata, "${st}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  lajuAkhir: [
-    ({ S, s, u, a, t, dec }) => ({ q: `${S} bergerak dengan laju ${u} m/s dan ${dec ? `mengalami nyahpecutan seragam ${a} m/s²` : `memecut dengan pecutan seragam ${a} m/s²`} selama ${t} s. Hitung laju akhir ${s}.` }),
-    ({ sl, u, sa, t }) => ({ q: `Laju awal ${sl} ialah ${u} m/s. Jika pecutannya ialah ${pcN(sa)} m/s², berapakah lajunya selepas ${t} saat?` }),
-    ({ S, s, u, a, t, dec, ans }) => { const N = vnama(); return Object.assign({ q: `${S} bergerak pada ${u} m/s dan ${dec ? `mengalami nyahpecutan ${a} m/s²` : `memecut ${a} m/s²`} selama ${t} s. ${N} berkata laju akhir ${s} ialah ${dec ? u - a : u + a} m/s. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa mendarab pecutan dengan masa: perubahan laju = pecutan × masa.`)); },
-    ({ u, a, t, dec }) => ({ q: `Lengkapkan: Laju akhir = ${u} m/s ${dec ? '−' : '+'} (${a} m/s² × ${t} s) = ___ m/s` })
-  ],
-  masaP: [
-    ({ sl, ph }) => ({ q: `Berapakah masa yang diambil oleh ${sl} yang ${ph}?` }),
-    ({ S, s, ph }) => ({ q: `${S} ${ph}. Hitung masa yang diambil oleh ${s}.` }),
-    ({ u, v, sa }) => ({ q: `Lengkapkan: Masa = (${v} − ${u}) m/s ÷ ${pcP(sa)} m/s² = ___ s` })
-  ],
-  tukarMs2: [
-    ({ sl, s, u, v, t }) => ({ q: `Laju ${sl} bertambah daripada ${u} km/j kepada ${v} km/j dalam ${t} s. Hitung pecutan ${s} dalam m/s².` }),
-    ({ S, u, v, t }) => ({ q: `${S} memecut ${u === 0 ? 'dari keadaan pegun' : `daripada ${u} km/j`} hingga ${v} km/j dalam masa ${t} saat. Nyatakan pecutannya dalam m/s².` }),
-    ({ dv, t }) => ({ q: `Laju sebuah objek bertambah sebanyak ${dv} km/j dalam ${t} s. Tukarkan perubahan laju itu kepada m/s, kemudian hitung pecutan dalam m/s².`, pre: [] })
-  ],
-  tukarKmj2: [
-    ({ sl, s, u, v, tm }) => ({ q: `Laju ${sl} ${u > v ? 'berkurang' : 'bertambah'} daripada ${u} km/j kepada ${v} km/j dalam ${tm} minit. Hitung pecutan ${s} dalam km/j².` }),
-    ({ S, u, v, tm }) => ({ q: `${S} ${u > v ? 'menjadi perlahan' : 'memecut'} daripada ${u} km/j kepada ${v} km/j dalam masa ${tm} minit. Berapakah pecutannya dalam km/j²?` }),
-    ({ u, v, tm }) => ({ q: `Lengkapkan: Pecutan = (${v} − ${u}) km/j ÷ ${fr(tm, 60)} jam = ___ km/j²` })
-  ],
-  grafLM: [
-    ({ sl, s, t1 }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${sl}. Hitung pecutan ${s} dalam ${t1} saat pertama.` }),
-    ({ sl, s, t2, t3, a3 }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${sl}. Hitung nyahpecutan ${s} dari saat ke-${t2} hingga saat ke-${t3}.`, ans: `Nyahpecutan ${pcN(a3)} m/s² (pecutan = −${pcN(a3)} m/s²)` }),
-    ({ s, t1, t2, V }) => ({ q: `Berdasarkan graf laju-masa di bawah, nyatakan tempoh masa ${s} bergerak dengan laju seragam dan pecutannya dalam tempoh itu.`, ans: `${t2 - t1} s (dari saat ke-${t1} hingga ke-${t2}); pecutan = 0 m/s²` }),
-    ({ s, t1, t2, V }) => { const N = vnama(); return { q: `Graf laju-masa di bawah menunjukkan gerakan ${s}. ${N} berkata ${s} pegun dari saat ke-${t1} hingga saat ke-${t2} kerana graf itu mengufuk. Adakah ${N} betul?`, ans: `Tidak betul. ${pcCap(s)} bergerak dengan laju seragam ${V} m/s (pecutan sifar)` }; }
-  ],
-  k92: [
-    ({ st }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan sebuah kereta. Kereta itu bermula dari keadaan pegun, mencapai ${st.V} m/s dalam ${st.t1} s, bergerak dengan laju seragam selama ${st.t2} s, kemudian membrek hingga berhenti dalam ${st.t3} s. Hitung (a) pecutan dalam ${st.t1} s pertama, (b) pecutan semasa laju seragam, (c) nyahpecutan semasa membrek.`, ans: `(a) ${st.V / st.t1} m/s² (b) 0 m/s² (c) ${st.V / st.t3} m/s²`, work: [`(a) Pecutan = (${st.V} − 0) ÷ ${st.t1} = ${st.V / st.t1} m/s²`, '(b) Laju tidak berubah, maka pecutan = 0 m/s².', `(c) Pecutan = (0 − ${st.V}) ÷ ${st.t3} = −${st.V / st.t3} m/s², maka nyahpecutan = ${st.V / st.t3} m/s²`] }),
-    ({ km }) => ({ q: `Laju sebuah kereta api bertambah daripada ${km.u} km/j kepada ${km.v} km/j dalam masa ${km.t} s. (a) Nyatakan perubahan laju dalam m/s. (b) Hitung pecutan kereta api itu dalam m/s².`, ans: `(a) ${km.dms} m/s (b) ${pcN(km.dms / km.t)} m/s²`, work: [`(a) Perubahan laju = ${km.v} − ${km.u} = ${km.v - km.u} km/j`, `${km.v - km.u} km/j = ${km.v - km.u} × 1000 ÷ 3600 = ${km.dms} m/s`, `(b) Pecutan = ${km.dms} ÷ ${km.t} = ${pcN(km.dms / km.t)} m/s²`] }),
-    ({ br }) => ({ q: `Sebuah lori bergerak pada laju ${br.u} m/s. Pemandunya membrek dan lori itu mengalami nyahpecutan seragam ${br.a} m/s². (a) Berapakah laju lori itu selepas ${br.t1} s? (b) Berapakah masa yang diambil untuk lori itu berhenti?`, ans: `(a) ${br.u - br.a * br.t1} m/s (b) ${br.u / br.a} s`, work: [`(a) Perubahan laju = ${br.a} × ${br.t1} = ${br.a * br.t1} m/s (berkurang)`, `Laju = ${br.u} − ${br.a * br.t1} = ${br.u - br.a * br.t1} m/s`, `(b) Berhenti: laju akhir = 0`, `Masa = (0 − ${br.u}) ÷ (−${br.a}) = ${br.u / br.a} s`] }),
-    ({ cp }) => ({ q: `Kereta P memecut dari keadaan pegun hingga ${cp.v1} km/j dalam ${cp.t1} s. Kereta Q memecut dari keadaan pegun hingga ${cp.v2} km/j dalam ${cp.t2} s. (a) Hitung pecutan setiap kereta dalam km/j per s. (b) Kereta manakah mempunyai pecutan yang lebih besar?`, ans: `(a) P: ${pcN(cp.a1)} km/j per s, Q: ${pcN(cp.a2)} km/j per s (b) Kereta ${cp.a1 > cp.a2 ? 'P' : 'Q'}`, work: [`(a) Pecutan P = (${cp.v1} − 0) ÷ ${cp.t1} = ${pcN(cp.a1)} km/j per s`, `Pecutan Q = (${cp.v2} − 0) ÷ ${cp.t2} = ${pcN(cp.a2)} km/j per s`, `(b) ${pcN(Math.max(cp.a1, cp.a2))} > ${pcN(Math.min(cp.a1, cp.a2))}, maka kereta ${cp.a1 > cp.a2 ? 'P' : 'Q'} mempunyai pecutan yang lebih besar.`] })
-  ]
-};
-
-/* =================== pembina soalan (r = pcRG atau pcRW) =================== */
+/* =================== QV: cara tanya =================== */
+const QV = { n: [d => ({ q: d.q })] };
+const pcQ = (q, ans, work, fig, figAns, x) => GEN_LQ('n', { q, ans, work: (work || []).filter((w, i, a) => w && w !== a[i - 1]) }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, x || {}));
 const PC = {};
-/* ---------- 9.1 ---------- */
-PC.lajuKira = (r, kind) => {
-  kind = kind || r.p(['ms', 'kmj', 'mmin']);
-  const U = PCUNIT[kind], sj = pcSubj(r, kind);
-  let v, t;
-  if (kind === 'ms') { v = r.i(2, 12); t = r.i(4, 30); }
-  else if (kind === 'kmj') { v = r.p([40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110]); t = r.i(2, 5); }
-  else { v = r.p([40, 45, 50, 55, 60, 65, 70, 75, 80, 90]); t = r.i(5, 25); }
-  const d = v * t, ans = `${v} ${U.vu}`;
-  return GEN_LQ('lajuKira', Object.assign({}, sj, U, { d, t, v, ans, work: pcWLaju(d, U.du, t, U.tu, v, U.vu) }), { fig: pcTrip(['Mula', 'Tamat'], [{ d: `${d} ${U.du}`, t: `${t} ${U.tu}` }]) });
-};
-PC.jarakKira = (r, kind) => {
-  kind = kind || r.p(['ms', 'kmj', 'mmin']);
-  const U = PCUNIT[kind], sj = pcSubj(r, kind);
-  let v, tm, tTxt, tV, d, pre = [];
-  if (kind === 'ms') { v = r.i(3, 15); tm = r.i(6, 40); tTxt = `${tm} saat`; tV = tm; d = v * tm; }
-  else if (kind === 'mmin') { v = r.p([40, 50, 60, 65, 70, 75, 80, 85]); tm = r.i(5, 30); tTxt = `${tm} minit`; tV = tm; d = v * tm; }
-  else {
-    do { v = r.p([40, 48, 50, 56, 60, 64, 70, 72, 80, 84, 90, 96, 100, 110, 120]); tm = r.p([30, 45, 75, 90, 105, 120, 135, 150, 180, 210]); } while ((v * tm) % 60);
-    tTxt = pcJM(tm); tV = pcN(tm / 60); d = v * tm / 60;
-    if (tm % 60) pre = [`${tTxt} = ${tV} jam`];
-  }
-  const ans = `${d} ${U.du}`;
-  return GEN_LQ('jarakKira', Object.assign({}, sj, U, { v, tTxt, tV, d, ans, work: pre.concat(['Jarak = laju × masa', `= ${v} ${U.vu} × ${tV} ${U.tu}`, `= ${d} ${U.du}`]) }), { fig: pcTrip(['Mula', 'Tamat'], [{ d: `? ${U.du}`, t: tTxt }]) });
-};
-PC.masaKira = (r, kind) => {
-  kind = kind || r.p(['ms', 'kmj', 'mmin']);
-  const U = PCUNIT[kind], sj = pcSubj(r, kind);
-  let v, tm, d, ans, work, P1, P2;
-  if (kind === 'kmj') {
-    do { v = r.p([40, 48, 50, 60, 64, 70, 72, 80, 90, 100, 120]); tm = r.p([60, 90, 105, 120, 135, 150, 180, 195, 210, 240, 270]); } while ((v * tm) % 60);
-    d = v * tm / 60; const tH = pcN(tm / 60);
-    ans = tm % 60 ? `${tH} jam = ${pcJM(tm)}` : `${tH} jam`;
-    work = ['Masa = jarak ÷ laju', `= ${d} km ÷ ${v} km/j`, `= ${tH} jam`].concat(tm % 60 ? [`= ${Math.floor(tm / 60)} jam + ${pcN((tm % 60) / 60)} × 60 minit = ${pcJM(tm)}`] : []);
-    [P1, P2] = pcTowns(r, 2);
-  } else {
-    if (kind === 'ms') { v = r.i(2, 12); tm = r.i(5, 40); } else { v = r.p([40, 50, 60, 70, 75, 80]); tm = r.i(4, 25); }
-    d = v * tm; ans = `${tm} ${U.tu}`; work = ['Masa = jarak ÷ laju', `= ${d} ${U.du} ÷ ${v} ${U.vu}`, `= ${tm} ${U.tu}`];
-    [P1, P2] = PCLOKASI[kind];
-  }
-  return GEN_LQ('masaKira', Object.assign({}, sj, U, { kind, v, d, ans, work, P1, P2 }), { fig: pcTrip([kind === 'kmj' ? pcCap(P1) : pcCap(P1), kind === 'kmj' ? pcCap(P2) : pcCap(P2)], [{ d: `${d} ${U.du}`, t: '? ' + U.tu }]) });
-};
-PC.seragam = (r, k) => {
-  const ser = k == null ? r.f() < .5 : k % 2 === 0, sj = pcSubj(r, 'ms');
-  let incs;
-  if (ser) { const st = r.i(3, 9); incs = [st, st, st, st]; }
-  else { do { incs = [0, 0, 0, 0].map(() => r.i(3, 11)); } while (new Set(incs).size < 3); }
-  const pos = [0]; incs.forEach(d => pos.push(pos[pos.length - 1] + d));
-  const ans = ser ? 'Laju seragam' : 'Laju tak seragam', claim = ser ? 'Laju tak seragam' : 'Laju seragam';
-  const why = ser ? `jarak yang sama (${incs[0]} m) dilalui dalam setiap 1 saat` : 'jarak yang dilalui dalam setiap 1 saat tidak sama';
-  const work = [`Jarak dalam setiap 1 saat: ${incs.join(' m, ')} m.`, ser ? `Jarak yang sama dilalui dalam selang masa yang sama, maka laju seragam (${incs[0]} m/s).` : 'Jarak yang dilalui dalam selang masa yang sama berbeza, maka laju tak seragam.'];
-  const v = vq('seragam', Object.assign({}, sj, { ans, claim, why, work }));
-  const fig = /[Jj]adual/.test(v.q) ? pcTable([['Masa (s)', 0, 1, 2, 3, 4], ['Jarak (m)'].concat(pos)]) : pcDots(incs);
-  return { q: v.q, ans: v.ans, work: v.work, fig };
-};
-const PCTUKAR = {
-  kmj2ms: r => { const k = r.i(1, 7), v = 18 * k, o = 5 * k; return { from: `${v} km/j`, toU: 'm/s', ans: `${o} m/s`, wrong: `${pcN(v * 3.6)} m/s`, why: '$N mendarab dengan 3.6. Untuk menukar km/j kepada m/s, darab dengan 1000 dan bahagi dengan 3600.', work: [`${v} km/j = ${v} × 1000 m ÷ 3600 s`, `= ${v * 1000} m ÷ 3600 s`, `= ${o} m/s`], v, o }; },
-  ms2kmj: r => { const v = r.i(2, 30), o = v * 3.6; return { from: `${v} m/s`, toU: 'km/j', ans: `${pcN(o)} km/j`, wrong: `${v * 60} km/j`, why: '$N hanya mendarab dengan 60. 1 jam = 3600 s dan 1 km = 1000 m, maka darab dengan 3600 dan bahagi dengan 1000.', work: [`${v} m/s = ${v} m dalam 1 s`, `Dalam 1 jam (3600 s): ${v} × 3600 = ${v * 3600} m = ${pcN(v * 3.6)} km`, `= ${pcN(o)} km/j`], v, o }; },
-  kmj2mmin: r => { const v = 3 * r.i(1, 20), o = v * 1000 / 60; return { from: `${v} km/j`, toU: 'm/min', ans: `${pcN(o)} m/min`, wrong: `${v * 60} m/min`, why: '$N mendarab dengan 60. Sepatutnya tukar km kepada m (× 1000) dan jam kepada minit (÷ 60).', work: [`${v} km/j = ${v} × 1000 m ÷ 60 minit`, `= ${v * 1000} m ÷ 60 minit`, `= ${pcN(o)} m/min`], v, o }; },
-  ms2mmin: r => { const v = r.i(2, 15), o = v * 60; return { from: `${v} m/s`, toU: 'm/min', ans: `${o} m/min`, wrong: `${v * 3600} m/min`, why: '$N mendarab dengan 3600. 1 minit = 60 s, maka darab dengan 60 sahaja.', work: [`${v} m/s = ${v} m dalam 1 s`, `Dalam 1 minit (60 s): ${v} × 60 = ${o} m`, `= ${o} m/min`], v, o }; },
-  mmin2kmj: r => { const v = 50 * r.i(1, 30), o = v * 60 / 1000; return { from: `${v} m/min`, toU: 'km/j', ans: `${pcN(o)} km/j`, wrong: `${v * 60} km/j`, why: '$N terlupa menukar meter kepada kilometer (÷ 1000).', work: [`Dalam 1 jam (60 minit): ${v} × 60 = ${v * 60} m`, `${v * 60} m = ${v * 60} ÷ 1000 = ${pcN(o)} km`, `= ${pcN(o)} km/j`], v, o }; }
-};
-const PCTK = ['kmj2ms', 'ms2kmj', 'kmj2mmin', 'ms2mmin', 'mmin2kmj'];
-const PCTOBJ = { kmj2ms: ['sebuah kereta', 'sebuah bas', 'sebuah kereta api', 'sebuah motosikal'], ms2kmj: ['seorang pelari', 'seekor kuda', 'sebuah basikal', 'sebuah dron'], kmj2mmin: ['seorang pejalan kaki', 'sebuah basikal', 'sebuah bot kecil'], ms2mmin: ['seorang pelari', 'sebuah eskalator', 'seekor anjing'], mmin2kmj: ['seorang pejalan kaki', 'seorang atlet lumba jalan', 'sebuah kereta kawalan jauh'] };
-PC.tukarUnit = (r, k) => {
-  const kind = k == null ? r.p(PCTK) : PCTK[k % PCTK.length], d = PCTUKAR[kind](r);
-  return GEN_LQ('tukarUnit', Object.assign(d, { obj: r.p(PCTOBJ[kind]) }));
-};
-PC.masaMinit = r => {
-  let v, tm, d; do { tm = r.p([10, 12, 15, 20, 30, 40, 45, 50]); v = r.i(6, 20) * 6; d = v * tm / 60; } while (!Number.isInteger(d) || d < 2);
-  const sj = pcSubj(r, 'kmj'), g = pcGcd(tm, 60);
-  const wr = pcIsDec(d, tm, 3) ? pcN(d / tm) : `${pcFr(d, tm)}`;
-  return GEN_LQ('masaMinit', Object.assign({}, sj, { d, tm, wr, ans: `${v} km/j`, work: [`${tm} minit = ${fr(tm, 60)} jam = ${pcFr(tm, 60)} jam`, `Laju = ${d} km ÷ ${pcFr(tm, 60)} jam`, `= ${d} × ${60 / g} ÷ ${tm / g}`, `= ${v} km/j`] }), { fig: pcTrip(['Mula', 'Tamat'], [{ d: `${d} km`, t: `${tm} minit` }]) });
-};
-PC.lajuPurata = r => {
-  let v1, v2, t1, t2, rs, d1, d2, D, T;
-  do {
-    v1 = r.p([40, 48, 50, 60, 64, 70, 72, 80, 90, 100]); v2 = r.p([40, 48, 50, 60, 64, 70, 72, 80, 90, 100]);
-    t1 = r.p([45, 60, 75, 90, 105, 120, 150]); t2 = r.p([30, 45, 60, 75, 90, 120]); rs = r.p([15, 20, 30, 45]);
-    d1 = v1 * t1 / 60; d2 = v2 * t2 / 60; D = d1 + d2; T = t1 + rs + t2;
-  } while (!Number.isInteger(d1) || !Number.isInteger(d2) || !pcIsDec(D * 60, T, 1));
-  const ob = pcObj(r, PCKEND), [A, B, C] = pcTowns(r, 3), avg = D * 60 / T, ans = `${pcN(avg)} km/j`;
-  const work = [`Jumlah jarak = ${d1} + ${d2} = ${D} km`, `Jumlah masa = ${pcJM(t1)} + ${pcJM(rs)} + ${pcJM(t2)} = ${pcJM(T)}${T % 60 ? ` = ${pcJamX(T)} jam` : ''}`, 'Laju purata = jumlah jarak ÷ jumlah masa', `= ${D} ÷ ${pcJamX(T)}`].concat(pcJamX(T).includes('class="fr"') ? [`= ${D} × 60 ÷ ${T}`] : []).concat([`= ${pcN(avg)} km/j`]);
-  return GEN_LQ('lajuPurata', Object.assign({}, ob, { A, B, C, d1, d2, t1, t2, r: rs, D, ans, work }), { fig: pcTrip([A, B, C].map(pcHur), [{ d: `${d1} km`, t: pcJM(t1) }, { d: `${d2} km`, t: pcJM(t2) }], { 1: `rehat ${pcJM(rs)}` }) });
-};
-PC.purataLaju = r => {
-  let v1, v2, t1, t2, d1, d2, D, T;
-  do {
-    v1 = r.p([40, 50, 60, 70, 80, 90, 100, 110]); v2 = r.p([40, 50, 60, 70, 80, 90, 100, 110]);
-    t1 = r.p([30, 45, 60, 90, 120, 150]); t2 = r.p([30, 45, 60, 90, 120]);
-    d1 = v1 * t1 / 60; d2 = v2 * t2 / 60; D = d1 + d2; T = t1 + t2;
-  } while (v1 === v2 || t1 === t2 || !Number.isInteger(d1) || !Number.isInteger(d2) || !pcIsDec(D * 60, T, 2) || D * 60 / T === (v1 + v2) / 2);
-  const ob = pcObj(r, PCKEND), avg = D * 60 / T;
-  const work = [`Jarak pertama = ${v1} × ${pcJamX(t1)} = ${d1} km`, `Jarak kedua = ${v2} × ${pcJamX(t2)} = ${d2} km`, `Jumlah jarak = ${d1} + ${d2} = ${D} km`, `Jumlah masa = ${pcJamX(t1)} + ${pcJamX(t2)} = ${pcJamX(T)} jam`, `Laju purata = ${D} ÷ ${pcJamX(T)} = ${pcN(avg)} km/j`];
-  return GEN_LQ('purataLaju', Object.assign({}, ob, { v1, v2, t1, t2, D, avg, ans: `${pcN(avg)} km/j`, work }));
-};
-PC.grafJM = (r, k) => {
-  const km = r.f() < .6, du = km ? 'km' : 'm', tu = km ? 'jam' : 'minit', vu = km ? 'km/j' : 'm/min';
-  let ys, t1, t2, t3, d1, d3, v1, v3, a3;
-  do {
-    ys = km ? r.p([20, 30, 40, 50]) : r.p([100, 200]);
-    t1 = r.i(1, 3); t2 = t1 + 1; t3 = t2 + r.i(1, 3);
-    d1 = ys * r.i(1, 4); d3 = d1 + ys * r.i(1, 3);
-    v1 = d1 / t1; v3 = (d3 - d1) / (t3 - t2); a3 = d3 / t3;
-  } while (!Number.isInteger(v1) || !Number.isInteger(v3) || !pcIsDec(d3, t3, 2) || v1 === v3 || d3 / ys > 7);
-  const sj = km ? pcObj(r, PCKEND) : pcSubj(r, 'mmin');
-  const ymax = Math.ceil(d3 / ys) * ys + ys;
-  const fig = pcGraph({ xmax: t3 + 1, xstep: 1, ymax, ystep: ys, pts: [[0, 0], [t1, d1], [t2, d1], [t3, d3]], xl: `Masa (${tu})`, yl: `Jarak (${du})`, label: 'Graf jarak-masa' });
-  const kk = k == null ? r.i(0, 3) : k % 4, d = Object.assign({}, sj, { t1, t2, t3, d1, d3, v3, a3, du, tu, vu, rest: t2 - t1 });
-  const W = [
-    { ans: `${v1} ${vu}`, work: [`Dalam ${t1} ${tu} pertama, jarak = ${d1} ${du}.`].concat(pcWLaju(d1, du, t1, tu, v1, vu)) },
-    { work: [`Dari ${tu} ke-${t1} hingga ke-${t2}, jarak kekal ${d1} ${du}.`, `Graf mengufuk bermaksud ${sj.s} pegun (berhenti).`, `Tempoh berhenti = ${t2} − ${t1} = ${t2 - t1} ${tu}`] },
-    { work: [`Jumlah jarak = ${d3} ${du}, jumlah masa = ${t3} ${tu} (termasuk masa berhenti).`, `Laju purata = ${d3} ÷ ${t3}`, `= ${pcN(a3)} ${vu}`] },
-    { work: [`Jarak = ${d3} − ${d1} = ${d3 - d1} ${du}`, `Masa = ${t3} − ${t2} = ${t3 - t2} ${tu}`, `Laju = ${d3 - d1} ÷ ${t3 - t2} = ${v3} ${vu}`] }
-  ][kk];
-  const v = QV.grafJM[kk](d);
-  return { q: v.q, ans: v.ans || W.ans, work: W.work, fig };
-};
-PC.k91 = r => {
-  let jm; do { const dur = r.p([90, 120, 135, 150, 165, 180, 210]), v = r.p([54, 72, 90, 108]), dep = r.i(84, 114) * 5; jm = { dur, v, dep, D: v * dur / 60 }; } while (!Number.isInteger(jm.D) || jm.dep + jm.dur >= 17 * 60);
-  [jm.A, jm.B] = pcTowns(r, 2); jm.kend = r.p(['bas', 'kereta api']);
-  let rt; do { const t1 = r.i(1, 4), t2 = r.i(1, 5), v1 = r.p([40, 50, 60, 70, 80, 90, 100, 120]), D = v1 * t1; rt = { t1, t2, v1, D, v2: D / t2, avg: 2 * D / (t1 + t2) }; } while (rt.t1 === rt.t2 || !Number.isInteger(rt.v2) || rt.v2 < 30 || rt.v2 > 120 || !pcIsDec(2 * rt.D, rt.t1 + rt.t2, 2));
-  [rt.A, rt.B] = pcTowns(r, 2); rt.N = vnama();
-  let tg; do { const V = r.p([50, 60, 70, 80, 90]), T = r.p([120, 150, 180, 210, 240, 300]), t1 = r.p([30, 60, 90, 120]), v1 = r.p([40, 50, 60, 70, 80, 90, 100]); tg = { V, T, t1, D: V * T / 60, d1: v1 * t1 / 60 }; tg.v2 = (tg.D - tg.d1) * 60 / (T - t1); } while (tg.t1 > tg.T - 60 || !Number.isInteger(tg.D) || !Number.isInteger(tg.d1) || tg.d1 >= tg.D || !pcIsDec((tg.D - tg.d1) * 60, tg.T - tg.t1, 2) || tg.v2 > 120 || tg.v2 < 20);
-  let ch; do { const vc = r.p([20, 25, 30]), t = r.i(3, 8), kh = 18 * r.i(2, 4); ch = { vc, t, d: vc * t, kh, vk: kh * 5 / 18 }; } while (ch.vc === ch.vk);
-  return GEN_LQ('k91', { jm, rt, tg, ch });
-};
+const pcF = (a, b) => fr(a, b);
 
-/* ---------- 9.2 ---------- */
-PC.pecutanKira = r => {
-  const ob = pcObj(r, PCGERAK); let a, t, u, v; do { a = r.i(1, 6); t = r.i(2, 10); u = r.f() < .3 ? 0 : r.i(1, 15); v = u + a * t; } while (v > 40);
-  return GEN_LQ('pecutanKira', Object.assign({}, ob, { u, v, t, a, ans: `${a} m/s²`, work: pcWPec(u, v, t) }), { fig: pcGauges(u, v, `${t} s`) });
-};
-PC.nyahpecutan = r => {
-  const ob = pcObj(r, PCKEND); let a, t, u, v; do { a = r.i(1, 6); t = r.i(2, 8); v = r.f() < .35 ? 0 : r.i(1, 10); u = v + a * t; } while (u > 35);
-  return GEN_LQ('nyahpecutan', Object.assign({}, ob, { u, v, t, a, ans: `Nyahpecutan ${a} m/s² (pecutan = −${a} m/s²)`, work: pcWPec(u, v, t).concat(['Nilai negatif menunjukkan nyahpecutan.']) }), { fig: pcGauges(u, v, `${t} s`) });
-};
-const PCJENIS = { pos: ['Pecutan', 'bertambah'], neg: ['Nyahpecutan', 'berkurang'], zero: ['Pecutan sifar', 'tidak berubah'] };
-PC.jenisP = (r, k) => {
-  const kind = k == null ? r.p(['pos', 'neg', 'zero']) : ['pos', 'neg', 'zero'][k % 3], ob = pcObj(r, PCGERAK);
-  const a = kind === 'zero' ? 0 : r.i(1, 4) * (kind === 'pos' ? 1 : -1), u = kind === 'neg' ? r.i(-a * 4 + 1, 20) : kind === 'zero' ? r.i(3, 15) : r.i(0, 10);
-  const vs = [0, 1, 2, 3, 4].map(i => u + a * i), v = vs[4];
-  const J = PCJENIS[kind], ans = kind === 'pos' ? `Pecutan, ${a} m/s²` : kind === 'neg' ? `Nyahpecutan, pecutan = −${-a} m/s²` : 'Pecutan sifar (laju seragam), 0 m/s²';
-  const desc = kind === 'zero' ? `kekal ${u} m/s selama 4 s` : `${J[1]} daripada ${u} m/s kepada ${v} m/s dalam 4 s`;
-  const claim = kind === 'pos' ? 'Nyahpecutan' : kind === 'neg' ? 'Pecutan' : 'Nyahpecutan';
-  const work = [`Laju ${J[1]}${kind === 'zero' ? '' : ` ${Math.abs(a)} m/s setiap saat`}.`, `Pecutan = (${v} − ${u}) ÷ 4 = ${pcN(a)} m/s²`, kind === 'pos' ? 'Pecutan positif: laju bertambah.' : kind === 'neg' ? 'Pecutan negatif ialah nyahpecutan: laju berkurang.' : 'Pecutan sifar: objek bergerak dengan laju seragam.'];
-  const vv = vq('jenisP', Object.assign({}, ob, { desc, claim, ans, work }));
-  return { q: vv.q, ans: vv.ans, work: vv.work, fig: pcTable([['Masa (s)', 0, 1, 2, 3, 4], ['Laju (m/s)'].concat(vs)], 'am') };
-};
-PC.unitKmjs = r => {
-  const ob = pcObj(r, PCKEND), a = r.i(2, 15), t = r.i(2, 10), u = r.f() < .4 ? 0 : 10 * r.i(1, 4), v = u + a * t;
-  if (v > 160) return PC.unitKmjs(r);
-  return GEN_LQ('unitKmjs', Object.assign({}, ob, { u, v, t, ans: `${a} km/j per s`, work: pcWPec(u, v, t, 'km/j', 's', 'km/j per s') }), { fig: pcGauges(u, v, `${t} s`, 'km/j') });
-};
-const PCBS = [
-  ['Pecutan ialah kadar perubahan laju terhadap masa.', true, 'Pecutan = perubahan laju ÷ masa.'],
-  ['Unit bagi pecutan ialah m/s.', false, 'm/s ialah unit laju. Unit pecutan ialah m/s² atau km/j².'],
-  ['Objek yang bergerak dengan laju seragam mempunyai pecutan sifar.', true, 'Laju tidak berubah, maka perubahan laju = 0 dan pecutan = 0.'],
-  ['Nyahpecutan berlaku apabila laju sesuatu objek bertambah.', false, 'Nyahpecutan berlaku apabila laju berkurang.'],
-  ['Pecutan yang bernilai negatif menunjukkan nyahpecutan.', true, 'Jika laju akhir kurang daripada laju awal, pecutan bernilai negatif, iaitu nyahpecutan.'],
-  ['Pecutan = (laju awal − laju akhir) ÷ masa.', false, 'Rumus yang betul: pecutan = (laju akhir − laju awal) ÷ masa.'],
-  ['Pecutan 3 m/s² bermaksud laju objek bertambah 3 m/s dalam setiap saat.', true, 'm/s² = perubahan laju (m/s) bagi setiap saat.'],
-  ['Jika laju sebuah kereta berkurang 2 m/s setiap saat, pecutannya ialah 2 m/s².', false, 'Laju berkurang, maka pecutan = −2 m/s² (nyahpecutan 2 m/s²).'],
-  ['Sebuah kereta yang pegun mempunyai laju 0 m/s dan pecutan 0 m/s².', true, 'Pegun bermaksud tidak bergerak; laju tidak berubah, maka pecutan juga sifar.']
+/* =================== 9.1 · mudah =================== */
+const PCLJ = [
+  r => { const [d, t] = r.p([[450, 6], [600, 8], [840, 12], [350, 5], [720, 9]]), N = r.p(PCNM); return [`${N} berjalan dari rumahnya ke perpustakaan yang jaraknya ${d} m dalam masa ${t} minit.<br>Hitung lajunya, dalam m/min.`, d, 'm', t, 'min', 'm/min']; },
+  r => { const [d, t] = r.p([[240, 3], [180, 2], [330, 4], [255, 3], [420, 5]]); return [`Sebuah kereta api bergerak sejauh ${d} km dalam masa ${t} jam.<br>Hitung laju, dalam km/j, kereta api itu.`, d, 'km', t, 'j', 'km/j']; },
+  r => { const [d, t] = r.p([[100, 12.5], [100, 16], [200, 25], [200, 32], [400, 62.5], [400, 80]]), N = r.p(PCNM); return [`${N} menamatkan larian acara ${d} meter dalam masa ${t} saat.<br>Hitung laju, dalam m/s, lariannya.`, d, 'm', t, 's', 'm/s']; },
+  r => { const [d, t] = r.p([[45, 3], [36, 4], [60, 8], [54, 5]]); return [`Seekor siput bergerak sejauh ${d} cm dalam masa ${t} minit.<br>Hitung laju, dalam cm/min, siput itu.`, d, 'cm', t, 'min', 'cm/min']; },
+  r => { const [d, t] = r.p([[90, 6], [120, 8], [156, 12], [175, 14]]); return [`Seekor kuda berlari sejauh ${d} m dalam masa ${t} saat.<br>Hitung laju, dalam m/s, kuda itu.`, d, 'm', t, 's', 'm/s']; }
 ];
-PC.bs = (r, k) => { const [st, ok, why] = k == null ? r.p(PCBS) : PCBS[k % PCBS.length]; return GEN_LQ('bs', { st, ok, work: [why] }); };
-PC.lajuAkhir = (r, k) => {
-  const dec = k == null ? r.f() < .5 : k % 2 === 1, ob = pcObj(r, PCGERAK);
-  let u, a, t, v; do { a = r.i(1, 5); t = r.i(2, 8); u = r.i(dec ? 10 : 1, 30); v = dec ? u - a * t : u + a * t; } while (v < 0 || v > 40 || (dec && v === 0 && r.f() < .5));
-  const sa = dec ? -a : a;
-  return GEN_LQ('lajuAkhir', Object.assign({}, ob, { u, a, t, dec, sa, ans: `${v} m/s`, work: ['Pecutan = (laju akhir − laju awal) ÷ masa', `${pcN(sa)} = (v − ${u}) ÷ ${t}`, `v − ${u} = ${pcN(sa)} × ${t} = ${pcN(sa * t)}`, `v = ${u} ${dec ? '−' : '+'} ${a * t} = ${v} m/s`] }), { fig: pcGauges(u, v, `${t} s`).replace(`>${v} m/s<`, '>? m/s<') });
+PC.laju = (r, i) => { const [q, d, a, t, b, u] = pcAt(r, i, PCLJ)(r); return pcQ(q, `${pcN(d / t)} ${u}`, [`Laju = ${pcF('Jarak', 'Masa')}`, `= ${pcF(`${d} ${a}`, `${t} ${b}`)}`, `= ${pcN(d / t)} ${u}`]); };
+const PCJR = [
+  r => { const [v, m, t] = r.p([[80, 150, `2${fr(1, 2)}`], [60, 45, fr(3, 4)], [90, 80, `1${fr(1, 3)}`], [84, 105, `1${fr(3, 4)}`], [70, 90, `1${fr(1, 2)}`]]); return [`Sebuah bas bergerak dengan laju ${v} km/j selama ${t} jam.<br>Hitung jarak, dalam km, yang dilalui oleh bas itu.`, v, 'km/j', t, 'j', v * m / 60, 'km']; },
+  r => { const [v, t] = r.p([[340, 5], [340, 8], [340, 2.5], [340, 6]]); return [`Laju bunyi di udara ialah ${v} m/s. Hakim mendengar bunyi guruh ${t} saat selepas melihat kilat.<br>Hitung jarak, dalam m, dari Hakim ke tempat kilat itu berlaku.`, v, 'm/s', t, 's', v * t, 'm']; },
+  r => { const [v, t] = r.p([[4, 6.5], [3, 5.5], [2.5, 8], [4.5, 4]]); return [`Seekor kura-kura merangkak dengan laju ${v} m/min.<br>Hitung jarak, dalam m, yang dilalui oleh kura-kura itu dalam masa ${t} minit.`, v, 'm/min', t, 'min', v * t, 'm']; },
+  r => { const [v, m] = r.p([[840, 160], [780, 100], [900, 140], [720, 50]]); return [`Sebuah kapal terbang bergerak dengan laju ${v} km/j selama ${pcJM(m)}.<br>Hitung jarak, dalam km, yang dilalui oleh kapal terbang itu.`, v, 'km/j', m > 60 ? `${Math.floor(m / 60)}${pcFr(m % 60, 60)}` : pcFr(m, 60), 'j', v * m / 60, 'km']; }
+];
+PC.jarak = (r, i) => { const [q, v, u, t, b, d, a] = pcAt(r, i, PCJR)(r); return pcQ(q, `${pcN(d)} ${a}`, ['Jarak = Laju × Masa', `= ${v} ${u} × ${t} ${b}`, `= ${pcN(d)} ${a}`]); };
+const PCMS = [
+  r => { const [d, v] = r.p([[210, 84], [150, 60], [99, 90], [200, 80], [280, 105], [165, 60]]); const m = d / v * 60; return [`Sebuah lori bergerak sejauh ${d} km dengan laju ${v} km/j.<br>Hitung masa, dalam jam dan minit, yang diambil oleh lori itu.`, d, 'km', v, 'km/j', pcJM(m), `${pcJam(m)} jam`]; },
+  r => { const [d, v] = r.p([[600, 75], [900, 60], [560, 80], [1050, 70]]), N = r.p(PCNM); return [`Jarak dari rumah ${N} ke surau ialah ${pcN(d)} m. ${N} berjalan ke surau dengan laju ${v} m/min.<br>Hitung masa, dalam minit, yang diambil oleh ${N}.`, d, 'm', v, 'm/min', `${d / v} minit`, '']; },
+  r => { const [d, v] = r.p([[360, 15], [270, 12], [180, 7.5], [245, 14]]); return [`Seekor burung terbang sejauh ${d} m dengan laju ${v} m/s.<br>Hitung masa, dalam saat, yang diambil oleh burung itu.`, d, 'm', v, 'm/s', `${d / v} saat`, '']; }
+];
+PC.masa = (r, i) => { const [q, d, a, v, u, t, j] = pcAt(r, i, PCMS)(r); return pcQ(q, t, [`Masa = ${pcF('Jarak', 'Laju')}`, `= ${pcF(`${pcN(d)} ${a}`, `${v} ${u}`)}`, j && j !== t ? `= ${j}` : '', `= ${t}`]); };
+PC.padan = r => {
+  const a = r.p([[150, 'km', 120, 'km/j', '1 jam 15 minit'], [90, 'km', 40, 'km/j', '2 jam 15 minit'], [63, 'km', 84, 'km/j', '45 minit'], [240, 'km', 90, 'km/j', '2 jam 40 minit']]), b = r.p([[500, 'm', 25, 'm/s', '20 saat'], [900, 'm', 60, 'm/s', '15 saat'], [600, 'm', 50, 'm/s', '12 saat'], [840, 'm', 35, 'm/s', '24 saat']]), c = r.p([[960, 'm', 80, 'm/min', '12 minit'], [35, 'km', 100, 'km/j', '21 minit'], [1350, 'm', 75, 'm/min', '18 minit'], [54, 'km', 90, 'km/j', '36 minit']]);
+  const R = pcSh(r, [a, b, c]), M = pcSh(r, R.map(x => x[4])); if (M.every((m, i) => m === R[i][4])) M.reverse();
+  return pcQ(`Padankan masa yang betul bagi jarak dan laju yang diberikan.<br>Masa: ${M.join(', ')}`, R.map((x, i) => `(${'abc'[i]}) ${x[4]}`).join('<br>'), [`Masa = ${pcF('Jarak', 'Laju')}`, ...R.map((x, i) => `(${'abc'[i]}) ${pcF(`${pcN(x[0])} ${x[1]}`, `${x[2]} ${x[3]}`)} = ${x[4]}`)], pcTbl(['', 'Jarak', 'Laju'], R.map((x, i) => [`(${'abc'[i]})`, `${pcN(x[0])} ${x[1]}`, `${x[2]} ${x[3]}`])));
 };
-PC.masaP = (r, k) => {
-  const dec = k == null ? r.f() < .5 : k % 2 === 1, ob = pcObj(r, dec ? PCKEND : PCGERAK);
-  let u, a, t, v; do { a = r.i(1, 6); t = r.i(2, 10); if (dec) { v = r.f() < .5 ? 0 : r.i(1, 8); u = v + a * t; } else { u = r.i(1, 12); v = u + a * t; } } while (u > 40 || v > 40);
-  const sa = dec ? -a : a;
-  const ph = dec ? (v === 0 ? `membrek daripada ${u} m/s hingga berhenti dengan nyahpecutan seragam ${a} m/s²` : `menjadi perlahan daripada ${u} m/s kepada ${v} m/s dengan nyahpecutan seragam ${a} m/s²`) : `memecut daripada ${u} m/s kepada ${v} m/s dengan pecutan seragam ${a} m/s²`;
-  return GEN_LQ('masaP', Object.assign({}, ob, { u, v, a, sa, ph, ans: `${t} s`, work: ['Pecutan = (laju akhir − laju awal) ÷ masa', 'Masa = (laju akhir − laju awal) ÷ pecutan', `= (${v} − ${u}) ÷ ${pcP(sa)}`, `= ${pcN(v - u)} ÷ ${pcP(sa)}`, `= ${t} s`] }), { fig: pcGauges(u, v, '? s') });
-};
-PC.tukarMs2 = r => {
-  let a, t; do { a = r.i(1, 5); t = r.i(2, 12); } while ((a * t) % 5 || a * t > 30);
-  const dms = a * t, dv = dms * 18 / 5, u = 18 * r.i(0, 4), v = u + dv, ob = pcObj(r, PCKEND);
-  return GEN_LQ('tukarMs2', Object.assign({}, ob, { u, v, t, dv, ans: `${a} m/s²`, work: [`Perubahan laju = ${v} − ${u} = ${dv} km/j`, `${dv} km/j = ${dv} × 1000 m ÷ 3600 s = ${dms} m/s`, `Pecutan = ${dms} m/s ÷ ${t} s = ${a} m/s²`] }));
-};
-PC.tukarKmj2 = r => {
-  const tm = r.p([1, 2, 3, 4, 5, 6, 10, 12, 15]), dvv = 10 * r.i(1, 6), dec = r.f() < .3, ob = pcObj(r, PCKEND);
-  const u = dec ? dvv + 10 * r.i(1, 5) : 10 * r.i(0, 5), v = dec ? u - dvv : u + dvv, acc = (v - u) * 60 / tm;
-  return GEN_LQ('tukarKmj2', Object.assign({}, ob, { u, v, tm, ans: dec ? `${pcN(acc)} km/j² (nyahpecutan ${pcN(-acc)} km/j²)` : `${pcN(acc)} km/j²`, work: [`Perubahan laju = ${v} − ${u} = ${pcN(v - u)} km/j`, `${tm} minit = ${fr(tm, 60)} jam = ${pcFr(tm, 60)} jam`, `Pecutan = ${pcN(v - u)} ÷ ${pcFr(tm, 60)}`, `= ${pcN(v - u)} × 60 ÷ ${tm}`, `= ${pcN(acc)} km/j²`] }));
-};
-PC.grafLM = (r, k) => {
-  let ys, u0, V, t1, t2, t3, xs;
-  do {
-    xs = r.p([1, 2, 5]); ys = r.p([2, 4, 5, 10]);
-    V = ys * r.i(2, 5); u0 = r.f() < .5 ? 0 : ys * r.i(1, 2);
-    t1 = xs * r.i(1, 3); t2 = t1 + xs * r.i(1, 3); t3 = t2 + xs * r.i(1, 3);
-  } while (V > 30 || u0 >= V || (V - u0) % t1 || V % (t3 - t2) || t3 / xs > 8);
-  const ob = pcObj(r, PCGERAK), a1 = (V - u0) / t1, a3 = V / (t3 - t2);
-  const fig = pcGraph({ xmax: t3 + xs, xstep: xs, ymax: V + ys, ystep: ys, pts: [[0, u0], [t1, V], [t2, V], [t3, 0]], xl: 'Masa (s)', yl: 'Laju (m/s)', c: 'am', label: 'Graf laju-masa' });
-  const kk = k == null ? r.i(0, 3) : k % 4, d = Object.assign({}, ob, { t1, t2, t3, V, a3 });
-  const W = [
-    { ans: `${a1} m/s²`, work: pcWPec(u0, V, t1) },
-    { work: pcWPec(V, 0, t3 - t2).concat([`Pecutan negatif, maka nyahpecutan = ${a3} m/s².`]) },
-    { work: [`Graf mengufuk dari saat ke-${t1} hingga ke-${t2}: laju kekal ${V} m/s.`, `Tempoh = ${t2} − ${t1} = ${t2 - t1} s`, 'Laju tidak berubah, maka pecutan = 0 m/s².'] },
-    { work: [`Graf laju-masa yang mengufuk bermaksud laju tidak berubah (${V} m/s), bukan pegun.`, 'Objek pegun hanya jika laju = 0 m/s (graf pada paksi masa).'] }
-  ][kk];
-  const v = QV.grafLM[kk](d);
-  return { q: v.q, ans: v.ans || W.ans, work: W.work, fig };
-};
-PC.k92 = r => {
-  let st; do { const V = r.i(2, 6) * 5, t1 = r.i(2, 10), t2 = r.i(5, 20), t3 = r.i(2, 8); st = { V, t1, t2, t3 }; } while (st.V % st.t1 || st.V % st.t3);
-  let km; do { const t = r.i(4, 12), a = r.i(1, 3), u = 18 * r.i(1, 4); km = { t, u, dms: a * t, v: u + a * t * 3.6 }; } while (km.dms % 5);
-  km.v = Math.round(km.v);
-  let br; do { const a = r.i(2, 6), ts = r.i(3, 9); br = { a, u: a * ts, t1: r.i(1, ts - 1) }; } while (br.u > 40);
-  let cp; do { const v1 = 10 * r.i(6, 12), t1 = r.i(4, 12), v2 = 10 * r.i(6, 12), t2 = r.i(4, 12); cp = { v1, t1, v2, t2, a1: v1 / t1, a2: v2 / t2 }; } while (cp.a1 === cp.a2 || !pcIsDec(cp.v1, cp.t1, 2) || !pcIsDec(cp.v2, cp.t2, 2));
-  const v = vq('k92', { st, km, br, cp });
-  const fig = v.q.startsWith('Graf') ? pcGraph({ xmax: st.t1 + st.t2 + st.t3 + 2, xstep: st.t1 + st.t2 + st.t3 > 16 ? 2 : 1, ymax: st.V + 5, ystep: 5, pts: [[0, 0], [st.t1, st.V], [st.t1 + st.t2, st.V], [st.t1 + st.t2 + st.t3, 0]], xl: 'Masa (s)', yl: 'Laju (m/s)', c: 'am', label: 'Graf laju-masa' }) : '';
-  return Object.assign({ q: v.q, ans: v.ans, work: v.work }, fig ? { fig } : {});
-};
+const PCTK = [
+  r => { const v = r.p([36, 54, 72, 90, 108, 126]); return [v, 'km/j', 'm/s', v / 3.6, pcF(`${v} × 1 000 m`, '3 600 s')]; },
+  r => { const v = r.p([5, 12, 8.5, 20, 0.6, 24.5, 15]); return [v, 'm/s', 'km/j', v * 3.6, pcF(`${v} ÷ 1 000 km`, '1 ÷ 3 600 j')]; },
+  r => { const v = r.p([30, 45, 72, 48, 96]); return [v, 'km/j', 'm/min', v * 1000 / 60, pcF(`${v} × 1 000 m`, '60 min')]; },
+  r => { const v = r.p([60, 84, 105, 120, 75]); return [v, 'km/j', 'km/min', v / 60, pcF(`${v} km`, '60 min')]; },
+  r => { const v = r.p([50, 120, 85, 250]); return [v, 'm/min', 'km/j', v * 0.06, pcF(`${v} ÷ 1 000 km`, '1 ÷ 60 j')]; },
+  r => { const v = r.p([25, 60, 45, 80]); return [v, 'cm/s', 'm/min', v * 0.6, pcF(`${v} ÷ 100 m`, '1 ÷ 60 min')]; },
+  r => { const v = r.p([50, 25, 150, 200]); return [v, 'm/s', 'km/min', v * 0.06, pcF(`${v} ÷ 1 000 km`, '1 ÷ 60 min')]; }
+];
+PC.tukar = (r, i) => { const [v, a, b, x, w] = pcAt(r, i, PCTK)(r); return pcQ(`Tukarkan ${v} ${a} kepada ${b}.`, `${pcN(x)} ${b}`, [`${v} ${a} = ${w}`, `= ${pcN(x)} ${b}`]); };
+const PCMK = [['Sebuah lori bergerak dengan laju seragam 60 km/j', 'Lori itu bergerak sejauh 60 km dalam setiap jam.'], ['Seorang pelari berlari dengan laju seragam 7 m/s', 'Pelari itu berlari sejauh 7 m dalam setiap saat.'], ['Seorang murid berjalan dengan laju seragam 80 m/min', 'Murid itu berjalan sejauh 80 m dalam setiap minit.'], ['Seekor semut bergerak dengan laju seragam 3 cm/s', 'Semut itu bergerak sejauh 3 cm dalam setiap saat.'], ['Sebuah kapal terbang bergerak dengan laju seragam 14 km/min', 'Kapal terbang itu bergerak sejauh 14 km dalam setiap minit.']];
+PC.maksud = (r, i) => { const [a, b] = pcAt(r, i, PCMK), v = a.match(/[\d]+ [\w/]+$/)[0]; return pcQ(`${a}.<br>Apakah maksud laju ${v} itu?`, b, ['Laju ialah kadar yang melibatkan jarak dan masa.', b]); };
+const PCSR = ['jarum saat pada jam', 'eskalator yang sedang beroperasi', 'bilah kipas pada kelajuan nombor 3', 'tali sawat di kaunter bayaran', 'kabin roda Ferris yang berputar tetap'], PCTS = ['ombak di pantai', 'angin', 'bas mini yang mengambil penumpang', 'pemain bola sepak semasa perlawanan', 'kereta di jalan yang sesak', 'bola yang bergolek di atas rumput'];
+PC.kategori = r => { const n = r.i(2, 3), a = pcSh(r, PCSR).slice(0, n), b = pcSh(r, PCTS).slice(0, 5 - n), L = pcSh(r, a.concat(b)), D = x => x.length > 1 ? x.slice(0, -1).join(', ') + ' dan ' + x[x.length - 1] : x[0]; return pcQ(`Kelaskan pergerakan objek yang berikut kepada laju seragam dan laju tak seragam.<br><span class="qj">${L.map(x => `• ${vcap(x)}`).join('<br>')}</span>`, `Laju seragam: ${D(a)}<br>Laju tak seragam: ${D(b)}`, ['Laju seragam mempunyai perubahan jarak yang sama dalam selang masa yang sama.', 'Laju tak seragam mempunyai perubahan jarak yang tidak sama dalam selang masa yang sama.']); };
+const PCJD = [[[0, 12, 24, 36, 48], 'sebuah basikal', 's', 'm'], [[0, 3, 8, 15, 30], 'sebuah troli', 's', 'm'], [[0, 70, 140, 210, 280], 'sebuah bas ekspres', 'jam', 'km'], [[0, 90, 150, 240, 300], 'sebuah van', 'jam', 'km'], [[0, 15, 30, 45, 60], 'sebuah kereta mainan', 's', 'cm'], [[0, 20, 30, 45, 50], 'seekor semut', 's', 'cm']];
+PC.jadual = (r, i) => { const [y, n, u, a] = pcAt(r, i, PCJD), d = y.slice(1).map((v, k) => v - y[k]), ok = d.every(x => x === d[0]), nm = n.replace(/^se\w+ /, ''); return pcQ(`Jadual menunjukkan jarak yang dilalui oleh ${n} dalam masa 4 ${u === 's' ? 'saat' : 'jam'}.<br>Adakah ${nm} itu bergerak dengan laju seragam? Berikan sebab untuk jawapan anda.`, ok ? `Ya. Jarak bertambah sebanyak ${d[0]} ${a} dalam setiap ${u === 's' ? 'saat' : 'jam'}.` : `Tidak. Perubahan jarak dalam setiap ${u === 's' ? 'saat' : 'jam'} adalah tidak sama.`, [`Perubahan jarak: ${d.map(x => `${x} ${a}`).join(', ')}`, ok ? 'Perubahan jarak adalah sama. Maka, lajunya seragam.' : 'Perubahan jarak adalah tidak sama. Maka, lajunya tak seragam.'], pcTbl([`Masa (${u === 's' ? 's' : 'jam'})`, 0, 1, 2, 3, 4], [[`Jarak (${a})`, ...y]])); };
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 9.1 · sederhana =================== */
+const PCSG = [
+  r => { const [a, t, b, s, N] = r.p([[180, 2, 280, 4, 'Encik Farid'], [160, 2, 240, 3, 'Encik Mahesh'], [225, 3, 150, 2, 'Encik Lim'], [170, 2, 260, 4, 'Encik Hassan'], [270, 3, 180, 2, 'Encik Ravi']]), ok = a / t === b / s; return pcQ(`${N} memandu sebuah treler sejauh ${a} km dalam masa ${t} jam yang pertama dan ${b} km dalam masa ${s} jam yang berikutnya.<br>Adakah treler itu bergerak dengan laju seragam? Jelaskan jawapan anda.`, `${ok ? 'Ya' : 'Tidak'}. Laju pada ${t} jam yang pertama ialah ${pcN(a / t)} km/j dan laju pada ${s} jam yang berikutnya ${ok ? 'juga' : ''} ialah ${pcN(b / s)} km/j.`.replace('  ', ' '), [`Laju pada ${t} jam yang pertama = ${pcF(`${a} km`, `${t} j`)} = ${pcN(a / t)} km/j`, `Laju pada ${s} jam yang berikutnya = ${pcF(`${b} km`, `${s} j`)} = ${pcN(b / s)} km/j`, `Maka, laju treler itu adalah ${ok ? '' : 'tak '}seragam.`]); },
+  r => { const [D, T] = r.p([[[40, 60, 70], [2, 3, 3.5]], [[36, 54, 60], [3, 4.5, 4]], [[50, 75, 100], [2.5, 3.75, 5]], [[48, 60, 90], [4, 5, 6]]]), v = D.map((d, i) => d / T[i]), ok = v.every(x => x === v[0]); return pcQ('Gambar rajah menunjukkan pergerakan sebuah dron dari titik <i>P</i> ke titik <i>S</i> melalui titik <i>Q</i> dan titik <i>R</i>.<br>Adakah dron itu bergerak dengan laju seragam? Jelaskan jawapan anda.', ok ? `Ya. Laju dron itu ialah ${v[0]} m/s pada setiap bahagian.` : `Tidak. Laju dron itu ialah ${v[0]} m/s, ${v[1]} m/s dan ${v[2]} m/s.`, D.map((d, i) => `Laju dari <i>${'PQR'[i]}</i> ke <i>${'QRS'[i]}</i> = ${pcF(`${d} m`, `${T[i]} s`)} = ${v[i]} m/s`).concat([`Maka, laju dron itu adalah ${ok ? '' : 'tak '}seragam.`]), pcTrip(['P', 'Q', 'R', 'S'].map(pcI), D.map((d, i) => ({ d: `${d} m`, t: `${T[i]} s` })))); }
+];
+PC.seragam = (r, i) => pcAt(r, i, PCSG)(r);
+const PCPR = [
+  r => { const [a, b, s, t, N, c, d] = r.p([[14, 21, 510, 690, 'Zul', 'warung', 'pekan'], [9, 18, 480, 615, 'Mei Xin', 'rumah datuknya', 'pantai'], [10, 25, 465, 675, 'Arvind', 'kedai basikal', 'taman rekreasi'], [16, 20, 540, 700, 'Nurin', 'gerai minuman', 'stadium']]), D = a + b, T = t - s; return pcQ(pcJ(`${N} mula berbasikal dari rumahnya pada pukul ${pcClock(s)}. Selepas melalui jarak ${a} km, dia berehat di ${c}. Kemudian, dia menyambung perjalanan sejauh ${b} km dan sampai di ${d} pada pukul ${pcClock(t)}.<br>Hitung laju purata, dalam km/j, bagi keseluruhan perjalanan itu.${pcTP(D * 60 / T)}`), `${pcN(D * 60 / T)} km/j`, [`Jumlah jarak = ${a} km + ${b} km = ${D} km`, `Jumlah masa = ${pcJMj(T)}`, `Laju purata = ${pcF('Jumlah jarak', 'Jumlah masa')}`, `= ${pcF(`${D} km`, `${pcJam(T)} j`)}`, `= ${pcN(D * 60 / T)} km/j`]); },
+  r => { const [D, s, t, A, B] = r.p([[330, 495, 825, 'Kuala Lumpur', 'Johor Bahru'], [270, 555, 780, 'Kuantan', 'Melaka'], [300, 505, 805, 'Shah Alam', 'Butterworth'], [198, 830, 1010, 'Johor Bahru', 'Muar']]), T = t - s; return pcQ(pcJ(`Sebuah bas bertolak dari ${A} pada jam ${pc24(s)} dan tiba di ${B} pada jam ${pc24(t)}. Jumlah jarak yang dilalui ialah ${D} km.<br>Hitung laju purata, dalam km/j, bas itu.${pcTP(D * 60 / T)}`), `${pcN(D * 60 / T)} km/j`, [`Jumlah masa = ${pc24(t)} − ${pc24(s)} = ${pcJMj(T)}`, `Laju purata = ${pcF(`${D} km`, `${pcJam(T)} j`)}`, `= ${pcN(D * 60 / T)} km/j`]); },
+  r => { const [a, b, c, T, N] = r.p([[10, 1500, 38.5, 120, 'Sofea'], [5, 750, 20, 90, 'Prakash'], [12, 1000, 32, 135, 'Li Wei'], [8, 1200, 26, 96, 'Haziq']]), D = a + b / 1000 + c; return pcQ(pcJ(`Dalam satu pertandingan triatlon, ${N} berlari sejauh ${a} km, berenang sejauh ${pcN(b)} m dan berbasikal sejauh ${c} km. Dia menamatkan pertandingan itu dalam masa ${pcJM(T)}.<br>Hitung laju purata, dalam km/j, bagi keseluruhan pertandingan itu.${pcTP(D * 60 / T)}`), `${pcN(D * 60 / T)} km/j`, [`${pcN(b)} m = ${b / 1000} km`, `Jumlah jarak = ${a} + ${b / 1000} + ${c} = ${pcN(D)} km`, `Jumlah masa = ${pcJMj(T)}`, `Laju purata = ${pcF(`${pcN(D)} km`, `${pcJam(T)} j`)} = ${pcN(D * 60 / T)} km/j`]); }
+];
+PC.purata = (r, i) => pcAt(r, i, PCPR)(r);
+const PCPK = [
+  r => { const [D, v, s, A, B] = r.p([[264, 80, 510, 'Ipoh', 'Seremban'], [225, 90, 555, 'Kuantan', 'Kuala Terengganu'], [195, 78, 845, 'Segamat', 'Kajang'], [280, 84, 490, 'Kuala Lumpur', 'Taiping']]), m = D / v * 60; return pcQ(pcJ(`Jarak dari ${A} ke ${B} ialah ${D} km. Sebuah bas bertolak dari ${A} pada jam ${pc24(s)}. Laju purata bas itu ialah ${v} km/j.<br>Pada pukul berapakah, dalam sistem 24 jam, bas itu tiba di ${B}?`), `Jam ${pc24(s + m)}`, [`Masa = ${pcF(`${D} km`, `${v} km/j`)} = ${pcJam(m)} j = ${pcJM(m)}`, `Jam ${pc24(s)} + ${pcJM(m)} = jam ${pc24(s + m)}`]); },
+  r => { const [a, b, v, s, N, c] = r.p([[3.5, 5.5, 15, 390, 'Li Ting', 'klinik'], [3, 4, 12, 395, 'Danish', 'kedai runcit'], [2.5, 3.5, 15, 400, 'Kavitha', 'taman permainan'], [6, 3, 18, 405, 'Amirul', 'balai raya']]), m = (a + b) / v * 60; return pcQ(pcJ(`Setiap pagi, ${N} berbasikal dari rumahnya ke sekolah melalui sebuah ${c}. Jarak dari rumahnya ke ${c} ialah ${a} km dan jarak dari situ ke sekolah ialah ${b} km. Laju purata basikalnya ialah ${v} km/j.`, `Hitung masa, dalam minit, bagi keseluruhan perjalanan ${N} ke sekolah.`, `Jika ${N} bertolak dari rumah pada pukul ${pcClock(s)}, pada pukul berapakah dia sampai di sekolah?`), pcA(`${m} minit`, `Pukul ${pcClock(s + m)}`), [`Jumlah jarak = ${a} + ${b} = ${a + b} km`, `Masa = ${pcF(`${a + b} km`, `${v} km/j`)} = ${pcJam(m)} j = ${m} minit`, `${m} minit selepas pukul ${pcClock(s)} ialah pukul ${pcClock(s + m)}.`]); }
+];
+PC.pukul = (r, i) => pcAt(r, i, PCPK)(r);
+PC.grafJM = (r, i) => {
+  const [p, a, b, c, d, n, k] = pcAt(r, i, [[96, 1.5, 2.5, 216, 4.5, 'bas sekolah', 'berhenti di kawasan rehat'], [150, 2, 2.5, 240, 4, 'kereta Puan Salmah', 'berhenti untuk mengisi minyak'], [60, 1, 2, 180, 3.5, 'van penghantar barang', 'berhenti untuk menghantar barang'], [120, 1.5, 2, 300, 4, 'bas pelancong', 'berhenti untuk makan'], [45, 1, 1.5, 90, 2, 'motosikal Encik Muthu', 'berhenti di sebuah bengkel']]);
+  const v1 = p / a, v2 = (c - p) / (d - b), P = c / d;
+  return pcQ(pcJ(`Graf jarak-masa menunjukkan perjalanan sebuah ${n}. Dalam perjalanan itu, ${n.split(' ')[0]} tersebut ${k}.`.replace('sebuah kereta Puan', 'kereta Puan').replace('sebuah motosikal Encik', 'motosikal Encik'), 'Berapa lamakah kenderaan itu berhenti?', `Hitung laju, dalam km/j, kenderaan itu sebelum berhenti.`, `Hitung laju purata, dalam km/j, bagi keseluruhan perjalanan.${pcTP(P)}`), pcA(pcJM((b - a) * 60), `${pcN(v1)} km/j`, `${pcN(P)} km/j`), [`(a) Garisan graf mengufuk dari ${a} jam hingga ${b} jam. Masa berhenti = ${b} − ${a} = ${pcN(b - a)} jam`, `(b) Laju = ${pcF(`${p} km`, `${a} j`)} = ${pcN(v1)} km/j`, `(c) Laju purata = ${pcF(`${c} km`, `${d} j`)} = ${pcN(P)} km/j`], pcGraf(Object.assign({ xm: d * 1.08, ym: c * 1.08, xt: [a, b, d], yt: [p, c], pandu: [[a, p], [b, p], [d, c]], S: [{ p: [[0, 0], [a, p], [b, p], [d, c]] }] }, PCJMg())));
+};
+const PCGR = [[[0, 10, 20, 30, 40], [0, 4, 6, 16, 36]], [[0, 5, 10, 15, 20], [0, 8, 10, 13, 20]], [[0, 8, 16, 24, 32], [0, 12, 16, 28, 32]], [[0, 6, 12, 18, 24], [0, 4, 12, 14, 24]]];
+PC.lukisGraf = r => { const [a, b] = r.p(PCGR), M = Math.max(...a, ...b), st = M > 24 ? 4 : 2, ym = Math.ceil(M / st / 2) * 2 * st, g = { xm: 4.5, ym, xt: [1, 2, 3, 4], yt: Array.from({ length: ym / (2 * st) }, (_, i) => (i + 1) * 2 * st), grid: [.5, st], xl: 'Masa (s)', yl: 'Jarak (m)', label: 'Graf jarak-masa' }, S = [{ p: a.map((y, x) => [x, y]), c: 'tr', titik: 1 }, { p: b.map((y, x) => [x, y]), c: 'rd', titik: 1 }]; return pcQ(pcJ(`Jadual menunjukkan jarak yang dilalui oleh robot <i>P</i> dan robot <i>Q</i> dalam masa 4 saat.${pcTbl(['Masa (s)', 0, 1, 2, 3, 4], [['Jarak robot <i>P</i> (m)', ...a], ['Jarak robot <i>Q</i> (m)', ...b]])}`, 'Lukis graf jarak-masa bagi kedua-dua robot itu pada grid yang diberikan.', 'Robot yang manakah bergerak dengan laju seragam? Berikan sebab untuk jawapan anda.'), pcA('Rujuk rajah.', `Robot <i>P</i>, kerana jaraknya bertambah sebanyak ${a[1]} m dalam setiap saat.`), ['Tandakan setiap titik dan sambungkan titik-titik itu dengan garis lurus.', `Graf robot <i>P</i> ialah satu garis lurus. Lajunya ialah ${a[1]} m/s.`, 'Graf robot <i>Q</i> bukan satu garis lurus. Lajunya tak seragam.'], pcGraf(g), pcGraf(Object.assign({}, g, { S, L: [[4, a[4], pcI('P'), 12, -4, 'tr'], [4, b[4], pcI('Q'), 12, a[4] === b[4] || Math.abs(a[4] - b[4]) < 6 ? 14 : 8, 'rd']] })), { kind: 'lukis' }); };
+const PCBD = [
+  r => { const [d, t, v] = r.p([[90, 6, 45], [150, 12, 54], [200, 16, 36], [84, 7, 50.4]]), a = d / t, b = v / 3.6; return pcQ(pcJ(`Seekor kijang berlari sejauh ${d} m dalam masa ${t} saat. Seekor kuda pula berlari dengan laju ${v} km/j.<br>Haiwan yang manakah lebih laju? Tunjukkan pengiraan anda.`), a > b ? 'Kijang' : 'Kuda', [`Laju kijang = ${pcF(`${d} m`, `${t} s`)} = ${pcN(a)} m/s`, `Laju kuda = ${pcF(`${v} × 1 000 m`, '3 600 s')} = ${pcN(b)} m/s`, `${pcN(Math.max(a, b))} m/s lebih besar daripada ${pcN(Math.min(a, b))} m/s.`]); },
+  r => { const [a, b, c, d, M, N] = r.p([[2.4, 25, 1800, 20, 'Aina', 'Mei Xin'], [1.5, 20, 1320, 16, 'Hakim', 'Arvind'], [3, 40, 1600, 20, 'Nurin', 'Kavitha'], [2.1, 25, 1700, 20, 'Jeffrey', 'Wei Jie']]), x = a * 1000 / b, y = c / d; return pcQ(pcJ(`${M} berjalan sejauh ${a} km dalam masa ${b} minit. ${N} berjalan sejauh ${pcN(c)} m dalam masa ${d} minit.<br>Siapakah yang berjalan lebih laju? Tunjukkan pengiraan anda.`), x > y ? M : N, [`Laju ${M} = ${pcF(`${pcN(a * 1000)} m`, `${b} min`)} = ${pcN(x)} m/min`, `Laju ${N} = ${pcF(`${pcN(c)} m`, `${d} min`)} = ${pcN(y)} m/min`, `Maka, ${x > y ? M : N} berjalan lebih laju.`]); }
+];
+PC.banding = (r, i) => pcAt(r, i, PCBD)(r);
+const PCSL = [
+  r => { const [a, s, b, t] = r.p([[60, 1, 90, 2], [80, 3, 100, 1], [50, 2, 80, 3], [70, 3, 110, 2]]), D = a * s + b * t; return [`Sebuah kereta bergerak dengan laju ${a} km/j selama ${s} jam dan kemudian dengan laju ${b} km/j selama ${t} jam.`, 'laju purata kereta itu', [`Laju purata = ${pcF(`${a} + ${b}`, 2)}`, `= ${pcN((a + b) / 2)} km/j`], 'Laju purata bukan purata bagi dua nilai laju. Jumlah jarak mesti dibahagikan dengan jumlah masa.', `${pcN(D / (s + t))} km/j`, [`Jumlah jarak = (${a} × ${s}) + (${b} × ${t}) = ${D} km`, `Jumlah masa = ${s} + ${t} = ${s + t} j`, `Laju purata = ${pcF(`${D} km`, `${s + t} j`)} = ${pcN(D / (s + t))} km/j`], D / (s + t)]; },
+  r => { const [d, m, h, k] = r.p([[207, 150, 2, 30], [138, 90, 1, 30], [189, 135, 2, 15], [161, 105, 1, 45]]), w = h + k / 100; return [`Sebuah lori bergerak sejauh ${d} km dalam masa ${h} jam ${k} minit.`, 'laju lori itu', [`Laju = ${pcF(`${d} km`, `${w.toFixed(2)} j`)}`, `≈ ${pcN(d / w)} km/j`], `${k} minit bukan ${(k / 100).toFixed(2)} jam. ${k} minit = ${fr(k, 60)} jam = ${k / 60} jam.`, `${pcN(d * 60 / m)} km/j`, [`Masa = ${h} jam ${k} minit = ${m / 60} j`, `Laju = ${pcF(`${d} km`, `${m / 60} j`)} = ${pcN(d * 60 / m)} km/j`], d * 60 / m]; },
+  r => { const [a, s, b, t, R] = r.p([[60, 60, 80, 90, 30], [90, 60, 60, 60, 30], [100, 90, 80, 60, 30], [75, 60, 105, 90, 30]]), D = a + b, T = s + t + R; return [`Encik Lim memandu sejauh ${a} km dalam masa ${pcJM(s)}. Dia berehat selama ${R} minit dan kemudian memandu sejauh ${b} km dalam masa ${pcJM(t)}.`, 'laju purata bagi keseluruhan perjalanan itu', [`Laju purata = ${pcF(`${D} km`, `${pcJam(s + t)} j`)}`, `${pcEx(D * 60 / (s + t)) ? '=' : '≈'} ${pcN(D * 60 / (s + t))} km/j`], 'Masa rehat tidak dimasukkan. Jumlah masa mesti termasuk masa rehat.', `${pcN(D * 60 / T)} km/j`, [`Jumlah jarak = ${a} + ${b} = ${D} km`, `Jumlah masa = ${pcJM(s)} + ${R} minit + ${pcJM(t)} = ${pcJam(T)} j`, `Laju purata = ${pcF(`${D} km`, `${pcJam(T)} j`)} = ${pcN(D * 60 / T)} km/j`], D * 60 / T]; }
+];
+const pcSilap = (r, i, L) => { const [s, a, w, k, j, W, x] = pcAt(r, i, L)(r), N = r.p(PCNM); return pcQ(`${s} ${N} mengira ${a} seperti yang berikut.<span class="qj">${w.join('<br>')}</span>Kenal pasti kesilapan ${N} dan berikan jawapan yang betul.${x == null ? '' : pcTP(x)}`, `${k}<br>Jawapan yang betul: ${j}`, [k, ...W]); };
+PC.silap1 = (r, i) => pcSilap(r, i, PCSL);
+
+/* =================== 9.1 · sukar =================== */
+const PCK91 = [
+  r => { const [a, u, D, V, A, B, C, N] = r.p([[60, 80, 220, 88, 'Ipoh', 'Tapah', 'Kuala Lumpur', 'Umar'], [90, 75, 210, 84, 'Muar', 'Seremban', 'Kuala Selangor', 'Encik Goh'], [120, 80, 270, 90, 'Kuantan', 'Temerloh', 'Seremban', 'Encik Kumar'], [50, 100, 200, 80, 'Kota Bharu', 'Jerteh', 'Marang', 'Puan Laila']]), T = D / V, t = a / u, b = D - a, s = T - t, v = b / s; return pcQ(pcJ(`${N} memandu dari ${A} ke ${C} melalui ${B}. Dia memandu dari ${A} ke ${B} sejauh ${a} km dengan laju purata ${u} km/j. Jumlah jarak dari ${A} ke ${C} ialah ${D} km dan laju purata bagi keseluruhan perjalanan itu ialah ${V} km/j.<br>Hitung laju purata, dalam km/j, dari ${B} ke ${C}.${pcTP(v)}`), `${pcN(v)} km/j`, [`Masa bagi keseluruhan perjalanan = ${pcF(`${D} km`, `${V} km/j`)} = ${pcN(T)} j`, `Masa dari ${A} ke ${B} = ${pcF(`${a} km`, `${u} km/j`)} = ${pcN(t)} j`, `Jarak dari ${B} ke ${C} = ${D} − ${a} = ${b} km`, `Masa dari ${B} ke ${C} = ${pcN(T)} − ${pcN(t)} = ${pcN(s)} j`, `Laju purata = ${pcF(`${b} km`, `${pcN(s)} j`)} = ${pcN(v)} km/j`]); },
+  r => { const [a, b, x, y, z, E, N, A, H] = r.p([[185, 330, 420, 150, 180, 330, 'Syahmi', 'Kuala Lumpur', 'Dungun'], [160, 300, 480, 120, 150, 240, 'Encik Tan', 'Johor Bahru', 'Kajang'], [135, 285, 450, 90, 120, 240, 'Puan Devi', 'Alor Setar', 'Tapah'], [180, 360, 390, 150, 195, 315, 'Encik Azman', 'Kota Bharu', 'Kuantan']]), V = b * 60 / E; return pcQ(pcJ(`${N} memandu sejauh ${b} km dari ${A} ke ${H}. Jadual menunjukkan catatan perjalanannya dan graf jarak-masa menunjukkan sebahagian daripada perjalanan itu.`, 'Nyatakan nilai <i>A</i> dan nilai <i>B</i>.', 'Lengkapkan graf itu bagi keseluruhan perjalanan.', `Hitung laju purata, dalam km/j, bagi keseluruhan perjalanan itu.${pcTP(V)}`), pcA(`<i>A</i> = ${a}, <i>B</i> = ${z}`, 'Rujuk rajah.', `${pcN(V)} km/j`), [`(a) <i>A</i> ialah jarak sebelum berhenti, iaitu ${a} km. <i>B</i> ialah masa dari pukul ${pcClock(x)} hingga pukul ${pcClock(x + z)}, iaitu ${z} minit.`, `(b) Lukis garis mengufuk dari ${y} minit hingga ${z} minit, kemudian garis lurus ke titik (${E}, ${b}).`, `(c) Jumlah masa = ${E} minit = ${pcJam(E)} j`, `Laju purata = ${pcF(`${b} km`, `${pcJam(E)} j`)} = ${pcN(V)} km/j`], pcTbl(['Masa', 'Catatan'], [[pcClock(x), 'Memulakan perjalanan'], [pcClock(x + y), `Berhenti rehat selepas memandu ${a} km`], [pcClock(x + z), 'Menyambung perjalanan'], [pcClock(x + E), `Tiba di ${H}`]]) + pcGraf({ xm: E * 1.08, ym: b * 1.08, xt: [y, [z, pcI('B')], E], yt: [[a, pcI('A')], b], pandu: [[y, a]], S: [{ p: [[0, 0], [y, a]] }], xl: 'Masa (minit)', yl: 'Jarak (km)', label: 'Graf jarak-masa' }), pcGraf({ xm: E * 1.08, ym: b * 1.08, xt: [y, z, E], yt: [a, b], pandu: [[y, a], [z, a], [E, b]], S: [{ p: [[0, 0], [y, a], [z, a], [E, b]] }], xl: 'Masa (minit)', yl: 'Jarak (km)', label: 'Graf jarak-masa' })); },
+  r => { const [u, v, m, A, B] = r.p([[80, 100, 45, 'Butterworth', 'Rawang'], [60, 90, 60, 'Raub', 'Kuantan'], [75, 90, 30, 'Melaka', 'Johor Bahru'], [84, 105, 40, 'Taiping', 'Shah Alam']]), x = m / 60 / (1 / u - 1 / v), g = pcGcd(u, v), l = u * v / g; return pcQ(pcJ(`Jarak antara ${A} dengan ${B} ialah <i>x</i> km. Sebuah kereta bergerak dari ${A} ke ${B} dengan laju purata ${u} km/j. Dalam perjalanan pulang, laju purata kereta itu ialah ${v} km/j dan masa yang diambil berkurang sebanyak ${m} minit.<br>Hitung nilai <i>x</i>.`), `<i>x</i> = ${pcN(x)}`, [`Masa pergi = ${pcF('<i>x</i>', u)} j, masa pulang = ${pcF('<i>x</i>', v)} j`, `${pcF('<i>x</i>', u)} − ${pcF('<i>x</i>', v)} = ${pcF(m, 60)}`, `${pcF(`${v / g}<i>x</i> − ${u / g}<i>x</i>`, l)} = ${pcFr(m, 60)}`, `${(v - u) / g === 1 ? '' : (v - u) / g}<i>x</i> = ${pcN(l * m / 60)}`, `<i>x</i> = ${pcN(x)}`]); },
+  r => { const [v, t, e, A, B, N] = r.p([[96, 195, 30, 'Kuala Lumpur', 'Johor Bahru', 'Encik Lee'], [80, 150, 50, 'Ipoh', 'Kuala Lumpur', 'Encik Hassan'], [100, 135, 15, 'Melaka', 'Johor Bahru', 'Puan Rekha'], [75, 160, 40, 'Kuantan', 'Kuala Terengganu', 'Encik Yusof']]), d = v * t / 60, T = t + e, w = d * 60 / T, q = 2 * d * 60 / (t + T); return pcQ(pcJ(`${N} memandu dari ${A} ke ${B} dengan laju purata ${v} km/j. Perjalanan itu mengambil masa ${pcJM(t)}. Semasa pulang melalui jalan yang sama, dia mengambil masa ${e} minit lebih lama.${pcEx(w) && pcEx(q) ? '' : ' Berikan jawapan betul kepada dua tempat perpuluhan.'}`, `Hitung laju purata, dalam km/j, semasa pulang.`, 'Hitung laju purata, dalam km/j, bagi keseluruhan perjalanan pergi dan pulang.'), pcA(`${pcN(w)} km/j`, `${pcN(q)} km/j`), [`Jarak = ${v} km/j × ${pcJam(t)} j = ${d} km`, `(a) Masa pulang = ${pcJMj(T)}`, `Laju purata = ${d} ÷ ${pcJam(T)} = ${pcN(w)} km/j`, `(b) Jumlah jarak = 2 × ${d} = ${2 * d} km, jumlah masa = ${pcJMj(t + T)}`, `Laju purata = ${2 * d} ÷ ${pcJam(t + T)} = ${pcN(q)} km/j`]); },
+  r => { const [d, s, v, N] = r.p([[40, 2880, 0.8, 'Haziq'], [36, 2700, 0.75, 'Jia Hao'], [45, 3240, 0.8, 'Suresh'], [30, 2250, 0.75, 'Izzati']]), a = d * 3600 / s, t = d / v * 60, f = z => z % 60 ? `${Math.floor(z / 60)} minit ${z % 60} saat` : `${z / 60} minit`; return pcQ(pcJ(`${N} menjuarai satu perlumbaan basikal sejauh ${d} km dalam masa ${f(s)}.`, `Hitung laju, dalam km/j, basikal ${N}.`, `Laju pemenang tempat kedua ialah ${v} km/min. Hitung beza masa antara ${N} dengan pemenang tempat kedua.`), pcA(`${pcN(a)} km/j`, f(Math.round(t - s))), [`(a) ${f(s)} = ${s % 60 ? `${pcN(s / 60)} minit = ` : ''}${pcN(s / 3600)} j`, `Laju = ${pcF(`${d} km`, `${pcN(s / 3600)} j`)} = ${pcN(a)} km/j`, `(b) Masa pemenang tempat kedua = ${pcF(`${d} km`, `${v} km/min`)} = ${pcN(t / 60)} minit${Math.round(t) % 60 ? ` = ${f(Math.round(t))}` : ''}`, `Beza masa = ${f(Math.round(t))} − ${f(s)} = ${f(Math.round(t - s))}`]); },
+  r => { const [D, a, b, s, A, B] = r.p([[340, 80, 90, 540, 'Kuala Lumpur', 'Johor Bahru'], [255, 70, 100, 510, 'Ipoh', 'Melaka'], [225, 85, 65, 600, 'Kuantan', 'Kuala Lumpur'], [400, 90, 110, 480, 'Alor Setar', 'Kuala Lumpur']]), t = D / (a + b); return pcQ(pcJ(`Jarak antara ${A} dengan ${B} ialah ${D} km. Pada pukul ${pcClock(s)}, sebuah bas bertolak dari ${A} ke ${B} dengan laju ${a} km/j. Pada masa yang sama, sebuah kereta bertolak dari ${B} ke ${A} melalui jalan yang sama dengan laju ${b} km/j.`, 'Pada pukul berapakah kedua-dua kenderaan itu akan berselisih?', `Berapakah jarak, dalam km, dari ${A} ke tempat kedua-dua kenderaan itu berselisih?`), pcA(`Pukul ${pcClock(s + t * 60)}`, `${pcN(a * t)} km`), [`Dalam satu jam, jumlah jarak yang dilalui oleh kedua-dua kenderaan = ${a} + ${b} = ${a + b} km`, `Masa = ${pcF(`${D} km`, `${a + b} km/j`)} = ${pcN(t)} j`, `(a) ${pcJM(t * 60)} selepas pukul ${pcClock(s)} ialah pukul ${pcClock(s + t * 60)}.`, `(b) Jarak dari ${A} = ${a} × ${pcN(t)} = ${pcN(a * t)} km`]); },
+  r => { const [u, v, e, M, N] = r.p([[12, 48, 30, 'Danial', 'abangnya'], [15, 60, 45, 'Mei Ling', 'bapanya'], [10, 40, 45, 'Ravi', 'kakaknya'], [16, 56, 30, 'Farah', 'ibunya']]), g = u * e / 60, t = g / (v - u) * 60; return pcQ(pcJ(`${M} berbasikal dari rumah ke kem perkhemahan dengan laju ${u} km/j. Selepas ${e} minit, ${N} menyedari bahawa botol air ${M} tertinggal lalu mengejarnya dengan motosikal pada laju ${v} km/j melalui jalan yang sama.`, `Berapakah jarak, dalam km, antara mereka semasa ${N} mula bertolak?`, `Selepas berapa minitkah ${N} dapat mengejar ${M}?`), pcA(`${pcN(g)} km`, `${pcN(t)} minit`), [`(a) Jarak = ${u} km/j × ${pcJam(e)} j = ${pcN(g)} km`, `(b) Dalam satu jam, ${N} menghampiri ${M} sebanyak ${v} − ${u} = ${v - u} km.`, `Masa = ${pcF(`${pcN(g)} km`, `${v - u} km/j`)} = ${pcJam(t)} j = ${pcN(t)} minit`]); },
+  r => { const [d, m, h, N] = r.p([[24, 12, 110, 'Encik Rosli'], [27, 15, 110, 'Puan Wong'], [21, 15, 90, 'Encik Balan'], [16, 10, 90, 'Cik Hanis']]), v = d * 60 / m, k = d / h * 60, ok = v <= h; return pcQ(pcJ(`Jarak antara dua buah kamera yang dipasang di sebatang lebuh raya ialah ${d} km. Had laju di lebuh raya itu ialah ${h} km/j. Kereta ${N} mengambil masa ${m} minit untuk bergerak dari kamera pertama ke kamera kedua.<br>Adakah laju purata kereta ${N} melebihi had laju? Tunjukkan pengiraan anda.`), ok ? `Tidak. Laju puratanya ialah ${pcN(v)} km/j.` : `Ya. Laju puratanya ialah ${pcN(v)} km/j, iaitu ${pcN(v - h)} km/j melebihi had laju.`, [`${m} minit = ${pcFr(m, 60)} jam`, `Laju purata = ${d} ÷ ${pcFr(m, 60)} = ${pcN(v)} km/j`, `${pcN(v)} km/j ${ok ? 'kurang daripada' : 'lebih daripada'} ${h} km/j.`]); },
+  r => { const [D, a, p, b, T, U] = r.p([[1200, 4, 800, 12, 14, 15], [1500, 5, 900, 15, 18, 20], [900, 3, 600, 9, 12, 11.25], [2000, 5, 1000, 14, 20, 25]]), v = D / U, k = p / v; return pcQ(pcJ(`Graf jarak-masa menunjukkan larian Hakim dan Arvind dalam satu perlumbaan sejauh ${pcN(D)} m.`, 'Siapakah yang memenangi perlumbaan itu?', 'Berapa minitkah Hakim berhenti berehat?', 'Hitung laju, dalam m/min, Arvind.', 'Pada minit keberapakah Arvind memotong Hakim semasa Hakim berehat?'), pcA(T < U ? 'Hakim' : 'Arvind', `${b - a} minit`, `${pcN(v)} m/min`, `Minit ke-${pcN(k)}`), [`(a) Hakim sampai pada minit ke-${T} dan Arvind sampai pada minit ke-${U}.`, `(b) Garisan graf Hakim mengufuk dari minit ke-${a} hingga minit ke-${b}: ${b} − ${a} = ${b - a} minit`, `(c) Laju Arvind = ${pcF(`${pcN(D)} m`, `${U} min`)} = ${pcN(v)} m/min`, `(d) Arvind berada pada jarak ${pcN(p)} m selepas ${pcF(`${pcN(p)} m`, `${pcN(v)} m/min`)} = ${pcN(k)} minit.`], pcGraf({ xm: Math.max(T, U) * 1.08, ym: D * 1.08, xt: [a, b, T, U], yt: [p, D], pandu: [[a, p], [b, p], [T, D], [U, D]], S: [{ p: [[0, 0], [a, p], [b, p], [T, D]], c: 'tr' }, { p: [[0, 0], [U, D]], c: 'pa' }], L: [[a, p, 'Hakim', 26, -12, 'tr'], [a * .75 + 1, v * (a * .75 + 1), 'Arvind', 26, 16, 'pa']], xl: 'Masa (minit)', yl: 'Jarak (m)', label: 'Graf jarak-masa' })); }
+];
+PC.k91 = (r, i) => pcAt(r, i, PCK91)(r);
+
+/* =================== 9.2 · mudah =================== */
+const pcW = (u, v, t, un, tu, au) => { const a = (v - u) / t; return [`Pecutan = ${pcF('Laju akhir − Laju awal', 'Masa')}`, `= ${pcF(`(${pcN(v)} − ${pcN(u)}) ${un}`, `${t} ${tu}`)}`, `= ${pcN(a)} ${au}`]; };
+const PCPC = [
+  r => { const [v, t] = r.p([[18, 6], [24, 8], [20, 8], [27, 6], [15, 5]]); return ['Sebuah motosikal bergerak daripada keadaan pegun dan mencapai laju ' + v + ` m/s dalam masa ${t} saat.<br>Hitung pecutan motosikal itu.`, 0, v, t, 'm/s', 's', 'm/s²']; },
+  r => { const [u, v, t] = r.p([[5, 8, 4], [6, 10, 5], [4, 9, 2], [3, 6, 6]]), N = r.p(PCNM); return [`${N} mengayuh basikal dengan laju ${u} m/s. Dalam masa ${t} saat, dia meningkatkan laju basikalnya kepada ${v} m/s.<br>Hitung pecutan basikal itu.`, u, v, t, 'm/s', 's', 'm/s²']; },
+  r => { const [u, v, t] = r.p([[12, 26, 7], [14, 32, 9], [10, 25, 6], [16, 28, 8]]); return [`Laju sebuah kereta bertambah daripada ${u} m/s kepada ${v} m/s dalam masa ${t} saat.<br>Hitung pecutan kereta itu.`, u, v, t, 'm/s', 's', 'm/s²']; },
+  r => { const [u, v, t] = r.p([[60, 110, 2], [40, 100, 1.5], [70, 90, 0.5], [50, 86, 0.8]]); return [`Sebuah kereta api meningkatkan lajunya daripada ${u} km/j kepada ${v} km/j dalam masa ${t} jam.<br>Hitung pecutan, dalam km/j², kereta api itu.`, u, v, t, 'km/j', 'j', 'km/j²']; }
+];
+PC.pecut = (r, i) => { const [q, u, v, t, a, b, c] = pcAt(r, i, PCPC)(r); return pcQ(q, `${pcN((v - u) / t)} ${c}`, pcW(u, v, t, a, b, c)); };
+const PCNY = [
+  r => { const [u, t] = r.p([[24, 6], [20, 5], [18, 4], [25, 10]]); return [`Sebuah kereta bergerak dengan laju ${u} m/s. Selepas brek ditekan, kereta itu berhenti dalam masa ${t} saat.<br>Hitung nyahpecutan kereta itu.`, u, 0, t, 'm/s', 's', 'm/s²']; },
+  r => { const [u, v, t] = r.p([[150, 80, 7], [95, 35, 8], [120, 48, 6], [60, 24, 9]]); return [`Dalam satu uji kaji, laju sebuah troli berkurang daripada ${u} cm/s kepada ${v} cm/s dalam masa ${t} saat.<br>Hitung nyahpecutan troli itu.`, u, v, t, 'cm/s', 's', 'cm/s²']; },
+  r => { const [u, v, t] = r.p([[22, 10, 4], [30, 15, 6], [19, 7, 8], [26, 12, 5]]); return [`Sebuah bas memperlahankan lajunya daripada ${u} m/s kepada ${v} m/s dalam masa ${t} saat semasa menghampiri simpang.<br>Hitung nyahpecutan bas itu.`, u, v, t, 'm/s', 's', 'm/s²']; }
+];
+PC.nyah = (r, i) => { const [q, u, v, t, a, b, c] = pcAt(r, i, PCNY)(r), n = (u - v) / t; return pcQ(q, `${pcN(n)} ${c}`, pcW(u, v, t, a, b, c).concat([`Maka, nyahpecutan = ${pcN(n)} ${c}`])); };
+PC.meter = r => { const [u, v, t] = r.p([[8, 20, 4], [0, 24, 6], [30, 12, 6], [25, 0, 5], [10, 28, 9], [32, 20, 8]]), a = (v - u) / t; return pcQ(`Gambar rajah menunjukkan bacaan meter laju sebuah kenderaan pada awal dan akhir tempoh ${t} saat.<br>Hitung pecutan kenderaan itu.`, `${pcN(a)} m/s²${a < 0 ? `<br>(nyahpecutan ${pcN(-a)} m/s²)` : ''}`, pcW(u, v, t, 'm/s', 's', 'm/s²'), pcGauges(u, v, `${t} s`)); };
+const PCJN = [
+  ['Laju sebuah lif kekal 2 m/s dari tingkat 3 hingga tingkat 8.', 'Pecutan sifar', 'laju tidak berubah'], ['Seorang pelari pecut berlepas dari blok permulaan sebaik sahaja bunyi tembakan kedengaran.', 'Pecutan', 'laju bertambah'], ['Sebuah kereta api semakin perlahan semasa memasuki stesen.', 'Nyahpecutan', 'laju berkurang'], ['Sebuah kapal terbang memecut di landasan sebelum berlepas.', 'Pecutan', 'laju bertambah'],
+  ['Pemandu bas menekan brek apabila lampu isyarat bertukar merah.', 'Nyahpecutan', 'laju berkurang'], ['Sebuah kereta bergerak dengan laju seragam 90 km/j di lebuh raya.', 'Pecutan sifar', 'laju tidak berubah'], ['Sebiji kelapa jatuh dari atas pokok.', 'Pecutan', 'laju bertambah'], ['Sebiji bola yang bergolek di atas padang semakin perlahan lalu berhenti.', 'Nyahpecutan', 'laju berkurang']];
+PC.jenis = r => { let L; do L = pcSh(r, PCJN).slice(0, 3); while (new Set(L.map(x => x[1])).size < 3); return pcQ(pcJ('Nyatakan sama ada setiap situasi yang berikut menunjukkan pecutan, nyahpecutan atau pecutan sifar.', ...L.map(x => x[0])), pcA(...L.map(x => x[1])), L.map((x, i) => `(${'abc'[i]}) ${vcap(x[2])}, maka ${x[1].toLowerCase()}.`)); };
+PC.jadualL = (r, i) => { const [u, a, n] = pcAt(r, i, [[0, 4, 'sebuah motosikal'], [20, -3, 'sebuah kereta'], [5, 2, 'sebuah basikal elektrik'], [12, 0, 'sebuah kereta api'], [28, -5, 'sebuah lori'], [3, 1.5, 'sebuah skuter']]), y = [0, 1, 2, 3, 4].map(t => u + a * t), nm = n.replace('sebuah ', ''), N = n; return pcQ(`Jadual menunjukkan laju ${N} dalam tempoh 4 saat.<br>Hitung pecutan ${nm} itu.`, `${pcN(a)} m/s²${a < 0 ? `<br>(nyahpecutan ${pcN(-a)} m/s²)` : ''}`, [a ? `Laju ${a > 0 ? 'bertambah' : 'berkurang'} sebanyak ${pcN(Math.abs(a))} m/s dalam setiap saat.` : 'Laju tidak berubah. Maka, pecutan ialah sifar.', ...pcW(u, y[4], 4, 'm/s', 's', 'm/s²')], pcTbl(['Masa (s)', 0, 1, 2, 3, 4], [['Laju (m/s)', ...y.map(pcN)]])); };
+PC.maksudP = (r, i) => { const [a, b, c] = pcAt(r, i, [['Pecutan sebuah motosikal ialah 3 m/s²', 'Laju motosikal itu bertambah sebanyak 3 m/s dalam setiap saat.', '3 m/s²'], ['Pecutan sebuah kereta ialah 8 km/j per saat', 'Laju kereta itu bertambah sebanyak 8 km/j dalam setiap saat.', '8 km/j per saat'], ['Pecutan sebuah lori ialah −2 m/s²', 'Laju lori itu berkurang sebanyak 2 m/s dalam setiap saat.', '−2 m/s²'], ['Nyahpecutan sebuah bas ialah 4 m/s²', 'Laju bas itu berkurang sebanyak 4 m/s dalam setiap saat.', '4 m/s²'], ['Pecutan sebuah kereta api ialah 0 m/s²', 'Laju kereta api itu tidak berubah. Kereta api itu bergerak dengan laju seragam.', '0 m/s²']]); return pcQ(`${a}.<br>Apakah maksud nilai ${c} itu?`, b, ['Pecutan ialah kadar perubahan laju terhadap masa.', b]); };
+PC.saat = (r, i) => { const [q, u, v, t] = pcAt(r, i, [r => { const [v, t] = r.p([[90, 5], [100, 8], [120, 6], [72, 9]]); return [`Sebuah kereta lumba memecut daripada keadaan pegun dan mencapai laju ${v} km/j dalam masa ${t} saat.`, 0, v, t]; }, r => { const [u, v, t] = r.p([[60, 84, 6], [70, 105, 7], [50, 80, 12], [80, 110, 8]]); return [`Sebuah kereta memecut daripada ${u} km/j kepada ${v} km/j dalam masa ${t} saat semasa memotong sebuah lori.`, u, v, t]; }])(r); return pcQ(`${q}<br>Hitung pecutan kereta itu dalam km/j per saat.`, `${pcN((v - u) / t)} km/j per saat`, pcW(u, v, t, 'km/j', 's', 'km/j per saat')); };
+
+/* =================== 9.2 · sederhana =================== */
+const PCBS = [
+  ok => ok ? ['Laju sebiji bola yang bergolek di atas lantai berkurang daripada 14 cm/s kepada 2 cm/s dalam masa 5 saat.', '−2.4 cm/s²', '', '(2 − 14) ÷ 5 = −2.4'] : ['Laju sebiji bola yang bergolek di atas lantai berkurang daripada 18 cm/s kepada 6 cm/s dalam masa 4 saat.', '3 cm/s²', '−3 cm/s²', '(6 − 18) ÷ 4 = −3'],
+  ok => ok ? [`Sebuah treler memecut daripada 60 km/j kepada 90 km/j dalam masa ${fr(3, 4)} jam.`, '40 km/j²', '', `(90 − 60) ÷ ${fr(3, 4)} = 40`] : [`Sebuah treler memecut daripada 50 km/j kepada 80 km/j dalam masa ${fr(1, 2)} jam.`, '15 km/j²', '60 km/j²', `(80 − 50) ÷ ${fr(1, 2)} = 60`],
+  ok => ok ? ['Laju sebuah bot bertambah daripada 4 m/s kepada 13 m/s dalam masa 6 saat.', '1.5 m/s²', '', '(13 − 4) ÷ 6 = 1.5'] : ['Laju sebuah bot bertambah daripada 5 m/s kepada 15 m/s dalam masa 4 saat.', '5 m/s²', '2.5 m/s²', '(15 − 5) ÷ 4 = 2.5'],
+  ok => ok ? ['Puan Mages memperlahankan keretanya daripada 80 km/j kepada 50 km/j dalam masa 10 saat.', '−3 km/j per saat', '', '(50 − 80) ÷ 10 = −3'] : ['Puan Mages memperlahankan keretanya daripada 90 km/j kepada 54 km/j dalam masa 9 saat.', '4 km/j per saat', '−4 km/j per saat', '(54 − 90) ÷ 9 = −4']];
+PC.betul = r => { const L = pcSh(r, PCBS).slice(0, 3), k = r.i(0, 2), T = L.map((f, i) => { const ok = i === k ? 1 : r.i(0, 1); return [ok, ...f(ok)]; }); if (T.every(x => x[0])) { T[(k + 1) % 3] = [0, ...L[(k + 1) % 3](0)]; } return pcQ('Jadual menunjukkan nilai pecutan bagi tiga situasi.<br>Tentukan sama ada setiap nilai itu betul atau salah. Jika salah, berikan nilai yang betul.', T.map((x, i) => `(${'abc'[i]}) ${x[0] ? 'Betul' : `Salah. Nilai yang betul ialah ${x[3]}`}`).join('<br>'), T.map((x, i) => `(${'abc'[i]}) Pecutan = ${x[4]}`), pcTbl(['', 'Situasi', 'Pecutan'], T.map((x, i) => [`(${'abc'[i]})`, `<span style="display:block;text-align:left;font-size:.9em">${x[1]}</span>`, x[2]]))); };
+const PCAK = [
+  r => { const [u, a, t, N] = r.p([[85, 3, 5, 'Cikgu Nora'], [70, 4, 8, 'Encik Lee'], [90, 2, 7, 'Puan Salmah'], [65, 5, 5, 'Encik Samy']]); return [`${N} memandu dengan laju ${u} km/j. Dia memecut keretanya dengan pecutan ${a} km/j per saat semasa memotong sebuah lori.<br>Hitung laju, dalam km/j, kereta itu selepas ${t} saat.`, u, a, t, 'km/j', 'km/j per saat']; },
+  r => { const [u, a, t] = r.p([[26, 3, 5], [30, 4, 6], [22, 1.5, 8], [18, 2, 4]]); return [`Sebuah bas bergerak dengan laju ${u} m/s. Pemandunya menekan brek dan bas itu mengalami nyahpecutan seragam ${a} m/s².<br>Hitung laju, dalam m/s, bas itu selepas ${t} saat.`, u, -a, t, 'm/s', 'm/s²']; },
+  r => { const [a, t] = r.p([[2.5, 8], [4, 6], [3, 9], [1.8, 10]]); return [`Sebuah motosikal bergerak daripada keadaan pegun dengan pecutan seragam ${a} m/s².<br>Hitung laju, dalam m/s, motosikal itu selepas ${t} saat.`, 0, a, t, 'm/s', 'm/s²']; }
+];
+PC.akhir = (r, i) => { const [q, u, a, t, un, au] = pcAt(r, i, PCAK)(r), v = u + a * t; return pcQ(q, `${pcN(v)} ${un}`, ['Perubahan laju = Pecutan × Masa', `= ${pcN(a)} × ${t} = ${pcN(a * t)} ${un}`, `Laju akhir = ${u} ${a < 0 ? '−' : '+'} ${pcN(Math.abs(a * t))} = ${pcN(v)} ${un}`]); };
+const PCMP = [
+  r => { const [u, v, a] = r.p([[8, 26, 3], [12, 32, 2.5], [10, 34, 4], [6, 27, 3.5]]); return [`Sebuah kereta memecut daripada ${u} m/s kepada ${v} m/s dengan pecutan seragam ${a} m/s².<br>Hitung masa, dalam saat, yang diambil oleh kereta itu.`, u, v, a]; },
+  r => { const [u, a] = r.p([[30, 5], [24, 4], [27, 4.5], [20, 2.5]]); return [`Sebuah kereta yang bergerak dengan laju ${u} m/s dibrek dengan nyahpecutan seragam ${a} m/s².<br>Berapa saatkah masa yang diambil oleh kereta itu untuk berhenti?`, u, 0, -a]; },
+  r => { const [v, t, a] = r.p([[29, 6, 3], [34, 5, 4], [23, 8, 2], [25, 6, 2.5]]); return [`Selepas memecut dengan pecutan seragam ${a} m/s² selama ${t} saat, laju sebuah motosikal ialah ${v} m/s.<br>Hitung laju awal, dalam m/s, motosikal itu.`, null, v, a, t]; }
+];
+PC.masaP = (r, i) => { const [q, u, v, a, t] = pcAt(r, i, PCMP)(r); if (u == null) return pcQ(q, `${pcN(v - a * t)} m/s`, [`Perubahan laju = ${a} × ${t} = ${pcN(a * t)} m/s`, `Laju awal = ${v} − ${pcN(a * t)} = ${pcN(v - a * t)} m/s`]); return pcQ(q, `${pcN((v - u) / a)} saat`, [`Masa = ${pcF('Perubahan laju', 'Pecutan')}`, `= ${pcF(`(${v} − ${u}) m/s`, `${pcN(a)} m/s²`)}`, `= ${pcN((v - u) / a)} s`]); };
+const PCTU = [
+  r => { const v = r.p([480, 750, 360, 1200, 900]); return [v, 'm/min per minit', 'km/min per minit', v / 1000, [`${pcN(v)} m = ${v / 1000} km`]]; },
+  r => { const v = r.p([18, 36, 9, 27, 7.2]); return [v, 'km/j per saat', 'm/s²', v / 3.6, [`${v} km/j = ${pcF(`${v} × 1 000 m`, '3 600 s')} = ${pcN(v / 3.6)} m/s`]]; },
+  r => { const v = r.p([2, 5, 1.5, 4, 3]); return [v, 'm/s²', 'km/j per saat', v * 3.6, [`${v} m/s = ${pcF(`${v} ÷ 1 000 km`, '1 ÷ 3 600 j')} = ${pcN(v * 3.6)} km/j`]]; },
+  r => { const v = r.p([250, 80, 640, 45]); return [v, 'cm/s²', 'm/s²', v / 100, [`${v} cm = ${v / 100} m`]]; }
+];
+PC.tukarP = (r, i) => { const [v, a, b, x, w] = pcAt(r, i, PCTU)(r); return pcQ(`Tukarkan ${pcN(v)} ${a} kepada ${b}.`, `${pcN(x)} ${b}`, [...w, `Maka, ${pcN(v)} ${a} = ${pcN(x)} ${b}`]); };
+const PCKJ = [
+  r => { const [u, v, m] = r.p([[60, 110, 20], [50, 80, 10], [40, 100, 30], [65, 95, 12]]); return [`Sebuah kereta memecut daripada ${u} km/j kepada ${v} km/j dalam masa ${m} minit.<br>Hitung pecutan, dalam km/j², kereta itu.`, u, v, m, 0]; },
+  r => { const [u, v, m] = r.p([[72, 40, 5], [60, 36, 4], [56, 20, 6], [48, 30, 3]]); return [`Laju sebuah bot berkurang daripada ${u} km/j kepada ${v} km/j dalam masa ${m} minit.<br>Hitung pecutan, dalam km/j², bot itu.`, u, v, m, 0]; }
+];
+PC.kmj2 = (r, i) => { const [q, u, v, m] = pcAt(r, i, PCKJ)(r), a = (v - u) * 60 / m; return pcQ(q, `${pcN(a)} km/j²`, [`Masa = ${m} minit = ${pcFr(m, 60)} jam`, `Pecutan = (${v} − ${u}) ÷ ${pcFr(m, 60)}`, `= ${pcN(v - u)} × ${pcFr(60, m)}`, `= ${pcN(a)} km/j²`]); };
+PC.duaUnit = r => { const [u, v, m, N] = r.p([[60, 90, 15, 'Kumar'], [50, 86, 10, 'Encik Lim'], [40, 76, 12, 'Puan Aminah'], [70, 100, 5, 'Encik Rosli']]), d = v - u, a = d * 60 / m, b = d / (m * 60); return pcQ(pcJ(`${N} memandu dengan laju ${u} km/j. Dia menambah laju keretanya kepada ${v} km/j dalam masa ${m} minit. Hitung pecutan kereta itu dalam`, 'km/j per jam,', `km/j per saat.${pcTP(b)}`), pcA(`${pcN(a)} km/j per jam`, `${pcN(b)} km/j per saat`), [`Perubahan laju = ${v} − ${u} = ${d} km/j`, `(a) ${m} minit = ${pcFr(m, 60)} jam, pecutan = ${d} ÷ ${pcFr(m, 60)} = ${pcN(a)} km/j per jam`, `(b) ${m} minit = ${m} × 60 = ${m * 60} saat, pecutan = ${d} ÷ ${m * 60} = ${pcN(b)} km/j per saat`]); };
+PC.ms2 = (r, i) => { const [u, v, t, n] = pcAt(r, i, [[0, 90, 10, 'kereta'], [36, 108, 8, 'motosikal'], [18, 72, 6, 'bas'], [54, 90, 4, 'van'], [0, 72, 16, 'kereta api'], [90, 36, 5, 'lori']]), a = (v - u) / 3.6 / t; return pcQ(`${u === 0 ? `Sebuah ${n} bergerak daripada keadaan pegun dan mencapai laju ${v} km/j` : `Laju sebuah ${n} ${v > u ? 'bertambah' : 'berkurang'} daripada ${u} km/j kepada ${v} km/j`} dalam masa ${t} saat.<br>Hitung pecutan, dalam m/s², ${n} itu.`, `${pcN(a)} m/s²`, [`Perubahan laju = ${v} − ${u} = ${pcN(v - u)} km/j`, `${pcN(v - u)} km/j = ${pcF(`${pcN(v - u)} × 1 000 m`, '3 600 s')} = ${pcN((v - u) / 3.6)} m/s`, `Pecutan = ${pcF(`${pcN((v - u) / 3.6)} m/s`, `${t} s`)} = ${pcN(a)} m/s²`]); };
+PC.grafLM = (r, i) => { const [u, V, a, b, c, n] = pcAt(r, i, [[0, 20, 8, 20, 25, 'kereta'], [0, 15, 6, 16, 22, 'bas'], [5, 25, 10, 18, 28, 'motosikal'], [0, 24, 12, 30, 38, 'kereta api'], [6, 18, 4, 14, 20, 'van']]), p = (V - u) / a, q = V / (c - b); return pcQ(pcJ(`Graf laju-masa menunjukkan pergerakan sebuah ${n} dalam tempoh ${c} saat.`, `Hitung pecutan ${n} itu dalam ${a} saat yang pertama.`, `Berapa lamakah ${n} itu bergerak dengan laju seragam?`, `Hitung nyahpecutan ${n} itu sebelum berhenti.`), pcA(`${pcN(p)} m/s²`, `${b - a} saat`, `${pcN(q)} m/s²`), [`(a) Pecutan = ${pcF(`(${V} − ${u}) m/s`, `${a} s`)} = ${pcN(p)} m/s²`, `(b) Garisan graf mengufuk dari ${a} s hingga ${b} s: ${b} − ${a} = ${b - a} s`, `(c) Pecutan = ${pcF(`(0 − ${V}) m/s`, `(${c} − ${b}) s`)} = ${pcN(-q)} m/s². Maka, nyahpecutan = ${pcN(q)} m/s²`], pcGraf(Object.assign({ xm: c * 1.08, ym: V * 1.15, xt: [a, b, c], yt: u ? [u, V] : [V], pandu: [[a, V], [b, V]], S: [{ p: [[0, u], [a, V], [b, V], [c, 0]], c: 'am' }] }, PCLMg))); };
+PC.lukisLM = r => { const [u, V, a, b, c, N] = r.p([[0, 12, 4, 10, 16, 'sebuah skuter'], [4, 16, 6, 12, 16, 'sebuah motosikal'], [0, 20, 8, 14, 18, 'sebuah kereta'], [6, 14, 2, 8, 15, 'sebuah basikal elektrik']]), ym = V > 16 ? 24 : 20, g = { xm: 20, ym, xt: [4, 8, 12, 16, 20], yt: Array.from({ length: ym / 4 }, (_, i) => 4 * (i + 1)), grid: [1, 2], ...PCLMg }, nm = N.replace('sebuah ', ''); return pcQ(pcJ(`${u ? `Laju ${N} bertambah secara seragam daripada ${u} m/s kepada ${V} m/s dalam masa ${a} saat` : `${vcap(N)} bergerak daripada keadaan pegun dan memecut secara seragam sehingga mencapai laju ${V} m/s dalam masa ${a} saat`}. Kemudian, ${nm} itu bergerak dengan laju seragam selama ${b - a} saat sebelum memperlahankan lajunya secara seragam sehingga berhenti dalam masa ${c - b} saat.`, `Lukis graf laju-masa bagi pergerakan ${nm} itu pada grid yang diberikan.`, `Hitung nyahpecutan ${nm} itu.`), pcA('Rujuk rajah.', `${pcN(V / (c - b))} m/s²`), [`(a) Tandakan titik (0, ${u}), (${a}, ${V}), (${b}, ${V}) dan (${c}, 0), kemudian sambungkan dengan garis lurus.`, `(b) Pecutan = ${pcF(`(0 − ${V}) m/s`, `${c - b} s`)} = ${pcN(-V / (c - b))} m/s². Maka, nyahpecutan = ${pcN(V / (c - b))} m/s²`], pcGraf(g), pcGraf(Object.assign({}, g, { S: [{ p: [[0, u], [a, V], [b, V], [c, 0]], c: 'am', titik: 1 }] })), { kind: 'lukis' }); };
+const PCSQ = [
+  r => { const [u, v, t] = r.p([[12, 27, 5], [8, 26, 6], [10, 34, 8]]), a = (v - u) / t; return [`Laju sebuah kereta bertambah daripada ${u} m/s kepada ${v} m/s dalam masa ${t} saat.`, 'pecutan kereta itu', [`Pecutan = ${pcF(`${v} m/s`, `${t} s`)}`, `${pcEx(v / t) ? '=' : '≈'} ${pcN(v / t)} m/s²`], 'Laju awal tidak ditolak. Pecutan menggunakan perubahan laju, bukan laju akhir.', `${pcN(a)} m/s²`, pcW(u, v, t, 'm/s', 's', 'm/s²')]; },
+  r => { const [u, v, t] = r.p([[28, 12, 4], [25, 10, 5], [30, 9, 6]]), a = (v - u) / t; return [`Laju sebuah bas berkurang daripada ${u} m/s kepada ${v} m/s dalam masa ${t} saat.`, 'pecutan bas itu', [`Pecutan = ${pcF(`(${u} − ${v}) m/s`, `${t} s`)}`, `= ${pcN(-a)} m/s²`], 'Susunan laju akhir dan laju awal terbalik. Laju bas berkurang, jadi pecutannya mesti negatif.', `${pcN(a)} m/s²`, pcW(u, v, t, 'm/s', 's', 'm/s²')]; },
+  r => { const [u, v, m] = r.p([[60, 90, 15], [40, 70, 12], [50, 74, 6]]), a = (v - u) * 60 / m; return [`Sebuah lori memecut daripada ${u} km/j kepada ${v} km/j dalam masa ${m} minit.`, 'pecutan lori itu, dalam km/j²,', [`Pecutan = ${pcF(`(${v} − ${u}) km/j`, m)}`, `= ${pcN((v - u) / m)} km/j²`], `Masa tidak ditukar kepada jam. ${m} minit = ${pcFr(m, 60)} jam.`, `${pcN(a)} km/j²`, [`Pecutan = (${v} − ${u}) ÷ ${pcFr(m, 60)}`, `= ${v - u} × ${pcFr(60, m)} = ${pcN(a)} km/j²`]]; }
+];
+PC.silap2 = (r, i) => pcSilap(r, i, PCSQ);
+PC.peratus = (r, i) => { const [u, p, t, n, up] = pcAt(r, i, [[60, 30, 12, 'motosikal', 0], [80, 25, 10, 'kereta', 0], [60, 20, 8, 'van', 1], [40, 50, 5, 'motosikal', 1], [90, 40, 12, 'bas', 0]]), d = u * p / 100, v = up ? u + d : u - d, a = (v - u) / t; return pcQ(`Sebuah ${n} bergerak dengan laju ${u} km/j. ${up ? `Lajunya bertambah sebanyak ${p}%` : `${n === 'motosikal' ? 'Penunggangnya' : 'Pemandunya'} memperlahankan ${n} itu sebanyak ${p}%`} daripada laju awal dalam masa ${t} saat.<br>Hitung pecutan, dalam km/j per saat, ${n} itu.`, `${pcN(a)} km/j per saat`, [`Perubahan laju = ${pcF(p, 100)} × ${u} = ${d} km/j`, `Laju akhir = ${u} ${up ? '+' : '−'} ${d} = ${v} km/j`, `Pecutan = ${pcF(`(${v} − ${u}) km/j`, `${t} s`)} = ${pcN(a)} km/j per saat`]); };
+
+/* =================== 9.2 · sukar =================== */
+const PCK92 = [
+  r => { const [V, T, N] = r.p([[[14, 20, 11, 17], [5, 6, 4], 'Wafi'], [[12, 18, 10, 16], [4, 6, 3], 'Hui Min'], [[10, 16, 12, 21], [3, 4, 5], 'Danish'], [[8, 15, 11, 14], [6, 5, 4], 'Shanti']]), a = T.map((t, i) => (V[i + 1] - V[i]) * 60 / t); return pcQ(pcJ(`${N} menyertai pertandingan berkayak. Dia bermula dari stesen <i>A</i>, melalui stesen <i>B</i> dan stesen <i>C</i>, dan berakhir di stesen <i>D</i>. Gambar rajah menunjukkan laju kayak di setiap stesen dan masa yang diambil.<br>Hitung pecutan, dalam km/j², kayak dari`, 'stesen <i>A</i> ke stesen <i>B</i>,', 'stesen <i>B</i> ke stesen <i>C</i>,', 'stesen <i>C</i> ke stesen <i>D</i>.'), pcA(...a.map(x => `${pcN(x)} km/j²`)), T.map((t, i) => `(${'abc'[i]}) (${V[i + 1]} − ${V[i]}) ÷ ${pcFr(t, 60)} = ${pcN(V[i + 1] - V[i])} × ${pcFr(60, t)} = ${pcN(a[i])} km/j²`), pcTrip(['A', 'B', 'C', 'D'].map(pcI), T.map(t => ({ d: '', t: `${t} minit` })), V.reduce((o, v, i) => (o[i] = `${v} km/j`, o), {}), 'pa')); },
+  r => { const [v, T, k, n] = r.p([[20, 25, 10, 'lori mainan'], [18, 12, 5, 'motosikal'], [30, 20, 8, 'kereta'], [24, 16, 6, 'bas']]), a = v / T; return pcQ(pcJ(`Graf laju-masa menunjukkan pergerakan sebuah ${n} dalam tempoh ${T} saat. Nyahpecutan ${n} itu ialah ${pcN(a)} m/s².`, `Hitung nilai <i>v</i>.`, `Hitung laju, dalam m/s, ${n} itu selepas ${k} saat.`), pcA(`<i>v</i> = ${v}`, `${pcN(v - a * k)} m/s`), [`(a) −${pcN(a)} = ${pcF('0 − <i>v</i>', T)}`, `−${pcN(a)} × ${T} = −<i>v</i>`, `<i>v</i> = ${v}`, `(b) Perubahan laju = −${pcN(a)} × ${k} = ${pcN(-a * k)} m/s`, `Laju = ${v} − ${pcN(a * k)} = ${pcN(v - a * k)} m/s`], pcGraf(Object.assign({ xm: T * 1.15, ym: v * 1.15, xt: [T], yt: [[v, pcI('v')]], S: [{ p: [[0, v], [T, 0]], c: 'am' }] }, PCLMg))); },
+  r => { const [p, V, q, T, W] = r.p([[4, 20, 6, 11, 10], [5, 30, 8, 16, 12], [3, 24, 5, 9, 12], [6, 36, 9, 15, 18]]), R = q + W * (q - p) / (V - W), a = V / p; return pcQ(pcJ('Graf laju-masa menunjukkan pergerakan robot hijau dan robot ungu. Kedua-dua robot bermula daripada keadaan pegun pada masa yang sama.', `Hitung pecutan robot hijau dalam ${p} saat yang pertama.`, 'Pada saat keberapakah laju kedua-dua robot itu sama?', 'Robot yang manakah berhenti dahulu? Berapa saatkah lebih awal?'), pcA(`${pcN(a)} cm/s²`, `Saat ke-${q}`, `Robot hijau, ${pcN(T - R)} saat lebih awal`), [`(a) Pecutan = ${pcF(`(${V} − 0) cm/s`, `${p} s`)} = ${pcN(a)} cm/s²`, `(b) Kedua-dua graf bersilang pada masa ${q} saat, iaitu apabila lajunya ${W} cm/s.`, `(c) Robot hijau berhenti pada saat ke-${pcN(R)} dan robot ungu berhenti pada saat ke-${T}. Beza = ${T} − ${pcN(R)} = ${pcN(T - R)} saat`], pcGraf({ xm: T * 1.12, ym: V * 1.15, xt: [p, q, R, T], yt: [W, V], pandu: [[p, V], [q, W]], S: [{ p: [[0, 0], [p, V], [R, 0]], c: 'gr' }, { p: [[0, 0], [q, W], [T, 0]], c: 'pu' }], L: [[p, V, 'hijau', 26, -4, 'gr'], [(q + T) / 2, W / 2, 'ungu', 26, -6, 'pu']], xl: 'Masa (s)', yl: 'Laju (cm/s)', label: 'Graf laju-masa' })); },
+  r => { const [d, m, p, N] = r.p([[15, 30, 20, 'Rani'], [12, 40, 25, 'Mei Ling'], [18, 60, 40, 'Aiman'], [14, 20, 30, 'Kavitha']]), t = m * (1 - p / 100), a = d * 60 / m, b = d * 60 / t; return pcQ(pcJ(`${N} berbasikal ke perpustakaan. Dalam masa ${m} minit, laju basikalnya bertambah sebanyak ${d} km/j. Semasa pulang, laju basikalnya bertambah dengan jumlah yang sama tetapi masa yang diambil berkurang sebanyak ${p}%.<br>Hitung beza pecutan, dalam km/j², antara perjalanan pergi dengan perjalanan pulang.`), `${pcN(b - a)} km/j²`, [`Pecutan semasa pergi = ${d} ÷ ${pcFr(m, 60)} = ${pcN(a)} km/j²`, `Masa semasa pulang = ${100 - p}% × ${m} minit = ${pcN(t)} minit = ${pcFr(t, 60)} jam`, `Pecutan semasa pulang = ${d} ÷ ${pcFr(t, 60)} = ${pcN(b)} km/j²`, `Beza pecutan = ${pcN(b)} − ${pcN(a)} = ${pcN(b - a)} km/j²`]); },
+  r => { const [a, t, s, b, X, Y] = r.p([[2, 10, 40, 2.5, 'Bangsar', 'KL Sentral'], [1.5, 12, 50, 2, 'Taman Jaya', 'Universiti'], [1.6, 15, 60, 3, 'Kajang', 'Sungai Jernih'], [2.5, 8, 35, 4, 'Ampang', 'Cahaya']]), V = a * t, q = V / b, T = t + s + q; return pcQ(pcJ(`Sebuah tren bertolak daripada keadaan pegun dari Stesen ${X}. Tren itu memecut secara seragam dengan pecutan ${a} m/s² selama ${t} saat, kemudian bergerak dengan laju seragam selama ${s} saat. Akhirnya, tren itu mengalami nyahpecutan seragam ${b} m/s² sehingga berhenti di Stesen ${Y}.`, 'Hitung laju maksimum, dalam m/s, tren itu.', `Hitung jumlah masa, dalam saat, perjalanan dari Stesen ${X} ke Stesen ${Y}.`), pcA(`${pcN(V)} m/s`, `${pcN(T)} saat`), [`(a) Laju maksimum = ${a} × ${t} = ${pcN(V)} m/s`, `(b) Masa untuk berhenti = ${pcF(`${pcN(V)} m/s`, `${b} m/s²`)} = ${pcN(q)} s`, `Jumlah masa = ${t} + ${s} + ${pcN(q)} = ${pcN(T)} s`], '', pcGraf(Object.assign({ xm: T * 1.08, ym: V * 1.15, xt: [t, t + s, T], yt: [V], pandu: [[t, V], [t + s, V]], S: [{ p: [[0, 0], [t, V], [t + s, V], [T, 0]], c: 'am' }] }, PCLMg))); },
+  r => { const [k, b, t, N] = r.p([[90, 5, 4.5, 'Encik Balan'], [72, 4, 6, 'Puan Wong'], [108, 6, 4, 'Encik Yusof'], [54, 3, 6, 'Cik Hanis']]), v = k / 3.6, q = v / b, ok = q <= t; return pcQ(pcJ(`${N} memandu dengan laju ${k} km/j. Apabila ternampak seekor lembu di atas jalan, dia menekan brek. Kereta itu mengalami nyahpecutan seragam ${b} m/s². Kereta itu mesti berhenti dalam masa ${t} saat untuk mengelakkan perlanggaran.<br>Adakah kereta itu sempat berhenti? Tunjukkan pengiraan anda.`), `${ok ? 'Ya' : 'Tidak'}. Kereta itu mengambil masa ${pcN(q)} saat untuk berhenti.`, [`${k} km/j = ${pcF(`${k} × 1 000 m`, '3 600 s')} = ${pcN(v)} m/s`, `Masa untuk berhenti = ${pcF(`${pcN(v)} m/s`, `${b} m/s²`)} = ${pcN(q)} s`, `${pcN(q)} saat ${ok ? (q === t ? 'sama dengan' : 'kurang daripada') : 'lebih daripada'} ${t} saat.`]); },
+  r => { const [k, s, v, t] = r.p([[90, 10, 21, 7], [72, 8, 24, 10], [108, 12, 20, 10], [54, 5, 28, 8]]), a = k / 3.6 / s, b = v / t; return pcQ(pcJ(`Kereta <i>P</i> dan kereta <i>Q</i> diuji di sebuah litar. Kedua-duanya bermula daripada keadaan pegun. Kereta <i>P</i> mencapai laju ${k} km/j dalam masa ${s} saat manakala kereta <i>Q</i> mencapai laju ${v} m/s dalam masa ${t} saat.<br>Kereta yang manakah mempunyai pecutan yang lebih besar? Tunjukkan pengiraan anda.`), `Kereta <i>${a > b ? 'P' : 'Q'}</i>`, [`Laju akhir kereta <i>P</i> = ${pcF(`${k} × 1 000 m`, '3 600 s')} = ${pcN(k / 3.6)} m/s`, `Pecutan kereta <i>P</i> = ${pcN(k / 3.6)} ÷ ${s} = ${pcN(a)} m/s²`, `Pecutan kereta <i>Q</i> = ${v} ÷ ${t} = ${pcN(b)} m/s²`, `${pcN(Math.max(a, b))} m/s² lebih besar daripada ${pcN(Math.min(a, b))} m/s².`]); },
+  r => { const [x, k, t, w] = r.p([[30, 3, 20, 'tiga'], [40, 2, 8, 'dua'], [25, 4, 15, 'empat'], [36, 2, 12, 'dua']]), a = x * (k - 1) / t; return pcQ(pcJ(`Laju sebuah motosikal bertambah daripada <i>x</i> km/j kepada ${w} kali laju awalnya dalam masa ${t} saat. Pecutan motosikal itu ialah ${pcN(a)} km/j per saat.`, 'Hitung nilai <i>x</i>.', 'Hitung laju akhir, dalam km/j, motosikal itu.'), pcA(`<i>x</i> = ${x}`, `${k * x} km/j`), [`(a) ${pcN(a)} = ${pcF(`${k}<i>x</i> − <i>x</i>`, t)}`, `${k - 1 === 1 ? '' : k - 1}<i>x</i> = ${pcN(a)} × ${t} = ${pcN(a * t)}`, `<i>x</i> = ${x}`, `(b) Laju akhir = ${k} × ${x} = ${k * x} km/j`]); },
+  r => { const [u, a, t, h, n] = r.p([[20, 1.5, 6, 100, 'Encik Farid'], [15, 2, 5, 90, 'Puan Rekha'], [22, 1, 8, 110, 'Encik Goh'], [10, 1.2, 5, 60, 'Cik Aishah']]), v = u + a * t, k = v * 3.6, ok = k <= h; return pcQ(pcJ(`${n} memandu dengan laju ${u} m/s di sebatang jalan yang mempunyai had laju ${h} km/j. Dia memecut dengan pecutan seragam ${a} m/s² selama ${t} saat.<br>Adakah laju keretanya melebihi had laju selepas ${t} saat? Tunjukkan pengiraan anda.`), `${ok ? 'Tidak' : 'Ya'}. Laju keretanya ialah ${pcN(k)} km/j.`, [`Perubahan laju = ${a} × ${t} = ${pcN(a * t)} m/s`, `Laju akhir = ${u} + ${pcN(a * t)} = ${pcN(v)} m/s`, `${pcN(v)} m/s = ${pcF(`${pcN(v)} ÷ 1 000 km`, '1 ÷ 3 600 j')} = ${pcN(k)} km/j`, `${pcN(k)} km/j ${ok ? 'tidak melebihi' : 'melebihi'} ${h} km/j.`]); }
+];
+PC.k92 = (r, i) => pcAt(r, i, PCK92)(r);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const pcGen = (...k) => k.map(n => () => PC[n](pcRG));
 const GEN = {
-  '9.1': {
-    m: [() => PC.lajuKira(pcRG), () => PC.lajuKira(pcRG), () => PC.jarakKira(pcRG), () => PC.masaKira(pcRG), () => PC.seragam(pcRG), () => PC.tukarUnit(pcRG), () => PC.masaMinit(pcRG)],
-    s: [() => PC.lajuPurata(pcRG), () => PC.lajuPurata(pcRG), () => PC.purataLaju(pcRG), () => PC.grafJM(pcRG)],
-    k: [() => PC.k91(pcRG)]
-  },
-  '9.2': {
-    m: [() => PC.pecutanKira(pcRG), () => PC.pecutanKira(pcRG), () => PC.nyahpecutan(pcRG), () => PC.jenisP(pcRG), () => PC.unitKmjs(pcRG), () => PC.bs(pcRG)],
-    s: [() => PC.lajuAkhir(pcRG), () => PC.masaP(pcRG), () => PC.tukarMs2(pcRG), () => PC.tukarKmj2(pcRG), () => PC.grafLM(pcRG)],
-    k: [() => PC.k92(pcRG)]
-  }
+  '9.1': { m: pcGen('laju', 'jarak', 'masa', 'padan', 'tukar', 'maksud', 'kategori', 'jadual'), s: pcGen('seragam', 'purata', 'pukul', 'grafJM', 'lukisGraf', 'banding', 'silap1'), k: PCK91.map(f => () => f(pcRG)) },
+  '9.2': { m: pcGen('pecut', 'nyah', 'meter', 'jenis', 'jadualL', 'maksudP', 'saat'), s: pcGen('betul', 'akhir', 'masaP', 'tukarP', 'kmj2', 'duaUnit', 'ms2', 'grafLM', 'lukisLM', 'silap2', 'peratus'), k: PCK92.map(f => () => f(pcRG)) }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 9.1
-WG.lajuKira = i => PC.lajuKira(pcRW, ['ms', 'kmj', 'mmin'][i % 3]);
-WG.jarakKira = i => PC.jarakKira(pcRW, ['kmj', 'ms', 'mmin'][i % 3]);
-WG.masaKira = i => PC.masaKira(pcRW, ['kmj', 'ms', 'mmin', 'kmj'][i % 4]);
-WG.seragam = i => PC.seragam(pcRW, i);
-WG.tukarUnit = i => PC.tukarUnit(pcRW, i);
-WG.masaMinit = () => PC.masaMinit(pcRW);
-WG.lajuPurata = () => PC.lajuPurata(pcRW);
-WG.purataLaju = () => PC.purataLaju(pcRW);
-WG.grafJM = i => PC.grafJM(pcRW, i);
-WG.k91 = () => PC.k91(pcRW);
-// 9.2
-WG.pecutanKira = () => PC.pecutanKira(pcRW);
-WG.nyahpecutan = () => PC.nyahpecutan(pcRW);
-WG.jenisP = i => PC.jenisP(pcRW, i);
-WG.unitKmjs = () => PC.unitKmjs(pcRW);
-WG.bs = i => PC.bs(pcRW, i * 3 + wri(0, 2));
-WG.lajuAkhir = i => PC.lajuAkhir(pcRW, i);
-WG.masaP = i => PC.masaP(pcRW, i);
-WG.tukarMs2 = () => PC.tukarMs2(pcRW);
-WG.tukarKmj2 = () => PC.tukarKmj2(pcRW);
-WG.grafLM = i => PC.grafLM(pcRW, i);
-WG.k92 = () => PC.k92(pcRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(PC).forEach(n => { WG[n] = i => PC[n](pcRW, i); });
 const WSPLAN = {
-  '9.1': [['m', 'lajuKira', 4], ['m', 'jarakKira', 3], ['m', 'masaKira', 3], ['m', 'seragam', 3], ['m', 'tukarUnit', 3], ['m', 'masaMinit', 2], ['s', 'lajuPurata', 3], ['s', 'purataLaju', 2], ['s', 'grafJM', 4], ['k', 'k91', 3]],
-  '9.2': [['m', 'pecutanKira', 5], ['m', 'nyahpecutan', 4], ['m', 'jenisP', 3], ['m', 'unitKmjs', 3], ['m', 'bs', 3], ['s', 'lajuAkhir', 2], ['s', 'masaP', 2], ['s', 'tukarMs2', 1], ['s', 'tukarKmj2', 1], ['s', 'grafLM', 3], ['k', 'k92', 3]]
+  '9.1': [['m', 'laju', 5], ['m', 'jarak', 4], ['m', 'masa', 3], ['m', 'padan', 2], ['m', 'tukar', 7], ['m', 'maksud', 2], ['m', 'kategori', 2], ['m', 'jadual', 3], ['s', 'seragam', 3], ['s', 'purata', 4], ['s', 'pukul', 3], ['s', 'grafJM', 3], ['s', 'lukisGraf', 1], ['s', 'banding', 2], ['s', 'silap1', 3], ['k', 'k91', 9]],
+  '9.2': [['m', 'pecut', 5], ['m', 'nyah', 4], ['m', 'meter', 2], ['m', 'jenis', 3], ['m', 'jadualL', 4], ['m', 'maksudP', 3], ['m', 'saat', 3], ['s', 'betul', 1], ['s', 'akhir', 3], ['s', 'masaP', 3], ['s', 'tukarP', 4], ['s', 'kmj2', 2], ['s', 'duaUnit', 1], ['s', 'ms2', 2], ['s', 'grafLM', 2], ['s', 'lukisLM', 1], ['s', 'silap2', 2], ['s', 'peratus', 2], ['k', 'k92', 9]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan nombor + unit: jawapan + calon kesilapan biasa (unik, positif)
-function pcOpts(ans, cands, f, allowNeg) {
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!isFinite(c) || (!allowNeg && c <= 0) || Math.abs(Math.round(c * 100) - c * 100) > 1e-6) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  const st = Math.abs(ans) >= 20 ? Math.max(1, Math.round(Math.abs(ans) / 10)) : 1;
-  for (let k = 1; w.length < 3 && k < 80; k++) { const vv = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * st; if (!allowNeg && vv <= 0) continue; const s = f(vv); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
+/* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim; tambahan hanya jika kurang daripada tiga
+function pcMcq(q, fig, ans, salahs, unit) {
+  const U = v => typeof v === 'number' ? pcN(v) + (unit ? ' ' + unit : '') : v, A = U(ans), seen = new Set([A]), w = [];
+  for (const c of shuffle(salahs)) { if (c == null || (typeof c === 'number' && (c === 0 || !isFinite(c)))) continue; const s = U(c); if (seen.has(s)) continue; seen.add(s); w.push(s); if (w.length === 3) break; }
+  for (let k = 2; w.length < 3 && k < 30; k++) { const s = U(ans * k); if (!seen.has(s)) { seen.add(s); w.push(s); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(A) };
 }
-function pcOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const pcMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const pcFU = u => x => pcU(x, u);
 const CQGEN = {
-  laju: [
-    () => {
-      const kind = pick(['ms', 'kmj']), U = PCUNIT[kind], v = kind === 'ms' ? ri(2, 12) : pick([40, 50, 60, 70, 80, 90]), t = kind === 'ms' ? ri(3, 12) : ri(2, 5), d = v * t;
-      return pcMcq(`Jarak ${d} ${U.du} dilalui dalam ${t} ${U.tu}. Berapakah lajunya?`, pcTrip(['Mula', 'Tamat'], [{ d: `${d} ${U.du}`, t: `${t} ${U.tu}` }]), pcOpts(v, [d * t, v + t, d - t, v * 2], pcFU(U.vu)));
-    },
-    () => {
-      let v, tm; do { v = pick([40, 48, 60, 64, 72, 80, 90, 100]); tm = pick([30, 45, 90, 150, 75]); } while ((v * tm) % 60);
-      const d = v * tm / 60, h = Math.floor(tm / 60), mm = tm % 60;
-      if (Math.random() < .5) return pcMcq(`Sebuah kereta bergerak pada ${v} km/j selama ${pcJM(tm)}. Berapakah jarak yang dilalui?`, pcTrip(['Mula', 'Tamat'], [{ d: '? km', t: pcJM(tm) }]), pcOpts(d, [v * (h + mm / 100), v * tm, v + tm, d + v / 2], pcFU('km')));
-      const o = pcOptsT(pcJM(tm), [pcJM(tm + 15), pcJM(Math.max(15, tm - 15)), pcJM(tm + 60), pcJM(tm + 30), pcJM(tm * 2)]);
-      return pcMcq(`Sebuah bas bergerak sejauh ${d} km pada laju seragam ${v} km/j. Berapakah masa yang diambil?`, pcTrip(['Mula', 'Tamat'], [{ d: `${d} km`, t: '? jam' }]), o);
-    },
-    () => {
-      let v, tm, d; do { tm = pick([10, 12, 15, 20, 30, 40, 45]); v = ri(6, 20) * 6; d = v * tm / 60; } while (!Number.isInteger(d) || d < 2);
-      return pcMcq(`Sebuah motosikal bergerak ${d} km dalam ${tm} minit. Berapakah lajunya dalam km/j?`, pcTrip(['Mula', 'Tamat'], [{ d: `${d} km`, t: `${tm} minit` }]), pcOpts(v, [d * tm, v / 2, v * 2, d * 6, v + 10], pcFU('km/j')));
-    }
-  ],
-  purata: [
-    () => {
-      let d1, d2, t1, t2; do { t1 = ri(1, 3); t2 = ri(1, 3); d1 = t1 * pick([40, 50, 60, 70, 80]); d2 = t2 * pick([40, 50, 60, 70, 80, 90]); } while (!pcIsDec(d1 + d2, t1 + t2, 1));
-      const D = d1 + d2, T = t1 + t2;
-      return pcMcq(`Sebuah kereta bergerak ${d1} km dalam ${t1} jam, kemudian ${d2} km dalam ${t2} jam. Berapakah laju purata kereta itu?`, pcTrip(['A', 'B', 'C'], [{ d: `${d1} km`, t: `${t1} jam` }, { d: `${d2} km`, t: `${t2} jam` }]), pcOpts(D / T, [(d1 / t1 + d2 / t2) / 2, D, D / t1, D / T + 10, (d1 + d2) / 2], pcFU('km/j')));
-    },
-    () => {
-      let d1, d2, t1, t2, rs; do { t1 = pick([60, 90, 120]); t2 = pick([60, 90, 120]); rs = pick([30, 60]); d1 = t1 / 60 * pick([40, 60, 80]); d2 = t2 / 60 * pick([40, 60, 80, 100]); } while (!Number.isInteger(d1) || !Number.isInteger(d2) || !pcIsDec((d1 + d2) * 60, t1 + t2 + rs, 1) || !pcIsDec((d1 + d2) * 60, t1 + t2, 1));
-      const D = d1 + d2, T = t1 + t2 + rs;
-      return pcMcq(`Sebuah bas bergerak ${d1} km dalam ${pcJM(t1)}, berhenti ${pcJM(rs)}, kemudian bergerak ${d2} km dalam ${pcJM(t2)}. Berapakah laju purata bas itu?`, pcTrip(['A', 'B', 'C'], [{ d: `${d1} km`, t: pcJM(t1) }, { d: `${d2} km`, t: pcJM(t2) }], { 1: `rehat ${pcJM(rs)}` }), pcOpts(D * 60 / T, [D * 60 / (t1 + t2), D / T, D * 60 / T + 5, D * 60 / T - 5], pcFU('km/j')));
-    },
-    () => { const q = PC.grafJM(pcRG, pick([0, 2, 3])), n = parseFloat(q.ans.replace('−', '-')), u = q.ans.split(' ').slice(1).join(' '); return pcMcq(q.q.replace('Graf jarak-masa di bawah', 'Graf jarak-masa ini').replace('di bawah', 'ini'), q.fig, pcOpts(n, [n * 2, n / 2, n + 10, n - 10], pcFU(u))); }
-  ],
-  unit: [
-    () => { const k = ri(1, 7), v = 18 * k; return pcMcq(`Tukarkan ${v} km/j kepada m/s.`, pcTrip(['0 jam', '1 jam'], [{ d: `${v} km`, t: '1 jam' }]), pcOpts(5 * k, [v * 3.6, 5 * k + 5, v / 10, 10 * k, 18 * k / 5], pcFU('m/s'))); },
-    () => { const v = ri(2, 25); return pcMcq(`Tukarkan ${v} m/s kepada km/j.`, pcTrip(['0 s', '1 s'], [{ d: `${v} m`, t: '1 saat' }]), pcOpts(v * 3.6, [v * 60, v * 36, v * 3.6 + 3.6, v * 3.6 - 3.6, v / 3.6], pcFU('km/j'))); },
-    () => {
-      if (Math.random() < .5) { const v = ri(2, 15); return pcMcq(`${v} m/s = ? m/min`, pcTrip(['0 s', '60 s'], [{ d: '? m', t: '1 minit' }]), pcOpts(v * 60, [v * 3600, v * 6, v * 100, v * 60 + 60], pcFU('m/min'))); }
-      let a, t; do { a = ri(1, 4); t = ri(2, 10); } while ((a * t) % 5); const dv = a * t * 3.6;
-      return pcMcq(`Laju bertambah ${pcN(dv)} km/j dalam ${t} s. Berapakah pecutan dalam m/s²?`, pcGauges(0, dv, `${t} s`, 'km/j'), pcOpts(a, [dv / t, a * 3.6, a + 1, a * t], pcFU('m/s²')));
-    }
-  ],
-  pecutan: [
-    () => { const a = ri(1, 6), t = ri(2, 8), u = ri(0, 10), v = u + a * t; return pcMcq(`Laju bertambah daripada ${u} m/s kepada ${v} m/s dalam ${t} s. Berapakah pecutannya?`, pcGauges(u, v, `${t} s`), pcOpts(a, [v - u, v / t, (u + v) / t, a + 2, t], pcFU('m/s²'))); },
-    () => {
-      if (Math.random() < .5) { const a = ri(1, 5), t = ri(2, 6), v = ri(0, 8), u = v + a * t; return pcMcq(`Sebuah kereta membrek. Lajunya berkurang daripada ${u} m/s kepada ${v} m/s dalam ${t} s. Berapakah pecutannya?`, pcGauges(u, v, `${t} s`), pcOpts(-a, [a, -(u - v), -(u + v) / t, -a - 1, -a + 1 || -2], pcFU('m/s²'), true)); }
-      const kind = pick(['pos', 'neg', 'zero']), u = ri(5, 15), v = kind === 'pos' ? u + ri(3, 10) : kind === 'neg' ? u - ri(3, 5) : u;
-      return pcMcq(`Laju sebuah objek berubah daripada ${u} m/s kepada ${v} m/s. Objek itu mengalami …`, pcGauges(u, v, '4 s'), pcOptsT({ pos: 'Pecutan', neg: 'Nyahpecutan', zero: 'Pecutan sifar' }[kind], ['Pecutan', 'Nyahpecutan', 'Pecutan sifar', 'Pegun']));
-    },
-    () => {
-      if (Math.random() < .5) { const a = ri(1, 5), t = ri(2, 8), u = ri(0, 15), v = u + a * t; return pcMcq(`Laju awal ${u} m/s, pecutan ${a} m/s², masa ${t} s. Berapakah laju akhir?`, pcGauges(u, v, `${t} s`).replace(`>${v} m/s<`, '>? m/s<'), pcOpts(v, [u + a, a * t, u * a * t, v + a], pcFU('m/s'))); }
-      const a = ri(2, 15), t = ri(2, 8), v = a * t;
-      return pcMcq(`Sebuah kereta memecut dari keadaan pegun hingga ${v} km/j dalam ${t} s. Berapakah pecutannya?`, pcGauges(0, v, `${t} s`, 'km/j'), pcOpts(a, [v, v * t, a + 2, a * 2], pcFU('km/j per s')));
-    }
-  ]
+  laju: L => {
+    if (L === 0) { const [d, t, v] = pick([[150, 3, 50], [240, 4, 60], [160, 2, 80], [270, 3, 90], [350, 5, 70], [200, 5, 40]]); return pcMcq(`Sebuah kereta bergerak sejauh ${d} km dalam masa ${t} jam. Berapakah lajunya?`, '', v, [d * t, v * 2, d - t, v + 10], 'km/j'); }
+    if (L === 1) { const [v, m] = pick([[80, 90], [60, 150], [90, 40], [100, 45], [84, 75], [72, 20]]), d = v * m / 60; if (ri(0, 1)) { const h = Math.floor(m / 60), k = m % 60; return pcMcq(`Sebuah bas bergerak dengan laju ${v} km/j selama ${pcJM(m)}. Berapakah jarak yang dilalui?`, '', d, [v * (h + k / 100), v / (m / 60), d + v / 2, d * 2], 'km'); } return pcMcq(`Sebuah bas bergerak sejauh ${d} km dengan laju ${v} km/j. Berapakah masa yang diambil?`, '', pcJM(m), [pcJM(m + 30), pcJM(m + 15), pcJM(m > 20 ? m - 15 : m + 25), pcJM(m * 2)]); }
+    const [d, t, v] = pick([[12, 10, 72], [18, 15, 72], [20, 12, 100], [27, 20, 81], [30, 25, 72], [45, 30, 90], [16, 12, 80]]); return pcMcq(`Sebuah motosikal bergerak sejauh ${d} km dalam masa ${t} minit. Berapakah lajunya dalam km/j?`, '', v, [d / t, d * t, v / 2, v + 12].filter(pcEx), 'km/j');
+  },
+  purata: L => {
+    if (L === 0) { const [a, s, b, t] = pick([[60, 1, 140, 3], [100, 2, 140, 2], [150, 2, 150, 3], [120, 2, 60, 1], [80, 1, 220, 4], [90, 1, 150, 2]]), D = a + b, T = s + t; return pcMcq(`Sebuah kereta bergerak sejauh ${a} km dalam masa ${s} jam dan kemudian ${b} km dalam masa ${t} jam. Berapakah laju puratanya?`, '', D / T, [(a / s + b / t) / 2, D / 2, D / T + 10, D / T - 10], 'km/j'); }
+    if (L === 1) { const [a, s, b, t, R] = pick([[60, 60, 80, 90, 30], [90, 60, 60, 60, 60], [100, 90, 80, 60, 30], [120, 90, 60, 60, 30], [70, 60, 110, 90, 30]]), D = a + b, T = s + t + R; return pcMcq(`Sebuah bas bergerak sejauh ${a} km dalam masa ${pcJM(s)}, berhenti selama ${pcJM(R)}, kemudian bergerak sejauh ${b} km dalam masa ${pcJM(t)}. Berapakah laju puratanya?`, '', D * 60 / T, [D * 60 / (s + t), D * 60 / T + 10, D * 60 / T - 10, (a * 60 / s + b * 60 / t) / 2], 'km/j'); }
+    const [p, a, b, c, d] = pick([[80, 1, 2, 200, 4], [90, 1.5, 2, 210, 3.5], [60, 1, 1.5, 180, 3], [120, 2, 3, 300, 5]]), G = pcGraf(Object.assign({ xm: d * 1.08, ym: c * 1.08, xt: [a, b, d], yt: [p, c], pandu: [[a, p], [b, p], [d, c]], S: [{ p: [[0, 0], [a, p], [b, p], [d, c]] }] }, PCJMg())); return pcMcq('Berapakah laju purata bagi keseluruhan perjalanan ini?', G, c / d, [p / a, (c - p) / (d - b), c / (d - b + a), c / d + 10], 'km/j');
+  },
+  unit: L => {
+    if (L === 0) { const v = pick([60, 120, 90, 75, 105]); return ri(0, 1) ? pcMcq(`Tukarkan ${v} km/j kepada km/min.`, '', v / 60, [v * 60, v / 3600 * 100, v / 6, v / 100].filter(pcEx), 'km/min') : (k => pcMcq(`Tukarkan ${k} m/s kepada m/min.`, '', k * 60, [k / 60, k * 3600, k * 100, k * 6].filter(pcEx), 'm/min'))(ri(2, 15)); }
+    if (L === 1) { const k = ri(1, 7), v = 18 * k; return ri(0, 1) ? pcMcq(`Tukarkan ${v} km/j kepada m/s.`, '', 5 * k, [v * 3.6, v / 60, 10 * k, v * 1000 / 60], 'm/s') : pcMcq(`Tukarkan ${5 * k} m/s kepada km/j.`, '', v, [5 * k / 3.6, 5 * k * 60, 5 * k * 36, 9 * k], 'km/j'); }
+    const [v, t] = pick([[90, 5], [72, 4], [108, 10], [54, 3], [36, 5], [90, 10]]); return ri(0, 1) ? pcMcq(`Sebuah kereta bergerak daripada keadaan pegun dan mencapai laju ${v} km/j dalam masa ${t} saat. Berapakah pecutannya dalam m/s²?`, '', v / 3.6 / t, [v / t, v / 3.6, v * 3.6 / t, v / t / 6], 'm/s²') : (([d, m]) => pcMcq(`Laju sebuah lori bertambah sebanyak ${d} km/j dalam masa ${m} minit. Berapakah pecutannya dalam km/j²?`, '', d * 60 / m, [d / m, d * m, d * m / 60, d * 30 / m], 'km/j²'))(pick([[30, 10], [20, 5], [45, 15], [24, 12], [40, 20]]));
+  },
+  pecutan: L => {
+    if (L === 0) { const a = ri(2, 6), t = pick([3, 4, 5, 6]), u = ri(1, 10), v = u + a * t; return pcMcq(`Laju sebuah motosikal bertambah daripada ${u} m/s kepada ${v} m/s dalam masa ${t} saat. Berapakah pecutannya?`, '', a, [v - u, v / t, (u + v) / t, a * t * t], 'm/s²'); }
+    if (L === 1) { const a = ri(2, 5), t = pick([3, 4, 5, 6]), v = ri(0, 1) ? 0 : ri(2, 8), u = v + a * t; return pcMcq(`Laju sebuah bas berkurang daripada ${u} m/s kepada ${v} m/s dalam masa ${t} saat. Berapakah pecutannya?`, pcGauges(u, v, `${t} s`), -a, [a, -(u - v), v ? -(u + v) / t : -a / 2, u / t], 'm/s²'); }
+    if (ri(0, 1)) { const a = pick([1.5, 2, 2.5, 3, 4]), t = pick([4, 6, 8]), u = ri(5, 15), v = u + a * t; return pcMcq(`Laju awal sebuah kereta ialah ${u} m/s dan pecutannya ialah ${a} m/s². Berapakah lajunya selepas ${t} saat?`, '', v, [u + a, a * t, u * a + t, v + a], 'm/s'); }
+    const [V, a, b, c] = pick([[20, 8, 20, 25], [15, 6, 16, 22], [24, 12, 30, 38], [18, 4, 14, 20]]); return pcMcq('Berapakah nyahpecutan kenderaan ini sebelum berhenti?', pcGraf(Object.assign({ xm: c * 1.08, ym: V * 1.15, xt: [a, b, c], yt: [V], pandu: [[a, V], [b, V]], S: [{ p: [[0, 0], [a, V], [b, V], [c, 0]], c: 'am' }] }, PCLMg)), V / (c - b), [V / a, V / c, V / (b - a), V * (c - b)], 'm/s²');
+  }
 };
 const CQT = { laju: 'Laju, jarak & masa', purata: 'Laju purata', unit: 'Tukar unit', pecutan: 'Pecutan & nyahpecutan' };
-function pcCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.laju;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['laju', 'laju', 'unit', 'pecutan', 'purata'] : Object.keys(CQT);
-  return pcCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return pcCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
