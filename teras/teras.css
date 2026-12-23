@@ -127,9 +127,11 @@ sup .fr{vertical-align:baseline;font-size:1em;line-height:1.02}
 .lsh{display:none}
 g.rv.hid{visibility:hidden}
 .slfoot{flex:none;display:flex;align-items:center;gap:12px;padding:12px 24px calc(12px + var(--sab));border-top:1px solid var(--bd);background:var(--nav)}
-.dots{display:flex;align-items:center;gap:7px;margin:0 auto}
-.dots i{display:block;width:11px;height:11px;border-radius:6px;background:var(--dim)}
-.dots i.on{width:30px;background:var(--c)}
+.dots{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.5vw,7px);margin:0 auto;flex:0 1 auto;min-width:0;overflow:hidden}
+.dots i{display:block;flex:0 1 11px;min-width:2px;width:11px;height:11px;border-radius:6px;background:var(--dim)}
+.dots i.on{flex-basis:30px;min-width:14px;width:30px;background:var(--c)}
+@media (min-width:601px){.slfoot .btn{flex:none;white-space:nowrap}}
+@media (min-width:601px) and (max-width:740px){.slfoot .dots{visibility:hidden}}
 .hint{font-size:13px;color:var(--mu);white-space:nowrap}
 
 /* ---------- TEROKA ---------- */
