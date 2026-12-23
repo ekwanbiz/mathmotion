@@ -56,7 +56,7 @@ const sv=$('sv');$('a').oninput=draw;$('b').oninput=draw;
 const poly=(pts,c)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
 function draw(){const a=+$('a').value,b=+$('b').value,c2=a*a+b*b,c=Math.sqrt(c2);
  $('al').textContent='Tapak a = '+a;$('bl').textContent='Tinggi b = '+b;
- const k=Math.min(250/(a+b),40),O=[260,230],P1=[O[0]+a*k,O[1]],P2=[O[0],O[1]-b*k];
+ const k=Math.min(215/(a+b),40),O=[260,230],P1=[O[0]+a*k,O[1]],P2=[O[0],O[1]-b*k];
  const d=[P2[0]-P1[0],P2[1]-P1[1]];
  let s=poly([O,P1,[P1[0],O[1]+a*k],[O[0],O[1]+a*k]],'#FBBF24')+poly([O,P2,[O[0]-b*k,P2[1]],[O[0]-b*k,O[1]]],'#38BDF8')+poly([P1,P2,[P2[0]-d[1],P2[1]+d[0]],[P1[0]-d[1],P1[1]+d[0]]],'#F472B6');
  s+=poly([O,P1,P2],'#E6EDF7')+`<path d="M${O[0]+14} ${O[1]} L${O[0]+14} ${O[1]-14} L${O[0]} ${O[1]-14}" fill="none" stroke="#E6EDF7" stroke-width="2"/>`;

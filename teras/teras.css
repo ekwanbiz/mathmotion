@@ -901,3 +901,13 @@ html.t2 .slbar{border-bottom:2px solid var(--line)}
 .lv-drag{cursor:grab}.lv-drag:active{cursor:grabbing}
 @media (max-width:600px){.lv{font-size:14px}.lv-chips{grid-template-columns:repeat(3,1fr)}.lv svg.lv-svg{max-height:44vh}}
 @media print{.lv-bar,.lv-cuba,.lv-chips{display:none}}
+
+/* nota: grid dalam slides.js jadi satu lajur pada skrin sempit */
+@media (max-width:1000px){.stage .slide.full [style*="grid-template-columns:1fr 1fr;"]:has(>.rv>svg[style*="flex:none"]){grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:600px){.stage .slide.full .sl-table{flex-shrink:0}
+.stage .slide [style*="grid-template-columns:repeat(3"],.stage .slide [style*="grid-template-columns:repeat(4"],.stage .slide [style*="grid-template-columns:1fr 1fr;"],.stage .slide [style*="grid-template-columns:1fr 1fr\""],.stage .slide [style*="fr 55fr"]{grid-template-columns:minmax(0,1fr)!important}
+.stage .slide [style*="display:grid"]>*{min-width:0}
+.stage .slide.full .rv:has(>svg[style*="flex:none"]){flex-direction:column;align-items:stretch!important}
+.stage .slide pre{overflow-x:auto;max-width:100%}
+.stage .slide [style*="minmax(max(420px"]{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:760px){.stage .slide .fr{max-width:100%}.stage .slide .fr>span{white-space:normal;max-width:100%}}
