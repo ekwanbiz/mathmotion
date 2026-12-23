@@ -33,9 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kad .row{width:100%;display:flex;gap:.8cqw}
 .kad .pri{width:100%;height:4.5cqw;border-radius:1.25cqw;border:0;background:var(--ac);color:#0B1220;font-weight:800;font-size:1.5cqw}
 .kad .sec{flex:1;height:4cqw;border-radius:1.1cqw;border:2px solid var(--bd);background:none;font-weight:700;font-size:1.25cqw;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--tx)}
-#pusing{position:fixed;inset:0;background:#0B1220;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9}
-#pusing div{display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--mu)}#pusing b{font-size:22px;color:var(--tx)}
-#pusing[hidden],[hidden]{display:none!important}
+[hidden]{display:none!important}
 .q.amar{animation:amar .5s ease-in-out 3 alternate}
 .q.amar #qtx{color:var(--ac)}
 @keyframes amar{to{background:color-mix(in srgb,var(--ac) 35%,#0B1220)}}

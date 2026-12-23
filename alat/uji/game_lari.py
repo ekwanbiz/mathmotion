@@ -30,5 +30,10 @@ with sync_playwright() as p:
     g.evaluate("TMG.cedera()"); g.wait_for_selector('#kSem', timeout=T); g.click('#kSem'); g.wait_for_timeout(500); semak('main semula', g.evaluate("!TMG.over&&TMG.nyawa===3&&TMG.skor===0&&document.getElementById('lrKad').hidden")); g.close()
     g = buka('asas', vp={'width': 844, 'height': 390}, has_touch=True, is_mobile=True); g.tap('#kMula'); g.wait_for_timeout(400)
     g.tap('#sR'); a = g.evaluate("TMG.scene.lane"); g.tap('#sL'); g.tap('#sL'); semak('butang sentuh kiri/kanan', a == 2 and g.evaluate("TMG.scene.lane") == 0); g.tap('#sJ'); semak('butang LOMPAT', g.evaluate("TMG.scene.lompatT>=0"))
+    g.close(); g = buka('asas', vp={'width': 390, 'height': 700}, has_touch=True, is_mobile=True)   # app Threads: skrin terkunci tegak
+    r = g.evaluate("(()=>{const f=TMG.$('frame').getBoundingClientRect();return [TMG.tegak,f.width<=390.5,f.height>600]})()"); semak('skrin tegak: game pusing sendiri dan muat', r == [True, True, True], r)
+    g.tap('#kMula'); g.wait_for_timeout(400); g.tap('#sR'); semak('skrin tegak: butang sentuh', g.evaluate("TMG.scene.lane") == 2)
+    f = g.evaluate("(()=>{const F=TMG.$('frame').getBoundingClientRect();return [F.right-.6*F.width,F.top+.5*F.height]})()"); g.touchscreen.tap(*f); g.wait_for_timeout(150)
+    semak('skrin tegak: titik sentuh tepat', g.evaluate("(()=>{const q=TMG.game.input.pointers.find(p=>p.downTime>0),k=TMG.game.scale.width/1280;return Math.abs(q.x/k-640)<8&&Math.abs(q.y/k-432)<8})()"))
     semak('tiada ralat', not ralat, ralat); b.close()
 print('\nSEMUA LULUS' if not gagal else '\nGAGAL: ' + ', '.join(gagal)); raise SystemExit(bool(gagal))

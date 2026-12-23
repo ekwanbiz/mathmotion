@@ -114,12 +114,24 @@ TMG.mula = () => {
 
 /* ---------- muat skrip bab + enjin + game ---------- */
 function tgMuat(src) { return new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(src); document.body.appendChild(e); }); }
+/* Skrin tegak (cth. pautan dibuka dalam app Threads atau TikTok yang mengunci skrin): pusingkan game sendiri 90°,
+   jadi murid hanya perlu pegang telefon mendatar. Tidak bergantung pada pengesan putaran telefon. */
 TMG.pusing = () => {
-  TMG.$('pusing').hidden = !(TMG.touch && innerHeight > innerWidth);
   /* ukur ruang skrin yang betul-betul nampak (tanpa bar alamat pelayar) supaya bahagian atas game tidak terpotong */
-  const vv = window.visualViewport, w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight, wr = TMG.$('wrap');
-  wr.style.height = h + 'px'; wr.style.width = w + 'px'; TMG.$('frame').style.width = Math.min(w, h * 16 / 9) + 'px';
+  const vv = window.visualViewport, w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight, t = TMG.tegak = TMG.touch && h > w, L = t ? h : w, T = t ? w : h;
+  Object.assign(TMG.$('wrap').style, { inset: 'auto', left: (t ? w : 0) + 'px', top: '0', width: L + 'px', height: T + 'px', transformOrigin: '0 0', transform: t ? 'rotate(90deg)' : 'none' });
+  TMG.$('frame').style.width = Math.min(L, T * 16 / 9) + 'px';
   scrollTo(0, 0);
+};
+/* sentuhan dalam game yang dipusing: tukar kedudukan skrin kepada kedudukan game */
+TMG.betulkanSentuh = () => {
+  const P = Phaser.Input.InputManager.prototype, asal = P.transformPointer;
+  P.transformPointer = function (ptr, px, py, gerak) {
+    if (!TMG.tegak) return asal.call(this, ptr, px, py, gerak);
+    const W = TMG.$('wrap'), F = TMG.$('frame'), k = this.game.scale.width / F.clientWidth, lebar = parseFloat(W.style.left);
+    ptr.prevPosition.x = ptr.position.x; ptr.prevPosition.y = ptr.position.y;
+    ptr.position.x = (py - scrollY - (W.clientWidth - F.clientWidth) / 2) * k; ptr.position.y = (lebar - (px - scrollX) - (W.clientHeight - F.clientHeight) / 2) * k;
+  };
 };
 (async () => {
   addEventListener('resize', TMG.pusing); addEventListener('orientationchange', () => setTimeout(TMG.pusing, 300)); if (window.visualViewport) visualViewport.addEventListener('resize', TMG.pusing); TMG.pusing();
@@ -128,7 +140,7 @@ TMG.pusing = () => {
   try {
     if (TMG.bab.asas) await tgMuat('asas-soalan.js');
     else { await tgMuat('../' + TMG.bab.id + '/bab.js'); await tgMuat('../teras/asas.js'); await tgMuat('../' + TMG.bab.id + '/soalan.js'); }
-    await tgMuat('lib/phaser.min.js'); if (window.tmPatchPhaser) tmPatchPhaser(); if (TMG.gid === 'lari') await tgMuat('lari-seni.js'); await tgMuat(TMG.gid + '.js'); if (GAMEDEF.sedia) await GAMEDEF.sedia;
+    await tgMuat('lib/phaser.min.js'); TMG.betulkanSentuh(); if (window.tmPatchPhaser) tmPatchPhaser(); if (TMG.gid === 'lari') await tgMuat('lari-seni.js'); await tgMuat(TMG.gid + '.js'); if (GAMEDEF.sedia) await GAMEDEF.sedia;
     await Promise.all([document.fonts.load('700 30px "Space Grotesk"'), document.fonts.load('800 20px Inter')]).catch(() => {});
   } catch (e) { TMG.ralat('Gagal memuatkan game. Semak sambungan internet dan cuba lagi.'); return; }
   if (typeof gq !== 'function') { TMG.ralat('Bab ini belum ada soalan untuk game.'); return; }

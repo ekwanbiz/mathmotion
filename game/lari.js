@@ -278,7 +278,7 @@ const lrKad = {
   buka(opts, peta, lane) {
     const e = this.sedia(); e.className = ''; e.innerHTML = peta.map((j, i) => { const o = j < 0 ? 'Tutup' : opts[j], n = [...o].length; return `<div class="k${j < 0 ? ' tt' : n > 18 ? ' pg' : n > 11 ? ' pj' : ''}" style="--w:${LR_CSS[i]}"></div>`; }).join('') + '<div class="m"><i></i></div>';
     peta.forEach((j, i) => { e.children[i].textContent = j < 0 ? 'Tutup' : opts[j]; }); e.hidden = false; this.bar = e.querySelector('i'); this.pilih(lane);
-    const F = TMG.$('frame').getBoundingClientRect(); e.style.top = (TMG.$('qbox').getBoundingClientRect().bottom - F.top + F.width * .01) + 'px';
+    const q = TMG.$('qbox'); e.style.top = (q.offsetTop + q.offsetHeight + TMG.$('frame').clientWidth * .01) + 'px';
   },
   pilih(n) { if (this.el && !this.el.hidden && !this.el.classList.contains('siap')) [...this.el.querySelectorAll('.k')].forEach((k, i) => k.classList.toggle('on', i === n)); },
   masa(t) { if (this.bar) { this.bar.style.transform = `scaleX(${t})`; this.bar.style.background = t < .3 ? '#F87171' : '#FBBF24'; } },
