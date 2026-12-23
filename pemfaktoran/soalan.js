@@ -310,7 +310,7 @@ PF.bezaL = (r, i) => {
 const pfTri = r => pfFix(() => { const a = r.p([2, 2, 3, 3, 4, 5, 6, 8, 9, 12]), f = pfFakN(a), p = r.p(f); return [p, r.p([1, -1]) * r.i(1, 7), a / p, r.p([1, -1]) * r.i(1, 7)]; }, x => pfGcd(x[0], x[1]) === 1 && pfGcd(x[2], x[3]) === 1 && x[0] * x[3] + x[1] * x[2] !== 0 && Math.abs(x[1] * x[3]) <= 24 && x[0] >= x[2]);
 PF.tri2 = r => {
   const v = r.p(PFV1), [p, q, s, t] = pfTri(r), A = pfL(p, v, q), B = pfL(s, v, t), H = pfMul(A, B), x = c => pfS(pfX(v, c));
-  return pfQ(`Faktorkan ungkapan algebra berikut.<br>${pfP(H)}`, pfI(pfDuaK(A, B)), [`Gunakan pendaraban silang dengan ${pfI(x(p))} dan ${pfI(x(s))}, serta ${fmt(q)} dan ${fmt(t)}.`, pfI(`${x(q * s)} + (${x(p * t)}) = ${x(p * t + q * s)}`), pfI(`${pfS(H)} = ${pfDuaK(A, B)}`)], '', pfSilang(pfSilangL(p, q, s, t, v)));
+  return pfQ(`Faktorkan ungkapan algebra berikut.<br>${pfP(H)}`, pfI(pfDuaK(A, B)), [`Gunakan pendaraban silang dengan ${pfI(x(p))} dan ${pfI(x(s))}, serta ${fmt(q)} dan ${fmt(t)}.`, pfI(`${x(q * s)} + ${p * t < 0 ? `(${x(p * t)})` : x(p * t)} = ${x(p * t + q * s)}`), pfI(`${pfS(H)} = ${pfDuaK(A, B)}`)], '', pfSilang(pfSilangL(p, q, s, t, v)));
 };
 PF.triNeg = r => {
   const v = r.p(PFV1), [p, q, s, t] = pfFix(() => pfTri(r), x => x[2] < 4), A = pfL(p, v, q), B = pfL(-s, v, -t), H = pfMul(A, B);

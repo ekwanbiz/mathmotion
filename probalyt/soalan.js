@@ -26,7 +26,7 @@ const PBNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nur
 const pbJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
 const pbA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
 const pbTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const PBCOL = { merah: 'rd', biru: 'tr', hijau: 'gr', kuning: 'am', ungu: 'pu', oren: 'pa' };
+const PBCOL = { merah: 'rd', biru: 'tr', hijau: 'gr', kuning: 'kn,#EAB308', ungu: 'pu', oren: 'pa' };
 const PBCN = Object.keys(PBCOL), PBVOK = 'AEIOU';
 
 // peristiwa bagi satu nombor bulat: [nama, syarat, nama pelengkap]

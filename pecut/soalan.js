@@ -65,7 +65,10 @@ function pcGraf(o) {
   if (o.grid) { for (let x = o.grid[0]; x <= o.xm + 1e-9; x += o.grid[0]) s += pcLn(X(x), oy, X(x), oy - PH, 'dim', 1); for (let y = o.grid[1]; y <= o.ym + 1e-9; y += o.grid[1]) s += pcLn(ox, Y(y), ox + PW, Y(y), 'dim', 1); }
   (o.pandu || []).forEach(([x, y]) => { s += pcLn(ox, Y(y), X(x), Y(y), 'mu', 1.4, '5 4') + pcLn(X(x), oy, X(x), Y(y), 'mu', 1.4, '5 4'); });
   s += pcLn(ox, oy, ox + PW + 16, oy, 'tx', 2) + pcLn(ox, oy, ox, oy - PH - 16, 'tx', 2) + `<path d="M${ox + PW + 11} ${oy - 4}l8 4-8 4M${ox - 4} ${oy - PH - 11}l4-8 4 8" style="fill:none;stroke:var(--tx)" stroke-width="2"/>` + pcT(ox - 9, oy + 11, pcI('O'), 'tx', 14);
-  (o.xt || []).forEach(x => { const [v, t] = Array.isArray(x) ? x : [x, pcN(x)]; s += pcLn(X(v), oy, X(v), oy + 4, 'tx', 1.6) + pcT(X(v), oy + 15, t, 'tx', 13); });
+  // label paksi masa yang terlalu rapat (contoh 14 dan 15) dijarakkan supaya tidak bertindih
+  const T = (o.xt || []).map(x => { const [v, t] = Array.isArray(x) ? x : [x, pcN(x)]; return { v, t, x: X(v), n: String(t).replace(/<[^>]*>/g, '').length }; }).sort((a, b) => a.v - b.v);
+  T.forEach((a, i) => { const b = T[i + 1]; if (!b) return; const k = (a.n + b.n) * 3.8 + 5 - (b.x - a.x); if (k > 0) { a.x -= k / 2; b.x += k / 2; } });
+  T.forEach(({ v, t, x }) => { s += pcLn(X(v), oy, X(v), oy + 4, 'tx', 1.6) + pcT(x, oy + 15, t, 'tx', 13); });
   (o.yt || []).forEach(y => { const [v, t] = Array.isArray(y) ? y : [y, pcN(y)]; s += pcLn(ox - 4, Y(v), ox, Y(v), 'tx', 1.6) + pcT(ox - 8, Y(v), t, 'tx', 13, 'end'); });
   (o.S || []).forEach(g => { s += `<polyline points="${g.p.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}" style="fill:none;stroke:var(--${g.c || 'rd'})" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`; if (g.titik) g.p.forEach(([x, y]) => { s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4" style="fill:var(--${g.c || 'rd'})"/>`; }); });
   (o.L || []).forEach(([x, y, t, dx, dy, c]) => { s += pcT(X(x) + (dx || 0), Y(y) + (dy || -12), t, c || 'tx', 14); });
