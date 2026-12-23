@@ -1,543 +1,338 @@
 'use strict';
 /* =================== GRAF GERAKAN · SOALAN BAB 7 GRAF GERAKAN (Tingkatan 4) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "gg" / "GG" supaya tidak bertembung dengan teras.
+// Semua nama global berawalan "gg" / "GG". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah harian ditulis penuh satu per satu dalam GGK1 / GGK2 bersama set nombor yang disemak.
 
-/* =================== pembantu nombor =================== */
-const ggR2 = x => Math.round(x * 100) / 100;
-const ggClean = (x, dp = 2) => { const k = Math.pow(10, dp); return Number.isFinite(x) && Math.abs(x * k - Math.round(x * k)) < 1e-7; };
-// nombor kemas: maksimum 2 t.p., tanda tolak sebenar, tiada −0
-const ggN = x => { const v = ggR2(x); return v === 0 ? '0' : fmt(v); };
-// rawak: ggRG untuk Latihan Kelas / games, ggRW (berbenih) untuk Lembaran Kerja
+/* =================== pembantu nombor & teks =================== */
+const ggKemas = (x, dp = 2) => Math.abs(x * 10 ** dp - Math.round(x * 10 ** dp)) < 1e-7;
+const ggN = x => { const v = Math.round(x * 100) / 100, s = String(Math.abs(v)).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); return (v < 0 ? '−' : '') + s.join('.'); };
+// nilai tepat: perpuluhan ringkas atau nombor bercampur
+function ggV(x) { if (ggKemas(x)) return ggN(x); const a = Math.abs(x), w = Math.floor(a + 1e-9), f = a - w; for (let d = 3; d < 60; d++) if (Math.abs(f * d - Math.round(f * d)) < 1e-7) return (x < 0 ? '−' : '') + (w ? ggN(w) : '') + fr(Math.round(f * d), d); return ggN(x); }
+const ggTepat = x => { if (ggKemas(x)) return true; for (let d = 3; d < 13; d++) if (Math.abs(x * d - Math.round(x * d)) < 1e-7) return true; return false; };
 const ggRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
 const ggRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const ggLc = s => s[0].toLowerCase() + s.slice(1);
+const ggPilih = (r, i, a) => (i == null ? r.p(a) : a[i % a.length]);
+const ggKJ = 'km\u00a0j<sup>−1</sup>', ggMS = 'm\u00a0s<sup>−1</sup>', ggMS2 = 'm\u00a0s<sup>−2</sup>';
+const GGNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey', 'Suria', 'Daniel'];
+const ggJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcde'[i]})</b> ${b}</span>`).join('')}</span>`;
+const ggA = (...a) => a.map((x, i) => `(${'abcde'[i]}) ${x}`).join('<br>');
+const ggTbl = (kepala, baris) => `<table class="jd" style="font-size:16px;margin:8px 0"><tbody>${baris.map((b, i) => `<tr><th style="padding:6px 8px">${kepala[i].replace(' (', '<br>(')}</th>${b.map(c => `<td style="padding:6px ${b.length > 4 ? 7 : 12}px">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const ggI = t => `<i>${t}</i>`;
+const ggDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+const ggJam24 = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + String(m % 60).padStart(2, '0');
+const ggPukul = m => { const h = Math.floor(m / 60) % 24; return `${h > 12 ? h - 12 : h}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'}`; };
+// unit: d jarak, t masa, v laju; k = faktor (masa graf → jam atau saat)
+const GGU = { jam: { d: 'km', t: 'jam', v: ggKJ, vs: 'km j⁻¹', k: 1 }, minit: { d: 'km', t: 'minit', v: ggKJ, vs: 'km j⁻¹', k: 60 }, saat: { d: 'm', t: 'saat', v: ggMS, vs: 'm s⁻¹', k: 1 } };
+const ggTU = (t, U) => (U.k === 60 ? fr(ggN(t), 60) : ggN(t)) + (U.k === 60 ? ' jam' : ' ' + U.t);
 
-/* =================== data bersama =================== */
-const GGU = {
-  jam: { t: 'jam', d: 'km', v: 'km/j', tl: 'Masa (jam)', dl: 'Jarak (km)' },
-  s: { t: 's', d: 'm', v: 'm/s', tl: 'Masa (s)', dl: 'Jarak (m)' },
-  min: { t: 'minit', d: 'km', v: 'km/j', tl: 'Masa (minit)', dl: 'Jarak (km)' }
-};
-const GGOBJ = {
-  jam: [['Sebuah kereta', 'kereta itu'], ['Sebuah bas', 'bas itu'], ['Sebuah lori', 'lori itu'], ['Sebuah van', 'van itu'], ['Sebuah motosikal', 'motosikal itu']],
-  s: [['Seorang pelari', 'pelari itu'], ['Sebuah kereta kawalan jauh', 'kereta kawalan jauh itu'], ['Seorang penunggang basikal', 'penunggang basikal itu'], ['Sebuah robot', 'robot itu'], ['Seekor kuda', 'kuda itu']],
-  min: [['Encik Rahman', 'Encik Rahman'], ['Puan Devi', 'Puan Devi'], ['Kak Mei', 'Kak Mei'], ['Abang Zul', 'Abang Zul']]
-};
-const GGLM = [['Sebuah kereta', 'kereta itu'], ['Sebuah motosikal', 'motosikal itu'], ['Sebuah kereta api', 'kereta api itu'], ['Sebuah bas', 'bas itu'], ['Seorang pelumba basikal', 'pelumba basikal itu'], ['Sebuah lori', 'lori itu']];
-const ggObj = (r, unit) => r.p(GGOBJ[unit]);
-const GGBS1 = [
-  ['Kecerunan graf jarak-masa mewakili laju objek.', true, 'Laju = jarak ÷ masa = kecerunan graf jarak-masa.'],
-  ['Garis mengufuk dalam graf jarak-masa menunjukkan objek bergerak dengan laju seragam.', false, 'Garis mengufuk bermaksud jarak tidak berubah, iaitu objek pegun.'],
-  ['Garis yang lebih curam dalam graf jarak-masa menunjukkan laju yang lebih tinggi.', true, 'Kecerunan yang lebih besar bermaksud laju yang lebih tinggi.'],
-  ['Laju purata ialah jumlah jarak dibahagi dengan jumlah masa.', true, 'Laju purata = jumlah jarak ÷ jumlah masa.'],
-  ['Masa berhenti tidak diambil kira semasa mengira laju purata.', false, 'Jumlah masa termasuk masa objek berhenti.'],
-  ['Garis yang turun dalam graf jarak-masa menunjukkan objek bergerak kembali ke arah titik mula.', true, 'Jarak dari titik mula berkurang, jadi objek bergerak kembali.'],
-  ['Dalam graf jarak-masa, paksi mencancang mewakili masa.', false, 'Paksi mencancang mewakili jarak; paksi mengufuk mewakili masa.'],
-  ['Jika graf jarak-masa kembali ke paksi masa, jumlah jarak yang dilalui ialah sifar.', false, 'Objek kembali ke titik mula, tetapi jarak pergi dan jarak balik tetap dilalui.']
-];
-const GGBS2 = [
-  ['Kecerunan graf laju-masa mewakili pecutan.', true, 'Pecutan = perubahan laju ÷ masa = kecerunan graf laju-masa.'],
-  ['Luas di bawah graf laju-masa mewakili jarak yang dilalui.', true, 'Jarak = luas di bawah graf laju-masa.'],
-  ['Garis mengufuk dalam graf laju-masa menunjukkan objek pegun.', false, 'Garis mengufuk bermaksud laju tidak berubah (laju seragam). Objek pegun hanya apabila laju = 0.'],
-  ['Kecerunan negatif dalam graf laju-masa menunjukkan nyahpecutan.', true, 'Laju berkurang, maka pecutan negatif, iaitu nyahpecutan.'],
-  ['Pecutan sifar bermaksud objek bergerak dengan laju seragam.', true, 'Laju tidak berubah, jadi pecutan = 0.'],
-  ['Luas di bawah graf laju-masa mewakili pecutan.', false, 'Luas di bawah graf laju-masa mewakili jarak. Pecutan ialah kecerunan graf.'],
-  ['Unit pecutan ialah m/s.', false, 'Unit pecutan ialah m/s² (laju ÷ masa).'],
-  ['Nyahpecutan 3 m/s² bermaksud laju berkurang 3 m/s setiap saat.', true, 'Nyahpecutan ialah kadar laju berkurang.']
-];
-const GGGERAK = {
-  acc: ['Pecutan (laju bertambah)', 'Garis naik dari kiri ke kanan: laju bertambah, maka objek memecut.', 'nyahpecutan'],
-  uni: ['Laju seragam (pecutan sifar)', 'Garis mengufuk: laju tidak berubah, maka objek bergerak dengan laju seragam.', 'pegun'],
-  dec: ['Nyahpecutan (laju berkurang)', 'Garis turun dari kiri ke kanan: laju berkurang, maka objek mengalami nyahpecutan.', 'pecutan']
-};
-
-/* =================== rajah: graf gerakan =================== */
-const ggT = (x, y, t, c = 'tx', sz = 15, a = 'middle', w = 700) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const ggL = (p, q, c, w = 3.5, dash) => `<line x1="${+p[0].toFixed(1)}" y1="${+p[1].toFixed(1)}" x2="${+q[0].toFixed(1)}" y2="${+q[1].toFixed(1)}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="6 5"' : ''}/>`;
-// o = { tmax, ymax, xt:[[nilai,label]], yt:[[nilai,label]], grid:{x,y}, xlab, ylab, lines:[{pts,c,w}], areas:[{pts,c}], guides:[[t,v]], dots:[{t,v,c,l,dx,dy,a}], texts:[{t,v,s,c,size,a}], table:[[...],[...]], label }
+/* =================== rajah: graf gerakan ===================
+   o = { u, jenis: 'j' | 'l', garis: [{ p: [[t, y] …], c, n: nama, nt, dy }], X: [[nilai, label]], Y: [[nilai, label]], maxT, maxY, petak: [gx, gy], huruf: [[t, y, 'A', dx, dy]], kosong, luas: [[p, c]], tl } */
 function ggGraf(o) {
-  const tb = o.table ? 58 : 0, W = 360, H = 264 + tb, L = 62, T = 34 + tb, R = 328, B = 214 + tb;
-  const X = t => L + (R - L) * t / o.tmax, Y = v => B - (B - T) * v / o.ymax;
+  const U = GGU[o.u], W = 460, H = 330, L = 66, R = 410, T = 44, B = 262, g = o.garis || [], P = g.flatMap(l => l.p);
+  const mt = o.maxT || Math.max(...P.map(p => p[0])) * 1.04, my = o.maxY || Math.max(...P.map(p => p[1])) * 1.06, X = t => +(L + (R - L) * t / mt).toFixed(1), Y = y => +(B - (B - T) * y / my).toFixed(1);
+  const it = t => String(t).replace(/[a-zA-Z]/g, m => `<tspan font-style="italic">${m}</tspan>`), huruf = t => /[a-zA-Z]/.test(t);
   let s = '';
-  if (o.table) {
-    const cols = o.table[0].length, cw = (W - 16) / cols;
-    o.table.forEach((row, ri) => row.forEach((c, ci) => {
-      s += `<rect x="${+(8 + ci * cw).toFixed(1)}" y="${4 + ri * 25}" width="${+cw.toFixed(1)}" height="25" style="fill:var(--${ci === 0 ? 'grid' : 'bg'});stroke:var(--mu)" stroke-width="1"/>`;
-      s += ggT(8 + ci * cw + cw / 2, 16.5 + ri * 25, c, 'tx', ci === 0 ? 12 : 13.5, 'middle', ci === 0 ? 700 : 600);
-    }));
+  if (o.petak) { const [gx, gy] = o.petak; for (let t = gx; t <= mt + 1e-6; t += gx) s += `<line x1="${X(t)}" y1="${T}" x2="${X(t)}" y2="${B}" style="stroke:var(--grid)" stroke-width="1.5"/>`; for (let y = gy; y <= my + 1e-6; y += gy) s += `<line x1="${L}" y1="${Y(y)}" x2="${R}" y2="${Y(y)}" style="stroke:var(--grid)" stroke-width="1.5"/>`; }
+  (o.luas || []).forEach(([p, c]) => { s += `<polygon points="${[[p[0][0], 0], ...p, [p[p.length - 1][0], 0]].map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}" style="fill:var(--${c || 'tr'});fill-opacity:.22"/>`; });
+  if (!o.petak) { // garis panduan: satu garis sahaja bagi setiap nilai
+    const tegak = {}, datar = {}; P.forEach(([t, y]) => { if (y > 0 && t > 0) { tegak[t] = Math.max(tegak[t] || 0, y); datar[y] = Math.max(datar[y] || 0, t); } });
+    const putus = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--mu)" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+    (o.X || []).forEach(q => { if (tegak[q[0]]) s += putus(X(q[0]), Y(tegak[q[0]]), X(q[0]), B); }); (o.Y || []).forEach(q => { if (datar[q[0]]) s += putus(L, Y(q[0]), X(datar[q[0]]), Y(q[0])); });
   }
-  if (o.grid) {
-    for (let t = o.grid.x; t <= o.tmax + 1e-9; t += o.grid.x) s += ggL([X(t), Y(0)], [X(t), Y(o.ymax)], 'grid', 1.2);
-    for (let v = o.grid.y; v <= o.ymax + 1e-9; v += o.grid.y) s += ggL([X(0), Y(v)], [X(o.tmax), Y(v)], 'grid', 1.2);
-  }
-  (o.areas || []).forEach(a => {
-    const pp = [[a.pts[0][0], 0]].concat(a.pts, [[a.pts[a.pts.length - 1][0], 0]]);
-    s += `<polygon points="${pp.map(p => `${+X(p[0]).toFixed(1)},${+Y(p[1]).toFixed(1)}`).join(' ')}" style="fill:var(--${a.c});fill-opacity:.22;stroke:none"/>`;
-  });
-  (o.guides || []).forEach(([t, v]) => { if (t > 0) s += ggL([X(t), Y(0)], [X(t), Y(v)], 'mu', 1.6, true); if (v > 0 && t > 0) s += ggL([X(0), Y(v)], [X(t), Y(v)], 'mu', 1.6, true); });
-  s += ggL([L, B], [R + 18, B], 'mu', 2.4) + `<path d="M${R + 12} ${B - 5} L${R + 19} ${B} L${R + 12} ${B + 5}" style="fill:none;stroke:var(--mu)" stroke-width="2.4"/>`;
-  s += ggL([L, B], [L, T - 18], 'mu', 2.4) + `<path d="M${L - 5} ${T - 12} L${L} ${T - 19} L${L + 5} ${T - 12}" style="fill:none;stroke:var(--mu)" stroke-width="2.4"/>`;
-  s += ggT(L - 7, B + 13, '0', 'mu', 13, 'end', 600);
-  (o.xt || []).forEach(([t, l]) => { s += ggL([X(t), B], [X(t), B + 5], 'mu', 2) + ggT(X(t), B + 15, l, /^[a-zA-Z]/.test(l) ? 'pk' : 'mu', /^[a-zA-Z]/.test(l) ? 16 : 13, 'middle', 700); });
-  (o.yt || []).forEach(([v, l]) => { s += ggL([L - 5, Y(v)], [L, Y(v)], 'mu', 2) + ggT(L - 8, Y(v), l, /^[a-zA-Z]/.test(l) ? 'pk' : 'mu', /^[a-zA-Z]/.test(l) ? 16 : 13, 'end', 700); });
-  s += ggT(L - 4, T - 26, o.ylab, 'tx', 13.5, 'start', 700) + ggT(W - 4, B + 36, o.xlab, 'tx', 13.5, 'end', 700);
-  (o.lines || []).forEach(l => { s += `<polyline points="${l.pts.map(p => `${+X(p[0]).toFixed(1)},${+Y(p[1]).toFixed(1)}`).join(' ')}" style="fill:none;stroke:var(--${l.c || 'am'})" stroke-width="${l.w || 4}" stroke-linecap="round" stroke-linejoin="round"/>`; });
-  (o.dots || []).forEach(d => { s += `<circle cx="${+X(d.t).toFixed(1)}" cy="${+Y(d.v).toFixed(1)}" r="5" style="fill:var(--${d.c || 'am'})"/>`; if (d.l) s += ggT(X(d.t) + (d.dx || 0), Y(d.v) + (d.dy == null ? -14 : d.dy), d.l, d.c || 'am', 15, d.a || 'middle'); });
-  (o.texts || []).forEach(d => { s += ggT(X(d.t), Y(d.v), d.s, d.c || 'tx', d.size || 14, d.a || 'middle'); });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Graf gerakan')}" font-family="Inter, sans-serif">${s}</svg>`;
+  s += `<path d="M${L} ${B}H${R + 16}M${L} ${B}V${T - 12}" style="stroke:var(--tx)" stroke-width="2.4" fill="none"/><path d="M${R + 25} ${B}l-11 -5v10zM${L} ${T - 21}l-5 11h10z" style="fill:var(--tx)"/><text x="${L - 8}" y="${B + 17}" text-anchor="end" font-size="16" font-weight="700" font-style="italic" style="fill:var(--mu)">O</text>`;
+  (o.X || []).forEach(([t, l]) => { s += `<line x1="${X(t)}" y1="${B}" x2="${X(t)}" y2="${B + 5}" style="stroke:var(--tx)" stroke-width="2"/><text x="${X(t)}" y="${B + 21}" text-anchor="middle" font-size="${huruf(l) ? 17 : 15}" font-weight="700" style="fill:var(--${huruf(l) ? 'pk' : 'tx'})">${it(l)}</text>`; });
+  (o.Y || []).forEach(([y, l]) => { s += `<line x1="${L - 5}" y1="${Y(y)}" x2="${L}" y2="${Y(y)}" style="stroke:var(--tx)" stroke-width="2"/><text x="${L - 9}" y="${Y(y) + 5}" text-anchor="end" font-size="${huruf(l) ? 17 : 15}" font-weight="700" style="fill:var(--${huruf(l) ? 'pk' : 'tx'})">${it(l)}</text>`; });
+  s += `<text x="${L - 40}" y="${T - 28}" font-size="15" font-weight="700" style="fill:var(--tx)">${o.jenis === 'l' ? `Laju (${U.vs})` : `Jarak (${U.d})`}</text><text x="${W - 6}" y="${B + 48}" text-anchor="end" font-size="15" font-weight="700" style="fill:var(--tx)">${o.tl || `Masa (${U.t})`}</text>`;
+  if (!o.kosong) g.forEach((l, i) => { const c = l.c || ['am', 'tr'][i % 2]; s += `<polyline points="${l.p.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" style="fill:none;stroke:var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`; if (o.titik) l.p.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" style="fill:var(--${c})"/>`; }); });
+  const teks = (x, y, t, c, a, sz) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" font-size="${sz || 17}" font-weight="700" style="fill:var(--${c});paint-order:stroke;stroke:var(--diag, var(--nav));stroke-width:5px;stroke-linejoin:round">${t}</text>`;
+  if (!o.kosong) g.forEach((l, i) => { if (l.n) s += teks(X(l.nt[0]), Y(l.nt[1]) + 5, l.n, l.c || ['am', 'tr'][i % 2], l.a || 'middle', 15); });
+  (o.huruf || []).forEach(([t, y, h, dx, dy]) => { s += teks(X(t) + (dx || 0), Y(y) + (dy == null ? -11 : dy), `<tspan font-style="italic">${h}</tspan>`, 'tx'); });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf ${o.jenis === 'l' ? 'laju' : 'jarak'}-masa" font-family="Inter, sans-serif">${s}</svg>`;
 }
-// label huruf pada bucu graf (P, Q, R ...)
-const ggLetters = (pts, names, c) => pts.map((p, i) => ({ t: p[0], v: p[1], c: c || 'am', l: names[i], dx: i === 0 ? 10 : 0, dy: i === 0 ? -12 : (i === pts.length - 1 && p[1] === 0 ? -14 : -14) }));
-// graf jarak-masa daripada data ggJMData
-function ggJMFig(d, o = {}) {
-  const U = d.U, top = Math.max(d.d1, d.d3), xt = [[d.t1, ggN(d.t1)], [d.t2, ggN(d.t2)], [d.T, o.hideT ? 'T' : ggN(d.T)]];
-  const yt = [[d.d1, o.hideD ? 'd' : ggN(d.d1)]].concat(d.kind === 'pergi' ? [[d.d3, ggN(d.d3)]] : []);
-  return ggGraf({ tmax: d.T * 1.1, ymax: top * 1.16, xt, yt, xlab: U.tl, ylab: U.dl, guides: [[d.t1, d.d1], [d.t2, d.d1]].concat(d.kind === 'pergi' ? [[d.T, d.d3]] : []),
-    lines: [{ pts: d.pts, c: 'am', w: 4 }], dots: o.letters ? ggLetters(d.pts, ['O', 'P', 'Q', 'R'], 'am').slice(1) : [], label: o.label || 'Graf jarak-masa' });
-}
-// graf laju-masa daripada data ggLMData
-function ggLMFig(d, o = {}) {
-  const xt = [], yt = [];
-  d.pts.forEach(([t, v], i) => { if (t > 0) xt.push([t, o.hideT && i === d.pts.length - 1 ? 'T' : ggN(t)]); });
-  const vs = [...new Set(d.pts.map(p => p[1]).filter(v => v > 0))];
-  vs.forEach(v => yt.push([v, o.hideV && v === d.v ? 'v' : ggN(v)]));
-  const guides = d.pts.filter(p => p[0] > 0 && p[1] > 0);
-  const areas = o.shade ? d.pts.slice(0, -1).map((p, i) => ({ pts: [p, d.pts[i + 1]], c: ['gr', 'am', 'rd', 'tr'][i] })) : [];
-  return ggGraf({ tmax: d.T * 1.1, ymax: d.v * 1.2, xt, yt, xlab: 'Masa (s)', ylab: 'Laju (m/s)', guides, areas,
-    lines: [{ pts: d.pts, c: 'am', w: 4 }], dots: o.letters ? ggLetters(d.pts, ['P', 'Q', 'R', 'S'], 'am') : [], label: o.label || 'Graf laju-masa' });
-}
-// skala grid kemas untuk soalan melukis
-const ggStep = m => { const raw = m / 5, p = Math.pow(10, Math.floor(Math.log10(raw))); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= raw) return k * p; return 10 * p; };
-function ggLukisFig(d, filled, kind) {
-  const ymaxRaw = kind === 'jm' ? Math.max(d.d1, d.d3) : d.v, ys = ggStep(ymaxRaw), ymax = Math.ceil(ymaxRaw / ys + .01) * ys;
-  const xs = ggStep(d.T), tmax = Math.ceil(d.T / xs + .01) * xs;
-  const xt = [], yt = [];
-  for (let t = xs; t <= tmax + 1e-9; t += xs) xt.push([ggR2(t), ggN(t)]);
-  for (let v = ys; v <= ymax + 1e-9; v += ys) yt.push([ggR2(v), ggN(v)]);
-  const U = kind === 'jm' ? d.U : { tl: 'Masa (s)', dl: 'Laju (m/s)' };
-  const table = [[U.tl].concat(d.pts.map(p => ggN(p[0]))), [U.dl].concat(d.pts.map(p => ggN(p[1])))];
-  return ggGraf({ tmax, ymax, xt, yt, grid: { x: xs, y: ys }, xlab: U.tl, ylab: U.dl, table, lines: filled ? [{ pts: d.pts, c: 'am', w: 4 }] : [],
-    dots: filled ? d.pts.map(([t, v]) => ({ t, v, c: 'pk' })) : [], label: filled ? 'Graf yang dilukis' : 'Jadual dan grid untuk melukis graf' });
-}
+// label paksi daripada titik; ganti = { nilai: huruf } (T: untuk masa, Y: untuk paksi mencancang)
+const ggUniq = a => a.filter((v, i) => a.indexOf(v) === i).sort((p, q) => p - q);
+const ggLab = (v, g) => ggUniq(v).filter(x => x > 0).map(x => [x, g && g[x] != null ? g[x] : ggN(x)]);
+const ggG = (u, jenis, p, o) => { o = o || {}; const g = Array.isArray(p[0][0]) ? p : [p]; return ggGraf(Object.assign({ u, jenis, garis: g.map(q => ({ p: q })), X: ggLab(g.flatMap(q => q.map(a => a[0])), o.gT), Y: ggLab(g.flatMap(q => q.map(a => a[1])), o.gY) }, o)); };
+// huruf pada titik graf
+const ggHuruf = (p, H) => p.map(([t, y], i) => { if (!H[i]) return null; const a = p[i - 1], b = p[i + 1]; if (t === 0) return y === 0 ? null : (b && b[1] > y ? [t, y, H[i], 13, 19] : [t, y, H[i], 15, -9]); if (y === 0) return [t, y, H[i], 10, -10]; if (a && b && b[1] > y && a[1] <= y) return a[1] === y ? [t, y, H[i], 10, 19] : [t, y, H[i], -8, -11]; if (!b) return [t, y, H[i], 9, -8]; return [t, y, H[i], 0, -11]; }).filter(Boolean);
+// grid bernombor untuk graf yang perlu dilukis atau dibaca
+const ggGridJ = (u, jenis, st, sy, nt, ny, p, o) => ggGraf(Object.assign({ u, jenis, garis: p ? [{ p }] : [], petak: [st, sy], maxT: st * nt, maxY: sy * ny, X: Array.from({ length: nt }, (_, i) => [st * (i + 1), ggN(st * (i + 1))]), Y: Array.from({ length: ny }, (_, i) => [sy * (i + 1), ggN(sy * (i + 1))]) }, o || {}));
 
-/* =================== data gerakan =================== */
-// graf jarak-masa 3 peringkat: bergerak, pegun, (pergi lagi | balik ke titik mula)
-function ggJMData(r, kind, unit, opt = {}) {
-  kind = kind || (r.f() < .5 ? 'balik' : 'pergi'); unit = unit || r.p(['jam', 's']);
-  let d, n = 0;
-  do {
-    let v1, t1, tr, t3, v3;
-    if (unit === 'jam') { v1 = r.p([40, 50, 60, 70, 80, 90, 100, 120]); t1 = r.p([1, 1.5, 2, 2.5, 3]); tr = r.p([0.5, 1, 1.5]); t3 = r.p([1, 1.5, 2, 2.5, 3]); v3 = r.p([30, 40, 50, 60, 70, 80, 90]); }
-    else { v1 = r.i(2, 12); t1 = r.p([5, 10, 15, 20, 25, 30]); tr = r.p([5, 10, 15, 20]); t3 = r.p([5, 10, 15, 20, 25, 30, 40]); v3 = r.i(2, 10); }
-    const d1 = v1 * t1, t2 = t1 + tr, T = t2 + t3;
-    if (kind === 'balik') v3 = d1 / t3;
-    const d3 = kind === 'balik' ? 0 : d1 + v3 * t3, total = kind === 'balik' ? 2 * d1 : d3;
-    d = { kind, unit, U: GGU[unit], v1, t1, tr, t2, t3, T, d1, v3, d3, total, avg: total / T, pts: [[0, 0], [t1, d1], [t2, d1], [T, d3]] };
-    d.wrongAvg = kind === 'balik' ? d1 / T : d3 / (T - tr);
-    d.ok = ggClean(v3, 1) && ggClean(d1) && tr / T >= .1 && t1 / T >= .14 && t3 / T >= .14 && (kind === 'balik' || (d3 - d1) / d3 >= .2) && d1 / Math.max(d1, d3) >= .3
-      && (!opt.no1 || (t1 !== 1 && t3 !== 1)) && (!opt.avg || (ggClean(d.avg, 1) && ggClean(d.wrongAvg, 1) && Math.abs(d.avg - d.wrongAvg) > 1e-9));
-  } while (!d.ok && ++n < 4000);
-  return d;
-}
-// graf jarak-masa dalam km & minit (laju dalam km/j)
-function ggJMMin(r, opt = {}) {
-  let d, n = 0;
-  do {
-    const d1 = r.i(2, 15), t1 = r.p([5, 6, 10, 12, 15, 20, 24, 30, 36, 40, 45]), tr = r.p([5, 10, 15, 20]), t3 = r.p([6, 10, 12, 15, 20, 24, 30, 40]);
-    const t2 = t1 + tr, T = t2 + t3, v1 = d1 * 60 / t1, v3 = d1 * 60 / t3;
-    d = { kind: 'balik', unit: 'min', U: GGU.min, v1, t1, tr, t2, t3, T, d1, v3, d3: 0, total: 2 * d1, avg: 2 * d1 * 60 / T, pts: [[0, 0], [t1, d1], [t2, d1], [T, 0]] };
-    d.ok = ggClean(v1, 1) && ggClean(v3, 1) && v1 >= 6 && v1 <= 120 && v3 >= 6 && v3 <= 120 && tr / T >= .1 && t1 / T >= .14 && t3 / T >= .14 && Math.abs(v1 - v3) > .01 && (!opt.avg || ggClean(d.avg, 1));
-  } while (!d.ok && ++n < 4000);
-  return d;
-}
-// graf laju-masa: (0,u) → (t1,v) → (t2,v) → (T,0)
-function ggLMData(r, opt = {}) {
-  let d, n = 0;
-  do {
-    const u = opt.u0 ? 0 : opt.u1 ? r.p([2, 4, 5, 6, 8, 10, 12]) : (r.f() < .5 ? 0 : r.p([2, 4, 5, 6, 8, 10, 12]));
-    const v = r.p([10, 12, 14, 15, 16, 18, 20, 24, 25, 30]), t1 = r.p([2, 3, 4, 5, 6, 8, 10]), t2 = t1 + r.p([4, 5, 6, 8, 10, 12]), T = t2 + r.p([2, 3, 4, 5, 6, 8, 10]);
-    const a1 = (v - u) / t1, dec = v / (T - t2), A1 = (u + v) / 2 * t1, A2 = v * (t2 - t1), A3 = v * (T - t2) / 2, D = A1 + A2 + A3;
-    d = { u, v, t1, t2, T, a1, dec, A1, A2, A3, D, avg: D / T, pts: [[0, u], [t1, v], [t2, v], [T, 0]] };
-    d.ok = u < v && a1 <= 8 && dec <= 10 && ggClean(a1, 1) && ggClean(dec, 1) && ggClean(D, 1) && ggClean(A1, 1) && ggClean(A3, 1) && (u === 0 || (v - u) / v >= .25) && t1 / T >= .12 && (t2 - t1) / T >= .15 && (T - t2) / T >= .12
-      && (!opt.avg || ggClean(d.avg, 2));
-  } while (!d.ok && ++n < 4000);
-  return d;
-}
-const ggArea1 = d => d.u === 0
-  ? [`Luas segi tiga = ${fr(1, 2)} × ${d.t1} × ${d.v}`, `= ${ggN(d.A1)} m`]
-  : [`Luas trapezium = ${fr(1, 2)} × (${d.u} + ${d.v}) × ${d.t1}`, `= ${ggN(d.A1)} m`];
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 7.1 Graf Jarak-Masa ---------- */
-  jmBaca: [
-    ({ o, tq, U, T }) => ({ q: `Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${ggN(T)} ${U.t}. Berapakah jarak ${o[1]} dari titik mula pada masa ${ggN(tq)} ${U.t}?` }),
-    ({ o, tq, U }) => ({ q: `Berdasarkan graf jarak-masa di bawah, nyatakan jarak ${ggLc(o[0])} dari titik mula selepas ${ggN(tq)} ${U.t}.` }),
-    ({ o, tq, U }) => ({ q: `Rajah di bawah ialah graf jarak-masa bagi ${ggLc(o[0])}. Pada masa ${ggN(tq)} ${U.t}, berapa jauhkah ${o[1]} dari titik mula?` }),
-    ({ o, tq, U, T }) => ({ q: `${o[0]} bergerak selama ${ggN(T)} ${U.t} seperti dalam graf jarak-masa di bawah. Baca graf untuk menentukan jarak ${o[1]} dari titik mula pada masa ${ggN(tq)} ${U.t}.` })
-  ],
-  jmPegun: [
-    ({ o, U, T }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${ggLc(o[0])} selama ${ggN(T)} ${U.t}. Berapa lamakah ${o[1]} berhenti?` }),
-    ({ o, U, T }) => ({ q: `Berdasarkan graf jarak-masa di bawah bagi perjalanan ${ggN(T)} ${U.t} oleh ${ggLc(o[0])}, nyatakan tempoh masa ${o[1]} pegun.` }),
-    ({ o, U, t1, t2, ans }) => { const N = vnama(); return Object.assign({ q: `Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. ${N} berkata ${o[1]} bergerak dengan laju seragam dari ${ggN(t1)} ${U.t} hingga ${ggN(t2)} ${U.t}. Adakah ${N} betul?` }, salah(N, `${o[1]} pegun selama ${ans}`, 'Garis mengufuk dalam graf jarak-masa bermaksud jarak tidak berubah, iaitu objek pegun.')); },
-    ({ o, U, T }) => ({ q: `${o[0]} membuat perjalanan selama ${ggN(T)} ${U.t} dan berhenti seketika, seperti dalam graf jarak-masa di bawah. Tentukan tempoh ${o[1]} berhenti.` })
-  ],
-  jmLaju: [
-    ({ o, when }) => ({ q: `Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Hitung laju ${o[1]} ${when}.` }),
-    ({ o, when }) => ({ q: `Berdasarkan graf jarak-masa di bawah, cari laju ${ggLc(o[0])} ${when}.` }),
-    ({ o, when }) => ({ q: `Kecerunan graf jarak-masa mewakili laju. Gunakan graf di bawah untuk mencari laju ${ggLc(o[0])} ${when}.` }),
-    ({ o, when, dist, U, ans }) => { const N = vnama(); return Object.assign({ q: `Rujuk graf jarak-masa di bawah. ${N} berkata laju ${ggLc(o[0])} ${when} ialah ${ggN(dist)} ${U.v}. Adakah ${N} betul?` }, salah(N, ans, `${N} hanya membaca jarak. Laju = jarak ÷ masa.`)); }
-  ],
-  lajuPurata: [
-    ({ O, d1, t1, tr, d2, t2, U }) => ({ q: `${O[0]} bergerak sejauh ${ggN(d1)} ${U.d} dalam ${ggN(t1)} ${U.t}, berhenti selama ${ggN(tr)} ${U.t}, kemudian bergerak lagi sejauh ${ggN(d2)} ${U.d} dalam ${ggN(t2)} ${U.t}. Hitung laju purata ${O[1]} bagi seluruh perjalanan.` }),
-    ({ O, d1, t1, tr, d2, t2, U }) => ({ q: `Dalam satu perjalanan, ${ggLc(O[0])} menempuh ${ggN(d1)} ${U.d} dalam ${ggN(t1)} ${U.t} dan ${ggN(d2)} ${U.d} lagi dalam ${ggN(t2)} ${U.t}. Di antara dua bahagian itu, ${O[1]} berhenti selama ${ggN(tr)} ${U.t}. Berapakah laju purata ${O[1]}?` }),
-    ({ d1, t1, tr, d2, t2, U }) => ({ q: `Lengkapkan: Laju purata = (${ggN(d1)} + ${ggN(d2)}) ÷ (${ggN(t1)} + ${ggN(tr)} + ${ggN(t2)}) = ___ ${U.v}` }),
-    ({ O, d1, t1, tr, d2, t2, U, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${O[0]} bergerak ${ggN(d1)} ${U.d} dalam ${ggN(t1)} ${U.t}, berhenti ${ggN(tr)} ${U.t}, lalu bergerak ${ggN(d2)} ${U.d} dalam ${ggN(t2)} ${U.t}. ${N} berkata laju puratanya ialah ${ggN(wrong)} ${U.v}, iaitu purata bagi dua laju itu. Adakah ${N} betul?` }, salah(N, ans, 'Laju purata ialah jumlah jarak ÷ jumlah masa (termasuk masa berhenti), bukan purata bagi laju-laju.')); }
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  lukisJM: [
-    ({ o, U }) => ({ q: `Jadual di bawah menunjukkan jarak ${ggLc(o[0])} dari titik mula pada masa tertentu. Lukis graf jarak-masa pada grid yang diberi (${U.tl.toLowerCase()} pada paksi mengufuk).` }),
-    ({ o }) => ({ q: `Dengan menggunakan skala pada grid, plot titik-titik daripada jadual di bawah dan lukis graf jarak-masa bagi gerakan ${ggLc(o[0])}.` }),
-    ({ o }) => ({ q: `Lukis graf jarak-masa bagi perjalanan ${ggLc(o[0])} berdasarkan jadual di bawah. Kemudian, nyatakan tempoh ${o[1]} pegun.` })
-  ],
-  jmPurata: [
-    ({ o, U, T }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${ggLc(o[0])} selama ${ggN(T)} ${U.t}. Hitung laju purata ${o[1]} bagi seluruh perjalanan.` }),
-    ({ o, U, T }) => ({ q: `Berdasarkan graf jarak-masa di bawah, cari laju purata ${ggLc(o[0])} dalam tempoh ${ggN(T)} ${U.t}.` }),
-    ({ o, U, wrong, ans, kind }) => { const N = vnama(); return Object.assign({ q: `Rujuk graf jarak-masa di bawah. ${N} mengira laju purata ${ggLc(o[0])} bagi seluruh perjalanan sebagai ${ggN(wrong)} ${U.v}. Adakah ${N} betul?` }, salah(N, ans, kind === 'balik' ? `${N} hanya mengambil jarak pergi. Jumlah jarak termasuk jarak balik.` : `${N} tidak memasukkan masa berhenti. Jumlah masa termasuk masa pegun.`)); },
-    ({ o, U, T, kind }) => ({ q: `${o[0]} ${kind === 'balik' ? 'bergerak dari titik mula, berhenti, kemudian kembali ke titik mula' : 'bergerak, berhenti, kemudian meneruskan perjalanan'} dalam masa ${ggN(T)} ${U.t} seperti graf di bawah. Tentukan laju purata ${o[1]}.` })
-  ],
-  jmCariT: [
-    ({ o, U, t2, v3 }) => ({ q: `Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Laju ${o[1]} dari masa ${ggN(t2)} ${U.t} hingga T ${U.t} ialah ${ggN(v3)} ${U.v}. Cari nilai T.` }),
-    ({ o, U, v3 }) => ({ q: `Berdasarkan graf jarak-masa di bawah, ${ggLc(o[0])} bergerak dengan laju ${ggN(v3)} ${U.v} pada peringkat terakhir. Hitung nilai T.` }),
-    ({ o, U, v3 }) => ({ q: `${o[0]} bergerak seperti dalam graf jarak-masa di bawah. Jika laju ${o[1]} pada peringkat akhir ialah ${ggN(v3)} ${U.v}, cari nilai T.` })
-  ],
-  jmCariD: [
-    ({ o, U, t1, v1 }) => ({ q: `Graf jarak-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Laju ${o[1]} dalam ${ggN(t1)} ${U.t} pertama ialah ${ggN(v1)} ${U.v}. Cari nilai d.` }),
-    ({ o, U, v1 }) => ({ q: `Berdasarkan graf jarak-masa di bawah, ${ggLc(o[0])} bergerak dengan laju seragam ${ggN(v1)} ${U.v} pada peringkat pertama. Hitung nilai d.` }),
-    ({ o, U, t1, v1 }) => ({ q: `${o[0]} mula bergerak dengan laju ${ggN(v1)} ${U.v} selama ${ggN(t1)} ${U.t} seperti graf di bawah. Apakah nilai d?` })
-  ],
-  jmUnit: [
-    ({ o, when }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${o[0]}. Hitung laju ${o[1]} ${when}, dalam km/j.` }),
-    ({ o, when }) => ({ q: `Berdasarkan graf jarak-masa di bawah, cari laju ${o[0]} ${when}. Beri jawapan dalam km/j.` }),
-    ({ o, when }) => ({ q: `${o[0]} berbasikal seperti dalam graf jarak-masa di bawah. Berapakah lajunya ${when} dalam unit km/j?` })
-  ],
-  k71: [
-    ({ a }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${a.o[0]} dari rumah ke sebuah kedai dan kembali ke rumah. (a) Hitung laju ${a.o[1]} ke kedai, dalam km/j. (b) Berapa lamakah ${a.o[1]} pegun di kedai? (c) Hitung laju purata bagi seluruh perjalanan, dalam km/j.`, ans: `(a) ${ggN(a.v1)} km/j (b) ${ggN(a.tr)} minit (c) ${ggN(a.avg)} km/j`, work: [`(a) Laju = ${ggN(a.d1)} km ÷ ${ggN(a.t1)} minit = ${ggN(a.d1)} × ${fr(60, ggN(a.t1))} = ${ggN(a.v1)} km/j`, `(b) Garis mengufuk: ${ggN(a.t2)} − ${ggN(a.t1)} = ${ggN(a.tr)} minit`, `(c) Jumlah jarak = ${ggN(a.d1)} + ${ggN(a.d1)} = ${ggN(2 * a.d1)} km; jumlah masa = ${ggN(a.T)} minit`, `Laju purata = ${ggN(2 * a.d1)} × ${fr(60, ggN(a.T))} = ${ggN(a.avg)} km/j`] }),
-    ({ b }) => ({ q: `Graf di bawah menunjukkan jarak dari bandar P bagi kereta X (bertolak dari P) dan kereta Y (bertolak dari Q menuju ke P) yang bertolak serentak. Jarak PQ ialah ${b.D} km. (a) Hitung laju kereta X dan laju kereta Y. (b) Selepas berapa jam kedua-dua kereta bertemu? (c) Berapakah jarak dari P ketika mereka bertemu?`, ans: `(a) X: ${b.vA} km/j, Y: ${b.vB} km/j (b) ${ggN(b.tm)} jam (c) ${ggN(b.dm)} km`, work: [`(a) X: ${b.D} ÷ ${ggN(b.tA)} = ${b.vA} km/j; Y: ${b.D} ÷ ${ggN(b.tB)} = ${b.vB} km/j`, `(b) Mereka bertemu apabila jumlah jarak = ${b.D} km: (${b.vA} + ${b.vB})t = ${b.D}`, `t = ${b.D} ÷ ${b.vA + b.vB} = ${ggN(b.tm)} jam`, `(c) Jarak dari P = ${b.vA} × ${ggN(b.tm)} = ${ggN(b.dm)} km`] }),
-    ({ c }) => ({ q: `Graf jarak-masa di bawah menunjukkan perjalanan ${ggLc(c.o[0])} dari bandar P ke bandar Q dan kembali ke P. Laju purata bagi seluruh perjalanan ialah ${ggN(c.A)} km/j. (a) Cari nilai T. (b) Hitung laju ${c.o[1]} semasa kembali ke P.`, ans: `(a) T = ${ggN(c.T)} (b) ${ggN(c.v3)} km/j`, work: [`(a) Jumlah jarak = ${c.d1} + ${c.d1} = ${2 * c.d1} km`, `Jumlah masa = jumlah jarak ÷ laju purata = ${2 * c.d1} ÷ ${ggN(c.A)} = ${ggN(c.T)} jam, maka T = ${ggN(c.T)}`, `(b) Masa kembali = ${ggN(c.T)} − ${ggN(c.t2)} = ${ggN(c.t3)} jam`, `Laju = ${c.d1} ÷ ${ggN(c.t3)} = ${ggN(c.v3)} km/j`] })
-  ],
-
-  /* ---------- 7.2 Graf Laju-Masa ---------- */
-  lmPecutan: [
-    ({ o, t1 }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Hitung pecutan ${o[1]} dalam ${t1} s pertama.` }),
-    ({ o, t1 }) => ({ q: `Berdasarkan graf laju-masa di bawah, cari pecutan ${ggLc(o[0])} dalam tempoh ${t1} s yang pertama.` }),
-    ({ o, t1 }) => ({ q: `Kecerunan graf laju-masa mewakili pecutan. Gunakan graf di bawah untuk mencari pecutan ${ggLc(o[0])} dari 0 s hingga ${t1} s.` }),
-    ({ o, t1, u, v, ans }) => { const N = vnama(); return Object.assign({ q: `Rujuk graf laju-masa di bawah. ${N} berkata pecutan ${ggLc(o[0])} dalam ${t1} s pertama ialah ${v - u} m/s². Adakah ${N} betul?` }, salah(N, ans, `${v - u} m/s ialah perubahan laju sahaja. Pecutan = perubahan laju ÷ masa.`)); }
-  ],
-  lmJenis: [
-    ({ o, ta, tb }) => ({ q: `Berdasarkan graf laju-masa di bawah, nyatakan jenis gerakan ${ggLc(o[0])} dari ${ta} s hingga ${tb} s.` }),
-    ({ o, ta, tb }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Huraikan gerakan ${o[1]} dalam tempoh ${ta} s hingga ${tb} s.` }),
-    ({ o, ta, tb }) => ({ q: `Adakah ${ggLc(o[0])} dalam graf laju-masa di bawah mengalami pecutan, nyahpecutan atau bergerak dengan laju seragam dari ${ta} s hingga ${tb} s?` }),
-    ({ o, ta, tb, claim, ans }) => { const N = vnama(); return Object.assign({ q: `Rujuk graf laju-masa di bawah. ${N} berkata ${ggLc(o[0])} ${claim === 'pegun' ? 'pegun' : 'mengalami ' + claim} dari ${ta} s hingga ${tb} s. Adakah ${N} betul?` }, salah(N, ans, claim === 'pegun' ? 'Dalam graf laju-masa, garis mengufuk bermaksud laju seragam. Objek pegun apabila laju = 0.' : 'Lihat arah garis: naik bermaksud pecutan, turun bermaksud nyahpecutan.')); }
-  ],
-  lmJarakSeg: [
-    ({ o, ta, tb }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])}. Hitung jarak yang dilalui oleh ${o[1]} dari ${ta} s hingga ${tb} s.` }),
-    ({ o, ta, tb }) => ({ q: `Berdasarkan graf laju-masa di bawah, cari jarak yang dilalui ${ggLc(o[0])} dalam tempoh ${ta} s hingga ${tb} s.` }),
-    ({ o, ta, tb, shape }) => ({ q: `Jarak = luas di bawah graf laju-masa. Kawasan dari ${ta} s hingga ${tb} s di bawah graf ${ggLc(o[0])} berikut berbentuk ${shape}. Hitung jarak itu.` }),
-    ({ ta, tb, shape }) => ({ q: `Lengkapkan: Jarak dari ${ta} s hingga ${tb} s = luas ${shape} di bawah graf = ___ m` })
-  ],
-  lukisLM: [
-    ({ o }) => ({ q: `Jadual di bawah menunjukkan laju ${ggLc(o[0])} pada masa tertentu. Lukis graf laju-masa pada grid yang diberi.` }),
-    ({ o }) => ({ q: `Plot titik-titik daripada jadual di bawah dan lukis graf laju-masa bagi gerakan ${ggLc(o[0])}. Kemudian, nyatakan tempoh ${o[1]} bergerak dengan laju seragam.` }),
-    ({ o }) => ({ q: `Dengan menggunakan skala pada grid, lukis graf laju-masa bagi ${ggLc(o[0])} berdasarkan jadual di bawah.` })
-  ],
-  lmJumlah: [
-    ({ o, T }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${T} s. Hitung jumlah jarak yang dilalui.` }),
-    ({ o, T }) => ({ q: `Berdasarkan graf laju-masa di bawah, cari jumlah jarak yang dilalui oleh ${ggLc(o[0])} dalam ${T} s.` }),
-    ({ o, T }) => ({ q: `${o[0]} bergerak selama ${T} s seperti dalam graf laju-masa di bawah sehingga berhenti. Berapakah jarak yang dilaluinya?` }),
-    ({ o, T, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `Rujuk graf laju-masa di bawah bagi ${ggLc(o[0])} dalam ${T} s. ${N} berkata jumlah jaraknya ialah ${ggN(wrong)} m (laju maksimum × masa). Adakah ${N} betul?` }, salah(N, ans, 'Jarak = luas di bawah graf, bukan luas segi empat tepat laju maksimum × jumlah masa.')); }
-  ],
-  lmPurata: [
-    ({ o, T }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${T} s. Hitung laju purata ${o[1]}.` }),
-    ({ o, T }) => ({ q: `Berdasarkan graf laju-masa di bawah, cari laju purata ${ggLc(o[0])} bagi tempoh ${T} s.` }),
-    ({ o, T }) => ({ q: `${o[0]} bergerak seperti dalam graf laju-masa di bawah. Tentukan laju puratanya dalam ${T} s itu.` })
-  ],
-  lmCariV: [
-    ({ o, D, T }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} selama ${T} s. Jumlah jarak yang dilalui ialah ${ggN(D)} m. Cari nilai v.` }),
-    ({ o, D }) => ({ q: `${o[0]} bergerak sejauh ${ggN(D)} m seperti dalam graf laju-masa di bawah. Hitung nilai v.` }),
-    ({ o, D }) => ({ q: `Luas di bawah graf laju-masa ${ggLc(o[0])} berikut ialah ${ggN(D)} m. Apakah nilai v?` })
-  ],
-  lmCariT: [
-    ({ o, D, v }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(o[0])} yang bergerak dengan laju ${v} m/s kemudian berhenti. Jumlah jarak ialah ${ggN(D)} m. Cari nilai T.` }),
-    ({ o, D }) => ({ q: `Berdasarkan graf laju-masa di bawah, ${ggLc(o[0])} bergerak sejauh ${ggN(D)} m sebelum berhenti. Hitung nilai T.` }),
-    ({ o, D }) => ({ q: `${o[0]} menempuh jarak ${ggN(D)} m seperti graf laju-masa di bawah. Apakah nilai T?` })
-  ],
-  k72: [
-    ({ a }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(a.o[0])} selama ${a.T} s. (a) Hitung pecutan dalam ${a.t1} s pertama. (b) Hitung jarak yang dilalui dalam tempoh laju seragam. (c) Hitung laju purata bagi seluruh gerakan.`, ans: `(a) ${ggN(a.a1)} m/s² (b) ${ggN(a.A2)} m (c) ${ggN(a.avg)} m/s`, work: [`(a) (${a.v} − ${a.u}) ÷ ${a.t1} = ${ggN(a.a1)} m/s²`, `(b) ${a.t2 - a.t1} × ${a.v} = ${ggN(a.A2)} m`, `(c) Jumlah jarak = ${ggN(a.A1)} + ${ggN(a.A2)} + ${ggN(a.A3)} = ${ggN(a.D)} m`, `Laju purata = ${ggN(a.D)} ÷ ${a.T} = ${ggN(a.avg)} m/s`] }),
-    ({ b }) => ({ q: `Graf laju-masa di bawah menunjukkan gerakan ${ggLc(b.o[0])}. Jumlah jarak yang dilalui ialah ${ggN(b.D)} m. (a) Cari nilai v. (b) Hitung pecutan dalam ${b.t1} s pertama. (c) Hitung nyahpecutan dalam ${b.T - b.t2} s terakhir.`, ans: `(a) v = ${b.v} (b) ${ggN(b.a1)} m/s² (c) ${ggN(b.dec)} m/s²`, work: [`(a) ${fr(1, 2)} × (${b.t2 - b.t1} + ${b.T}) × v = ${ggN(b.D)}`, `${ggN((b.t2 - b.t1 + b.T) / 2)}v = ${ggN(b.D)} → v = ${b.v}`, `(b) ${b.v} ÷ ${b.t1} = ${ggN(b.a1)} m/s²`, `(c) (0 − ${b.v}) ÷ ${b.T - b.t2} = −${ggN(b.dec)}, nyahpecutan ${ggN(b.dec)} m/s²`] }),
-    ({ c }) => ({ q: `${c.o[0]} memecut secara seragam dari pegun hingga mencapai laju ${c.v} m/s dalam ${c.t1} s, kemudian mengalami nyahpecutan seragam hingga berhenti pada masa T s, seperti graf di bawah. Jumlah jarak ialah ${ggN(c.D)} m. (a) Cari nilai T. (b) Hitung nyahpecutan ${c.o[1]}.`, ans: `(a) T = ${ggN(c.T)} (b) ${ggN(c.dec)} m/s²`, work: [`(a) Luas segi tiga: ${fr(1, 2)} × T × ${c.v} = ${ggN(c.D)}`, `T = ${ggN(c.D)} × 2 ÷ ${c.v} = ${ggN(c.T)}`, `(b) Masa nyahpecutan = ${ggN(c.T)} − ${c.t1} = ${ggN(c.T - c.t1)} s`, `Nyahpecutan = ${c.v} ÷ ${ggN(c.T - c.t1)} = ${ggN(c.dec)} m/s²`] })
-  ]
-};
-
-/* =================== pembina soalan (r = ggRG atau ggRW) =================== */
+/* =================== QV =================== */
+const QV = { n: [d => ({ q: d.q })] };
+const ggQ = (q, ans, work, fig, figAns, kind) => Object.assign(GEN_LQ('n', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {})), kind ? { kind } : {});
+const ggKes = (A, r, i) => { const o = ggPilih(r, i, A)(r); return ggQ(o.q, o.ans, o.work, o.fig, o.figAns, o.kind); };
 const GG = {};
-/* ---------- 7.1 ---------- */
-GG.jmBaca = r => {
-  const d = ggJMData(r), o = ggObj(r, d.unit), tq = r.f() < .65 ? d.t1 : d.t2, U = d.U;
-  const work = [`Dari graf, pada masa ${ggN(tq)} ${U.t}, jarak dari titik mula = ${ggN(d.d1)} ${U.d}.`].concat(tq === d.t2 ? [`Garis mengufuk dari ${ggN(d.t1)} hingga ${ggN(d.t2)} ${U.t}: jarak tidak berubah.`] : []);
-  return GEN_LQ('jmBaca', { o, tq, U, T: d.T, ans: `${ggN(d.d1)} ${U.d}`, work }, { fig: ggJMFig(d) });
-};
-GG.jmPegun = r => {
-  const d = ggJMData(r), o = ggObj(r, d.unit), U = d.U, ans = `${ggN(d.tr)} ${U.t}`;
-  return GEN_LQ('jmPegun', { o, U, T: d.T, t1: d.t1, t2: d.t2, ans, work: ['Bahagian graf yang mengufuk menunjukkan objek pegun.', `Tempoh pegun = ${ggN(d.t2)} − ${ggN(d.t1)} = ${ans}`] }, { fig: ggJMFig(d) });
-};
-GG.jmLaju = (r, k) => {
-  const seg = k == null ? (r.f() < .5 ? 1 : 3) : (k % 2 ? 3 : 1), d = ggJMData(r, null, null, { no1: true }), o = ggObj(r, d.unit), U = d.U;
-  const dist = seg === 1 ? d.d1 : Math.abs(d.d3 - d.d1), tt = seg === 1 ? d.t1 : d.t3, v = seg === 1 ? d.v1 : d.v3;
-  const when = seg === 1 ? `dalam ${ggN(d.t1)} ${U.t} pertama` : `dari masa ${ggN(d.t2)} ${U.t} hingga ${ggN(d.T)} ${U.t}`, ans = `${ggN(v)} ${U.v}`;
-  const work = ['Laju = kecerunan = jarak ÷ masa'].concat(seg === 1 ? [`= ${ggN(d.d1)} ÷ ${ggN(d.t1)}`] : [`Jarak = ${d.kind === 'balik' ? ggN(d.d1) + ' − 0' : ggN(d.d3) + ' − ' + ggN(d.d1)} = ${ggN(dist)} ${U.d}, masa = ${ggN(d.T)} − ${ggN(d.t2)} = ${ggN(tt)} ${U.t}`, `= ${ggN(dist)} ÷ ${ggN(tt)}`], [`= ${ans}`], seg === 3 && d.kind === 'balik' ? ['Garis turun: objek bergerak kembali ke titik mula.'] : []);
-  return GEN_LQ('jmLaju', { o, when, dist, U, ans, work }, { fig: ggJMFig(d) });
-};
-function ggLPData(r) {
-  let x, n = 0;
-  do {
-    const unit = r.p(['jam', 's']), U = GGU[unit];
-    let v1, t1, tr, v2, t2;
-    if (unit === 'jam') { v1 = r.p([40, 50, 60, 70, 80, 90, 100]); t1 = r.p([1, 1.5, 2, 2.5, 3]); tr = r.p([0.5, 1]); v2 = r.p([30, 40, 50, 60, 70, 80, 90, 100]); t2 = r.p([0.5, 1, 1.5, 2, 3]); }
-    else { v1 = r.i(2, 12); t1 = r.p([10, 15, 20, 25, 30, 40]); tr = r.p([5, 10, 15, 20]); v2 = r.i(2, 12); t2 = r.p([10, 15, 20, 30, 40]); }
-    const d1 = v1 * t1, d2 = v2 * t2, D = d1 + d2, Tt = t1 + tr + t2;
-    x = { O: ggObj(r, unit), U, v1, v2, d1, t1, tr, d2, t2, D, Tt, avg: D / Tt, wrong: (v1 + v2) / 2 };
-  } while ((!ggClean(x.avg, 2) || !ggClean(x.wrong, 1) || Math.abs(x.avg - x.wrong) < .01) && ++n < 4000);
-  return x;
-}
-GG.lajuPurata = r => {
-  const x = ggLPData(r), ans = `${ggN(x.avg)} ${x.U.v}`;
-  return GEN_LQ('lajuPurata', Object.assign(x, { ans, work: ['Laju purata = jumlah jarak ÷ jumlah masa', `Jumlah jarak = ${ggN(x.d1)} + ${ggN(x.d2)} = ${ggN(x.D)} ${x.U.d}`, `Jumlah masa = ${ggN(x.t1)} + ${ggN(x.tr)} + ${ggN(x.t2)} = ${ggN(x.Tt)} ${x.U.t}`, `Laju purata = ${ggN(x.D)} ÷ ${ggN(x.Tt)} = ${ans}`] }));
-};
-GG.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-GG.lukisJM = r => {
-  const d = ggJMData(r), o = ggObj(r, d.unit);
-  return GEN_LQ('lukisJM', { o, U: d.U, ans: `Graf melalui ${d.pts.map(p => `(${ggN(p[0])}, ${ggN(p[1])})`).join(', ')} (rujuk rajah jawapan); pegun selama ${ggN(d.tr)} ${d.U.t}`, work: ['Plot setiap pasangan (masa, jarak) daripada jadual.', 'Sambungkan titik-titik berturutan dengan garis lurus.', `Garis mengufuk dari ${ggN(d.t1)} hingga ${ggN(d.t2)} ${d.U.t} menunjukkan objek pegun.`] }, { kind: 'lukis', fig: ggLukisFig(d, false, 'jm'), figAns: ggLukisFig(d, true, 'jm') });
-};
-GG.jmPurata = r => {
-  const d = ggJMData(r, null, null, { avg: true }), o = ggObj(r, d.unit), U = d.U, ans = `${ggN(d.avg)} ${U.v}`;
-  const work = ['Laju purata = jumlah jarak ÷ jumlah masa', d.kind === 'balik' ? `Jumlah jarak = ${ggN(d.d1)} + ${ggN(d.d1)} = ${ggN(d.total)} ${U.d} (pergi dan balik)` : `Jumlah jarak = ${ggN(d.d3)} ${U.d}`, `Jumlah masa = ${ggN(d.T)} ${U.t} (termasuk masa pegun)`, `Laju purata = ${ggN(d.total)} ÷ ${ggN(d.T)} = ${ans}`];
-  return GEN_LQ('jmPurata', { o, U, T: d.T, kind: d.kind, wrong: d.wrongAvg, ans, work }, { fig: ggJMFig(d) });
-};
-GG.jmCariT = r => {
-  const d = ggJMData(r), o = ggObj(r, d.unit), U = d.U, dist = Math.abs(d.d3 - d.d1);
-  return GEN_LQ('jmCariT', { o, U, t2: d.t2, v3: d.v3, ans: `T = ${ggN(d.T)}`, work: [`Jarak pada peringkat akhir = ${ggN(dist)} ${U.d}`, `Masa = jarak ÷ laju = ${ggN(dist)} ÷ ${ggN(d.v3)} = ${ggN(d.t3)} ${U.t}`, `T = ${ggN(d.t2)} + ${ggN(d.t3)} = ${ggN(d.T)}`] }, { fig: ggJMFig(d, { hideT: true }), figAns: ggJMFig(d) });
-};
-GG.jmCariD = r => {
-  const d = ggJMData(r), o = ggObj(r, d.unit), U = d.U;
-  return GEN_LQ('jmCariD', { o, U, t1: d.t1, v1: d.v1, ans: `d = ${ggN(d.d1)}`, work: ['Jarak = laju × masa', `d = ${ggN(d.v1)} × ${ggN(d.t1)}`, `d = ${ggN(d.d1)}`] }, { fig: ggJMFig(d, { hideD: true }), figAns: ggJMFig(d) });
-};
-GG.jmUnit = (r, k) => {
-  const d = ggJMMin(r), o = r.p(GGOBJ.min), seg = k == null ? (r.f() < .5 ? 1 : 3) : (k % 2 ? 3 : 1);
-  const tt = seg === 1 ? d.t1 : d.t3, v = seg === 1 ? d.v1 : d.v3, when = seg === 1 ? `dari rumah dalam ${d.t1} minit pertama` : `semasa pulang dari minit ke-${d.t2} hingga minit ke-${d.T}`;
-  return GEN_LQ('jmUnit', { o, when, ans: `${ggN(v)} km/j`, work: [`Jarak = ${d.d1} km, masa = ${tt} minit = ${fr(tt, 60)} jam`, `Laju = ${d.d1} ÷ ${fr(tt, 60)} = ${d.d1} × ${fr(60, tt)}`, `= ${ggN(v)} km/j`] }, { fig: ggJMFig(d) });
-};
-GG.k71 = r => {
-  const a = Object.assign(ggJMMin(r, { avg: true }), { o: r.p(GGOBJ.min) });
-  let b, n = 0;
-  do { const D = r.p([120, 150, 180, 200, 240, 300]), vA = r.p([40, 50, 60, 75, 80, 90, 100]), vB = r.p([40, 50, 60, 75, 80, 90, 100]); b = { D, vA, vB, tA: D / vA, tB: D / vB, tm: D / (vA + vB), dm: vA * D / (vA + vB) }; }
-  while ((b.vA === b.vB || !ggClean(b.tA, 1) || !ggClean(b.tB, 1) || !ggClean(b.tm, 2) || !ggClean(b.dm, 1) || Math.abs(b.tA - b.tB) / Math.max(b.tA, b.tB) < .15) && ++n < 4000);
-  let c; n = 0;
-  do {
-    const d1 = r.p([60, 80, 90, 100, 120, 150, 160, 180, 200, 240]), v1 = r.p([40, 50, 60, 80, 100]), tr = r.p([0.5, 1, 1.5]), A = r.p([30, 32, 36, 40, 45, 48, 50, 60]);
-    const t1 = d1 / v1, t2 = t1 + tr, T = 2 * d1 / A, t3 = T - t2;
-    c = { o: r.p(GGOBJ.jam), d1, v1, t1, tr, t2, T, t3, A, v3: d1 / t3, kind: 'balik', U: GGU.jam, d3: 0, pts: [[0, 0], [t1, d1], [t2, d1], [T, 0]] };
-  } while ((!ggClean(c.t1, 1) || !ggClean(c.T, 1) || c.t3 / c.T < .2 || c.t1 / c.T < .15 || !ggClean(c.v3, 1)) && ++n < 4000);
-  const v = vq('k71', { a, b, c });
-  let fig;
-  if (v.q.includes('kereta Y')) {
-    const top = b.D * 1.16, tmax = Math.max(b.tA, b.tB) * 1.1;
-    fig = ggGraf({ tmax, ymax: top, xt: [[b.tA, ggN(b.tA)], [b.tB, ggN(b.tB)]], yt: [[b.D, String(b.D)]], xlab: 'Masa (jam)', ylab: 'Jarak dari P (km)', guides: [[b.tA, b.D]],
-      lines: [{ pts: [[0, 0], [b.tA, b.D]], c: 'tr' }, { pts: [[0, b.D], [b.tB, 0]], c: 'pk' }], texts: [{ t: b.tA * .62, v: b.D * .62 * (1 + .1), s: 'X', c: 'tr', size: 17, a: 'end' }, { t: b.tB * .25, v: b.D * .75 + top * .08, s: 'Y', c: 'pk', size: 17 }], label: 'Graf jarak-masa dua kereta' });
-  } else if (v.q.includes('nilai T')) fig = ggJMFig(c, { hideT: true });
-  else fig = ggJMFig(a);
-  return { q: v.q, ans: v.ans, work: v.work, fig };
-};
 
-/* ---------- 7.2 ---------- */
-GG.lmPecutan = r => {
-  const d = ggLMData(r), o = r.p(GGLM), ans = `${ggN(d.a1)} m/s²`;
-  return GEN_LQ('lmPecutan', { o, t1: d.t1, u: d.u, v: d.v, ans, work: ['Pecutan = kecerunan = perubahan laju ÷ masa', `= (${d.v} − ${d.u}) ÷ (${d.t1} − 0)`, `= ${ans}`] }, { fig: ggLMFig(d) });
+/* =================== data perjalanan: pegun di tengah ===================
+   [ayat pengenalan, subjek ayat jawapan, unit] */
+const GGPERGI = {
+  jam: [['perjalanan Encik Rahim dari rumahnya ke sebuah pantai dengan menaiki kereta', 'Kereta'], ['perjalanan sebuah bas ekspres dari bandar <i>P</i> ke bandar <i>Q</i>', 'Bas'], ['perjalanan sebuah lori dari kilang ke sebuah gudang', 'Lori'], ['perjalanan Puan Devi dari Ipoh ke sebuah bandar di utara dengan menaiki kereta', 'Kereta']],
+  minit: [['perjalanan Cikgu Lim dari rumahnya ke sekolah dengan menaiki kereta', 'Kereta'], ['perjalanan Suria dari rumahnya ke sebuah klinik dengan menaiki motosikal', 'Motosikal'], ['perjalanan sebuah van sekolah dari stesen minyak ke sebuah taman perumahan', 'Van']],
+  saat: [['gerakan sebuah robot dari titik mula ke garisan penamat', 'Robot'], ['larian Hakim dari garisan mula ke garisan penamat', 'Hakim'], ['gerakan sebuah kereta kawalan jauh di padang sekolah', 'Kereta kawalan jauh']]
 };
-GG.lmJenis = (r, k) => {
-  const d = ggLMData(r), o = r.p(GGLM), seg = k == null ? r.i(0, 2) : k % 3, key = ['acc', 'uni', 'dec'][seg], J = GGGERAK[key];
-  const ta = [0, d.t1, d.t2][seg], tb = [d.t1, d.t2, d.T][seg];
-  return GEN_LQ('lmJenis', { o, ta, tb, claim: J[2], ans: J[0], work: [J[1]] }, { fig: ggLMFig(d) });
+const GGBALIK = {
+  jam: [['perjalanan pergi dan balik Encik Rahim dari rumahnya ke pejabat tanah dengan menaiki kereta', 'Kereta'], ['perjalanan pergi dan balik sebuah lori dari kilang ke sebuah pasar raya', 'Lori'], ['perjalanan pergi dan balik keluarga Encik Wong dari rumah ke rumah datuk dengan menaiki kereta', 'Kereta']],
+  minit: [['perjalanan pergi dan balik Kavitha dari rumahnya ke perpustakaan dengan menaiki motosikal', 'Motosikal'], ['perjalanan pergi dan balik Puan Salmah dari rumahnya ke pasar dengan menaiki kereta', 'Kereta']],
+  saat: [['larian Daniel dari garisan mula ke sebatang tiang dan balik ke garisan mula', 'Daniel'], ['gerakan sebuah robot dari titik mula ke sebuah kotak dan balik ke titik mula', 'Robot']]
 };
-GG.lmJarakSeg = (r, k) => {
-  const d = ggLMData(r), o = r.p(GGLM), seg = k == null ? r.i(0, 2) : k % 3;
-  const ta = [0, d.t1, d.t2][seg], tb = [d.t1, d.t2, d.T][seg], A = [d.A1, d.A2, d.A3][seg];
-  const shape = seg === 0 ? (d.u === 0 ? 'segi tiga' : 'trapezium') : seg === 1 ? 'segi empat tepat' : 'segi tiga';
-  const work = seg === 0 ? ggArea1(d) : seg === 1 ? [`Luas segi empat tepat = ${d.t2 - d.t1} × ${d.v}`, `= ${ggN(A)} m`] : [`Luas segi tiga = ${fr(1, 2)} × ${d.T - d.t2} × ${d.v}`, `= ${ggN(A)} m`];
-  return GEN_LQ('lmJarakSeg', { o, ta, tb, shape, ans: `${ggN(A)} m`, work: ['Jarak = luas di bawah graf'].concat(work) }, { fig: ggLMFig(d), figAns: ggLMFig(d, { shade: true }) });
-};
-GG.lukisLM = r => {
-  const d = ggLMData(r), o = r.p(GGLM);
-  return GEN_LQ('lukisLM', { o, ans: `Graf melalui ${d.pts.map(p => `(${p[0]}, ${p[1]})`).join(', ')} (rujuk rajah jawapan); laju seragam selama ${d.t2 - d.t1} s`, work: ['Plot setiap pasangan (masa, laju) daripada jadual.', 'Sambungkan titik-titik berturutan dengan garis lurus.', `Garis mengufuk dari ${d.t1} s hingga ${d.t2} s menunjukkan laju seragam ${d.v} m/s.`] }, { kind: 'lukis', fig: ggLukisFig(d, false, 'lm'), figAns: ggLukisFig(d, true, 'lm') });
-};
-const ggWSum = d => ['Jarak = luas di bawah graf'].concat([`${ggArea1(d)[0]} = ${ggN(d.A1)} m`,`Luas segi empat tepat = ${d.t2 - d.t1} × ${d.v} = ${ggN(d.A2)} m`, `Luas segi tiga = ${fr(1, 2)} × ${d.T - d.t2} × ${d.v} = ${ggN(d.A3)} m`, `Jumlah jarak = ${ggN(d.A1)} + ${ggN(d.A2)} + ${ggN(d.A3)} = ${ggN(d.D)} m`]);
-GG.lmJumlah = r => {
-  const d = ggLMData(r), o = r.p(GGLM);
-  return GEN_LQ('lmJumlah', { o, T: d.T, wrong: d.v * d.T, ans: `${ggN(d.D)} m`, work: ggWSum(d) }, { fig: ggLMFig(d), figAns: ggLMFig(d, { shade: true }) });
-};
-GG.lmPurata = r => {
-  const d = ggLMData(r, { avg: true }), o = r.p(GGLM);
-  return GEN_LQ('lmPurata', { o, T: d.T, ans: `${ggN(d.avg)} m/s`, work: ggWSum(d).concat([`Laju purata = ${ggN(d.D)} ÷ ${d.T} = ${ggN(d.avg)} m/s`]) }, { fig: ggLMFig(d), figAns: ggLMFig(d, { shade: true }) });
-};
-GG.lmCariV = r => {
-  const d = ggLMData(r, { u0: true }), o = r.p(GGLM), k = (d.t2 - d.t1 + d.T) / 2;
-  return GEN_LQ('lmCariV', { o, D: d.D, T: d.T, ans: `v = ${d.v}`, work: ['Kawasan di bawah graf ialah trapezium.', `${fr(1, 2)} × (${d.t2 - d.t1} + ${d.T}) × v = ${ggN(d.D)}`, `${ggN(k)}v = ${ggN(d.D)}`, `v = ${ggN(d.D)} ÷ ${ggN(k)} = ${d.v}`] }, { fig: ggLMFig(d, { hideV: true }), figAns: ggLMFig(d, { shade: true }) });
-};
-// (0,v) → (t1,v) → (T,0): laju seragam kemudian berhenti
-function ggLMStop(r) {
-  let d, n = 0;
-  do {
-    const v = r.p([8, 10, 12, 15, 16, 20, 24, 25, 30]), t1 = r.p([4, 5, 6, 8, 10, 12, 15]), tt = r.p([2, 3, 4, 5, 6, 8, 10]), T = t1 + tt;
-    d = { u: v, v, t1, t2: t1, T, A1: v * t1, A3: v * tt / 2, D: v * t1 + v * tt / 2, dec: v / tt, pts: [[0, v], [t1, v], [T, 0]] };
-  } while ((!ggClean(d.D, 1) || !ggClean(d.dec, 1) || d.t1 / d.T < .2 || (d.T - d.t1) / d.T < .15) && ++n < 4000);
-  return d;
+function ggTrip(r, o) {
+  o = o || {};
+  for (;;) {
+    const u = o.u || r.p(['jam', 'minit', 'saat']), U = GGU[u], balik = o.balik != null ? o.balik : r.f() < .4, C = r.p((balik ? GGBALIK : GGPERGI)[u]);
+    const [t1, tr, t3, v1, v3] = u === 'jam' ? [r.p([1, 1.5, 2]), r.p([.5, 1]), r.p([.5, 1, 1.5, 2]), r.p([50, 60, 70, 80, 90]), r.p([50, 60, 70, 80, 90])] : u === 'minit' ? [r.p([10, 15, 20, 30]), r.p([5, 10, 15, 20]), r.p([10, 15, 20, 30]), r.p([36, 48, 54, 60, 72]), r.p([36, 48, 54, 60, 72])] : [r.p([5, 10, 15, 20]), r.p([4, 5, 10]), r.p([5, 10, 15, 20]), r.p([2, 3, 4, 5]), r.p([2, 3, 4, 5])];
+    const d1 = v1 * t1 / U.k, x3 = v3 * t3 / U.k, T = t1 + tr + t3; if (v1 === v3 || !ggKemas(d1, 0) || !ggKemas(x3, 0) || (balik && d1 !== x3) || t1 / T < .17 || tr / T < .1 || t3 / T < .14 || (!balik && (x3 / (d1 + x3) < .15 || d1 / (d1 + x3) < .2))) continue;
+    const D = d1 + x3, vp = D / (T / U.k); if (o.purata && !ggTepat(vp)) continue;
+    const p = [[0, 0], [t1, d1], [t1 + tr, d1], [T, balik ? 0 : D]];
+    return { u, U, balik, ayat: C[0], S: C[1], t1, tr, t3, t2: t1 + tr, T, v1, v3, d1, x3, D, vp, p };
+  }
 }
-GG.lmCariT = r => {
-  const d = ggLMStop(r), o = r.p(GGLM);
-  return GEN_LQ('lmCariT', { o, D: d.D, v: d.v, ans: `T = ${d.T}`, work: [`Luas segi empat tepat = ${d.v} × ${d.t1} = ${ggN(d.A1)} m`, `Luas segi tiga = ${ggN(d.D)} − ${ggN(d.A1)} = ${ggN(d.A3)} m`, `${fr(1, 2)} × (T − ${d.t1}) × ${d.v} = ${ggN(d.A3)} → T − ${d.t1} = ${d.T - d.t1}`, `T = ${d.T}`] }, { fig: ggLMFig(d, { hideT: true }), figAns: ggLMFig(d, { shade: true }) });
+const ggLajuW = (U, a, b, t0, t1, nama) => { const d = Math.abs(b - a), h = `${ggN(d)} ${U.d}`, t = t1 - t0; return `${nama || 'Laju'} = ${fr(h, ggTU(t, U))} = ${ggV(d / (t / U.k))} ${U.v}`; };
+const ggGrk = S => (GGNAMA.includes(S) ? 'berlari' : 'bergerak');
+const ggHurai = (S, d, U, T, v) => `${S} ${ggGrk(S)} sejauh ${ggN(d)} ${U.d} dengan laju ${ggV(v)} ${U.v} dalam tempoh ${ggN(T)} ${U.t}.`;
+
+/* =================== 7.1 · mudah =================== */
+const GGJD = [
+  ['masa yang diambil oleh Haji Omar untuk berjalan dari rumahnya ke surau', 'minit', 'm', [[5, 80], [4, 90], [5, 60]], 'j', 4],
+  ['jarak yang dilalui oleh sebuah kereta api dalam tempoh 5 jam', 'jam', 'km', [[1, 80], [1, 90], [1, 100]], 'j', 5],
+  ['jarak yang dilalui oleh Priya semasa berlatih basikal', 'minit', 'km', [[20, 6], [15, 4], [30, 9]], 'j', 5],
+  ['jarak yang dilalui oleh seekor kura-kura di dalam sebuah kolam', 'saat', 'm', [[10, 2], [5, 1], [20, 3]], 'j', 5]
+];
+GG.jadual = (r, i) => {
+  const [a, u, d, S, j, n] = ggPilih(r, i, GGJD), [st, sd] = r.p(S), t = Array.from({ length: n + 1 }, (_, k) => k * st), y = t.map((_, k) => k * sd), o = { u, jenis: j };
+  const fix = s => (u === 'minit' && d === 'm' ? s.replace('Jarak (km)', 'Jarak (m)') : s);
+  return ggQ(`Jadual menunjukkan ${a}.<br>${ggTbl([`Masa (${u})`, `Jarak (${d})`], [t.map(ggN), y.map(ggN)])}Lukis satu graf jarak-masa berdasarkan jadual itu.`, 'Garis lurus dari asalan ke titik ' + `(${ggN(t[n])}, ${ggN(y[n])}).`, [`Plot titik ${ggDan(t.map((x, k) => `(${ggN(x)}, ${ggN(y[k])})`))}.`, 'Sambungkan semua titik dengan menggunakan pembaris.'], fix(ggGridJ(u, j, st, sd, n, n)), fix(ggGridJ(u, j, st, sd, n, n, t.map((x, k) => [x, y[k]]), { titik: 1 })), 'lukis');
 };
-GG.k72 = r => {
-  const a = Object.assign(ggLMData(r, { avg: true, u1: true }), { o: r.p(GGLM) });
-  const b = Object.assign(ggLMData(r, { u0: true }), { o: r.p(GGLM) });
-  let c, n = 0;
-  do { const v = r.p([10, 12, 15, 16, 18, 20, 24, 25, 30]), t1 = r.p([4, 5, 6, 8, 10, 12]), D = r.p([60, 75, 80, 90, 100, 120, 150, 160, 180, 200, 240, 300]), T = 2 * D / v; c = { o: r.p(GGLM), v, t1, D, T, dec: v / (T - t1), pts: [[0, 0], [t1, v], [T, 0]] }; }
-  while ((!ggClean(c.T, 1) || c.T - c.t1 < 2 || (c.T - c.t1) / c.T < .2 || c.t1 / c.T < .15 || !ggClean(c.dec, 1)) && ++n < 4000);
-  const v = vq('k72', { a, b, c });
-  let fig;
-  if (v.q.includes('nilai v')) fig = ggLMFig(b, { hideV: true });
-  else if (v.q.includes('nilai T')) fig = ggGraf({ tmax: c.T * 1.1, ymax: c.v * 1.2, xt: [[c.t1, String(c.t1)], [c.T, 'T']], yt: [[c.v, String(c.v)]], xlab: 'Masa (s)', ylab: 'Laju (m/s)', guides: [[c.t1, c.v]], lines: [{ pts: c.pts, c: 'am', w: 4 }], label: 'Graf laju-masa memecut kemudian berhenti' });
-  else fig = ggLMFig(a);
-  return { q: v.q, ans: v.ans, work: v.work, fig };
+const GGPS = [
+  ['Jarak, <i>s</i> km, yang dilalui oleh sebuah kereta dalam masa <i>t</i> jam diwakili oleh persamaan {e}.', 'jam', [[0, 60, 4], [0, 70, 3], [0, 90, 4]], [1, 0]],
+  ['Gerakan suatu zarah diwakili oleh persamaan {e}, dengan keadaan <i>s</i> ialah jarak dalam m dan <i>t</i> ialah masa dalam saat.', 'saat', [[5, 6, 5], [5, 5, 4], [10, 4, 5]], [1, 0]],
+  ['Hubungan antara jarak dengan masa larian Aiman dari garisan penamat diwakili oleh persamaan {e}, dengan keadaan <i>s</i> ialah jarak dalam m dan <i>t</i> ialah masa dalam saat.', 'saat', [[100, -5, 20], [200, -8, 25], [150, -6, 25]], [5, 0]],
+  ['Sebuah bas bergerak ke sebuah terminal. Jarak bas itu dari terminal, <i>s</i> km, selepas <i>t</i> jam diwakili oleh persamaan {e}.', 'jam', [[240, -80, 3], [280, -70, 4], [180, -60, 3]], [1, 0]]
+];
+const ggPers = (h, c, m) => `${h} = ${c ? ggN(c) + (m < 0 ? ' − ' : ' + ') + ggN(Math.abs(m)) : ggN(m)}<i>t</i>`.replace(/ /g, '\u00a0');
+const ggPers2 = (h, c, m) => (c && m > 0 ? `${h} = ${ggN(m)}<i>t</i> + ${ggN(c)}`.replace(/ /g, '\u00a0') : ggPers(h, c, m));
+function ggDaripadaE(r, i, D, h, jenis, nama) {
+  const [a, u, S, [st]] = ggPilih(r, i, D), [c, m, T] = r.p(S), n = T / st, yT = c + m * T, mx = Math.max(c, yT), sy = [1, 2, 4, 5, 10, 20, 25, 40, 50, 60, 70, 80, 90, 100, 200].find(k => mx % k === 0 && c % k === 0 && mx / k <= 7), ny = mx / sy, U = GGU[u];
+  const e = ggPers2(`<i>${h}</i>`, c, m), p = [[0, c], [T, yT]], hu = jenis === 'l' ? ['Laju', U.v] : ['Jarak', U.d];
+  return ggQ(ggJ(a.replace('{e}', e), `Lengkapkan jadual.<br>${ggTbl([`Masa, <i>t</i> (${u})`, `${hu[0]}, <i>${h}</i> (${hu[1]})`], [['0', ggN(T)], ['', '']])}`, `Lukis graf ${nama} bagi 0 ≤ <i>t</i> ≤ ${ggN(T)}.`), `(a) Apabila <i>t</i> = 0, <i>${h}</i> = ${ggN(c)}.<br>Apabila <i>t</i> = ${ggN(T)}, <i>${h}</i> = ${ggN(yT)}.`, [`<i>t</i> = 0: <i>${h}</i> = ${e.split('=\u00a0')[1].replace('<i>t</i>', '(0)')} = ${ggN(c)}`, `<i>t</i> = ${ggN(T)}: <i>${h}</i> = ${e.split('=\u00a0')[1].replace('<i>t</i>', `(${ggN(T)})`)} = ${ggN(yT)}`, `Plot titik (0, ${ggN(c)}) dan (${ggN(T)}, ${ggN(yT)}), kemudian lukis garis lurus.`], ggGridJ(u, jenis, st, sy, n, ny), ggGridJ(u, jenis, st, sy, n, ny, p, { titik: 1 }), 'lukis');
+}
+GG.persamaan = (r, i) => ggDaripadaE(r, i, GGPS, 's', 'j', 'jarak-masa');
+const GGL1 = [['sebuah kereta', 'jam', [[2, 150], [3, 240], [2.5, 200], [1.5, 105]]], ['sebuah motosikal', 'minit', [[20, 18], [40, 36], [30, 27], [15, 12]]], ['seorang pelari', 'saat', [[20, 130], [25, 150], [15, 120], [40, 260]]], ['sebuah bas persiaran', 'jam', [[3, 210], [4, 260], [2.5, 175]]], ['sebuah bot', 'minit', [[30, 14], [45, 24], [20, 11]]]];
+GG.laju = (r, i) => { const [a, u, S] = ggPilih(r, i, GGL1), [T, d] = r.p(S), U = GGU[u], bl = i == null ? r.f() < .35 : i % 3 === 2, p = bl ? [[0, d], [T, 0]] : [[0, 0], [T, d]]; return ggQ(`Graf jarak-masa menunjukkan gerakan ${a}.<br>Hitung laju, dalam ${U.v}, ${a.replace(/^se\w+ /, '')} itu.`, `${ggV(d / (T / U.k))} ${U.v}`, [bl ? `Kadar perubahan jarak = ${fr(`(0 − ${ggN(d)}) ${U.d}`, ggTU(T, U))} = −${ggV(d / (T / U.k))} ${U.v}` : `Laju = kecerunan graf = ${fr(`(${ggN(d)} − 0) ${U.d}`, ggTU(T, U))} = ${ggV(d / (T / U.k))} ${U.v}`].concat(bl ? ['Tanda negatif menunjukkan arah gerakan yang bertentangan.', `Maka, lajunya ialah ${ggV(d / (T / U.k))} ${U.v}.`] : []), ggG(u, 'j', p)); };
+GG.pegun = r => { const d = ggTrip(r); return ggQ(ggJ(`Graf jarak-masa menunjukkan ${d.ayat}.`, `Berapa lamakah ${ggKcl(d.S)} berada dalam keadaan pegun?`, `Hitung jumlah jarak yang dilalui.`), ggA(`${ggN(d.tr)} ${d.U.t}`, `${ggN(d.D)} ${d.U.d}`), ['Garis mengufuk bermaksud tiada perubahan jarak, iaitu pegun.', `Tempoh pegun = ${ggN(d.t2)} − ${ggN(d.t1)} = ${ggN(d.tr)} ${d.U.t}`, d.balik ? `Jumlah jarak = ${ggN(d.d1)} + ${ggN(d.d1)} = ${ggN(d.D)} ${d.U.d}` : `Jumlah jarak = ${ggN(d.D)} ${d.U.d}`], ggG(d.u, 'j', d.p)); };
+const ggKcl = S => (S === 'Hakim' || S === 'Daniel' ? S : S[0].toLowerCase() + S.slice(1) + ' itu');
+GG.tafsir = r => {
+  const d = ggTrip(r), n = d.balik ? 'negatif' : 'positif';
+  return ggQ(ggJ(`Graf <i>OABC</i> menunjukkan ${d.ayat}. Huraikan gerakan yang diwakili oleh`, 'garis lurus <i>OA</i>,', 'garis lurus <i>AB</i>,', 'garis lurus <i>BC</i>.'), ggA(ggHurai(d.S, d.d1, d.U, d.t1, d.v1), `${d.S} berada dalam keadaan pegun selama ${ggN(d.tr)} ${d.U.t}.`, d.balik ? `${d.S} ${ggGrk(d.S)} balik sejauh ${ggN(d.d1)} ${d.U.d} dengan laju ${ggV(d.v3)} ${d.U.v} dalam tempoh ${ggN(d.t3)} ${d.U.t}.` : ggHurai(d.S, d.x3, d.U, d.t3, d.v3)), [`<i>OA</i>: kecerunan positif. ${ggLajuW(d.U, 0, d.d1, 0, d.t1)}`, '<i>AB</i>: kecerunan sifar, maka jarak tidak berubah.', `<i>BC</i>: kecerunan ${n}. ${ggLajuW(d.U, d.d1, d.balik ? 0 : d.D, d.t2, d.T)}`], ggG(d.u, 'j', d.p, { huruf: ggHuruf(d.p, [0, 'A', 'B', 'C']) }));
 };
+// graf pada kertas grid: baca jarak dan masa
+const GGBG = [
+  ['perjalanan Encik Musa dengan menaiki kereta', 'Encik Musa', 'jam', .5, 20, [[0, 0], [1, 80], [2, 80], [3, 160]], .5, 120], ['perjalanan Puan Chan dengan menaiki kereta', 'Puan Chan', 'jam', .5, 25, [[0, 0], [1.5, 75], [2, 75], [3, 125]], 1, 100],
+  ['larian Arvind di trek sekolah', 'Arvind', 'saat', 5, 20, [[0, 0], [10, 60], [15, 60], [30, 120]], 5, 100], ['perjalanan Nurin dengan menaiki basikal', 'Nurin', 'minit', 10, 1, [[0, 0], [20, 4], [40, 4], [60, 6]], 10, 5]
+];
+GG.bacaG = (r, i) => {
+  const [a, S, u, st, sy, p, t0, y0] = ggPilih(r, i, GGBG), U = GGU[u], f = t => { for (let k = 1; k < p.length; k++) if (t <= p[k][0]) return p[k - 1][1] + (p[k][1] - p[k - 1][1]) * (t - p[k - 1][0]) / (p[k][0] - p[k - 1][0]); }, inv = y => { for (let k = 1; k < p.length; k++) if (p[k][1] > p[k - 1][1] && y <= p[k][1] && y >= p[k - 1][1]) return p[k - 1][0] + (p[k][0] - p[k - 1][0]) * (y - p[k - 1][1]) / (p[k][1] - p[k - 1][1]); };
+  const t9 = i == null ? r.p([t0, p[1][0], p[2][0] + st]) : t0, y9 = i == null ? r.p([y0, p[3][1]]) : y0, nt = p[3][0] / st, ny = p[3][1] / sy;
+  return ggQ(ggJ(`Graf jarak-masa menunjukkan ${a}. Daripada graf, tentukan`, `jarak yang dilalui oleh ${S} selepas ${ggN(t9)} ${U.t},`, `masa yang diambil oleh ${S} untuk melalui jarak ${ggN(y9)} ${U.d}.`), ggA(`${ggN(f(t9))} ${U.d}`, `${ggN(inv(y9))} ${U.t}`), [`Apabila masa = ${ggN(t9)} ${U.t}, jarak = ${ggN(f(t9))} ${U.d}.`, `Apabila jarak = ${ggN(y9)} ${U.d}, masa = ${ggN(inv(y9))} ${U.t}.`], ggGridJ(u, 'j', st, sy, nt, ny, p));
+};
+const GGBS1 = [
+  ['Kecerunan graf jarak-masa mewakili laju.', 1, 'Kecerunan ialah perubahan jarak dibahagi dengan perubahan masa, iaitu laju.'],
+  ['Garis mengufuk pada graf jarak-masa menunjukkan objek bergerak dengan laju seragam.', 0, 'Garis mengufuk menunjukkan jarak tidak berubah, iaitu objek berada dalam keadaan pegun.'],
+  ['Garis yang lebih curam pada graf jarak-masa menunjukkan laju yang lebih tinggi.', 1, 'Garis yang lebih curam mempunyai kecerunan yang lebih besar.'],
+  ['Tempoh berhenti tidak diambil kira semasa menghitung laju purata.', 0, 'Jumlah masa termasuk tempoh berhenti.'],
+  ['Kecerunan negatif pada graf jarak-masa menunjukkan objek bergerak balik ke tempat asal.', 1, 'Jarak dari tempat asal semakin berkurang.'],
+  ['Paksi mencancang pada graf jarak-masa mewakili masa.', 0, 'Paksi mencancang mewakili jarak dan paksi mengufuk mewakili masa.']
+];
+const ggBS = B => (r, i) => { const [s, b, w] = ggPilih(r, i, B); return ggQ(`Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>${s}`, `${b ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+GG.betul1 = ggBS(GGBS1);
+
+/* =================== 7.1 · sederhana =================== */
+GG.purata = r => { const d = ggTrip(r, { purata: 1 }); return ggQ(ggJ(`Graf jarak-masa menunjukkan ${d.ayat}.`, `Hitung laju, dalam ${d.U.v}, bagi ${ggN(d.t3)} ${d.U.t} yang terakhir.`, `Hitung laju purata, dalam ${d.U.v}, bagi keseluruhan ${d.S === 'Hakim' || d.S === 'Daniel' ? 'larian' : d.u === 'saat' ? 'gerakan' : 'perjalanan'}.`, 'Huraikan keseluruhan gerakan itu.'), ggA(`${ggV(d.v3)} ${d.U.v}`, `${ggV(d.vp)} ${d.U.v}`, `${d.S} ${ggGrk(d.S)} sejauh ${ggN(d.D)} ${d.U.d} dengan laju purata ${ggV(d.vp)} ${d.U.v} dalam tempoh ${ggN(d.T)} ${d.U.t}.`), [ggLajuW(d.U, d.d1, d.balik ? 0 : d.D, d.t2, d.T), d.balik ? `Jumlah jarak = ${ggN(d.d1)} + ${ggN(d.d1)} = ${ggN(d.D)} ${d.U.d}` : `Jumlah jarak = ${ggN(d.D)} ${d.U.d}`, ggLajuW(d.U, 0, d.D, 0, d.T, 'Laju purata')], ggG(d.u, 'j', d.p)); };
+const GGWK = [
+  ['Mei Xin berbasikal dari rumahnya ke pejabat pos, kemudian balik semula ke rumahnya.', 'Mei Xin', 'berbasikal', 'pejabat pos', [[560, 3, 12, 590, 620], [495, 2, 8, 525, 540], [900, 4, 16, 935, 965]]],
+  ['Encik Gopal memandu dari pejabatnya ke bank, kemudian balik semula ke pejabatnya.', 'Encik Gopal', 'memandu', 'bank', [[600, 24, 48, 660, 690], [840, 15, 45, 890, 915], [570, 20, 60, 615, 645]]],
+  ['Farhana menunggang motosikal dari sekolah ke perpustakaan negeri, kemudian balik semula ke sekolah.', 'Farhana', 'menunggang motosikal', 'perpustakaan', [[870, 12, 48, 945, 965], [810, 18, 54, 880, 910], [915, 16, 64, 975, 999]]]
+];
+GG.waktu = (r, i) => {
+  const [c, N, k, tp, S] = ggPilih(r, i, GGWK), [t0, d, v, t2, t3] = r.p(S), m = d / v * 60, a = t0 + m, x = t => t - t0, vb = d / ((t3 - t2) / 60), L = t => [x(t), ggJam24(t)];
+  return ggQ(ggJ(`${c} Graf jarak-masa menunjukkan perjalanan tersebut.`, `Hitung jumlah jarak perjalanan ${N}.`, `Cari nilai <i>t</i> jika ${N} ${k} ke ${tp} dengan laju ${v} ${ggKJ}.`, `Huraikan perjalanan ${N} dari ${tp} ke tempat asalnya.`), ggA(`${ggN(2 * d)} km`, `<i>t</i> = ${ggJam24(a)}`, `${N} ${k} sejauh ${d} km dengan laju ${ggV(vb)} ${ggKJ} dalam tempoh ${t3 - t2} minit.`), [`Jumlah jarak = ${d} + ${d} = ${2 * d} km`, `Masa = ${fr(`${d} km`, `${v} ${ggKJ}`)} = ${ggV(m / 60)} jam = ${m} minit`, `<i>t</i> = ${ggJam24(t0)} + ${m} minit = ${ggJam24(a)}`, ggLajuW(GGU.minit, d, 0, t2, t3)], ggGraf({ u: 'minit', jenis: 'j', tl: 'Waktu (sistem 24 jam)', garis: [{ p: [[0, 0], [m, d], [x(t2), d], [x(t3), 0]] }], X: [[0, ggJam24(t0)], [m, 't'], L(t2), L(t3)], Y: [[d, ggN(d)]] }).replace(/<text x="58" y="279"[^>]*>O<\/text>/, '<text x="58" y="258" text-anchor="end" font-size="16" font-weight="700" font-style="italic" style="fill:var(--mu)">O</text>'));
+};
+const GGDU = [
+  ['sebuah kereta dan sebuah bas', 'Kereta itu bergerak dari bandar <i>P</i> ke bandar <i>Q</i> manakala bas itu bergerak dari bandar <i>Q</i> ke bandar <i>P</i>.', 'kereta', 'bas', 'jam', [[160, 2, 2.5], [180, 2, 3], [240, 3, 4], [210, 2.5, 3.5]], 1],
+  ['sebuah motosikal dan sebuah lori', 'Kedua-dua kenderaan itu bergerak dari kilang ke pelabuhan.', 'motosikal', 'lori', 'minit', [[36, 30, 45], [48, 40, 60], [27, 20, 30]], 0],
+  ['Wei Jie dan Hakim', 'Mereka berlari dari garisan mula ke garisan penamat.', 'Wei Jie', 'Hakim', 'saat', [[200, 25, 40], [120, 15, 20], [300, 40, 50]], 0]
+];
+GG.beza = (r, i) => {
+  const [a, c, A, C, u, S, lw] = ggPilih(r, i, GGDU), [D, t1, t2] = r.p(S), U = GGU[u], v1 = D / (t1 / U.k), v2 = D / (t2 / U.k), M = GGNAMA.includes(A) ? 'Laju ' : 'Laju ';
+  return ggQ(`<span class="qj">Graf jarak-masa menunjukkan gerakan ${a}. ${c}<br>Hitung beza laju, dalam ${U.v}, ${GGNAMA.includes(A) ? 'larian mereka' : 'kedua-dua kenderaan itu'}.</span>`, `${ggV(v1 - v2)} ${U.v}`, [ggLajuW(U, 0, D, 0, t1, M + A), ggLajuW(U, 0, D, 0, t2, M + C), `Beza laju = ${ggV(v1)} − ${ggV(v2)} = ${ggV(v1 - v2)} ${U.v}`], ggGraf({ u, jenis: 'j', garis: [{ p: [[0, 0], [t1, D]], n: vcap(A), nt: lw ? [t1 * .74, D * .93] : [t1 * .5, D * .7], a: 'end' }, { p: lw ? [[0, D], [t2, 0]] : [[0, 0], [t2, D]], n: vcap(C), nt: lw ? [t2 * .84, D * .27] : [t2 * .66, D * .5], a: 'start' }], X: ggLab([t1, t2]), Y: ggLab([D]) }));
+};
+const GGCT = [
+  ['Graf jarak-masa menunjukkan perjalanan Encik Azman yang menghantar anaknya ke sekolah sebelum ke tempat kerja. <i>OA</i> mewakili perjalanan dari rumah ke sekolah dan <i>AB</i> mewakili perjalanan dari sekolah ke tempat kerja.', 'sekolah ke tempat kerja', [[8, 12, 38, 60], [9, 15, 41, 64], [12, 20, 36, 48]]],
+  ['Graf jarak-masa menunjukkan perjalanan sebuah van dari gudang ke pasar raya melalui sebuah kedai runcit. <i>OA</i> mewakili perjalanan dari gudang ke kedai runcit dan <i>AB</i> mewakili perjalanan dari kedai runcit ke pasar raya.', 'kedai runcit ke pasar raya', [[10, 20, 46, 72], [6, 10, 30, 48], [14, 20, 50, 54]]]
+];
+GG.cariT = (r, i) => { const [c, dari, S] = ggPilih(r, i, GGCT), [d1, t1, D, v] = r.p(S), t = t1 + (D - d1) / v * 60, p = [[0, 0], [t1, d1], [t, D]], vp = D / (t / 60); return ggQ(ggJ(`${c}`, `Cari nilai <i>t</i> jika laju dari ${dari} ialah ${v} ${ggKJ}.`, `Hitung laju purata, dalam ${ggKJ}, bagi keseluruhan perjalanan.${ggKemas(vp) ? '' : ' Berikan jawapan betul kepada dua tempat perpuluhan.'}`), ggA(`<i>t</i> = ${ggN(t)}`, `${ggN(vp)} ${ggKJ}`), [`Jarak dari ${dari} = ${D} − ${d1} = ${D - d1} km`, `Masa = ${fr(`${D - d1} km`, `${v} ${ggKJ}`)} = ${ggV((D - d1) / v)} jam = ${ggN(t - t1)} minit`, `<i>t</i> = ${t1} + ${ggN(t - t1)} = ${ggN(t)}`, `Laju purata = ${fr(`${D} km`, ggTU(t, GGU.minit))} = ${ggN(vp)} ${ggKJ}`], ggG('minit', 'j', p, { gT: { [t]: 't' }, huruf: ggHuruf(p, [0, 'A', 'B']) })); };
+GG.silap1 = (r, i) => {
+  const N = r.p(GGNAMA), j = i == null ? r.i(0, 2) : i % 3, d = ggTrip(r, { purata: 1, balik: j === 1 ? true : undefined, u: j === 0 ? 'jam' : j === 2 ? r.p(['minit', 'saat']) : undefined }), U = d.U;
+  if (j === 0) { const s = (d.v1 + d.v3) / 2; if (Math.abs(s - d.vp) < 1e-6) return GG.silap1(r, i); return ggQ(`<span class="qj">Graf jarak-masa menunjukkan ${d.ayat}. ${N} menghitung laju purata seperti yang berikut.<br>Laju purata = (${ggN(d.v1)} + ${ggN(d.v3)}) ÷ 2 = ${ggN(s)} ${U.v}<br>Adakah cara ${N} betul? Berikan sebab untuk jawapan anda.</span>`, `Tidak betul. Laju purata ialah jumlah jarak dibahagi dengan jumlah masa.<br>Laju purata = ${ggV(d.vp)} ${U.v}`, [`Jumlah jarak = ${ggN(d.D)} ${U.d}, jumlah masa = ${ggN(d.T)} ${U.t}`, ggLajuW(U, 0, d.D, 0, d.T, 'Laju purata')], ggG(d.u, 'j', d.p)); }
+  if (j === 1) return ggQ(`<span class="qj">Graf jarak-masa menunjukkan ${d.ayat}. ${N} menyatakan bahawa jumlah jarak yang dilalui ialah 0 ${U.d} kerana graf berakhir pada paksi masa.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.</span>`, `Tidak betul. Graf itu menunjukkan ${ggKcl(d.S)} balik ke tempat asal. Jumlah jarak ialah ${ggN(d.D)} ${U.d}.`, [`Jarak pergi = ${ggN(d.d1)} ${U.d}`, `Jarak balik = ${ggN(d.d1)} ${U.d}`, `Jumlah jarak = ${ggN(d.D)} ${U.d}`], ggG(d.u, 'j', d.p));
+  return ggQ(`<span class="qj">Graf jarak-masa menunjukkan ${d.ayat}. ${N} menyatakan bahawa ${ggKcl(d.S)} bergerak dengan laju seragam dari ${d.U.t} ke-${ggN(d.t1)} hingga ${d.U.t} ke-${ggN(d.t2)} kerana garis graf adalah lurus.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.</span>`, `Tidak betul. Garis itu mengufuk, maka jarak tidak berubah dan ${ggKcl(d.S)} berada dalam keadaan pegun.`, ['Kecerunan garis mengufuk ialah sifar.', 'Maka, laju = 0.'], ggG(d.u, 'j', d.p));
+};
+const GGCR = [
+  ['Hui Min berjalan sejauh {a} m dari rumahnya ke perhentian bas dalam masa {b} minit. Dia menunggu bas selama {c} minit. Kemudian, dia menaiki bas sejauh {d} m ke sekolah dalam masa {e} minit.', 'minit', 'm', [[400, 5, 5, 1600, 5, 5, 400], [600, 10, 5, 1800, 10, 5, 600], [500, 10, 10, 2000, 10, 5, 500]], 0],
+  ['Encik Bakar memandu lori sejauh {a} km dalam masa {b} jam. Dia berhenti rehat selama {c} jam. Kemudian, dia meneruskan perjalanan sejauh {d} km dalam masa {e} jam.', 'jam', 'km', [[120, 2, 1, 60, 1, 1, 60], [80, 1, 1, 120, 2, 1, 40], [150, 2, 1, 100, 2, 1, 50]], 0],
+  ['Sebuah dron terbang sejauh {a} m dari titik pelepasan dalam masa {b} saat. Dron itu terapung di tempat yang sama selama {c} saat, kemudian terbang balik ke titik pelepasan dalam masa {e} saat.', 'saat', 'm', [[80, 10, 20, 80, 20, 10, 20], [120, 20, 10, 120, 30, 10, 20], [100, 15, 10, 100, 20, 5, 20]], 1]
+];
+GG.lukisC = (r, i) => { const [c, u, d, S, bl] = ggPilih(r, i, GGCR), [a, b, k, x, e, st, sy] = r.p(S), p = [[0, 0], [b, a], [b + k, a], [b + k + e, bl ? 0 : a + x]], nt = (b + k + e) / st, ny = (bl ? a : a + x) / sy + (bl ? 1 : 0), m = s => (d === 'm' && u === 'minit' ? s.replace('Jarak (km)', 'Jarak (m)') : s); return ggQ(`<span class="qj">${c.replace('{a}', ggN(a)).replace('{b}', b).replace('{c}', k).replace('{d}', ggN(x)).replace('{e}', e)}<br>Lukis satu graf jarak-masa yang mewakili ${u === 'saat' ? 'gerakan dron itu' : 'keseluruhan perjalanan itu'}.</span>`, `Graf melalui titik ${ggDan(p.map(q => `(${ggN(q[0])}, ${ggN(q[1])})`))}.`, [`Plot (0, 0) dan (${b}, ${ggN(a)}).`, `Tempoh pegun: lukis garis mengufuk dari (${b}, ${ggN(a)}) ke (${b + k}, ${ggN(a)}).`, `Lukis garis lurus dari (${b + k}, ${ggN(a)}) ke (${b + k + e}, ${ggN(p[3][1])}).`], m(ggGridJ(u, 'j', st, sy, nt, ny)), m(ggGridJ(u, 'j', st, sy, nt, ny, p, { titik: 1 })), 'lukis'); };
+const GGPT = [[[0, 0], [4, 40], [10, 55], [14, 110]], [[0, 0], [6, 90], [10, 100], [16, 150]], [[0, 0], [5, 20], [8, 60], [14, 80]], [[0, 0], [8, 80], [12, 100], [20, 200]], [[0, 0], [4, 48], [10, 60], [15, 105]]];
+GG.pantas = r => { const p = r.p(GGPT), u = r.p([['seekor kuda', 'saat', 'kuda'], ['seekor arnab', 'saat', 'arnab'], ['sebuah kereta mainan', 'saat', 'kereta mainan']]), v = [1, 2, 3].map(i => (p[i][1] - p[i - 1][1]) / (p[i][0] - p[i - 1][0])), S = ['<i>OA</i>', '<i>AB</i>', '<i>BC</i>'], k = v.indexOf(Math.max(...v)), l = v.indexOf(Math.min(...v)); return ggQ(ggJ(`Graf <i>OABC</i> menunjukkan gerakan ${u[0]}.`, `Tanpa membuat pengiraan, nyatakan bahagian graf yang menunjukkan ${u[2]} itu bergerak paling laju. Berikan sebab untuk jawapan anda.`, `Hitung laju, dalam ${ggMS}, bagi bahagian itu.`), ggA(`${S[k]}, kerana garis itu paling curam.`, `${ggV(v[k])} ${ggMS}`), ['Garis yang paling curam mempunyai kecerunan yang paling besar.', ggLajuW(GGU.saat, p[k][1], p[k + 1][1], p[k][0], p[k + 1][0])], ggG('saat', 'j', p, { huruf: ggHuruf(p, [0, 'A', 'B', 'C']) })); };
+
+/* =================== 7.1 · sukar =================== */
+const GGK1 = [
+  r => { const [d1, v1, rh, v2, D, t0, N, tp] = r.p([[48, 64, 15, 80, 88, 510, 'Encik Jamal', 'Taiping'], [45, 90, 20, 60, 85, 550, 'Puan Rozita', 'Kuantan'], [70, 84, 25, 72, 106, 795, 'Cikgu Suresh', 'Muar']]), a = d1 / v1 * 60, b = a + rh, c = b + (D - d1) / v2 * 60; const p = [[0, 0], [a, d1], [b, d1]]; const G = (pp, xs) => ggGraf({ u: 'minit', jenis: 'j', garis: [{ p: pp }], X: xs, Y: [[d1, ggN(d1)], [D, ggN(D)]], maxT: c * 1.04, maxY: D * 1.06, huruf: ggHuruf(pp, [0, 'A', 'B', 'C']) }); return { q: ggJ(`Graf jarak-masa yang tidak lengkap menunjukkan perjalanan ${N} sejauh ${D} km ke ${tp}.`, `Laju bagi ${d1} km yang pertama ialah ${v1} ${ggKJ}. Cari nilai <i>p</i>.`, `Kereta ${N} berada dalam keadaan pegun selama ${rh} minit. Cari nilai <i>q</i>.`, `Perjalanan diteruskan dari <i>B</i> dengan laju purata ${v2} ${ggKJ}. Lengkapkan graf jarak-masa itu.`, `Jika perjalanan bermula pada pukul ${ggPukul(t0)}, pada pukul berapakah ${N} tiba di ${tp}?`), ans: ggA(`<i>p</i> = ${a}`, `<i>q</i> = ${b}`, `Garis lurus dari (${b}, ${d1}) ke (${c}, ${D})`, `Pukul ${ggPukul(t0 + c)}`), work: [`Masa = ${fr(`${d1} km`, `${v1} ${ggKJ}`)} = ${ggV(a / 60)} jam = ${a} minit`, `<i>q</i> = ${a} + ${rh} = ${b}`, `Baki jarak = ${D} − ${d1} = ${D - d1} km`, `Masa = ${fr(`${D - d1} km`, `${v2} ${ggKJ}`)} = ${c - b} minit, maka masa tiba ialah minit ke-${c}.`, `${ggPukul(t0)} + ${c} minit = ${ggPukul(t0 + c)}`], fig: G(p, [[a, 'p'], [b, 'q']]), figAns: G(p.concat([[c, D]]), ggLab([a, b, c])) }; },
+  r => { const [D, d1, t1, t2, vp] = r.p([[120, 50, 40, 60, 80], [140, 60, 45, 70, 80], [90, 36, 30, 45, 72]]), k = d1 / t1, t = t2 + (D - d1) / k, m = D / vp * 60; return { q: ggJ(`Graf jarak-masa menunjukkan perjalanan dua buah kereta di antara bandar <i>K</i> dengan bandar <i>L</i>. Graf <i>PQ</i> mewakili perjalanan Encik Zaki dari bandar <i>L</i> ke bandar <i>K</i>. Graf <i>OABC</i> mewakili perjalanan Encik Ganesan dari bandar <i>K</i> ke bandar <i>L</i>.`, 'Diberi kadar perubahan jarak bagi <i>OA</i> dan <i>BC</i> adalah sama, cari nilai <i>t</i>.', `Laju purata perjalanan Encik Zaki ialah ${vp} ${ggKJ}. Hitung beza masa, dalam minit, yang diambil oleh mereka untuk tiba di destinasi masing-masing.`), ans: ggA(`<i>t</i> = ${t}`, `${ggN(Math.abs(t - m))} minit`), work: [`Kecerunan <i>OA</i> = kecerunan <i>BC</i>`, `${fr(`${d1} − 0`, `${t1} − 0`)} = ${fr(`${D} − ${d1}`, `<i>t</i> − ${t2}`)}`, `<i>t</i> − ${t2} = ${fr(`${D - d1} × ${t1}`, d1)} = ${t - t2}`, `<i>t</i> = ${t}`, `Masa Encik Zaki = ${fr(`${D} km`, `${vp} ${ggKJ}`)} = ${ggV(m / 60)} jam = ${ggN(m)} minit`, `Beza masa = ${t} − ${ggN(m)} = ${ggN(t - m)} minit`], fig: ggGraf({ u: 'minit', jenis: 'j', garis: [{ p: [[0, 0], [t1, d1], [t2, d1], [t, D]] }, { p: [[0, D], [m, 0]] }], X: [[t1, ggN(t1)], [t2, ggN(t2)], [t, 't']], Y: ggLab([d1, D]), huruf: [[0, D, 'P', 15, -9], [m, 0, 'Q', 11, -10], [t1, d1, 'A', -10, -9], [t2, d1, 'B', 9, 20], [t, D, 'C', 9, -8]] }) }; },
+  r => { const [D, T1, d1, t1, t2, T2, A, C] = r.p([[200, 26, 120, 15, 18, 29, 'Rizwan', 'Kumar'], [400, 64, 300, 50, 58, 75, 'Ming Hui', 'Aqil'], [100, 14, 60, 8, 11, 17, 'Haziq', 'Jason']]), v = d1 / t1, x = D / v, ok = x < T1; return { q: ggJ(`Graf jarak-masa menunjukkan larian dua orang peserta dalam acara ${D} m. Graf <i>OE</i> mewakili larian ${A} manakala graf <i>OABC</i> mewakili larian ${C}. Semasa berlari, ${C} terjatuh dan berhenti seketika sebelum meneruskan lariannya.`, `Berapa saatkah ${C} terhenti?`, `Adakah ${C} dapat mengalahkan ${A} jika dia tidak terjatuh dan mengekalkan laju asalnya? Tunjukkan pengiraan anda.`), ans: ggA(`${t2 - t1} saat`, ok ? `Ya. ${C} akan menamatkan larian dalam masa ${ggV(x)} saat, lebih cepat daripada ${A}.` : `Tidak. ${C} memerlukan ${ggV(x)} saat, lebih lama daripada ${A}.`), work: [`Tempoh terhenti = ${t2} − ${t1} = ${t2 - t1} saat`, `Laju asal ${C} = ${fr(`${d1} m`, `${t1} saat`)} = ${ggV(v)} ${ggMS}`, `Masa untuk ${D} m = ${fr(D, ggN(v))} = ${ggV(x)} saat`, `Masa ${A} = ${T1} saat`], fig: ggGraf({ u: 'saat', jenis: 'j', garis: [{ p: [[0, 0], [t1, d1], [t2, d1], [T2, D]] }, { p: [[0, 0], [T1, D]] }], X: ggLab([t1, t2, T1, T2]), Y: ggLab([d1, D]), huruf: [[t1, d1, 'A', -10, -9], [t2, d1, 'B', 9, 20], [T1, D, 'E', 0, -11], [T2, D, 'C', 6, -11]] }) }; },
+  r => { const [d1, D, rh] = r.p([[30, 75, 10], [18, 42, 10], [32, 80, 10]]), t = d1 * rh / (3 * d1 - D), v = d1 / t * 60, vp = D / (3 * t) * 60, p = [[0, 0], [t, d1], [t + rh, d1], [3 * t, D]]; return { q: ggJ(`Graf jarak-masa menunjukkan perjalanan Encik Moorthy sejauh ${D} km dalam masa 3<i>t</i> minit. Kadar perubahan jarak sebelum dan selepas dia berhenti rehat adalah sama.`, 'Cari nilai <i>t</i>.', `Hitung laju purata, dalam ${ggKJ}, bagi keseluruhan perjalanan itu.`, 'Huraikan gerakan kereta selepas Encik Moorthy berhenti rehat.'), ans: ggA(`<i>t</i> = ${t}`, `${ggN(vp)} ${ggKJ}`, `Kereta bergerak sejauh ${D - d1} km dengan laju ${ggN(v)} ${ggKJ} dalam tempoh ${2 * t - rh} minit.`), work: [`${fr(d1, '<i>t</i>')} = ${fr(`${D} − ${d1}`, `3<i>t</i> − (<i>t</i> + ${rh})`)}`, `${d1}(2<i>t</i> − ${rh}) = ${D - d1}<i>t</i>`, `${2 * d1 - (D - d1)}<i>t</i> = ${d1 * rh}`, `<i>t</i> = ${t}`, `Laju purata = ${fr(`${D} km`, ggTU(3 * t, GGU.minit))} = ${ggN(vp)} ${ggKJ}`, ggLajuW(GGU.minit, d1, D, t + rh, 3 * t)], fig: ggG('minit', 'j', p, { gT: { [t]: 't', [t + rh]: `t + ${rh}`, [3 * t]: '3t' } }) }; },
+  r => { const [D, v, k, t0] = r.p([[120, 80, 20, 480], [150, 100, 25, 540], [180, 90, 30, 420], [60, 60, 20, 600]]), a = D / v * 60, b = D / (v - k) * 60; return { q: ggJ(`Graf jarak-masa menunjukkan perjalanan dua buah kereta sejauh ${D} km. Graf <i>OA</i> mewakili kereta Encik Lau dengan laju purata <i>v</i> ${ggKJ}. Graf <i>OB</i> mewakili kereta Encik Dol dengan laju purata (<i>v</i> − ${k}) ${ggKJ}. Encik Lau tiba di destinasi ${b - a} minit lebih awal daripada Encik Dol.`, 'Cari nilai <i>v</i>.', 'Pada pukul berapakah, dalam sistem 24 jam, Encik Lau tiba di destinasi?'), ans: ggA(`<i>v</i> = ${v}`, `Jam ${ggJam24(t0 + a)}`), work: [`${fr(D, `<i>v</i> − ${k}`)} − ${fr(D, '<i>v</i>')} = ${fr(b - a, 60)}`, `${D}<i>v</i> − ${D}(<i>v</i> − ${k}) = ${b - a === 60 ? '' : ggV((b - a) / 60)}<i>v</i>(<i>v</i> − ${k})`, `<i>v</i>² − ${k}<i>v</i> − ${ggN(D * k * 60 / (b - a))} = 0`, `(<i>v</i> − ${v})(<i>v</i> + ${v - k}) = 0`, `<i>v</i> &gt; 0, maka <i>v</i> = ${v}.`, `Masa Encik Lau = ${fr(D, v)} = ${ggV(a / 60)} jam = ${ggN(a)} minit`], fig: ggGraf({ u: 'minit', jenis: 'j', tl: 'Waktu (sistem 24 jam)', garis: [{ p: [[0, 0], [a, D]] }, { p: [[0, 0], [b, D]] }], X: [[0, ggJam24(t0)]], Y: ggLab([D]), huruf: [[a, D, 'A'], [b, D, 'B']] }).replace(/<text x="58" y="279"[^>]*>O<\/text>/, '<text x="58" y="258" text-anchor="end" font-size="16" font-weight="700" font-style="italic" style="fill:var(--mu)">O</text>') }; },
+  r => { const [D, T, d1, t1] = r.p([[160, 4, 64, .8], [150, 2.5, 60, .75], [210, 3.5, 90, 1]]), vb = D / T, t = (D - d1) / vb, v3 = (D - d1) / (T - t); return { q: ggJ(`Sebuah kereta dan sebuah bas bergerak dari arah yang bertentangan di antara dua buah bandar yang jaraknya ${D} km. Graf jarak-masa menunjukkan gerakan kedua-dua kenderaan itu. Kereta itu berhenti di sebuah hentian dan meneruskan perjalanan sebaik sahaja bas itu melalui hentian tersebut.`, `Hitung laju, dalam ${ggKJ}, kereta itu sebelum berhenti.`, 'Cari nilai <i>t</i>.', `Hitung laju, dalam ${ggKJ}, kereta itu selepas meninggalkan hentian tersebut.`), ans: ggA(`${ggV(d1 / t1)} ${ggKJ}`, `<i>t</i> = ${ggN(t)}`, `${ggV(v3)} ${ggKJ}`), work: [ggLajuW(GGU.jam, 0, d1, 0, t1), ggLajuW(GGU.jam, D, 0, 0, T, 'Laju bas'), `Bas itu telah melalui ${D} − ${d1} = ${D - d1} km apabila tiba di hentian.`, `<i>t</i> = ${fr(D - d1, ggN(vb))} = ${ggN(t)}`, ggLajuW(GGU.jam, d1, D, t, T)], fig: ggGraf({ u: 'jam', jenis: 'j', garis: [{ p: [[0, 0], [t1, d1], [t, d1], [T, D]], n: 'Kereta', nt: [T * .9, D * .62], a: 'middle' }, { p: [[0, D], [T, 0]], n: 'Bas', nt: [T * .24, D * .9], a: 'middle' }], X: [[t1, ggN(t1)], [t, 't'], [T, ggN(T)]], Y: ggLab([d1, D]) }) }; },
+  r => { const [D, a, b, v1, v2] = r.p([[75, 30, 50, 78, 72], [60, 30, 45, 72, 48], [84, 40, 60, 63, 84]]), x = v1 * a / 60, P = D - x, t = b + P / v2 * 60, vp = D / (t / 60); return { q: ggJ(`Puan Zabidah dalam perjalanan pulang dari pekan ke kampungnya. Dia singgah di sebuah masjid sebelum meneruskan perjalanan. Graf jarak-masa menunjukkan jarak kereta Puan Zabidah dari kampungnya.`, `Laju purata dari pekan ke masjid ialah ${v1} ${ggKJ}. Hitung jarak di antara pekan dengan masjid. Seterusnya, cari nilai <i>p</i>.`, `Laju purata dari masjid ke kampung ialah ${v2} ${ggKJ}. Cari nilai <i>t</i>.`, `Hitung laju purata, dalam ${ggKJ}, bagi keseluruhan perjalanan.`), ans: ggA(`${ggN(x)} km, <i>p</i> = ${ggN(P)}`, `<i>t</i> = ${ggN(t)}`, `${ggN(vp)} ${ggKJ}`), work: [`Jarak = ${v1} × ${fr(a, 60)} = ${ggN(x)} km`, `<i>p</i> = ${D} − ${ggN(x)} = ${ggN(P)}`, `Masa = ${fr(`${ggN(P)} km`, `${v2} ${ggKJ}`)} = ${ggN(t - b)} minit`, `<i>t</i> = ${b} + ${ggN(t - b)} = ${ggN(t)}`, `Laju purata = ${fr(`${D} km`, ggTU(t, GGU.minit))} = ${ggN(vp)} ${ggKJ}`], fig: ggG('minit', 'j', [[0, D], [a, P], [b, P], [t, 0]], { gT: { [t]: 't' }, gY: { [P]: 'p' } }) }; },
+  r => { const [p, c] = r.p([[[[0, 0], [15, 1], [25, 1], [35, 0]], 'Aida berjalan kaki sejauh 1 km dari rumahnya ke kedai dalam masa 15 minit. Dia membeli barang selama 10 minit, kemudian berjalan pantas pulang ke rumahnya dalam masa 10 minit.'], [[[0, 0], [20, 5], [50, 5], [65, 8]], 'Aida berbasikal sejauh 5 km dari rumahnya ke padang dalam masa 20 minit. Dia bermain badminton selama 30 minit, kemudian berbasikal sejauh 3 km lagi ke rumah neneknya dalam masa 15 minit.'], [[[0, 0], [10, 6], [40, 6], [60, 0]], 'Aida menaiki motosikal bersama bapanya sejauh 6 km dari rumah ke klinik dalam masa 10 minit. Mereka berada di klinik selama 30 minit, kemudian pulang ke rumah dalam masa 20 minit.']]), v = (p[1][1] / p[1][0]) * 60, D = p[3][1] ? p[3][1] : 2 * p[1][1]; return { q: ggJ('Graf jarak-masa menunjukkan perjalanan Aida pada suatu petang.', 'Tulis satu cerita ringkas yang sepadan dengan graf itu. Nyatakan jarak dan masa dalam cerita anda.', `Hitung laju Aida, dalam ${ggKJ}, bagi ${p[1][0]} minit yang pertama. Adakah laju itu sesuai dengan cara Aida bergerak dalam cerita anda?`), ans: `Contoh jawapan:<br>${ggA(c, `${ggV(v)} ${ggKJ}. Laju itu sesuai untuk ${v < 6 ? 'berjalan kaki' : v < 20 ? 'berbasikal' : 'menaiki motosikal'}.`)}`, work: [ggLajuW(GGU.minit, 0, p[1][1], 0, p[1][0]), `Garis mengufuk: Aida berada di tempat yang sama selama ${p[2][0] - p[1][0]} minit.`, `Jumlah jarak = ${D} km`], fig: ggG('minit', 'j', p) }; }
+];
+GG.k71 = (r, i) => ggKes(GGK1, r, i);
+GG.k71a = r => ggKes(GGK1.slice(0, 3), r); GG.k71b = r => ggKes(GGK1.slice(3, 6), r); GG.k71c = r => ggKes(GGK1.slice(6), r);
+
+/* =================== 7.2 · data: pecutan, laju seragam, nyahpecutan =================== */
+const GGLM = {
+  saat: [['gerakan sebuah kereta', 'Kereta'], ['gerakan sebuah motosikal', 'Motosikal'], ['gerakan sebuah kereta api', 'Kereta api'], ['gerakan sebuah lori', 'Lori'], ['gerakan sebuah bas', 'Bas']],
+  minit: [['kelajuan kereta Puan Liza', 'Kereta'], ['kelajuan motosikal Encik Mustafa', 'Motosikal'], ['kelajuan sebuah bas sekolah', 'Bas']]
+};
+const ggTrap = (a, b, t) => (a + b) * t / 2;
+const GGPEC = { cepat: 'pecutan', seragam: 'laju seragam', perlahan: 'nyahpecutan' };
+function ggLaju3(r, o) {
+  o = o || {};
+  for (;;) {
+    const u = o.u || 'saat', U = GGU[u], [a, b, c] = u === 'saat' ? [r.p([4, 5, 6, 8, 10]), r.p([4, 5, 6, 8, 10, 12]), r.p([4, 5, 6, 8, 10])] : [r.p([6, 10, 12, 15]), r.p([10, 12, 15, 18, 20]), r.p([5, 6, 10, 12, 15])];
+    const vu = o.u0 ? 0 : r.p(u === 'saat' ? [0, 0, 4, 5, 6, 8, 10] : [0, 0, 20, 30, 40]), v = r.p(u === 'saat' ? [10, 12, 15, 18, 20, 24, 25] : [40, 48, 60, 72, 80]), w = o.w0 ? 0 : r.p(u === 'saat' ? [0, 0, 0, 5, 30, 28, 8] : [0, 0, 30, 90]);
+    const C = r.p(GGLM[u].filter(q => (u === 'saat' ? Math.max(v, w) <= 22 || q[1] !== 'Bas' && q[1] !== 'Lori' : Math.max(v, w) <= 60 || q[1] === 'Kereta')));   // laju munasabah bagi jenis kenderaan
+    if (v - vu < 4 || Math.abs(w - v) < 4 || w > 35 && u === 'saat' || a === c && vu === w) continue;
+    const T = a + b + c, a1 = (v - vu) / a, a3 = (w - v) / c, A = [ggTrap(vu, v, a), v * b, ggTrap(v, w, c)].map(x => x / U.k), D = A[0] + A[1] + A[2], vp = D / (T / U.k);
+    if (u === 'saat' && (!ggKemas(a1, 1) || !ggKemas(a3, 1) || Math.abs(a1) > 5 || Math.abs(a3) > 6)) continue; if (!A.every(x => ggKemas(x, 1)) || (o.purata && !ggKemas(vp, 2)) || Math.min(a, b, c) / T < .13) continue;
+    if (Math.abs((w || v) - v) && Math.abs(w - v) < v * .12) continue; const ys = [vu, v, w].filter(x => x > 0), mx = Math.max(...ys); if (ys.some((p, i) => ys.some((q, j) => j > i && p !== q && Math.abs(p - q) / mx < .09))) continue;
+    return { u, U, ayat: C[0], S: C[1], a, b, c, t1: a, t2: a + b, T, vu, v, w, a1, a3, A, D, vp, p: [[0, vu], [a, v], [a + b, v], [T, w]] };
+  }
+}
+const ggS = x => ggN(x) + ' saat';
+const ggPecW = (u, v, t, nama) => `${nama || 'Kadar perubahan laju'} = ${fr(`(${ggN(v)} − ${ggN(u)}) ${ggMS}`, ggS(t))} = ${ggV((v - u) / t)} ${ggMS2}`;
+const ggLuasW = (a, b, t, U) => { const T = U.k === 60 ? fr(ggN(t), 60) : ggN(t), n = ggV(ggTrap(a, b, t) / U.k); return a === b ? `${ggN(a)} × ${T} = ${n} ${U.d}` : !a || !b ? `${fr(1, 2)} × ${T} × ${ggN(a + b)} = ${n} ${U.d}` : `${fr(1, 2)} × ${T} × (${ggN(a)} + ${ggN(b)}) = ${n} ${U.d}`; };
+const ggBent = (a, b) => (a === b ? 'segi empat tepat' : !a || !b ? 'segi tiga' : 'trapezium');
+const ggPN = (a, S) => (a > 0 ? `${S} mengalami pecutan ${ggV(a)} ${ggMS2}` : `${S} mengalami nyahpecutan ${ggV(-a)} ${ggMS2}`);
+
+/* =================== 7.2 · mudah =================== */
+const GGJL = [
+  ['perubahan laju sebuah motosikal dalam tempoh 5 saat', 'saat', [[1, 5, 4, 0, 5, 0], [1, 2, 4, 10, 5, 0], [1, 10, 2, 30, 5, 1]]],
+  ['perubahan laju seorang penunggang basikal yang menuruni bukit', 'saat', [[2, 2, 2, 4, 5, 0], [1, 1, 1, 6, 4, 0], [2, 3, 3, 3, 4, 0]]],
+  ['perubahan laju sebuah kereta api yang menghampiri stesen', 'saat', [[5, 4, 4, 20, 5, 1], [10, 5, 5, 25, 5, 1], [4, 6, 6, 24, 4, 1]]]
+];
+GG.jadualL = (r, i) => { const [a, u, S] = ggPilih(r, i, GGJL), [st, dv, sy, v0, n, tu] = r.p(S), t = Array.from({ length: n + 1 }, (_, k) => k * st), v = t.map((_, k) => (tu ? v0 - k * (tu ? Math.min(dv, v0 / n) : dv) : v0 + k * dv)), mx = Math.max(...v), g = [1, 2, 3, 4, 5, 6, 10].find(k => mx % k === 0 && mx / k <= 7 && v[0] % k === 0), ny = mx / g; return ggQ(`Jadual menunjukkan ${n === 5 && st === 1 ? a : a.replace(' dalam tempoh 5 saat', '')}.<br>${ggTbl(['Masa (saat)', `Laju (${ggMS})`], [t.map(ggN), v.map(ggN)])}Lukis satu graf laju-masa berdasarkan jadual itu.`, `Garis lurus dari (0, ${ggN(v[0])}) ke (${ggN(t[n])}, ${ggN(v[n])}).`, [`Plot titik ${ggDan(t.map((x, k) => `(${ggN(x)}, ${ggN(v[k])})`))}.`, 'Sambungkan semua titik dengan menggunakan pembaris.'], ggGridJ(u, 'l', st, g, n, ny), ggGridJ(u, 'l', st, g, n, ny, t.map((x, k) => [x, v[k]]), { titik: 1 }), 'lukis'); };
+const GGPV = [
+  ['Laju sebuah motosikal, <i>v</i> '+ ggMS + ', selepas <i>t</i> saat diwakili oleh persamaan {e}.', 'saat', [[0, 4, 5], [5, 3, 5], [10, 2, 10]], [1, 0]],
+  ['Pemandu sebuah kereta menekan brek. Laju kereta itu, <i>v</i> '+ ggMS + ', selepas <i>t</i> saat diwakili oleh persamaan {e}.', 'saat', [[30, -5, 6], [24, -4, 6], [25, -5, 5], [20, -4, 5]], [1, 0]],
+  ['Laju sebuah kapal terbang yang sedang mendarat, <i>v</i> '+ ggMS + ', selepas <i>t</i> saat diwakili oleh persamaan {e}.', 'saat', [[80, -2, 40], [75, -3, 25], [60, -2, 30]], [5, 0]]
+];
+GG.persamaanL = (r, i) => ggDaripadaE(r, i, GGPV, 'v', 'l', 'laju-masa');
+const GGP1 = [['sebuah kereta', [[0, 20, 8], [5, 25, 10], [10, 30, 5], [0, 27, 9]]], ['sebuah motosikal', [[18, 0, 6], [20, 5, 5], [24, 12, 8], [16, 0, 10]]], ['sebuah lori', [[4, 16, 8], [0, 15, 12], [6, 18, 10]]], ['sebuah kereta api', [[30, 0, 20], [28, 7, 14], [25, 10, 10]]]];
+GG.pecutan = (r, i) => { const [a, S] = ggPilih(r, i, GGP1), [u, v, t] = r.p(S), k = (v - u) / t; return ggQ(`Graf laju-masa menunjukkan gerakan ${a}.<br>Hitung ${k > 0 ? 'pecutan' : 'nyahpecutan'}, dalam ${ggMS2}, ${a.replace(/^se\w+ /, '')} itu.`, `${ggV(Math.abs(k))} ${ggMS2}`, [ggPecW(u, v, t), k > 0 ? `Maka, pecutannya ialah ${ggV(k)} ${ggMS2}.` : `Tanda negatif menunjukkan laju berkurang. Maka, nyahpecutannya ialah ${ggV(-k)} ${ggMS2}.`], ggG('saat', 'l', [[0, u], [t, v]])); };
+const GGJ1 = [[[12, 12, 10], [15, 15, 8], [18, 18, 20], [25, 25, 12]], [[0, 16, 5], [0, 20, 8], [18, 0, 6], [24, 0, 10]], [[5, 15, 6], [8, 20, 10], [24, 10, 4], [20, 12, 5]]];
+GG.jarak = (r, i) => { const [u, v, t] = r.p(ggPilih(r, i, GGJ1)); return ggQ(`Hitung jarak, dalam m, yang dilalui berdasarkan graf laju-masa yang diberi.`, `${ggN(ggTrap(u, v, t))} m`, ['Jarak = luas di bawah graf', `Luas ${ggBent(u, v)} = ${ggLuasW(u, v, t, GGU.saat)}`], ggG('saat', 'l', [[0, u], [t, v]])); };
+GG.tafsirL = r => { const d = ggLaju3(r); return ggQ(ggJ(`Graf <i>PQRS</i> menunjukkan ${d.ayat} dalam tempoh ${d.T} saat. Nyatakan sama ada ${d.S.toLowerCase()} itu mengalami pecutan, nyahpecutan atau bergerak dengan laju seragam bagi`, 'garis lurus <i>PQ</i>,', 'garis lurus <i>QR</i>,', 'garis lurus <i>RS</i>.'), ggA('Pecutan', 'Laju seragam', d.a3 > 0 ? 'Pecutan' : 'Nyahpecutan'), [`<i>PQ</i>: kecerunan positif, laju bertambah dari ${ggN(d.vu)} ${ggMS} kepada ${ggN(d.v)} ${ggMS}.`, `<i>QR</i>: kecerunan sifar, laju kekal ${ggN(d.v)} ${ggMS}.`, `<i>RS</i>: kecerunan ${d.a3 > 0 ? 'positif, laju bertambah' : 'negatif, laju berkurang'} dari ${ggN(d.v)} ${ggMS} kepada ${ggN(d.w)} ${ggMS}.`], ggG('saat', 'l', d.p, { huruf: d.vu ? ggHuruf(d.p, 'PQRS') : [[0, 0, 'P', -13, -5]].concat(ggHuruf(d.p, [0, 'Q', 'R', 'S'])) })); };
+GG.seragam = r => { const d = ggLaju3(r); return ggQ(ggJ(`Graf laju-masa menunjukkan ${d.ayat} dalam tempoh ${d.T} saat.`, `Nyatakan laju seragam, dalam ${ggMS}, ${d.S.toLowerCase()} itu.`, `Berapa saatkah ${d.S.toLowerCase()} itu bergerak dengan laju seragam?`, 'Hitung jarak, dalam m, yang dilalui semasa laju seragam.'), ggA(`${ggN(d.v)} ${ggMS}`, ggS(d.b), `${ggN(d.A[1])} m`), ['Garis mengufuk mewakili laju seragam.', `Tempoh = ${d.t2} − ${d.t1} = ${d.b} saat`, `Jarak = luas segi empat tepat = ${ggLuasW(d.v, d.v, d.b, d.U)}`], ggG('saat', 'l', d.p)); };
+const GGBS2 = [
+  ['Kecerunan graf laju-masa mewakili pecutan.', 1, 'Kecerunan ialah perubahan laju dibahagi dengan perubahan masa, iaitu pecutan.'],
+  ['Luas di bawah graf laju-masa mewakili jarak yang dilalui.', 1, 'Laju × masa = jarak.'],
+  ['Garis mengufuk di atas paksi masa pada graf laju-masa menunjukkan objek berada dalam keadaan pegun.', 0, 'Garis itu menunjukkan laju tidak berubah, iaitu objek bergerak dengan laju seragam.'],
+  ['Objek yang mengalami nyahpecutan sedang bergerak balik ke tempat asal.', 0, 'Nyahpecutan bermaksud laju semakin berkurang. Arah gerakan objek kekal sama.'],
+  [`Pecutan 3 ${ggMS2} bermaksud laju bertambah sebanyak 3 ${ggMS} setiap saat.`, 1, 'Pecutan ialah kadar perubahan laju terhadap masa.'],
+  [`Unit bagi pecutan ialah ${ggMS}.`, 0, `Unit bagi pecutan ialah ${ggMS2}, iaitu perubahan laju dibahagi dengan masa.`]
+];
+GG.betul2 = ggBS(GGBS2);
+
+/* =================== 7.2 · sederhana =================== */
+GG.minit = r => { const d = ggLaju3(r, { u: 'minit', purata: 1 }), G = [[d.vu, d.v, d.a], [d.v, d.v, d.b], [d.v, d.w, d.c]]; return ggQ(ggJ(`Graf laju-masa menunjukkan ${d.ayat} dalam tempoh ${d.T} minit. Hitung`, 'jumlah jarak, dalam km, yang dilalui,', `laju purata, dalam ${ggKJ}, bagi tempoh itu.`), ggA(`${ggN(d.D)} km`, `${ggN(d.vp)} ${ggKJ}`), ['Tukar masa kepada jam kerana laju dalam ' + ggKJ + '.', ...G.map(g => ggLuasW(...g, d.U)), `Jumlah jarak = ${d.A.map(ggN).join(' + ')} = ${ggN(d.D)} km`, ggLajuW(d.U, 0, d.D, 0, d.T, 'Laju purata')], ggG('minit', 'l', d.p)); };
+GG.tiga = r => { const d = ggLaju3(r), G = [[d.vu, d.v, d.a], [d.v, d.v, d.b], [d.v, d.w, d.c]]; return ggQ(ggJ(`Graf laju-masa menunjukkan ${d.ayat} dalam tempoh ${d.T} saat.`, `Hitung kadar perubahan laju, dalam ${ggMS2}, bagi ${d.a} saat yang pertama.`, `Huraikan gerakan ${d.S.toLowerCase()} itu dari saat ke-${d.t1} hingga saat ke-${d.t2}.`, `Hitung jumlah jarak, dalam m, yang dilalui dalam tempoh ${d.T} saat.`), ggA(`${ggV(d.a1)} ${ggMS2}`, `${d.S} bergerak dengan laju seragam ${ggN(d.v)} ${ggMS} selama ${d.b} saat.`, `${ggN(d.D)} m`), [ggPecW(d.vu, d.v, d.a), 'Garis mengufuk: laju tidak berubah.', ...G.map(g => ggLuasW(...g, d.U)), `Jumlah jarak = ${d.A.map(ggN).join(' + ')} = ${ggN(d.D)} m`], ggG('saat', 'l', d.p)); };
+GG.brek = r => { const d = ggLaju3(r, { w0: 1 }); return ggQ(ggJ(`Graf laju-masa menunjukkan ${d.ayat} dalam tempoh ${d.T} saat.`, `Hitung nyahpecutan, dalam ${ggMS2}, ${d.S.toLowerCase()} itu.`, 'Hitung jarak, dalam m, yang dilalui semasa nyahpecutan.', `Huraikan gerakan ${d.S.toLowerCase()} itu bagi ${d.c} saat yang terakhir.`), ggA(`${ggV(-d.a3)} ${ggMS2}`, `${ggN(d.A[2])} m`, `${d.S} bergerak sejauh ${ggN(d.A[2])} m dalam tempoh ${d.c} saat dengan nyahpecutan ${ggV(-d.a3)} ${ggMS2} sehingga berhenti.`), [ggPecW(d.v, 0, d.c), `Maka, nyahpecutan = ${ggV(-d.a3)} ${ggMS2}`, `Jarak = luas segi tiga = ${ggLuasW(d.v, 0, d.c, d.U)}`], ggG('saat', 'l', d.p)); };
+GG.cariV = (r, i) => {
+  const d = ggLaju3(r, { u0: 1, w0: 1 });
+  if ((i == null ? r.f() < .5 : i % 2 === 0)) return ggQ(`<span class="qj">Graf laju-masa menunjukkan ${d.ayat} dalam tempoh ${d.T} saat. Jumlah jarak yang dilalui ialah ${ggN(d.D)} m.<br>Cari nilai <i>v</i>.</span>`, `<i>v</i> = ${ggN(d.v)}`, ['Luas trapezium = jumlah jarak', `${fr(1, 2)} × (${d.b} + ${d.T}) × <i>v</i> = ${ggN(d.D)}`, `${ggN((d.b + d.T) / 2)}<i>v</i> = ${ggN(d.D)}`, `<i>v</i> = ${ggN(d.v)}`], ggG('saat', 'l', d.p, { gY: { [d.v]: 'v' } }));
+  const e = ggLaju3(r); return ggQ(`<span class="qj">Graf laju-masa menunjukkan ${e.ayat} dalam tempoh ${e.T} saat. ${e.a3 > 0 ? 'Pecutan' : 'Nyahpecutan'} ${e.S.toLowerCase()} itu bagi ${e.c} saat yang terakhir ialah ${ggV(Math.abs(e.a3))} ${ggMS2}${e.w ? '' : ' sehingga berhenti'}.<br>Cari nilai <i>v</i>.</span>`, `<i>v</i> = ${ggN(e.w || e.v)}`, e.w ? [`${fr(`<i>v</i> − ${ggN(e.v)}`, e.c)} = ${ggV(e.a3)}`, `<i>v</i> − ${ggN(e.v)} = ${ggN(e.w - e.v)}`, `<i>v</i> = ${ggN(e.w)}`] : [`${fr('0 − <i>v</i>', e.c)} = ${ggV(e.a3)}`, `<i>v</i> = ${ggV(-e.a3)} × ${e.c} = ${ggN(e.v)}`], ggG('saat', 'l', e.p, { gY: { [e.w || e.v]: 'v' } }));
+};
+GG.cariT2 = (r, i) => { let d; do d = ggLaju3(r); while (d.w > d.v); const A12 = d.A[0] + d.A[1], k = (d.v + d.w) / 2; return ggQ(`<span class="qj">Graf laju-masa menunjukkan ${d.ayat} dalam tempoh <i>t</i> saat. Jumlah jarak yang dilalui ialah ${ggN(d.D)} m.<br>Cari nilai <i>t</i>.</span>`, `<i>t</i> = ${d.T}`, [`Jarak ${d.t2} saat yang pertama = ${ggN(d.A[0])} + ${ggN(d.A[1])} = ${ggN(A12)} m`, `Baki jarak = ${ggN(d.D)} − ${ggN(A12)} = ${ggN(d.A[2])} m`, `${fr(1, 2)} × (<i>t</i> − ${d.t2}) × ${d.w ? `(${ggN(d.v)} + ${ggN(d.w)})` : ggN(d.v)} = ${ggN(d.A[2])}`, `<i>t</i> − ${d.t2} = ${ggN(d.A[2])} ÷ ${ggN(k)} = ${d.c}`, `<i>t</i> = ${d.T}`], ggG('saat', 'l', d.p, { gT: { [d.T]: 't' } })); };
+GG.silap2 = (r, i) => {
+  const N = r.p(GGNAMA), j = i == null ? r.i(0, 2) : i % 3;
+  if (j === 0) { const d = ggLaju3(r, { u: 'minit', u0: 1, w0: 1 }); return ggQ(`<span class="qj">Graf laju-masa menunjukkan ${d.ayat} dalam tempoh ${d.T} minit. ${N} menghitung jumlah jarak seperti yang berikut.<br>Jarak = ${fr(1, 2)} × (${d.b} + ${d.T}) × ${d.v} = ${ggN(d.D * 60)} km<br>Adakah cara ${N} betul? Berikan sebab untuk jawapan anda.</span>`, `Tidak betul. Laju dalam ${ggKJ}, maka masa dalam minit mesti ditukar kepada jam.<br>Jarak = ${ggN(d.D)} km`, [`Jarak = ${fr(1, 2)} × ${fr(`${d.b} + ${d.T}`, 60)} × ${d.v} = ${ggN(d.D)} km`], ggG('minit', 'l', d.p)); }
+  if (j === 1) { const d = ggLaju3(r); return ggQ(`<span class="qj">Graf laju-masa menunjukkan ${d.ayat}. ${N} menyatakan bahawa ${d.S.toLowerCase()} itu berhenti dari saat ke-${d.t1} hingga saat ke-${d.t2} kerana garis graf adalah mengufuk.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.</span>`, `Tidak betul. ${d.S} itu bergerak dengan laju seragam ${ggN(d.v)} ${ggMS}.`, ['Pada graf laju-masa, garis mengufuk bermaksud laju tidak berubah.', `Objek hanya berhenti apabila laju = 0 ${ggMS}.`], ggG('saat', 'l', d.p)); }
+  let d; do d = ggLaju3(r, { w0: 1 }); while (!d.vu); return ggQ(`<span class="qj">Graf laju-masa menunjukkan ${d.ayat}. ${N} menghitung pecutan bagi ${d.a} saat yang pertama seperti yang berikut.<br>Pecutan = ${d.v} ÷ ${d.a} = ${ggV(d.v / d.a)} ${ggMS2}<br>Adakah cara ${N} betul? Berikan sebab untuk jawapan anda.</span>`, `Tidak betul. Laju awal ialah ${d.vu} ${ggMS}, maka perubahan laju ialah ${d.v - d.vu} ${ggMS}.<br>Pecutan = ${ggV(d.a1)} ${ggMS2}`, [ggPecW(d.vu, d.v, d.a, 'Pecutan')], ggG('saat', 'l', d.p));
+};
+// graf jarak-masa → graf laju-masa
+GG.tukarG = r => { let d; do d = ggTrip(r, { u: 'jam', balik: false }); while (![d.t1, d.t2, d.T].every(t => ggKemas(t / .5, 0)) || d.T > 4.5); const p = [[0, d.v1], [d.t1, d.v1], [d.t1, 0], [d.t2, 0], [d.t2, d.v3], [d.T, d.v3]], n = d.T / .5; return ggQ(ggJ(`Graf jarak-masa menunjukkan ${d.ayat}.`, 'Hitung laju bagi setiap bahagian perjalanan itu.', 'Seterusnya, lukis graf laju-masa yang sepadan.', 'Tunjukkan bahawa luas di bawah graf laju-masa sama dengan jumlah jarak yang dilalui.'), ggA(`${ggN(d.v1)} ${ggKJ}, 0 ${ggKJ} dan ${ggN(d.v3)} ${ggKJ}`, 'Rujuk gambar rajah jawapan.', `(${ggN(d.v1)} × ${ggN(d.t1)}) + (${ggN(d.v3)} × ${ggN(d.t3)}) = ${ggN(d.d1)} + ${ggN(d.x3)} = ${ggN(d.D)} km`), [ggLajuW(d.U, 0, d.d1, 0, d.t1), `Garis mengufuk: laju = 0 ${ggKJ}`, ggLajuW(d.U, d.d1, d.D, d.t2, d.T), 'Laju seragam diwakili oleh garis mengufuk pada graf laju-masa.'], ggG('jam', 'j', d.p), ggGraf({ u: 'jam', jenis: 'l', petak: [.5, 10], maxT: n * .5, maxY: 100, X: Array.from({ length: n }, (_, i) => [(i + 1) / 2, ggN((i + 1) / 2)]), Y: [20, 40, 60, 80, 100].map(y => [y, ggN(y)]), garis: [{ p: p.slice(0, 2) }, { p: p.slice(2, 4), c: 'am' }, { p: p.slice(4), c: 'am' }], luas: [[p.slice(0, 2)], [p.slice(4)]] })); };
+
+/* =================== 7.2 · sukar =================== */
+const GGK2 = [
+  r => { const [u, v, a, t, T, k] = r.p([[6, 12, 4, 10, 13, 3], [4, 12, 6, 14, 18, 2.5], [10, 20, 4, 10, 14, 1.5]]), s = ggTrap(u, v, a), w = v + k * (T - t), b = a + 2, D = s + 2 * v; return { q: ggJ(`Graf laju-masa menunjukkan gerakan sebuah kereta dalam tempoh ${T} saat. Hitung`, `laju purata, dalam ${ggMS}, bagi ${b} saat yang pertama,`, `nilai <i>t</i>, jika jarak yang dilalui dalam ${a} saat yang pertama ialah separuh daripada jarak yang dilalui dengan laju seragam,`, `nilai <i>v</i>, jika pecutan selepas saat ke-<i>t</i> ialah ${ggN(k)} ${ggMS2}.`), ans: ggA(`${ggV(D / b)} ${ggMS}`, `<i>t</i> = ${t}`, `<i>v</i> = ${ggN(w)}`), work: [`Jarak ${b} saat yang pertama = ${ggLuasW(u, v, a, GGU.saat).replace(' m', '')} dan 2 × ${v} = ${2 * v}, iaitu ${D} m`, `Laju purata = ${fr(D, b)} = ${ggV(D / b)} ${ggMS}`, `${s} = ${fr(1, 2)} × ${v} × (<i>t</i> − ${a})`, `<i>t</i> − ${a} = ${2 * s / v}, maka <i>t</i> = ${t}`, `${fr(`<i>v</i> − ${v}`, `${T} − ${t}`)} = ${ggN(k)}`, `<i>v</i> = ${ggN(k)} × ${T - t} + ${v} = ${ggN(w)}`], fig: ggG('saat', 'l', [[0, u], [a, v], [t, v], [T, w]], { gT: { [t]: 't' }, gY: { [w]: 'v' } }) }; },
+  r => { const [t0, T, v, k] = r.p([[10, 30, 30, 12], [5, 25, 24, 8], [8, 20, 20, 5]]), w = v - k, A = ggTrap(T, T - t0, w), B = v * (T - t0) / 2, a = (T + T - t0) / 2, b = (T - t0) / 2; return { q: `<span class="qj">Graf laju-masa menunjukkan gerakan dua buah kenderaan. Graf <i>OAB</i> mewakili gerakan sebuah kereta manakala graf <i>CD</i> mewakili gerakan sebuah teksi yang mula bergerak pada saat ke-${t0}. Dalam tempoh ${T} saat, jarak yang dilalui oleh kereta itu melebihi jarak yang dilalui oleh teksi itu sebanyak ${A - B} m.<br>Cari nilai <i>v</i>.</span>`, ans: `<i>v</i> = ${v}`, work: [`Jarak kereta = ${fr(1, 2)} × (${T} + ${T - t0}) × (<i>v</i> − ${k}) = ${ggN(a)}(<i>v</i> − ${k})`, `Jarak teksi = ${fr(1, 2)} × ${T - t0} × <i>v</i> = ${ggN(b)}<i>v</i>`, `${ggN(a)}(<i>v</i> − ${k}) − ${ggN(b)}<i>v</i> = ${A - B}`, `${ggN(a - b)}<i>v</i> = ${ggN(A - B + a * k)}`, `<i>v</i> = ${v}`, `Semak: ${A} − ${B} = ${A - B} m`], fig: ggGraf({ u: 'saat', jenis: 'l', garis: [{ p: [[0, 0], [t0, w], [T, w]] }, { p: [[t0, 0], [T, v]] }], X: ggLab([t0, T]), Y: [[w, `v − ${k}`], [v, 'v']], huruf: [[t0, w, 'A', -4, -11], [T, w, 'B', 14, 6], [t0, 0, 'C', 16, -7], [T, v, 'D', 13, -4]] }) }; },
+  r => { const [V, w, t1, t2] = r.p([[15, 6, 3, 12], [12, 5, 4, 10], [20, 8, 4, 12]]), t = t1 + t2 * (V - w) / w; return { q: ggJ('Graf laju-masa menunjukkan gerakan sebuah kereta dan sebuah motosikal yang bermula dari tempat yang sama.', 'Berapa saatkah motosikal itu bergerak dengan laju seragam?', 'Cari nilai <i>t</i>, jika jarak yang dilalui oleh kereta dan motosikal itu adalah sama dalam tempoh <i>t</i> saat.'), ans: ggA(ggS(t2 - t1), `<i>t</i> = ${ggN(t)}`), work: [`${t2} − ${t1} = ${t2 - t1} saat`, `Jarak kereta = ${fr(1, 2)} × <i>t</i> × ${V} = ${ggN(V / 2)}<i>t</i>`, `Jarak motosikal = ${ggN(w * t1 / 2)} + ${w * (t2 - t1)} + ${fr(1, 2)} × (${w} + ${V}) × (<i>t</i> − ${t2})`, `${ggN(V / 2)}<i>t</i> = ${ggN(w * t1 / 2 + w * (t2 - t1))} + ${ggN((w + V) / 2)}(<i>t</i> − ${t2})`, `${ggN(w / 2)}<i>t</i> = ${ggN(w * t / 2)}`, `<i>t</i> = ${ggN(t)}`], fig: ggGraf({ u: 'saat', jenis: 'l', garis: [{ p: [[0, 0], [t, V]], n: 'Kereta', nt: [t * .5, V * .62], a: 'end' }, { p: [[0, 0], [t1, w], [t2, w], [t, V]], n: 'Motosikal', nt: [(t2 + t) / 2 + t * .04, (w + V) / 2 - V * .16], a: 'start' }], X: [[t1, ggN(t1)], [t2, ggN(t2)], [t, 't']], Y: ggLab([w, V]) }) }; },
+  r => { const [u, a, b, w, T, p, q] = r.p([[10, 4, 8, 9, 14, 4, 3], [12, 5, 9, 10, 15, 5, 3], [9, 6, 10, 8, 16, 7, 4]]), A3 = w * (T - b) / 2, A1 = A3 * p / q, v = 2 * A1 / a - u, A2 = ggTrap(v, w, b - a), D = A1 + A2 + A3; return { q: ggJ(`Graf laju-masa menunjukkan gerakan suatu zarah dalam tempoh ${T} saat. Hitung`, `kadar perubahan laju, dalam ${ggMS2}, bagi ${T - b} saat yang terakhir,`, `nilai <i>v</i>, jika nisbah jarak yang dilalui dalam ${a} saat yang pertama kepada jarak yang dilalui dalam ${T - b} saat yang terakhir ialah ${p} : ${q},`, `laju purata, dalam ${ggKJ}, bagi tempoh ${T} saat. Berikan jawapan betul kepada dua tempat perpuluhan.`), ans: ggA(`${ggV(-w / (T - b))} ${ggMS2}`, `<i>v</i> = ${ggN(v)}`, `${(D / T * 3.6).toFixed(2)} ${ggKJ}`), work: [ggPecW(w, 0, T - b), `Jarak ${T - b} saat yang terakhir = ${ggLuasW(w, 0, T - b, GGU.saat)}`, `Jarak ${a} saat yang pertama = ${fr(p, q)} × ${ggN(A3)} = ${ggN(A1)} m`, `${fr(1, 2)} × ${a} × (${u} + <i>v</i>) = ${ggN(A1)}, maka <i>v</i> = ${ggN(v)}`, `Jumlah jarak = ${ggN(A1)} + ${ggN(A2)} + ${ggN(A3)} = ${ggN(D)} m`, `Laju purata = ${fr(`${ggN(D)} m`, ggS(T))} = ${fr(ggN(D), T)} × ${fr(ggN(3600), ggN(1000))} = ${(D / T * 3.6).toFixed(2)} ${ggKJ}`], fig: ggG('saat', 'l', [[0, u], [a, v], [b, w], [T, 0]], { gY: { [v]: 'v' } }) }; },
+  r => { const [D, k, w, V, N] = r.p([[100, 8, 8, 11, 'Sarvesh'], [200, 20, 8, 10, 'Izzat'], [400, 40, 8, 10, 'Li Wei']]), A2 = ggTrap(w, V, k), t = k + (D - A2) * 2 / w, vp = D / t; return { q: ggJ(`${N} menyertai acara larian ${D} m. Graf laju-masa menunjukkan larian ${N} dari garisan mula hingga ke garisan penamat.`, 'Cari nilai <i>t</i>.', `Hitung laju purata, dalam ${ggKJ}, larian ${N}. Berikan jawapan betul kepada satu tempat perpuluhan.`), ans: ggA(`<i>t</i> = ${ggN(t)}`, `${(vp * 3.6).toFixed(1)} ${ggKJ}`), work: [`${fr(1, 2)}(<i>t</i> − ${k})(${w}) + ${fr(1, 2)}(${k})(${w} + ${V}) = ${D}`, `${w / 2}(<i>t</i> − ${k}) = ${D} − ${A2} = ${D - A2}`, `<i>t</i> = ${ggN((D - A2) * 2 / w)} + ${k} = ${ggN(t)}`, `Laju purata = ${fr(`${D} m`, ggS(t))} × ${fr(ggN(3600), ggN(1000))} = ${(vp * 3.6).toFixed(1)} ${ggKJ}`], fig: ggG('saat', 'l', [[0, 0], [t - k, w], [t, V]], { gT: { [t - k]: `t − ${k}`, [t]: 't' } }) }; },
+  r => { const [D, v, x, y] = r.p([[1800, 20, 30, 15], [3000, 25, 30, 15], [2400, 20, 60, 30]]), t = D / v, a = t - x, T = t + x; return { q: ggJ(`Kereta <i>A</i> bergerak sejauh ${ggN(D / 1000)} km dengan laju purata ${v} ${ggMS} dalam tempoh <i>t</i> saat. Graf laju-masa menunjukkan gerakan kereta <i>B</i> yang melalui jarak yang sama. Laju seragam kereta <i>B</i> sama dengan laju purata kereta <i>A</i>.`, 'Cari nilai <i>t</i>.', 'Hitung tempoh masa, dalam minit, kereta <i>B</i> bergerak dengan laju seragam.'), ans: ggA(`<i>t</i> = ${t}`, `${ggN(a / 60)} minit`), work: [`<i>t</i> = ${fr(`${ggN(D)} m`, `${v} ${ggMS}`)} = ${t}`, `Tempoh gerakan kereta <i>B</i> = ${t} + ${x} = ${T} saat`, 'Katakan tempoh laju seragam ialah <i>m</i> saat.', `${fr(1, 2)} × (<i>m</i> + ${T}) × ${v} = ${ggN(D)}`, `<i>m</i> + ${T} = ${2 * D / v}`, `<i>m</i> = ${a} saat = ${ggN(a / 60)} minit`], fig: ggGraf({ u: 'saat', jenis: 'l', garis: [{ p: [[0, 0], [y, v], [y + a, v], [T, 0]] }], X: [[T, `t + ${x}`]], Y: ggLab([v]) }) }; },
+  r => { const [v, a, c, D] = r.p([[20, 10, 15, 1250], [18, 10, 10, 1260], [25, 20, 20, 2000]]), s = v * (a + c) / 2, b = (D - s) / v, T = a + b + c, vp = D / T; return { q: ggJ(`Sebuah tren bergerak dari stesen <i>P</i> dan berhenti di stesen <i>Q</i> yang jaraknya ${ggN(D)} m. Tren itu memecut selama ${a} saat sehingga mencapai laju ${v} ${ggMS}. Kemudian, tren itu bergerak dengan laju seragam sebelum mengalami nyahpecutan selama ${c} saat sehingga berhenti.`, 'Lakar graf laju-masa bagi gerakan tren itu.', 'Hitung tempoh masa, dalam saat, tren itu bergerak dengan laju seragam.', `Hitung laju purata, dalam ${ggMS}, tren itu.`), ans: ggA('Rujuk gambar rajah jawapan.', ggS(b), `${ggV(vp)} ${ggMS}`), work: [`Jarak semasa pecutan = ${ggLuasW(0, v, a, GGU.saat)}`, `Jarak semasa nyahpecutan = ${ggLuasW(v, 0, c, GGU.saat)}`, `Jarak semasa laju seragam = ${ggN(D)} − ${ggN(s)} = ${ggN(D - s)} m`, `Tempoh laju seragam = ${ggN(D - s)} ÷ ${v} = ${b} saat`, `Laju purata = ${fr(`${ggN(D)} m`, ggS(T))} = ${ggV(vp)} ${ggMS}`], figAns: ggG('saat', 'l', [[0, 0], [a, v], [a + b, v], [T, 0]]) }; },
+  r => { const [va, a, T, vb] = r.p([[80, 6, 30, 60], [90, 12, 36, 60], [100, 6, 24, 80]]), A = ggTrap(T, T - a, va) / 60, B = vb * T / 60, N = r.p(GGNAMA); return { q: ggJ(`Kereta Puan Nisha bergerak dari bandar <i>P</i> ke bandar <i>Q</i>. Pada masa yang sama, kereta Puan Farah bergerak dari bandar <i>Q</i> ke bandar <i>P</i> melalui jalan yang sama. Graf laju-masa menunjukkan gerakan kedua-dua kereta itu sehingga berselisih pada minit ke-${T}.`, 'Hitung jarak, dalam km, di antara bandar <i>P</i> dengan bandar <i>Q</i>.', `${N} menyatakan bahawa kedua-dua kereta itu berselisih pada masa kedua-dua garis graf bersilang. Adakah ${N} betul? Berikan sebab untuk jawapan anda.`), ans: ggA(`${ggN(A + B)} km`, 'Tidak betul. Titik persilangan pada graf laju-masa hanya menunjukkan masa kedua-dua kereta mempunyai laju yang sama.'), work: [`Jarak kereta Puan Nisha = ${fr(1, 2)} × ${fr(`${T} + ${T - a}`, 60)} × ${va} = ${ggN(A)} km`, `Jarak kereta Puan Farah = ${vb} × ${fr(T, 60)} = ${ggN(B)} km`, `Jarak <i>PQ</i> = ${ggN(A)} + ${ggN(B)} = ${ggN(A + B)} km`], fig: ggGraf({ u: 'minit', jenis: 'l', garis: [{ p: [[0, 0], [a, va], [T, va]], n: 'Puan Nisha', nt: [T * .66, va * .93], a: 'middle' }, { p: [[0, vb], [T, vb]], n: 'Puan Farah', nt: [T * .66, vb - va * .08], a: 'middle' }], X: ggLab([a, T]), Y: ggLab([va, vb]) }) }; },
+  r => { const [D, p] = r.p([[200, [[0, 0], [5, 20], [10, 20], [15, 0]]], [150, [[0, 0], [5, 15], [10, 15], [15, 0]]], [240, [[0, 0], [8, 20], [12, 20], [20, 0]]]]), T = p[3][0], v = p[1][1], b = p[2][0] - p[1][0]; return { q: ggJ(`Sebuah motosikal bermula dari keadaan pegun, memecut, bergerak dengan laju seragam, kemudian mengalami nyahpecutan sehingga berhenti. Jumlah jarak yang dilalui ialah ${D} m dalam tempoh ${T} saat.`, 'Lakar satu graf laju-masa yang mungkin bagi gerakan itu. Tandakan nilai laju dan masa.', 'Tunjukkan bahawa graf anda memenuhi jumlah jarak yang diberi.'), ans: `Contoh jawapan:<br>${ggA(`Memecut selama ${p[1][0]} saat sehingga ${v} ${ggMS}, laju seragam selama ${b} saat dan nyahpecutan selama ${T - p[2][0]} saat.`, `Luas trapezium = ${fr(1, 2)} × (${b} + ${T}) × ${v} = ${D} m`)}`, work: [`Pilih tempoh laju seragam, contohnya ${b} saat.`, `${fr(1, 2)} × (${b} + ${T}) × <i>v</i> = ${D}`, `<i>v</i> = ${v}`], figAns: ggG('saat', 'l', p) }; }
+];
+GG.k72 = (r, i) => ggKes(GGK2, r, i);
+GG.k72a = r => ggKes(GGK2.slice(0, 3), r); GG.k72b = r => ggKes(GGK2.slice(3, 6), r); GG.k72c = r => ggKes(GGK2.slice(6), r);
 
 /* =================== GEN: Latihan Kelas =================== */
+const ggGen = (...n) => n.map(k => () => GG[k](ggRG));
 const GEN = {
-  '7.1': {
-    m: [() => GG.jmBaca(ggRG), () => GG.jmPegun(ggRG), () => GG.jmLaju(ggRG), () => GG.jmLaju(ggRG), () => GG.lajuPurata(ggRG), () => GG.bs(ggRG, GGBS1)],
-    s: [() => GG.jmPurata(ggRG), () => GG.jmPurata(ggRG), () => GG.jmCariT(ggRG), () => GG.jmCariD(ggRG), () => GG.jmUnit(ggRG)],
-    k: [() => GG.k71(ggRG)]
-  },
-  '7.2': {
-    m: [() => GG.lmPecutan(ggRG), () => GG.lmJenis(ggRG), () => GG.lmJarakSeg(ggRG), () => GG.lmJarakSeg(ggRG), () => GG.bs(ggRG, GGBS2)],
-    s: [() => GG.lmJumlah(ggRG), () => GG.lmPurata(ggRG), () => GG.lmCariV(ggRG), () => GG.lmCariT(ggRG)],
-    k: [() => GG.k72(ggRG)]
-  }
+  '7.1': { m: ggGen('jadual', 'persamaan', 'laju', 'pegun', 'tafsir', 'bacaG', 'betul1'), s: ggGen('purata', 'waktu', 'beza', 'cariT', 'silap1', 'lukisC', 'pantas'), k: ggGen('k71a', 'k71b', 'k71c') },
+  '7.2': { m: ggGen('jadualL', 'persamaanL', 'pecutan', 'jarak', 'tafsirL', 'seragam', 'betul2'), s: ggGen('minit', 'tiga', 'brek', 'cariV', 'cariT2', 'silap2', 'tukarG'), k: ggGen('k72a', 'k72b', 'k72c') }
 };
 
 /* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 7.1
-WG.jmBaca = () => GG.jmBaca(ggRW);
-WG.jmPegun = () => GG.jmPegun(ggRW);
-WG.jmLaju = i => GG.jmLaju(ggRW, i);
-WG.lajuPurata = () => GG.lajuPurata(ggRW);
-WG.bs1 = i => GG.bs(ggRW, GGBS1, [1, 4, 7, 0][i % 4] + 8 * wri(0, 1));
-WG.lukisJM = () => GG.lukisJM(ggRW);
-WG.jmPurata = () => GG.jmPurata(ggRW);
-WG.jmCariT = () => GG.jmCariT(ggRW);
-WG.jmCariD = () => GG.jmCariD(ggRW);
-WG.jmUnit = i => GG.jmUnit(ggRW, i);
-WG.k71 = () => GG.k71(ggRW);
-// 7.2
-WG.lmPecutan = () => GG.lmPecutan(ggRW);
-WG.lmJenis = i => GG.lmJenis(ggRW, i);
-WG.lmJarakSeg = i => GG.lmJarakSeg(ggRW, i);
-WG.bs2 = i => GG.bs(ggRW, GGBS2, [2, 6, 7, 5][i % 4] + 8 * wri(0, 1));
-WG.lukisLM = () => GG.lukisLM(ggRW);
-WG.lmJumlah = () => GG.lmJumlah(ggRW);
-WG.lmPurata = () => GG.lmPurata(ggRW);
-WG.lmCariV = () => GG.lmCariV(ggRW);
-WG.lmCariT = () => GG.lmCariT(ggRW);
-WG.k72 = () => GG.k72(ggRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(GG).forEach(k => { WG[k] = i => GG[k](ggRW, i); });
 const WSPLAN = {
-  '7.1': [['m', 'jmBaca', 3], ['m', 'jmPegun', 3], ['m', 'jmLaju', 6], ['m', 'lajuPurata', 3], ['m', 'bs1', 1], ['m', 'lukisJM', 2], ['s', 'jmPurata', 3], ['s', 'jmCariT', 2], ['s', 'jmCariD', 2], ['s', 'jmUnit', 2], ['k', 'k71', 3]],
-  '7.2': [['m', 'lmPecutan', 5], ['m', 'lmJenis', 3], ['m', 'lmJarakSeg', 6], ['m', 'bs2', 2], ['m', 'lukisLM', 2], ['s', 'lmJumlah', 3], ['s', 'lmPurata', 2], ['s', 'lmCariV', 2], ['s', 'lmCariT', 2], ['k', 'k72', 3]]
+  '7.1': [['m', 'jadual', 4], ['m', 'persamaan', 4], ['m', 'laju', 5], ['m', 'bacaG', 4], ['m', 'pegun', 4], ['m', 'tafsir', 4], ['m', 'betul1', 4], ['s', 'purata', 4], ['s', 'waktu', 3], ['s', 'beza', 3], ['s', 'cariT', 2], ['s', 'pantas', 2], ['s', 'lukisC', 3], ['s', 'silap1', 3], ['k', 'k71', 11]],
+  '7.2': [['m', 'jadualL', 3], ['m', 'persamaanL', 3], ['m', 'pecutan', 5], ['m', 'jarak', 5], ['m', 'tafsirL', 4], ['m', 'seragam', 4], ['m', 'betul2', 4], ['s', 'tiga', 4], ['s', 'brek', 3], ['s', 'minit', 3], ['s', 'cariV', 4], ['s', 'cariT2', 2], ['s', 'tukarG', 2], ['s', 'silap2', 3], ['k', 'k72', 11]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan nombor + unit (unik, positif, kemas)
-function ggOptsN(ans, cands, unit) {
-  const f = x => `${ggN(x)}${unit ? ' ' + unit : ''}`, A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!(c > 0) || !ggClean(c, 2)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  const st = ans >= 20 ? Math.max(1, Math.round(ans / 10)) : ans >= 4 ? 1 : 0.5;
-  for (let k = 1; w.length < 3 && k < 80; k++) { const x = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * st; if (x <= 0) continue; const s = f(x); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-function ggOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const ggMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-// graf satu peringkat (jarak-masa atau laju-masa)
-function ggOneSeg(r, lm) {
-  let t, y0, y1, n = 0;
-  do {
-    if (lm) { t = r.p([2, 4, 5, 6, 8, 10]); y0 = r.p([0, 0, 4, 5, 6, 10]); y1 = r.p([10, 12, 15, 16, 20, 24, 30]); }
-    else { t = r.p([2, 3, 4, 5, 10, 20]); y0 = 0; y1 = t <= 5 ? r.p([60, 80, 90, 120, 150, 180, 200, 240]) : r.p([40, 60, 80, 100, 120, 150, 200]); }
-  } while ((!ggClean((y1 - y0) / t, 1) || (y0 > 0 && (y1 - y0) / y1 < .25)) && ++n < 4000);
-  const U = !lm && t <= 5 ? GGU.jam : GGU.s;
-  const fig = ggGraf({ tmax: t * 1.15, ymax: y1 * 1.2, xt: [[t, ggN(t)]], yt: (y0 ? [[y0, ggN(y0)]] : []).concat([[y1, ggN(y1)]]), xlab: lm ? 'Masa (s)' : U.tl, ylab: lm ? 'Laju (m/s)' : U.dl, guides: [[t, y1]], lines: [{ pts: [[0, y0], [t, y1]], c: 'am', w: 4 }], label: lm ? 'Graf laju-masa' : 'Graf jarak-masa' });
-  return { t, y0, y1, U, fig, k: (y1 - y0) / t };
-}
+const ggMcq = (q, fig, ans, salahS) => { const w = shuffle(salahS.filter((c, i, a) => c !== ans && a.indexOf(c) === i)).slice(0, 3), opts = shuffle([ans, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(ans) }; };
+// pilihan nombor: calon ialah kesilapan lazim; tambah nilai hampir jika tidak cukup
+const ggMcqN = (q, fig, a, C, u) => { const o = []; C.concat([a * 2, a / 2, a + (a > 20 ? 10 : 1), a + (a > 20 ? 20 : 2), a + 3]).forEach(c => { if (o.length < 3 && c > 0 && ggKemas(c) && Math.abs(c - a) > 1e-6 && !o.some(x => Math.abs(x - c) < 1e-6)) o.push(c); }); const s = x => `${ggN(x)} ${u}`; return ggMcq(q, fig, s(a), o.map(s)); };
 const CQGEN = {
-  jm: [
-    () => { const g = ggOneSeg(ggRG, false); return ggMcq('Berapakah laju objek berdasarkan graf jarak-masa ini?', g.fig, ggOptsN(g.k, [g.y1, g.k * 2, g.k / 2, g.y1 / (g.t + 1), g.k + 10], g.U.v)); },
-    () => {
-      const d = ggJMData(ggRG, null, null, { no1: true });
-      if (Math.random() < .5) return ggMcq('Berapa lamakah objek ini pegun?', ggJMFig(d), ggOptsN(d.tr, [d.t1, d.t2, d.t3, d.T, d.tr * 2], d.U.t));
-      return ggMcq(`Berapakah laju objek dari ${ggN(d.t2)} ${d.U.t} hingga ${ggN(d.T)} ${d.U.t}?`, ggJMFig(d), ggOptsN(d.v3, [d.v1, Math.abs(d.d3 - d.d1), d.v3 * 2, d.v3 / 2, Math.max(d.d1, d.d3) / d.T], d.U.v));
-    },
-    () => {
-      const d = ggJMData(ggRG, 'balik'), seg = ri(0, 2), ta = [0, d.t1, d.t2][seg], tb = [d.t1, d.t2, d.T][seg];
-      const ch = ['Bergerak menjauhi titik mula dengan laju seragam', 'Pegun', 'Bergerak kembali ke titik mula', 'Memecut'];
-      return ggMcq(`Apakah yang berlaku kepada objek dari ${ggN(ta)} ${d.U.t} hingga ${ggN(tb)} ${d.U.t}?`, ggJMFig(d), ggOptsT(ch[seg], ch));
-    }
-  ],
-  purata: [
-    () => { const g = ggOneSeg(ggRG, false), T = g.t + (g.U === GGU.jam ? 1 : 5), fig = ggGraf({ tmax: T * 1.12, ymax: g.y1 * 1.2, xt: [[g.t, ggN(g.t)], [T, ggN(T)]], yt: [[g.y1, ggN(g.y1)]], xlab: g.U.tl, ylab: g.U.dl, guides: [[g.t, g.y1], [T, g.y1]], lines: [{ pts: [[0, 0], [g.t, g.y1], [T, g.y1]], c: 'am', w: 4 }], label: 'Graf jarak-masa' }); const avg = g.y1 / T; return ggClean(avg, 2) ? ggMcq(`Berapakah laju purata objek dalam ${ggN(T)} ${g.U.t}?`, fig, ggOptsN(avg, [g.k, g.y1, g.y1 / g.t / 2, avg * 2], g.U.v)) : ggMcq('Berapakah laju objek sebelum berhenti?', fig, ggOptsN(g.k, [g.y1, g.k * 2, g.k / 2, g.k + 5], g.U.v)); },
-    () => { const x = ggLPData(ggRG); return ggMcq(`${x.O[0]} bergerak ${ggN(x.d1)} ${x.U.d} dalam ${ggN(x.t1)} ${x.U.t}, berhenti ${ggN(x.tr)} ${x.U.t}, kemudian bergerak ${ggN(x.d2)} ${x.U.d} dalam ${ggN(x.t2)} ${x.U.t}. Berapakah laju puratanya?`, '', ggOptsN(x.avg, [x.wrong, x.D / (x.t1 + x.t2), x.v1, x.v2, x.avg * 2], x.U.v)); },
-    () => { const d = ggJMData(ggRG, 'balik', null, { avg: true }); return ggMcq('Berapakah laju purata bagi seluruh perjalanan ini?', ggJMFig(d), ggOptsN(d.avg, [d.wrongAvg, d.v1, d.v3, d.total / (d.T - d.tr), d.avg * 2], d.U.v)); }
-  ],
-  pecutan: [
-    () => { const g = ggOneSeg(ggRG, true); return ggMcq('Berapakah pecutan objek berdasarkan graf laju-masa ini?', g.fig, ggOptsN(g.k, [g.y1 / g.t, g.y1 - g.y0, g.k * 2, g.t, g.k + 1], 'm/s²')); },
-    () => { const d = ggLMData(ggRG), seg = ri(0, 2), ta = [0, d.t1, d.t2][seg], tb = [d.t1, d.t2, d.T][seg], ch = ['Pecutan', 'Laju seragam', 'Nyahpecutan', 'Pegun']; return ggMcq(`Apakah jenis gerakan objek dari ${ta} s hingga ${tb} s?`, ggLMFig(d), ggOptsT(ch[seg], ch)); },
-    () => { const d = ggLMData(ggRG); return ggMcq(`Berapakah nyahpecutan objek dalam ${d.T - d.t2} s terakhir?`, ggLMFig(d), ggOptsN(d.dec, [d.a1, d.v, d.T - d.t2, d.dec * 2, d.v / d.T], 'm/s²')); }
-  ],
-  luas: [
-    () => { const d = ggLMData(ggRG, { u0: true }), seg = ri(1, 2), A = seg === 1 ? d.A2 : d.A3, ta = seg === 1 ? d.t1 : d.t2, tb = seg === 1 ? d.t2 : d.T; return ggMcq(`Berapakah jarak yang dilalui dari ${ta} s hingga ${tb} s?`, ggLMFig(d), ggOptsN(A, seg === 1 ? [d.v + d.t2 - d.t1, A / 2, A * 2, d.v * d.t2] : [A * 2, d.v * d.T / 2, d.v + d.T - d.t2, A + d.v], 'm')); },
-    () => { const d = ggLMData(ggRG); return ggMcq('Berapakah jumlah jarak yang dilalui objek ini?', ggLMFig(d), ggOptsN(d.D, [d.v * d.T, d.A2, d.D - d.A3, d.D + d.A3, d.A1 + d.A2], 'm')); },
-    () => { const d = ggLMData(ggRG, { u0: true }); return ggMcq(`Jumlah jarak ialah ${ggN(d.D)} m. Cari nilai v.`, ggLMFig(d, { hideV: true }), ggOptsN(d.v, [d.D / d.T, d.v * 2, d.v + 5, d.v - 4, 2 * d.D / d.T], 'm/s')); }
-  ]
+  jm: L => {
+    const d = ggTrip(ggRG), U = d.U, f = ggG(d.u, 'j', d.p, { huruf: ggHuruf(d.p, [0, 'A', 'B', 'C']) });
+    if (L === 0) return ggMcqN('Berapa lamakah objek ini <b>pegun</b>?', f, d.tr, [d.t1, d.t2, d.t3, d.T], U.t);
+    if (L === 1) { if (Math.random() < .5) { const k = ri(0, 2), o = ['Bergerak dari tempat asal dengan laju seragam', 'Pegun', 'Bergerak balik ke tempat asal', 'Mengalami pecutan'], j = k === 2 && !d.balik ? 0 : k; return ggMcq(`Apakah gerakan yang diwakili oleh garis lurus <b>${['OA', 'AB', 'BC'][k]}</b>?`, f, o[j], o); } return ggMcqN('Berapakah <b>jumlah jarak</b> yang dilalui?', f, d.D, [d.balik ? d.d1 : d.d1 + d.D, d.balik ? d.d1 * 3 : d.x3, d.balik ? d.d1 / 2 : d.d1], U.d); }
+    return ggMcqN(`Berapakah laju bagi garis lurus <b>BC</b>?`, f, d.v3, [d.v1, d.U.k === 60 ? d.x3 / d.t3 : d.D / d.T, d.balik ? d.d1 : d.x3, (d.balik ? d.d1 : d.D) / (d.T / U.k)], U.v);
+  },
+  purata: L => {
+    if (L === 0) { const u = pick(['jam', 'saat']), U = GGU[u], T = u === 'jam' ? pick([2, 3, 4, 5]) : pick([5, 10, 20, 25]), v = u === 'jam' ? pick([40, 50, 60, 70, 80, 90]) : pick([2, 3, 4, 5, 6, 8]), a = u === 'jam' ? 1 : 4, D = v * T, b = T - a > 1 ? T - 1 : T; return ggMcqN(`Jumlah jarak ialah <b>${ggN(D)} ${U.d}</b> dan jumlah masa ialah <b>${T} ${U.t}</b>. Berapakah laju purata?`, '', v, [D, v + (u === 'jam' ? 10 : 1), v * 2, v - (u === 'jam' ? 10 : 1)], U.v); }
+    let d; do d = ggTrip(ggRG, { purata: 1, u: L === 1 ? pick(['jam', 'saat']) : undefined, balik: L === 2 && Math.random() < .6 }); while (!ggKemas(d.vp, 1));
+    return ggMcqN('Berapakah <b>laju purata</b> bagi keseluruhan gerakan ini?', ggG(d.u, 'j', d.p), d.vp, [(d.v1 + d.v3) / 2, d.D / ((d.T - d.tr) / d.U.k), d.balik ? d.vp / 2 : d.v1, d.v3], d.U.v);
+  },
+  pecutan: L => {
+    const d = ggLaju3(ggRG), f = ggG('saat', 'l', d.p, { huruf: d.vu ? ggHuruf(d.p, 'PQRS') : ggHuruf(d.p, ['', 'Q', 'R', 'S']).concat([[0, 0, 'P', -13, -5]]) });
+    if (L === 0) { const k = ri(0, 2), o = ['Pecutan', 'Laju seragam', 'Nyahpecutan', 'Pegun']; return ggMcq(`Apakah gerakan yang diwakili oleh garis lurus <b>${['PQ', 'QR', 'RS'][k]}</b>?`, f, k === 2 && d.a3 > 0 ? o[0] : o[k], o); }
+    if (L === 1) return ggMcqN(`Berapakah pecutan bagi <b>${d.a} saat yang pertama</b>?`, f, d.a1, [d.v / d.a, d.v - d.vu, d.a / (d.v - d.vu), ggTrap(d.vu, d.v, d.a)], ggMS2);
+    let e; do e = ggLaju3(ggRG, { w0: 1 }); while (0); const k = -e.a3; return ggMcqN(`Kadar perubahan laju bagi ${e.c} saat yang terakhir ialah <b>−${ggV(k)} ${ggMS2}</b>. Cari nilai <i>v</i>.`, ggG('saat', 'l', e.p, { gY: { [e.v]: 'v' } }), e.v, [k * e.T, k + e.c, k * e.t2, e.v / 2], ggMS);
+  },
+  luas: L => {
+    if (L === 0) { const s = pick([0, 1]), v = pick([8, 10, 12, 15, 20, 25]), t = pick([4, 6, 8, 10, 12]), A = s ? v * t : v * t / 2; return ggMcqN('Berapakah <b>jarak</b> yang dilalui?', ggG('saat', 'l', s ? [[0, v], [t, v]] : [[0, 0], [t, v]]), A, [s ? A / 2 : A * 2, v + t, v / t], 'm'); }
+    if (L === 1) { const d = ggLaju3(ggRG); return ggMcqN('Berapakah <b>jumlah jarak</b> yang dilalui?', ggG('saat', 'l', d.p), d.D, [d.v * d.T, d.A[1], d.D - d.A[2], d.A[1] + d.A[2]], 'm'); }
+    const d = ggLaju3(ggRG, { u0: 1, w0: 1 }); return ggMcqN(`Jumlah jarak ialah <b>${ggN(d.D)} m</b>. Cari nilai <i>v</i>.`, ggG('saat', 'l', d.p, { gY: { [d.v]: 'v' } }), d.v, [d.D / d.T, 2 * d.D / d.T, d.D / d.b, d.v * 2, d.v + 5], ggMS);
+  }
 };
 const CQT = { jm: 'Graf jarak-masa', purata: 'Laju purata', pecutan: 'Pecutan', luas: 'Jarak = luas' };
-function ggCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.jm;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['jm', 'jm', 'purata', 'pecutan', 'luas'] : Object.keys(CQT);
-  return ggCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return ggCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const ggAras = L => { L = Math.max(0, Math.min(2, L | 0)); return L === 0 || Math.random() < .75 ? L : L - 1; };
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](ggAras(level)); }
+function gq(level) { return cq(level); }
