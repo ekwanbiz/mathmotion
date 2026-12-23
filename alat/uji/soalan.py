@@ -8,6 +8,10 @@ import sys, os, re, json, glob
 from collections import Counter
 from playwright.sync_api import sync_playwright
 F = sys.argv[1]; GAMBAR = '--gambar' in sys.argv; U = f'http://localhost:8765/{F}/'; D = '/tmp/soalan'; os.makedirs(D, exist_ok=True)
+import urllib.request, subprocess, time
+try: urllib.request.urlopen('http://localhost:8765/', timeout=5)
+except Exception:
+    subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True); time.sleep(1.5)
 ralat = []
 def lapor(*a):
     s = ' '.join(str(x) for x in a)
