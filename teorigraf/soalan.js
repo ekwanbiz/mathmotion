@@ -1,763 +1,402 @@
 'use strict';
 /* =================== TEORI GRAF · SOALAN BAB 5 RANGKAIAN DALAM TEORI GRAF (Tingkatan 4) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "tg5" / "TG5" supaya tidak bertembung dengan teras.
+// Semua nama global berawalan "tg" / "TG". Gaya ayat: ikut cara buku teks bertanya (satu kemahiran, satu ayat arahan).
+// Masalah harian ditulis penuh satu per satu bersama set nombor yang munasabah.
 
-/* =================== pembantu rawak & teks =================== */
-// tg5RG untuk Latihan Kelas / games, tg5RW (berbenih) untuk Lembaran Kerja
-const tg5RG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
-const tg5RW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
-const tg5Shuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const tg5Dan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-const tg5Sum = a => a.reduce((s, x) => s + x, 0);
+/* =================== rawak dan teks =================== */
+const tgMkR = (i, p, f) => ({ i, p, f, sh: a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(f() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; } });
+const tgRG = tgMkR((a, b) => ri(a, b), a => pick(a), () => Math.random());
+const tgRW = tgMkR((a, b) => wri(a, b), a => wpick(a), () => WR());
+const tgPi = (r, i, a) => i == null ? r.p(a) : a[i % a.length];
+const tgList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : '' + a[0];
+const tgSum = a => a.reduce((s, x) => s + x, 0);
+const tgN = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const tgJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const tgA = (...a) => a.length > 1 ? a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>') : a[0];
+const tgTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const TG1 = d => ({ q: d.q });
+const QV = { graf: [TG1], lukis: [TG1], darjah: [TG1], sebab: [TG1], jenis: [TG1], pokok: [TG1], laluan: [TG1], cerita: [TG1] };
+const tgQ = (key, q, ans, work, fig, figAns, kind) => GEN_LQ(key, { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, kind ? { kind } : {}));
+const tgC = o => tgQ('cerita', o.q, o.ans, o.work, o.fig, o.figAns, o.kind);
+const tgK = B => (r, i) => tgC(B[i == null ? r.i(0, B.length - 1) : i % B.length](r));
+const TGV = '<i>V</i>', TGE = '<i>E</i>', tgD = v => `<i>d</i>(${v})`, tgDi = v => `<i>d</i><sub>in</sub>(${v})`, tgDo = v => `<i>d</i><sub>out</sub>(${v})`;
 
 /* =================== struktur graf =================== */
-// g = { nm:[nama bucu], pos:[[x,y]], E:[{a, b, w?}], dir:bool }  (a, b = indeks bucu; a === b ialah gelung)
-const TG5NAMA = [['A', 'B', 'C', 'D', 'E', 'F'], ['P', 'Q', 'R', 'S', 'T', 'U'], ['J', 'K', 'L', 'M', 'N', 'P'], ['K', 'L', 'M', 'N', 'P', 'Q'], ['S', 'T', 'U', 'V', 'W', 'X']];
-const TG5LAY = {
-  3: [[70, 62], [250, 62], [160, 190]],
-  4: [[72, 58], [248, 58], [248, 184], [72, 184]],
-  5: [[160, 36], [252, 102], [216, 202], [104, 202], [68, 102]],
-  6: [[62, 66], [160, 30], [258, 66], [258, 178], [160, 212], [62, 178]]
+// g = { nm: [nama bucu], pos: [[x, y]], E: [{ a, b, w? }], dir }  (a, b = indeks bucu; a === b ialah gelung)
+const TGNAMA = [['A', 'B', 'C', 'D', 'E', 'F'], ['P', 'Q', 'R', 'S', 'T', 'U'], ['1', '2', '3', '4', '5', '6'], ['K', 'L', 'M', 'N', 'P', 'Q'], ['J', 'K', 'L', 'M', 'N', 'P']];
+const TGLAY = {
+  3: [[60, 190], [180, 50], [300, 190]], 4: [[60, 55], [280, 45], [300, 205], [50, 210]], 5: [[180, 35], [315, 120], [265, 245], [95, 245], [45, 120]],
+  6: [[60, 70], [190, 30], [320, 75], [315, 200], [185, 245], [55, 200]], 7: [[190, 30], [310, 80], [340, 190], [260, 275], [120, 275], [40, 190], [70, 80]]
 };
-const tg5Key = (a, b) => (a < b ? a + ',' + b : b + ',' + a);
-function tg5Deg(g) { const d = g.nm.map(() => 0); g.E.forEach(e => { if (e.a === e.b) d[e.a] += 2; else { d[e.a]++; d[e.b]++; } }); return d; }
-const tg5Out = (g, v) => g.E.filter(e => e.a === v).length;
-const tg5In = (g, v) => g.E.filter(e => e.b === v).length;
-function tg5Conn(g) {
-  const n = g.nm.length, seen = new Set([0]), st = [0];
-  while (st.length) { const u = st.pop(); g.E.forEach(e => { [[e.a, e.b], [e.b, e.a]].forEach(([x, y]) => { if (x === u && !seen.has(y)) { seen.add(y); st.push(y); } }); }); }
-  return seen.size === n;
+const tgKey = (a, b) => a < b ? a + ',' + b : b + ',' + a;
+const tgDeg = g => { const d = g.nm.map(() => 0); g.E.forEach(e => { d[e.a]++; d[e.b]++; }); return d; };
+const tgIn = (g, v) => g.E.filter(e => e.b === v).length, tgOut = (g, v) => g.E.filter(e => e.a === v).length;
+const tgGel = g => g.E.filter(e => e.a === e.b);
+function tgKait(g) { const P = g.nm.map((_, i) => i), f = x => P[x] === x ? x : f(P[x]); g.E.forEach(e => { P[f(e.a)] = f(e.b); }); return new Set(P.map((_, i) => f(i))).size; }
+const tgGanda = g => { const c = {}; g.E.forEach(e => { if (e.a !== e.b) (c[tgKey(e.a, e.b)] = c[tgKey(e.a, e.b)] || []).push(e); }); return Object.values(c).filter(x => x.length > 1); };
+const tgMudah = g => !tgGel(g).length && !tgGanda(g).length;
+const tgPokok = g => tgMudah(g) && tgKait(g) === 1 && g.E.length === g.nm.length - 1;
+const tgEd = (g, e) => `(${g.nm[e.a]}, ${g.nm[e.b]})`;
+const tgVs = g => `{${g.nm.join(', ')}}`, tgEs = g => `{${g.E.map(e => tgEd(g, e)).join(', ')}}`;
+function tgSort(g) { if (!g.dir) g.E.forEach(e => { if (e.a > e.b) [e.a, e.b] = [e.b, e.a]; }); g.E.sort((x, y) => x.a - y.a || x.b - y.b); return g; }
+// graf mudah rawak: n bucu dan m tepi; berkait kecuali o.putus
+function tgMk(r, n, m, o = {}) {
+  const nm = (o.nm || r.p(TGNAMA)).slice(0, n), pos = TGLAY[n].map(p => p.slice()), all = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) all.push([i, j]);
+  for (let t = 0; t < 900; t++) { const g = tgSort({ nm, pos, E: r.sh(all).slice(0, m).map(([a, b]) => ({ a, b })), dir: false }); if (o.putus ? tgKait(g) > 1 : tgKait(g) === 1) return g; }
+  throw new Error('tgMk');
 }
-function tg5Simple(g) { const s = new Set(); for (const e of g.E) { if (e.a === e.b) return false; const k = tg5Key(e.a, e.b); if (s.has(k)) return false; s.add(k); } return true; }
-const tg5Tree = g => tg5Simple(g) && tg5Conn(g) && g.E.length === g.nm.length - 1;
-// tepi sebagai teks: (A, B)
-const tg5Ed = (g, e) => `(${g.nm[e.a]}, ${g.nm[e.b]})`;
-const tg5Vset = g => `{${g.nm.join(', ')}}`;
-const tg5Eset = g => `{${g.E.map(e => tg5Ed(g, e)).join(', ')}}`;
-function tg5Sort(g) { if (!g.dir) g.E.forEach(e => { if (e.a > e.b) [e.a, e.b] = [e.b, e.a]; }); g.E.sort((x, y) => x.a - y.a || x.b - y.b); return g; }
+const tgGelung = (g, v) => { g.E.push({ a: v, b: v }); return tgSort(g); };
+const tgTambah = (r, g) => { const e = r.p(g.E.filter(e => e.a !== e.b)); g.E.push({ a: e.a, b: e.b }); return tgSort(g); };
+const tgArah = (r, g) => { g.dir = true; g.E.forEach(e => { if (r.i(0, 1)) [e.a, e.b] = [e.b, e.a]; }); return tgSort(g); };
+const tgSub = (g, E) => Object.assign({}, g, { E });
+// semua laluan dari s ke t tanpa mengulang bucu
+function tgLal(g, s, t) {
+  const out = [], adj = g.nm.map(() => []); g.E.forEach((e, i) => { adj[e.a].push([e.b, i]); if (!g.dir) adj[e.b].push([e.a, i]); });
+  const go = (u, v, es) => { if (u === t) { out.push({ v: v.slice(), e: es.slice(), w: tgSum(es.map(i => g.E[i].w || 0)) }); return; } adj[u].forEach(([x, i]) => { if (!v.includes(x)) go(x, v.concat(x), es.concat(i)); }); };
+  go(s, [s], []); return out.sort((a, b) => a.w - b.w);
+}
+const tgLs = (g, p) => p.v.map(i => g.nm[i]).join(' → '), tgLw = (g, p) => `${p.e.map(i => g.E[i].w).join(' + ')} = ${tgN(p.w)}`;
+// pokok dengan jumlah pemberat minimum: pilih tepi berpemberat paling kecil yang tidak membentuk kitaran
+function tgMin(g, wajib) { const P = g.nm.map((_, i) => i), f = x => P[x] === x ? x : f(P[x]), T = []; const cuba = i => { const a = f(g.E[i].a), b = f(g.E[i].b); if (a !== b) { P[a] = b; T.push(i); return true; } return false; }; if (wajib != null) cuba(wajib); g.E.map((_, i) => i).sort((x, y) => g.E[x].w - g.E[y].w).forEach(i => cuba(i)); return T; }
 
-// graf rawak: n bucu, m tepi biasa (tanpa gelung/berbilang), terkait jika conn
-function tg5Make(r, n, m, o = {}) {
-  const nm = (o.nm || r.p(TG5NAMA)).slice(0, n), pos = TG5LAY[n].map(p => p.slice());
-  const all = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) all.push([i, j]);
-  m = Math.min(m, all.length);
-  let E;
-  for (let t = 0; t < 200; t++) {
-    const used = new Set(); E = [];
-    if (o.conn !== false) { const ord = tg5Shuf(r, [...Array(n).keys()]); for (let i = 1; i < n; i++) { const a = ord[i], b = ord[r.i(0, i - 1)]; used.add(tg5Key(a, b)); E.push({ a: Math.min(a, b), b: Math.max(a, b) }); } }
-    for (const [a, b] of tg5Shuf(r, all)) { if (E.length >= m) break; if (!used.has(tg5Key(a, b))) { used.add(tg5Key(a, b)); E.push({ a, b }); } }
-    if (E.length === m) break;
-  }
-  return tg5Sort({ nm, pos, E, dir: false });
-}
-// tambah gelung pada bucu v dan/atau satu tepi berganda
-function tg5AddLoop(g, v) { g.E.push({ a: v, b: v }); return tg5Sort(g); }
-function tg5AddMulti(r, g) { const ok = g.E.filter(e => e.a !== e.b); const e = r.p(ok); g.E.push({ a: e.a, b: e.b }); return tg5Sort(g); }
-
-/* =================== rajah graf (var(--…)) =================== */
-const tg5T = (x, y, t, c = 'tx', sz = 16, a = 'middle', halo = true) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})${halo ? ';stroke:var(--diag);stroke-width:5px;paint-order:stroke;stroke-linejoin:round' : ''}" font-size="${sz}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-const tg5Head = (tip, ux, uy, c) => { const k = 12, nx = -uy, ny = ux; return `<polygon points="${+tip[0].toFixed(1)},${+tip[1].toFixed(1)} ${+(tip[0] - ux * k + nx * k * .55).toFixed(1)},${+(tip[1] - uy * k + ny * k * .55).toFixed(1)} ${+(tip[0] - ux * k - nx * k * .55).toFixed(1)},${+(tip[1] - uy * k - ny * k * .55).toFixed(1)}" style="fill:var(--${c});stroke:var(--${c})" stroke-width="1.5" stroke-linejoin="round"/>`; };
-function tg5W(x, y, t, c = 'am') {
-  const w = String(t).length * 8.6 + 12;
-  return `<rect x="${+(x - w / 2).toFixed(1)}" y="${+(y - 12).toFixed(1)}" width="${+w.toFixed(1)}" height="24" rx="8" style="fill:var(--diag);stroke:var(--${c})" stroke-width="2"/>` + tg5T(x, y + 1, t, c, 14, 'middle', false);
-}
-// o: { col, vc, hl:Set(indeks tepi), hlc, dim:Set, vr, sub:{indeks bucu: label bawah}, cx, cy }
-function tg5G(g, o = {}) {
-  const col = o.col || 'tr', vr = o.vr || 15, cx = o.cx ?? 160, cy = o.cy ?? 120;
-  const cnt = {}, idx = {};
-  g.E.forEach(e => { if (e.a !== e.b) { const k = tg5Key(e.a, e.b); cnt[k] = (cnt[k] || 0) + 1; } });
-  let s = '', w = '';
+/* =================== rajah graf =================== */
+const tgF = v => +v.toFixed(1);
+const tgLbr = (t, sz) => String(t).length * sz * .6;
+const tgTx = (x, y, t, c = 'tx', sz = 16, halo) => `<text x="${tgF(x)}" y="${tgF(y)}" style="fill:var(--${c})${halo ? ';stroke:var(--diag);stroke-width:7px;paint-order:stroke;stroke-linejoin:round' : ''}" font-size="${sz}" font-weight="700" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+const tgKep = (p, ux, uy) => { const k = 15, nx = -uy * 7, ny = ux * 7; return `<polygon points="${tgF(p[0])},${tgF(p[1])} ${tgF(p[0] - ux * k + nx)},${tgF(p[1] - uy * k + ny)} ${tgF(p[0] - ux * k - nx)},${tgF(p[1] - uy * k - ny)}" style="fill:var(--am)"/>`; };
+// o: { kotak: bucu berbentuk kotak nama, hl: Set indeks tepi diserlah, lb: teks label tepi (fungsi), kapsyen }
+function tgLukis(g, o = {}, dx = 0, dy = 0) {
+  const pos = g.pos.map(p => [p[0] + dx, p[1] + dy]), vr = Math.max(...g.nm.map(n => n.length)) > 1 ? 19 : 16, sz = g.nm.map(n => o.kotak ? [tgLbr(n, 15) / 2 + 11, 17] : [vr, vr]);
+  const kir = {}, idx = {}, B = [1e9, 1e9, -1e9, -1e9], had = (x, y, a = 0, b = a) => { B[0] = Math.min(B[0], x - a); B[1] = Math.min(B[1], y - b); B[2] = Math.max(B[2], x + a); B[3] = Math.max(B[3], y + b); };
+  g.E.forEach(e => { if (e.a !== e.b) { const k = tgKey(e.a, e.b); kir[k] = (kir[k] || 0) + 1; } });
+  // jarak dari pusat bucu ke sempadannya pada arah (ux, uy)
+  const tepiB = (i, ux, uy) => o.kotak ? Math.min(sz[i][0] / (Math.abs(ux) || 1e-9), sz[i][1] / (Math.abs(uy) || 1e-9)) : vr;
+  let s = '', kep = ''; const G = g.E.map((e, i) => {
+    const w = o.hl && o.hl.has(i) ? 5.5 : 3, c = o.hl && o.hl.has(i) ? 'gr' : 'mu', p = pos[e.a], q = pos[e.b];
+    if (e.a === e.b) { // gelung: letak pada ruang sudut paling lapang
+      const A = []; g.E.forEach(f => { if (f.a !== f.b && (f.a === e.a || f.b === e.a)) { const o2 = pos[f.a === e.a ? f.b : f.a]; A.push(Math.atan2(o2[1] - p[1], o2[0] - p[0])); } }); A.sort((x, y) => x - y);
+      let th = -Math.PI / 2, best = -1; A.forEach((a, k) => { const b = k + 1 < A.length ? A[k + 1] : A[0] + 2 * Math.PI; if (b - a > best) { best = b - a; th = (a + b) / 2; } });
+      const ux = Math.cos(th), uy = Math.sin(th), R = 15, cx = p[0] + ux * (vr + R - 5), cy = p[1] + uy * (vr + R - 5); had(cx, cy, R + 2);
+      s += `<circle cx="${tgF(cx)}" cy="${tgF(cy)}" r="${R}" style="fill:none;stroke:var(--${c})" stroke-width="${w}"/>`; if (g.dir) kep += tgKep([cx + ux * R - uy * 8, cy + uy * R + ux * 8], -uy, ux);
+      return { pt: () => [p[0] + ux * (vr + 2 * R + 6), p[1] + uy * (vr + 2 * R + 6)], sam: Array.from({ length: 12 }, (_, k) => [cx + R * Math.cos(k / 2), cy + R * Math.sin(k / 2)]) };
+    }
+    const k = tgKey(e.a, e.b), n = kir[k], j = idx[k] = (idx[k] == null ? -1 : idx[k]) + 1, L = Math.hypot(q[0] - p[0], q[1] - p[1]), sg = e.a < e.b ? 1 : -1, nx = -(q[1] - p[1]) / L * sg, ny = (q[0] - p[0]) / L * sg, bg = (j - (n - 1) / 2) * (n > 1 ? 54 : 0) + (e.lk || 0), K = [(p[0] + q[0]) / 2 + nx * bg, (p[1] + q[1]) / 2 + ny * bg];
+    const pt = t => [(1 - t) ** 2 * p[0] + 2 * t * (1 - t) * K[0] + t * t * q[0], (1 - t) ** 2 * p[1] + 2 * t * (1 - t) * K[1] + t * t * q[1]];
+    s += bg ? `<path d="M${tgF(p[0])} ${tgF(p[1])}Q${tgF(K[0])} ${tgF(K[1])} ${tgF(q[0])} ${tgF(q[1])}" style="fill:none;stroke:var(--${c})" stroke-width="${w}"/>` : `<line x1="${tgF(p[0])}" y1="${tgF(p[1])}" x2="${tgF(q[0])}" y2="${tgF(q[1])}" style="stroke:var(--${c})" stroke-width="${w}"/>`;
+    for (let t = .1; t < 1; t += .1) had(...pt(t), 2);
+    if (g.dir) { let t = 1, h; do { t -= .004; h = pt(t); } while (t > .4 && Math.hypot(h[0] - q[0], h[1] - q[1]) < tepiB(e.b, (h[0] - q[0]) / Math.hypot(h[0] - q[0], h[1] - q[1]), (h[1] - q[1]) / Math.hypot(h[0] - q[0], h[1] - q[1])) + 2); const b = pt(t - .06), l = Math.hypot(h[0] - b[0], h[1] - b[1]); kep += tgKep(h, (h[0] - b[0]) / l, (h[1] - b[1]) / l); }
+    return { pt, sam: Array.from({ length: 41 }, (_, q2) => pt(q2 / 40)) };
+  });
+  // label tepi: pilih kedudukan yang tidak menyentuh bucu, label lain atau tepi lain
+  const LB = []; let lab = '';
   g.E.forEach((e, i) => {
-    const c = o.hl && o.hl.has(i) ? (o.hlc || 'gr') : o.dim && o.dim.has(i) ? 'dim' : col, sw = o.hl && o.hl.has(i) ? 5 : 3.5;
-    const dash = o.dim && o.dim.has(i) ? ' stroke-dasharray="6 6"' : '';
-    const p = g.pos[e.a], q = g.pos[e.b];
-    if (e.a === e.b) {
-      let ux = p[0] - cx, uy = p[1] - cy; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
-      const R = 12, lx = p[0] + ux * (vr + R - 3), ly = p[1] + uy * (vr + R - 3);
-      s += `<circle cx="${+lx.toFixed(1)}" cy="${+ly.toFixed(1)}" r="${R}" style="fill:none;stroke:var(--${c})" stroke-width="${sw}"${dash}/>`;
-      if (e.w != null) w += tg5W(p[0] + ux * (vr + 2 * R + 12), p[1] + uy * (vr + 2 * R + 12), e.w);
-      return;
-    }
-    const k = tg5Key(e.a, e.b), n = cnt[k], j = idx[k] = (idx[k] ?? -1) + 1;
-    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
-    const bend = n > 1 ? (j - (n - 1) / 2) * 30 : 0;
-    const mx = (p[0] + q[0]) / 2 + nx * bend, my = (p[1] + q[1]) / 2 + ny * bend;
-    const kx = (p[0] + q[0]) / 2 + nx * bend * 2, ky = (p[1] + q[1]) / 2 + ny * bend * 2;
-    s += bend ? `<path d="M${p[0]} ${p[1]} Q${+kx.toFixed(1)} ${+ky.toFixed(1)} ${q[0]} ${q[1]}" style="fill:none;stroke:var(--${c})" stroke-width="${sw}" stroke-linecap="round"${dash}/>`
-      : `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" style="stroke:var(--${c})" stroke-width="${sw}" stroke-linecap="round"${dash}/>`;
-    if (g.dir) {
-      let tx = ux, ty = uy;
-      if (bend) { tx = q[0] - kx; ty = q[1] - ky; const tl = Math.hypot(tx, ty); tx /= tl; ty /= tl; }
-      s += tg5Head([q[0] - tx * (vr + 2), q[1] - ty * (vr + 2)], tx, ty, c);
-    }
-    if (e.w != null) w += tg5W(mx, my, e.w, o.wc || 'am');
+    const t = o.lb ? o.lb(e, i) : typeof e.w === 'number' && e.w > 999 ? tgN(e.w) : e.w; if (t == null || t === '') return; const w = tgLbr(t, 16) / 2 + 3, h = 11; let best = null;
+    (e.a === e.b ? [.5] : [.5, .44, .56, .38, .62, .32, .68, .27, .73]).forEach((u, k) => { const [x, y] = G[i].pt(u); let d = k * .3; pos.forEach((p, v) => { if (Math.abs(p[0] - x) < w + sz[v][0] && Math.abs(p[1] - y) < h + sz[v][1]) d += 200; }); LB.forEach(b => { if (Math.abs(b[0] - x) < w + b[2] && Math.abs(b[1] - y) < h + b[3]) d += 200; }); G.forEach((q, m) => { if (m !== i) q.sam.forEach(([a, b]) => { if (Math.abs(a - x) < w + 2 && Math.abs(b - y) < h + 2) d += 6; }); }); if (!best || d < best[0]) best = [d, x, y]; });
+    if (best[0] >= 200) throw new Error('label tepi bertindih: ' + t); LB.push([best[1], best[2], w, h]); had(best[1], best[2], w, h); lab += tgTx(best[1], best[2], t, o.lb ? 'tx' : 'am', 16, true);
   });
-  g.nm.forEach((nm, i) => {
-    const [x, y] = g.pos[i], vc = (o.vcol && o.vcol[i]) || o.vc || 'am';
-    s += `<circle cx="${x}" cy="${y}" r="${vr}" style="fill:var(--surf);stroke:var(--${vc})" stroke-width="3.5"/>` + tg5T(x, y + 1, nm, 'tx', vr > 13 ? 16 : 13, 'middle', false);
-    if (o.sub && o.sub[i]) s += tg5T(x, y + (y > cy ? vr + 13 : -vr - 13), o.sub[i], 'mu', 13);
-  });
-  return s + w;
+  pos.forEach(([x, y], i) => { had(x, y, ...sz[i]); s += (o.kotak ? `<rect x="${tgF(x - sz[i][0])}" y="${tgF(y - 17)}" width="${tgF(2 * sz[i][0])}" height="34" rx="10" style="fill:var(--surf);stroke:var(--tr)" stroke-width="3"/>` : `<circle cx="${tgF(x)}" cy="${tgF(y)}" r="${vr}" style="fill:var(--surf);stroke:var(--tr)" stroke-width="3"/>`) + tgTx(x, y + 1, g.nm[i], 'tx', o.kotak ? 15 : g.nm[i].length > 1 ? 14 : 16); });
+  if (o.kapsyen) { const cx = (B[0] + B[2]) / 2; s += tgTx(cx, B[3] + 24, o.kapsyen, 'tx', 17); had(cx, B[3] + 24, tgLbr(o.kapsyen, 17) / 2, 10); }
+  return { s: s + kep + lab, B };
 }
-const tg5Svg = (g, o = {}, label) => `<svg viewBox="${o.sub ? '0 -18 320 276' : '0 0 320 240'}" role="img" aria-label="${esc(label || 'Graf')}" font-family="Inter, sans-serif">${tg5G(g, o)}</svg>`;
-// dua graf bersebelahan (G dan H)
-function tg5Svg2(g1, g2, l1, l2, label) {
-  const sc = .72;
-  return `<svg viewBox="0 0 480 214" role="img" aria-label="${esc(label || 'Dua graf')}" font-family="Inter, sans-serif">`
-    + `<rect x="4" y="4" width="232" height="206" rx="16" style="fill:none;stroke:var(--bd)" stroke-width="2"/><rect x="244" y="4" width="232" height="206" rx="16" style="fill:none;stroke:var(--bd)" stroke-width="2"/>`
-    + `<g transform="translate(4 18) scale(${sc})">${tg5G(g1, { col: 'tr' })}</g><g transform="translate(244 18) scale(${sc})">${tg5G(g2, { col: 'pa' })}</g>`
-    + tg5T(22, 22, l1, 'tr', 18, 'start') + tg5T(262, 22, l2, 'pa', 18, 'start') + '</svg>';
+const tgSvgB = (s, B) => `<svg viewBox="${tgF(B[0] - 14)} ${tgF(B[1] - 14)} ${tgF(B[2] - B[0] + 28)} ${tgF(B[3] - B[1] + 28)}" role="img" aria-label="Graf" font-family="Inter, sans-serif">${s}</svg>`;
+const tgSvg = (g, o) => { const L = tgLukis(g, o); return tgSvgB(L.s, L.B); };
+// beberapa graf: senarai [graf, kapsyen], disusun mengikut lajur
+function tgBanyak(L, lajur, o = {}) {
+  let s = '', y = 0, W = 0, H = 0; const U = L.map(([g, k]) => tgLukis(g, Object.assign({ kapsyen: k }, o))), w = Math.max(...U.map(u => u.B[2] - u.B[0])) + 46;
+  for (let i = 0; i < L.length; i += lajur) { const br = U.slice(i, i + lajur), h = Math.max(...br.map(u => u.B[3] - u.B[1])); br.forEach((u, k) => { const lw = u.B[2] - u.B[0], [g, kp] = L[i + k], x0 = k * w + (w - lw) / 2 - u.B[0], y0 = y - u.B[1] + (h - (u.B[3] - u.B[1])); s += tgLukis(g, Object.assign({ kapsyen: kp }, o), x0, y0).s; }); y += h + 40; H = y - 40; W = Math.max(W, br.length * w); }
+  return tgSvgB(s, [0, 0, W, H]);
 }
+const tgKecil = (g, k = .62) => Object.assign({}, g, { pos: g.pos.map(([x, y]) => [x * k, y * k]) });
 
-/* =================== templat rangkaian berpemberat =================== */
-// T6: A kiri, F kanan; T5: A kiri, D/E kanan. diag = pilihan tepi pepenjuru
-const TG5T6 = { pos: [[36, 120], [120, 44], [120, 196], [214, 44], [214, 196], [288, 120]], base: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [3, 5], [4, 5]], diag: [[1, 4], [2, 3]], s: 0, t: 5 };
-const TG5T5 = { pos: [[40, 120], [146, 44], [146, 196], [276, 44], [276, 196]], base: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4]], diag: [[1, 4], [2, 3]], s: 0, t: 4 };
-function tg5Paths(g, s, t) {
-  const out = [], adj = g.nm.map(() => []);
-  g.E.forEach((e, i) => { adj[e.a].push([e.b, i]); if (!g.dir) adj[e.b].push([e.a, i]); });
-  const go = (u, path, es) => { if (u === t) { out.push({ v: path.slice(), e: es.slice(), w: tg5Sum(es.map(i => g.E[i].w || 0)) }); return; } for (const [v, i] of adj[u]) if (!path.includes(v)) { path.push(v); es.push(i); go(v, path, es); path.pop(); es.pop(); } };
-  go(s, [s], []);
-  return out;
-}
-const tg5PStr = (g, p) => p.v.map(i => g.nm[i]).join(' → ');
-const tg5PSum = (g, p) => `${p.e.map(i => g.E[i].w).join(' + ')} = ${p.w}`;
-// rangkaian berpemberat dengan laluan terpendek unik dari s ke t
-function tg5Wnet(r, o = {}) {
-  const T = o.five ? TG5T5 : TG5T6, nm = o.nm || r.p(TG5NAMA);
-  for (let tries = 0; tries < 400; tries++) {
-    const pairs = T.base.concat(r.f() < .6 ? [r.p(T.diag)] : []);
-    const E = pairs.map(([a, b]) => {
-      let A = a, B = b;
-      if (o.dir) { const pa = T.pos[a], pb = T.pos[b]; if (pa[0] > pb[0] || (pa[0] === pb[0] && r.f() < .5)) { A = b; B = a; } }
-      return { a: A, b: B, w: r.i(o.lo || 1, o.hi || 9) };
-    });
-    const g = { nm: nm.slice(0, T.pos.length), pos: T.pos.map(p => p.slice()), E, dir: !!o.dir };
-    const P = tg5Paths(g, T.s, T.t); if (P.length < 3) continue;
-    const mn = Math.min(...P.map(p => p.w)), best = P.filter(p => p.w === mn);
-    if (best.length !== 1) continue;
-    const minE = Math.min(...P.map(p => p.e.length));
-    if (o.tricky && best[0].e.length === minE) continue;     // laluan terpendek bukan laluan paling sedikit tepi
-    return { g, P, best: best[0], s: T.s, t: T.t };
-  }
-  return null;
-}
-
-/* =================== data bersama =================== */
-const TG5BS1 = [
-  ['Darjah sesuatu bucu ialah bilangan tepi yang bersambung dengan bucu itu.', true, 'Ini ialah takrif darjah bucu.'],
-  ['Satu gelung pada bucu A menambah 1 kepada darjah A.', false, 'Gelung menyentuh bucu A pada dua hujung, jadi ia menambah 2 kepada darjah A.'],
-  ['Jumlah darjah semua bucu dalam sebuah graf ialah dua kali bilangan tepi.', true, 'Setiap tepi mempunyai dua hujung, jadi setiap tepi menyumbang 2 kepada jumlah darjah.'],
-  ['Graf mudah boleh mempunyai gelung.', false, 'Graf mudah tiada gelung dan tiada berbilang tepi.'],
-  ['Jumlah darjah sebuah graf boleh menjadi nombor ganjil.', false, 'Jumlah darjah = 2 × bilangan tepi, maka sentiasa nombor genap.'],
-  ['Berbilang tepi ialah dua atau lebih tepi yang menyambungkan pasangan bucu yang sama.', true, 'Ini ialah takrif berbilang tepi.'],
-  ['Titik persilangan dua tepi dalam lukisan graf ialah satu bucu.', false, 'Bucu hanya titik yang ditanda. Dua tepi boleh bersilang tanpa bertemu di bucu.'],
-  ['Rangkaian ialah graf yang mempunyai sekurang-kurangnya sepasang bucu yang disambungkan.', true, 'Ini ialah takrif rangkaian.']
+const TG = {};
+/* =================== 5.1.1 Graf dan darjah =================== */
+const tgDk = g => { const d = tgDeg(g); return g.nm.map((v, i) => `${tgD(v)} = ${d[i]}`).join(', '); };
+const tgBeri = g => `${TGV} = ${tgVs(g)}<br>${TGE} = ${tgEs(g)}`;
+const tgVE = (g, apa) => tgQ('graf', tgJ(`Gambar rajah menunjukkan ${apa}. Tentukan`, `${TGV} dan <i>n</i>(${TGV}).`, `${TGE} dan <i>n</i>(${TGE}).`, 'bilangan darjah.'), tgA(`${TGV} = ${tgVs(g)}, <i>n</i>(${TGV}) = ${g.nm.length}`, `${TGE} = ${tgEs(g)}, <i>n</i>(${TGE}) = ${g.E.length}`, `${2 * g.E.length}`), ['Senaraikan semua bucu, kemudian semua tepi sebagai pasangan bucu.', ...tgGel(g).map(e => `Gelung pada bucu ${g.nm[e.a]} ditulis sebagai ${tgEd(g, e)} dan darjahnya dikira dua.`), ...tgGanda(g).map(x => `${tgEd(g, x[0])} ditulis ${x.length === 2 ? 'dua' : 'tiga'} kali kerana tepi itu ialah berbilang tepi.`), `Bilangan darjah = 2 × ${g.E.length} = ${2 * g.E.length}`, `Semak: ${tgDk(g)}`], tgSvg(g));
+TG.ve = r => { const n = r.i(4, 6); return tgVE(tgMk(r, n, r.i(n, n + 2 > n * (n - 1) / 2 ? n : n + 2)), 'sebuah graf mudah'); };
+TG.bil = r => { const n = r.i(4, 6), g = tgMk(r, n, r.i(n - 1, n + 2 > 6 && n === 4 ? 5 : n + 2)); return tgQ('graf', 'Nyatakan bilangan bucu, bilangan tepi dan bilangan darjah bagi graf mudah yang ditunjukkan dalam gambar rajah.', `Bucu = ${n}, tepi = ${g.E.length}, darjah = ${2 * g.E.length}`, [`Bucu = ${n}`, `Tepi = ${g.E.length}`, `Darjah = 2 × tepi = 2 × ${g.E.length} = ${2 * g.E.length}`], tgSvg(g)); };
+TG.darjah = (r, i) => { const n = r.i(4, 6), g = tgMk(r, n, r.i(n, n + 1)), v = r.i(0, n - 1), gl = i == null ? r.i(0, 1) : i % 2; if (gl) tgGelung(g, v); if (r.i(0, 1)) tgTambah(r, g); const es = g.E.filter(e => e.a === v || e.b === v), d = tgDeg(g)[v], x = g.nm[v]; return tgQ('darjah', `Berdasarkan graf dalam gambar rajah, nyatakan darjah bagi bucu ${x}.`, `${tgD(x)} = ${d}`, [`Tepi yang berkait dengan bucu ${x}: ${es.map(e => tgEd(g, e)).join(', ')}`, gl ? 'Darjah bagi satu gelung ialah dua.' : 'Setiap tepi itu dikira satu darjah.', `${tgD(x)} = ${d}`], tgSvg(g)); };
+TG.gb = r => { const n = r.i(4, 5), g = tgMk(r, n, n), v = r.i(0, n - 1); tgGelung(g, v); tgTambah(r, g); const m = tgGanda(g)[0][0]; return tgQ('graf', tgJ('Gambar rajah menunjukkan sebuah graf. Nyatakan', 'bucu yang mempunyai gelung.', 'pasangan bucu yang mempunyai berbilang tepi.'), tgA(`Bucu ${g.nm[v]}`, `Bucu ${g.nm[m.a]} dan bucu ${g.nm[m.b]}`), ['Gelung ialah tepi yang berbalik kepada bucu asalnya.', 'Berbilang tepi ialah lebih daripada satu tepi yang mengaitkan dua bucu yang sama.'], tgSvg(g)); };
+TG.mudah = (r, i) => { const k = i == null ? r.i(0, 2) : (i + 1) % 3, n = r.i(4, 5), g = tgMk(r, n, r.i(n - 1, n + 1)); let a = 'Ya. Graf itu tidak mempunyai gelung dan tidak mempunyai berbilang tepi.'; if (k === 1) { const v = r.i(0, n - 1); tgGelung(g, v); a = `Bukan. Graf itu mempunyai gelung pada bucu ${g.nm[v]}.`; } if (k === 2) { tgTambah(r, g); const m = tgGanda(g)[0][0]; a = `Bukan. Graf itu mempunyai berbilang tepi antara bucu ${g.nm[m.a]} dengan bucu ${g.nm[m.b]}.`; } return tgQ('sebab', 'Tentukan sama ada graf dalam gambar rajah ialah graf mudah atau bukan. Berikan sebab untuk jawapan anda.', a, ['Graf mudah ialah graf tanpa gelung dan tanpa berbilang tepi.', a], tgSvg(g)); };
+const TGISI = [
+  ['Garis yang mengaitkan dua bucu dikenali sebagai ___.', 'tepi', 'Bintik ialah bucu dan garis yang mengaitkan bucu ialah tepi.'],
+  ['Bilangan darjah sebuah graf ialah ___ kali bilangan tepi.', 'dua', 'Σ<i>d</i>(<i>v</i>) = 2<i>E</i>'],
+  ['Tepi yang bermula dan berakhir pada bucu yang sama dikenali sebagai ___.', 'gelung', 'Pasangan bucu bagi gelung berbentuk (<i>a</i>, <i>a</i>).'],
+  ['Graf tanpa gelung dan tanpa berbilang tepi dikenali sebagai ___.', 'graf mudah', 'Dua ciri ini mesti dipenuhi oleh graf mudah.'],
+  ['Bilangan tepi yang mengaitkan suatu bucu dengan bucu lain dikenali sebagai ___ bucu itu.', 'darjah', 'Darjah bagi bucu <i>v</i> ditulis sebagai <i>d</i>(<i>v</i>).'],
+  ['Jika dua bucu dikaitkan oleh lebih daripada satu tepi, graf itu mempunyai ___.', 'berbilang tepi', 'Pasangan bucu yang sama ditulis lebih daripada sekali dalam set <i>E</i>.']
 ];
-const TG5BS2 = [
-  ['Dalam graf terarah, tepi (A, B) sama dengan tepi (B, A).', false, 'Dalam graf terarah, (A, B) bermaksud dari A ke B, manakala (B, A) bermaksud dari B ke A.'],
-  ['Graf berpemberat mempunyai nilai pada setiap tepinya.', true, 'Nilai itu dipanggil pemberat, contohnya jarak, masa atau kos.'],
-  ['Tepi yang dilukis lebih panjang sentiasa mempunyai pemberat yang lebih besar.', false, 'Panjang lukisan tidak penting. Pemberat dibaca daripada nilai yang ditulis pada tepi.'],
-  ['Arah setiap tepi dalam graf terarah ditunjukkan dengan anak panah.', true, 'Anak panah menunjukkan arah dari bucu permulaan ke bucu akhir.'],
-  ['Sebuah graf boleh menjadi terarah dan berpemberat pada masa yang sama.', true, 'Contohnya peta jalan sehala yang menunjukkan jarak.'],
-  ['Rangkaian rakan yang saling berkawan paling sesuai diwakili oleh graf terarah.', false, 'Hubungan berkawan adalah dua hala, maka graf tidak terarah lebih sesuai.'],
-  ['Pemberat boleh mewakili jarak, masa atau kos.', true, 'Pemberat ialah nilai pada tepi yang mewakili kuantiti seperti jarak, masa atau kos.'],
-  ['Graf tidak terarah tidak boleh mempunyai pemberat.', false, 'Graf tidak terarah boleh berpemberat, contohnya peta jalan dua hala dengan jarak.']
+TG.isi = (r, i) => { const [q, a, w] = tgPi(r, i, TGISI); return tgQ('graf', `Lengkapkan pernyataan yang berikut.<br>${q}`, a, [w]); };
+TG.boleh = (r, i) => { const ok = i == null ? r.i(0, 1) : i % 2, n = r.i(4, 6); let d; do { d = Array.from({ length: n }, () => r.i(1, 4)); } while (tgSum(d) % 2 === ok || Math.max(...d) >= n || ok && !tgErdos(d)); const S = tgSum(d); return tgQ('darjah', `Tentukan sama ada suatu graf boleh dilukis bagi bilangan darjah yang diberikan. Berikan sebab untuk jawapan anda.<br>${d.join(', ')}`, ok ? `Graf boleh dilukis kerana jumlah darjah, ${S}, ialah nombor genap.` : `Graf tidak boleh dilukis kerana jumlah darjah, ${S}, ialah nombor ganjil.`, [`Jumlah darjah = ${d.join(' + ')} = ${S}`, 'Jumlah darjah mesti dua kali bilangan tepi, iaitu nombor genap.']); };
+function tgErdos(d) { d = d.slice().sort((a, b) => b - a); while (d.length) { const k = d.shift(); if (k > d.length) return false; for (let i = 0; i < k; i++) if (--d[i] < 0) return false; d.sort((a, b) => b - a); } return true; }
+const TGKON = [
+  ['laluan tren yang menghubungkan beberapa buah stesen', 'Stesen', 'Laluan tren antara dua stesen'], ['hubungan kawan dalam sebuah aplikasi media sosial', 'Pengguna aplikasi', 'Hubungan kawan antara dua pengguna'],
+  ['kabel yang menyambungkan komputer di makmal sekolah', 'Komputer', 'Kabel yang menyambungkan dua komputer'], ['jambatan yang menghubungkan beberapa buah pulau', 'Pulau', 'Jambatan antara dua pulau'],
+  ['penerbangan terus antara beberapa buah lapangan terbang', 'Lapangan terbang', 'Penerbangan terus antara dua lapangan terbang'], ['paip air yang menyambungkan rumah di sebuah kampung', 'Rumah', 'Paip air antara dua rumah']
 ];
-const TG5BS3 = [
-  ['Pokok tidak mempunyai sebarang litar.', true, 'Pokok ialah graf terkait yang tiada litar.'],
-  ['Sebuah pokok dengan 8 bucu mempunyai 8 tepi.', false, 'Bilangan tepi pokok = bilangan bucu − 1 = 8 − 1 = 7.'],
-  ['Subgraf boleh mempunyai tepi yang tiada dalam graf asal.', false, 'Semua bucu dan tepi subgraf mesti datang daripada graf asal.'],
-  ['Setiap graf ialah subgraf bagi dirinya sendiri.', true, 'Semua bucu dan tepinya ialah bucu dan tepi graf itu sendiri.'],
-  ['Sebarang graf dengan bilangan tepi = bilangan bucu − 1 ialah pokok.', false, 'Graf itu juga mesti terkait dan tiada litar. Contohnya segi tiga dengan satu bucu terasing bukan pokok.'],
-  ['Dalam pokok, hanya ada satu laluan antara mana-mana dua bucu.', true, 'Jika ada dua laluan, kedua-duanya akan membentuk litar.'],
-  ['Pokok boleh mempunyai gelung.', false, 'Gelung ialah litar, dan pokok tiada litar.'],
-  ['Jika satu bucu dibuang daripada graf, semua tepi yang bersambung dengannya juga dibuang.', true, 'Tepi tidak boleh wujud tanpa bucu di kedua-dua hujungnya.']
+TG.kon = (r, i) => { const [k, b, t] = tgPi(r, i, TGKON); return tgQ('graf', tgJ(`Sebuah graf dilukis untuk mewakili ${k}. Nyatakan maklumat yang diwakili oleh`, 'bucu.', 'tepi.'), tgA(b, t), ['Bucu mewakili objek yang dikaitkan.', 'Tepi mewakili kaitan antara dua objek.']); };
+
+TG.vem = (r, i) => { const n = r.i(4, 6), g = tgMk(r, n, r.i(n, n + 1)); tgGelung(g, r.i(0, n - 1)); tgTambah(r, g); if (i == null ? r.i(0, 1) : i % 2) { const v = r.i(0, n - 1); if (!g.E.some(e => e.a === v && e.b === v)) tgGelung(g, v); } return tgVE(g, 'sebuah graf yang mempunyai gelung dan berbilang tepi'); };
+TG.luk = r => { const n = r.i(5, 6), g = tgMk(r, n, r.i(n, n + 2)); return tgQ('lukis', `Lukis satu graf mudah mengikut maklumat yang diberikan.<br>${tgBeri(g)}`, 'Contoh graf ditunjukkan dalam gambar rajah jawapan. Terima graf lain yang betul.', [`Lukis ${n} bucu dahulu.`, `Sambungkan setiap pasangan bucu dalam set ${TGE} dengan satu tepi.`, `Semak: bilangan tepi = ${g.E.length}`], '', tgSvg(g), 'lukis'); };
+TG.lukm = r => { const n = r.i(4, 5), g = tgMk(r, n, n), [a, b] = r.sh([...Array(n).keys()]); tgGelung(g, a); tgTambah(r, g); if (r.i(0, 1)) tgGelung(g, b); return tgQ('lukis', `Lukis satu graf yang mempunyai gelung dan berbilang tepi mengikut maklumat yang diberikan.<br>${tgBeri(g)}`, 'Contoh graf ditunjukkan dalam gambar rajah jawapan. Terima graf lain yang betul.', [...tgGel(g).map(e => `${tgEd(g, e)} ialah gelung pada bucu ${g.nm[e.a]}.`), ...tgGanda(g).map(x => `${tgEd(g, x[0])} ialah berbilang tepi.`), `Semak: bilangan tepi = ${g.E.length}`], '', tgSvg(g), 'lukis'); };
+TG.tepi = r => { const n = r.i(5, 6), g = tgMk(r, n, r.i(n, n + 3)), d = tgDeg(g), S = tgSum(d); return tgQ('darjah', `Sebuah graf mempunyai ${n} bucu. Darjah bagi bucu-bucu itu ialah ${tgList(d)}.<br>Berapakah bilangan tepi graf itu?`, `${S / 2} tepi`, [`Jumlah darjah = ${d.join(' + ')} = ${S}`, `2 × bilangan tepi = ${S}`, `Bilangan tepi = ${S} ÷ 2 = ${S / 2}`]); };
+TG.hil = r => { let g, d; do { const n = r.i(4, 6); g = tgMk(r, n, r.i(n, n + 2 > 6 && n === 4 ? 5 : n + 2)); d = tgDeg(g); } while (d[d.length - 1] < 2); const m = g.E.length, z = g.nm.length - 1, S = tgSum(d.slice(0, z)); return tgQ('darjah', `Sebuah graf mempunyai ${m} tepi. Diberi ${tgList(g.nm.slice(0, z).map((v, i) => `${tgD(v)} = ${d[i]}`))}. Cari ${tgD(g.nm[z])}.`.replace('Diberi', `Set bucunya ialah ${TGV} = ${tgVs(g)}. Diberi`), `${tgD(g.nm[z])} = ${d[z]}`, [`Jumlah darjah = 2 × ${m} = ${2 * m}`, `${d.slice(0, z).join(' + ')} = ${S}`, `${tgD(g.nm[z])} = ${2 * m} − ${S} = ${d[z]}`]); };
+const TGNAM = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+TG.sil = r => { const n = r.i(4, 5), g = tgMk(r, n, r.i(n, n + 1)), v = r.i(0, n - 1), N = r.p(TGNAM); tgGelung(g, v); const m = g.E.length; return tgQ('sebab', `${N} menghitung bilangan darjah bagi graf dalam gambar rajah dan mendapat jawapan ${2 * m - 1}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Darjah bagi gelung pada bucu ${g.nm[v]} ialah dua, bukan satu. Bilangan darjah = ${2 * m}.`, [`Bilangan tepi = ${m}`, `Bilangan darjah = 2 × ${m} = ${2 * m}`, 'Jumlah darjah sebuah graf tidak mungkin nombor ganjil.'], tgSvg(g)); };
+const tgBs = (r, i, B) => { const [s, ok, w] = tgPi(r, i, B); return tgQ('sebab', `Tentukan sama ada pernyataan yang berikut betul atau salah. Berikan sebab untuk jawapan anda.<br>${s}`, `${ok ? 'Betul' : 'Salah'}. ${w}`, [w]); };
+const TGB1 = [
+  ['Titik persilangan dua tepi dalam lukisan sebuah graf ialah satu bucu.', false, 'Bucu ialah bintik yang ditanda. Dua tepi boleh bersilang tanpa bertemu pada satu bucu.'],
+  ['Pasangan bucu (1, 2) dan (2, 1) mewakili tepi yang sama dalam graf tak terarah.', true, 'Kedudukan bucu dalam pasangan itu adalah bebas kerana tepi tidak mempunyai arah.'],
+  ['Jika semua bucu sebuah graf berdarjah 3, bilangan bucunya boleh menjadi 5.', false, 'Jumlah darjah = 5 × 3 = 15 ialah nombor ganjil, maka graf itu tidak boleh dilukis.'],
+  ['Sebuah graf boleh mempunyai bucu yang berdarjah sifar.', true, 'Bucu itu tidak berkait dengan mana-mana bucu lain dan dikenali sebagai bucu terpencil.'],
+  ['Dua graf yang mempunyai bilangan tepi yang sama mempunyai bilangan darjah yang sama.', true, 'Bilangan darjah = 2 × bilangan tepi.'],
+  ['Rangkaian ialah graf yang mempunyai sekurang-kurangnya sepasang bucu yang berkait.', true, 'Graf yang semua bucunya tidak berkait bukan suatu rangkaian.']
 ];
-const TG5SIT = [
-  ['rangkaian rakan di media sosial, dengan kedua-dua pihak mesti bersetuju untuk menjadi rakan', false, false, 'Hubungan rakan adalah dua hala dan tiada nilai pada tepi.'],
-  ['pengikut di aplikasi media sosial, dengan A boleh mengikut B tanpa B mengikut A', true, false, 'Hubungan mengikut adalah sehala dan tiada nilai pada tepi.'],
-  ['peta jalan dua hala yang menunjukkan jarak antara bandar', false, true, 'Jalan dua hala tiada arah, dan jarak ialah pemberat.'],
-  ['jalan sehala di pusat bandar yang menunjukkan masa perjalanan', true, true, 'Jalan sehala ada arah, dan masa ialah pemberat.'],
-  ['salasilah keluarga yang menunjukkan ibu bapa kepada anak', true, false, 'Hubungan ibu bapa kepada anak adalah sehala dan tiada nilai pada tepi.'],
-  ['laluan LRT dua hala yang menunjukkan masa perjalanan antara stesen', false, true, 'Tren bergerak dua hala, dan masa ialah pemberat.'],
-  ['penghantaran e-mel yang menunjukkan siapa menghantar e-mel kepada siapa', true, false, 'Penghantaran e-mel adalah sehala dan tiada nilai pada tepi.'],
-  ['rangkaian kabel elektrik antara rumah yang menunjukkan kos pemasangan setiap kabel', false, true, 'Kabel menyambung dua hala, dan kos ialah pemberat.'],
-  ['penerbangan sehala syarikat penerbangan yang menunjukkan harga tiket', true, true, 'Penerbangan sehala ada arah, dan harga tiket ialah pemberat.']
+TG.bs1 = (r, i) => tgBs(r, i, TGB1);
+
+const tgPj = (pos, nm, E) => tgSort({ nm: nm.split(''), pos, E: E.map(([a, b]) => ({ a, b })), dir: false });
+const TGK1 = [
+  r => { const n = r.p([5, 6, 7, 8]), m = n * (n - 1) / 2, g = n < 7 ? { nm: 'ABCDEF'.slice(0, n).split(''), pos: TGLAY[n], E: [].concat(...Array.from({ length: n }, (_, a) => Array.from({ length: n - a - 1 }, (_, b) => ({ a, b: a + b + 1 })))) } : null; return { q: tgJ(`Dalam pertandingan bola jaring antara kelas, setiap pasukan bertemu dengan setiap pasukan lain sebanyak sekali sahaja. Sebanyak ${n} pasukan mengambil bahagian. Pertandingan ini diwakili oleh sebuah graf dengan bucu mewakili pasukan dan tepi mewakili perlawanan.`, 'Nyatakan darjah bagi setiap bucu.', 'Hitung jumlah perlawanan.'), ans: tgA(`${n - 1}`, `${m} perlawanan`), work: [`(a) Setiap pasukan bertemu dengan ${n} − 1 = ${n - 1} pasukan lain.`, `(b) Jumlah darjah = ${n} × ${n - 1} = ${n * (n - 1)}`, `Bilangan tepi = ${n * (n - 1)} ÷ 2 = ${m}`], figAns: g ? tgSvg(g) : '' }; },
+  r => { let g, d; do { g = tgMk(r, 5, r.i(6, 7)); d = tgDeg(g); } while (new Set(d).size < 2); const s = r.sh(d); return { q: `Lukis satu graf mudah yang mempunyai lima bucu dengan bilangan darjah yang berikut.<br>${s.join(', ')}`, ans: 'Contoh graf ditunjukkan dalam gambar rajah jawapan. Terima graf lain yang betul.', work: [`Jumlah darjah = ${s.join(' + ')} = ${tgSum(d)}`, `Bilangan tepi = ${tgSum(d)} ÷ 2 = ${g.E.length}`, 'Mulakan dengan bucu yang mempunyai darjah paling besar.', `Semak: ${tgDk(g)}`], figAns: tgSvg(g), kind: 'lukis' }; },
+  r => { const n = r.i(3, 4), g = tgMk(r, n, n), v = r.i(0, n - 1); tgTambah(r, g); tgGelung(g, v); const d = tgDeg(g), s = r.sh(d); return { q: `Lukis satu graf yang mempunyai gelung dan berbilang tepi dengan bilangan darjah yang berikut.<br>${s.join(', ')}`, ans: 'Contoh graf ditunjukkan dalam gambar rajah jawapan. Terima graf lain yang betul.', work: [`Jumlah darjah = ${s.join(' + ')} = ${tgSum(d)}`, `Bilangan tepi = ${tgSum(d)} ÷ 2 = ${g.E.length}`, 'Gelung menambah dua darjah pada satu bucu.', `Semak: ${tgDk(g)}`], figAns: tgSvg(g), kind: 'lukis' }; },
+  r => { const [n, k] = r.p([[7, 3], [9, 3], [5, 3], [11, 5]]), t = n * k; return { q: tgJ(`Seorang jurulatih ingin mengatur latihan badminton secara berpasangan untuk ${n} orang murid. Setiap murid mesti berlatih dengan tepat ${k} orang murid lain. Bucu mewakili murid dan tepi mewakili pasangan latihan.`, 'Hitung jumlah darjah graf yang diperlukan.', 'Adakah rancangan jurulatih itu boleh dilaksanakan? Berikan sebab untuk jawapan anda.', `Cadangkan bilangan murid yang paling hampir dengan ${n} orang supaya rancangan itu boleh dilaksanakan.`), ans: tgA(`${t}`, `Tidak boleh, kerana jumlah darjah, ${t}, ialah nombor ganjil.`, `${n - 1} orang atau ${n + 1} orang`), work: [`(a) ${n} × ${k} = ${t}`, '(b) Jumlah darjah mesti nombor genap.', `(c) ${n - 1} × ${k} = ${(n - 1) * k} dan ${n + 1} × ${k} = ${(n + 1) * k}, iaitu nombor genap.`] }; },
+  r => { const [a, b, x] = r.p([[1, 2, 3], [2, 1, 2], [3, 1, 2], [1, 3, 2]]), d = [x, x + a, 2 * x, b + x, 3], S = tgSum(d); if (S % 2) d[4] = 4; const T = tgSum(d), k = d[4], c = a + b + k; return { q: tgJ(`Sebuah graf mempunyai lima bucu dan ${T / 2} tepi. Darjah bagi bucu-bucu itu ialah <i>x</i>, <i>x</i> + ${a}, 2<i>x</i>, <i>x</i> + ${b} dan ${k}.`, 'Cari nilai <i>x</i>.', 'Nyatakan darjah yang paling besar.'), ans: tgA(`<i>x</i> = ${x}`, `${Math.max(...d)}`), work: [`Jumlah darjah = 2 × ${T / 2} = ${T}`, `<i>x</i> + (<i>x</i> + ${a}) + 2<i>x</i> + (<i>x</i> + ${b}) + ${k} = ${T}`, `5<i>x</i> + ${c} = ${T}`, `<i>x</i> = ${x}`, `Darjah: ${d.join(', ')}`] }; },
+  r => { const pos = [[60, 60], [300, 60], [60, 240], [300, 240], [180, 150]], v = r.p([[[0, 4], [0, 4], [1, 4], [2, 4], [2, 4], [3, 4], [0, 1], [2, 3]], [[0, 4], [1, 4], [1, 4], [3, 4], [2, 4], [0, 2], [0, 2], [1, 3]], [[0, 1], [0, 1], [0, 4], [1, 4], [2, 4], [3, 4], [3, 4], [2, 3]]]), g = tgPj(pos, 'ABCDE', v), d = tgDeg(g), mx = Math.max(...d); return { q: tgJ('Gambar rajah menunjukkan lima buah pulau peranginan di sebuah tasik dan jambatan yang menghubungkannya. Bucu mewakili pulau dan tepi mewakili jambatan.', 'Hitung jumlah darjah bagi graf itu.', 'Pulau yang manakah mempunyai bilangan jambatan yang paling banyak?', 'Dua buah jambatan baharu akan dibina antara pulau yang sedia ada. Berapakah jumlah darjah yang baharu?'), ans: tgA(`${2 * g.E.length}`, `Pulau ${tgList(g.nm.filter((_, i) => d[i] === mx))}`, `${2 * g.E.length + 4}`), work: [`(a) Bilangan jambatan = ${g.E.length}, jumlah darjah = 2 × ${g.E.length} = ${2 * g.E.length}`, `(b) ${tgDk(g)}`, `(c) Setiap jambatan menambah dua darjah: ${2 * g.E.length} + 2 × 2 = ${2 * g.E.length + 4}`], fig: tgSvg(g) }; }
 ];
-const tg5JenisTxt = (d, w) => `Graf ${d ? 'terarah' : 'tidak terarah'} dan ${w ? 'berpemberat' : 'tidak berpemberat'}`;
-const TG5ORANG = ['Aina', 'Ben', 'Chong', 'Devi', 'Emir', 'Farah', 'Gopal', 'Hana', 'Iqbal', 'Jia Hui', 'Kumar', 'Lina', 'Mei', 'Nabil', 'Puteri', 'Rizal', 'Sofia', 'Tan', 'Umar', 'Wani'];
-const TG5BANDAR = [['Alor Setar', 'Kangar', 'Sungai Petani', 'George Town', 'Ipoh', 'Taiping'], ['Kuala Lumpur', 'Seremban', 'Melaka', 'Muar', 'Batu Pahat', 'Johor Bahru'], ['Kota Bharu', 'Kuala Terengganu', 'Kuantan', 'Temerloh', 'Jerantut', 'Gua Musang'], ['Kuching', 'Sibu', 'Bintulu', 'Miri', 'Sri Aman', 'Kapit'], ['Kota Kinabalu', 'Sandakan', 'Tawau', 'Lahad Datu', 'Keningau', 'Kudat']];
-const TG5UNIT = [['km', 'jarak', 'jarak'], ['minit', 'masa', 'masa perjalanan'], ['RM', 'kos', 'tambang']];
-const tg5U = (u, v) => (u[0] === 'RM' ? `RM${v}` : `${v} ${u[0]}`);
+TG.k1 = tgK(TGK1);
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 5.1.1 Graf & Darjah ---------- */
-  darjah: [
-    ({ v }) => ({ q: `Rajah di bawah menunjukkan sebuah graf. Nyatakan darjah bucu ${v}.` }),
-    ({ v }) => ({ q: `Berdasarkan graf di bawah, cari d(${v}).` }),
-    ({ v }) => ({ q: `Graf di bawah mewakili jalan yang menghubungkan beberapa kampung. Apakah darjah bucu ${v}?` }),
-    ({ v, wrong, why, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata darjah bucu ${v} dalam graf di bawah ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, why)); },
-    ({ v }) => ({ q: `Lengkapkan: Dalam graf di bawah, d(${v}) = ___` })
-  ],
-  bilVE: [
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah graf. Nyatakan bilangan bucu dan bilangan tepi graf itu.' }),
-    () => ({ q: 'Berdasarkan graf di bawah, cari n(V) dan n(E).' }),
-    () => ({ q: 'Graf di bawah mewakili beberapa stesen bas dan jalan yang menghubungkannya. Berapakah bilangan bucu dan bilangan tepi?' }),
-    () => ({ q: 'Kira bilangan bucu dan bilangan tepi dalam graf di bawah. Ingat: gelung dan berbilang tepi juga dikira sebagai tepi.' })
-  ],
-  jumDarjah: [
-    ({ V, E }) => ({ q: `Diberi V = ${V} dan E = ${E}. Cari jumlah darjah semua bucu graf itu.` }),
-    ({ V, E }) => ({ q: `Sebuah graf G mempunyai V = ${V} dan E = ${E}. Hitung jumlah darjah bucu-bucu G.` }),
-    ({ E }) => ({ q: `Set tepi sebuah graf ialah E = ${E}. Tanpa melukis graf, tentukan jumlah darjah semua bucunya.` }),
-    ({ E, m }) => ({ q: `Lengkapkan: Graf dengan E = ${E} mempunyai ${m} tepi, maka jumlah darjah = 2 × ${m} = ___` })
-  ],
-  mudah: [
-    () => ({ q: 'Adakah graf di bawah ialah graf mudah? Beri sebab.' }),
-    () => ({ q: 'Nyatakan sama ada graf di bawah ialah graf mudah atau bukan. Terangkan.' }),
-    ({ ans }) => { const N = vnama(); return { q: `${N} berkata graf di bawah ialah graf mudah. Adakah ${N} betul? Terangkan.`, ans: ans.startsWith('Ya') ? `Ya, ${N} betul, ${ans.slice(4)}` : `Tidak, ${N} tidak betul, ${ans.slice(7)}` }; },
-    () => ({ q: 'Perhatikan graf di bawah. Adakah ia mempunyai gelung atau berbilang tepi? Seterusnya nyatakan sama ada ia graf mudah.' })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  tepiDarjah: [
-    ({ n, ds }) => ({ q: `Sebuah graf mempunyai ${n} bucu dengan darjah ${tg5Dan(ds)}. Berapakah bilangan tepi graf itu?` }),
-    ({ n, ds }) => ({ q: `Sebuah rangkaian jalan raya menghubungkan ${n} bandar. Darjah setiap bandar ialah ${tg5Dan(ds)}. Berapakah bilangan jalan raya dalam rangkaian itu?` }),
-    ({ ds, ans }) => { const N = vnama(); return Object.assign({ q: `Darjah bucu-bucu sebuah graf ialah ${tg5Dan(ds)}. ${N} berkata bilangan tepinya ialah ${tg5Sum(ds)}. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa bahawa jumlah darjah ialah 2 × bilangan tepi.`)); },
-    ({ ds }) => ({ q: `Lengkapkan: Jumlah darjah = ${ds.join(' + ')} = ${tg5Sum(ds)}, maka bilangan tepi = ___` })
-  ],
-  darjahHilang: [
-    ({ m, nm, ds }) => ({ q: `Sebuah graf mempunyai ${m} tepi. Darjah bucu ${tg5Dan(nm.slice(0, -1))} masing-masing ialah ${tg5Dan(ds.slice(0, -1))}. Cari darjah bucu ${nm[nm.length - 1]}.` }),
-    ({ m, nm, ds }) => ({ q: `Graf G mempunyai ${nm.length} bucu dan ${m} tepi. Diberi ${nm.slice(0, -1).map((v, i) => `d(${v}) = ${ds[i]}`).join(', ')}. Cari d(${nm[nm.length - 1]}).` }),
-    ({ m, nm, ds }) => ({ q: `Sebuah rangkaian mempunyai ${m} tepi. ${nm.length - 1} bucu mempunyai darjah ${tg5Dan(ds.slice(0, -1))}. Bucu terakhir, ${nm[nm.length - 1]}, mempunyai darjah x. Cari nilai x.` })
-  ],
-  senaraiVE: [
-    () => ({ q: 'Berdasarkan graf di bawah, senaraikan set bucu, V dan set tepi, E.' }),
-    () => ({ q: 'Tuliskan graf di bawah dalam bentuk G = (V, E).' }),
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah graf G. Nyatakan V(G) dan E(G).' })
-  ],
-  k511: [
-    ({ L }) => ({ q: `Dalam satu kejohanan, ${L.n} pasukan bermain. Setiap pasukan bermain tepat sekali dengan setiap pasukan lain. Kejohanan ini diwakili oleh graf: pasukan sebagai bucu dan perlawanan sebagai tepi. (a) Nyatakan darjah setiap bucu. (b) Hitung bilangan perlawanan.`, ans: `(a) ${L.n - 1} (b) ${L.n * (L.n - 1) / 2} perlawanan`, work: [`(a) Setiap pasukan menentang ${L.n} − 1 = ${L.n - 1} pasukan lain, maka darjah setiap bucu = ${L.n - 1}.`, `(b) Jumlah darjah = ${L.n} × ${L.n - 1} = ${L.n * (L.n - 1)}`, `Bilangan tepi = ${L.n * (L.n - 1)} ÷ 2 = ${L.n * (L.n - 1) / 2}`] }),
-    ({ O }) => ({ q: `Adakah wujud sebuah graf dengan ${O.ds.length} bucu yang mempunyai darjah ${tg5Dan(O.ds)}? Terangkan.`, ans: `Tidak wujud, kerana jumlah darjah = ${tg5Sum(O.ds)} ialah nombor ganjil`, work: [`Jumlah darjah = ${O.ds.join(' + ')} = ${tg5Sum(O.ds)}`, 'Jumlah darjah mesti sama dengan 2 × bilangan tepi, iaitu nombor genap.', `${tg5Sum(O.ds)} ialah nombor ganjil, maka graf itu tidak wujud.`] }),
-    ({ Mx }) => ({ q: `Sebuah graf mempunyai V = ${Mx.V} dan E = ${Mx.E}. (a) Nyatakan darjah setiap bucu. (b) Tunjukkan bahawa jumlah darjah = 2 × bilangan tepi. (c) Adakah graf ini graf mudah? Terangkan.`, ans: `(a) ${Mx.dtxt} (b) ${Mx.sum} = 2 × ${Mx.m} (c) Bukan, kerana ada gelung dan berbilang tepi`, work: [`(a) ${Mx.dtxt} (gelung dikira 2)`, `(b) Jumlah darjah = ${Mx.ds.join(' + ')} = ${Mx.sum}; bilangan tepi = ${Mx.m}; 2 × ${Mx.m} = ${Mx.sum}`, `(c) ${Mx.loop} ialah gelung dan ${Mx.multi} muncul dua kali (berbilang tepi), maka bukan graf mudah.`] }),
-    ({ Rg }) => ({ q: `Sebuah graf mudah mempunyai ${Rg.n} bucu dan setiap bucu berdarjah ${Rg.d}. (a) Hitung bilangan tepi. (b) Jika satu tepi baharu ditambah, berapakah jumlah darjah yang baharu?`, ans: `(a) ${Rg.n * Rg.d / 2} (b) ${Rg.n * Rg.d + 2}`, work: [`(a) Jumlah darjah = ${Rg.n} × ${Rg.d} = ${Rg.n * Rg.d}`, `Bilangan tepi = ${Rg.n * Rg.d} ÷ 2 = ${Rg.n * Rg.d / 2}`, `(b) Satu tepi menambah 2 kepada jumlah darjah: ${Rg.n * Rg.d} + 2 = ${Rg.n * Rg.d + 2}`] })
-  ],
-
-  /* ---------- 5.1.2 Terarah & Pemberat ---------- */
-  jenisG: [
-    () => ({ q: 'Nyatakan sama ada graf di bawah terarah atau tidak terarah, dan berpemberat atau tidak berpemberat.' }),
-    () => ({ q: 'Kelaskan graf di bawah mengikut arah dan pemberat tepinya.' }),
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah rangkaian. Apakah jenis graf ini?' }),
-    ({ ans, wrong }) => { const N = vnama(); return Object.assign({ q: `${N} berkata graf di bawah ialah ${wrong.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, 'Semak sama ada tepi mempunyai anak panah (terarah) dan nilai (berpemberat).')); }
-  ],
-  situasi: [
-    ({ s }) => ({ q: `Situasi: ${s}. Adakah graf yang mewakili situasi ini terarah atau tidak terarah, dan berpemberat atau tidak berpemberat?` }),
-    ({ s }) => ({ q: `Nyatakan jenis graf yang paling sesuai untuk mewakili ${s}.` }),
-    ({ s }) => ({ q: `Sebuah rangkaian dilukis untuk mewakili ${s}. Kelaskan graf itu.` })
-  ],
-  keluarMasuk: [
-    ({ v, io }) => ({ q: `Rajah di bawah menunjukkan sebuah graf terarah. Berapakah bilangan tepi yang ${io} bucu ${v}?` }),
-    ({ v, io }) => ({ q: `Graf terarah di bawah mewakili jalan sehala. Berapakah bilangan jalan yang ${io} persimpangan ${v}?` }),
-    ({ v, io }) => ({ q: `Berdasarkan graf terarah di bawah, kira tepi yang ${io} bucu ${v}.` }),
-    ({ v, io }) => ({ q: `Graf terarah di bawah menunjukkan siapa menghantar mesej kepada siapa. Berapakah bilangan anak panah yang ${io} ${v}?` })
-  ],
-  jumPemberat: [
-    ({ path, u }) => ({ q: `Graf berpemberat di bawah menunjukkan ${u[2]} (${u[0]}). Hitung jumlah pemberat bagi laluan ${path}.` }),
-    ({ path, u }) => ({ q: `Berdasarkan graf di bawah, pemberat setiap tepi ialah ${u[1]} dalam ${u[0]}. Berapakah jumlah ${u[1]} bagi laluan ${path}?` }),
-    ({ path }) => ({ q: `Cari jumlah pemberat laluan ${path} dalam graf di bawah.` }),
-    ({ path, u, ans }) => { const N = vnama(); return { q: `${N} melalui laluan ${path} dalam rangkaian di bawah. Pemberat ialah ${u[2]} (${u[0]}). Berapakah jumlah ${u[1]} perjalanan ${N}?`, ans }; }
-  ],
-  laluanCepat: [
-    ({ s, t, u }) => ({ q: `Graf terarah di bawah menunjukkan jalan sehala dan ${u[2]} (${u[0]}). Cari laluan dari ${s} ke ${t} yang mempunyai jumlah ${u[1]} paling kecil.` }),
-    ({ s, t }) => ({ q: `Dengan mengikut arah anak panah, tentukan laluan dari ${s} ke ${t} yang jumlah pemberatnya minimum. Nyatakan jumlah pemberat itu.` }),
-    ({ s, t }) => ({ q: `Senaraikan semua laluan dari ${s} ke ${t} dalam graf terarah di bawah. Seterusnya, kenal pasti laluan dengan jumlah pemberat terkecil.` }),
-    ({ s, t, u }) => ({ q: `Sebuah van penghantaran bergerak dari ${s} ke ${t} melalui jalan sehala dalam rajah di bawah. Pemberat ialah ${u[2]} (${u[0]}). Laluan manakah paling jimat?` })
-  ],
-  tertib: [
-    () => ({ q: 'Senaraikan semua tepi graf terarah di bawah sebagai pasangan bertertib.' }),
-    () => ({ q: 'Tuliskan set tepi, E bagi graf terarah di bawah. Ingat: tertib bucu dalam setiap pasangan penting.' }),
-    () => ({ q: 'Graf terarah di bawah mewakili laluan sehala. Nyatakan set E.' })
-  ],
-  k512: [
-    ({ D }) => ({ q: `Rajah di bawah menunjukkan jalan sehala dan masa perjalanan (minit) antara beberapa lokasi. (a) Senaraikan semua laluan dari ${D.s} ke ${D.t}. (b) Laluan manakah paling cepat? Berapakah masanya?`, ans: `(a) ${D.list} (b) ${D.best}, ${D.bw} minit`, work: D.work }),
-    ({ D }) => ({ q: `Rajah di bawah menunjukkan rangkaian terarah berpemberat. Pemberat ialah kos (RM). (a) Berapakah bilangan laluan dari ${D.s} ke ${D.t}? (b) Cari laluan dengan kos minimum dan nyatakan kosnya.`, ans: `(a) ${D.n} laluan (b) ${D.best}, RM${D.bw}`, work: D.work }),
-    ({ D }) => ({ q: `Graf terarah berpemberat di bawah mewakili laluan penghantaran (km). (a) Nyatakan laluan terpendek dari ${D.s} ke ${D.t}. (b) Berapakah perbezaan jarak antara laluan terpanjang dengan laluan terpendek?`, ans: `(a) ${D.best}, ${D.bw} km (b) ${D.mx} − ${D.bw} = ${D.mx - D.bw} km`, work: D.work.concat([`Laluan terpanjang: ${D.mx} km, maka perbezaan = ${D.mx} − ${D.bw} = ${D.mx - D.bw} km`]) })
-  ],
-
-  /* ---------- 5.1.3 Subgraf & Pokok ---------- */
-  subYa: [
-    () => ({ q: 'Rajah di bawah menunjukkan graf G dan graf H. Adakah H subgraf bagi G? Beri sebab.' }),
-    () => ({ q: 'Tentukan sama ada graf H ialah subgraf bagi graf G. Terangkan.' }),
-    ({ ans }) => { const N = vnama(); return { q: `${N} berkata graf H ialah subgraf bagi graf G dalam rajah di bawah. Adakah ${N} betul?`, ans: ans.startsWith('Ya') ? `Ya, ${N} betul, ${ans.slice(4)}` : `Tidak, ${N} tidak betul, ${ans.slice(7)}` }; },
-    () => ({ q: 'Bandingkan bucu dan tepi graf H dengan graf G. Adakah H subgraf bagi G?' })
-  ],
-  pokokYa: [
-    () => ({ q: 'Adakah graf di bawah ialah pokok? Beri sebab.' }),
-    () => ({ q: 'Nyatakan sama ada graf di bawah ialah pokok atau bukan. Terangkan.' }),
-    ({ ans }) => { const N = vnama(); return { q: `${N} berkata graf di bawah ialah pokok. Adakah ${N} betul? Terangkan.`, ans: ans.startsWith('Ya') ? `Ya, ${N} betul, ${ans.slice(4)}` : `Tidak, ${N} tidak betul, ${ans.slice(7)}` }; },
-    () => ({ q: 'Semak sama ada graf di bawah terkait dan tiada litar. Seterusnya tentukan sama ada graf itu pokok.' })
-  ],
-  tepiPokok: [
-    ({ n, find }) => ({ q: find === 'e' ? `Sebuah pokok mempunyai ${n} bucu. Berapakah bilangan tepinya?` : `Sebuah pokok mempunyai ${n - 1} tepi. Berapakah bilangan bucunya?` }),
-    ({ n, find }) => ({ q: find === 'e' ? `Sebanyak ${n} buah rumah perlu disambung dengan kabel supaya semua rumah bersambung dan tiada litar (sebuah pokok). Berapakah bilangan kabel yang diperlukan?` : `Sebuah rangkaian kabel berbentuk pokok menggunakan ${n - 1} kabel. Berapakah bilangan rumah yang disambungkan?`, ans: find === 'e' ? `${n - 1} kabel` : `${n} buah rumah` }),
-    ({ n, find }) => ({ q: find === 'e' ? `Lengkapkan: Pokok dengan ${n} bucu mempunyai ${n} − 1 = ___ tepi.` : `Lengkapkan: Pokok dengan ${n - 1} tepi mempunyai ${n - 1} + 1 = ___ bucu.` }),
-    ({ n, find, ans }) => { const N = vnama(); const w = find === 'e' ? n : n - 2; return Object.assign({ q: find === 'e' ? `${N} berkata sebuah pokok dengan ${n} bucu mempunyai ${w} tepi. Adakah ${N} betul?` : `${N} berkata sebuah pokok dengan ${n - 1} tepi mempunyai ${w} bucu. Adakah ${N} betul?` }, salah(N, ans, find === 'e' ? `${N} menyamakan bilangan tepi dengan bilangan bucu.` : `${N} menolak 1 daripada bilangan tepi, sedangkan sepatutnya menambah 1.`)); }
-  ],
-  buangTepi: [
-    ({ n, m }) => ({ q: `Graf terkait di bawah mempunyai ${n} bucu dan ${m} tepi. Berapakah bilangan tepi yang perlu dibuang supaya graf itu menjadi pokok yang merangkumi semua bucu?` }),
-    () => ({ q: 'Berapakah bilangan minimum tepi yang perlu dibuang daripada graf di bawah untuk mendapatkan sebuah pokok yang masih menyambungkan semua bucu?' }),
-    () => ({ q: 'Sebuah syarikat ingin mengurangkan kabel dalam rangkaian di bawah tetapi semua bucu mesti kekal bersambung tanpa litar. Berapakah bilangan kabel yang boleh dibuang?' }),
-    ({ n, m }) => ({ q: `Lengkapkan: Graf di bawah ada ${n} bucu dan ${m} tepi. Pokok perlu ${n} − 1 = ${n - 1} tepi, maka bilangan tepi dibuang = ___` })
-  ],
-  buangBucu: [
-    ({ v }) => ({ q: `Bucu ${v} dan semua tepi yang bersambung dengannya dibuang daripada graf di bawah. Berapakah bilangan tepi dalam subgraf yang tinggal?` }),
-    ({ v }) => ({ q: `Satu subgraf dibina dengan membuang bucu ${v} daripada graf di bawah. Berapakah bilangan bucu dan bilangan tepi subgraf itu?`, ans: null }),
-    ({ v }) => ({ q: `Stesen ${v} dalam rangkaian di bawah ditutup, jadi semua laluan ke stesen itu juga ditutup. Berapakah bilangan laluan yang masih ada?` })
-  ],
-  k513: [
-    ({ A }) => ({ q: `Rajah di bawah menunjukkan graf G dengan ${A.n} bucu dan ${A.m} tepi. (a) Berapakah bilangan tepi bagi pokok yang merangkumi semua bucu G? (b) Berapakah bilangan tepi yang perlu dibuang? (c) Lukis satu pokok bagi G.`, ans: `(a) ${A.n - 1} (b) ${A.m - A.n + 1} (c) Contoh: ${A.tree} (rajah jawapan)`, work: [`(a) Tepi pokok = ${A.n} − 1 = ${A.n - 1}`, `(b) Tepi dibuang = ${A.m} − ${A.n - 1} = ${A.m - A.n + 1}`, `(c) Pilih ${A.n - 1} tepi yang menyambungkan semua bucu tanpa litar, contohnya ${A.tree}. Jawapan lain yang memenuhi syarat juga diterima.`] }),
-    ({ Bp }) => ({ q: `Sebuah pokok mempunyai ${Bp.n} bucu. Darjah ${Bp.n - 1} daripada bucunya ialah ${tg5Dan(Bp.ds.slice(0, -1))}. (a) Berapakah bilangan tepi pokok itu? (b) Cari darjah bucu yang terakhir.`, ans: `(a) ${Bp.n - 1} (b) ${Bp.ds[Bp.ds.length - 1]}`, work: [`(a) Tepi = ${Bp.n} − 1 = ${Bp.n - 1}`, `(b) Jumlah darjah = 2 × ${Bp.n - 1} = ${2 * (Bp.n - 1)}`, `Darjah bucu terakhir = ${2 * (Bp.n - 1)} − (${Bp.ds.slice(0, -1).join(' + ')}) = ${2 * (Bp.n - 1)} − ${tg5Sum(Bp.ds.slice(0, -1))} = ${Bp.ds[Bp.ds.length - 1]}`] }),
-    ({ Cd }) => ({ q: `Rajah di bawah menunjukkan sebuah pokok. (a) Senaraikan bucu yang boleh dibuang supaya graf yang tinggal masih pokok. (b) Jika bucu ${Cd.x} dibuang, adakah graf yang tinggal masih pokok? Terangkan.`, ans: `(a) ${Cd.leaves} (b) Tidak, kerana graf yang tinggal tidak terkait`, work: [`(a) Hanya bucu berdarjah 1 boleh dibuang tanpa memutuskan pokok: ${Cd.leaves}.`, `(b) d(${Cd.x}) = ${Cd.dx}. Apabila ${Cd.x} dibuang, ${Cd.dx} tepi turut dibuang dan pokok terpisah kepada ${Cd.dx} bahagian.`, 'Graf yang tidak terkait bukan pokok.'] })
-  ],
-
-  /* ---------- 5.1.4 Rangkaian & Masalah ---------- */
-  sosial: [
-    ({ v }) => ({ q: `Rajah di bawah menunjukkan rangkaian kawan dalam satu kumpulan murid. Berapakah bilangan kawan ${v}?` }),
-    ({ v }) => ({ q: `Dalam rangkaian sosial di bawah, setiap tepi bermaksud dua murid berkawan. Nyatakan darjah bucu ${v} dan terangkan maksudnya.` }),
-    ({ top }) => ({ q: 'Rangkaian di bawah menunjukkan hubungan kawan. Siapakah murid yang mempunyai paling ramai kawan?', ans: top }),
-    ({ v, non }) => ({ q: `Berdasarkan rangkaian kawan di bawah, siapakah yang <b>tidak</b> berkawan dengan ${v}?`, ans: non })
-  ],
-  jadual: [
-    ({ list }) => ({ q: `Laluan bas terus yang disediakan ialah: ${list}. Wakilkan maklumat ini sebagai graf. Berapakah bilangan bucu dan bilangan tepi?` }),
-    ({ list, top }) => ({ q: `Sebuah syarikat bas menyediakan laluan terus berikut: ${list}. Bandar manakah mempunyai paling banyak laluan terus? Gunakan konsep darjah.`, ans: top }),
-    ({ list, v }) => ({ q: `Laluan penerbangan dua hala: ${list}. Jika maklumat ini diwakili sebagai graf, apakah darjah bucu ${v}?` })
-  ],
-  terpendek: [
-    ({ s, t, u }) => ({ q: `Graf di bawah menunjukkan ${u[2]} (${u[0]}) antara beberapa tempat. Cari laluan dari ${s} ke ${t} dengan jumlah ${u[1]} paling kecil.` }),
-    ({ s, t }) => ({ q: `Tentukan laluan terpendek dari ${s} ke ${t} dalam graf berpemberat di bawah dan nyatakan jumlah pemberatnya.` }),
-    ({ s, t, u }) => { const N = vnama(); return { q: `${N} ingin bergerak dari ${s} ke ${t}. Pemberat dalam rangkaian di bawah ialah ${u[2]} (${u[0]}). Laluan manakah patut dipilih oleh ${N} untuk meminimumkan ${u[1]}?` }; },
-    ({ s, t, few, fw }) => { const N = vnama(); return { q: `${N} memilih laluan ${few} dari ${s} ke ${t} kerana laluan itu melalui paling sedikit tepi. Jumlah pemberatnya ialah ${fw}. Adakah laluan itu paling pendek? Jika tidak, nyatakan laluan terpendek.` }; }
-  ],
-  kosOpt: [
-    ({ T }) => ({ q: `Rajah di bawah menunjukkan masa (minit) dan bayaran tol (RM) bagi jalan dari rumah (R) ke pejabat (L). Encik Hadi mesti tiba dalam masa ${T} minit dengan bayaran tol paling rendah. Laluan manakah patut dipilih?` }),
-    ({ T }) => ({ q: `Puan Siti memandu dari R ke L dalam rangkaian di bawah. Dia mempunyai paling lama ${T} minit. Cari laluan dengan kos tol minimum yang memenuhi syarat masa itu.` }),
-    ({ T }) => ({ q: `Berdasarkan rangkaian di bawah, senaraikan semua laluan dari R ke L yang mengambil masa tidak lebih daripada ${T} minit. Seterusnya, pilih laluan paling murah.` })
-  ],
-  pengikut: [
-    () => ({ q: 'Graf terarah di bawah menunjukkan siapa mengikut siapa di media sosial (anak panah dari pengikut kepada orang yang diikut). Siapakah mempunyai paling ramai pengikut?' }),
-    () => ({ q: 'Dalam rangkaian di bawah, X → Y bermaksud X mengikut Y. Siapakah yang paling ramai diikuti?' }),
-    () => ({ q: 'Rajah di bawah menunjukkan rangkaian mengikut di media sosial. Kenal pasti individu yang menerima paling banyak anak panah dan nyatakan bilangannya.' })
-  ],
-  k514: [
-    ({ R }) => ({ q: `Rajah di bawah menunjukkan jarak (km) jalan antara beberapa tempat. (a) Cari laluan terpendek dari ${R.s} ke ${R.t} dan jaraknya. (b) Jalan ${R.cl} ditutup untuk kerja pembaikan. Cari laluan terpendek yang baharu dan pertambahan jarak.`, ans: `(a) ${R.b1}, ${R.w1} km (b) ${R.b2}, ${R.w2} km; bertambah ${R.w2 - R.w1} km`, work: R.work }),
-    ({ R }) => ({ q: `Sebuah ambulans bergerak dari ${R.s} ke ${R.t} dalam rangkaian di bawah (masa dalam minit). (a) Nyatakan laluan paling cepat. (b) Jika jalan ${R.cl} sesak dan tidak boleh digunakan, berapakah masa tambahan yang diperlukan?`, ans: `(a) ${R.b1}, ${R.w1} minit (b) ${R.w2 - R.w1} minit (laluan baharu ${R.b2}, ${R.w2} minit)`, work: R.work }),
-    ({ R }) => ({ q: `Rangkaian di bawah menunjukkan kos (RM) penghantaran antara gudang. (a) Cari kos minimum dari ${R.s} ke ${R.t}. (b) Laluan ${R.cl} tidak lagi digunakan. Berapakah kos minimum yang baharu?`, ans: `(a) RM${R.w1} melalui ${R.b1} (b) RM${R.w2} melalui ${R.b2}`, work: R.work })
-  ]
-};
-
-/* =================== pembina soalan (r = tg5RG atau tg5RW) =================== */
-const TG5 = {};
-/* ---------- 5.1.1 ---------- */
-TG5.darjah = (r, k) => {
-  const n = r.i(4, 6), g = tg5Make(r, n, r.i(n, Math.min(n + 2, n * (n - 1) / 2)));
-  const loop = k == null ? r.f() < .5 : k % 2 === 0, v = r.i(0, n - 1);
-  if (loop) tg5AddLoop(g, v);
-  if (r.f() < .4) tg5AddMulti(r, g);
-  const d = tg5Deg(g)[v], V = g.nm[v], es = g.E.filter(e => e.a === v || e.b === v);
-  const nLoop = es.filter(e => e.a === e.b).length;
-  const wrong = nLoop ? d - 1 : d + 1, why = nLoop ? `Gelung pada ${V} mesti dikira 2, bukan 1.` : `Kira semula tepi yang bersambung dengan ${V}.`;
-  const work = [`Tepi pada ${V}: ${es.map(e => tg5Ed(g, e)).join(', ')}`].concat(nLoop ? [`Gelung (${V}, ${V}) dikira 2.`, `d(${V}) = ${es.length - nLoop} + ${2 * nLoop} = ${d}`] : [`d(${V}) = ${d}`]);
-  return GEN_LQ('darjah', { v: V, ans: String(d), wrong, why, work }, { fig: tg5Svg(g, {}, 'Graf') });
-};
-TG5.bilVE = r => {
-  const n = r.i(4, 6), g = tg5Make(r, n, r.i(n - 1, n + 2));
-  if (r.f() < .6) tg5AddLoop(g, r.i(0, n - 1));
-  if (r.f() < .5) tg5AddMulti(r, g);
-  const loops = g.E.filter(e => e.a === e.b).length;
-  return GEN_LQ('bilVE', { ans: `${n} bucu, ${g.E.length} tepi`, work: [`Bucu: ${g.nm.join(', ')} → ${n} bucu`, `Tepi: ${tg5Eset(g)} → ${g.E.length} tepi` + (loops ? ` (termasuk ${loops} gelung)` : '')] }, { fig: tg5Svg(g, {}, 'Graf') });
-};
-TG5.jumDarjah = r => {
-  const n = r.i(4, 6), g = tg5Make(r, n, r.i(n - 1, n + 2), { conn: r.f() < .8 });
-  if (r.f() < .4) tg5AddLoop(g, r.i(0, n - 1));
-  const d = tg5Deg(g), m = g.E.length;
-  return GEN_LQ('jumDarjah', { V: tg5Vset(g), E: tg5Eset(g), m, ans: String(2 * m), work: [`Bilangan tepi = ${m}`, `Jumlah darjah = 2 × ${m} = ${2 * m}`, `Semakan: ${g.nm.map((v, i) => `d(${v}) = ${d[i]}`).join(', ')}; jumlah = ${tg5Sum(d)}`] }, { figAns: tg5Svg(g, {}, 'Graf') });
-};
-TG5.mudah = (r, k) => {
-  const n = r.i(3, 5), g = tg5Make(r, n, r.i(n - 1, Math.min(n + 1, n * (n - 1) / 2)));
-  const kind = k == null ? r.p(['ya', 'gelung', 'multi']) : ['ya', 'gelung', 'multi'][k % 3];
-  let ans;
-  if (kind === 'gelung') { const v = r.i(0, n - 1); tg5AddLoop(g, v); ans = `Tidak, kerana ada gelung pada bucu ${g.nm[v]}`; }
-  else if (kind === 'multi') { tg5AddMulti(r, g); const c = {}; let e2; g.E.forEach(e => { const kk = tg5Key(e.a, e.b); if (c[kk]) e2 = e; c[kk] = 1; }); ans = `Tidak, kerana ada berbilang tepi antara ${g.nm[e2.a]} dan ${g.nm[e2.b]}`; }
-  else ans = 'Ya, kerana graf tidak terarah, tiada gelung dan tiada berbilang tepi';
-  return GEN_LQ('mudah', { ans, work: ['Graf mudah: tidak terarah, tiada gelung dan tiada berbilang tepi.', ans + '.'] }, { fig: tg5Svg(g, {}, 'Graf') });
-};
-TG5.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-TG5.tepiDarjah = r => {
-  const n = r.i(4, 7), g = tg5Make(r, Math.min(n, 6), r.i(n, n + 3));
-  if (r.f() < .4) tg5AddLoop(g, r.i(0, g.nm.length - 1));
-  const ds = tg5Deg(g), S = tg5Sum(ds);
-  return GEN_LQ('tepiDarjah', { n: ds.length, ds, ans: String(S / 2), work: [`Jumlah darjah = ${ds.join(' + ')} = ${S}`, 'Jumlah darjah = 2 × bilangan tepi', `Bilangan tepi = ${S} ÷ 2 = ${S / 2}`] });
-};
-TG5.darjahHilang = r => {
-  let g, ds; do { const n = r.i(4, 6); g = tg5Make(r, n, r.i(n, n + 3)); if (r.f() < .3) tg5AddLoop(g, r.i(0, n - 1)); ds = tg5Deg(g); } while (ds[ds.length - 1] < 1);
-  const m = g.E.length, rest = tg5Sum(ds.slice(0, -1)), x = ds[ds.length - 1];
-  return GEN_LQ('darjahHilang', { m, nm: g.nm, ds, ans: String(x), work: [`Jumlah darjah = 2 × ${m} = ${2 * m}`, `Jumlah darjah yang diberi = ${ds.slice(0, -1).join(' + ')} = ${rest}`, `Darjah ${g.nm[g.nm.length - 1]} = ${2 * m} − ${rest} = ${x}`] });
-};
-TG5.senaraiVE = r => {
-  const n = r.i(4, 5), g = tg5Make(r, n, r.i(n - 1, n + 1));
-  if (r.f() < .5) tg5AddLoop(g, r.i(0, n - 1));
-  return GEN_LQ('senaraiVE', { ans: `V = ${tg5Vset(g)}, E = ${tg5Eset(g)}`, work: ['Senaraikan semua bucu dalam V.', 'Tulis setiap tepi sebagai pasangan bucu di hujungnya. Gelung pada X ditulis (X, X).'] }, { fig: tg5Svg(g, {}, 'Graf') });
-};
-TG5.k511 = r => {
-  const L = { n: r.i(5, 9) };
-  let O; do { const n = r.i(4, 6); O = { ds: Array.from({ length: n }, () => r.i(1, 5)) }; } while (tg5Sum(O.ds) % 2 === 0);
-  // graf dengan gelung & berbilang tepi
-  const n = r.i(4, 5), g = tg5Make(r, n, n, {}); const lv = r.i(0, n - 1); tg5AddLoop(g, lv); tg5AddMulti(r, g);
-  const cnt = {}; let mul; g.E.forEach(e => { const kk = tg5Key(e.a, e.b); if (cnt[kk] && e.a !== e.b) mul = e; cnt[kk] = 1; });
-  const dsM = tg5Deg(g);
-  const Mx = { V: tg5Vset(g), E: tg5Eset(g), ds: dsM, sum: tg5Sum(dsM), m: g.E.length, dtxt: g.nm.map((v, i) => `d(${v}) = ${dsM[i]}`).join(', '), loop: `(${g.nm[lv]}, ${g.nm[lv]})`, multi: tg5Ed(g, mul) };
-  let Rg; do { Rg = { n: r.i(4, 8), d: r.i(2, 4) }; } while ((Rg.n * Rg.d) % 2 || Rg.d > Rg.n - 1);
-  return vq('k511', { L, O, Mx, Rg });
-};
-
-/* ---------- 5.1.2 ---------- */
-TG5.jenisG = (r, k) => {
-  const kind = k == null ? r.i(0, 3) : k % 4, dir = kind % 2 === 1, wt = kind >= 2;
-  const n = r.i(4, 5), g = tg5Make(r, n, r.i(n, n + 1));
-  if (dir) { g.dir = true; g.E.forEach(e => { if (r.f() < .5) [e.a, e.b] = [e.b, e.a]; }); }
-  if (wt) g.E.forEach(e => { e.w = r.i(2, 15); });
-  const ans = tg5JenisTxt(dir, wt), wrong = tg5JenisTxt(!dir, r.f() < .5 ? wt : !wt);
-  return GEN_LQ('jenisG', { ans, wrong, work: [dir ? 'Tepi mempunyai anak panah, maka graf terarah.' : 'Tepi tiada anak panah, maka graf tidak terarah.', wt ? 'Setiap tepi ada nilai, maka graf berpemberat.' : 'Tepi tiada nilai, maka graf tidak berpemberat.'] }, { fig: tg5Svg(g, {}, 'Graf') });
-};
-TG5.situasi = (r, k) => {
-  const [s, dir, wt, why] = k == null ? r.p(TG5SIT) : TG5SIT[k % TG5SIT.length];
-  return GEN_LQ('situasi', { s, ans: tg5JenisTxt(dir, wt), work: [why] });
-};
-TG5.keluarMasuk = (r, k) => {
-  let g, v, c; const out = k == null ? r.f() < .5 : k % 2 === 0;
-  do {
-    const n = r.i(4, 5); g = tg5Make(r, n, r.i(n + 1, n + 3)); g.dir = true; g.E.forEach(e => { if (r.f() < .5) [e.a, e.b] = [e.b, e.a]; });
-    v = r.i(0, n - 1); c = out ? tg5Out(g, v) : tg5In(g, v);
-  } while (c < 1 || tg5Out(g, v) === tg5In(g, v) && r.f() < .7);
-  const V = g.nm[v], es = g.E.filter(e => (out ? e.a : e.b) === v).map(e => tg5Ed(g, e));
-  return GEN_LQ('keluarMasuk', { v: V, io: out ? 'keluar dari' : 'masuk ke', ans: String(c), work: [`Tepi yang ${out ? 'keluar dari' : 'masuk ke'} ${V}: ${es.join(', ')}`, `Bilangan = ${c}`] }, { fig: tg5Svg(g, {}, 'Graf terarah') });
-};
-TG5.jumPemberat = r => {
-  const D = tg5Wnet(r, { five: r.f() < .5 }), u = r.p(TG5UNIT), p = r.p(D.P.filter(x => x.e.length >= 2)), g = D.g;
-  return GEN_LQ('jumPemberat', { path: tg5PStr(g, p), u, ans: tg5U(u, p.w), work: [`Pemberat: ${p.e.map(i => `${tg5Ed(g, g.E[i])} = ${g.E[i].w}`).join(', ')}`, `Jumlah = ${tg5PSum(g, p)}`] }, { fig: tg5Svg(g, {}, 'Graf berpemberat') });
-};
-TG5.laluanCepat = r => {
-  const D = tg5Wnet(r, { dir: true, five: r.f() < .4 }), g = D.g, u = r.p(TG5UNIT);
-  const work = D.P.map(p => `${tg5PStr(g, p)}: ${tg5PSum(g, p)}`).concat([`Paling kecil: ${tg5PStr(g, D.best)} (${tg5U(u, D.best.w)})`]);
-  return GEN_LQ('laluanCepat', { s: g.nm[D.s], t: g.nm[D.t], u, ans: `${tg5PStr(g, D.best)}, ${tg5U(u, D.best.w)}`, work }, { fig: tg5Svg(g, {}, 'Graf terarah berpemberat'), figAns: tg5Svg(g, { hl: new Set(D.best.e) }, 'Laluan terbaik diserlahkan') });
-};
-TG5.tertib = r => {
-  const n = r.i(3, 5), g = tg5Make(r, n, r.i(n, Math.min(n + 2, n * (n - 1) / 2))); g.dir = true;
-  g.E.forEach(e => { if (r.f() < .5) [e.a, e.b] = [e.b, e.a]; });
-  if (r.f() < .5) { const e = r.p(g.E); g.E.push({ a: e.b, b: e.a }); }
-  tg5Sort(g);
-  return GEN_LQ('tertib', { ans: `E = ${tg5Eset(g)}`, work: ['Setiap tepi ditulis sebagai (bucu permulaan, bucu akhir) mengikut arah anak panah.', `E = ${tg5Eset(g)}`] }, { fig: tg5Svg(g, {}, 'Graf terarah') });
-};
-TG5.k512 = r => {
-  const Dn = tg5Wnet(r, { dir: true, tricky: true }), g = Dn.g;
-  const D = { s: g.nm[Dn.s], t: g.nm[Dn.t], n: Dn.P.length, list: Dn.P.map(p => tg5PStr(g, p)).join('; '), best: tg5PStr(g, Dn.best), bw: Dn.best.w, mx: Math.max(...Dn.P.map(p => p.w)) };
-  D.work = Dn.P.map(p => `${tg5PStr(g, p)}: ${tg5PSum(g, p)}`).concat([`Laluan minimum: ${D.best} = ${D.bw}`]);
-  const v = vq('k512', { D });
-  return { q: v.q, ans: v.ans, work: v.work, fig: tg5Svg(g, {}, 'Graf terarah berpemberat'), figAns: tg5Svg(g, { hl: new Set(Dn.best.e) }, 'Laluan minimum diserlahkan') };
-};
-
-/* ---------- 5.1.3 ---------- */
-TG5.subYa = (r, k) => {
-  const n = r.i(4, 5), g = tg5Make(r, n, r.i(n + 1, Math.min(n + 2, n * (n - 1) / 2)));
-  const yes = k == null ? r.f() < .5 : k % 2 === 0;
-  let keep, HE, ans, extra;
-  for (let t = 0; t < 100; t++) {
-    keep = tg5Shuf(r, [...Array(n).keys()]).slice(0, r.i(3, n)).sort();
-    const ind = g.E.filter(e => keep.includes(e.a) && keep.includes(e.b));
-    if (ind.length < 2) continue;
-    HE = tg5Shuf(r, ind).slice(0, r.i(Math.max(1, ind.length - 2), ind.length)).map(e => ({ a: e.a, b: e.b }));
-    if (yes) break;
-    const have = new Set(g.E.map(e => tg5Key(e.a, e.b))), cand = [];
-    keep.forEach((a, i) => keep.slice(i + 1).forEach(b => { if (!have.has(tg5Key(a, b))) cand.push([a, b]); }));
-    if (!cand.length) continue;
-    const [a, b] = r.p(cand); extra = { a, b }; HE.push(extra); break;
+/* =================== 5.1.2 Graf terarah dan graf berpemberat =================== */
+const tgJenis = (d, w) => `Graf ${d ? 'terarah' : 'tak terarah'} dan ${w ? 'berpemberat' : 'tak berpemberat'}`;
+TG.jen = (r, i) => { const k = i == null ? r.i(0, 3) : (i + 1) % 4, n = r.i(4, 5), g = tgMk(r, n, n), d = k & 1, w = k & 2; if (d) tgArah(r, g); if (w) g.E.forEach(e => { e.w = r.i(3, 25); }); return tgQ('jenis', 'Nyatakan sama ada graf dalam gambar rajah ialah graf terarah atau graf tak terarah, dan graf berpemberat atau graf tak berpemberat.', tgJenis(d, w), [d ? 'Setiap tepi ditanda dengan arah.' : 'Tepi tidak ditanda dengan arah.', w ? 'Setiap tepi mempunyai pemberat.' : 'Tepi tidak mempunyai pemberat.'], tgSvg(g)); };
+const TGSIT = [
+  ['Jalan sehala di pusat bandar beserta masa perjalanan bagi setiap jalan', 1, 1, 'Jalan sehala mempunyai arah dan masa perjalanan ialah pemberat.'], ['Jalan dua hala antara beberapa buah pekan beserta jaraknya', 0, 1, 'Jalan dua hala tidak memerlukan arah dan jarak ialah pemberat.'],
+  ['Hubungan kawan antara pengguna sebuah aplikasi media sosial', 0, 0, 'Hubungan kawan berlaku antara kedua-dua pihak dan tiada nilai pada tepinya.'], ['Carta alir penghantaran surat dari pejabat pos hingga ke rumah penerima', 1, 0, 'Penghantaran surat mempunyai arah dan tiada nilai pada tepinya.'],
+  ['Penerbangan sehala antara beberapa buah bandar beserta harga tiketnya', 1, 1, 'Penerbangan sehala mempunyai arah dan harga tiket ialah pemberat.'], ['Kabel elektrik antara rumah beserta panjang kabelnya', 0, 1, 'Kabel hanya menyambungkan dua rumah dan panjang kabel ialah pemberat.'],
+  ['Rantaian makanan di sebuah hutan', 1, 0, 'Tenaga mengalir dari satu organisma kepada organisma lain dan tiada nilai pada tepinya.']
+];
+TG.sit = (r, i) => { const [s, d, w, y] = tgPi(r, i, TGSIT); return tgQ('jenis', `Nyatakan jenis graf yang paling sesuai untuk mewakili maklumat yang berikut.<br>${s}`, tgJenis(d, w), [y]); };
+const tgTer = (r, n, m) => tgArah(r, tgMk(r, n, m));
+TG.et = r => { const n = r.i(4, 5), g = tgTer(r, n, r.i(n, n + 1)); return tgQ('graf', `Gambar rajah menunjukkan sebuah graf terarah. Senaraikan semua unsur bagi set tepi, ${TGE}.`, `${TGE} = ${tgEs(g)}`, ['Tulis bucu awal dahulu, kemudian bucu akhir mengikut arah anak panah.', `Bilangan tepi = ${g.E.length}`], tgSvg(g)); };
+TG.io = r => { let g, v; do { const n = r.i(4, 5); g = tgTer(r, n, n + 1); v = r.i(0, n - 1); } while (tgDeg(g)[v] < 3); const x = g.nm[v], a = tgIn(g, v), b = tgOut(g, v), T = (f, k) => { const e = g.E.filter(e => e[f] === v).map(e => tgEd(g, e)); return `Tepi yang ${k} bucu ${x}: ${e.length ? e.join(', ') : 'tiada'}`; }; return tgQ('darjah', `Gambar rajah menunjukkan sebuah graf terarah. Nyatakan ${tgDi(x)} dan ${tgDo(x)}.`, `${tgDi(x)} = ${a}, ${tgDo(x)} = ${b}`, [T('b', 'masuk ke'), T('a', 'keluar dari')], tgSvg(g)); };
+TG.awal = r => { const n = r.i(4, 5), g = tgTer(r, n, n), e = r.p(g.E), k = g.nm[e.a] < g.nm[e.b] ? `${g.nm[e.a]}${g.nm[e.b]}` : `${g.nm[e.b]}${g.nm[e.a]}`, nom = /\d/.test(k); return tgQ('graf', `Berdasarkan graf terarah dalam gambar rajah, nyatakan bucu awal dan bucu akhir bagi tepi yang mengaitkan bucu ${k[0]} dengan bucu ${k[1]}.`, `Bucu awal ialah ${g.nm[e.a]} dan bucu akhir ialah ${g.nm[e.b]}.`, [`Anak panah pada tepi itu bermula dari bucu ${g.nm[e.a]} dan menuju ke bucu ${g.nm[e.b]}.`], tgSvg(g)); };
+const TGBZ = [
+  ['Nyatakan dua perbezaan antara graf terarah dengan graf tak terarah.', 'Tepi graf terarah ditanda dengan arah, manakala tepi graf tak terarah tidak ditanda dengan arah.<br>Pasangan bucu graf terarah ditulis mengikut arah tepi, manakala kedudukan pasangan bucu graf tak terarah adalah bebas.', 'Bandingkan rupa tepi dan cara menulis pasangan bucu.'],
+  ['Apakah maksud pemberat pada graf berpemberat? Berikan dua contoh pemberat.', 'Pemberat ialah nilai atau maklumat yang diberikan pada tepi sebuah graf.<br>Contoh: jarak antara dua bandar dan masa perjalanan.', 'Kos dan nilai arus dalam litar elektrik juga boleh menjadi pemberat.'],
+  ['Dalam sebuah graf terarah, adakah (P, Q) dan (Q, P) mewakili tepi yang sama? Berikan sebab untuk jawapan anda.', 'Tidak. (P, Q) ialah tepi dari P ke Q, manakala (Q, P) ialah tepi dari Q ke P.', 'Bucu pertama ialah bucu awal dan bucu kedua ialah bucu akhir.'],
+  ['Apakah perbezaan antara graf berpemberat dengan graf tak berpemberat?', 'Setiap tepi graf berpemberat diberi nilai, manakala tepi graf tak berpemberat tidak diberi sebarang nilai.', 'Contoh graf tak berpemberat ialah carta organisasi.']
+];
+TG.beza = (r, i) => { const [q, a, w] = tgPi(r, i, TGBZ); return tgQ('sebab', q, a, [w]); };
+// rangkaian berpemberat: bucu mula di kiri, bucu tamat di kanan
+const TGT = { 6: { pos: [[40, 140], [165, 40], [165, 240], [325, 40], [325, 240], [450, 140]], E: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [3, 5], [4, 5]], x: [[1, 4], [2, 3]] }, 5: { pos: [[40, 140], [175, 40], [175, 240], [340, 60], [400, 210]], E: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4]], x: [[1, 4], [2, 3]] } };
+function tgNet(r, n, W, o = {}) {
+  const T = TGT[n], nm = (o.nm || r.p([TGNAMA[0], TGNAMA[1], TGNAMA[3]])).slice(0, n);
+  for (let t = 0; t < 900; t++) {
+    const E = T.E.concat(o.x === false ? [] : [r.p(T.x)]).map(([a, b]) => { const k = T.pos[a][0] === T.pos[b][0] && r.i(0, 1); return { a: k ? b : a, b: k ? a : b, w: r.p(W) }; }), g = { nm, pos: T.pos, E, dir: !!o.dir }, P = tgLal(g, 0, n - 1);
+    if (P.length < 3 || P[0].w === P[1].w || o.ok && !o.ok(g, P) || o.tipu && P[0].e.length === Math.min(...P.map(p => p.e.length))) continue; return { g, P, s: 0, t: n - 1 };
   }
-  if (!yes && !extra) return TG5.subYa(r, 0);
-  const H = tg5Sort({ nm: keep.map(i => g.nm[i]), pos: keep.map(i => g.pos[i].slice()), E: HE.map(e => ({ a: keep.indexOf(e.a), b: keep.indexOf(e.b) })), dir: false });
-  ans = yes ? 'Ya, kerana semua bucu dan semua tepi H ialah bucu dan tepi G' : `Tidak, kerana tepi (${g.nm[Math.min(extra.a, extra.b)]}, ${g.nm[Math.max(extra.a, extra.b)]}) tiada dalam G`;
-  return GEN_LQ('subYa', { ans, work: [`Bucu H: ${tg5Vset(H)} ⊆ ${tg5Vset(g)}`, `Tepi H: ${tg5Eset(H)}`, ans + '.'] }, { fig: tg5Svg2(g, H, 'G', 'H', 'Graf G dan graf H') });
-};
-TG5.pokokYa = (r, k) => {
-  const kind = k == null ? r.p(['ya', 'litar', 'pisah', 'ya']) : ['ya', 'litar', 'pisah', 'ya2'][k % 4];
-  const n = r.i(4, 6); let g, ans;
-  if (kind === 'ya' || kind === 'ya2') { g = tg5Make(r, n, n - 1); ans = `Ya, kerana graf terkait, tiada litar dan bilangan tepi = ${n} − 1 = ${n - 1}`; }
-  else if (kind === 'litar') { g = tg5Make(r, n, n + r.i(0, 1)); ans = `Tidak, kerana graf mempunyai litar (${g.E.length} tepi, sedangkan pokok dengan ${n} bucu hanya ada ${n - 1} tepi)`; }
-  else {
-    // tepi = n − 1 tetapi tidak terkait (ada litar segi tiga)
-    do { g = tg5Make(r, n, n - 1, { conn: false }); } while (tg5Conn(g));
-    ans = `Tidak, kerana graf tidak terkait walaupun bilangan tepi = ${n - 1}`;
-  }
-  return GEN_LQ('pokokYa', { ans, work: ['Pokok: graf terkait, tiada litar, dan bilangan tepi = bilangan bucu − 1.', `Graf ini: ${n} bucu, ${g.E.length} tepi, ${tg5Conn(g) ? 'terkait' : 'tidak terkait'}.`, ans + '.'] }, { fig: tg5Svg(g, {}, 'Graf') });
-};
-TG5.tepiPokok = (r, k) => {
-  const n = r.i(5, 25), find = k == null ? (r.f() < .6 ? 'e' : 'v') : (k % 3 === 2 ? 'v' : 'e');
-  return GEN_LQ('tepiPokok', { n, find, ans: find === 'e' ? `${n - 1} tepi` : `${n} bucu`, work: ['Bagi pokok: bilangan tepi = bilangan bucu − 1.', find === 'e' ? `Bilangan tepi = ${n} − 1 = ${n - 1}` : `Bilangan bucu = ${n - 1} + 1 = ${n}`] });
-};
-TG5.buangTepi = r => {
-  const n = r.i(4, 6), m = r.i(n + 1, Math.min(n + 4, n * (n - 1) / 2)), g = tg5Make(r, n, m);
-  // pokok rentang (BFS) untuk rajah jawapan
-  const seen = new Set([0]), q = [0], T = new Set();
-  while (q.length) { const u = q.shift(); g.E.forEach((e, i) => { const o = e.a === u ? e.b : e.b === u ? e.a : -1; if (o >= 0 && !seen.has(o)) { seen.add(o); q.push(o); T.add(i); } }); }
-  const dim = new Set(g.E.map((e, i) => i).filter(i => !T.has(i)));
-  return GEN_LQ('buangTepi', { n, m, ans: String(m - n + 1), work: [`Pokok dengan ${n} bucu mempunyai ${n} − 1 = ${n - 1} tepi.`, `Tepi dibuang = ${m} − ${n - 1} = ${m - n + 1}`] }, { fig: tg5Svg(g, { col: 'gr' }, 'Graf terkait'), figAns: tg5Svg(g, { col: 'gr', hl: T, dim }, 'Satu pokok yang mungkin') });
-};
-TG5.buangBucu = r => {
-  const n = r.i(4, 6), g = tg5Make(r, n, r.i(n, n + 3)), v = r.i(0, n - 1), d = tg5Deg(g)[v], m = g.E.length, V = g.nm[v];
-  const d0 = { v: V, ans: `${m - d} tepi`, work: [`d(${V}) = ${d}, jadi ${d} tepi turut dibuang.`, `Tepi yang tinggal = ${m} − ${d} = ${m - d}`] };
-  const out = GEN_LQ('buangBucu', d0, { fig: tg5Svg(g, { col: 'gr' }, 'Graf'), figAns: tg5Svg(g, { col: 'gr', dim: new Set(g.E.map((e, i) => i).filter(i => g.E[i].a === v || g.E[i].b === v)), vcol: { [v]: 'rd' } }, 'Tepi yang dibuang') });
-  if (out.q.includes('bilangan bucu dan')) out.ans = `${n - 1} bucu, ${m - d} tepi`;
-  if (out.q.includes('Stesen')) out.ans = `${m - d} laluan`;
-  return out;
-};
-TG5.k513 = r => {
-  // (a) lukis pokok
-  const n = r.i(5, 6), m = r.i(n + 2, n + 3), g = tg5Make(r, n, m);
-  const seen = new Set([0]), q = [0], T = []; while (q.length) { const u = q.shift(); g.E.forEach((e, i) => { const o = e.a === u ? e.b : e.b === u ? e.a : -1; if (o >= 0 && !seen.has(o)) { seen.add(o); q.push(o); T.push(i); } }); }
-  const A = { n, m, tree: T.map(i => tg5Ed(g, g.E[i])).join(', ') };
-  // (b) darjah dalam pokok
-  let Bp; do { const nn = r.i(5, 8), ds = Array.from({ length: nn - 1 }, () => r.i(1, 3)), last = 2 * (nn - 1) - tg5Sum(ds); Bp = { n: nn, ds: ds.concat([last]) }; } while (Bp.ds[Bp.ds.length - 1] < 1 || Bp.ds[Bp.ds.length - 1] > 4);
-  // (c) pokok, buang bucu dalaman
-  let tg, dg; do { const nt = r.i(5, 6); tg = tg5Make(r, nt, nt - 1); dg = tg5Deg(tg); } while (Math.max(...dg) < 2);
-  const xi = dg.findIndex(x => x === Math.max(...dg));
-  const Cd = { leaves: tg5Dan(tg.nm.filter((v, i) => dg[i] === 1)), x: tg.nm[xi], dx: dg[xi] };
-  const v = vq('k513', { A, Bp, Cd });
-  if (v.q.includes('Lukis satu pokok')) return { q: v.q, ans: v.ans, work: v.work, kind: 'lukis', fig: tg5Svg(g, { col: 'gr' }, 'Graf G'), figAns: tg5Svg(g, { col: 'gr', hl: new Set(T), dim: new Set(g.E.map((e, i) => i).filter(i => !T.includes(i))) }, 'Satu pokok bagi G') };
-  if (v.q.includes('Rajah di bawah menunjukkan sebuah pokok')) return { q: v.q, ans: v.ans, work: v.work, fig: tg5Svg(tg, { col: 'gr' }, 'Pokok') };
-  return { q: v.q, ans: v.ans, work: v.work };
-};
-
-/* ---------- 5.1.4 ---------- */
-function tg5Sosial(r, n, dir) {
-  const ppl = tg5Shuf(r, TG5ORANG).slice(0, n), ini = ppl.map(p => p[0]);
-  if (new Set(ini).size < n) return tg5Sosial(r, n, dir);
-  const g = tg5Make(r, n, r.i(n, n + 2), { nm: ini });
-  if (dir) { g.dir = true; g.E.forEach(e => { if (r.f() < .5) [e.a, e.b] = [e.b, e.a]; }); }
-  return { g, ppl, sub: Object.fromEntries(ppl.map((p, i) => [i, p])) };
+  throw new Error('tgNet');
 }
-TG5.sosial = r => {
-  let S, d, top; do { S = tg5Sosial(r, r.i(5, 6), false); d = tg5Deg(S.g); top = d.indexOf(Math.max(...d)); } while (d.filter(x => x === d[top]).length > 1);
-  const v = r.i(0, S.ppl.length - 1);
-  const nbr = new Set(); S.g.E.forEach(e => { if (e.a === v) nbr.add(e.b); if (e.b === v) nbr.add(e.a); });
-  const nonL = S.ppl.filter((p, i) => i !== v && !nbr.has(i));
-  const V = S.ppl[v];
-  const out = GEN_LQ('sosial', { v: V, top: `${S.ppl[top]} (${d[top]} kawan)`, non: nonL.length ? tg5Dan(nonL) : 'Tiada (berkawan dengan semua)', ans: `${d[v]} orang kawan`, work: [`Kawan ${V}: ${tg5Dan(S.ppl.filter((p, i) => nbr.has(i)))}`, `d(${V[0]}) = ${d[v]}`, `Darjah: ${S.ppl.map((p, i) => `${p} ${d[i]}`).join(', ')}`] }, { fig: tg5Svg(S.g, { col: 'pu', sub: S.sub }, 'Rangkaian kawan') });
-  if (out.q.includes('Nyatakan darjah')) out.ans = `d(${V[0]}) = ${d[v]}, iaitu ${V} mempunyai ${d[v]} orang kawan`;
-  return out;
-};
-TG5.jadual = r => {
-  let g, d, top, B; do { B = r.p(TG5BANDAR); const n = r.i(5, 6); g = tg5Make(r, n, r.i(n, n + 2), { nm: B.map(b => b[0] + b[1]) }); d = tg5Deg(g); top = d.indexOf(Math.max(...d)); } while (d.filter(x => x === d[top]).length > 1);
-  const nmL = B.slice(0, g.nm.length), list = g.E.map(e => `${nmL[e.a]} – ${nmL[e.b]}`).join(', ');
-  const v = r.i(0, g.nm.length - 1);
-  const fig = tg5Svg({ nm: g.nm.map((x, i) => String.fromCharCode(65 + i)), pos: g.pos, E: g.E, dir: false }, { col: 'pu', sub: Object.fromEntries(nmL.map((b, i) => [i, b])) }, 'Rangkaian bandar');
-  const out = GEN_LQ('jadual', { list, top: `${nmL[top]} (darjah ${d[top]})`, v: nmL[v], ans: `${g.nm.length} bucu, ${g.E.length} tepi`, work: [`Bucu: ${tg5Dan(nmL)}`, `Setiap laluan ialah satu tepi: ${g.E.length} tepi`, `Darjah: ${nmL.map((b, i) => `${b} ${d[i]}`).join(', ')}`] }, { figAns: fig });
-  if (out.q.includes('apakah darjah')) out.ans = String(d[v]);
-  return out;
-};
-TG5.terpendek = r => {
-  const D = tg5Wnet(r, { five: r.f() < .35, tricky: r.f() < .7 }), g = D.g, u = r.p(TG5UNIT);
-  const minE = Math.min(...D.P.map(p => p.e.length)), fewL = D.P.filter(p => p.e.length === minE).sort((a, b) => a.w - b.w), few = fewL[fewL.length - 1];
-  const work = D.P.slice().sort((a, b) => a.w - b.w).slice(0, 5).map(p => `${tg5PStr(g, p)}: ${tg5PSum(g, p)}`).concat([`Terpendek: ${tg5PStr(g, D.best)} = ${tg5U(u, D.best.w)}`]);
-  const data = { s: g.nm[D.s], t: g.nm[D.t], u, few: tg5PStr(g, few), fw: tg5U(u, few.w), ans: `${tg5PStr(g, D.best)}, ${tg5U(u, D.best.w)}`, work };
-  const out = GEN_LQ('terpendek', data, { fig: tg5Svg(g, { col: 'pu' }, 'Rangkaian berpemberat'), figAns: tg5Svg(g, { col: 'pu', hl: new Set(D.best.e) }, 'Laluan terpendek diserlahkan') });
-  if (out.q.includes('paling sedikit tepi')) out.ans = few === D.best ? `Ya, ${data.ans}` : `Tidak. Laluan terpendek ialah ${data.ans}`;
-  return out;
-};
-TG5.kosOpt = r => {
-  for (let t = 0; t < 300; t++) {
-    const pos = [[30, 120], [160, 30], [160, 210], [290, 120]], ed = [[0, 1], [1, 3], [0, 2], [2, 3], [1, 2]];
-    const E = ed.map(([a, b]) => ({ a, b, m: r.i(2, 9) * 5, k: r.p([0, 0, 2, 3, 4, 5, 6]) }));
-    E.forEach(e => { e.w = ''; });
-    const g = { nm: ['R', 'X', 'Y', 'L'], pos, E, dir: false };
-    const P = tg5Paths(g, 0, 3).map(p => ({ p, m: tg5Sum(p.e.map(i => E[i].m)), k: tg5Sum(p.e.map(i => E[i].k)) }));
-    const T = r.p([40, 45, 50, 55, 60]), ok = P.filter(x => x.m <= T);
-    if (ok.length < 2 || ok.length === P.length) continue;
-    const mk = Math.min(...ok.map(x => x.k)), best = ok.filter(x => x.k === mk);
-    if (best.length !== 1) continue;
-    const cheapAll = Math.min(...P.map(x => x.k)); if (cheapAll === mk) continue;   // laluan termurah mesti melebihi masa
-    const g2 = Object.assign({}, g, { E: E.map(e => ({ a: e.a, b: e.b, w: `${e.m} min, RM${e.k}` })) });
-    const work = P.map(x => `${tg5PStr(g, x.p)}: ${x.m} min, RM${x.k}${x.m <= T ? '' : ' (melebihi masa)'}`).concat([`Dalam ${T} minit, tol paling rendah: ${tg5PStr(g, best[0].p)}`]);
-    return GEN_LQ('kosOpt', { T, ans: `${tg5PStr(g, best[0].p)} (${best[0].m} minit, RM${best[0].k})`, work }, { fig: tg5Svg(g2, { col: 'pu' }, 'Rangkaian masa dan tol'), figAns: tg5Svg(g2, { col: 'pu', hl: new Set(best[0].p.e) }, 'Laluan dipilih') });
-  }
-  return TG5.kosOpt(r);
-};
-TG5.pengikut = r => {
-  let S, din, top; do { S = tg5Sosial(r, r.i(5, 6), true); din = S.g.nm.map((x, i) => tg5In(S.g, i)); top = din.indexOf(Math.max(...din)); } while (din.filter(x => x === din[top]).length > 1);
-  const ans = `${S.ppl[top]} (${din[top]} pengikut)`;
-  return GEN_LQ('pengikut', { ans, work: ['Pengikut = anak panah yang masuk ke bucu itu.', S.ppl.map((p, i) => `${p}: ${din[i]}`).join(', '), `Paling ramai: ${ans}`] }, { fig: tg5Svg(S.g, { col: 'pu', sub: S.sub }, 'Rangkaian mengikut') });
-};
-TG5.k514 = r => {
-  for (let t = 0; t < 300; t++) {
-    const D = tg5Wnet(r, {}); if (!D) continue;
-    const g = D.g, ci = r.p(D.best.e);
-    const g2 = Object.assign({}, g, { E: g.E.filter((e, i) => i !== ci) });
-    const P2 = tg5Paths(g2, D.s, D.t); if (!P2.length) continue;
-    const mn = Math.min(...P2.map(p => p.w)), b2 = P2.filter(p => p.w === mn); if (b2.length !== 1 || mn === D.best.w) continue;
-    const ce = g.E[ci], R = { s: g.nm[D.s], t: g.nm[D.t], cl: `${g.nm[ce.a]} – ${g.nm[ce.b]}`, b1: tg5PStr(g, D.best), w1: D.best.w, b2: tg5PStr(g2, b2[0]), w2: mn };
-    R.work = [`(a) ${R.b1}: ${tg5PSum(g, D.best)} (paling kecil)`, `(b) Tanpa ${R.cl}: ${R.b2}: ${tg5PSum(g2, b2[0])}`, `Pertambahan = ${mn} − ${D.best.w} = ${mn - D.best.w}`];
-    const v = vq('k514', { R });
-    return { q: v.q, ans: v.ans, work: v.work, fig: tg5Svg(g, { col: 'pu' }, 'Rangkaian berpemberat'), figAns: tg5Svg(g, { col: 'pu', hl: new Set(D.best.e) }, 'Laluan terpendek asal') };
-  }
-};
+const TGW = [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15];
+const TGU = [['jarak, dalam km,', 'km', 'jarak'], ['masa perjalanan, dalam minit,', 'minit', 'masa perjalanan']];
+TG.jum = r => { const D = tgNet(r, r.p([5, 6]), TGW), [a, u, b] = r.p(TGU), p = r.p(D.P.filter(p => p.e.length > 1)); return tgQ('laluan', `Graf berpemberat dalam gambar rajah menunjukkan ${a} antara beberapa buah tempat. Hitung jumlah ${b} bagi laluan ${tgLs(D.g, p)}.`, `${p.w} ${u}`, [`Jumlah ${b} = ${tgLw(D.g, p)}`], tgSvg(D.g)); };
 
-/* =================== GEN: Latihan Kelas =================== */
+TG.lukt = (r, i) => { const n = r.i(5, 6), cil = i == null ? r.i(0, 1) : i % 2; let g; if (cil) { g = tgArah(r, tgMk(r, n - 1, r.i(n - 1, n), { nm: TGNAMA[1] })); g.nm = TGNAMA[1].slice(0, n); g.pos = g.pos.concat([[400, n === 5 ? 210 : 250]]); } else g = tgTer(r, n, r.i(n, n + 1)); return tgQ('lukis', `Lukis satu graf terarah mengikut maklumat yang diberikan.<br>${tgBeri(g)}`, `Contoh graf ditunjukkan dalam gambar rajah jawapan.${cil ? ` Bucu ${g.nm[n - 1]} ialah bucu terpencil.` : ''} Terima graf lain yang betul.`, [`(${g.nm[g.E[0].a]}, ${g.nm[g.E[0].b]}) bermaksud tepi dari ${g.nm[g.E[0].a]} ke ${g.nm[g.E[0].b]}.`, 'Lukis anak panah dari bucu pertama ke bucu kedua bagi setiap pasangan.', cil ? `Bucu ${g.nm[n - 1]} tidak terdapat dalam set ${TGE}, maka bucu itu tidak berkait dengan bucu lain.` : `Semak: bilangan tepi = ${g.E.length}`], '', tgSvg(g), 'lukis'); };
+TG.jad = r => { const n = r.i(4, 5), g = tgTer(r, n, n + 1); return tgQ('darjah', tgJ('Gambar rajah menunjukkan sebuah graf terarah.', `Lengkapkan jadual dengan nilai <i>d</i><sub>in</sub> dan <i>d</i><sub>out</sub> bagi setiap bucu.`, 'Hitung jumlah darjah graf itu.'), tgA(`<i>d</i><sub>in</sub>: ${g.nm.map((v, i) => `${v} = ${tgIn(g, i)}`).join(', ')}; <i>d</i><sub>out</sub>: ${g.nm.map((v, i) => `${v} = ${tgOut(g, i)}`).join(', ')}`, `${2 * g.E.length}`), ['<i>d</i><sub>in</sub> ialah bilangan tepi yang masuk ke bucu dan <i>d</i><sub>out</sub> ialah bilangan tepi yang keluar dari bucu.', `Jumlah <i>d</i><sub>in</sub> = ${g.E.length} dan jumlah <i>d</i><sub>out</sub> = ${g.E.length}`, `Jumlah darjah = ${g.E.length} + ${g.E.length} = ${2 * g.E.length}`], tgSvg(g) + tgTbl(['Bucu', ...g.nm], [['<i>d</i><sub>in</sub>', ...g.nm.map(() => '')], ['<i>d</i><sub>out</sub>', ...g.nm.map(() => '')]])); };
+TG.lar = r => { // contoh laluan sehala v₁ hingga v₅
+  const E0 = [[0, 1], [0, 2], [1, 2], [1, 4], [1, 3], [2, 3], [3, 4]], pos = [[50, 150], [170, 40], [190, 260], [330, 190], [420, 50]], nm = ['v₁', 'v₂', 'v₃', 'v₄', 'v₅'];
+  let g, P; do { g = { nm, pos, dir: true, E: E0.map(([a, b]) => ({ a, b, w: r.i(4, 10) * 100 })) }; P = tgLal(g, 0, 4); } while (P[1].w - P[0].w < 200 || P[3].w - P[2].w < 200);
+  const N = r.p(['Hana', 'Izzat', 'Li Wen', 'Prakash']), lo = P[0].w + 100, hi = P[3].w - 100, km = v => String(v / 1000), cari = P.filter(p => p.w > lo && p.w < hi);
+  return tgQ('laluan', tgJ(`Gambar rajah menunjukkan pilihan laluan sehala ${N} untuk latihan berbasikal. Pemberat ialah jarak, dalam m. ${N} bermula di v₁ dan berhenti di v₅. Tentukan`, 'jarak laluan yang terpendek, dalam km.', 'jarak laluan yang terpanjang, dalam km.', `laluan yang boleh dipilih jika jaraknya antara ${km(lo)} km hingga ${km(hi)} km.`), tgA(`${km(P[0].w)} km`, `${km(P[3].w)} km`, cari.map(p => tgLs(g, p)).join(' dan ')), P.map(p => `${tgLs(g, p)}: ${p.e.map(i => tgN(g.E[i].w)).join(' + ')} = ${tgN(p.w)} m`), tgSvg(g));
+};
+const TGTPT = [
+  [['Kampung Pauh', 'KP'], ['Taman Melur', 'M'], ['Simpang Jati', 'J'], ['Pekan Serai', 'S']], [['Felda Seroja', 'F'], ['Bandar Kenanga', 'B'], ['Kampung Rengas', 'R'], ['Kampung Tualang', 'T']], [['Kuala Seri', 'KS'], ['Pekan Delima', 'D'], ['Kampung Nipah', 'N'], ['Taman Cempaka', 'C']], [['Bukit Lada', 'L'], ['Kampung Ara', 'A'], ['Pekan Mengkuang', 'M'], ['Simpang Halia', 'H']]
+];
+TG.leng = (r, i) => { const k = i == null ? r.i(0, 3) : i % 4, T = TGTPT[k], J = [[37.5, 24.2, 41, 50.4, 29.3], [18.4, 26.3, 15.7, 22.5, 9.8], [27.3, 18.6, 12.4, 31.2, 21.5], [16.8, 20.5, 13.2, 21.6, 14.7]][k], g = tgSort({ nm: T.map(t => t[1]), pos: [[50, 150], [380, 150], [210, 40], [210, 260]], dir: false, E: [[0, 3], [1, 3], [0, 2], [1, 2], [2, 3]].map(([a, b], q) => ({ a, b, w: J[q] })) }), P = tgLal(g, 0, 1), a = P[0], b = P.find(p => p.v.length === 3 && p !== a), z = Math.round((b.w - a.w) * 10) / 10, wn = v => Math.round(v * 10) / 10, sep = tgSub(g, g.E.slice(0, 1)); return tgQ('lukis', tgJ('Jadual menunjukkan jarak antara beberapa buah tempat.', 'Lengkapkan graf tak terarah dan berpemberat dalam gambar rajah.', `Encik Azman memandu dari ${T[0][0]} ke ${T[1][0]} mengikut laluan terpendek. Encik Lee pula memandu melalui ${T[b.v[1]][0]} sahaja. Hitung beza jarak, dalam km, perjalanan mereka.`), tgA('Rujuk gambar rajah jawapan.', `${z} km`), [`Encik Azman: ${tgLs(g, a)}, ${a.e.map(x => g.E[x].w).join(' + ')} = ${wn(a.w)} km`, `Encik Lee: ${tgLs(g, b)}, ${b.e.map(x => g.E[x].w).join(' + ')} = ${wn(b.w)} km`, `Beza jarak = ${wn(b.w)} − ${wn(a.w)} = ${z} km`], tgSvg(sep) + tgTbl(['Pasangan bucu', 'Jarak (km)'], g.E.map(e => [`${tgEd(g, e)}`, e.w])) + tgTbl(['Bucu', 'Tempat'], T.map(t => [t[1], t[0]])), tgSvg(g), 'lukis'); };
+TG.silt = r => { const n = r.i(4, 5), g = tgTer(r, n, n), N = r.p(TGNAM), k = r.i(0, g.E.length - 1), F = g.E.map((e, j) => j === k ? { a: e.b, b: e.a } : e), e = g.E[k]; return tgQ('sebab', `${N} menulis set tepi bagi graf terarah dalam gambar rajah seperti yang berikut.<br>${TGE} = {${F.map(e => tgEd(g, e)).join(', ')}}<br>Kenal pasti kesilapan ${N}. Seterusnya, tulis set ${TGE} yang betul.`, `${tgEd(g, F[k])} sepatutnya ditulis sebagai ${tgEd(g, e)}.<br>${TGE} = ${tgEs(g)}`, [`Anak panah pada tepi itu dari ${g.nm[e.a]} ke ${g.nm[e.b]}.`, 'Bucu awal mesti ditulis dahulu.'], tgSvg(g)); };
+const TGB2 = [
+  ['Tepi yang dilukis lebih panjang mesti mempunyai pemberat yang lebih besar.', false, 'Pemberat ialah nilai yang ditulis pada tepi. Panjang tepi dalam lukisan tidak menentukan nilainya.'],
+  ['Sebuah graf boleh menjadi graf terarah dan graf berpemberat pada masa yang sama.', true, 'Contohnya, peta jalan sehala yang menunjukkan jarak bagi setiap jalan.'],
+  ['Jumlah <i>d</i><sub>in</sub> bagi semua bucu sama dengan jumlah <i>d</i><sub>out</sub> bagi semua bucu.', true, 'Setiap tepi keluar dari satu bucu dan masuk ke satu bucu.'],
+  ['Hanya graf terarah boleh mempunyai pemberat.', false, 'Graf tak terarah juga boleh berpemberat, contohnya peta jalan dua hala beserta jaraknya.'],
+  ['Jika terdapat laluan dari P ke Q dalam sebuah graf terarah, mesti terdapat laluan dari Q ke P.', false, 'Tepi hanya boleh dilalui mengikut arah anak panah.']
+];
+TG.bs2 = (r, i) => tgBs(r, i, TGB2);
+const TGK2 = [
+  r => { const [a, c, d, x1] = r.p([[120, 90, 110, 50], [80, 60, 70, 30], [150, 100, 90, 70], [200, 130, 120, 80]]), x5 = x1 + c, x2 = a - x1, x3 = c + d - x2, x4 = x5 + d, mk = v => ({ nm: ['A', 'B', 'C', 'D', 'E'], pos: [[60, 50], [380, 50], [220, 150], [60, 250], [380, 250]], dir: true, E: [[1, 0, a], [0, 3, v ? x1 : 'x₁'], [0, 2, v ? x2 : 'x₂'], [1, 2, v ? x3 : 'x₃'], [2, 3, c], [2, 4, d], [3, 4, v ? x5 : 'x₅'], [4, 1, v ? x4 : 'x₄']].map(([p, q, w]) => ({ a: p, b: q, w })) }); const X = k => `<i>x</i><sub>${k}</sub>`; return { q: tgJ(`Graf terarah dalam gambar rajah menunjukkan bilangan kereta yang melalui jalan sehala dalam masa satu jam. Di setiap simpang, bilangan kereta yang masuk sama dengan bilangan kereta yang keluar. Diberi ${X(5)} = ${x5}.`, 'Bentukkan satu persamaan linear bagi simpang A, C, D dan E.', `Tentukan nilai ${X(1)}, ${X(2)}, ${X(3)} dan ${X(4)}.`), ans: tgA(`A: ${a} = ${X(1)} + ${X(2)}, C: ${X(2)} + ${X(3)} = ${c + d}, D: ${X(1)} + ${c} = ${X(5)}, E: ${X(5)} + ${d} = ${X(4)}`, `${X(1)} = ${x1}, ${X(2)} = ${x2}, ${X(3)} = ${x3}, ${X(4)} = ${x4}`), work: [`D: ${X(1)} + ${c} = ${x5}, maka ${X(1)} = ${x1}`, `A: ${x1} + ${X(2)} = ${a}, maka ${X(2)} = ${x2}`, `C: ${x2} + ${X(3)} = ${c} + ${d}, maka ${X(3)} = ${x3}`, `E: ${x5} + ${d} = ${X(4)}, maka ${X(4)} = ${x4}`, `Semak B: ${x4} = ${a} + ${x3}`], fig: tgSvg(mk(false)), figAns: tgSvg(mk(true)) }; },
+  r => { let D, G, P; do { D = tgNet(r, 6, TGW, { dir: true, tipu: true }); const c = D.P[0].e[r.i(1, D.P[0].e.length - 1)]; G = tgSub(D.g, D.g.E.filter((_, i) => i !== c)); P = tgLal(G, 0, 5); D.c = D.g.E[c]; } while (!P.length || P[0].w === D.P[0].w || P[1] && P[1].w === P[0].w); const g = D.g, a = D.P[0], b = P[0], ns = g.nm; return { q: tgJ(`Gambar rajah menunjukkan jalan sehala dari balai bomba di ${ns[0]} ke pasar raya di ${ns[5]}. Pemberat ialah masa perjalanan, dalam minit.`, `Tentukan laluan yang paling cepat dari ${ns[0]} ke ${ns[5]}.`, `Jalan dari ${ns[D.c.a]} ke ${ns[D.c.b]} ditutup kerana banjir. Berapakah masa tambahan yang diperlukan untuk sampai ke pasar raya?`), ans: tgA(`${tgLs(g, a)}, ${a.w} minit`, `${b.w - a.w} minit`), work: [...D.P.map(p => `${tgLs(g, p)}: ${tgLw(g, p)}`), `Selepas jalan ditutup, laluan paling cepat ialah ${tgLs(G, b)}, ${b.w} minit.`, `Masa tambahan = ${b.w} − ${a.w} = ${b.w - a.w} minit`], fig: tgSvg(g), figAns: tgSvg(g, { hl: new Set(a.e) }) }; },
+  r => { const g = r.p([[[0, 1], [1, 2], [1, 3], [3, 0], [3, 2], [3, 4], [2, 4]], [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [2, 4], [1, 3]], [[0, 2], [2, 1], [1, 0], [2, 3], [3, 4], [1, 4], [1, 3]]]), G = tgSort({ nm: TGNAMA[0].slice(0, 5), pos: TGLAY[5], dir: true, E: g.map(([a, b]) => ({ a, b })) }), P = tgLal(G, 0, 4), buntu = 4, asal = G.E.find(e => e.b === 0).a; return { q: tgJ('Graf terarah dalam gambar rajah menunjukkan jalan sehala di sebuah taman perumahan. Bucu mewakili simpang.', 'Senaraikan semua laluan dari A ke E tanpa melalui mana-mana simpang lebih daripada sekali.', 'Bolehkah sebuah kereta bergerak dari E ke A? Berikan sebab untuk jawapan anda.', 'Cadangkan satu jalan sehala baharu supaya kereta boleh bergerak dari E ke A.'), ans: tgA(P.map(p => tgLs(G, p)).join('; '), `Tidak boleh, kerana ${tgDo('E')} = 0.`, `Contoh jawapan: jalan dari E ke ${G.nm[asal]}.`), work: [`Terdapat ${P.length} laluan dari A ke E.`, `Tiada jalan yang keluar dari simpang E.`, `Dengan jalan E ke ${G.nm[asal]}, laluan E → ${G.nm[asal]} → A boleh digunakan. Terima jawapan lain yang betul.`], fig: tgSvg(G) }; },
+  r => { const v = r.p([0, 1, 2]), nm = r.p([['P', 'Q', 'R', 'S'], ['A', 'B', 'C', 'D'], ['K', 'L', 'M', 'N']]), E = [[[0, 1], [0, 3], [2, 1], [2, 3], [1, 3], [3, 1], [1, 1]], [[0, 1], [1, 2], [1, 2], [2, 3], [3, 0], [3, 3]], [[0, 1], [0, 2], [1, 3], [1, 3], [3, 2], [2, 2]]][v], g = tgSort({ nm, pos: TGLAY[4], dir: true, E: E.map(([a, b]) => ({ a, b })) }), gl = tgGel(g)[0], gd = tgGanda(g)[0][0]; return { q: `Lukis satu graf terarah yang mempunyai empat bucu, iaitu ${tgList(nm)}, mengikut syarat yang berikut.<br>Terdapat satu gelung pada bucu ${nm[gl.a]}. ${nm[Math.min(gd.a, gd.b)]}${nm[Math.max(gd.a, gd.b)]} ialah berbilang tepi.<br>${nm.map((x, i) => `${tgDi(x)} = ${tgIn(g, i)}, ${tgDo(x)} = ${tgOut(g, i)}`).join('<br>')}`, ans: 'Contoh graf ditunjukkan dalam gambar rajah jawapan. Terima graf lain yang betul.', work: ['Lukis gelung dan berbilang tepi dahulu. Satu gelung memberikan satu tepi masuk dan satu tepi keluar.', `Bilangan tepi = jumlah <i>d</i><sub>in</sub> = ${g.E.length}`, `Contoh: ${TGE} = ${tgEs(g)}`], figAns: tgSvg(g), kind: 'lukis' }; },
+  r => { const [ab, ad, db, dc] = r.p([[6, 5, 4, 9], [8, 5, 6, 12], [10, 7, 5, 11], [7, 6, 3, 13], [9, 8, 4, 10]]), g = { nm: ['A', 'B', 'C', 'D'], pos: TGLAY[4], dir: true, E: [[0, 1, ab], [0, 3, ad], [1, 2, 'x'], [3, 1, db], [3, 2, dc]].map(([a, b, w]) => ({ a, b, w })) }, T = ad + dc; return { q: tgJ('Graf terarah dalam gambar rajah menunjukkan masa perjalanan, dalam minit, antara empat buah tempat. Masa perjalanan dari B ke C ialah <i>x</i> minit.', 'Tulis masa perjalanan bagi laluan A → B → C dalam sebutan <i>x</i>.', 'Diberi <i>x</i> ialah nombor bulat. Cari nilai <i>x</i> yang terbesar supaya A → B → C ialah laluan yang paling cepat dari A ke C.'), ans: tgA(`(${ab} + <i>x</i>) minit`, `<i>x</i> = ${T - ab - 1}`), work: [`A → D → C: ${ad} + ${dc} = ${T} minit`, `A → D → B → C: ${ad} + ${db} + <i>x</i> = (${ad + db} + <i>x</i>) minit, iaitu lebih lama daripada A → B → C.`, `${ab} + <i>x</i> < ${T}`, `<i>x</i> < ${T - ab}, maka nilai terbesar <i>x</i> ialah ${T - ab - 1}.`], fig: tgSvg(g) }; }
+];
+TG.k2 = tgK(TGK2);
+
+/* =================== 5.1.3 Subgraf dan pokok =================== */
+const TGES = '₁₂₃₄₅₆₇';
+// graf G dengan label tepi e₁, e₂, …
+function tgGe(r, gl) { const n = 4, g = tgMk(r, n, r.i(4, 5), { nm: r.p([TGNAMA[0], TGNAMA[1], TGNAMA[3]]) }); if (gl) tgGelung(g, r.i(0, n - 1)); g.E.forEach((e, i) => { e.w = 'e' + TGES[i]; }); return g; }
+function tgH(r, g, salah) { // subgraf betul, atau salah: label tepi pada pasangan bucu lain
+  for (let t = 0; t < 500; t++) {
+    const E = r.sh(g.E).slice(0, r.i(1, 3)).map(e => Object.assign({}, e)), pakai = new Set([].concat(...E.map(e => [e.a, e.b]))); let y = '';
+    if (salah) { const e = E[0], ada = g.E.find(x => x.w === e.w); if (e.a === e.b) { const v = r.p([0, 1, 2, 3].filter(v => v !== e.a)); y = `Gelung ${e.w} sepatutnya pada bucu ${g.nm[e.a]}, bukan bucu ${g.nm[v]}.`; e.a = e.b = v; } else { const c = []; for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) if (!(a === ada.a && b === ada.b) && !E.some(q => q !== e && q.a === a && q.b === b)) c.push([a, b]); const [a, b] = r.p(c); y = `Tepi ${e.w} dalam graf G mengaitkan bucu ${g.nm[ada.a]} dengan bucu ${g.nm[ada.b]}, bukan bucu ${g.nm[a]} dengan bucu ${g.nm[b]}.`; e.a = a; e.b = b; } pakai.clear(); E.forEach(q => { pakai.add(q.a); pakai.add(q.b); }); }
+    if (pakai.size < 2 && E.length < 2 && !salah) continue; const id = [...pakai].sort(), h = { nm: id.map(i => g.nm[i]), pos: id.map(i => g.pos[i]), dir: false, E: E.map(e => ({ a: id.indexOf(e.a), b: id.indexOf(e.b), w: e.w })) }; tgSort(h); return { h, y };
+  }
+  throw new Error('tgH');
+}
+TG.subya = (r, i) => { const s = i == null ? r.i(0, 1) : i % 2, g = tgGe(r, i == null ? r.i(0, 1) : (i >> 1) % 2), { h, y } = tgH(r, g, s), E = h.E.map(e => e.w); return tgQ('pokok', 'Gambar rajah menunjukkan graf G dan graf H. Tentukan sama ada graf H ialah subgraf bagi graf G atau bukan. Berikan sebab untuk jawapan anda.', s ? `Bukan. ${y}` : 'Ya. Semua bucu dan tepi graf H terdapat dalam graf G, dan pasangan bucu bagi setiap tepinya adalah sama.', s ? [y] : [`{${h.nm.join(', ')}} ⊂ {${g.nm.join(', ')}}`, `{${E.join(', ')}} ⊂ {${g.E.map(e => e.w).join(', ')}}`, ...h.E.map(e => `${e.w} = ${tgEd(h, e)} dalam kedua-dua graf.`)], tgBanyak([[tgKecil(g), 'Graf G'], [tgKecil(h), 'Graf H']], 2)); };
+function tgGr(r, k, n) { return k === 0 ? tgMk(r, n, n - 1) : k === 1 ? tgMk(r, n, n + r.i(0, 1)) : k === 2 ? tgMk(r, n, n - 1, { putus: true }) : tgMk(r, n, n - 2, { putus: true }); }
+const tgSebabP = (g) => { const n = g.nm.length, m = g.E.length; return tgPokok(g) ? `Pokok. Bucu = ${n}, tepi = ${m}. Semua bucu berkait dan setiap pasangan bucu dikaitkan dengan satu cara sahaja.` : tgKait(g) > 1 ? `Bukan pokok. Bucu = ${n}, tepi = ${m}. Tidak semua bucu berkait antara satu sama lain.` : `Bukan pokok. Bucu = ${n}, tepi = ${m}. Terdapat pasangan bucu yang boleh dikaitkan dengan lebih daripada satu cara.`; };
+TG.pokya = (r, i) => { const g = tgGr(r, i == null ? r.i(0, 3) : [0, 1, 2, 0, 3][i % 5], r.i(5, 6)), a = tgSebabP(g); return tgQ('pokok', 'Tentukan sama ada graf dalam gambar rajah ialah pokok atau bukan. Berikan sebab untuk jawapan anda.', a, ['Pokok ialah graf mudah yang semua bucunya berkait.', `Bagi pokok, bilangan tepi = bilangan bucu − 1 = ${g.nm.length} − 1 = ${g.nm.length - 1}`, a], tgSvg(g)); };
+TG.bt = (r, i) => { const n = r.i(6, 30), e = i == null ? r.i(0, 1) : i % 2 === 0; return tgQ('pokok', e ? `Sebuah pokok mempunyai ${n} bucu. Nyatakan bilangan tepi pokok itu.` : `Sebuah pokok mempunyai ${n - 1} tepi. Nyatakan bilangan bucu pokok itu.`, e ? `${n - 1} tepi` : `${n} bucu`, ['Bilangan tepi = bilangan bucu − 1', e ? `Bilangan tepi = ${n} − 1 = ${n - 1}` : `Bilangan bucu = ${n - 1} + 1 = ${n}`]); };
+TG.lukp = (r, i) => { const n = i == null ? r.i(5, 7) : [6, 7, 5][i % 3], b = i == null ? r.i(0, 1) : i % 2 === 0; let g; g = tgMk(r, n, n - 1, { nm: ['A', 'B', 'C', 'D', 'E', 'F', 'G'] }); return tgQ('lukis', `Lukis satu pokok yang mempunyai ${b ? `${n} bucu` : `${n - 1} tepi`}.`, 'Contoh pokok ditunjukkan dalam gambar rajah jawapan. Terima pokok lain yang betul.', [`Bucu = ${n}, tepi = ${n} − 1 = ${n - 1}`, 'Pastikan semua bucu berkait dan tiada pasangan bucu yang boleh dikaitkan dengan dua cara.'], '', tgSvg(g), 'lukis'); };
+TG.buang = r => { const n = r.i(5, 6), m = n + r.i(1, 3), g = tgMk(r, n, m), k = m - n + 1; return tgQ('pokok', 'Berapakah bilangan tepi yang perlu dibuang daripada graf dalam gambar rajah supaya graf itu menjadi pokok yang masih mengaitkan semua bucu?', `${k} tepi`, [`Bucu = ${n}, tepi = ${m}`, `Pokok dengan ${n} bucu mempunyai ${n - 1} tepi.`, `Tepi yang perlu dibuang = ${m} − ${n - 1} = ${k}`], tgSvg(g)); };
+const TGISP = [
+  ['Sebahagian atau keseluruhan suatu graf yang dilukis semula dikenali sebagai ___.', 'subgraf', 'Bucu dan tepinya mesti datang daripada graf asal.'], ['Setiap pasangan bucu pada sebuah ___ dikaitkan dengan satu cara sahaja.', 'pokok', 'Pokok ialah graf mudah yang semua bucunya berkait.'],
+  ['Bilangan tepi sebuah pokok ialah bilangan bucu tolak ___.', '1', 'Contohnya, pokok dengan 6 bucu mempunyai 5 tepi.'], ['Setiap graf ialah ___ kepada dirinya sendiri.', 'subgraf', 'Semua bucu dan tepinya terdapat dalam graf itu sendiri.']
+];
+TG.isip = (r, i) => { const [q, a, w] = tgPi(r, i, TGISP); return tgQ('pokok', `Lengkapkan pernyataan yang berikut.<br>${q}`, a, [w]); };
+
+TG.empat = r => { const K = r.p([[0, 1, 2, 0], [0, 1, 3, 1], [0, 0, 1, 2], [0, 2, 1, 1]]), n = 5, G = r.sh(K).map(k => tgKecil(tgGr(r, k, n), .55)), b = '(a) (b) (c) (d)'.split(' '), P = b.filter((_, i) => tgPokok(G[i])); return tgQ('pokok', 'Kenal pasti pokok dan bukan pokok daripada graf (a), (b), (c) dan (d) dalam gambar rajah.', `Pokok: ${P.join(', ')}<br>Bukan pokok: ${b.filter(x => !P.includes(x)).join(', ')}`, G.map((g, i) => `${b[i]} ${tgSebabP(g)}`), tgBanyak(G.map((g, i) => [g, b[i]]), 2)); };
+TG.tiga = r => { const g = tgMk(r, 4, 4, { nm: r.p([TGNAMA[0], TGNAMA[1]]) }); tgGelung(g, r.i(0, 3)); g.E.forEach((e, i) => { e.w = 'e' + TGES[i]; }); const H = [], S = new Set(); for (let t = 0; t < 200 && H.length < 3; t++) { const h = tgH(r, g, 0).h, k = h.E.map(e => e.w).join() + h.nm.join(); if (h.E.length === H.length + 1 && !S.has(k)) { S.add(k); H.push(tgKecil(h, .66)); } } return tgQ('lukis', 'Lukis tiga subgraf bagi graf G dalam gambar rajah.', 'Contoh subgraf ditunjukkan dalam gambar rajah jawapan. Terima subgraf lain yang betul.', ['Pilih beberapa bucu dan tepi daripada graf G.', 'Pasangan bucu bagi setiap tepi mesti sama seperti dalam graf G.'], tgSvg(g, { kapsyen: 'Graf G' }), tgBanyak(H.map((h, i) => [h, `Subgraf ${i + 1}`]), 3), 'lukis'); };
+TG.dua = r => { const n = r.i(5, 6), m = n + r.i(1, 2), g = tgMk(r, n, m), S = new Set(), T = []; for (let t = 0; t < 500 && T.length < 2; t++) { const E = r.sh(g.E).slice(0, n - 1), h = tgSort(tgSub(g, E.map(e => Object.assign({}, e)))), k = tgEs(h); if (tgPokok(h) && !S.has(k)) { S.add(k); T.push(h); } } return tgQ('lukis', 'Lukis dua pokok berdasarkan graf dalam gambar rajah.', 'Contoh dua pokok ditunjukkan dalam gambar rajah jawapan. Terima pokok lain yang betul.', [`Bucu = ${n}, tepi = ${m}`, `Pokok mesti mempunyai ${n} − 1 = ${n - 1} tepi, maka ${m - n + 1} tepi perlu dibuang.`, `Pokok (i): ${TGE} = ${tgEs(T[0])}`, `Pokok (ii): ${TGE} = ${tgEs(T[1])}`], tgSvg(g), tgBanyak([[tgKecil(T[0]), '(i)'], [tgKecil(T[1]), '(ii)']], 2), 'lukis'); };
+// graf berpemberat dengan pemberat berbeza supaya pokok minimum adalah unik
+function tgWg(r, n, m, W) { const g = tgMk(r, n, m, { nm: r.p([TGNAMA[0], TGNAMA[1], TGNAMA[3]]) }), w = r.sh(W); g.E.forEach((e, i) => { e.w = w[i]; }); return g; }
+const TGWB = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30];
+const tgKerjaMin = (g, T) => { const n = g.nm.length, bg = g.E.filter((_, i) => !T.includes(i)).sort((a, b) => b.w - a.w); return [`Bucu = ${n}, tepi = ${g.E.length}. Pokok mempunyai ${n - 1} tepi, maka ${bg.length} tepi perlu dibuang.`, `Buang tepi dengan pemberat yang besar tanpa memutuskan kaitan antara bucu: ${bg.map(e => `${tgEd(g, e)} = ${tgN(e.w)}`).join(', ')}`]; };
+TG.minp = r => { const n = r.i(4, 5), g = tgWg(r, n, n === 4 ? 5 : r.i(6, 7), TGWB), T = tgMin(g), h = tgSub(g, T.map(i => g.E[i])), S = tgSum(h.E.map(e => e.w)); return tgQ('pokok', tgJ('Gambar rajah menunjukkan sebuah graf tak terarah dan berpemberat.', 'Lukis satu pokok dengan jumlah pemberat yang minimum.', 'Hitung jumlah pemberat minimum itu.'), tgA('Rujuk gambar rajah jawapan.', `${S}`), [...tgKerjaMin(g, T), `Jumlah pemberat minimum = ${h.E.map(e => e.w).join(' + ')} = ${S}`], tgSvg(g), tgSvg(h), 'lukis'); };
+const TGB3 = [
+  ['Setiap graf yang mempunyai 6 bucu dan 5 tepi ialah pokok.', false, 'Semua bucu juga mesti berkait. Graf dengan satu bucu terpencil bukan pokok walaupun mempunyai 6 bucu dan 5 tepi.'],
+  ['Satu bucu daripada graf G ialah subgraf bagi graf G.', true, 'Bucu itu ialah subset kepada set bucu graf G.'],
+  ['Pokok boleh mempunyai gelung.', false, 'Pokok ialah graf mudah, iaitu graf tanpa gelung dan tanpa berbilang tepi.'],
+  ['Jika satu tepi dibuang daripada sebuah pokok, graf yang tinggal masih sebuah pokok.', false, 'Sebahagian bucunya tidak lagi berkait dengan bucu yang lain.'],
+  ['Setiap pokok yang mempunyai sekurang-kurangnya dua bucu mempunyai bucu yang berdarjah 1.', true, 'Hujung cabang sebuah pokok hanya berkait dengan satu bucu lain.'],
+  ['Satu graf boleh mempunyai lebih daripada satu pokok.', true, 'Tepi yang berbeza boleh dibuang untuk menghasilkan pokok yang berbeza.']
+];
+TG.bs3 = (r, i) => tgBs(r, i, TGB3);
+TG.silp = r => { const n = 5, g = tgWg(r, n, 7, TGWB), T = tgMin(g), S = tgSum(T.map(i => g.E[i].w)), sr = g.E.slice().sort((a, b) => a.w - b.w).slice(0, 4), F = tgSub(g, sr); if (tgPokok(F)) return TG.silp(r); const N = r.p(TGNAM), h = tgSub(g, T.map(i => g.E[i])); return tgQ('sebab', `${N} memilih empat tepi yang mempunyai pemberat paling kecil daripada graf dalam gambar rajah, iaitu ${tgList(sr.map(e => tgEd(g, e)))}. ${N} mengatakan bahawa graf yang terhasil ialah pokok dengan jumlah pemberat minimum.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Graf yang terhasil bukan pokok kerana tidak semua bucu berkait.<br>Jumlah pemberat minimum yang betul ialah ${S}.`, [tgSebabP(F), `Pokok yang betul: ${h.E.map(e => tgEd(g, e)).join(', ')}`, `Jumlah pemberat = ${h.E.map(e => e.w).join(' + ')} = ${S}`], tgSvg(g), tgSvg(h)); };
+const TGK3 = [
+  r => { const W = r.sh([120, 150, 180, 200, 210, 240, 260, 280, 300, 320]), g = tgMk(r, 6, 8, { nm: TGNAMA[0] }); g.E.forEach((e, i) => { e.w = W[i]; }); const T = tgMin(g), h = tgSub(g, T.map(i => g.E[i])), S = tgSum(h.E.map(e => e.w)), k = r.p([25, 30, 40]); return { q: tgJ(`Gambar rajah menunjukkan enam buah rumah di sebuah kampung dan jarak, dalam m, antara rumah-rumah itu. Paip air baharu akan dipasang supaya semua rumah berkait dengan jumlah panjang paip yang minimum.`, 'Lukis satu pokok yang mewakili pemasangan paip itu.', `Kos pemasangan paip ialah RM${k} bagi setiap meter. Hitung kos minimum pemasangan paip.`), ans: tgA('Rujuk gambar rajah jawapan.', `RM${tgN(S * k)}`), work: [...tgKerjaMin(g, T), `Jumlah panjang paip = ${h.E.map(e => e.w).join(' + ')} = ${tgN(S)} m`, `Kos = ${tgN(S)} × RM${k} = RM${tgN(S * k)}`], fig: tgSvg(g), figAns: tgSvg(h), kind: 'lukis' }; },
+  r => { let g, T, x, U, S, Z; do { g = tgWg(r, 5, 7, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); T = tgMin(g); x = r.i(0, 6); U = tgMin(g, x); S = tgSum(T.map(i => g.E[i].w)); Z = tgSum(U.map(i => g.E[i].w)); } while (T.includes(x) || Z === S); const e = g.E[x], h = tgSub(g, U.map(i => g.E[i])); return { q: tgJ(`Lima buah makmal komputer akan disambungkan dengan kabel gentian optik. Gambar rajah menunjukkan kos, dalam ribu ringgit, untuk menyambungkan setiap pasangan makmal.`, 'Hitung kos minimum, dalam RM, supaya semua makmal bersambung.', `Pengetua mahu makmal ${g.nm[e.a]} disambungkan terus dengan makmal ${g.nm[e.b]}. Berapakah kos tambahan yang paling rendah?`), ans: tgA(`RM${S}\u00a0000`, `RM${Z - S}\u00a0000`), work: [`(a) Pokok dengan jumlah pemberat minimum: ${T.map(i => tgEd(g, g.E[i])).join(', ')}`, `${T.map(i => g.E[i].w).join(' + ')} = ${S}`, `(b) Masukkan ${tgEd(g, e)} dahulu, kemudian pilih tepi lain: ${U.map(i => tgEd(g, g.E[i])).join(', ')}`, `${U.map(i => g.E[i].w).join(' + ')} = ${Z}`, `Kos tambahan = ${Z} − ${S} = ${Z - S} ribu ringgit`], fig: tgSvg(g), figAns: tgBanyak([[tgKecil(tgSub(g, T.map(i => g.E[i])), .65), '(a)'], [tgKecil(h, .65), '(b)']], 2) }; },
+  r => { let g, d; const n = r.i(6, 7); do { g = tgMk(r, n, n - 1, { nm: ['P', 'Q', 'R', 'S', 'T', 'U', 'V'] }); d = tgDeg(g); } while (Math.max(...d) < 3); const L0 = d.slice().sort((a, b) => b - a), S = r.sh(L0.slice(1)), L = [...S, L0[0]]; return { q: tgJ(`Sebuah pokok mempunyai ${n} bucu. Darjah bagi ${n === 6 ? 'lima' : 'enam'} daripada bucu itu ialah ${tgList(S)}.`, `Cari darjah bagi bucu yang ${n === 6 ? 'keenam' : 'ketujuh'}.`, 'Lukis satu pokok yang mungkin.'), ans: tgA(`${L[n - 1]}`, 'Contoh pokok ditunjukkan dalam gambar rajah jawapan. Terima pokok lain yang betul.'), work: [`Bilangan tepi = ${n} − 1 = ${n - 1}`, `Jumlah darjah = 2 × ${n - 1} = ${2 * n - 2}`, `Darjah bucu itu = ${2 * n - 2} − (${S.join(' + ')}) = ${L[n - 1]}`], figAns: tgSvg(g), kind: 'lukis' }; },
+  r => { const n = r.i(4, 6), nm = 'ABCDEF'.slice(0, n), g = { nm: nm.split(''), pos: TGLAY[n], dir: false, E: Array.from({ length: n }, (_, i) => ({ a: Math.min(i, (i + 1) % n), b: Math.max(i, (i + 1) % n) })) }; tgSort(g); return { q: tgJ(`Gambar rajah menunjukkan sebuah graf yang mempunyai ${n} bucu dan ${n} tepi.`, 'Berapakah bilangan tepi yang perlu dibuang untuk menghasilkan sebuah pokok?', 'Berapakah bilangan pokok berbeza yang boleh dihasilkan? Berikan sebab untuk jawapan anda.', `Satu tepi yang mengaitkan bucu A dengan bucu C ditambah pada graf itu. Berapakah bilangan tepi yang perlu dibuang sekarang?`), ans: tgA('1 tepi', `${n} pokok, kerana mana-mana satu daripada ${n} tepi itu boleh dibuang.`, '2 tepi'), work: [`(a) ${n} − (${n} − 1) = 1`, '(b) Selepas mana-mana satu tepi dibuang, semua bucu masih berkait.', `(c) Tepi = ${n} + 1 = ${n + 1}, maka ${n + 1} − ${n - 1} = 2`], fig: tgSvg(g) }; },
+  r => { const [B, L, e] = r.p([[9, 3, 6], [12, 4, 8], [10, 2, 8], [15, 5, 10]]); return { q: tgJ(`Sebuah syarikat mempunyai ${B} buah cawangan. Pada masa ini, cawangan-cawangan itu terbahagi kepada ${L} kumpulan. Cawangan dalam setiap kumpulan sudah berkait dan setiap kumpulan membentuk sebuah pokok.`, `Hitung jumlah tepi yang sedia ada dalam ${L} pokok itu.`, 'Berapakah bilangan tepi baharu yang minimum supaya semua cawangan membentuk sebuah pokok?'), ans: tgA(`${e} tepi`, `${L - 1} tepi`), work: ['Setiap pokok mempunyai satu tepi kurang daripada bilangan bucunya.', `(a) Jumlah tepi = ${B} − ${L} = ${e}`, `(b) Pokok dengan ${B} bucu mempunyai ${B - 1} tepi, maka ${B - 1} − ${e} = ${L - 1}`] }; }
+];
+TG.k3 = tgK(TGK3);
+
+/* =================== 5.1.4 Rangkaian dan penyelesaian masalah =================== */
+const TGORG = ['Aina', 'Ben', 'Chong', 'Devi', 'Emir', 'Farah', 'Gopal', 'Hana'];
+const TGLB = { 5: [[210, 30], [390, 120], [330, 260], [90, 260], [30, 120]], 6: [[80, 40], [330, 30], [450, 145], [330, 265], [90, 265], [10, 150]] };
+const tgKot = g => tgSvg(g, { kotak: true });
+TG.sos = r => { const n = r.i(5, 6), nm = r.sh(TGORG).slice(0, n); let g, d, mx; do { g = tgMk(r, n, n + 1, { nm }); d = tgDeg(g); mx = Math.max(...d); } while (d.filter(x => x === mx).length > 1); g.pos = TGLB[n]; const v = r.i(0, n - 1), K = [...new Set(g.E.filter(e => e.a === v || e.b === v).map(e => e.a === v ? e.b : e.a))].map(i => nm[i]); return tgQ('graf', tgJ('Gambar rajah menunjukkan rangkaian sosial sekumpulan murid. Tepi mewakili hubungan kawan dalam sebuah aplikasi media sosial.', `Senaraikan semua kawan ${nm[v]}.`, 'Siapakah yang mempunyai bilangan kawan paling ramai?'), tgA(tgList(K), `${nm[d.indexOf(mx)]}, iaitu ${mx} orang kawan`), ['Kawan seseorang ialah bucu yang berkait dengannya.', `Darjah: ${nm.map((x, i) => `${x} = ${d[i]}`).join(', ')}`], tgKot(g)); };
+const TGUDARA = [
+  { nm: ['Kuala Lumpur', 'Kota Bharu', 'Kuching', 'Kota Kinabalu', 'Miri'], E: [[0, 1], [0, 2], [0, 3], [2, 3], [2, 4], [3, 4]], t: [1, 4] },
+  { nm: ['Pulau Pinang', 'Subang', 'Johor Bahru', 'Kuching', 'Sibu'], E: [[0, 1], [0, 2], [1, 2], [2, 3], [2, 4], [3, 4]], t: [1, 4] },
+  { nm: ['Langkawi', 'Kuala Lumpur', 'Sandakan', 'Kota Kinabalu', 'Tawau'], E: [[0, 1], [1, 2], [1, 3], [1, 4], [2, 3], [3, 4]], t: [0, 3] },
+  { nm: ['Ipoh', 'Johor Bahru', 'Kuala Lumpur', 'Labuan', 'Miri'], E: [[0, 1], [1, 2], [2, 3], [2, 4], [3, 4], [1, 4]], t: [0, 3] },
+  { nm: ['Alor Setar', 'Kuala Lumpur', 'Bintulu', 'Kuching', 'Kuala Terengganu'], E: [[0, 1], [1, 2], [1, 3], [1, 4], [2, 3]], t: [4, 2] }
+];
+TG.udara = (r, i) => { const D = tgPi(r, i, TGUDARA), g = tgSort({ nm: D.nm, pos: [[230, 30], [440, 120], [370, 260], [90, 260], [30, 120]], dir: false, E: D.E.map(([a, b]) => ({ a, b })) }), d = tgDeg(g), [s, t] = D.t, P = tgLal(g, s, t), mn = Math.min(...P.map(p => p.e.length)), v = d.indexOf(Math.max(...d)), Q = P.filter(p => p.e.length === mn); return tgQ('graf', tgJ('Gambar rajah menunjukkan laluan penerbangan terus sebuah syarikat penerbangan.', `Berapakah bilangan penerbangan terus dari ${g.nm[v]}?`, `Nyatakan satu laluan dari ${g.nm[s]} ke ${g.nm[t]} dengan bilangan penerbangan yang paling sedikit.`), tgA(`${d[v]} penerbangan terus`, Q.map(p => tgLs(g, p)).join(' atau ')), [`Penerbangan terus dari ${g.nm[v]}: ${tgList(g.E.filter(e => e.a === v || e.b === v).map(e => g.nm[e.a === v ? e.b : e.a]))}`, `Tiada penerbangan terus antara ${g.nm[s]} dengan ${g.nm[t]}. Sekurang-kurangnya ${mn} penerbangan diperlukan.`], tgKot(g)); };
+const TGLL = [
+  ['Muar', 'Batu Pahat', [52, 70], [56, 55], [61, 60]], ['Kajang', 'Putrajaya', [15, 40], [19, 24], [23, 28]], ['Butterworth', 'Sungai Petani', [32, 55], [36, 35], [41, 42]], ['Klang', 'Shah Alam', [12, 38], [16, 25], [18, 27]]
+];
+TG.llu = (r, i) => { const [a, b, P, Q, R] = tgPi(r, i, TGLL); return tgQ('cerita', tgJ(`Jadual menunjukkan tiga pilihan laluan dari ${a} ke ${b} yang dipaparkan oleh sebuah aplikasi navigasi.`, 'Laluan yang manakah mempunyai jarak terpendek?', 'Laluan yang manakah mengambil masa paling singkat?', 'Pada pendapat anda, mengapakah laluan di (a) mengambil masa yang lebih lama?'), tgA('Laluan P', 'Laluan Q', 'Laluan P mungkin melalui kawasan yang sesak atau mempunyai banyak lampu isyarat.'), [`(a) ${P[0]} km ialah jarak yang paling kecil.`, `(b) ${Q[1]} minit ialah masa yang paling singkat.`, '(c) Terima jawapan lain yang munasabah.'], tgTbl(['Laluan', 'Jarak (km)', 'Masa (minit)'], [['P', ...P], ['Q', ...Q], ['R', ...R]])); };
+const TGCAR = [
+  ['Carta organisasi menunjukkan ahli jawatankuasa Kelab Matematik.', ['Penasihat', 'Pengerusi', 'Setiausaha', 'Bendahari', 'AJK 1', 'AJK 2'], [[0, 1], [1, 2], [1, 3], [2, 4], [3, 5]]],
+  ['Carta organisasi menunjukkan susunan jawatan di sebuah klinik.', ['Pengurus', 'Doktor', 'Kerani', 'Jururawat', 'Juruteknik', 'Pembantu'], [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]]],
+  ['Gambar rajah menunjukkan salasilah keluarga Encik Hamid.', ['Hamid', 'Salmah', 'Zaki', 'Amir', 'Nora', 'Lina'], [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]]],
+  ['Gambar rajah ialah peta pokok bagi pengelasan bentuk.', ['Bentuk', 'Poligon', 'Bulatan', 'Segi tiga', 'Segi empat', 'Semibulatan'], [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]]],
+  ['Carta organisasi menunjukkan ahli jawatankuasa surau di sebuah taman perumahan.', ['Pengerusi', 'Setiausaha', 'Bendahari', 'AJK 1', 'AJK 2', 'AJK 3'], [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]]]
+];
+const TGCP = [[[210, 30], [210, 110], [110, 190], [310, 190], [110, 270], [310, 270]], [[230, 30], [110, 120], [350, 120], [50, 215], [190, 215], [350, 215]]];
+TG.car = (r, i) => { const k = i == null ? r.i(0, 4) : i % 5, [q, nm, E] = TGCAR[k], g = { nm, pos: TGCP[Math.min(k, 1)], dir: false, E: E.map(([a, b]) => ({ a, b })) }; return tgQ('sebab', tgJ(q, 'Nyatakan bilangan bucu dan bilangan tepi.', 'Adakah graf itu sebuah pokok? Berikan sebab untuk jawapan anda.'), tgA('Bucu = 6, tepi = 5', 'Ya. Semua bucu berkait dan setiap pasangan bucu dikaitkan dengan satu cara sahaja.'), ['Bilangan tepi = 6 − 1 = 5', 'Tiada gelung dan tiada berbilang tepi.'], tgKot(g)); };
+TG.jad4 = r => { const T = r.p([['Taman', 'Pasar', 'Sekolah', 'Klinik', 'Masjid'], ['Stesen', 'Hospital', 'Pejabat Pos', 'Bank', 'Dewan'], ['Muzium', 'Hotel', 'Jeti', 'Pantai', 'Medan Selera']]), g = tgMk(r, 5, r.i(5, 6), { nm: T }); g.pos = TGLB[5]; const d = tgDeg(g); return tgQ('lukis', tgJ('Jadual menunjukkan tempat yang dihubungkan terus oleh laluan pejalan kaki.', 'Lukis satu graf tak terarah untuk mewakili maklumat itu.', `Nyatakan darjah bagi ${T[0]}.`), tgA('Rujuk gambar rajah jawapan.', `${d[0]}`), ['Bucu mewakili tempat dan tepi mewakili laluan pejalan kaki.', `Laluan yang berkait dengan ${T[0]} berjumlah ${d[0]}.`], tgTbl(['Dari', 'Ke'], g.E.map(e => [T[e.a], T[e.b]])), tgKot(g), 'lukis'); };
+
+const TGNEG = [ // [tempat], pasangan, jarak (pokok atau bukan)
+  [['Bahau', 'Kuala Pilah', 'Seremban', 'Rembau', 'Tampin', 'Port Dickson'], [[0, 1, 22.4], [1, 2, 37.6], [2, 3, 26.8], [3, 4, 22.9], [2, 5, 32.5]]],
+  [['Tapah', 'Bidor', 'Kampar', 'Gopeng', 'Teluk Intan', 'Sungkai'], [[0, 1, 13.8], [0, 2, 19.5], [2, 3, 17.3], [1, 4, 38.6], [1, 5, 15.2]]],
+  [['Segamat', 'Labis', 'Yong Peng', 'Muar', 'Ayer Hitam', 'Kluang'], [[0, 1, 32.4], [1, 2, 41.7], [2, 3, 61.2], [2, 4, 17.6], [4, 5, 21.8]]]
+];
+const TGNP = [[[560, 40], [420, 110], [250, 60], [270, 180], [460, 250], [60, 170]], [[220, 60], [220, 170], [420, 40], [560, 140], [40, 240], [400, 260]], [[40, 40], [170, 110], [330, 170], [140, 260], [500, 120], [560, 240]]];
+TG.neg = (r, i) => { const k = i == null ? r.i(0, 2) : i % 3, [T, E] = TGNEG[k], n = i == null ? r.i(4, 6) : 5 + i % 2, nm = T.slice(0, n), F = E.filter(([a, b]) => a < n && b < n), g = { nm, pos: TGNP[k].slice(0, n), dir: false, E: F.map(([a, b, w]) => ({ a, b, w })) }; return tgQ('lukis', tgJ('Jadual menunjukkan anggaran jarak jalan raya yang menghubungkan beberapa buah bandar.', 'Lukis satu graf tak terarah dan berpemberat untuk mewakili maklumat itu.', 'Adakah graf yang anda lukis sebuah pokok? Berikan sebab untuk jawapan anda.'), tgA('Rujuk gambar rajah jawapan.', `Ya. Semua bucu berkait dan setiap pasangan bucu dikaitkan dengan satu cara sahaja. Bucu = ${n}, tepi = ${n - 1}.`), ['Bucu mewakili bandar, tepi mewakili jalan raya dan pemberat ialah jarak.', `Bilangan tepi = ${n} − 1 = ${n - 1}`], tgTbl(['Bandar', 'Jarak (km)'], F.map(([a, b, w]) => [`${T[a]} – ${T[b]}`, w])), tgKot(g), 'lukis'); };
+const TGMIN = [
+  ['permainan', ['Catur', 'Dam', 'Badminton', 'Bola sepak', 'Futsal', 'Bola tampar'], 'Permainan'], ['kelab', ['Seni', 'Robotik', 'Teater', 'Muzik', 'Bahasa', 'Sains'], 'Kelab'], ['makanan', ['Laksa', 'Satay', 'Rojak', 'Nasi lemak', 'Mi kari', 'Roti canai'], 'Makanan']
+];
+TG.minat = (r, i) => { const [a, T, K] = tgPi(r, i, TGMIN), g = tgMk(r, 6, 6, { nm: T }), nm = r.sh(['Edmund', 'Azwan', 'Rajan', 'Aina', 'Maria', 'Jenny', 'Sofia', 'Haziq']).slice(0, 6); g.pos = [[80, 30], [380, 30], [520, 165], [380, 300], [80, 300], [-50, 165]]; g.E.forEach((e, k) => { e.w = nm[k]; }); const d = tgDeg(g), mx = Math.max(...d), kata = { permainan: 'dua jenis permainan yang diminati oleh enam orang murid', kelab: 'dua kelab yang disertai oleh enam orang murid', makanan: 'dua jenis makanan kegemaran enam orang murid' }[a]; return tgQ('lukis', tgJ(`Jadual menunjukkan ${kata}.`, `Lukis satu rangkaian dengan bucu mewakili ${a} dan tepi mewakili nama murid.`, `Nyatakan ${a} yang mempunyai darjah paling tinggi. Apakah maksud darjah itu?`), tgA('Rujuk gambar rajah jawapan.', `${tgList(T.filter((_, k) => d[k] === mx))}. Darjahnya ialah ${mx}, iaitu bilangan murid yang memilihnya.`), ['Setiap murid memilih dua perkara, maka setiap murid diwakili oleh satu tepi yang mengaitkan dua bucu.', `Darjah: ${T.map((x, k) => `${x} = ${d[k]}`).join(', ')}`], tgTbl(['Nama murid', K], g.E.map(e => [e.w, `${T[e.a]}, ${T[e.b]}`])), tgSvg(g, { kotak: true, lb: e => e.w }), 'lukis'); };
+TG.pdk = (r, i) => { const D = tgNet(r, 6, TGW, { tipu: true }), g = D.g, a = D.P[0], n = g.nm, k = i == null ? r.i(0, 2) : i % 3, C = [[`Gambar rajah menunjukkan jarak, dalam km, jalan raya antara enam buah pekan. Puan Rohani ingin memandu dari pekan ${n[0]} ke pekan ${n[5]}.<br>Tentukan laluan terpendek dan nyatakan jaraknya.`, 'km'], [`Gambar rajah menunjukkan masa berjalan kaki, dalam minit, antara enam buah tempat menarik. Sekumpulan pelancong ingin pergi dari ${n[0]} ke ${n[5]}.<br>Tentukan laluan yang paling cepat dan nyatakan masanya.`, 'minit'], [`Gambar rajah menunjukkan kos, dalam RM, penghantaran sebuah kotak antara enam buah gudang. Kotak itu perlu dihantar dari gudang ${n[0]} ke gudang ${n[5]}.<br>Tentukan laluan yang paling murah dan nyatakan kosnya.`, 'RM']][k]; return tgQ('laluan', tgJ(C[0]), `${tgLs(g, a)}, ${C[1] === 'RM' ? 'RM' + a.w : a.w + ' ' + C[1]}`, [...D.P.slice(0, 5).map(p => `${tgLs(g, p)}: ${tgLw(g, p)}`), `Jumlah yang paling kecil ialah ${a.w}.`], tgSvg(g), tgSvg(g, { hl: new Set(a.e) })); };
+TG.bas = (r, i) => { const [N, ab, be, ac, cd, de] = tgPi(r, i, [['Lani', 450, 1050, 400, 750, 600], ['Danial', 300, 900, 350, 600, 550], ['Kavin', 500, 1200, 450, 800, 700], ['Qistina', 350, 950, 300, 700, 500]]), g = { nm: ['A', 'B', 'C', 'D', 'E'], pos: [[380, 150], [380, 270], [380, 30], [60, 30], [60, 270]], dir: true, E: [[0, 1, ab], [1, 4, be], [0, 2, ac], [2, 3, cd], [3, 4, de]].map(([a, b, w]) => ({ a, b, w })) }, p = ab + be, q = ac + cd + de; return tgQ('laluan', tgJ(`Gambar rajah menunjukkan jalan dari rumah ${N} di A ke sekolah di E. Pemberat ialah jarak, dalam m. Tepi BE ialah jalan utama yang sibuk, manakala tepi lain ialah jalan di kawasan perumahan.`, 'Hitung beza jarak antara kedua-dua laluan ke sekolah.', `${N} berbasikal ke sekolah. Laluan yang manakah patut dipilih? Berikan justifikasi anda.`), tgA(`${tgN(q - p)} m`, `Laluan A → C → D → E kerana lebih selamat, walaupun ${tgN(q - p)} m lebih jauh.`), [`A → B → E: ${ab} + ${tgN(be)} = ${tgN(p)} m`, `A → C → D → E: ${ac} + ${cd} + ${de} = ${tgN(q)} m`, `Beza jarak = ${tgN(q)} − ${tgN(p)} = ${tgN(q - p)} m`, 'Terima justifikasi lain yang munasabah.'], tgSvg(g)); };
+TG.mak = (r, i) => { const T = tgPi(r, i, [['Nasi ayam', 'Nasi lemak', 'Mi goreng', 'Roti canai'], ['Teh tarik', 'Sirap', 'Jus oren', 'Milo ais'], ['Ayam gepuk', 'Laksa', 'Satay', 'Rojak']]), nm = r.sh(['Mervin', 'Raj', 'Helen', 'Wong', 'Ain', 'Nurul', 'Atiqah', 'Faruk', 'Julia']).slice(0, 7), B = r.p([[[0, 1], [0, 1], [1, 2], [2, 3], [2, 3], [0, 3], [1, 3]], [[0, 1], [0, 3], [0, 3], [1, 2], [1, 2], [2, 3], [0, 2]], [[0, 1], [0, 1], [0, 3], [1, 2], [2, 3], [2, 3], [0, 2]]]), g = { nm: T, pos: [[60, 40], [440, 40], [440, 330], [60, 330]], dir: false, E: B.map(([a, b], k) => ({ a, b, w: nm[k] })) }, d = tgDeg(g), jn = T[0].includes('Teh') ? 'minuman' : 'makanan'; return tgQ('lukis', tgJ(`Jadual menunjukkan empat jenis ${jn} dan nama murid yang memilihnya. Setiap murid memilih dua jenis ${jn}.`, `Lukis satu graf berbilang tepi dengan bucu mewakili jenis ${jn}.`, `Apakah kaitan antara jumlah darjah graf itu dengan jumlah pilihan ${jn}?`), tgA('Rujuk gambar rajah jawapan.', `Kedua-duanya sama, iaitu ${tgSum(d)}.`), ['Setiap murid diwakili oleh satu tepi yang mengaitkan dua pilihannya.', `Jumlah darjah = ${d.join(' + ')} = ${tgSum(d)}`, `Jumlah pilihan = ${nm.length} orang murid × 2 = ${2 * nm.length}`], tgTbl([jn === 'minuman' ? 'Minuman' : 'Makanan', 'Nama murid'], T.map((t, k) => [t, g.E.filter(e => e.a === k || e.b === k).map(e => e.w).join(', ')])), tgSvg(g, { kotak: true, lb: e => e.w }), 'lukis'); };
+TG.kend = (r, i) => { // pengangkutan: [nama bandar, bas, masa, kereta api dewasa, kanak-kanak, masa, kereta, masa]
+  const [a, b, B, tb, K, k, tk, C, tc, D, A] = tgPi(r, i, [['Kuala Lumpur', 'Ipoh', 25, 3, 36, 20, 2.5, 75, 2.5, 2, 2], ['Kota Bharu', 'Kuala Lumpur', 45, 8, 52, 30, 13, 150, 7, 1, 3], ['Johor Bahru', 'Kuala Lumpur', 38, 5, 45, 26, 7, 110, 4, 2, 3], ['Alor Setar', 'Kuala Lumpur', 48, 6, 62, 38, 5, 140, 5, 2, 2]]), n = D + A, x = n * B, y = D * K + A * k, m = Math.min(x, y, C), nama = m === C ? 'Kereta' : m === x ? 'Bas' : 'Kereta api', s = Math.min(B, K, C), nd = s === B ? 'Bas' : 'Kereta api', j = v => String(v).replace('.5', '½') + '\u00a0jam'; return tgQ('cerita', tgJ(`Jadual menunjukkan pilihan pengangkutan dari ${a} ke ${b}. Tentukan pengangkutan yang paling murah bagi`, 'seorang dewasa.', `sebuah keluarga yang terdiri daripada ${D === 1 ? 'seorang dewasa' : D + ' orang dewasa'} dan ${A} orang kanak-kanak. Tunjukkan pengiraan anda.`), tgA(`${nd}, RM${s}`, `${nama}, RM${m}`), [`(a) Bas RM${B}, kereta api RM${K}, kereta RM${C}`, `(b) Bas: ${n} × RM${B} = RM${x}`, `Kereta api: ${D} × RM${K} + ${A} × RM${k} = RM${y}`, `Kereta: RM${C}`], tgTbl(['Pengangkutan', 'Masa', 'Kos'], [['Bas', j(tb), `RM${B} seorang`], ['Kereta api', j(tk), `Dewasa RM${K}, kanak-kanak RM${k}`], ['Kereta', j(tc), `RM${C} sebuah kereta`]])); };
+const TGB4 = [
+  ['Peta yang dilukis mengikut skala dan graf berpemberat memberikan maklumat yang sama.', false, 'Graf berpemberat hanya menunjukkan kaitan dan nilai pada tepi. Kedudukan dan bentuk jalan yang sebenar tidak ditunjukkan.'],
+  ['Laluan yang mempunyai jarak terpendek sentiasa mengambil masa yang paling singkat.', false, 'Masa perjalanan juga bergantung pada kesesakan, had laju dan keadaan jalan.'],
+  ['Laluan yang melalui paling sedikit bucu sentiasa mempunyai jumlah pemberat yang paling kecil.', false, 'Satu tepi boleh mempunyai pemberat yang lebih besar daripada jumlah beberapa tepi lain.'],
+  ['Peta transit tren bandar ialah contoh rangkaian.', true, 'Stesen ialah bucu dan laluan tren ialah tepi yang mengaitkan stesen.']
+];
+TG.bs4 = (r, i) => tgBs(r, i, TGB4);
+const tgJm = m => { const h = Math.floor(m / 60), k = m % 60; return `${h ? h + ' jam' : ''}${h && k ? ' ' : ''}${k ? k + ' minit' : ''}`; };
+const TGK4 = [
+  r => { const [w, m, had, tr] = r.p([[[60, 140, 210, 50, 125, 70], [60, 90, 150, 45, 85, 65], 205, 45], [[80, 150, 240, 45, 130, 75], [55, 80, 140, 50, 90, 60], 200, 40], [[70, 160, 250, 55, 145, 65], [65, 95, 160, 40, 80, 70], 215, 50]]), E = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], g = { nm: ['P', 'Q', 'R', 'S'], pos: [[50, 130], [180, 250], [330, 30], [450, 190]], dir: true, E: E.map(([a, b], i) => ({ a, b, w: w[i] })) }, P = tgLal(g, 0, 3).map(p => ({ p, w: p.w, t: tgSum(p.e.map(i => m[i])) + (p.v.length - 2) * tr })), mr = P[0], ct = P.slice().sort((a, b) => a.t - b.t)[0], ok = P.filter(x => x.t <= had)[0], RM = x => `${tgLs(g, x.p)}: RM${x.w}, ${tgJm(x.t)}`; return { q: tgJ(`Graf terarah dalam gambar rajah menunjukkan harga tiket, dalam RM, bagi penerbangan dari P ke S. Q dan R ialah lapangan terbang transit. Jadual menunjukkan masa penerbangan. Masa transit di setiap lapangan terbang ialah ${tr} minit.`, 'Nyatakan laluan yang paling murah dan harganya.', 'Nyatakan laluan yang paling cepat dan jumlah masanya.', `Puan Hayati mesti tiba di S dalam masa ${tgJm(had)}. Laluan yang manakah patut dipilih supaya kosnya paling rendah?`), ans: tgA(`${tgLs(g, mr.p)}, RM${mr.w}`, `${tgLs(g, ct.p)}, ${tgJm(ct.t)}`, `${tgLs(g, ok.p)}, dengan kos RM${ok.w} dan masa ${tgJm(ok.t)}`), work: P.map(RM).concat([`Laluan yang tidak melebihi ${tgJm(had)}: ${P.filter(x => x.t <= had).map(x => tgLs(g, x.p)).join('; ')}`]), fig: tgSvg(g) + tgTbl(['Penerbangan', 'Masa (minit)'], g.E.map((e, i) => [`${g.nm[e.a]} ke ${g.nm[e.b]}`, m[i]])) }; },
+  r => { let g, H; do { g = { nm: TGNAMA[0], pos: [[40, 140], [260, 270], [210, 140], [280, 30], [400, 180], [500, 60]], dir: false, E: [[0, 3], [0, 2], [0, 1], [2, 3], [1, 2], [2, 4], [3, 4], [1, 4], [3, 5], [4, 5]].map(([a, b]) => ({ a, b, w: r.i(8, 19) * 50 })) }; H = tgLal(g, 0, 5).filter(p => p.v.length === 6); } while (H.length < 3 || H[0].w === H[1].w); const a = H[0]; return { q: tgJ('Gambar rajah menunjukkan jarak, dalam m, antara enam buah rumah. Seorang penghantar makanan perlu singgah di semua rumah itu sekali sahaja, bermula dari rumah A dan berakhir di rumah F.', 'Tentukan laluan yang terpendek.', 'Hitung jarak laluan itu, dalam km.'), ans: tgA(tgLs(g, a), `${a.w / 1000} km`), work: ['Senaraikan laluan dari A ke F yang melalui semua bucu.', ...H.map(p => `${tgLs(g, p)}: ${tgLw(g, p)} m`), `Jarak terpendek = ${tgN(a.w)} m = ${a.w / 1000} km`], fig: tgSvg(g), figAns: tgSvg(g, { hl: new Set(a.e) }) }; },
+  r => { const [k, p, n] = r.p([[2, 4, 100], [3, 3, 100], [2, 5, 150], [3, 4, 400]]), T = Array.from({ length: p }, (_, i) => k ** (i + 1)), S = tgSum(T); let c = 0, q = 0; while (c < n) { q++; c += k ** q; } const L = { 2: 'dua', 3: 'tiga' }[k], cb = [[200, 30]], E = [], nm = ['K']; const lv = k === 2 ? [[100, 120], [300, 120], [50, 215], [150, 215], [250, 215], [350, 215]] : [[70, 120], [200, 120], [330, 120]]; lv.forEach((x, i) => { cb.push(x); nm.push(i < k ? '1' : '2'); E.push({ a: i < k ? 0 : 1 + Math.floor((i - k) / k), b: i + 1 }); }); return { q: tgJ(`Untuk menyampaikan amaran banjir, ketua kampung (K) menelefon ${L} orang penduduk pada peringkat pertama. Setiap penduduk yang menerima panggilan kemudian menelefon ${L} orang penduduk lain pada peringkat berikutnya. Gambar rajah menunjukkan sebahagian daripada pokok yang mewakili panggilan itu. Nombor pada bucu ialah nombor peringkat.`, `Hitung jumlah penduduk yang telah menerima panggilan selepas peringkat ke‑${p}.`, `Pada peringkat ke berapakah jumlah penduduk yang menerima panggilan melebihi ${n} orang buat kali pertama?`.replace('melebihi', c === n ? 'mencapai' : 'melebihi')), ans: tgA(`${S} orang`, `Peringkat ke-${q}`), work: [`Bilangan panggilan: ${T.map((t, i) => `peringkat ${i + 1} = ${t}`).join(', ')}`, `Jumlah = ${T.join(' + ')} = ${S}`, `Selepas peringkat ke-${q - 1}: ${c - k ** q} orang; selepas peringkat ke-${q}: ${c} orang`], fig: tgSvg({ nm, pos: cb, dir: false, E }) }; },
+  r => { const [a, b, h] = r.p([[4, 3, 50], [3, 2, 40], [5, 2, 60], [2, 3, 60]]), N = [a]; while (N.length < 5) N.push(N[N.length - 1] * b); const J = N.map((_, i) => tgSum(N.slice(0, i + 1))), k = J.findIndex(x => x > h); return { q: tgJ(`Seorang saintis mengkaji pertumbuhan sejenis kulat. Pada hari pertama, terdapat ${a} cabang. Pada setiap hari berikutnya, setiap cabang yang baharu tumbuh pada hari sebelumnya menghasilkan ${b} cabang baharu. Pertumbuhan ini diwakili oleh sebuah pokok.`, 'Lengkapkan jadual bilangan cabang.', `Pada hari ke berapakah jumlah cabang melebihi ${h} buat kali pertama?`, 'Hitung jumlah cabang pada hari kelima.'), ans: tgA(`Hari 2: ${N[1]}, hari 3: ${N[2]}, hari 4: ${N[3]}`, `Hari ke-${k + 1}`, `${tgN(J[4])} cabang`), work: [`Cabang baharu: ${N.map(tgN).join(', ')}`, `Jumlah cabang: ${J.map(tgN).join(', ')}`, `${J[k]} ialah jumlah pertama yang melebihi ${h}.`], fig: tgTbl(['Hari', 'Cabang baharu'], [['1', a], ['2', ''], ['3', ''], ['4', '']]) }; },
+  r => { let D, G, P; do { D = tgNet(r, 6, TGW, { tipu: true }); const c = r.p(D.P[0].e); D.c = D.g.E[c]; G = tgSub(D.g, D.g.E.filter((_, i) => i !== c)); P = tgLal(G, 0, 5); } while (P[0].w === D.P[0].w || P[1].w === P[0].w); const g = D.g, n = g.nm, a = D.P[0], b = P[0]; return { q: tgJ(`Gambar rajah menunjukkan jarak, dalam km, jalan raya antara enam buah pekan. Sebuah ambulans bergerak dari hospital di ${n[0]} ke ${n[5]}.`, 'Tentukan laluan terpendek dan nyatakan jaraknya.', `Jalan antara ${n[D.c.a]} dengan ${n[D.c.b]} ditutup kerana tanah runtuh. Tentukan laluan terpendek yang baharu.`, 'Berapakah pertambahan jarak perjalanan?'), ans: tgA(`${tgLs(g, a)}, ${a.w} km`, `${tgLs(G, b)}, ${b.w} km`, `${b.w - a.w} km`), work: [`(a) ${tgLs(g, a)}: ${tgLw(g, a)}`, `(b) Tanpa jalan itu, ${tgLs(G, b)}: ${tgLw(G, b)}`, ...P.slice(1, 3).map(p => `${tgLs(G, p)}: ${tgLw(G, p)}`), `(c) ${b.w} − ${a.w} = ${b.w - a.w} km`], fig: tgSvg(g), figAns: tgBanyak([[tgKecil(g, .9), '(a)']], 1, { hl: new Set(a.e) }) }; },
+  r => { const [a, b, A, B] = r.p([['Johor Bahru', 'Kuching', [['Jumaat', 1645, 1810, 145], ['Jumaat', 1920, 2045, 118], ['Sabtu', 625, 750, 165]], [['Jumaat', 2140, 2245, 142], ['Sabtu', 900, 1005, 88], ['Sabtu', 1330, 1435, 62]]], ['Pulau Pinang', 'Kuching', [['Jumaat', 1500, 1705, 210], ['Jumaat', 1810, 2015, 176], ['Sabtu', 715, 920, 224]], [['Jumaat', 2120, 2225, 138], ['Sabtu', 1040, 1145, 92], ['Sabtu', 1510, 1615, 70]]]]), nil = x => (x[0] === 'Sabtu' ? 10000 : 0), J = v => 'Jam ' + String(v).padStart(4, '0'), K = []; A.forEach(x => B.forEach(y => { if (nil(y) + y[1] >= nil(x) + x[2] + 45) K.push([x, y, x[3] + y[3]]); })); K.sort((p, q) => p[2] - q[2]); const m = K[0], jm = K.filter(k => k[0][0] === 'Jumaat' && k[1][0] === 'Jumaat').sort((p, q) => p[2] - q[2])[0], S = K.filter(k => k[2] === m[2]); return { q: tgJ(`Encik Maswi bekerja di ${a}. Dia ingin pulang ke Miri pada hujung minggu dan perlu menukar penerbangan di ${b}. Jadual menunjukkan pilihan penerbangannya.`, 'Tentukan gabungan penerbangan yang paling murah dan hitung kosnya.', 'Encik Maswi perlu kembali bekerja pada hari Ahad. Dia mahu tiba di Miri pada hari Jumaat. Tentukan gabungan penerbangan yang paling murah baginya.', 'Berapakah kos tambahan bagi pilihan di (b) berbanding pilihan di (a)?'), ans: tgA(`${a} – ${b} (${m[0][0]}, ${J(m[0][1])}), kemudian ${b} – Miri (${m[1][0]}, ${J(m[1][1])}), RM${m[2]}`, `${a} – ${b} (Jumaat, ${J(jm[0][1])}), kemudian ${b} – Miri (Jumaat, ${J(jm[1][1])}), RM${jm[2]}`, `RM${jm[2] - m[2]}`), work: ['Penerbangan kedua mesti berlepas selepas penerbangan pertama tiba.', `(a) RM${m[0][3]} + RM${m[1][3]} = RM${m[2]}`, `(b) RM${jm[0][3]} + RM${jm[1][3]} = RM${jm[2]}`, `(c) RM${jm[2]} − RM${m[2]} = RM${jm[2] - m[2]}`], fig: tgTbl(['Laluan', 'Hari', 'Masa (sistem 24 jam)', 'Harga'], A.map(x => [`${a} – ${b}`, x[0], `${String(x[1]).padStart(4, '0')}\u00a0–\u00a0${String(x[2]).padStart(4, '0')}`, `RM${x[3]}`]).concat(B.map(x => [`${b} – Miri`, x[0], `${String(x[1]).padStart(4, '0')}\u00a0–\u00a0${String(x[2]).padStart(4, '0')}`, `RM${x[3]}`]))) }; },
+  r => { const [m, t] = r.p([[[42, 65, 30, 48], [6, 0, 5, 3]], [[35, 55, 25, 40], [7, 2, 6, 1]], [[50, 70, 28, 45], [5, 2, 8, 2]]]), R = [['P', m[0], t[0] + 4], ['Q', m[1], t[1]], ['R', m[2] + 25, t[2]]], nl = r.p([0.4, 0.5]), J = R.map(([n, k, tol]) => [n, k, tol, Math.round((k * nl + tol) * 100) / 100]), S = J.slice().sort((a, b) => a[3] - b[3]), rm = v => 'RM' + v.toFixed(2); if (S[0][3] === S[1][3]) throw new Error('k4 seri'); return { q: tgJ(`Jadual menunjukkan tiga laluan yang boleh digunakan oleh Encik Suresh untuk memandu ke pejabat. Kos bahan api keretanya ialah ${rm(nl)} bagi setiap kilometer.`, 'Hitung jumlah kos bagi setiap laluan.', 'Laluan yang manakah mempunyai kos paling rendah? Adakah laluan itu juga yang terpendek?'), ans: tgA(J.map(x => `Laluan ${x[0]}: ${rm(x[3])}`).join(', '), `Laluan ${S[0][0]}. ${S[0][1] === Math.min(...J.map(x => x[1])) ? 'Ya, laluan itu juga yang terpendek.' : `Tidak, laluan yang terpendek ialah laluan ${J.slice().sort((a, b) => a[1] - b[1])[0][0]}.`}`), work: J.map(x => `Laluan ${x[0]}: ${x[1]} × ${rm(nl)} + ${rm(x[2])} = ${rm(x[3])}`), fig: tgTbl(['Laluan', 'Jarak (km)', 'Tol'], J.map(x => [x[0], x[1], rm(x[2])])) }; },
+  r => { const H = r.sh('BCDEFGHJKLMN'.split('')).slice(0, 11), pos = [[130, 120], [350, 120], [240, 280]], xy = [[240, 65], [240, 180], [165, 215], [315, 215], [45, 50], [30, 145], [140, 25], [435, 50], [450, 145], [150, 320], [330, 320]], ka = [[0, 1], [0, 1, 2], [0, 2], [1, 2], [0], [0], [0], [1], [1], [2], [2]], g = { nm: ['X', 'Y', 'Z', ...H], pos: pos.concat(xy), dir: false, E: [] }; ka.forEach((v, i) => v.forEach(s => g.E.push({ a: s, b: i + 3 }))); const f = c => H.filter((_, i) => c(ka[i])).sort(), t = f(v => v.includes(0) && v.includes(1)), u = f(v => !v.includes(0) && !v.includes(1)), w = f(v => v.includes(0) && v.includes(2) && !v.includes(1)), S = a => `{${a.join(', ')}}`; return { q: tgJ('Graf dalam gambar rajah menunjukkan kaitan antara unsur dengan set X, set Y dan set Z. Setiap unsur dikaitkan dengan set yang mengandunginya. Diberi set semesta, ξ = X ∪ Y ∪ Z. Senaraikan semua unsur bagi set yang berikut.', 'X ∩ Y', '(X ∪ Y)′', 'X ∩ Z ∩ Y′'), ans: tgA(`X ∩ Y = ${S(t)}`, `(X ∪ Y)′ = ${S(u)}`, `X ∩ Z ∩ Y′ = ${S(w)}`), work: ['X ∩ Y: unsur yang berkait dengan X dan juga Y.', '(X ∪ Y)′: unsur yang tidak berkait dengan X dan tidak berkait dengan Y.', 'X ∩ Z ∩ Y′: unsur yang berkait dengan X dan Z tetapi tidak berkait dengan Y.'], fig: tgSvg(g) }; }
+];
+TG.k4 = tgK(TGK4);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const tgGen = (...k) => k.map(n => () => TG[n](tgRG));
+const tgGenK = (B, ...g) => g.map(ix => () => tgC(B[pick(ix)](tgRG)));
 const GEN = {
-  '5.1.1': {
-    m: [() => TG5.darjah(tg5RG), () => TG5.darjah(tg5RG), () => TG5.bilVE(tg5RG), () => TG5.jumDarjah(tg5RG), () => TG5.mudah(tg5RG), () => TG5.bs(tg5RG, TG5BS1)],
-    s: [() => TG5.tepiDarjah(tg5RG), () => TG5.darjahHilang(tg5RG), () => TG5.senaraiVE(tg5RG)],
-    k: [() => TG5.k511(tg5RG)]
-  },
-  '5.1.2': {
-    m: [() => TG5.jenisG(tg5RG), () => TG5.situasi(tg5RG), () => TG5.keluarMasuk(tg5RG), () => TG5.jumPemberat(tg5RG), () => TG5.bs(tg5RG, TG5BS2)],
-    s: [() => TG5.laluanCepat(tg5RG), () => TG5.laluanCepat(tg5RG), () => TG5.tertib(tg5RG)],
-    k: [() => TG5.k512(tg5RG)]
-  },
-  '5.1.3': {
-    m: [() => TG5.subYa(tg5RG), () => TG5.pokokYa(tg5RG), () => TG5.tepiPokok(tg5RG), () => TG5.bs(tg5RG, TG5BS3)],
-    s: [() => TG5.buangTepi(tg5RG), () => TG5.buangBucu(tg5RG)],
-    k: [() => TG5.k513(tg5RG)]
-  },
-  '5.1.4': {
-    m: [() => TG5.sosial(tg5RG), () => TG5.jadual(tg5RG), () => TG5.jumPemberat(tg5RG)],
-    s: [() => TG5.terpendek(tg5RG), () => TG5.terpendek(tg5RG), () => TG5.kosOpt(tg5RG), () => TG5.pengikut(tg5RG)],
-    k: [() => TG5.k514(tg5RG)]
-  }
+  '5.1.1': { m: tgGen('ve', 'bil', 'darjah', 'gb', 'mudah', 'isi', 'boleh', 'kon'), s: tgGen('vem', 'luk', 'lukm', 'tepi', 'hil', 'sil', 'bs1'), k: tgGenK(TGK1, [0, 3], [1, 2], [4, 5]) },
+  '5.1.2': { m: tgGen('jen', 'sit', 'et', 'io', 'awal', 'beza', 'jum'), s: tgGen('lukt', 'jad', 'lar', 'leng', 'silt', 'bs2'), k: tgGenK(TGK2, [0, 4], [1], [2, 3]) },
+  '5.1.3': { m: tgGen('subya', 'pokya', 'bt', 'lukp', 'buang', 'isip'), s: tgGen('empat', 'tiga', 'dua', 'minp', 'bs3', 'silp'), k: tgGenK(TGK3, [0], [1], [2], [3, 4]) },
+  '5.1.4': { m: tgGen('sos', 'udara', 'llu', 'car', 'jad4'), s: tgGen('neg', 'minat', 'pdk', 'bas', 'mak', 'kend', 'bs4'), k: tgGenK(TGK4, [0, 5], [1, 4], [2, 3], [6, 7]) }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 5.1.1
-WG.darjah = i => TG5.darjah(tg5RW, i);
-WG.bilVE = () => TG5.bilVE(tg5RW);
-WG.jumDarjah = () => TG5.jumDarjah(tg5RW);
-WG.mudah = i => TG5.mudah(tg5RW, i);
-WG.bs1 = i => TG5.bs(tg5RW, TG5BS1, [0, 4, 2][i % 3] + wri(0, 1) * [1, 3, 5][i % 3]);
-WG.tepiDarjah = () => TG5.tepiDarjah(tg5RW);
-WG.darjahHilang = () => TG5.darjahHilang(tg5RW);
-WG.senaraiVE = () => TG5.senaraiVE(tg5RW);
-WG.k511 = () => TG5.k511(tg5RW);
-// 5.1.2
-WG.jenisG = i => TG5.jenisG(tg5RW, i);
-WG.situasi = i => TG5.situasi(tg5RW, i * 2 + wri(0, 1));
-WG.keluarMasuk = i => TG5.keluarMasuk(tg5RW, i);
-WG.jumPemberat = () => TG5.jumPemberat(tg5RW);
-WG.bs2 = i => TG5.bs(tg5RW, TG5BS2, [0, 2, 5][i % 3] + wri(0, 1) * [1, 4, 2][i % 3]);
-WG.laluanCepat = () => TG5.laluanCepat(tg5RW);
-WG.tertib = () => TG5.tertib(tg5RW);
-WG.k512 = () => TG5.k512(tg5RW);
-// 5.1.3
-WG.subYa = i => TG5.subYa(tg5RW, i);
-WG.pokokYa = i => TG5.pokokYa(tg5RW, i);
-WG.tepiPokok = i => TG5.tepiPokok(tg5RW, i);
-WG.bs3 = i => TG5.bs(tg5RW, TG5BS3, [1, 4, 2][i % 3] + wri(0, 1) * [5, 1, 4][i % 3]);
-WG.buangTepi = () => TG5.buangTepi(tg5RW);
-WG.buangBucu = () => TG5.buangBucu(tg5RW);
-WG.k513 = () => TG5.k513(tg5RW);
-// 5.1.4
-WG.sosial = () => TG5.sosial(tg5RW);
-WG.jadual = () => TG5.jadual(tg5RW);
-WG.jumPemberat4 = () => TG5.jumPemberat(tg5RW);
-WG.terpendek = () => TG5.terpendek(tg5RW);
-WG.kosOpt = () => TG5.kosOpt(tg5RW);
-WG.pengikut = () => TG5.pengikut(tg5RW);
-WG.k514 = () => TG5.k514(tg5RW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(TG).forEach(n => { WG[n] = i => TG[n](tgRW, i); });
 const WSPLAN = {
-  '5.1.1': [['m', 'darjah', 6], ['m', 'bilVE', 4], ['m', 'jumDarjah', 3], ['m', 'mudah', 3], ['m', 'bs1', 2], ['s', 'tepiDarjah', 3], ['s', 'darjahHilang', 3], ['s', 'senaraiVE', 3], ['k', 'k511', 3]],
-  '5.1.2': [['m', 'jenisG', 4], ['m', 'situasi', 4], ['m', 'keluarMasuk', 4], ['m', 'jumPemberat', 4], ['m', 'bs2', 2], ['s', 'laluanCepat', 5], ['s', 'tertib', 4], ['k', 'k512', 3]],
-  '5.1.3': [['m', 'subYa', 6], ['m', 'pokokYa', 5], ['m', 'tepiPokok', 4], ['m', 'bs3', 3], ['s', 'buangTepi', 5], ['s', 'buangBucu', 4], ['k', 'k513', 3]],
-  '5.1.4': [['m', 'sosial', 7], ['m', 'jadual', 6], ['m', 'jumPemberat4', 5], ['s', 'terpendek', 4], ['s', 'kosOpt', 3], ['s', 'pengikut', 2], ['k', 'k514', 3]]
+  '5.1.1': [['m', 've', 3], ['m', 'bil', 2], ['m', 'darjah', 4], ['m', 'gb', 2], ['m', 'mudah', 3], ['m', 'isi', 4], ['m', 'boleh', 3], ['m', 'kon', 3], ['s', 'vem', 3], ['s', 'luk', 2], ['s', 'lukm', 2], ['s', 'tepi', 2], ['s', 'hil', 2], ['s', 'sil', 1], ['s', 'bs1', 3], ['k', 'k1', 7]],
+  '5.1.2': [['m', 'jen', 4], ['m', 'sit', 4], ['m', 'et', 3], ['m', 'io', 3], ['m', 'awal', 2], ['m', 'beza', 3], ['m', 'jum', 3], ['s', 'lukt', 3], ['s', 'jad', 2], ['s', 'lar', 2], ['s', 'leng', 3], ['s', 'silt', 1], ['s', 'bs2', 3], ['k', 'k2', 7]],
+  '5.1.3': [['m', 'subya', 5], ['m', 'pokya', 5], ['m', 'bt', 4], ['m', 'lukp', 3], ['m', 'buang', 3], ['m', 'isip', 3], ['s', 'empat', 2], ['s', 'tiga', 2], ['s', 'dua', 2], ['s', 'minp', 3], ['s', 'bs3', 4], ['s', 'silp', 1], ['k', 'k3', 7]],
+  '5.1.4': [['m', 'sos', 4], ['m', 'udara', 3], ['m', 'llu', 3], ['m', 'car', 3], ['m', 'jad4', 3], ['s', 'neg', 2], ['s', 'minat', 2], ['s', 'pdk', 3], ['s', 'bas', 2], ['s', 'mak', 2], ['s', 'kend', 2], ['s', 'bs4', 3], ['k', 'k4', 8]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-function tg5OptsN(ans, cands, f, pos) {
-  f = f || (v => String(v));
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!Number.isInteger(c) || (pos && c <= 0)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 60; k++) { const vv = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (pos && vv <= 0) continue; const s = f(vv); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-function tg5OptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const tg5Mcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-// empat graf kecil berlabel W, X, Y, Z
-function tg5Four(r, gs) {
-  const L = ['W', 'X', 'Y', 'Z'];
-  let s = '';
-  gs.forEach((g, i) => {
-    const x0 = (i % 2) * 160, y0 = Math.floor(i / 2) * 120;
-    s += `<rect x="${x0 + 4}" y="${y0 + 4}" width="152" height="112" rx="12" style="fill:none;stroke:var(--bd)" stroke-width="2"/>`;
-    s += `<g transform="translate(${x0 + 20} ${y0 + 12}) scale(.42)">${tg5G(g, { col: 'gr', vr: 15 })}</g>` + tg5T(x0 + 18, y0 + 20, L[i], 'pa', 17);
-  });
-  return `<svg viewBox="0 0 320 240" role="img" aria-label="Empat graf W, X, Y dan Z" font-family="Inter, sans-serif">${s}</svg>`;
+/* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim; tambahan dijana hanya jika kurang daripada tiga
+function tgMcq(q, fig, ans, wrongs, lebih) {
+  const A = String(ans), seen = new Set([A]), w = [];
+  for (const c of wrongs.map(String)) { if (seen.has(c) || /^(0|-\d+)$/.test(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const c = String(lebih ? lebih(k) : +ans + k); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig, opts, c: opts.indexOf(A) };
 }
 const CQGEN = {
-  darjah: [
-    () => { const n = ri(4, 5), g = tg5Make(tg5RG, n, ri(n, n + 2)), v = ri(0, n - 1); if (Math.random() < .4) tg5AddLoop(g, v); const d = tg5Deg(g)[v]; return tg5Mcq(`Apakah darjah bucu <b>${g.nm[v]}</b>?`, tg5Svg(g), tg5OptsN(d, [d - 1, d + 1, d + 2, g.E.length], null, true)); },
-    () => { const n = ri(4, 5), g = tg5Make(tg5RG, n, ri(n, n + 3)); if (Math.random() < .5) tg5AddLoop(g, ri(0, n - 1)); const ds = tg5Deg(g), S = tg5Sum(ds); return tg5Mcq(`Darjah bucu-bucu: ${ds.join(', ')}. Berapakah bilangan tepi?`, tg5Svg(g), tg5OptsN(S / 2, [S, S / 2 + 1, S / 2 - 1, S - 2], null, true)); },
-    () => {
-      if (Math.random() < .5) { const n = ri(4, 5), g = tg5Make(tg5RG, n, n); tg5AddLoop(g, ri(0, n - 1)); tg5AddMulti(tg5RG, g); const m = g.E.length; return tg5Mcq('Berapakah <b>jumlah darjah</b> semua bucu?', tg5Svg(g), tg5OptsN(2 * m, [m, 2 * m - 1, 2 * m - 2, 2 * m + 2], null, true)); }
-      let ds, m; do { const n = ri(4, 6); m = ri(n, n + 4); ds = Array.from({ length: n - 1 }, () => ri(1, 4)); } while (2 * m - tg5Sum(ds) < 1 || 2 * m - tg5Sum(ds) > 6);
-      const x = 2 * m - tg5Sum(ds), g = tg5Make(tg5RG, 4, 5);
-      return tg5Mcq(`Graf ada ${m} tepi. Darjah ${ds.length} bucu: ${ds.join(', ')}. Darjah bucu terakhir?`, tg5Svg(g), tg5OptsN(x, [m - tg5Sum(ds), x + 1, x - 1, x + 2], null, true));
-    }
-  ],
-  jenis: [
-    () => { const kind = ri(0, 3), dir = kind % 2 === 1, wt = kind >= 2, n = ri(4, 5), g = tg5Make(tg5RG, n, n); if (dir) { g.dir = true; g.E.forEach(e => { if (Math.random() < .5) [e.a, e.b] = [e.b, e.a]; }); } if (wt) g.E.forEach(e => { e.w = ri(2, 12); }); return tg5Mcq('Apakah jenis graf ini?', tg5Svg(g), tg5OptsT(tg5JenisTxt(dir, wt), [0, 1, 2, 3].map(k => tg5JenisTxt(k % 2 === 1, k >= 2)))); },
-    () => { let g, v, c; do { const n = ri(4, 5); g = tg5Make(tg5RG, n, n + 1); g.dir = true; g.E.forEach(e => { if (Math.random() < .5) [e.a, e.b] = [e.b, e.a]; }); v = ri(0, n - 1); c = tg5Out(g, v); } while (c < 1); const io = tg5In(g, v); return tg5Mcq(`Berapakah tepi yang <b>keluar</b> dari bucu ${g.nm[v]}?`, tg5Svg(g), tg5OptsN(c, [io, c + io, c + 1, c - 1], null, false)); },
-    () => { const D = tg5Wnet(tg5RG, { five: Math.random() < .5 }), p = pick(D.P.filter(x => x.e.length >= 3).concat(D.P.filter(x => x.e.length >= 2))); const ws = p.e.map(i => D.g.E[i].w); return tg5Mcq(`Jumlah pemberat laluan <b>${tg5PStr(D.g, p)}</b>?`, tg5Svg(D.g), tg5OptsN(p.w, [p.w - ws[0], p.w + 1, p.w + ws[ws.length - 1], p.w - 1, p.w + 2], null, true)); }
-  ],
-  pokok: [
-    () => { const n = ri(5, 20), e = Math.random() < .6; return tg5Mcq(e ? `Sebuah pokok mempunyai ${n} bucu. Berapakah bilangan tepinya?` : `Sebuah pokok mempunyai ${n - 1} tepi. Berapakah bilangan bucunya?`, tg5Svg(tg5Make(tg5RG, 6, 5), { col: 'gr' }, 'Contoh pokok'), e ? tg5OptsN(n - 1, [n, n + 1, n - 2, 2 * n], null, true) : tg5OptsN(n, [n - 1, n - 2, n + 1, 2 * (n - 1)], null, true)); },
-    () => {
-      const n = 4, tree = tg5Make(tg5RG, n, n - 1), cyc = tg5Make(tg5RG, n, n), m5 = tg5Make(tg5RG, n, n + 1);
-      let dis; do { dis = tg5Make(tg5RG, n, n - 1, { conn: false }); } while (tg5Conn(dis));
-      const gs = shuffle([tree, cyc, m5, dis]), L = ['W', 'X', 'Y', 'Z'], a = L[gs.indexOf(tree)];
-      return tg5Mcq('Graf manakah ialah <b>pokok</b>?', tg5Four(tg5RG, gs), { opts: L, c: L.indexOf(a) });
-    },
-    () => { const n = ri(4, 6), m = ri(n + 1, Math.min(n + 4, n * (n - 1) / 2)), g = tg5Make(tg5RG, n, m), a = m - n + 1; return tg5Mcq('Berapakah tepi yang mesti dibuang supaya graf ini menjadi <b>pokok</b>?', tg5Svg(g, { col: 'gr' }), tg5OptsN(a, [m - n, n - 1, a + 1, m - n + 2], null, true)); }
-  ],
-  laluan: [
-    () => { const D = tg5Wnet(tg5RG, { five: true }), p = pick(D.P.filter(x => x.e.length === 2)); const ws = p.e.map(i => D.g.E[i].w); return tg5Mcq(`Jumlah pemberat laluan <b>${tg5PStr(D.g, p)}</b>?`, tg5Svg(D.g, { col: 'pu' }), tg5OptsN(p.w, [ws[0], ws[1], p.w + 1, p.w - 1, ws[0] * ws[1]], null, true)); },
-    () => { const D = tg5Wnet(tg5RG, { five: Math.random() < .5 }), g = D.g, ws = [...new Set(D.P.map(p => p.w))].sort((a, b) => a - b); return tg5Mcq(`Jarak <b>terpendek</b> dari ${g.nm[D.s]} ke ${g.nm[D.t]}?`, tg5Svg(g, { col: 'pu' }), tg5OptsN(D.best.w, ws.slice(1, 4).concat([D.best.w + 1, D.best.w - 1]), null, true)); },
-    () => {
-      const D = tg5Wnet(tg5RG, { tricky: true, dir: Math.random() < .4 }), g = D.g, others = shuffle(D.P.filter(p => p !== D.best)).slice(0, 3);
-      if (others.length < 3) return CQGEN.laluan[1]();
-      const A = tg5PStr(g, D.best), opts = shuffle([A, ...others.map(p => tg5PStr(g, p))]);
-      return { type: 'mcq', q: `Laluan <b>terpendek</b> dari ${g.nm[D.s]} ke ${g.nm[D.t]}?`, fig: tg5Svg(g, { col: 'pu' }), opts, c: opts.indexOf(A) };
-    }
-  ]
+  darjah: L => {
+    const n = ri(4, 5), g = tgMk(tgRG, n, ri(n, n + 1)), v = ri(0, n - 1);
+    if (L === 0) { const d = tgDeg(g)[v]; return tgMcq(`Darjah bagi bucu ${g.nm[v]} ialah`, tgSvg(g), d, [g.E.length, d + 1, d - 1, n]); }
+    if (L === 1) { tgGelung(g, v); const d = tgDeg(g)[v]; return tgMcq(`Darjah bagi bucu ${g.nm[v]} ialah`, tgSvg(g), d, [d - 1, d - 2, g.E.length, d + 1]); }
+    const k = ri(6, 14), d = tgDeg(tgMk(tgRG, 5, ri(6, 8))), S = tgSum(d); return Math.random() < .5 ? tgMcq(`Darjah bagi lima bucu ialah ${d.join(', ')}. Bilangan tepi graf itu ialah`, '', S / 2, [S, S / 2 + 1, 5, S / 2 - 1]) : tgMcq(`Sebuah graf mempunyai ${k} tepi. Jumlah darjahnya ialah`, '', 2 * k, [k, 2 * k - 1, 2 * k + 2, k + 2]);
+  },
+  jenis: L => {
+    if (L === 0) { const k = ri(0, 3), g = tgMk(tgRG, 4, 4); if (k & 1) tgArah(tgRG, g); if (k & 2) g.E.forEach(e => { e.w = ri(3, 20); }); const T = [0, 1, 2, 3].map(x => tgJenis(x & 1, x & 2)); return tgMcq('Gambar rajah menunjukkan', tgSvg(g), T[k], T.filter((_, x) => x !== k)); }
+    let g, v, a, b; do { g = tgTer(tgRG, 5, 6); v = ri(0, 4); a = tgIn(g, v); b = tgOut(g, v); } while (a === b || L === 1 && !b);
+    if (L === 1) return tgMcq(`Nilai ${tgDo(g.nm[v])} ialah`, tgSvg(g), b, [a, a + b, b + 1, b - 1]);
+    const e = pick(g.E), ada = new Set(g.E.map(x => tgEd(g, x))), W = shuffle(g.E.map(x => `(${g.nm[x.b]}, ${g.nm[x.a]})`)).filter(x => !ada.has(x)); return tgMcq('Antara berikut, yang manakah unsur bagi set tepi graf itu?', tgSvg(g), tgEd(g, e), W.slice(0, 3));
+  },
+  pokok: L => {
+    if (L === 0) { const n = ri(5, 20); return Math.random() < .5 ? tgMcq(`Bilangan tepi bagi pokok yang mempunyai ${n} bucu ialah`, '', n - 1, [n, n + 1, 2 * n]) : tgMcq(`Bilangan bucu bagi pokok yang mempunyai ${n} tepi ialah`, '', n + 1, [n, n - 1, 2 * n]); }
+    if (L === 1) { const G = shuffle([0, 1, 2, 3]).map(k => tgKecil(tgGr(tgRG, k, 5), .55)), h = ['W', 'X', 'Y', 'Z'], a = h[G.findIndex(tgPokok)]; return { type: 'mcq', q: 'Antara graf W, X, Y dan Z, yang manakah pokok?', fig: tgBanyak(G.map((g, i) => [g, h[i]]), 2), opts: h, c: h.indexOf(a) }; }
+    if (Math.random() < .5) { const n = ri(5, 6), m = n + ri(1, 3); return tgMcq('Berapakah bilangan tepi yang perlu dibuang untuk menghasilkan pokok?', tgSvg(tgMk(tgRG, n, m)), m - n + 1, [m - n, n - 1, m - n + 2]); }
+    const g = tgWg(tgRG, 4, 5, [3, 4, 5, 6, 7, 8, 9, 10]), S = tgSum(tgMin(g).map(i => g.E[i].w)), s = g.E.map(e => e.w).sort((a, b) => a - b), J = tgSum(s); return tgMcq('Jumlah pemberat minimum bagi pokok graf ini ialah', tgSvg(g), S, [s[0] + s[1] + s[2], J, S + s[3] - s[2], S + 1, S + 2]);
+  },
+  laluan: L => {
+    if (L === 0) { const D = tgNet(tgRG, 5, [2, 3, 4, 5, 6, 7, 8, 9], { x: false }), p = pick(D.P.filter(p => p.e.length === 2)), w = p.e.map(i => D.g.E[i].w); return tgMcq(`Jumlah pemberat bagi laluan ${tgLs(D.g, p)} ialah`, tgSvg(D.g), p.w, [w[1], w[0], p.w + 1, p.w - 1]); }
+    if (L === 1) { const D = tgNet(tgRG, 5, [2, 3, 4, 5, 6, 7, 8, 9]); return tgMcq(`Jarak terpendek dari ${D.g.nm[0]} ke ${D.g.nm[4]} ialah`, tgSvg(D.g), D.P[0].w, [...new Set(D.P.slice(1).map(p => p.w))]); }
+    const D = tgNet(tgRG, 6, [2, 3, 4, 5, 6, 7, 8, 9], { tipu: true, dir: Math.random() < .5, ok: (g, P) => P.length > 3 }); return tgMcq(`Laluan terpendek dari ${D.g.nm[0]} ke ${D.g.nm[5]} ialah`, tgSvg(D.g), tgLs(D.g, D.P[0]), D.P.slice(1, 4).map(p => tgLs(D.g, p)));
+  }
 };
 const CQT = { darjah: 'Darjah & tepi', jenis: 'Jenis graf', pokok: 'Subgraf & pokok', laluan: 'Laluan terpendek' };
-function tg5CqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.darjah;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['darjah', 'darjah', 'jenis', 'pokok', 'laluan'] : Object.keys(CQT);
-  return tg5CqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return tg5CqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
