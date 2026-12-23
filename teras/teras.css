@@ -114,7 +114,7 @@ sup .fr{vertical-align:baseline;font-size:1em;line-height:1.02}
 .fr .fr{font-size:.85em;line-height:1.05}
 .rt{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:baseline}
 .rts{-webkit-text-fill-color:transparent;width:.62em;margin-right:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M4 62 L20 54 L44 90 L88 3 L100 3' fill='none' stroke='%23000' stroke-width='1.8' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M4 62 L20 54 L44 90 L88 3 L100 3' fill='none' stroke='%23000' stroke-width='1.8' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;flex:none}
-.rtx{border-top:max(1.5px,.075em) solid currentColor;padding:.04em .12em 0 .08em;line-height:1.1}
+.rtx{align-self:baseline;border-top:max(1.5px,.075em) solid currentColor;padding:.04em .12em 0 .08em;line-height:1.1}
 .rti{font-size:.55em;line-height:1;margin-right:-.36em;align-self:flex-start;position:relative;top:-.12em;z-index:1}
 .rtx .fr{margin-top:.08em}
 .rt:has(>.rtx .fr){vertical-align:middle}

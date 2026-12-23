@@ -1,181 +1,310 @@
 'use strict';
 /* =================== NISBAH, KADAR DAN PERKADARAN · SOALAN BAB 3 (Tingkatan 1, KP2027) =================== */
-// Semua nama global berawalan "nk" / "NK".
+// Semua nama global berawalan "nk" / "NK". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Situasi ditulis penuh satu per satu bersama set nombor yang munasabah (tiada ayat bercantum rawak).
 
-const nkG = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const nkG = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
 const nkGs = a => a.reduce(nkG);
 const nkL = (a, b) => a / nkG(a, b) * b;
-const nkR = a => a.join(' : ');
+const nkB = v => +(+v).toFixed(6);
+const nkN = v => { const [a, b] = String(nkB(v)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (b ? '.' + b : ''); };
+const nkRM = v => 'RM' + (Number.isInteger(nkB(v)) ? nkN(v) : (([a, b]) => nkN(+a) + '.' + b)(nkB(v).toFixed(2).split('.')));
+const nkR = a => a.map(v => typeof v === 'number' ? nkN(v) : v).join(' : ');
 const nkSimp = a => { const g = nkGs(a); return a.map(v => v / g); };
+const nkList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : '' + a[0];
+const nkC = (w, a, b) => (w || '') + fr(a, b);
 const nkRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
 const nkRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
-const nkRM = v => 'RM' + (Number.isInteger(v) ? String(v) : v.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const nkD = v => String(Math.round(v * 1000) / 1000);
 const nkPrim = (r, k, max) => { for (let t = 0; t < 200; t++) { const a = []; for (let i = 0; i < k; i++) a.push(r.i(1, max)); if (nkGs(a) === 1 && new Set(a).size === k) return a; } return k === 2 ? [2, 3] : [2, 3, 4]; };
+const nkml = 'm<i>l</i>';
+const nkI = s => `<i>${s}</i>`;
+const nkAmbil = (r, i, a, k = 3) => i == null ? r.p(a) : a[i * k % a.length];  // bank: ambil berselang supaya tidak berulang
+const NKNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Danish'];
 
-/* =================== QV =================== */
-const QV = {
-  tulis: [
-    d => ({ q: `${d.cerita} Tulis nisbah ${d.urutan}.` }),
-    d => ({ q: `${d.cerita} Nyatakan nisbah ${d.urutan} dalam bentuk termudah.` }),
-    d => ({ q: `${d.cerita} Apakah nisbah ${d.urutan}?` })
-  ],
-  termudah: [
-    d => ({ q: `Ungkapkan ${d.e} dalam bentuk termudah.` }),
-    d => ({ q: `Permudahkan nisbah ${d.e}.` }),
-    d => ({ q: `Tulis ${d.e} sebagai nisbah dalam bentuk termudah.` }),
-    d => { const N = vnama(); return Object.assign({ q: `${N} menulis ${d.e} sebagai ${d.wrong} dalam bentuk termudah. Adakah ${N} betul?` }, salah(N, d.ans, 'Bahagi semua sebutan dengan FSTB sehingga tiada faktor sepunya selain 1.')); }
-  ],
-  setara: [
-    d => ({ q: `Cari nilai x jika ${d.e}.` }),
-    d => ({ q: `Diberi ${d.e} ialah nisbah setara. Tentukan x.` }),
-    d => ({ q: `Lengkapkan nisbah setara: ${d.e.replace('x', '___')}` })
-  ],
-  gabung: [d => ({ q: d.q }), d => ({ q: d.q.replace('Ungkapkan', 'Tulis') })],
-  kadar: [d => ({ q: d.q }), d => ({ q: d.q.replace('Hitung', 'Cari') }), d => ({ q: d.q.replace('Hitung', 'Tentukan') })],
-  perkadaran: [
-    d => ({ q: `Adakah ${d.e} suatu perkadaran? Tunjukkan pengiraan.` }),
-    d => ({ q: `Tentukan sama ada ${d.e} membentuk perkadaran.` }),
-    d => ({ q: `${vnama()} berkata ${d.e} ialah perkadaran. Adakah dia betul?`, ans: d.ok ? `Betul. ${d.ans}` : `Tidak betul. ${d.ans}` })
-  ],
-  cariX: [
-    d => ({ q: `Cari nilai x dalam perkadaran ${d.e}.` }),
-    d => ({ q: `Dengan kaedah darab silang, selesaikan ${d.e}.` }),
-    d => ({ q: `Diberi ${d.e}. Hitung x.` })
-  ],
-  masalah: [d => ({ q: d.q }), d => ({ q: /Berapakah/.test(d.q) ? d.q.replace('Berapakah', 'Hitung').replace(/\?$/, '.') : d.q })]
-};
+// soalan panjang: ayat situasi, kemudian bahagian (a), (b), …
+const nkJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const nkA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const nkTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// jalan kerja: bahagikan setiap bahagian dengan FSTB
+const nkPer = v => { const g = nkGs(v); return g === 1 ? [`${nkR(v)} sudah dalam bentuk termudah.`] : [`FSTB bagi ${nkList(v.map(nkN))} ialah ${nkN(g)}.`, `${nkR(v)} = ${v.map(x => fr(nkN(x), nkN(g))).join(' : ')} = ${nkR(nkSimp(v))}`]; };
+const nkKem = a => ({ pec: fr(a[0], a[1]), dec: nkN(a[0] / a[1]), pct: nkN(a[0] / a[1] * 100) + '%' });
 
-/* =================== penjana =================== */
+/* =================== rajah =================== */
+const NKW = ['tr', 'am', 'pk', 'gr'];
+const nkT = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 18}" font-weight="600" fill="var(--${o.c || 'tx'})">${t}</text>`;
+const nkTs = t => `<tspan font-style="italic">${t}</tspan>`;
+// model bar: baris = [nama, bilangan bahagian, nota di hujung]
+function nkBar(baris) {
+  const mx = Math.max(...baris.map(b => b[1])), nota = baris.some(b => b[2]), u = Math.min(46, (nota ? 235 : 330) / mx), H = baris.length * 58 + 12;
+  return `<svg viewBox="0 0 470 ${H}" role="img" aria-label="Model bar">${baris.map(([nm, n, t], k) => { const y = 10 + k * 58; return nkT(112, y + 27, nm, { a: 'end' }) + Array.from({ length: n }, (_, i) => `<rect x="${(124 + i * u).toFixed(1)}" y="${y}" width="${u.toFixed(1)}" height="42" fill="var(--${NKW[k]})" fill-opacity=".45" stroke="var(--tx)" stroke-width="1.5"/>`).join('') + (t ? nkT(134 + n * u, y + 27, t, { a: 'start' }) : ''); }).join('')}</svg>`;
+}
+// carta pai ikut skala: bhg = [nama, nilai, label]
+function nkPai(bhg) {
+  const T = bhg.reduce((s, b) => s + b[1], 0), cx = 210, cy = 128, R = 96; let a = -Math.PI / 2, s = '';
+  bhg.forEach(([nm, v, lab], k) => {
+    const b = a + v / T * 2 * Math.PI, m = (a + b) / 2, P = (q, z) => [(cx + z * Math.cos(q)).toFixed(1), (cy + z * Math.sin(q)).toFixed(1)], [x1, y1] = P(a, R), [x2, y2] = P(b, R), [lx, ly] = P(m, R * .6), c = Math.cos(m);
+    s += `<path d="M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 ${b - a > Math.PI ? 1 : 0} 1 ${x2} ${y2}Z" fill="var(--${NKW[k]})" fill-opacity=".42" stroke="var(--tx)" stroke-width="1.5"/>` + (v / T < .14 ? '' : nkT(lx, +ly + 6, lab, { s: 17 }));
+    const [ex, ey] = P(m, R + 14); s += nkT(ex, +ey + 6, v / T < .14 ? `${nm}, ${lab}` : nm, { s: 16, a: c > .25 ? 'start' : c < -.25 ? 'end' : 'middle' }); a = b;
+  });
+  return `<svg viewBox="0 0 420 262" role="img" aria-label="Carta pai">${s}</svg>`;
+}
+// a bulatan dan b segi tiga
+function nkBentuk(a, b) {
+  const n = 6, dx = 62, ba = Math.ceil(a / n), bb = Math.ceil(b / n), H = (ba + bb) * 54 + 22; let s = '';
+  for (let i = 0; i < a; i++) s += `<circle cx="${50 + (i % n) * dx}" cy="${32 + Math.floor(i / n) * 54}" r="19" fill="var(--gr)" fill-opacity=".55" stroke="var(--tx)" stroke-width="1.5"/>`;
+  for (let i = 0; i < b; i++) { const x = 50 + (i % n) * dx, y = 36 + (ba + Math.floor(i / n)) * 54; s += `<polygon points="${x - 21},${y + 18} ${x},${y - 19} ${x + 21},${y + 18}" fill="var(--am)" fill-opacity=".55" stroke="var(--tx)" stroke-width="1.5"/>`; }
+  return `<svg viewBox="0 0 410 ${H}" role="img" aria-label="Bulatan dan segi tiga">${s}</svg>`;
+}
+// segi tiga bersudut tegak di Q, ikut skala
+function nkTiga(p, q, h, L) {
+  const k = Math.min(250 / q, 170 / p), W = q * k, H = p * k, x0 = 200 - W / 2, y0 = 206;
+  return `<svg viewBox="0 0 400 246" role="img" aria-label="Segi tiga bersudut tegak"><polygon points="${x0},${y0} ${x0 + W},${y0} ${x0},${y0 - H}" fill="var(--tr)" fill-opacity=".18" stroke="var(--tx)" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x0} ${y0 - 14}h14v14" fill="none" stroke="var(--tx)" stroke-width="2"/>${nkT(x0 - 6, y0 - H - 6, nkTs(L[0]))}${nkT(x0 - 14, y0 + 18, nkTs(L[1]))}${nkT(x0 + W + 14, y0 + 18, nkTs(L[2]))}${nkT(x0 - 12, y0 - H / 2 + 6, p + ' cm', { a: 'end', s: 17 })}${nkT(x0 + W / 2, y0 + 24, q + ' cm', { s: 17 })}${nkT(x0 + W / 2 + 14, y0 - H / 2 - 8, h + ' cm', { a: 'start', s: 17 })}</svg>`;
+}
+
+/* =================== QV: cara tanya =================== */
+const QV = { soalan: [d => ({ q: d.q })] };
+const nkSp = s => s.replace(/ : /g, '\u00a0:\u00a0');  // nisbah tidak terputus di hujung baris
+const nkPjg = q => q.includes('class="qj"') || q.replace(/<[^>]*>/g, '').length < 150 ? q : nkJ(q);
+const nkQ = (q, ans, work, fig, figAns) => GEN_LQ('soalan', { q: nkSp(nkPjg(q)), ans: nkSp(ans), work: work.map(nkSp) }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const nkS = (senarai) => (r, i) => { const o = senarai[i == null ? r.i(0, senarai.length - 1) : i % senarai.length](r); return nkQ(o.q, o.ans, o.work, o.fig, o.figAns); };
+
 const NK = {};
-// ---- 3.1 ----
-const NKCTX = [
-  (a, b, c) => [`Sebuah kek memerlukan ${a} cawan tepung, ${b} cawan gula dan ${c} cawan susu.`, ['tepung', 'gula', 'susu']],
-  (a, b, c) => [`Dalam sebuah kelas, terdapat ${a} murid lelaki, ${b} murid perempuan dan ${c} orang guru pembimbing.`, ['murid lelaki', 'murid perempuan', 'guru pembimbing']],
-  (a, b, c) => [`Sebuah bekas mengandungi ${a} guli merah, ${b} guli biru dan ${c} guli hijau.`, ['guli merah', 'guli biru', 'guli hijau']],
-  (a, b, c) => [`Sebuah bengkel menerima ${a} buah kereta, ${b} buah motosikal dan ${c} buah lori minggu ini.`, ['kereta', 'motosikal', 'lori']]
+/* =================== 3.1 · mudah =================== */
+// nisbah dua dan tiga kuantiti daripada satu situasi (nilai sudah dalam bentuk termudah)
+NK.tulis = nkS([
+  r => { const [a, b, c] = r.p([[5, 2, 3], [7, 3, 4], [4, 3, 5]]); return { q: nkJ(`Puan Halimah menggunakan ${a} cawan tepung gandum, ${b} cawan gula dan ${c} cawan susu untuk membuat lempeng. Nyatakan`, 'nisbah gula kepada susu.', 'nisbah tepung gandum kepada gula kepada susu.'), ans: nkA(nkR([b, c]), nkR([a, b, c])), work: ['Tulis nisbah mengikut susunan yang diminta.', `Gula : Susu = ${nkR([b, c])}`, `Tepung gandum : Gula : Susu = ${nkR([a, b, c])}`] }; },
+  r => { const [a, b, c] = r.p([[8, 5, 3], [11, 4, 7], [9, 7, 2]]); return { q: nkJ(`Di sebuah kandang, terdapat ${a} ekor kambing, ${b} ekor lembu dan ${c} ekor kuda. Nyatakan`, 'nisbah bilangan lembu kepada bilangan kambing.', 'nisbah bilangan kuda kepada bilangan lembu kepada bilangan kambing.'), ans: nkA(nkR([b, a]), nkR([c, b, a])), work: ['Tulis nisbah mengikut susunan yang diminta.', `Lembu : Kambing = ${nkR([b, a])}`, `Kuda : Lembu : Kambing = ${nkR([c, b, a])}`] }; },
+  r => { const [a, b, c] = r.p([[13, 6, 5], [10, 9, 7], [15, 8, 4]]); return { q: nkJ(`Di tempat letak kereta sebuah klinik, terdapat ${a} buah kereta, ${b} buah motosikal dan ${c} buah van. Nyatakan`, 'nisbah bilangan van kepada bilangan kereta.', 'nisbah bilangan kereta kepada bilangan motosikal kepada bilangan van.'), ans: nkA(nkR([c, a]), nkR([a, b, c])), work: ['Tulis nisbah mengikut susunan yang diminta.', `Van : Kereta = ${nkR([c, a])}`, `Kereta : Motosikal : Van = ${nkR([a, b, c])}`] }; },
+  r => { const [a, b, c] = r.p([[4, 7, 3], [5, 9, 4], [3, 8, 5]]); return { q: nkJ(`${r.p(['Zulhilmi', 'Yong Sheng', 'Pravin'])} menyusun ${a} helai kemeja, ${b} helai baju-T dan ${c} helai seluar di dalam almari. Nyatakan`, 'nisbah bilangan kemeja kepada bilangan seluar.', 'nisbah bilangan baju-T kepada bilangan kemeja kepada bilangan seluar.'), ans: nkA(nkR([a, c]), nkR([b, a, c])), work: ['Tulis nisbah mengikut susunan yang diminta.', `Kemeja : Seluar = ${nkR([a, c])}`, `Baju-T : Kemeja : Seluar = ${nkR([b, a, c])}`] }; }
+]);
+// [teks, nilai dalam unit sepunya], …, pertukaran unit
+const NKU2 = [
+  [['RM3', 300], ['450 sen', 450], 'RM3 = 300 sen'], [['45 minit', 45], ['2 jam', 120], '2 jam = 120 minit'], [['600 g', 600], ['1.5 kg', 1500], '1.5 kg = 1 500 g'], [['80 cm', 80], ['2 m', 200], '2 m = 200 cm'],
+  [['28 hari', 28], ['6 minggu', 42], '6 minggu = 42 hari'], [[`750 ${nkml}`, 750], ['2 liter', 2000], `2 liter = 2 000 ${nkml}`], [['1.2 km', 1200], ['800 m', 800], '1.2 km = 1 200 m'], [['90 sen', 90], ['RM2.70', 270], 'RM2.70 = 270 sen'],
+  [['36 jam', 36], ['2 hari', 48], '2 hari = 48 jam'], [['25 mm', 25], ['4 cm', 40], '4 cm = 40 mm'], [['3 kg', 3000], ['750 g', 750], '3 kg = 3 000 g'], [['50 saat', 50], ['3 minit', 180], '3 minit = 180 saat']
 ];
-NK.tulis = r => {
-  const three = r.i(0, 1) === 1, m = r.i(1, 4), base = nkPrim(r, 3, 6).map(v => v * m), [cer, nm] = r.p(NKCTX)(...base);
-  const idx = three ? [0, 1, 2] : r.p([[0, 1], [1, 0], [0, 2], [2, 1]]);
-  const vals = idx.map(i => base[i]), s = nkSimp(vals);
-  return GEN_LQ('tulis', { cerita: cer, urutan: idx.map(i => nm[i]).join(' kepada '), ans: nkR(s), work: [`${idx.map(i => nm[i]).join(' : ')} = ${nkR(vals)}`, nkGs(vals) > 1 ? `Bahagi dengan FSTB ${nkGs(vals)}: ${nkR(s)}` : 'Sudah dalam bentuk termudah.'] });
+const nkWakil = d => { const t = d.slice(-1)[0], k = d.slice(0, -1), v = k.map(x => x[1]), s = nkSimp(v); return nkQ(`Wakilkan perkaitan antara ${k.length === 2 ? 'dua' : 'tiga'} kuantiti berikut dalam bentuk ${k.length === 2 ? `${nkI('a')} : ${nkI('b')}` : `${nkI('a')} : ${nkI('b')} : ${nkI('c')}`}. Seterusnya, ungkapkan nisbah itu dalam bentuk termudah.<br>${k.map(x => x[0]).join(' kepada ')}`, nkR(v) === nkR(s) ? nkR(s) : `${nkR(v)} = ${nkR(s)}`, [`Tukarkan kepada unit yang sama: ${t}`, ...nkPer(v)]); };
+NK.wakil2 = r => nkWakil(r.p(NKU2));
+NK.setara = (r, i) => {
+  const tiga = i == null ? r.i(0, 2) === 0 : i % 4 === 3, b = nkPrim(r, tiga ? 3 : 2, tiga ? 7 : 9), m = r.i(2, tiga ? 6 : 9), v = b.map(x => x * m), bahagi = i == null ? r.i(0, 1) : i % 2, [A, Z] = bahagi ? [v, b] : [b, v], buka = r.i(0, b.length - 1), f = Z.map((x, j) => j === buka ? x : '___');
+  return nkQ(`Lengkapkan nisbah setara yang berikut.<br>${nkR(A)} = ${nkR(f)}`, `${nkR(A)} = ${nkR(Z)}`, [bahagi ? `${A[buka]} ÷ ${m} = ${Z[buka]}` : `${A[buka]} × ${m} = ${Z[buka]}`, `${bahagi ? 'Bahagikan' : 'Darabkan'} bahagian yang lain dengan ${m} juga.`, ...A.map((x, j) => j === buka ? '' : `${x} ${bahagi ? '÷' : '×'} ${m} = ${Z[j]}`).filter(Boolean)]);
 };
-NK.termudah = r => {
-  const k = r.p([2, 3]), m = r.p([2, 3, 4, 5, 6, 8, 12]), b = nkPrim(r, k, 9), v = b.map(x => x * m);
-  const pp = m % 2 === 0 ? 2 : m % 3 === 0 ? 3 : 5, w = v.map(x => x / pp), wrong = nkR(w) === nkR(b) ? nkR(b.map(x => x * 2)) : nkR(w);
-  return GEN_LQ('termudah', { e: nkR(v), ans: nkR(b), wrong, work: [`FSTB bagi ${v.join(', ')} = ${m}`, `${nkR(v)} ÷ ${m} = ${nkR(b)}`] });
+NK.termudah = (r, i) => { const k = i == null ? r.p([2, 3]) : 2 + i % 2, m = r.p([3, 4, 5, 6, 8, 9, 12]), v = nkPrim(r, k, 9).map(x => x * m); return nkQ(`Ungkapkan ${nkR(v)} dalam bentuk termudah.`, nkR(nkSimp(v)), nkPer(v)); };
+NK.peratus = r => { const v = r.p([[20, 45, 35], [30, 50], [12, 28, 60], [64, 16], [25, 40, 35], [18, 42], [8, 24, 68], [55, 30, 15], [75, 45], [36, 24, 40]]), g = nkGs(v); return nkQ(`Ungkapkan ${v.map(x => x + '%').join(' : ')} dalam bentuk termudah.`, nkR(nkSimp(v)), [`Tulis nisbah tanpa simbol %: ${nkR(v)}`, ...nkPer(v)]); };
+NK.bentuk = (r, i) => { const [a, b] = nkAmbil(r, i, [[4, 6], [6, 9], [8, 6], [6, 10], [9, 12], [10, 4], [8, 12], [12, 9], [3, 9]]), t = r.i(0, 1), v = t ? [b, a] : [a, b], n = t ? ['segi tiga', 'bulatan'] : ['bulatan', 'segi tiga']; return nkQ(`Gambar rajah menunjukkan beberapa bulatan dan segi tiga.<br>Ungkapkan nisbah bilangan ${n[0]} kepada bilangan ${n[1]} dalam bentuk termudah.`, nkR(nkSimp(v)), [`Bilangan bulatan = ${a}, bilangan segi tiga = ${b}`, ...nkPer(v)], nkBentuk(a, b)); };
+NK.modelbar = (r, i) => {
+  const [a, b] = nkAmbil(r, i, [[3, 5], [4, 3], [2, 7], [5, 4], [6, 5], [1, 4], [3, 7], [5, 2]]), [x, y] = r.p([['Aina', 'Kavitha'], ['Hakim', 'Wei Jie'], ['Nurin', 'Mei Xin'], ['Danish', 'Arvind']]), o = nkAmbil(r, i, ['bilangan setem', 'wang simpanan', 'jisim surat khabar'], 1), g = o === 'bilangan setem' ? 'jumlah setem' : o === 'wang simpanan' ? 'jumlah wang simpanan' : 'jumlah jisim surat khabar';
+  return nkQ(nkJ(`Model bar menunjukkan ${o} yang dikumpul oleh ${x} dan ${y}. Setiap bahagian adalah sama besar. Nyatakan`, `nisbah ${o} ${x} kepada ${o} ${y}.`, `nisbah ${o} ${y} kepada ${g} mereka.`), nkA(nkR([a, b]), nkR([b, a + b])), [`${x} = ${a} bahagian, ${y} = ${b} bahagian`, `Jumlah bahagian = ${a} + ${b} = ${a + b}`, `${y} : Jumlah = ${nkR([b, a + b])}`], nkBar([[x, a], [y, b]]));
 };
-const NKUNIT = [
-  [45, 'minit', 2, 'jam', 60], [40, 'minit', 3, 'jam', 60], [750, 'g', 2, 'kg', 1000], [600, 'g', 4, 'kg', 1000],
-  [80, 'cm', 2, 'm', 100], [35, 'cm', 1, 'm', 100], [50, 'sen', 3, 'ringgit (RM3)', 100], [250, 'ml', 2, 'liter', 1000]
+NK.adakah = (r, i) => {
+  const [a, b] = nkAmbil(r, i, [[[6, 9], [10, 15]], [[4, 10], [6, 15]], [[12, 16], [9, 12]], [[8, 12], [10, 14]], [[15, 20], [18, 24]], [[6, 8], [15, 18]], [[14, 21], [8, 12]], [[5, 15], [8, 32]], [[20, 25], [12, 16]], [[9, 6], [21, 14]]]), s = nkSimp(a), t = nkSimp(b), ok = nkR(s) === nkR(t);
+  return nkQ(`Tentukan sama ada ${nkR(a)} dan ${nkR(b)} ialah nisbah setara atau bukan. Berikan sebab untuk jawapan anda.`, ok ? `Ya. Kedua-dua nisbah itu ialah ${nkR(s)} dalam bentuk termudah.` : `Bukan. Dalam bentuk termudah, ${nkR(a)} ialah ${nkR(s)} tetapi ${nkR(b)} ialah ${nkR(t)}.`, [`${nkR(a)} = ${nkR(s)}`, `${nkR(b)} = ${nkR(t)}`, ok ? 'Bentuk termudah kedua-dua nisbah itu adalah sama.' : 'Bentuk termudah kedua-dua nisbah itu adalah berbeza.']);
+};
+const nkDua = v => { const s = nkSimp(v); return [`Pelbagai jawapan. Contoh jawapan: ${nkR(s)} dan ${nkR(v.map(x => x * 2))}`, [`Bahagi setiap bahagian dengan ${nkGs(v)}: ${nkR(s)}`, `Darab setiap bahagian dengan 2: ${nkR(v.map(x => x * 2))}`]]; };
+NK.dua = nkS([
+  r => { const v = r.p([[6, 4], [9, 3], [10, 4]]), [ans, work] = nkDua(v); return { q: `Seorang tukang cat mencampurkan cat biru dan cat putih dalam nisbah ${nkR(v)}.<br>Berikan dua nisbah setara yang mungkin bagi campuran cat itu.`, ans, work }; },
+  r => { const v = r.p([[3, 9], [4, 10], [2, 6]]), [ans, work] = nkDua(v); return { q: `Encik Murugan membancuh simen dan pasir dalam nisbah ${nkR(v)}.<br>Berikan dua nisbah setara yang mungkin bagi bancuhan itu.`, ans, work }; },
+  r => { const v = r.p([[2, 8], [4, 18], [3, 12]]), [ans, work] = nkDua(v); return { q: `Puan Zaiton membancuh sirap dan air dalam nisbah ${nkR(v)}.<br>Berikan dua nisbah setara yang mungkin bagi bancuhan itu.`, ans, work }; }
+]);
+
+/* =================== 3.1 · sederhana =================== */
+const NKU3 = [
+  [['40 minit', 40], ['1.5 jam', 90], ['1 200 saat', 20], '1.5 jam = 90 minit, 1 200 saat = 20 minit'], [['2.4 kg', 2400], ['800 g', 800], ['1.6 kg', 1600], '2.4 kg = 2 400 g, 1.6 kg = 1 600 g'],
+  [[nkC(1, 1, 4) + ' liter', 1250], [nkC(2, 1, 2) + ' liter', 2500], [`750 ${nkml}`, 750], `${nkC(1, 1, 4)} liter = 1 250 ${nkml}, ${nkC(2, 1, 2)} liter = 2 500 ${nkml}`], [['120 cm', 120], [nkC(1, 1, 5) + ' m', 120], ['900 mm', 90], `${nkC(1, 1, 5)} m = 120 cm, 900 mm = 90 cm`],
+  [['48 jam', 2], ['5 hari', 5], ['3 minggu', 21], '48 jam = 2 hari, 3 minggu = 21 hari'], [['RM1.50', 150], ['80 sen', 80], ['RM2.40', 240], 'RM1.50 = 150 sen, RM2.40 = 240 sen'],
+  [[`350 ${nkml}`, 350], ['0.5 liter', 500], ['1.4 liter', 1400], `0.5 liter = 500 ${nkml}, 1.4 liter = 1 400 ${nkml}`], [['3 minggu', 21], ['14 hari', 14], ['5 minggu', 35], '3 minggu = 21 hari, 5 minggu = 35 hari'],
+  [['0.6 km', 600], ['450 m', 450], ['1.5 km', 1500], '0.6 km = 600 m, 1.5 km = 1 500 m'], [[nkC(2, 3, 4) + ' kg', 2750], ['1 500 g', 1500], [nkC(1, 1, 4) + ' kg', 1250], `${nkC(2, 3, 4)} kg = 2 750 g, ${nkC(1, 1, 4)} kg = 1 250 g`]
 ];
-NK.unit = r => {
-  const [a, ua, b, ub, f] = r.p(NKUNIT), B = b * f, s = nkSimp([a, B]);
-  return GEN_LQ('termudah', { e: `${a} ${ua} : ${b} ${ub}`, ans: nkR(s), wrong: nkR(nkSimp([a, b])), work: [`Tukar kepada unit yang sama: ${b} ${ub.split(' ')[0]} = ${B} ${ua}`, `${a} : ${B}`, `Bahagi dengan FSTB ${nkG(a, B)}: ${nkR(s)}`] });
-};
+NK.wakil3 = r => nkWakil(r.p(NKU3));
 NK.pecahan = r => {
-  const k = r.i(0, 2);
-  if (k === 0) { const [p, q] = r.p([[[1, 2], [3, 4]], [[2, 3], [1, 6]], [[3, 4], [5, 8]], [[1, 3], [2, 5]], [[3, 5], [1, 2]]]); const L = nkL(p[1], q[1]), A = p[0] * L / p[1], B = q[0] * L / q[1], s = nkSimp([A, B]);
-    return GEN_LQ('termudah', { e: `${fr(p[0], p[1])} : ${fr(q[0], q[1])}`, ans: nkR(s), wrong: `${p[0]} : ${q[0]}`, work: [`Darab kedua-dua sebutan dengan GSTK penyebut, ${L}`, `${A} : ${B}`, s[0] !== A ? `Permudahkan: ${nkR(s)}` : `Sudah termudah: ${nkR(s)}`] }); }
-  if (k === 1) { const a = r.p([0.4, 0.6, 1.2, 0.8, 2.5, 1.5]), b = r.p([1.5, 0.9, 2, 3.6, 0.5, 1.8]); if (a === b) return NK.pecahan(r); const A = Math.round(a * 10), B = Math.round(b * 10), s = nkSimp([A, B]);
-    return GEN_LQ('termudah', { e: `${a} : ${b}`, ans: nkR(s), wrong: `${A} : ${B}`, work: [`Darab dengan 10: ${A} : ${B}`, `Bahagi dengan FSTB ${nkG(A, B)}: ${nkR(s)}`] }); }
-  const a = r.p([20, 25, 30, 40, 45, 60, 75]), b = r.p([15, 35, 50, 80, 90, 100]); if (a === b) return NK.pecahan(r); const s = nkSimp([a, b]);
-  return GEN_LQ('termudah', { e: `${a}% : ${b}%`, ans: nkR(s), wrong: `${a / 5} : ${b}`, work: [`${a}% : ${b}% = ${a} : ${b}`, `Bahagi dengan FSTB ${nkG(a, b)}: ${nkR(s)}`] });
+  // [nombor bulat, pengangka, penyebut]
+  const d = r.p([[[0, 2, 3], [0, 5, 6]], [[0, 3, 4], [0, 2, 5]], [[0, 1, 6], [0, 3, 8]], [[0, 4, 5], [0, 7, 10]], [[1, 1, 2], [2, 1, 3]], [[1, 3, 4], [1, 1, 6]], [[0, 1, 2], [0, 2, 3], [0, 3, 4]], [[0, 1, 4], [0, 5, 6], [0, 2, 3]], [[0, 3, 5], [0, 1, 2], [0, 3, 10]], [[1, 1, 5], [0, 1, 2], [2, 1, 10]]]);
+  const L = d.map(x => x[2]).reduce(nkL), v = d.map(([w, a, b]) => (w * b + a) * L / b), e = d.map(x => nkC(...x)), camp = d.some(x => x[0]), t = d.map(([w, a, b]) => fr(w * b + a, b));
+  return nkQ(`Ungkapkan ${e.join(' : ')} dalam bentuk termudah.`, nkR(nkSimp(v)), [camp ? `Tukarkan nombor bercampur kepada pecahan: ${t.join(' : ')}` : '', `Darabkan dengan ${L}, iaitu GSTK bagi ${nkList(d.map(x => x[2]).filter((x, i, a) => a.indexOf(x) === i))}.`, `${t.map(x => `${x} × ${L}`).join(' : ')} = ${nkR(v)}`, nkGs(v) > 1 ? nkPer(v)[1] : ''].filter(Boolean));
 };
-NK.setara = r => {
-  const three = r.i(0, 2) === 0, b = nkPrim(r, three ? 3 : 2, 9), m = r.i(2, 9), v = b.map(x => x * m), pos = r.i(0, b.length - 1);
-  const shown = v.map((x, i) => i === pos ? 'x' : x);
-  return GEN_LQ('setara', { e: `${nkR(b)} = ${nkR(shown)}`, ans: `x = ${v[pos]}`, work: [`Cari pendarab: ${b[(pos + 1) % b.length]} × ? = ${v[(pos + 1) % b.length]} → ${m}`, `x = ${b[pos]} × ${m} = ${v[pos]}`] });
+NK.perpuluhan = r => { const [d, k] = r.p([[[0.6, 1.5, 2.1], 10], [[2.4, 0.8, 3.2], 10], [[0.05, 0.15, 0.4], 100], [[1.2, 0.9, 1.8], 10], [[0.12, 0.3, 0.48], 100], [[3.5, 1.4, 2.1], 10], [[0.75, 0.5, 1.25], 100], [[0.36, 0.2, 0.08], 100]]), v = d.map(x => nkB(x * k)); return nkQ(`Ungkapkan ${nkR(d)} dalam bentuk termudah.`, nkR(nkSimp(v)), [`Darabkan dengan ${k} supaya semua bahagian menjadi nombor bulat.`, `${d.map(x => `${x} × ${k}`).join(' : ')} = ${nkR(v)}`, ...nkPer(v)]); };
+NK.setaraPec = r => {
+  const [d, j, m] = r.p([[[[1, 1], [5, 2], [3, 1]], 1, 12], [[[2, 1], [4, 3], [1, 1]], 1, 15], [[[1, 2], [3, 1], [2, 1]], 0, 14], [[[3, 1], [1, 1], [7, 4]], 2, 16], [[[2, 3], [1, 1], [4, 1]], 0, 18], [[[1, 1], [6, 5], [2, 1]], 1, 20]]), v = d.map(([a, b]) => a * m / b), T = d.map(([a, b]) => b === 1 ? a : fr(a, b));
+  return nkQ(`Lengkapkan nisbah setara yang berikut.<br>${T.join(' : ')} = ${nkR(v.map((x, i) => i === j ? x : '___'))}`, `${T.join(' : ')} = ${nkR(v)}`, [`Cari pendarab: ${v[j]} ÷ ${T[j]} = ${v[j]} × ${fr(d[j][1], d[j][0])} = ${m}`, ...T.map((t, i) => i === j ? '' : `${t} × ${m} = ${v[i]}`).filter(Boolean)]);
 };
-NK.gabung = (r, idx) => {
-  const k = idx == null ? r.i(0, 2) : idx % 3;
-  if (k === 0) { // a:b dan b:c -> a:b:c
-    let a, b1, b2, c; do { [a, b1] = nkPrim(r, 2, 7); [b2, c] = nkPrim(r, 2, 7); } while (b1 === b2);
-    const L = nkL(b1, b2), A = a * L / b1, C = c * L / b2, s = nkSimp([A, L, C]);
-    return GEN_LQ('gabung', { q: `Nisbah wang Ali kepada wang Bala ialah ${a} : ${b1}, manakala nisbah wang Bala kepada wang Chong ialah ${b2} : ${c}. Ungkapkan nisbah wang Ali : Bala : Chong dalam bentuk termudah.`, ans: nkR(s), work: [`Samakan sebutan Bala: GSTK bagi ${b1} dan ${b2} = ${L}`, `Ali : Bala = ${A} : ${L}; Bala : Chong = ${L} : ${C}`, `Ali : Bala : Chong = ${nkR([A, L, C])}${nkGs([A, L, C]) > 1 ? ' = ' + nkR(s) : ''}`] });
-  }
-  if (k === 1) { const [p, q] = r.p([[1, 3], [3, 1], [1, 4], [2, 3], [3, 2], [1, 9], [3, 7], [7, 3], [9, 11], [7, 13], [3, 17], [6, 19], [12, 13]]); const t = p + q;
-    return GEN_LQ('gabung', { q: `Nisbah murid yang suka bola sepak kepada murid yang suka badminton ialah ${p} : ${q}. (a) Lukis model bar. (b) Ungkapkan bilangan murid yang suka bola sepak sebagai pecahan daripada jumlah murid. (c) Ungkapkan sebagai peratusan.`, ans: `(b) ${fr(p, t)} (c) ${nkD(p / t * 100)}%`, work: [`Bola sepak ${p} unit, badminton ${q} unit, jumlah ${t} unit`, `Pecahan = ${fr(p, t)}`, `Peratusan = ${fr(p, t)} × 100% = ${nkD(p / t * 100)}%`] }); }
-  const [a, b, c] = nkPrim(r, 3, 6), m = r.i(2, 6);
-  return GEN_LQ('gabung', { q: `Sebuah resipi minuman memerlukan sirap, air dan ais dalam nisbah ${a} : ${b} : ${c}. Puan Lim mahu membuat ${m} kali ganda resipi itu dan menggunakan cawan sebagai unit. (a) Nyatakan nisbah setara bagi kuantiti yang digunakan. (b) Berapakah jumlah cawan bahan?`, ans: `(a) ${nkR([a * m, b * m, c * m])} (b) ${(a + b + c) * m} cawan`, work: [`Darab setiap sebutan dengan ${m}: ${nkR([a * m, b * m, c * m])}`, `Jumlah = ${a * m} + ${b * m} + ${c * m} = ${(a + b + c) * m}`] });
+const nkTukar = (a, b, x, jum) => { const t = [a, a + b], s = nkSimp(t), k = nkKem(s); return { ans: nkA(nkR(s), `Pecahan: ${k.pec}, perpuluhan: ${k.dec}, peratusan: ${k.pct}`), work: [`${x} : ${jum} = ${a} : (${a} + ${b}) = ${nkR(t)}${s[0] !== a ? ` = ${nkR(s)}` : ''}`, `Pecahan = ${k.pec}`, `Perpuluhan = ${s[0]} ÷ ${s[1]} = ${k.dec}`, `Peratusan = ${k.dec} × 100% = ${k.pct}`] }; };
+NK.tukar = nkS([
+  r => { const [a, b] = r.p([[2, 3], [9, 11], [7, 3], [11, 9]]); return Object.assign({ q: nkJ(`Nisbah bilangan murid lelaki kepada bilangan murid perempuan dalam Kelas 1 Amanah ialah ${nkR([a, b])}.`, 'Tulis nisbah bilangan murid lelaki kepada jumlah murid dalam kelas itu.', 'Seterusnya, tukarkan nisbah itu kepada pecahan, perpuluhan dan peratusan.') }, nkTukar(a, b, 'Murid lelaki', 'Jumlah murid')); },
+  r => { const [a, b] = r.p([[5, 3], [1, 7], [3, 1], [13, 7]]); return Object.assign({ q: nkJ(`Sebuah gerai menjual nasi lemak dan mi goreng. Nisbah bilangan bungkus nasi lemak kepada bilangan bungkus mi goreng yang dijual ialah ${nkR([a, b])}.`, 'Tulis nisbah bilangan bungkus nasi lemak kepada jumlah bungkusan yang dijual.', 'Seterusnya, tukarkan nisbah itu kepada pecahan, perpuluhan dan peratusan.') }, nkTukar(a, b, 'Nasi lemak', 'Jumlah bungkusan')); },
+  r => { const [a, b] = r.p([[3, 2], [7, 13], [17, 8], [1, 3]]), [x, y] = r.p([['Syafiq', 'Ganesh'], ['Hui Ling', 'Balqis']]); return Object.assign({ q: nkJ(`${x} dan ${y} mengumpul tin aluminium untuk dikitar semula. Nisbah bilangan tin ${x} kepada bilangan tin ${y} ialah ${nkR([a, b])}.`, `Tulis nisbah bilangan tin ${x} kepada jumlah tin mereka.`, 'Seterusnya, tukarkan nisbah itu kepada pecahan, perpuluhan dan peratusan.') }, nkTukar(a, b, `Tin ${x}`, 'Jumlah tin')); }
+]);
+const nkPaiS = (v, n, T, cerita, kata, unit) => { const [a, b, c] = v, t = a + b + c, s = nkSimp([a, t]), k = nkKem(s); return { q: nkJ(cerita, `${n[0]} kepada ${n[1].toLowerCase()}.`, `${n[2]} kepada ${n[1].toLowerCase()} kepada ${n[0].toLowerCase()}.`, `${n[0]} kepada ${T}. Seterusnya, nyatakan nisbah itu dalam pecahan, perpuluhan dan peratusan.`), ans: nkA(nkR(nkSimp([a, b])), nkR(nkSimp([c, b, a])), `${nkR(s)}; ${k.pec}, ${k.dec}, ${k.pct}`), work: [`(a) ${nkR([a, b])} = ${nkR(nkSimp([a, b]))}`, `(b) ${nkR([c, b, a])} = ${nkR(nkSimp([c, b, a]))}`, `(c) ${kata} = ${a} + ${b} + ${c} = ${t}`, `${nkR([a, t])} = ${nkR(s)}`, `${k.pec} = ${k.dec} = ${k.pct}`], fig: nkPai(v.map((x, i) => [n[i], x, unit(x)])) }; };
+NK.pai = nkS([
+  r => { const v = r.p([[24, 30, 6], [18, 27, 15], [16, 40, 24], [20, 15, 5]]); return nkPaiS(v, ['Makanan', 'Simpanan', 'Tambang'], 'jumlah wang saku', `Carta pai menunjukkan penggunaan wang saku ${r.p(['Irfan', 'Xin Yi', 'Dhivya'])} dalam seminggu.<br>Ungkapkan nisbah penggunaan wang berikut dalam bentuk termudah.`, 'Jumlah wang saku (RM)', x => 'RM' + x); },
+  r => { const v = r.p([[36, 30, 24], [28, 35, 7], [16, 12, 12], [45, 60, 45]]); return nkPaiS(v, ['Badminton', 'Bola sepak', 'Catur'], 'jumlah murid', 'Carta pai menunjukkan bilangan murid yang menyertai tiga jenis permainan.<br>Ungkapkan nisbah bilangan murid berikut dalam bentuk termudah.', 'Jumlah murid', x => String(x)); }
+]);
+NK.tigasisi = (r, i) => {
+  const [p, q, h] = nkAmbil(r, i, [[9, 12, 15], [24, 18, 30], [10, 24, 26], [16, 30, 34], [15, 20, 25], [24, 32, 40], [36, 15, 39]]), L = r.p([['P', 'Q', 'R'], ['A', 'B', 'C'], ['K', 'L', 'M']]), S = (i, j) => nkI(L[i] + L[j]), nama = nkI(L.join('')), J = p + q + h;
+  return nkQ(nkJ(`Gambar rajah menunjukkan sebuah segi tiga ${nama}.<br>Ungkapkan nisbah panjang sisi yang berikut dalam bentuk termudah.`, `${S(1, 2)} kepada ${S(0, 1)}.`, `${S(0, 2)} kepada ${S(1, 2)} kepada ${S(0, 1)}.`, `${S(0, 1)} kepada perimeter segi tiga ${nama}.`), nkA(nkR(nkSimp([q, p])), nkR(nkSimp([h, q, p])), nkR(nkSimp([p, J]))), [`(a) ${nkR([q, p])} = ${nkR(nkSimp([q, p]))}`, `(b) ${nkR([h, q, p])} = ${nkR(nkSimp([h, q, p]))}`, `(c) Perimeter = ${p} + ${q} + ${h} = ${J} cm`, `${nkR([p, J])} = ${nkR(nkSimp([p, J]))}`], nkTiga(p, q, h, L));
 };
-// ---- 3.2 ----
-NK.kadar = r => {
-  const k = r.i(0, 3);
-  if (k === 0) { const v = r.p([60, 72, 80, 90, 95, 100, 110]), t = r.p([2, 3, 4, 1.5, 2.5]); const d = v * t; return GEN_LQ('kadar', { q: `Sebuah bas bergerak sejauh ${nkD(d)} km dalam masa ${nkD(t)} jam. Hitung laju purata bas itu.`, ans: `${v} km/j`, work: [`Laju = jarak ÷ masa`, `= ${nkD(d)} km ÷ ${nkD(t)} j = ${v} km/j`] }); }
-  if (k === 1) { const u = r.p([2.5, 3, 4.2, 1.8, 6.5]), n = r.i(3, 9); return GEN_LQ('kadar', { q: `${n} kg beras berharga RM${(u * n).toFixed(2)}. Hitung harga sekilogram beras itu.`, ans: `RM${u.toFixed(2)} sekilogram`, work: [`Harga sekilogram = RM${(u * n).toFixed(2)} ÷ ${n}`, `= RM${u.toFixed(2)}`] }); }
-  if (k === 2) { const w = r.p([30, 35, 40, 45, 50]), t = r.i(3, 8); return GEN_LQ('kadar', { q: `${vnama()} menaip ${w * t} patah perkataan dalam ${t} minit. Hitung kadar menaipnya.`, ans: `${w} patah perkataan seminit`, work: [`Kadar = ${w * t} ÷ ${t}`, `= ${w} patah perkataan seminit`] }); }
-  const a = r.p([2, 3, 4, 5]), t = r.p([4, 5, 6, 8]); return GEN_LQ('kadar', { q: `Laju sebuah kereta bertambah daripada 0 m/s kepada ${a * t} m/s dalam masa ${t} saat. Hitung pecutan kereta itu.`, ans: `${a} m/s²`, work: [`Pecutan = perubahan laju ÷ masa`, `= ${a * t} ÷ ${t} = ${a} m/s²`] });
-};
-NK.perkadaran = r => {
-  const [a, b] = nkPrim(r, 2, 9), m = r.i(2, 8), ok = r.i(0, 1) === 1, d = b * m + (ok ? 0 : r.p([1, -1, 2]));
-  const e = `${a} : ${b} = ${a * m} : ${d}`;
-  return GEN_LQ('perkadaran', { e, ok, ans: ok ? `Ya, ${a} × ${d} = ${b} × ${a * m} = ${a * d}` : `Bukan, ${a} × ${d} = ${a * d} tetapi ${b} × ${a * m} = ${b * a * m}`, work: [`Darab silang: ${a} × ${d} = ${a * d}`, `${b} × ${a * m} = ${b * a * m}`, ok ? 'Sama, maka perkadaran.' : 'Tidak sama, maka bukan perkadaran.'] });
+NK.silap1 = nkS([
+  r => { const [a, b, x] = r.p([[50, 2, 200], [45, 3, 300], [60, 4, 400], [75, 3, 300]]), N = r.p(NKNAMA); return { q: `${N} menulis nisbah ${a} cm kepada ${b} m sebagai ${nkR([a, b])} = ${nkR(nkSimp([a, b]))}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. Unit kedua-dua kuantiti itu belum disamakan.<br>Nisbah yang betul ialah ${nkR(nkSimp([a, x]))}.`, work: [`${b} m = ${x} cm`, ...nkPer([a, x])] }; },
+  r => { const [v, w] = r.p([[[24, 36], 2], [[30, 45], 3], [[48, 60], 4], [[36, 60], 6]]), N = r.p(NKNAMA), y = v.map(x => x / w); return { q: `${N} mengungkapkan ${nkR(v)} dalam bentuk termudah. Jawapan ${N} ialah ${nkR(y)}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. ${y[0]} dan ${y[1]} masih mempunyai faktor sepunya selain 1.<br>Bentuk termudah ialah ${nkR(nkSimp(v))}.`, work: nkPer(v) }; },
+  r => { const [d, x, y] = r.p([[[0.4, 0.25], [4, 25], [40, 25]], [[0.6, 0.15], [6, 15], [60, 15]], [[1.2, 0.08], [12, 8], [120, 8]]]), N = r.p(NKNAMA); return { q: `Berikut ialah jalan kerja ${N} untuk mengungkapkan ${nkR(d)} dalam bentuk termudah.<br>${nkR(d)} = ${nkR(x)}${nkGs(x) > 1 ? ` = ${nkR(nkSimp(x))}` : ''}<br>Kenal pasti kesilapan ${N}. Seterusnya, tulis jalan kerja yang betul.`, ans: `Kedua-dua bahagian tidak didarab dengan nombor yang sama.<br>${nkR(d)} = ${nkR(y)} = ${nkR(nkSimp(y))}`, work: [`${d[0]} telah didarab dengan 10 tetapi ${d[1]} didarab dengan 100.`, `Darabkan kedua-dua bahagian dengan 100: ${nkR(y)}`, ...nkPer(y).slice(-1)] }; },
+  r => { const [a, b, ok] = r.p([[15, 25, 0], [18, 24, 1], [20, 35, 0], [16, 40, 1]]), N = r.p(NKNAMA), s = nkSimp([b, a]), t = ok ? s : [s[1], s[0]]; return { q: `Di sebuah dusun, terdapat ${a} batang pokok durian dan ${b} batang pokok manggis. ${N} menulis nisbah bilangan pokok manggis kepada bilangan pokok durian sebagai ${nkR(t)}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, ans: ok ? `Betul. Manggis : Durian = ${nkR([b, a])} = ${nkR(s)}` : `Tidak betul. Susunan nisbah itu terbalik.<br>Manggis : Durian = ${nkR(s)}`, work: [`Pokok manggis : Pokok durian = ${nkR([b, a])}`, ...nkPer([b, a])] }; }
+]);
+
+/* =================== 3.1 · sukar =================== */
+NK.k31 = nkS([
+  r => { const [a, b] = r.p([[6, 9], [8, 10], [4, 14], [15, 20]]), s = nkSimp([a, b]), t = nkSimp([a * a, b * b]); return { q: nkJ(`Panjang sisi dua buah segi empat sama, ${nkI('P')} dan ${nkI('Q')}, masing-masing ialah ${a} cm dan ${b} cm.`, `Cari nisbah panjang sisi ${nkI('P')} kepada panjang sisi ${nkI('Q')} dalam bentuk termudah.`, `Cari nisbah luas ${nkI('P')} kepada luas ${nkI('Q')} dalam bentuk termudah.`, 'Adakah nisbah di (a) dan di (b) nisbah setara? Berikan sebab untuk jawapan anda.'), ans: nkA(nkR(s), nkR(t), 'Bukan. Dalam bentuk termudah, kedua-dua nisbah itu adalah berbeza.'), work: [`(a) ${nkR([a, b])} = ${nkR(s)}`, `(b) Luas ${nkI('P')} = ${a} × ${a} = ${a * a} cm²`, `Luas ${nkI('Q')} = ${b} × ${b} = ${b * b} cm²`, `${nkR([a * a, b * b])} = ${nkR(t)}`] }; },
+  r => { const [[a, b], [c, d]] = r.p([[[200, 1200], [250, 1250]], [[150, 1050], [300, 1800]], [[300, 1500], [180, 720]], [[250, 2000], [120, 840]]]), n = b / a, m = d / c, [x, y] = r.p([['Farhana', 'Li Ting'], ['Kumaran', 'Azri']]); return { q: nkJ(`Jadual menunjukkan isi padu kordial oren dan isi padu air yang dibancuh oleh ${x} dan ${y}.`, 'Bagi setiap bancuhan, ungkapkan nisbah isi padu kordial kepada isi padu air dalam bentuk termudah.', 'Bancuhan siapakah yang lebih pekat? Berikan sebab untuk jawapan anda.'), ans: nkA(`${x}: ${nkR([1, n])}, ${y}: ${nkR([1, m])}`, `Bancuhan ${n < m ? x : y}. Bagi setiap 1 bahagian kordial, isi padu air yang digunakan adalah lebih sedikit.`), work: [`${x}: ${nkR([a, b])} = ${nkR([1, n])}`, `${y}: ${nkR([c, d])} = ${nkR([1, m])}`, `Bagi 1 bahagian kordial, ${x} menggunakan ${n} bahagian air dan ${y} menggunakan ${m} bahagian air.`], fig: nkTbl(['Nama', `Kordial oren (${nkml})`, `Air (${nkml})`], [[x, nkN(a), nkN(b)], [y, nkN(c), nkN(d)]]) }; },
+  r => { const [a, b, c, d] = r.p([[18, 24, 6, 4], [15, 25, 5, 1], [12, 20, 4, 2], [21, 35, 9, 11]]), A = a + c, B = b - d; return { q: nkJ(`Kelab Catur mempunyai ${a} orang ahli lelaki dan ${b} orang ahli perempuan. Pada bulan berikutnya, ${c} orang murid lelaki menyertai kelab itu dan ${d} orang ahli perempuan ${d === 1 ? 'berpindah sekolah' : 'berhenti'}.`, 'Cari nisbah bilangan ahli lelaki kepada bilangan ahli perempuan pada awalnya.', 'Cari nisbah bilangan ahli lelaki kepada bilangan ahli perempuan kepada jumlah ahli pada bulan berikutnya.').replace(`${d} orang ahli perempuan berpindah`, 'seorang ahli perempuan berpindah'), ans: nkA(nkR(nkSimp([a, b])), nkR(nkSimp([A, B, A + B]))), work: [`(a) ${nkR([a, b])} = ${nkR(nkSimp([a, b]))}`, `(b) Lelaki = ${a} + ${c} = ${A}`, `Perempuan = ${b} − ${d} = ${B}`, `Jumlah = ${A} + ${B} = ${A + B}`, `${nkR([A, B, A + B])} = ${nkR(nkSimp([A, B, A + B]))}`] }; },
+  r => { const [p, q, k] = r.p([[3, 4, 2], [2, 3, 4], [2, 5, 3], [5, 6, 2]]), s = nkSimp([p, q, p * k]); return { q: nkJ(`Wang simpanan Aqil ialah ${fr(p, q)} daripada wang simpanan Bala. Wang simpanan Chong pula ialah ${['', '', 'dua', 'tiga', 'empat'][k]} kali wang simpanan Aqil.<br>Cari nisbah wang simpanan Aqil kepada wang simpanan Bala kepada wang simpanan Chong.`), ans: nkR(s), work: [`Aqil : Bala = ${nkR([p, q])}`, `Jika Aqil = ${p} bahagian, maka Bala = ${q} bahagian.`, `Chong = ${k} × ${p} = ${p * k} bahagian`, `Aqil : Bala : Chong = ${nkR([p, q, p * k])}`] }; },
+  r => { const [a, b, c] = r.p([[1, 4, 35], [2, 5, 24], [3, 10, 45], [1, 5, 48]]), x = a / b * 100, z = 100 - x - c, v = [x, c, z]; return { q: nkJ(`Encik Yusof menanam jagung di ${fr(a, b)} daripada kebunnya dan cili di ${c}% daripada kebunnya. Baki kebun itu ditanam dengan ubi kayu.`, 'Cari nisbah luas kawasan jagung kepada luas kawasan cili kepada luas kawasan ubi kayu dalam bentuk termudah.', 'Nyatakan nisbah luas kawasan ubi kayu kepada luas kebun dalam bentuk perpuluhan.'), ans: nkA(nkR(nkSimp(v)), nkN(z / 100)), work: [`Jagung = ${fr(a, b)} × 100% = ${x}%`, `Ubi kayu = 100% − ${x}% − ${c}% = ${z}%`, `${v.map(t => t + '%').join(' : ')} = ${nkR(nkSimp(v))}`, `${z}% = ${nkN(z / 100)}`] }; },
+  r => { const [l, P] = r.p([[24, 64], [20, 70], [18, 60], [35, 120]]), w = P / 2 - l; return { q: nkJ(`Panjang sebuah segi empat tepat ialah ${l} cm dan perimeternya ialah ${P} cm.<br>Cari nisbah panjang kepada lebar kepada perimeter segi empat tepat itu dalam bentuk termudah.`), ans: nkR(nkSimp([l, w, P])), work: [`Panjang + Lebar = ${P} ÷ 2 = ${P / 2} cm`, `Lebar = ${P / 2} − ${l} = ${w} cm`, `${nkR([l, w, P])} = ${nkR(nkSimp([l, w, P]))}`] }; },
+  r => { const [a, b] = r.p([[45, 35], [40, 24], [30, 55], [36, 48]]), c = 100 - a - b, v = [a, c, b], s = nkSimp([c, 100]); return { q: nkJ('Carta pai menunjukkan peratusan murid yang datang ke sekolah dengan bas, dengan kereta atau berjalan kaki.', `Cari nilai ${nkI('x')}.`, 'Cari nisbah bilangan murid yang menaiki bas kepada murid yang berjalan kaki kepada murid yang menaiki kereta dalam bentuk termudah.', 'Berapakah pecahan daripada jumlah murid yang berjalan kaki?'), ans: nkA(`${nkI('x')} = ${c}`, nkR(nkSimp(v)), fr(s[0], s[1])), work: [`(a) ${nkI('x')} = 100 − ${a} − ${b} = ${c}`, `(b) ${v.map(t => t + '%').join(' : ')} = ${nkR(nkSimp(v))}`, `(c) ${c}% = ${fr(c, 100)} = ${fr(s[0], s[1])}`], fig: nkPai([['Bas', a, a + '%'], ['Berjalan kaki', c, nkTs('x') + '%'], ['Kereta', b, b + '%']]) }; },
+  r => { const [a, b, M] = r.p([[4, 3, 25], [3, 2, 20], [7, 4, 40], [5, 3, 32]]), k = Math.floor(M / a); return { q: nkJ(`Cikgu Suzana mahu setiap murid memotong sekeping kad berbentuk segi empat tepat. Nisbah panjang kepada lebar kad itu mestilah ${nkR([a, b])}. Ukuran kad, dalam cm, mestilah nombor bulat dan panjangnya tidak melebihi ${M} cm.`, 'Berikan dua ukuran kad yang mungkin.', 'Cari ukuran kad yang paling besar.'), ans: nkA(`Pelbagai jawapan. Contoh jawapan: ${2 * a} cm × ${2 * b} cm dan ${3 * a} cm × ${3 * b} cm`, `${k * a} cm × ${k * b} cm`), work: [`Darab setiap bahagian ${nkR([a, b])} dengan nombor bulat yang sama.`, Array.from({ length: k }, (_, i) => nkR([a * (i + 1), b * (i + 1)])).join(', '), `${a} × ${k} = ${a * k}, tetapi ${a} × ${k + 1} = ${a * (k + 1)} melebihi ${M}.`] }; },
+  r => { const [p, x, g, s] = r.p([[fr(3, 4), 750, 300, 0.15], [fr(1, 2), 500, 250, 0.125], [fr(4, 5), 800, 350, 0.2], [nkC(1, 1, 2), 1500, 600, 0.45]]), v = [x, g, nkB(s * 1000)]; return { q: nkJ(`Untuk membuat bubur kacang, Puan Salbiah menggunakan ${p} kg kacang hijau, ${g} g gula melaka dan ${s} kg sagu.`, 'Cari nisbah jisim kacang hijau kepada jisim gula melaka kepada jisim sagu dalam bentuk termudah.', 'Puan Salbiah ingin menggandakan dua jisim setiap bahan. Adakah nisbah di (a) akan berubah? Berikan sebab untuk jawapan anda.'), ans: nkA(nkR(nkSimp(v)), 'Tidak berubah. Setiap bahagian didarab dengan nombor yang sama, iaitu 2.'), work: [`${p} kg = ${nkN(x)} g, ${s} kg = ${v[2]} g`, ...nkPer(v), `(b) ${nkR(v.map(t => t * 2))} = ${nkR(nkSimp(v))}`] }; }
+]);
+
+/* =================== 3.2 · mudah =================== */
+const NKNK = [
+  r => ['K', `Faris berlari sejauh ${r.p([2, 3, 4])} km dalam masa ${r.p([20, 25, 30])} minit.`], r => ['N', `Sebuah taman permainan mempunyai ${r.p([4, 6])} buah buaian dan ${r.p([2, 3])} buah papan gelongsor.`],
+  r => ['K', (n => `Harga bagi ${n} kg ikan kembung ialah RM${n * r.p([15, 16, 18])}.`)(r.p([2, 3, 5]))], r => ['N', `Seramai ${r.p([8, 14, 18])} orang murid lelaki dan ${r.p([12, 15, 20])} orang murid perempuan menyertai satu perkhemahan.`],
+  r => ['K', `Sebuah paip mengalirkan ${r.p([36, 48, 60])} liter air dalam masa ${r.p([3, 4, 6])} minit.`], r => ['K', `Laju sebuah motosikal bertambah sebanyak ${r.p([10, 15, 20])} km/j dalam masa 5 saat.`],
+  r => ['N', `Panjang reben merah ialah ${r.p([60, 80])} cm dan panjang reben biru ialah ${r.p([45, 50])} cm.`], r => ['K', `Jantung Hafiz berdegup sebanyak ${r.p([72, 76, 80])} kali dalam masa 1 minit.`],
+  r => ['N', `Jisim beg sekolah Siew Ling ialah ${r.p([3, 4])} kg dan jisim beg sekolah Nabila ialah 5 kg.`], r => ['K', `Sebuah mesin membungkus ${r.p([160, 240, 320])} peket biskut dalam masa 8 minit.`]
+];
+NK.jenis = (r, i) => { const [k, t] = NKNK[i == null ? r.i(0, 9) : [2, 3, 4, 6, 5, 8][i % 6]](r), n = k === 'N', sb = n ? 'Dua kuantiti tersebut adalah sama jenis dan diukur dalam unit yang sama.' : 'Dua kuantiti tersebut adalah berbeza jenis dan unit.'; return nkQ(`Tentukan sama ada perkaitan antara dua kuantiti dalam situasi yang berikut merupakan nisbah atau kadar. Berikan sebab untuk jawapan anda.<br>${t}`, `${n ? 'Nisbah' : 'Kadar'}. ${sb}`, ['Bandingkan jenis dan unit kedua-dua kuantiti.', n ? 'Unit sama: nisbah' : 'Unit berbeza: kadar']); };
+const nkKadar = (t, a, ua, b, ub, u) => ({ q: `Ungkapkan kadar yang berikut dalam bentuk termudah.<br>${t}`, ans: u(a / b), work: [`Kadar = ${fr(ua, ub)}`, `= ${u(a / b)}`] });
+NK.kadar = nkS([
+  r => { const [v, t] = r.p([[70, 3], [85, 2], [60, 4], [75, 4]]); return nkKadar(`Sebuah bas bergerak sejauh ${v * t} km dalam masa ${t} jam.`, v * t, `${v * t} km`, t, `${t} j`, x => `${x} km/j`); },
+  r => { const [v, t] = r.p([[9, 5], [12, 4], [15, 6], [8, 7]]); return nkKadar(`Sebuah paip mengalirkan ${v * t} liter air dalam masa ${t} minit.`, v * t, `${v * t} liter`, t, `${t} min`, x => `${x} liter/min`); },
+  r => { const [v, t] = r.p([[4.5, 6], [6.8, 5], [3.5, 4], [12.5, 2]]); return nkKadar(`Harga bagi ${t} kg rambutan ialah ${nkRM(v * t)}.`.replace('rambutan', v > 10 ? 'manggis' : 'rambutan'), v * t, nkRM(v * t), t, `${t} kg`, x => `${nkRM(x)}/kg`); },
+  r => { const [v, t] = r.p([[4, 6], [5, 8], [3, 12], [8, 5]]); return nkKadar(`Laju sebuah kereta bertambah sebanyak ${v * t} km/j dalam masa ${t} saat.`, v * t, `${v * t} km/j`, t, `${t} s`, x => `${x} km/j per s`); },
+  r => { const [v, t] = r.p([[25, 8], [40, 12], [30, 9], [35, 6]]); return nkKadar(`Sebuah mesin mencetak ${v * t} helai risalah dalam masa ${t} minit.`, v * t, `${v * t} helai`, t, `${t} min`, x => `${x} helai/min`); },
+  r => { const [v, t] = r.p([[300, 4], [450, 3], [250, 6], [400, 5]]); return nkKadar(`Encik Salleh menuai ${nkN(v * t)} kg padi dalam masa ${t} jam.`, v * t, `${nkN(v * t)} kg`, t, `${t} j`, x => `${x} kg/j`); }
+]);
+const nkPk = (a, b, c, d) => `${fr(a, b)} = ${fr(c, d)}`;
+NK.tulisP = nkS([
+  r => { const [a, b, k] = r.p([[3, 12, 4], [2, 9, 5], [4, 10, 3]]); return { q: `Tulis satu perkadaran bagi situasi yang berikut.<br>Dalam sebuah peta, ${a} cm mewakili ${b} km. Maka, ${a * k} cm mewakili ${b * k} km.`, ans: nkPk(`${b} km`, `${a} cm`, `${b * k} km`, `${a * k} cm`), work: ['Letakkan km di atas dan cm di bawah pada kedua-dua belah.', `${b} km dan ${a} cm masing-masing didarab dengan ${k}.`] }; },
+  r => { const [a, b, k] = r.p([[2, 13, 4], [3, 21, 2], [4, 18, 3]]); return { q: `Tulis satu perkadaran bagi situasi yang berikut.<br>Jika ${a} kg gula-gula kelapa berharga RM${b}, maka ${a * k} kg gula-gula kelapa berharga RM${b * k}.`, ans: nkPk(`RM${b}`, `${a} kg`, `RM${b * k}`, `${a * k} kg`), work: ['Letakkan RM di atas dan kg di bawah pada kedua-dua belah.', `RM${b} dan ${a} kg masing-masing didarab dengan ${k}.`] }; },
+  r => { const [b, k] = r.p([[15, 3], [20, 4], [12, 5]]); return { q: `Tulis satu perkadaran bagi situasi yang berikut.<br>Seorang guru pengiring diperlukan bagi setiap ${b} orang murid dalam satu lawatan. Satu rombongan dengan ${b * k} orang murid mempunyai ${k} orang guru pengiring.`, ans: nkPk('1 orang guru', `${b} orang murid`, `${k} orang guru`, `${b * k} orang murid`), work: ['Letakkan bilangan guru di atas dan bilangan murid di bawah pada kedua-dua belah.', `1 dan ${b} masing-masing didarab dengan ${k}.`] }; },
+  r => { const [a, b, k] = r.p([[2.5, 6, 4], [1.5, 5, 6], [3.5, 8, 2]]); return { q: `Tulis satu perkadaran bagi situasi yang berikut.<br>Sebanyak ${a} liter cat digunakan untuk mengecat dinding seluas ${b} m². Encik Leong menggunakan ${nkN(a * k)} liter cat untuk mengecat dinding seluas ${b * k} m².`, ans: nkPk(`${a} liter`, `${b} m²`, `${nkN(a * k)} liter`, `${b * k} m²`), work: ['Letakkan liter di atas dan m² di bawah pada kedua-dua belah.', `${a} liter dan ${b} m² masing-masing didarab dengan ${k}.`] }; }
+]);
+NK.perkadaran = (r, i) => {
+  const [a, b, c, d] = nkAmbil(r, i, [[4, 6, 10, 15], [6, 8, 9, 12], [3, 5, 12, 18], [8, 12, 14, 21], [5, 7, 15, 20], [9, 15, 12, 20], [4, 9, 12, 25], [10, 4, 15, 6], [7, 3, 28, 13], [6, 10, 21, 35]]), ok = a * d === b * c;
+  return nkQ(`Tentukan sama ada ${fr(a, b)} dan ${fr(c, d)} membentuk satu perkadaran atau tidak. Tunjukkan pengiraan anda.`, ok ? `Ya. ${a} × ${d} = ${b} × ${c} = ${a * d}` : `Tidak. ${a} × ${d} = ${a * d} tetapi ${b} × ${c} = ${b * c}`, ['Gunakan kaedah darab silang.', `${a} × ${d} = ${a * d}`, `${b} × ${c} = ${b * c}`, ok ? 'Hasil darab silang adalah sama.' : 'Hasil darab silang adalah berbeza.']);
 };
 NK.cariX = r => {
-  const [a, b] = nkPrim(r, 2, 9), m = r.p([2, 3, 4, 5, 1.5, 2.5]), c = a * m, x = b * m;
-  if (!Number.isInteger(c)) return NK.cariX(r);
-  const form = r.i(0, 1);
-  const e = form ? `${fr(a, b)} = ${fr(c, 'x')}` : `${a} : ${b} = ${c} : x`;
-  return GEN_LQ('cariX', { e, ans: `x = ${nkD(x)}`, work: [`Darab silang: ${a} × x = ${b} × ${c}`, `${a}x = ${b * c}`, `x = ${b * c} ÷ ${a} = ${nkD(x)}`] });
+  const [a, b] = nkPrim(r, 2, 9), m = r.i(2, 9), j = r.i(0, 3), v = [a, b, a * m, b * m], X = nkI('x'), t = v.map((x, i) => i === j ? X : x), s = r.i(0, 1), lain = { 0: [1, 2, 3], 1: [0, 3, 2], 2: [0, 3, 1], 3: [1, 2, 0] }[j];
+  return nkQ(`Cari nilai ${X} dalam perkadaran yang berikut.<br>${s ? `${t[0]} : ${t[1]} = ${t[2]} : ${t[3]}` : `${fr(t[0], t[1])} = ${fr(t[2], t[3])}`}`, `${X} = ${v[j]}`, [`Darab silang: ${t[0]} × ${t[3]} = ${t[1]} × ${t[2]}`, `${v[lain[2]] === 1 ? '' : v[lain[2]]}${X} = ${v[lain[0]] * v[lain[1]]}`, v[lain[2]] === 1 ? '' : `${X} = ${fr(v[lain[0]] * v[lain[1]], v[lain[2]])} = ${v[j]}`].filter(Boolean));
 };
-NK.unitari = r => {
-  const item = r.p([['pensel', 'batang'], ['buku latihan', 'buah'], ['minuman', 'tin'], ['kotak tisu', 'kotak']]), u = r.p([0.8, 1.2, 1.5, 2.4, 3.5]), n1 = r.i(3, 8); let n2; do n2 = r.i(4, 15); while (n2 === n1);
-  return GEN_LQ('masalah', { q: `${n1} ${item[1]} ${item[0]} berharga RM${(u * n1).toFixed(2)}. Berapakah harga ${n2} ${item[1]} ${item[0]} yang sama?`, ans: `RM${(u * n2).toFixed(2)}`, work: [`Kaedah unitari: 1 ${item[1]} = RM${(u * n1).toFixed(2)} ÷ ${n1} = RM${u.toFixed(2)}`, `${n2} ${item[1]} = ${n2} × RM${u.toFixed(2)} = RM${(u * n2).toFixed(2)}`] });
+NK.satu = nkS([
+  r => { const [a, b, k] = r.p([[5, 7, 9], [3, 8, 12], [4, 9, 6]]); return { q: `Di sebuah ladang, nisbah bilangan ayam kepada bilangan itik ialah ${nkR([b, a])}. Terdapat ${a * k} ekor itik di ladang itu.<br>Hitung bilangan ayam di ladang itu.`, ans: `${b * k} ekor`, work: [`${a} bahagian = ${a * k} ekor`, `1 bahagian = ${fr(a * k, a)} = ${k} ekor`, `Bilangan ayam = ${b} × ${k} = ${b * k} ekor`] }; },
+  r => { const [a, b, k] = r.p([[2, 5, 14], [3, 4, 15], [5, 6, 8]]); return { q: `Nisbah bilangan guru kepada bilangan ibu bapa yang hadir pada satu gotong-royong ialah ${nkR([a, b])}. Seramai ${a * k} orang guru telah hadir.<br>Berapakah bilangan ibu bapa yang hadir?`, ans: `${b * k} orang`, work: [`${a} bahagian = ${a * k} orang`, `1 bahagian = ${fr(a * k, a)} = ${k} orang`, `Bilangan ibu bapa = ${b} × ${k} = ${b * k} orang`] }; },
+  r => { const [a, b, k] = r.p([[7, 4, 5], [5, 3, 8], [8, 5, 4]]); return { q: `Nisbah panjang kepada lebar sebuah papan notis ialah ${nkR([a, b])}. Lebar papan notis itu ialah ${b * k * 2} cm.<br>Cari panjang, dalam cm, papan notis itu.`, ans: `${a * k * 2} cm`, work: [`${b} bahagian = ${b * k * 2} cm`, `1 bahagian = ${fr(b * k * 2, b)} = ${k * 2} cm`, `Panjang = ${a} × ${k * 2} = ${a * k * 2} cm`] }; }
+]);
+const nkUni = (n1, v1, n2, f, g) => [`${f(n1)} = ${g(v1)}`, `${f(1)} = ${fr(g(v1), n1)} = ${g(v1 / n1)}`, `${f(n2)} = ${n2} × ${g(v1 / n1)} = ${g(v1 / n1 * n2)}`];
+NK.unitari = nkS([
+  r => { const [n, m, u] = r.p([[4, 7, 2.5], [6, 10, 1.8], [5, 12, 3.2]]); return { q: `Harga ${n} batang aiskrim ialah ${nkRM(n * u)}.<br>Berapakah harga ${m} batang aiskrim yang sama?`, ans: nkRM(m * u), work: nkUni(n, n * u, m, x => `${x} batang`, nkRM) }; },
+  r => { const [n, m, u] = r.p([[3, 8, 14], [5, 9, 12], [4, 15, 11]]); return { q: `Sebuah kereta menggunakan ${n} liter petrol untuk bergerak sejauh ${n * u} km.<br>Berapakah jarak, dalam km, yang boleh dilalui dengan ${m} liter petrol jika kadar penggunaan petrol adalah sama?`, ans: `${m * u} km`, work: nkUni(n, n * u, m, x => `${x} liter`, x => `${nkN(x)} km`) }; },
+  r => { const [n, m, u] = r.p([[6, 14, 8], [5, 11, 6], [8, 20, 4]]); return { q: `Sebanyak ${n * u} keping jubin diperlukan untuk memasang lantai seluas ${n} m².<br>Hitung bilangan jubin yang sama saiz yang diperlukan untuk lantai seluas ${m} m².`, ans: `${m * u} keping`, work: nkUni(n, n * u, m, x => `${x} m²`, x => `${nkN(x)} keping`) }; },
+  r => { const [n, m, u] = r.p([[4, 10, 35], [5, 14, 24], [3, 7, 60]]); return { q: `Murid-murid mengumpul ${n * u} kg kertas terpakai dalam masa ${n} hari.<br>Jika kadar kutipan harian adalah sama, berapakah jisim kertas, dalam kg, yang akan dikumpul dalam masa ${m} hari?`, ans: `${m * u} kg`, work: nkUni(n, n * u, m, x => `${x} hari`, x => `${nkN(x)} kg`) }; }
+]);
+
+/* =================== 3.2 · sederhana =================== */
+NK.kadarPec = nkS([
+  r => { const [v, a, b] = r.p([[1500, 3, 5], [1200, 3, 4], [900, 2, 3], [1000, 5, 6]]); return { q: `Ungkapkan kadar yang berikut dalam bentuk termudah.<br>Sebuah kipas berputar sebanyak ${nkN(v)} pusingan dalam masa ${fr(a, b)} minit.`, ans: `${nkN(v * b / a)} pusingan/min`, work: [`Kadar = ${nkN(v)} pusingan ÷ ${fr(a, b)} min`, `= (${nkN(v)} × ${fr(b, a)}) pusingan/min`, `= ${nkN(v * b / a)} pusingan/min`] }; },
+  r => { const [v, a, b] = r.p([[45, 3, 4], [30, 2, 5], [42, 7, 10], [36, 3, 5]]); return { q: `Ungkapkan kadar yang berikut dalam bentuk termudah.<br>Sebuah lori bergerak sejauh ${v} km dalam masa ${fr(a, b)} jam.`, ans: `${v * b / a} km/j`, work: [`Kadar = ${v} km ÷ ${fr(a, b)} j`, `= (${v} × ${fr(b, a)}) km/j`, `= ${v * b / a} km/j`] }; }
+]);
+NK.jadual = (r, i) => {
+  const [d, N] = nkAmbil(r, i, [[[[50, 8], [80, 16], [100, 20]], ['Afiq', 'Jia Hao', 'Suresh']], [[[60, 12], [90, 15], [120, 25]], ['Balqis', 'Pei Shan', 'Thivya']], [[[40, 8], [70, 10], [150, 25]], ['Haziq', 'Kah Seng', 'Vimal']], [[[100, 16], [60, 10], [90, 20]], ['Sofea', 'Mei Ling', 'Anjali']]]), u = d.map(([s, t]) => s / t), mx = u.indexOf(Math.max(...u));
+  return nkQ(nkJ('Jadual menunjukkan jarak larian dan masa yang diambil oleh tiga orang murid.', 'Hitung laju, dalam m/s, setiap murid.', 'Siapakah yang berlari paling laju?'), nkA(N.map((n, i) => `${n}: ${nkN(u[i])} m/s`).join(', '), N[mx]), ['Laju = jarak ÷ masa', ...N.map((n, i) => `${n}: ${fr(`${d[i][0]} m`, `${d[i][1]} s`)} = ${nkN(u[i])} m/s`), `Laju yang paling tinggi ialah ${nkN(u[mx])} m/s.`], nkTbl(['Nama', 'Jarak (m)', 'Masa (s)'], N.map((n, i) => [n, d[i][0], d[i][1]])));
 };
-NK.masalah = (r, idx) => {
-  const k = idx == null ? r.i(0, 4) : idx % 5;
-  if (k === 0) { const [a, b, c] = nkPrim(r, 3, 6), u = r.p([5, 8, 10, 12, 15, 20]), who = r.i(0, 2), nm = ['Ali', 'Bala', 'Chong'], v = [a, b, c];
-    return GEN_LQ('masalah', { q: `Wang simpanan Ali, Bala dan Chong dalam nisbah ${nkR(v)}. Simpanan ${nm[who]} ialah ${nkRM(v[who] * u)}. Berapakah jumlah simpanan mereka bertiga?`, ans: nkRM((a + b + c) * u), work: [`${v[who]} unit = ${nkRM(v[who] * u)} → 1 unit = ${nkRM(u)}`, `Jumlah = ${a} + ${b} + ${c} = ${a + b + c} unit`, `${a + b + c} × ${nkRM(u)} = ${nkRM((a + b + c) * u)}`] }); }
-  if (k === 1) { const [p, q] = nkPrim(r, 2, 7), u = r.p([6, 9, 12, 15, 25, 40]), t = (p + q) * u;
-    return GEN_LQ('masalah', { q: `Sebanyak ${t} biji kek cawan dibahagikan antara Kelas A dan Kelas B dalam nisbah ${p} : ${q}. Berapakah biji kek cawan yang diterima oleh Kelas B?`, ans: `${q * u} biji`, work: [`Jumlah unit = ${p} + ${q} = ${p + q}`, `1 unit = ${t} ÷ ${p + q} = ${u}`, `Kelas B = ${q} × ${u} = ${q * u} biji`] }); }
-  if (k === 2) { const p1 = r.p([150, 200, 250, 300]), c1 = r.p([140, 150, 160, 175]), p2 = r.p([120, 180, 240, 320]); let c2; do c2 = r.p([135, 145, 155, 165, 180]); while (c2 === c1);
-    const best = c1 < c2 ? 'Taman Melati' : 'Taman Kenanga';
-    return GEN_LQ('masalah', { q: `Taman Melati (${p1} orang) menggunakan ${(p1 * c1).toLocaleString('ms-MY').replace(/,/g, ' ')} liter air sehari, manakala Taman Kenanga (${p2} orang) menggunakan ${(p2 * c2).toLocaleString('ms-MY').replace(/,/g, ' ')} liter sehari. Taman manakah menggunakan air dengan lebih cekap? Beri sebab.`, ans: `${best}, kerana kadar penggunaan seorang lebih rendah (${Math.min(c1, c2)} liter berbanding ${Math.max(c1, c2)} liter)`, work: [`Melati: ${p1 * c1} ÷ ${p1} = ${c1} liter/orang`, `Kenanga: ${p2 * c2} ÷ ${p2} = ${c2} liter/orang`, `Kadar lebih rendah lebih cekap: ${best}`] }); }
-  if (k === 3) { const v = r.p([36, 54, 72, 90, 108]); return GEN_LQ('masalah', { q: `Laju sebuah kereta api ialah ${v} km/j. Berapakah laju itu dalam m/s?`, ans: `${v * 1000 / 3600} m/s`, work: [`1 km = 1000 m, 1 j = 3600 s`, `${v} km/j = ${v} × 1000 ÷ 3600`, `= ${v * 1000 / 3600} m/s`] }); }
-  const per = r.p([2, 3, 4]), unitMl = r.p([150, 200, 250]), people = r.p([12, 18, 24, 30]);
-  const tot = people / per * unitMl;
-  if (!Number.isInteger(tot)) return NK.masalah(r, 0);
-  return GEN_LQ('masalah', { q: `Satu resipi sup untuk ${per} orang memerlukan ${unitMl} ml santan. Berapakah santan yang diperlukan untuk ${people} orang? Beri jawapan dalam liter.`, ans: `${nkD(tot / 1000)} liter`, work: [`Perkadaran: ${per} orang : ${unitMl} ml = ${people} orang : x`, `x = ${unitMl} × ${people} ÷ ${per} = ${tot} ml`, `${tot} ml = ${nkD(tot / 1000)} liter`] });
-};
+NK.tukarUnit = nkS([
+  r => { const [n, v] = r.p([['Encik Rahim memandu kereta', 90], ['Sebuah kereta api bergerak', 108], ['Sebuah motosikal bergerak', 54], ['Sebuah van sekolah bergerak', 36]]); return { q: `${n} dengan laju ${v} km/j.<br>Tukarkan ${v} km/j kepada m/s.`, ans: `${v / 3.6} m/s`.replace(/\d+\.\d+/, x => nkN(+x)), work: [`${v} km/j = ${fr(`${v} km`, '1 j')}`, `= ${fr(`(${v} × 1 000) m`, '(1 × 60 × 60) s')}`, `= ${fr(`${nkN(v * 1000)} m`, '3 600 s')}`, `= ${nkN(v / 3.6)} m/s`] }; },
+  r => { const [n, v] = r.p([['Seorang pelari pecut berlari', 9], ['Seekor kucing berlari', 12], ['Seorang penunggang basikal bergerak', 7.5], ['Seekor burung helang terbang', 20]]); return { q: `${n} dengan laju ${v} m/s.<br>Tukarkan ${v} m/s kepada km/j.`, ans: `${nkN(v * 3.6)} km/j`, work: [`${v} m/s = ${fr(`${v} m`, '1 s')}`, `= (${fr(v, '1 000')} × ${fr('3 600', 1)}) km/j`, `= ${nkN(v * 3.6)} km/j`] }; },
+  r => { const [n, v] = r.p([['Cik Nadia menunggang skuter', 50], ['Sebuah lori bergerak', 70], ['Puan Kong memandu kereta', 80], ['Sebuah kereta api bergerak', 140]]); return { q: `${n} dengan laju ${v} km/j.<br>Tukarkan ${v} km/j kepada m/s. Berikan jawapan betul kepada dua tempat perpuluhan.`, ans: `${(v / 3.6).toFixed(2)} m/s`, work: [`${v} km/j = ${fr(`(${v} × 1 000) m`, '(60 × 60) s')}`, `= ${fr(`${nkN(v * 1000)} m`, '3 600 s')}`, `= ${(v / 3.6).toFixed(2)} m/s`] }; },
+  r => { const [n, v] = r.p([['aluminium', 2.7], ['kuprum', 8.96], ['besi', 7.87], ['ais', 0.92]]); return { q: `Ketumpatan ${n} ialah ${v} g/cm³.<br>Tukarkan ${v} g/cm³ kepada kg/m³.`, ans: `${nkN(v * 1000)} kg/m³`, work: [`${v} g/cm³ = ${fr(`${v} g`, '1 cm³')}`, `1 g = ${fr(1, '1 000')} kg dan 1 cm³ = (${fr(1, 100)})<sup>3</sup> m³`, `= (${fr(v, '1 000')} × 1 000 000) kg/m³`, `= ${nkN(v * 1000)} kg/m³`] }; }
+]);
+const nkGab = (a, b1, b2, c) => { const L = nkL(b1, b2), s = nkSimp([a * L / b1, L, c * L / b2]); return { L, A: a * L / b1, C: c * L / b2, s }; };
+const nkGW = ([a, b1, b2, c], x, y, z) => { const g = nkGab(a, b1, b2, c), k1 = g.L / b1, k2 = g.L / b2; return [`Samakan bahagian ${/^(Jambu|Buku)/.test(y) ? y.toLowerCase() : y} kepada ${g.L}${b1 !== b2 ? `, iaitu GSTK bagi ${b1} dan ${b2}` : ''}.`, `${x} : ${y} = ${k1 === 1 ? nkR([a, b1]) : `${a} × ${k1} : ${b1} × ${k1} = ${nkR([g.A, g.L])}`}`, `${y} : ${z} = ${k2 === 1 ? nkR([b2, c]) : `${b2} × ${k2} : ${c} × ${k2} = ${nkR([g.L, g.C])}`}`, `Maka, ${x} : ${y} : ${z} = ${nkR([g.A, g.L, g.C])}${nkGs([g.A, g.L, g.C]) > 1 ? ' = ' + nkR(g.s) : ''}`]; };
+NK.gabung = nkS([
+  r => { const d = r.p([[2, 3, 9, 4], [5, 4, 8, 3], [3, 7, 7, 2], [4, 5, 10, 9], [7, 6, 2, 5]]), [x, y, z] = r.p([['a', 'b', 'c'], ['x', 'y', 'z'], ['p', 'q', 'r']]).map(nkI); return { q: `Jika ${x} : ${y} = ${nkR([d[0], d[1]])} dan ${y} : ${z} = ${nkR([d[2], d[3]])}, cari nisbah ${x} : ${y} : ${z}.`, ans: `${x} : ${y} : ${z} = ${nkR(nkGab(...d).s)}`, work: nkGW(d, x, y, z) }; },
+  r => { const d = r.p([[3, 4, 6, 5], [5, 6, 9, 7], [2, 9, 6, 5], [7, 10, 4, 3]]); return { q: `Di sebuah gerai buah, nisbah bilangan mangga kepada bilangan jambu ialah ${nkR([d[0], d[1]])} dan nisbah bilangan jambu kepada bilangan ciku ialah ${nkR([d[2], d[3]])}.<br>Cari nisbah bilangan mangga kepada bilangan jambu kepada bilangan ciku.`, ans: nkR(nkGab(...d).s), work: nkGW(d, 'Mangga', 'Jambu', 'Ciku') }; },
+  r => { const d = r.p([[2, 5, 3, 4], [4, 3, 5, 2], [3, 8, 12, 7], [1, 6, 4, 9]]); return { q: `Dalam sebuah perpustakaan, nisbah bilangan buku sains kepada bilangan buku sejarah ialah ${nkR([d[0], d[1]])}. Nisbah bilangan buku sejarah kepada bilangan novel pula ialah ${nkR([d[2], d[3]])}.<br>Cari nisbah bilangan buku sains kepada bilangan buku sejarah kepada bilangan novel.`, ans: nkR(nkGab(...d).s), work: nkGW(d, 'Buku sains', 'Buku sejarah', 'Novel') }; }
+]);
+NK.tiga = nkS([
+  r => { const [a, b, c, k] = r.p([[5, 3, 4, 1500], [6, 2, 5, 2400], [4, 7, 3, 1200]]); return { q: `Nisbah keuntungan yang diperoleh Rosli, Mary dan Kannan dalam suatu perniagaan ialah ${nkR([a, b, c])}. Diberi bahawa keuntungan Rosli ialah ${nkRM(a * k)}.<br>Berapakah keuntungan yang masing-masing diperoleh Mary dan Kannan?`, ans: `Mary: ${nkRM(b * k)}<br>Kannan: ${nkRM(c * k)}`, work: [`${a} bahagian = ${nkRM(a * k)}`, `1 bahagian = ${fr(nkRM(a * k), a)} = ${nkRM(k)}`, `Mary = ${b} × ${nkRM(k)} = ${nkRM(b * k)}`, `Kannan = ${c} × ${nkRM(k)} = ${nkRM(c * k)}`] }; },
+  r => { const [a, b, c, k] = r.p([[7, 4, 2, 15], [5, 3, 8, 25], [9, 5, 4, 8]]); return { q: `Seorang petani menghantar tomato, timun dan terung ke pasar. Nisbah jisim ketiga-tiga sayur itu ialah ${nkR([a, b, c])}. Jisim timun yang dihantar ialah ${b * k} kg.<br>Hitung jisim, dalam kg, tomato dan terung yang dihantar.`, ans: `Tomato: ${a * k} kg<br>Terung: ${c * k} kg`, work: [`${b} bahagian = ${b * k} kg`, `1 bahagian = ${fr(b * k, b)} = ${k} kg`, `Tomato = ${a} × ${k} = ${a * k} kg`, `Terung = ${c} × ${k} = ${c * k} kg`] }; },
+  r => { const [a, b, c, k] = r.p([[3, 1, 2, 4], [5, 2, 3, 3], [4, 3, 1, 5]]); return { q: `Sebuah pasukan bola sepak mencatatkan keputusan menang, seri dan kalah dalam nisbah ${nkR([a, b, c])}. Pasukan itu menang dalam ${a * k} perlawanan.<br>Berapakah jumlah perlawanan yang disertai oleh pasukan itu?`, ans: `${(a + b + c) * k} perlawanan`, work: [`${a} bahagian = ${a * k} perlawanan`, `1 bahagian = ${fr(a * k, a)} = ${k} perlawanan`, `Jumlah bahagian = ${a} + ${b} + ${c} = ${a + b + c}`, `Jumlah perlawanan = ${a + b + c} × ${k} = ${(a + b + c) * k}`] }; }
+]);
+NK.bahan = nkS([
+  r => { const [v, T] = r.p([[[4, 3, 1], 1600], [[6, 5, 1], 2400], [[7, 2, 1], 1500]]), t = v[0] + v[1] + v[2], u = T / t; return { q: `Seorang pembuat sabun perlu menyediakan ${nkN(T)} ${nkml} campuran minyak. Jadual menunjukkan nisbah tiga jenis minyak yang akan digunakan.<br>Cari isi padu, dalam ${nkml}, setiap jenis minyak yang digunakan.`, ans: `Minyak ${nkI('J')}: ${nkN(v[0] * u)} ${nkml}<br>Minyak ${nkI('K')}: ${nkN(v[1] * u)} ${nkml}<br>Minyak ${nkI('L')}: ${nkN(v[2] * u)} ${nkml}`, work: [`Jumlah bahagian = ${v.join(' + ')} = ${t}`, `1 bahagian = ${fr(nkN(T), t)} = ${nkN(u)} ${nkml}`, ...v.map((x, i) => `${nkI('JKL'[i])}: ${x} × ${nkN(u)} = ${nkN(x * u)} ${nkml}`)], fig: nkTbl(['Jenis minyak', 'Nisbah', `Isi padu (${nkml})`], v.map((x, i) => [nkI('JKL'[i]), x, ''])) }; },
+  r => { const [v, T] = r.p([[[4, 2, 3], 72], [[5, 3, 2], 60], [[6, 4, 5], 90]]), t = v[0] + v[1] + v[2], u = T / t, n = ['Tanah hitam', 'Pasir', 'Baja organik']; return { q: `Kelab Alam Sekitar ingin menyediakan ${T} kg campuran tanah untuk pasu bunga. Jadual menunjukkan nisbah jisim tiga bahan yang akan digunakan.<br>Cari jisim, dalam kg, setiap bahan yang digunakan.`, ans: n.map((x, i) => `${x}: ${v[i] * u} kg`).join('<br>'), work: [`Jumlah bahagian = ${v.join(' + ')} = ${t}`, `1 bahagian = ${fr(T, t)} = ${u} kg`, ...n.map((x, i) => `${x}: ${v[i]} × ${u} = ${v[i] * u} kg`)], fig: nkTbl(['Bahan', 'Nisbah', 'Jisim (kg)'], n.map((x, i) => [x, v[i], ''])) }; }
+]);
+NK.jimat = nkS([
+  r => { const d = r.p([[[500, 4.5], [800, 6.8], [1500, 12]], [[250, 3], [600, 6.9], [1200, 14.4]], [[400, 3.6], [1000, 8.5], [1600, 14.4]]]), u = d.map(([m, h]) => nkB(h / m * 100)), k = u.indexOf(Math.min(...u)); return { q: `Jadual menunjukkan isi padu dan harga sabun cecair ${nkI('P')}, ${nkI('Q')} dan ${nkI('R')} yang dijual di sebuah kedai runcit.<br>Sabun cecair yang manakah menawarkan harga yang paling menjimatkan?`, ans: `Sabun cecair ${nkI('PQR'[k])}`, work: [`Bandingkan harga bagi setiap 100 ${nkml}.`, ...d.map(([m, h], i) => `${nkI('PQR'[i])}: ${fr('RM' + h.toFixed(2), nkN(m))} × 100 = RM${u[i].toFixed(2)}`), `Harga yang paling rendah ialah RM${u[k].toFixed(2)} bagi setiap 100 ${nkml}.`], fig: nkTbl(['Sabun cecair', `Isi padu (${nkml})`, 'Harga (RM)'], d.map(([m, h], i) => [nkI('PQR'[i]), nkN(m), h.toFixed(2)])) }; },
+  r => { const d = r.p([[[2, 9.6], [5, 22.5], [10, 47]], [[1, 5.2], [5, 24], [10, 49]], [[2, 11], [5, 26], [10, 51]]]), u = d.map(([m, h]) => nkB(h / m)), k = u.indexOf(Math.min(...u)); return { q: `Jadual menunjukkan jisim dan harga tiga kampit beras daripada jenama yang sama.<br>Kampit beras yang manakah paling berbaloi dibeli? Tunjukkan pengiraan anda.`, ans: `Kampit beras ${d[k][0]} kg`, work: ['Bandingkan harga bagi setiap 1 kg.', ...d.map(([m, h], i) => `${m} kg: ${fr('RM' + h.toFixed(2), m)} = RM${u[i].toFixed(2)}/kg`), `Harga sekilogram yang paling rendah ialah RM${u[k].toFixed(2)}.`], fig: nkTbl(['Jisim (kg)', 'Harga (RM)'], d.map(([m, h]) => [m, h.toFixed(2)])) }; }
+]);
+NK.silap2 = nkS([
+  r => { const [a, b, c] = r.p([[3, 5, 6], [4, 7, 8], [2, 5, 6], [5, 8, 10]]), N = r.p(NKNAMA), k = c / a, x = b * k, X = nkI('x'); return { q: `${N} mencari nilai ${X} dalam perkadaran ${nkR([a, b])} = ${c} : ${X}. Berikut ialah jalan kerjanya.<br>${a} + ${c - a} = ${c}, maka ${X} = ${b} + ${c - a} = ${b + c - a}<br>Adakah cara ${N} betul? Berikan sebab untuk jawapan anda.`, ans: `Tidak betul. Setiap bahagian nisbah perlu didarab, bukan ditambah, dengan nombor yang sama.<br>${X} = ${x}`, work: [`${a} × ${k} = ${c}`, `Maka, ${X} = ${b} × ${k} = ${x}`] }; },
+  r => { const v = r.p([72, 36, 90, 54]), N = r.p(NKNAMA); return { q: `${N} menukarkan ${v} km/j kepada m/s. Berikut ialah jalan kerjanya.<br>${v} km/j = ${fr(`(${v} × 1 000) m`, '60 s')} = ${nkN(v * 1000 / 60)} m/s<br>Kenal pasti kesilapan ${N}. Seterusnya, cari jawapan yang betul.`, ans: `1 jam bukan 60 saat. 1 jam = 60 × 60 = 3 600 saat<br>Jawapan yang betul ialah ${v / 3.6} m/s.`, work: [`${v} km/j = ${fr(`(${v} × 1 000) m`, '(60 × 60) s')}`, `= ${fr(nkN(v * 1000) + ' m', '3 600 s')} = ${v / 3.6} m/s`] }; }
+]);
+
+/* =================== 3.2 · sukar =================== */
+NK.k32 = nkS([
+  r => { const [L, a, b, h, c, d] = r.p([[240, 8, 3, 350, 20, 6000], [180, 6, 5, 320, 30, 9000], [300, 12, 5, 400, 50, 12000]]), t = L / a * b, k1 = t * h, k2 = L / c * d; return { q: nkJ(`Majlis perbandaran ingin membina laluan basikal sepanjang ${L} m. Setiap ${a} m laluan memerlukan ${b} tan batu kelikir. Harga batu kelikir ialah RM${h} per tan. Kadar upah pembinaan ialah ${nkRM(d)} untuk setiap ${c} m laluan.`, 'Berapakah jisim, dalam tan, batu kelikir yang diperlukan?', 'Hitung jumlah kos batu kelikir dan upah pembinaan laluan itu.'), ans: nkA(`${t} tan`, nkRM(k1 + k2)), work: [`(a) ${L} ÷ ${a} = ${L / a}`, `Batu kelikir = ${L / a} × ${b} = ${t} tan`, `(b) Kos batu kelikir = ${t} × RM${h} = ${nkRM(k1)}`, `Upah = ${fr(L, c)} × ${nkRM(d)} = ${nkRM(k2)}`, `Jumlah kos = ${nkRM(k1)} + ${nkRM(k2)} = ${nkRM(k1 + k2)}`] }; },
+  r => { const [A, TA, B, TB] = r.p([[[5, 3, 4], 144, [4, 3, 2], 135], [[3, 5, 2], 120, [2, 4, 3], 135], [[2, 3, 5], 150, [2, 4, 3], 225]]), ua = TA / (A[0] + A[1] + A[2]), ub = TB / (B[0] + B[1] + B[2]), M = ['nasi lemak', 'mi goreng', 'roti canai'], x = A.map(v => v * ua), y = B.map(v => v * ub), s = x.findIndex((v, i) => v === y[i]), j = s === 0 ? 1 : 0; return { q: nkJ(`Jadual menunjukkan nisbah jualan nasi lemak, mi goreng dan roti canai di gerai Pak Ramli dan gerai Puan Goh. Jumlah makanan yang dijual oleh Pak Ramli dan Puan Goh masing-masing ialah ${TA} dan ${TB} hidangan.`, `Cari bilangan hidangan ${M[j]} yang dijual di setiap gerai.`, `Berikan komen anda tentang jualan ${M[s]} di kedua-dua gerai itu.`), ans: nkA(`Pak Ramli: ${x[j]} hidangan, Puan Goh: ${y[j]} hidangan`, `Kedua-dua gerai menjual bilangan ${M[s]} yang sama, iaitu ${x[s]} hidangan.`), work: [`Pak Ramli: 1 bahagian = ${fr(TA, A[0] + A[1] + A[2])} = ${ua} hidangan`, `Puan Goh: 1 bahagian = ${fr(TB, B[0] + B[1] + B[2])} = ${ub} hidangan`, `(a) ${A[j]} × ${ua} = ${x[j]}, ${B[j]} × ${ub} = ${y[j]}`, `(b) ${A[s]} × ${ua} = ${x[s]}, ${B[s]} × ${ub} = ${y[s]}`], fig: nkTbl(['Gerai', 'Nasi lemak : Mi goreng : Roti canai'], [['Pak Ramli', nkR(A)], ['Puan Goh', nkR(B)]]) }; },
+  r => { const [d, p, Q] = r.p([[[1.5, 2, 3.5], 25, 200], [[4.5, 3, 1.5], 30, 240], [[2.5, 4, 3], 15, 400], [[0.8, 1.2, 2], 40, 150]]), v = nkSimp(d.map(x => nkB(x * 10))), u = Q / v[1], Q2 = nkB(Q * (100 + p) / 100); return { q: nkJ(`Seorang tukang jahit menggunakan benang merah, benang putih dan benang biru dalam nisbah ${nkR(d)}.`, 'Ungkapkan nisbah panjang ketiga-tiga benang itu dalam bentuk termudah.', `Panjang benang putih ditambah sebanyak ${p}% sehingga menjadi ${Q2} cm. Hitung panjang asal, dalam cm, benang putih.`, 'Seterusnya, hitung panjang, dalam cm, benang merah dan benang biru.'), ans: nkA(nkR(v), `${Q} cm`, `Benang merah: ${nkN(v[0] * u)} cm, benang biru: ${nkN(v[2] * u)} cm`), work: [`(a) ${nkR(d)} = ${nkR(d.map(x => nkB(x * 10)))} = ${nkR(v)}`, `(b) 100% + ${p}% = ${100 + p}%`, `${100 + p}% = ${Q2} cm, maka 100% = ${fr(Q2, 100 + p)} × 100 = ${Q} cm`, `(c) ${v[1]} bahagian = ${Q} cm, 1 bahagian = ${nkN(u)} cm`, `Merah = ${v[0]} × ${nkN(u)} = ${nkN(v[0] * u)} cm`, `Biru = ${v[2]} × ${nkN(u)} = ${nkN(v[2] * u)} cm`] }; },
+  r => { const [d, a, b, T] = r.p([[[[1.5, 9.3], [0.75, 4.8], [0.4, 2.6]], 8, 3, 25.6], [[[1.2, 8.4], [0.8, 5.36], [0.5, 3.6]], 5, 2, 18.5], [[[2, 15], [0.9, 6.57], [0.5, 3.7]], 9, 4, 29.7]]), u = d.map(([m, h]) => nkB(h / m)), k = u.indexOf(Math.min(...u)), I = m => m < 1 ? `${nkN(m * 1000)} ${nkml}` : `${m} liter`; return { q: nkJ('Jadual menunjukkan tiga saiz botol syampu daripada jenama yang sama. Ketiga-tiga botol itu adalah berkadaran.', 'Syampu yang manakah paling berbaloi dibeli?', `Diberi nisbah tinggi kepada lebar setiap botol ialah ${nkR([a, b])}. Berapakah lebar, dalam cm, botol dengan tinggi ${T} cm?`), ans: nkA(`Syampu ${I(d[k][0])}`, `${nkN(T / a * b)} cm`), work: ['(a) Bandingkan harga per liter.', ...d.map(([m, h], i) => `${I(m)}: ${fr('RM' + h.toFixed(2), m + ' liter')} = RM${u[i].toFixed(2)}/liter`), `(b) ${a} bahagian = ${T} cm`, `1 bahagian = ${fr(T, a)} = ${nkN(T / a)} cm`, `Lebar = ${b} × ${nkN(T / a)} = ${nkN(T / a * b)} cm`], fig: nkTbl(['Isi padu', 'Harga'], d.map(([m, h]) => [I(m), 'RM' + h.toFixed(2)])) }; },
+  r => { const [n, m, v] = r.p([[4, 10, [300, 120, 2]], [6, 15, [240, 90, 4]], [8, 20, [500, 160, 6]]]), k = m / n; return { q: nkJ(`Jadual menunjukkan sebahagian daripada bahan untuk membuat lempeng pisang bagi ${n} orang. Puan Rohana ingin membuat lempeng pisang untuk ${m} orang.`, 'Hitung kuantiti setiap bahan yang diperlukan.', `Puan Rohana hanya mempunyai ${nkN(v[0] * 2)} g tepung gandum. Berapakah bilangan orang yang paling ramai boleh dihidangkan dengan tepung itu?`), ans: nkA(`Tepung gandum: ${nkN(v[0] * k)} g, gula: ${v[1] * k} g, pisang: ${v[2] * k} biji`, `${n * 2} orang`), work: [`(a) ${m} ÷ ${n} = ${k}`, `Tepung gandum = ${v[0]} × ${k} = ${nkN(v[0] * k)} g`, `Gula = ${v[1]} × ${k} = ${v[1] * k} g`, `Pisang = ${v[2]} × ${k} = ${v[2] * k} biji`, `(b) ${nkN(v[0] * 2)} ÷ ${v[0]} = 2, maka ${n} × 2 = ${n * 2} orang`], fig: nkTbl(['Bahan', `Kuantiti untuk ${n} orang`], [['Tepung gandum', v[0] + ' g'], ['Gula', v[1] + ' g'], ['Pisang', v[2] + ' biji']]) }; },
+  r => { const [[p, a], [q, b]] = r.p([[[320, 180], [250, 210]], [[450, 200], [300, 190]], [[280, 220], [360, 175]]]), j = a < b ? 'Melati' : 'Cempaka'; return { q: nkJ('Jadual menunjukkan bilangan penduduk dan jumlah penggunaan air dalam sehari di dua buah taman perumahan.', 'Hitung kadar penggunaan air, dalam liter, bagi seorang penduduk dalam sehari di setiap taman.', 'Penduduk taman yang manakah menggunakan air dengan lebih cekap? Berikan sebab untuk jawapan anda.'), ans: nkA(`Taman Melati: ${a} liter, Taman Cempaka: ${b} liter`, `Taman ${j}, kerana kadar penggunaan air bagi seorang penduduk adalah lebih rendah.`), work: [`Taman Melati: ${fr(nkN(p * a), p)} = ${a} liter seorang sehari`, `Taman Cempaka: ${fr(nkN(q * b), q)} = ${b} liter seorang sehari`, `${Math.min(a, b)} &lt; ${Math.max(a, b)}`], fig: nkTbl(['Taman', 'Bilangan penduduk', 'Penggunaan air sehari (liter)'], [['Melati', p, nkN(p * a)], ['Cempaka', q, nkN(q * b)]]) }; },
+  r => { const [a, b, c, v] = r.p([[3, 12, 10.5, 60], [2, 15, 7.2, 72], [4, 30, 9.6, 80]]), J = nkB(c / a * b), t = nkB(J / v * 60); return { q: nkJ(`Dalam sebuah peta, ${a} cm mewakili ${b} km. Jarak antara Pekan ${nkI('P')} dengan Pekan ${nkI('Q')} pada peta itu ialah ${c} cm.`, 'Cari jarak sebenar, dalam km, antara dua pekan itu.', `Encik Faizal memandu dari Pekan ${nkI('P')} ke Pekan ${nkI('Q')} dengan laju ${v} km/j. Berapakah masa, dalam minit, yang diambil?`), ans: nkA(`${nkN(J)} km`, `${nkN(t)} minit`), work: [`(a) 1 cm mewakili ${fr(b, a)} = ${nkN(b / a)} km`, `Jarak sebenar = ${c} × ${nkN(b / a)} = ${nkN(J)} km`, `(b) Laju = ${v} km dalam 60 minit`, `Masa = ${fr(nkN(J), v)} × 60 = ${nkN(t)} minit`] }; },
+  r => { const [d, u] = r.p([[[3, 4, 6, 5], 8], [[2, 3, 4, 7], 6], [[5, 2, 6, 7], 5], [[4, 5, 3, 2], 6]]), g = nkGab(...d), T = (g.s[0] + g.s[1] + g.s[2]) * u; return { q: nkJ(`Seramai ${T} orang murid menyertai Kelab Robotik, Kelab Fotografi atau Kelab Komputer. Setiap murid menyertai satu kelab sahaja. Nisbah bilangan ahli Kelab Robotik kepada bilangan ahli Kelab Fotografi ialah ${nkR([d[0], d[1]])}. Nisbah bilangan ahli Kelab Fotografi kepada bilangan ahli Kelab Komputer ialah ${nkR([d[2], d[3]])}.`, 'Cari nisbah bilangan ahli Kelab Robotik kepada Kelab Fotografi kepada Kelab Komputer.', 'Hitung bilangan ahli Kelab Komputer.'), ans: nkA(nkR(g.s), `${g.s[2] * u} orang`), work: [...nkGW(d, 'Robotik', 'Fotografi', 'Komputer'), `Jumlah bahagian = ${g.s.join(' + ')} = ${T / u}`, `1 bahagian = ${fr(T, T / u)} = ${u} orang`, `Kelab Komputer = ${g.s[2]} × ${u} = ${g.s[2] * u} orang`] }; },
+  r => { const [a, b, k] = r.p([[5, 2, 9], [7, 4, 6], [8, 5, 12], [9, 5, 15]]), [x, y] = r.p([['Izzat', 'Kai Xin'], ['Shalini', 'Amirah']]); return { q: nkJ(`Nisbah bilangan setem ${x} kepada bilangan setem ${y} ialah ${nkR([a, b])}. ${x} mempunyai ${(a - b) * k} keping setem lebih banyak daripada ${y}.`, 'Berapakah jumlah setem mereka berdua?', `${x} memberikan ${k} keping setem kepada ${y}. Cari nisbah baharu bilangan setem ${x} kepada bilangan setem ${y}.`), ans: nkA(`${(a + b) * k} keping`, nkR(nkSimp([a - 1, b + 1]))), work: [`(a) Beza = ${a} − ${b} = ${a - b} bahagian = ${(a - b) * k} keping`, `1 bahagian = ${k} keping`, `Jumlah = ${a + b} × ${k} = ${(a + b) * k} keping`, `(b) ${x} = ${a * k} − ${k} = ${(a - 1) * k} keping, ${y} = ${b * k} + ${k} = ${(b + 1) * k} keping`, `${nkR([(a - 1) * k, (b + 1) * k])} = ${nkR(nkSimp([a - 1, b + 1]))}`] }; },
+  r => { const [p, q, V] = r.p([[[54, 3], [60, 5], 900], [[80, 5], [56, 4], 1200], [[72, 4], [84, 7], 1500]]), a = p[0] / p[1], b = q[0] / q[1]; return { q: nkJ(`Sebuah kolam kosong diisi dengan air menggunakan dua batang paip. Paip ${nkI('P')} mengalirkan ${p[0]} liter air dalam masa ${p[1]} minit. Paip ${nkI('Q')} mengalirkan ${q[0]} liter air dalam masa ${q[1]} minit.`, 'Hitung kadar aliran air, dalam liter/min, bagi setiap paip.', `Isi padu kolam itu ialah ${nkN(V)} liter. Berapakah masa, dalam minit, yang diambil untuk memenuhkan kolam itu jika kedua-dua paip dibuka serentak?`), ans: nkA(`Paip ${nkI('P')}: ${a} liter/min, Paip ${nkI('Q')}: ${b} liter/min`, `${V / (a + b)} minit`), work: [`(a) ${nkI('P')}: ${fr(p[0], p[1])} = ${a} liter/min, ${nkI('Q')}: ${fr(q[0], q[1])} = ${b} liter/min`, `(b) Jumlah kadar = ${a} + ${b} = ${a + b} liter/min`, `Masa = ${fr(nkN(V), a + b)} = ${V / (a + b)} minit`] }; },
+  r => { const [a, b, J, h] = r.p([[6, 75, 200, 2.5], [5, 80, 240, 2.6], [8, 100, 350, 2.05]]), L = nkB(J / b * a); return { q: nkJ(`Kereta Encik Siva menggunakan ${a} liter petrol bagi setiap ${b} km. Dia bercadang memandu sejauh ${J} km untuk pulang ke kampung.`, 'Berapakah isi padu petrol, dalam liter, yang diperlukan?', `Harga petrol ialah RM${h.toFixed(2)} seliter. Encik Siva memperuntukkan RM${Math.ceil(L * h * 2 / 10) * 10 - (r.i(0, 1) ? 10 : 0)} untuk perjalanan pergi dan balik. Adakah peruntukan itu mencukupi? Tunjukkan pengiraan anda.`), L, h, J, a, b }; },
+  r => { const [v, w] = r.p([[5, 21], [6, 20], [4, 13], [7, 24]]), k = nkB(v * 3.6), [x, y] = r.p([['Hanif', 'Boon Keat'], ['Sarveswaran', 'Zarul']]); return { q: nkJ(`${x} berbasikal dengan laju ${v} m/s manakala ${y} berbasikal dengan laju ${w} km/j. Mereka bertolak serentak dari tempat yang sama dan mengikut laluan yang sama.`, 'Siapakah yang berbasikal dengan lebih laju? Tunjukkan pengiraan anda.', 'Hitung beza jarak, dalam km, antara mereka selepas 30 minit.'), ans: nkA(k > w ? x : y, `${nkN(Math.abs(k - w) / 2)} km`), work: [`(a) ${v} m/s = (${fr(v, '1 000')} × 3 600) km/j = ${nkN(k)} km/j`, `${nkN(k)} km/j ${k > w ? '&gt;' : '&lt;'} ${w} km/j`, `(b) 30 minit = 0.5 jam`, `Jarak ${x} = ${nkN(k)} × 0.5 = ${nkN(k / 2)} km, jarak ${y} = ${w} × 0.5 = ${nkN(w / 2)} km`, `Beza jarak = ${nkN(Math.abs(k - w) / 2)} km`] }; }
+].map((f, i) => i !== 10 ? f : r => { const o = f(r), P = +o.q.match(/memperuntukkan RM(\d+)/)[1], s = nkB(o.L * o.h), K = nkB(s * 2), ok = P >= K; return { q: o.q, ans: nkA(`${nkN(o.L)} liter`, ok ? `Ya. Kos petrol pergi dan balik ialah ${nkRM(K)}.` : `Tidak. Kos petrol pergi dan balik ialah ${nkRM(K)}.`), work: [`(a) Isi padu petrol = ${fr(o.J, o.b)} × ${o.a} = ${nkN(o.L)} liter`, `(b) Kos sehala = ${nkN(o.L)} × RM${o.h.toFixed(2)} = ${nkRM(s)}`, `Kos pergi dan balik = 2 × ${nkRM(s)} = ${nkRM(K)}`, `${nkRM(K)} ${ok ? (P === K ? '=' : '&lt;') : '&gt;'} RM${P}`] }; }));
 
 /* =================== GEN / WG / WSPLAN =================== */
+const nkGen = (...k) => k.map(n => () => NK[n](nkRG));
 const GEN = {
-  '3.1': { m: [() => NK.tulis(nkRG), () => NK.termudah(nkRG), () => NK.unit(nkRG)], s: [() => NK.pecahan(nkRG), () => NK.setara(nkRG)], k: [() => NK.gabung(nkRG)] },
-  '3.2': { m: [() => NK.kadar(nkRG), () => NK.perkadaran(nkRG)], s: [() => NK.cariX(nkRG), () => NK.unitari(nkRG)], k: [() => NK.masalah(nkRG)] }
+  '3.1': { m: nkGen('tulis', 'wakil2', 'setara', 'termudah', 'peratus', 'bentuk', 'modelbar', 'adakah', 'dua'), s: nkGen('wakil3', 'pecahan', 'perpuluhan', 'setaraPec', 'tukar', 'pai', 'tigasisi', 'silap1'), k: nkGen('k31') },
+  '3.2': { m: nkGen('jenis', 'kadar', 'tulisP', 'perkadaran', 'cariX', 'satu', 'unitari'), s: nkGen('kadarPec', 'jadual', 'tukarUnit', 'gabung', 'tiga', 'bahan', 'jimat', 'silap2'), k: nkGen('k32') }
 };
-const WG = {
-  tulis: () => NK.tulis(nkRW), termudah: () => NK.termudah(nkRW), unit: () => NK.unit(nkRW), pecahan: () => NK.pecahan(nkRW), setara: () => NK.setara(nkRW), gabung: i => NK.gabung(nkRW, i),
-  kadar: () => NK.kadar(nkRW), perkadaran: () => NK.perkadaran(nkRW), cariX: () => NK.cariX(nkRW), unitari: () => NK.unitari(nkRW), masalah: i => NK.masalah(nkRW, i)
-};
+const WG = {};
+Object.keys(NK).forEach(n => { WG[n] = i => NK[n](nkRW, i); });
 const WSPLAN = {
-  '3.1': [['m', 'tulis', 6], ['m', 'termudah', 6], ['m', 'unit', 6], ['s', 'pecahan', 5], ['s', 'setara', 4], ['k', 'gabung', 3]],
-  '3.2': [['m', 'kadar', 9], ['m', 'perkadaran', 9], ['s', 'cariX', 5], ['s', 'unitari', 4], ['k', 'masalah', 3]]
+  '3.1': [['m', 'tulis', 3], ['m', 'wakil2', 4], ['m', 'setara', 4], ['m', 'termudah', 4], ['m', 'peratus', 2], ['m', 'bentuk', 2], ['m', 'modelbar', 2], ['m', 'adakah', 3], ['m', 'dua', 2],
+    ['s', 'wakil3', 3], ['s', 'pecahan', 3], ['s', 'perpuluhan', 2], ['s', 'setaraPec', 2], ['s', 'tukar', 2], ['s', 'pai', 2], ['s', 'tigasisi', 2], ['s', 'silap1', 4], ['k', 'k31', 9]],
+  '3.2': [['m', 'jenis', 4], ['m', 'kadar', 5], ['m', 'tulisP', 4], ['m', 'perkadaran', 3], ['m', 'cariX', 4], ['m', 'satu', 3], ['m', 'unitari', 4],
+    ['s', 'kadarPec', 2], ['s', 'jadual', 2], ['s', 'tukarUnit', 4], ['s', 'gabung', 3], ['s', 'tiga', 3], ['s', 'bahan', 2], ['s', 'jimat', 2], ['s', 'silap2', 2], ['k', 'k32', 12]]
 };
 
 /* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim; tambahan dijana hanya jika kurang daripada tiga
 function nkMcq(q, ans, wrongs) {
-  const A = String(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(wrongs.map(String))) { if (seen.has(c) || /NaN|undefined/.test(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
-  for (let k = 2; w.length < 3 && k < 40; k++) { const c = A.replace(/\d+/, m => String(+m + k)); if (!seen.has(c)) { seen.add(c); w.push(c); } }
-  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: '', opts, c: opts.indexOf(A) };
+  const A = nkSp(String(ans)), seen = new Set([A]), w = [];
+  for (const c of shuffle(wrongs.map(x => nkSp(String(x))))) { if (seen.has(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 40; k++) { const c = A.replace(/\d+/, m => String(+m + k)); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q: nkSp(q), fig: '', opts, c: opts.indexOf(A) };
 }
 const CQGEN = {
   nisbah: L => {
-    const b = nkPrim(nkRG, L === 2 ? 3 : 2, 9), m = pick([2, 3, 4, 5, 6]), v = b.map(x => x * m);
-    if (L === 1) { const [a, ua, bb, ub, f] = pick(NKUNIT), s = nkSimp([a, bb * f]); return nkMcq(`${a} ${ua} : ${bb} ${ub} dalam bentuk termudah ialah`, nkR(s), [nkR(nkSimp([a, bb])), nkR(s.slice().reverse()), nkR([s[0], s[1] + 1])]); }
-    return nkMcq(`${nkR(v)} dalam bentuk termudah ialah`, nkR(b), [nkR(b.slice().reverse()), nkR(b.map(x => x * 2)), nkR(b.map((x, i) => i ? x + 1 : x))]);
+    if (L === 0) { const b = nkPrim(nkRG, 2, 9), m = pick([4, 6, 8, 10]), v = b.map(x => x * m); return nkMcq(`Bentuk termudah bagi ${nkR(v)} ialah`, nkR(b), [nkR([b[1], b[0]]), nkR(b.map(x => x * 2)), nkR(b.map(x => x * m / 2)), nkR([b[0], v[1]])]); }
+    if (L === 1) { const [x, y] = pick(NKU2), v = [x[1], y[1]], s = nkSimp(v), n = [parseFloat(x[0].replace('RM', '')), parseFloat(y[0].replace('RM', ''))]; return nkMcq(`Nisbah ${x[0]} kepada ${y[0]} dalam bentuk termudah ialah`, nkR(s), [nkR(nkSimp(n.map(t => Math.round(t * 10)))), nkR([s[1], s[0]]), nkR(s.map(t => t * 2)), nkR([s[0], s[0] + s[1]])]); }
+    if (ri(0, 1)) { const [d, k] = pick([[[0.6, 1.5, 0.12], 100], [[0.4, 0.08, 1.2], 100], [[0.5, 0.25, 1.5], 100], [[1.2, 0.03, 0.9], 100]]), v = d.map(x => nkB(x * k)), dg = d.map(x => +String(x).replace(/^0?\.?0*/, '').replace('.', '')); return nkMcq(`Bentuk termudah bagi ${nkR(d)} ialah`, nkR(nkSimp(v)), [nkR(nkSimp(dg)), nkR(nkSimp(v).reverse()), nkR(nkSimp(v).map(x => x * 2))]); }
+    const [p, q] = pick([[[2, 3], [5, 6]], [[3, 4], [2, 5]], [[1, 6], [3, 8]], [[4, 5], [7, 10]], [[2, 9], [1, 6]]]), M = nkL(p[1], q[1]), s = nkSimp([p[0] * M / p[1], q[0] * M / q[1]]); return nkMcq(`Bentuk termudah bagi ${fr(...p)} : ${fr(...q)} ialah`, nkR(s), [nkR([p[0], q[0]]), nkR([p[1], q[1]]), nkR([s[1], s[0]]), nkR(s.map(x => x * 2))]);
   },
   setara: L => {
-    const b = nkPrim(nkRG, 2, 9), m = ri(2, 9), x = b[1] * m;
-    if (L === 2) return nkMcq(`Diberi ${fr(b[0], b[1])} = ${fr(b[0] * m, 'x')}. Nilai x ialah`, x, [x + b[1], b[0] * m + b[1], x - 1, b[1] + m]);
-    return nkMcq(`${nkR(b)} = ${b[0] * m} : x. Nilai x ialah`, x, [x + m, b[0] * m, b[1] + m, x - b[1]]);
+    const X = nkI('x');
+    if (L === 0) { const b = nkPrim(nkRG, 2, 9), m = ri(2, 9), x = b[1] * m; return nkMcq(`${nkR(b)} = ${b[0] * m} : ${X}. Nilai ${X} ialah`, x, [b[1] + b[0] * m - b[0], b[0] * m, b[1] + m, x + b[1]]); }
+    if (L === 1) { let b, m; do { b = nkPrim(nkRG, 2, 9); m = pick([1.5, 2.5, 3.5]); } while (b[0] % 2 || b[0] < 2); const c = b[0] * m, x = b[1] * m; return nkMcq(`${fr(b[0], b[1])} = ${fr(c, X)}. Nilai ${X} ialah`, nkN(x), [b[1] + c - b[0], b[1] * 2, nkN(x + b[1]), c]); }
+    const d = pick([[2, 3, 9, 4], [5, 4, 8, 3], [4, 5, 10, 9], [3, 4, 6, 5], [2, 5, 3, 4], [4, 3, 5, 2], [7, 6, 2, 5]]), [a, b, c] = ['a', 'b', 'c'].map(nkI), s = nkGab(...d).s;
+    return nkMcq(`${a} : ${b} = ${nkR([d[0], d[1]])} dan ${b} : ${c} = ${nkR([d[2], d[3]])}. Maka, ${a} : ${b} : ${c} ialah`, nkR(s), [nkR([d[0], d[1], d[3]]), nkR([d[0], d[2], d[3]]), nkR([d[0], d[1] + d[2], d[3]]), nkR([d[0], d[1] * d[2], d[3]])]);
   },
   kadar: L => {
-    if (L === 0) { const u = pick([2, 3, 4, 5, 6]), n = ri(3, 9); return nkMcq(`${n} biji mangga berharga RM${u * n}. Harga sebiji mangga ialah`, `RM${u}`, [`RM${u + 1}`, `RM${u * 2}`, `RM${n}`]); }
-    if (L === 1) { const v = pick([60, 80, 90, 100]), t = pick([2, 3, 4]); return nkMcq(`Sebuah kereta bergerak ${v * t} km dalam ${t} jam. Laju puratanya ialah`, `${v} km/j`, [`${v * t * t} km/j`, `${v + 10} km/j`, `${v * t / 2} km/j`]); }
-    const v = pick([36, 54, 72, 90]); return nkMcq(`${v} km/j dalam m/s ialah`, `${v * 1000 / 3600} m/s`, [`${v * 1000 / 60} m/s`, `${v / 3.6 + 5} m/s`, `${v * 3.6} m/s`]);
+    if (L === 0) { const u = pick([3, 4, 5, 6, 7, 8]), n = ri(3, 9); return nkMcq(`Harga ${n} kg betik ialah RM${u * n}. Harga sekilogram betik ialah`, `RM${u}`, [`RM${u * n - n}`, `RM${u * n * n}`, `RM${n === u ? n + 1 : n}`]); }
+    if (L === 1) { const u = pick([3, 4, 6, 12, 15]), n = pick([2, 3, 4, 5]), m = n + pick([2, 3, 4]); return nkMcq(`Sebuah paip mengalirkan ${n * u} liter air dalam masa ${n} minit. Isi padu air yang mengalir dalam masa ${m} minit ialah`, `${m * u} liter`, [`${n * u + m - n} liter`, `${m * n * u} liter`, `${(m - n) * u} liter`, `${m * u + u} liter`]); }
+    const v = pick([18, 36, 54, 72, 90, 108]), k = ri(0, 1); return k ? nkMcq(`${v} km/j sama dengan`, `${v / 3.6} m/s`, [`${nkN(v * 1000 / 60)} m/s`, `${nkN(v * 3.6)} m/s`, `${nkN(v * 1000)} m/s`, `${nkN(v / 6)} m/s`]) : nkMcq(`${v / 3.6} m/s sama dengan`, `${v} km/j`, [`${nkN(v / 3.6 * 60 / 1000)} km/j`, `${nkN(v / 3.6 * 60)} km/j`, `${nkN(v / 3.6 / 3.6)} km/j`.replace(/\d+\.\d+/, x => (+x).toFixed(2)), `${nkN(v / 3.6 * 6)} km/j`]);
   }
 };
 const CQT = { nisbah: 'Nisbah termudah', setara: 'Nisbah setara & perkadaran', kadar: 'Kadar' };
