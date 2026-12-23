@@ -12,6 +12,7 @@ try:
     _URUT = json.load(open(os.path.join(HERE, 'urutan.json'))).get(_folder, {})
 except Exception:
     _URUT = {}
+_URUT = {**_URUT, **globals().get('URUT', {})}  # URUT dalam penjana mengatasi urutan.json
 _RVPAT = _re.compile(r'class="([^"]*\brv\b[^"]*)"')
 
 
