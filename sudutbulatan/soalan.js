@@ -1,724 +1,579 @@
 'use strict';
 /* =================== SUDUT BULAT · SOALAN BAB 6 SUDUT DAN TANGEN BAGI BULATAN (Tingkatan 3) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "sb" / "SB" supaya tidak bertembung dengan teras.
+// Nama global berawalan "sb" / "SB". Satu kemahiran satu ayat arahan (gaya buku teks); kepelbagaian datang daripada jenis soalan.
+// Semua rajah dilukis oleh sbR daripada koordinat sebenar (jejari = 1, y ke atas), jadi setiap sudut mengikut skala.
+// Masalah pelbagai langkah ditulis penuh satu per satu (SBK1–SBK4) bersama set nombor yang disemak. *AB* dalam teks menjadi huruf condong.
 
-/* =================== pembantu rawak & nombor =================== */
-/* =================== pecahan bertingkat & punca (25 Nov) =================== */
-// sbBt: teks soalan → a/b, ½ … menjadi pecahan bertingkat fr(); √x, √(..), ∛x menjadi rt() bergaris atas.
-// Unit (km/j, m/s, RM/kg …) dan perkataan (dan/atau) tidak diubah. Rajah (fig) tidak disentuh.
-const SBBTG = { '½': [1, 2], '⅓': [1, 3], '⅔': [2, 3], '¼': [1, 4], '¾': [3, 4], '⅕': [1, 5], '⅖': [2, 5], '⅗': [3, 5], '⅘': [4, 5], '⅙': [1, 6], '⅚': [5, 6], '⅛': [1, 8], '⅜': [3, 8], '⅝': [5, 8], '⅞': [7, 8] };
-const SBBTAT = String.raw`(?:\d+(?:\.\d+)?|[A-Za-zθαβ]|\((?:[^()]|\([^()]*\))*\)|\u0004[^\u0006]*\u0006|\u0001[^\u0003]*\u0003)[²³]?`;
-const SBBTRE = new RegExp(String.raw`(?<![\w.>\u0003\u0006])((?:${SBBTAT})+)( ?)\/\2((?:${SBBTAT})+)(?![\w]|\.\d)`);
-const SBBTUN = /^(?:km|m|cm|mm|RM|kg|g|l|ml|sen|kWj|unit|orang|liter)$/, SBBTUD = /^(?:j|jam|s|min|saat|minit|hari|kg|g|m|m²|m³|cm|cm²|cm³|km|l|L|unit|liter|kWj|minggu|bulan|tahun|orang|kotak)$/;
-const sbBtP = x => (/^\((?:[^()]|\([^()]*\))*\)$/.test(x) ? x.slice(1, -1) : x);
-function sbBtTok(s) {
-  s = s.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, c => '\u0001' + SBBTG[c][0] + '\u0002' + SBBTG[c][1] + '\u0003');
-  s = s.replace(/([√∛∜])(\((?:[^()]|\([^()]*\))*\)|\d+(?:\.\d+)?|[A-Za-zθ](?![A-Za-z]))/g, (m, r, x) => '\u0004' + ({ '∛': 3, '∜': 4 }[r] || '') + '\u0005' + sbBtP(x) + '\u0006');
-  let k = 0, m, skip = '';
-  while (k++ < 30 && (m = s.match(SBBTRE))) {
-    const a = m[1], b = m[3];
-    if ((/^[A-Za-z]{3,}$/.test(a) && /^[A-Za-z]{3,}$/.test(b)) || (SBBTUN.test(a) && SBBTUD.test(b)) || (/^[A-Za-z]{2,}$/.test(a) || /^RM/.test(a)) && SBBTUD.test(b)) {
-      skip += s.slice(0, m.index + m[0].length).replace(/\//g, '\u0007'); s = s.slice(m.index + m[0].length); continue;
-    }
-    s = s.slice(0, m.index) + '\u0001' + sbBtP(a) + '\u0002' + sbBtP(b) + '\u0003' + s.slice(m.index + m[0].length);
-  }
-  return (skip + s).replace(/\u0007/g, '/');
-}
-function sbBt(s) {
-  if (typeof s !== 'string' || !/[\/½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞√∛∜]/.test(s)) return s;
-  s = sbBtTok(s);
-  for (let k = 0; k < 12 && /[\u0001\u0004]/.test(s); k++)
-    s = s.replace(/\u0001([^\u0001-\u0006]*)\u0002([^\u0001-\u0006]*)\u0003/g, (m, a, b) => fr(a, b))
-      .replace(/\u0004([^\u0001-\u0006]*)\u0005([^\u0001-\u0006]*)\u0006/g, (m, n, x) => rt(x, n));
-  return s;
-}
-// sbBtSvg: teks rajah SVG dengan pecahan bertingkat & punca; y = garis tengah, st = gaya isi (cth 'style="fill:var(--tx)"')
-function sbBtTree(s) {
-  let i = 0;
-  const run = stop => {
-    const out = []; let buf = '';
-    const fl = () => { if (buf) out.push({ t: 's', v: buf }); buf = ''; };
-    while (i < s.length) {
-      const c = s[i];
-      if (stop.includes(c)) break;
-      if (c === '\u0001') { fl(); i++; const a = run('\u0002'); i++; const b = run('\u0003'); i++; out.push({ t: 'f', a, b }); }
-      else if (c === '\u0004') { fl(); i++; const n = run('\u0005'); i++; const k = run('\u0006'); i++; out.push({ t: 'r', n, k }); }
-      else { buf += c; i++; }
-    }
-    fl(); return out;
-  };
-  return run('');
-}
-const sbBtCW = ch => (ch === ' ' ? .27 : /[()[\].,:;'|]/.test(ch) ? .34 : ch === '1' ? .5 : /\d/.test(ch) ? .6 : /[mwMW]/.test(ch) ? .86 : /[−+=×÷<>≤≥]/.test(ch) ? .64 : /[ijlrtf]/.test(ch) ? .32 : /[A-Z]/.test(ch) ? .68 : ch === '°' ? .4 : .57);
-function sbBtMeas(L, z) {
-  let w = 0, up = z * .5, dn = z * .5;
-  L.forEach(n => {
-    if (n.t === 's') n.w = [...n.v].reduce((a, ch) => a + z * sbBtCW(ch), 0);
-    else if (n.t === 'f') { const z2 = z * .8, A = sbBtMeas(n.a, z2), B = sbBtMeas(n.b, z2); n.A = A; n.B = B; n.w = Math.max(A.w, B.w) + z * .24; up = Math.max(up, A.up + A.dn + z * .12); dn = Math.max(dn, B.up + B.dn + z * .12); }
-    else { const K = sbBtMeas(n.k, z), N = sbBtMeas(n.n, z * .5); n.K = K; n.ix = n.n.length ? Math.max(0, N.w - z * .25) : 0; n.w = K.w + z * .76 + n.ix; up = Math.max(up, K.up + z * .14); }
-    w += n.w;
-  });
-  return { w, up, dn };
-}
-function sbBtDraw(L, x, y, z, st, fw) {
-  let o = '';
-  const r = v => +v.toFixed(1), col = (st.match(/var\(--[\w-]+\)|#[0-9a-fA-F]{3,8}/) || ['currentColor'])[0];
-  L.forEach(n => {
-    if (n.t === 's') o += `<text x="${r(x)}" y="${r(y)}" ${st} font-size="${r(z)}" font-weight="${fw}" dominant-baseline="central">${n.v.replace(/ /g, ' ')}</text>`;
-    else if (n.t === 'f') {
-      o += sbBtDraw(n.a, x + (n.w - n.A.w) / 2, y - z * .12 - n.A.dn, z * .8, st, fw) + sbBtDraw(n.b, x + (n.w - n.B.w) / 2, y + z * .12 + n.B.up, z * .8, st, fw);
-      o += `<line x1="${r(x + z * .06)}" y1="${r(y)}" x2="${r(x + n.w - z * .06)}" y2="${r(y)}" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 14))}"/>`;
-    } else {
-      const x0 = x + n.ix, rw = z * .62, top = y - n.K.up - z * .1;
-      if (n.n.length) o += sbBtDraw(n.n, x, y - z * .38, z * .5, st, fw);
-      o += `<path d="M${r(x0)} ${r(y + z * .05)} L${r(x0 + rw * .3)} ${r(y - z * .05)} L${r(x0 + rw * .6)} ${r(y + z * .5)} L${r(x0 + rw)} ${r(top)} L${r(x + n.w)} ${r(top)}" fill="none" style="stroke:${col}" stroke-width="${r(Math.max(1.3, z / 13))}" stroke-linejoin="round"/>`;
-      o += sbBtDraw(n.k, x0 + rw + z * .06, y, z, st, fw);
-    }
-    x += n.w;
-  });
-  return o;
-}
-const sbBtW = (t, z) => sbBtMeas(sbBtTree(sbBtTok(String(t))), z).w;
-function sbBtSvg(x, y, t, st, z, anchor = 'middle', fw = 700) {
-  const L = sbBtTree(sbBtTok(String(t))), m = sbBtMeas(L, z), x0 = anchor === 'start' ? x : anchor === 'end' ? x - m.w : x - m.w / 2;
-  return `<g>${sbBtDraw(L, x0, y, z, st, fw)}</g>`;
-}
-function sbBtO(o) {
-  if (typeof o === 'string') return sbBt(o);
-  if (Array.isArray(o)) return o.map(sbBtO);
-  if (o && typeof o === 'object') for (const k in o) if (!/fig|svg|img|^type$|^id$|^key$/i.test(k)) o[k] = sbBtO(o[k]);
-  return o;
-}
+/* =================== nombor dan teks =================== */
+const sbN = x => String(Math.round(x * 1e4) / 1e4);
+const sb2 = x => (Math.round(x * 100 + 1e-7) / 100).toFixed(2);
+const sbI = s => (typeof s === 'string' ? s.replace(/\*([^*<>]+)\*/g, '<i>$1</i>') : s);
+const sbRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
+const sbRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
+const sbShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sbJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const sbAb = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const sbTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${sbI(k)}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${sbI(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sbS = (...p) => `∠*${p.join('')}*`;
+const sbDm = d => { const m = Math.round(d * 60); return `${Math.floor(m / 60)}°${m % 60}′`; };
+const SBDUA = 'Berikan jawapan betul kepada dua tempat perpuluhan.';
+const SBSBB = 'Berikan sebab untuk jawapan anda.';
+const SBNAMA = ['Hakim', 'Mei Xin', 'Kavitha', 'Nurin', 'Wei Jie', 'Arvind', 'Jeffrey', 'Aina'];
+const SBG = 'Gambar rajah menunjukkan sebuah bulatan', SBGO = SBG + ' berpusat *O*';
+const SBH = [['A', 'B', 'C', 'D', 'E', 'F'], ['P', 'Q', 'R', 'S', 'T', 'U'], ['K', 'L', 'M', 'N', 'P', 'Q'], ['E', 'F', 'G', 'H', 'J', 'K']];
 
-const SBG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };       // Latihan Kelas / games
-const SBW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };              // Lembaran Kerja (berbenih)
-const sbE = (r, a, b) => 2 * r.i(Math.ceil(a / 2), Math.floor(b / 2));                  // nombor genap dalam [a, b]
-const sbD = v => `${fmt(v)}°`;
-const sbNum = v => String(Math.round(v * 1000) / 1000);
-const sbRad = d => d * Math.PI / 180;
-const sbN1 = v => +v.toFixed(1);
-
-/* =================== huruf =================== */
-const SBL3 = [['A', 'B', 'C'], ['P', 'Q', 'R'], ['K', 'L', 'M'], ['E', 'F', 'G'], ['S', 'T', 'U']];
-const SBL4 = [['A', 'B', 'C', 'D'], ['P', 'Q', 'R', 'S'], ['K', 'L', 'M', 'N'], ['W', 'X', 'Y', 'Z']];
-
-/* =================== rajah bulatan (unit piksel, pusat O di (0, 0), y ke bawah) =================== */
-// o = { R, O:false, c:{nama:darjah pada lilitan}, x:{nama:[x,y]}, tan:[[titik, panjang+, panjang−, nama+, nama−]],
-//       ext:[[dari, melalui, k, nama]], poly:[[[nama…], warna]], seg:[[a, b, warna, tebal, putus]],
-//       ang:[[bucu, a, b, label, warna, refleks]], rt:[[bucu, a, b]], hide:[nama], lp:{nama:[dx,dy]}, label }
-function sbFig(o) {
-  const R = o.R || 100, pt = {}, onC = {}, tanEnd = {};
-  if (o.O !== false) pt.O = [0, 0];
-  Object.entries(o.c || {}).forEach(([k, d]) => { pt[k] = [R * Math.cos(sbRad(d)), -R * Math.sin(sbRad(d))]; onC[k] = d; });
-  Object.entries(o.x || {}).forEach(([k, p]) => { pt[k] = p.slice(); });
-  const segs = (o.seg || []).slice();
-  (o.tan || []).forEach(([at, l1, l2, n1, n2]) => {
-    const d = onC[at], t = [-Math.sin(sbRad(d)), -Math.cos(sbRad(d))], A = pt[at];
-    pt[n1] = [A[0] + t[0] * l1, A[1] + t[1] * l1]; pt[n2] = [A[0] - t[0] * l2, A[1] - t[1] * l2];
-    tanEnd[n1] = tanEnd[n2] = [Math.cos(sbRad(d)), -Math.sin(sbRad(d))];
-    segs.unshift([n1, n2, 'gr', 4]);
-  });
-  (o.ext || []).forEach(([a, b, k, n]) => { const A = pt[a], B = pt[b], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; pt[n] = [B[0] + (B[0] - A[0]) / L * k, B[1] + (B[1] - A[1]) / L * k]; segs.push([b, n, 'pu', 3.5, true]); });
-  const hide = new Set(o.hide || []);
-  const tx = (x, y, t, c = 'tx', sz = 17) => `<text x="${sbN1(x)}" y="${sbN1(y)}" style="fill:var(--${c});stroke:var(--diag)" stroke-width="5" paint-order="stroke" stroke-linejoin="round" font-size="${sz}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central">${t}</text>`;
-  const ln = (p, q, c, w, dash) => `<line x1="${sbN1(p[0])}" y1="${sbN1(p[1])}" x2="${sbN1(q[0])}" y2="${sbN1(q[1])}" style="stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="7 6"' : ''}/>`;
-  const unit = v => { const L = Math.hypot(v[0], v[1]) || 1; return [v[0] / L, v[1] / L]; };
-  let s = '';
-  (o.poly || []).forEach(([ns, c]) => { s += `<polygon points="${ns.map(n => pt[n].map(sbN1).join(',')).join(' ')}" style="fill:var(--${c});fill-opacity:.16;stroke:none"/>`; });
-  s += `<circle cx="0" cy="0" r="${R}" style="fill:none;stroke:var(--mu)" stroke-width="3"/>`;
-  segs.forEach(([a, b, c, w, dash]) => { s += ln(pt[a], pt[b], c || 'tx', w || 3.5, dash); });
-  (o.ang || []).forEach(([v, a, b, lab, c, refl, rr, ld]) => {
-    const V = pt[v], u = unit([pt[a][0] - V[0], pt[a][1] - V[1]]), w = unit([pt[b][0] - V[0], pt[b][1] - V[1]]);
-    const deg = Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1]))) * 180 / Math.PI;
-    const r = rr || (refl ? 20 : deg < 30 ? 40 : deg < 55 ? 31 : 24);
-    const A = [V[0] + u[0] * r, V[1] + u[1] * r], B = [V[0] + w[0] * r, V[1] + w[1] * r];
-    let sw = u[0] * w[1] - u[1] * w[0] > 0 ? 1 : 0, lg = 0; if (refl) { sw = 1 - sw; lg = 1; }
-    const d = `M${sbN1(A[0])} ${sbN1(A[1])} A${r} ${r} 0 ${lg} ${sw} ${sbN1(B[0])} ${sbN1(B[1])}`;
-    s += `<path d="M${sbN1(V[0])} ${sbN1(V[1])} L${d.slice(1)} Z" style="fill:var(--${c || 'am'});fill-opacity:.22"/><path d="${d}" style="fill:none;stroke:var(--${c || 'am'})" stroke-width="2.5"/>`;
-    if (lab) { let bi = unit([u[0] + w[0], u[1] + w[1]]); if (refl) bi = [-bi[0], -bi[1]]; const k = ld || r + 12 + String(lab).length * 3.2; s += tx(V[0] + bi[0] * k, V[1] + bi[1] * k, lab, c || 'am', 15); }
-  });
-  (o.rt || []).forEach(([v, a, b]) => {
-    const V = pt[v], u = unit([pt[a][0] - V[0], pt[a][1] - V[1]]), w = unit([pt[b][0] - V[0], pt[b][1] - V[1]]), k = 12;
-    s += `<path d="M${sbN1(V[0] + u[0] * k)} ${sbN1(V[1] + u[1] * k)} L${sbN1(V[0] + (u[0] + w[0]) * k)} ${sbN1(V[1] + (u[1] + w[1]) * k)} L${sbN1(V[0] + w[0] * k)} ${sbN1(V[1] + w[1] * k)}" style="fill:none;stroke:var(--tx)" stroke-width="2"/>`;
-  });
-  (o.txt || []).forEach(([x, y, t, c]) => { s += tx(x, y, t, c || 'mu', 15); });
-  Object.entries(pt).forEach(([k, p]) => {
-    if (!tanEnd[k] && !hide.has(k)) s += `<circle cx="${sbN1(p[0])}" cy="${sbN1(p[1])}" r="${k === 'O' ? 4.5 : 5}" style="fill:var(--${k === 'O' ? 'mu' : 'tx'})"/>`;
-  });
-  Object.entries(pt).forEach(([k, p]) => {
-    if (hide.has(k)) return;
-    let off;
-    if (o.lp && o.lp[k]) off = o.lp[k];
-    else if (k === 'O') off = [13, 14];
-    else if (tanEnd[k]) off = [tanEnd[k][0] * 16, tanEnd[k][1] * 16];
-    else { const u = unit(p[0] || p[1] ? p : [1, 0]); off = [u[0] * 18, u[1] * 18]; }
-    s += tx(p[0] + off[0], p[1] + off[1], k, k === 'O' ? 'mu' : 'tx', 17);
-  });
-  const xs = Object.values(pt).map(p => p[0]).concat([-R, R]), ys = Object.values(pt).map(p => p[1]).concat([-R, R]);
-  const x0 = Math.min(...xs) - 34, x1 = Math.max(...xs) + 34, y0 = Math.min(...ys) - 30, y1 = Math.max(...ys) + 30;
-  return `<svg viewBox="${sbN1(x0)} ${sbN1(y0)} ${sbN1(x1 - x0)} ${sbN1(y1 - y0)}" role="img" aria-label="${esc(o.label || 'Rajah bulatan')}" font-family="Inter, sans-serif">${s}</svg>`;
+const QV = { s: [d => ({ q: d.q })] };
+// o = rajah sbR (o.v: nilai x, y … ; o.j: sudut yang dicari) atau rentetan SVG/jadual
+function sbQ(q, ans, work, o, ex) {
+  const e = Object.assign({}, ex || {});
+  if (typeof o === 'string') e.fig = o; else if (o) { if (o.soal !== false) e.fig = sbR(o); if (o.v || o.j) e.figAns = sbR(o, true); }
+  return GEN_LQ('s', { q: sbI(q), ans: sbI(ans), work: work.map(sbI) }, e);
 }
-// sisi empat kitaran: darjah bucu [A,B,C,D] supaya ∠A = al dan ∠B = be (lawan jam)
-function sbQuad(al, be, s0) {
-  const a3 = Math.max(56, 2 * al + 2 * be - 304), a2 = 2 * al - a3, a4 = 2 * be - a3, a1 = 360 - a2 - a3 - a4;
-  const A = s0, B = A + a1, C = B + a2, D = C + a3;
-  return [A, B, C, D].map(d => ((d % 360) + 360) % 360);
-}
-// rajah tangen dari titik luar P (OP pada paksi-x): phi = ∠AOP
-function sbTanFig(phi, opts) {
-  const R = 80, d = R / Math.cos(sbRad(phi)), two = opts.two;
-  const o = { R, c: { A: phi }, x: { P: [d, 0] }, seg: [['O', 'A', 'pa', 3.5], ['A', 'P', 'gr', 4]], rt: [['A', 'O', 'P']], ang: opts.ang || [], lp: { P: [16, 0], O: [-16, 0] }, label: opts.label };
-  if (two) { o.c.B = -phi; o.seg.push(['O', 'B', 'pa', 3.5], ['B', 'P', 'gr', 4]); o.rt.push(['B', 'O', 'P']); o.poly = [[['O', 'A', 'P', 'B'], 'gr']]; }
-  if (opts.op !== false) o.seg.push(['O', 'P', 'mu', 2.5, true]);
-  if (opts.chord) o.seg.push(['A', 'B', 'pa', 3]);
-  if (opts.C != null) { o.c.C = opts.C; o.seg.push(['C', 'A', 'tr', 3], ['C', 'B', 'tr', 3]); }
-  if (opts.O === false) {
-    o.O = false; o.seg = o.seg.filter(g => g[0] !== 'O' && g[1] !== 'O'); o.rt = []; if (o.poly) o.poly = [[['A', 'P', 'B'], 'gr']];
-  }
-  if (opts.txt) o.txt = opts.txt;
-  return sbFig(o);
+const sbPilih = (L, r, i) => L[i == null ? r.i(0, L.length - 1) : i % L.length](r);
+const sbK = (r, i, n) => (i == null ? r.i(0, n - 1) : i % n);
+
+/* =================== geometri (jejari 1) =================== */
+const sbP = d => [Math.cos(d * Math.PI / 180), Math.sin(d * Math.PI / 180)];
+const sbL = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];                       // titik pada garis ab
+const sbTt = (d, k) => { const p = sbP(d); return [p[0] - k * p[1], p[1] + k * p[0]]; };              // titik pada tangen di d
+const sbTg = (a, b) => { const p = sbP((a + b) / 2), h = Math.cos((b - a) / 2 * Math.PI / 180); return [p[0] / h, p[1] / h]; };   // titik temu dua tangen
+const sbX = (a, b, c, d) => { const e = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]), t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / e; return sbL(a, b, t); };
+const sbAdd = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
+const sbSud = (a, v, b) => { const p = Math.atan2(a[1] - v[1], a[0] - v[0]), q = Math.atan2(b[1] - v[1], b[0] - v[0]), d = Math.abs(p - q) * 180 / Math.PI; return d > 180 ? 360 - d : d; };
+const sbJar = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const sbPut = r => [r.i(0, 23) * 15, r.p([1, -1])];
+// darjah bucu A, B, C, D bagi sisi empat kitaran dengan ∠A = al, ∠B = be
+function sbQd(al, be) { const lo = Math.max(45, 2 * al + 2 * be - 315), hi = Math.min(2 * al, 2 * be) - 45, y = (lo + hi) / 2, a = 360 - 2 * al - 2 * be + y; return [200, 200 + a, 200 + a + 2 * al - y, 200 + a + 2 * al]; }
+
+/* =================== sbR: pelukis rajah dengan label yang tidak bertindih =================== */
+// p: titik (huruf kecil = titik bantu tanpa label) · circ: [[x, y, j, dari, hingga]] · seg: ['AB' | ['AB', warna, putus]] · ang: [['ABC', label, warna, 'R' refleks]]
+// rt: ['ABC'] · tik: [['AB', n]] · atik: [[d1, d2, n]] · ark: [[d1, d2, label]] · len: [['AB', label]] · sel: ['AB'] selari · isi: [['ABC', warna]] · bebas: huruf hujung garis tanpa noktah
+// soal: false = rajah hanya bersama jawapan · v: { x: nilai } (vt: teks gantinya, vl: panjang) · j: [['ABC', nilai]] ditunjukkan bersama jawapan · r: [putaran, cermin]
+function sbR(o, jwb) {
+  const [z, m] = o.r || [0, 1], C0 = Math.cos(z * Math.PI / 180), S0 = Math.sin(z * Math.PI / 180), g = ([x, y]) => [x * C0 - m * y * S0, x * S0 + m * y * C0];
+  const P = {}; Object.keys(o.p).forEach(k => { P[k] = g(o.p[k]); });
+  const CC = (o.circ || [[0, 0, 1]]).map(c => [...g(c), c[2], c[3], c[4]]);
+  const xs = [], ys = []; Object.values(P).forEach(p => { xs.push(p[0]); ys.push(p[1]); });
+  CC.forEach(([x, y, j, a, b]) => { if (a == null) { xs.push(x - j, x + j); ys.push(y - j, y + j); } else for (let t = 0; t <= 20; t++) { const q = g(sbAdd(o.circ[0], sbP(a + (b - a) * t / 20), j)); xs.push(q[0]); ys.push(q[1]); } });
+  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), S = Math.min(128, 340 / w, 290 / h);
+  const T = p => [p[0] * S, -p[1] * S], X = {}; Object.keys(P).forEach(k => { X[k] = T(P[k]); });
+  const f = v => +v.toFixed(1), LIN = [], BOX = [], TIT = [], ARC = [];
+  const C = CC.map(c => { const q = T(c); return [q[0], q[1], c[2] * S, c[3], c[4]]; });
+  let bg = '', s = '', tx = '';
+  const garis = (a, b, c, tb, putus) => `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" style="stroke:var(--${c})" stroke-width="${tb}" stroke-linecap="round"${putus ? ' stroke-dasharray="7 6"' : ''}/>`;
+  const lurus = (n, L) => { let d = 'M'; L.forEach((q, i) => { d += `${i ? 'L' : ''}${f(q[0])} ${f(q[1])} `; }); return d.trim() + (n || ''); };
+  const lengkok = (c, r, a, b) => Array.from({ length: 41 }, (_, i) => { const q = g(sbP(a + (b - a) * i / 40)); return [c[0] + q[0] * r, c[1] - q[1] * r]; });
+  // teks
+  const lebar = (t, z) => [...String(t)].reduce((n, ch) => n + (ch === ' ' ? .28 : /[°′.,|()]/.test(ch) ? .36 : /[mMW]/.test(ch) ? .84 : .6), 0) * z;
+  const condong = t => String(t).replace(/[A-Za-zθ]+/g, k => (/^(cm|m)$/.test(k) ? k : `<tspan font-style="italic">${k}</tspan>`));
+  const kotak = (x, y, t, z) => { const a = lebar(t, z) / 2 + 1.5, b = z * .45 + 1; return [x - a, y - b, x + a, y + b]; };
+  const tulis = (q, t, c, z) => { tx += `<text x="${f(q[0])}" y="${f(q[1])}" style="fill:var(--${c});paint-order:stroke;stroke:var(--diag);stroke-width:4px;stroke-linejoin:round" font-size="${z}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central">${condong(t)}</text>`; };
+  const potong = (b, p, q) => { let a = 0, c = 1; const d = [q[0] - p[0], q[1] - p[1]]; for (let i = 0; i < 2; i++) { if (Math.abs(d[i]) < 1e-9) { if (p[i] < b[i] || p[i] > b[i + 2]) return 0; } else { let u = (b[i] - p[i]) / d[i], v = (b[i + 2] - p[i]) / d[i]; if (u > v) [u, v] = [v, u]; a = Math.max(a, u); c = Math.min(c, v); if (a > c) return 0; } } return (c - a) * Math.hypot(d[0], d[1]); };
+  const kos = b => { let k = 0;
+    BOX.forEach(e => { const u = Math.min(b[2], e[2]) - Math.max(b[0], e[0]), v = Math.min(b[3], e[3]) - Math.max(b[1], e[1]); if (u > 0 && v > 0) k += 60 + u * v; });
+    LIN.forEach(([p, q]) => { const l = potong(b, p, q); if (l) k += 10 + l; });
+    C.forEach(([x, y, j, a]) => { if (a != null) return; const X0 = Math.max(b[0], Math.min(x, b[2])), Y0 = Math.max(b[1], Math.min(y, b[3])), n = Math.hypot(X0 - x, Y0 - y), u = Math.max(...[[0, 1], [0, 3], [2, 1], [2, 3]].map(([i, e]) => Math.hypot(b[i] - x, b[e] - y))); if (n < j + 1 && u > j - 1) k += 4 + .4 * Math.min(j - n, u - j); });
+    TIT.forEach(p => { if (p[0] > b[0] - 1 && p[0] < b[2] + 1 && p[1] > b[1] - 1 && p[1] < b[3] + 1) k += 14; });
+    if (ARC.some(p => p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3])) k += 12;
+    return k; };
+  const silang = (a, b, c, d) => { const e = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]); if (Math.abs(e) < 1e-6) return false; const t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / e, u = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / e; return t > .05 && t < 1 && u > 0 && u < 1; };
+  const letak = (calon, t, z) => { let b = null, bk = 1e9; calon.forEach(q => { const k = q[2] + kos(kotak(q[0], q[1], t, z)); if (k < bk) { bk = k; b = q; } }); BOX.push(kotak(b[0], b[1], t, z)); b.kos = bk; return b; };
+  (o.isi || []).forEach(([n, c]) => { bg += `<path d="${lurus(' Z', [...n].map(k => X[k]))}" style="fill:var(--${c || 'tr'});fill-opacity:.14"/>`; });
+  C.forEach(([x, y, j, a, b], i) => { if (a == null) bg += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(j)}" style="fill:none;stroke:var(--mu)" stroke-width="3"/>`; else { const L = lengkok([x, y], j, a, b); L.slice(1).forEach((q, n) => LIN.push([L[n], q])); bg += `<path d="${lurus('', L)}" style="fill:none;stroke:var(--mu)" stroke-width="3"/>`; } });
+  (o.seg || []).forEach(e => { const [n, c, d] = typeof e === 'string' ? [e] : e, a = X[n[0]], b = X[n[1]]; LIN.push([a, b]); s += garis(a, b, c || 'tr', c === 'gr' ? 3.5 : 3, d); });
+  const unit = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+  (o.tik || []).forEach(([n, k]) => { const a = X[n[0]], b = X[n[1]], u = unit(a, b), c = [a[0] + (b[0] - a[0]) * (o.tp || .5), a[1] + (b[1] - a[1]) * (o.tp || .5)]; for (let i = 0; i < k; i++) { const e = (i - (k - 1) / 2) * 5, q = [c[0] + u[0] * e, c[1] + u[1] * e]; s += garis([q[0] - u[1] * 7, q[1] + u[0] * 7], [q[0] + u[1] * 7, q[1] - u[0] * 7], 'tx', 2); TIT.push(q); } });
+  (o.atik || []).forEach(([a, b, k]) => { for (let i = 0; i < k; i++) { const q = g(sbP((a + b) / 2 + (i - (k - 1) / 2) * 3)), c = C[0]; s += garis([c[0] + q[0] * (c[2] - 7), c[1] - q[1] * (c[2] - 7)], [c[0] + q[0] * (c[2] + 7), c[1] - q[1] * (c[2] + 7)], 'tx', 2); } });
+  (o.sel || []).forEach(n => { const a = X[n[0]], b = X[n[1]], u = unit(a, b), c = [a[0] + (b[0] - a[0]) * .56, a[1] + (b[1] - a[1]) * .56]; s += `<path d="${lurus('', [[c[0] - u[0] * 9 - u[1] * 6, c[1] - u[1] * 9 + u[0] * 6], c, [c[0] - u[0] * 9 + u[1] * 6, c[1] - u[1] * 9 - u[0] * 6]])}" style="fill:none;stroke:var(--tx)" stroke-width="2.2"/>`; TIT.push(c); });
+  // noktah
+  Object.keys(X).forEach(k => { if ((o.bebas || '').includes(k)) return; if (k >= 'a' && k <= 'z' && !(o.nok || '').includes(k)) return; TIT.push(X[k]); tx += `<circle cx="${f(X[k][0])}" cy="${f(X[k][1])}" r="4.2" style="fill:var(--tx)"/>`; });
+  (o.rt || []).forEach(n => { const [a, v, b] = [...n].map(k => X[k]), u = unit(v, a), w = unit(v, b), k = 11; s += `<path d="${lurus('', [[v[0] + u[0] * k, v[1] + u[1] * k], [v[0] + (u[0] + w[0]) * k, v[1] + (u[1] + w[1]) * k], [v[0] + w[0] * k, v[1] + w[1] * k]])}" style="fill:none;stroke:var(--tx)" stroke-width="2"/>`; TIT.push([v[0] + (u[0] + w[0]) * k / 2, v[1] + (u[1] + w[1]) * k / 2]); });
+  // lengkok berukuran
+  (o.ark || []).forEach(([a, b, t]) => { const c = C[0], e = 3 * Math.sign(b - a), L = lengkok(c, c[2] + 10, a + e, b - e); L.slice(1).forEach((q, i) => LIN.push([L[i], q])); s += `<path d="${lurus('', L)}" style="fill:none;stroke:var(--gr)" stroke-width="2.4"/>`;
+    [[L[0], L[2]], [L[40], L[38]]].forEach(([p, q]) => { const u = unit(p, q); s += `<path d="${lurus(' Z', [p, [p[0] + u[0] * 9 - u[1] * 4, p[1] + u[1] * 9 + u[0] * 4], [p[0] + u[0] * 9 + u[1] * 4, p[1] + u[1] * 9 - u[0] * 4]])}" style="fill:var(--gr)"/>`; });
+    const cal = []; [.5, .42, .58, .34, .66].forEach((k, i) => [20, 26, 32, 38].forEach((d, n) => { const q = g(sbP(a + (b - a) * k)); cal.push([c[0] + q[0] * (c[2] + d), c[1] - q[1] * (c[2] + d), i * .6 + n * .5]); })); tulis(letak(cal, t, 16), t, 'gr', 16); });
+  // sudut
+  const A = (o.ang || []).map(e => { let [n, t, c, rf] = e, w = c || (/[a-zθ]/.test(t) ? 'pk' : 'am'); if (jwb && o.v && o.v[t] != null) { t = (o.vt && o.vt[t]) || `${sbN(o.v[t])}°`; w = 'gr'; } return [n, t, w, rf]; }).concat(jwb ? (o.j || []).map(([n, v]) => [n, typeof v === 'string' ? v : `${sbN(v)}°`, 'gr']) : []);
+  const R0 = A.map(([n, t, c, rf]) => { const [a, v, b] = [...n].map(k => X[k]), p = Math.atan2(a[1] - v[1], a[0] - v[0]); let d = Math.atan2(b[1] - v[1], b[0] - v[0]) - p; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; if (rf) d = d > 0 ? d - 2 * Math.PI : d + 2 * Math.PI;
+    const deg = Math.abs(d) * 180 / Math.PI, r = Math.min(deg < 24 ? 38 : deg < 42 ? 31 : deg < 75 ? 25 : deg < 200 ? 19 : 16, .5 * Math.min(Math.hypot(a[0] - v[0], a[1] - v[1]), Math.hypot(b[0] - v[0], b[1] - v[1]))), q = k => [v[0] + Math.cos(p + d * k) * r, v[1] + Math.sin(p + d * k) * r];
+    const L = Array.from({ length: 17 }, (_, i) => q(i / 16)); s += `<path d="${lurus(' Z', [v, ...L])}" style="fill:var(--${c});fill-opacity:.2"/><path d="${lurus('', L)}" style="fill:none;stroke:var(--${c})" stroke-width="2.4"/>`; L.forEach((q, i) => { if (i % 2) ARC.push(q); });
+    return { t, c, v, p, d, r, deg, L }; });
+  R0.sort((a, b) => a.deg - b.deg).forEach(({ t, c, v, p, d, r, deg, L }) => { if (!t) return; const z = 16, cal = [];
+    [0, .12, -.12, .24, -.24, .34, -.34].forEach(e => { for (let k = r + 7; k < r + 62; k += 3) { const a = p + d * (.5 + e); const q = [v[0] + Math.cos(a) * k, v[1] + Math.sin(a) * k]; cal.push([q[0], q[1], Math.abs(e) * 6 + (k - r - 7) * .13 + LIN.filter(([m, n]) => silang(v, q, m, n)).length * 6]); } });
+    const c0 = C.find(q => Math.abs(Math.hypot(v[0] - q[0], v[1] - q[1]) - q[2]) < 1);
+    if (c0 && deg < 60) { const a0 = Math.atan2(v[1] - c0[1], v[0] - c0[0]); for (let e = -46; e <= 46; e += 4) [22, 28, 34].forEach(k => { const a = a0 + e * Math.PI / 180, q = [c0[0] + Math.cos(a) * (c0[2] + k), c0[1] + Math.sin(a) * (c0[2] + k), 7 + Math.abs(e) * .05 + (k - 22) * .05]; q.luar = 1; cal.push(q); }); }
+    const q = letak(cal, t, z); if (q.luar) { const e = L[8], u = unit(q, e), h = lebar(t, z) / 2; const st = [q[0] + u[0] * Math.min(h + 3, 14), q[1] + u[1] * Math.min(h + 3, 12)]; s += `<path d="${lurus('', [st, e])}" style="fill:none;stroke:var(--${c})" stroke-width="1.4"/>`; LIN.push([st, e]); }
+    tulis(q, t, c, z); });
+  // panjang
+  (o.len || []).forEach(([n, t, c]) => { if (jwb && o.vl && o.vl[t]) { t = o.vl[t]; c = 'gr'; } const a = X[n[0]], b = X[n[1]], u = unit(a, b), z = 15, w = lebar(t, z) / 2, cal = []; [.5, .42, .58, .34, .66, .26, .74].forEach((k, i) => [1, -1].forEach(e => [0, 4, 9].forEach((d, y) => { const g0 = Math.abs(u[1]) * w + Math.abs(u[0]) * 7 + 5 + d; const q = [a[0] + (b[0] - a[0]) * k - u[1] * e * g0, a[1] + (b[1] - a[1]) * k + u[0] * e * g0], h = kotak(q[0], q[1], t, z), m = LIN.filter(([p, s]) => (p !== a || s !== b) && potong([h[0] - 9, h[1] - 9, h[2] + 9, h[3] + 9], p, s)).length; cal.push([q[0], q[1], i * .7 + y * .6 + m * 1.6]); }))); tulis(letak(cal, t, z), t, c || 'tx', z); });
+  // nama titik
+  const cx = Object.values(X).reduce((a, p) => a + p[0], 0) / Object.keys(X).length, cy = Object.values(X).reduce((a, p) => a + p[1], 0) / Object.keys(X).length;
+  Object.keys(X).forEach(k => { if (k >= 'a' && k <= 'z') return; const v = X[k], q0 = C.find(q => Math.abs(Math.hypot(v[0] - q[0], v[1] - q[1]) - q[2]) < 1), pusat = C.some(q => Math.hypot(v[0] - q[0], v[1] - q[1]) < 1), a0 = q0 ? Math.atan2(v[1] - q0[1], v[0] - q0[0]) : Math.atan2(v[1] - cy, v[0] - cx), cal = [];
+    for (let e = 0; e < 24; e++) [14, 17, 21, 26].forEach((d, y) => { let b = e * 15; if (b > 180) b -= 360; cal.push([v[0] + Math.cos(a0 + b * Math.PI / 180) * d, v[1] + Math.sin(a0 + b * Math.PI / 180) * d, Math.abs(b) * (pusat ? .002 : .02) + y * .5]); });
+    tulis(letak(cal, k, 18), k, 'tx', 18); });
+  const X0 = [], Y0 = []; BOX.forEach(b => { X0.push(b[0], b[2]); Y0.push(b[1], b[3]); }); LIN.forEach(l => l.forEach(q => { X0.push(q[0]); Y0.push(q[1]); })); C.forEach(([x, y, j, a]) => { if (a == null) { X0.push(x - j, x + j); Y0.push(y - j, y + j); } });
+  const x0 = Math.min(...X0) - 12, y0 = Math.min(...Y0) - 12, x1 = Math.max(...X0) + 12, y1 = Math.max(...Y0) + 12, lb = Math.max(x1 - x0, 300), tg = y1 - y0;
+  return `<svg viewBox="${f((x0 + x1 - lb) / 2)} ${f(y0)} ${f(lb)} ${f(tg)}" role="img" aria-label="${esc(o.nama || 'Rajah bulatan')}" font-family="Inter, sans-serif">${bg}${s}${tx}</svg>`;
 }
 
-// dua bulatan mengikut bilangan tangen sepunya (tanpa garis tangen)
-function sbSepFig(n) {
-  const C = { 4: [[95, 100, 50], [230, 100, 40]], 3: [[110, 100, 55], [205, 100, 40]], 2: [[125, 100, 55], [195, 100, 45]], 1: [[150, 100, 75], [190, 100, 35]], 0: [[160, 100, 75], [172, 108, 32]] }[n];
-  const s = C.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${i ? 'pu' : 'tr'});fill-opacity:.12;stroke:var(--${i ? 'pu' : 'tr'})" stroke-width="3.5"/>`).join('');
-  return `<svg viewBox="0 0 320 200" role="img" aria-label="Kedudukan dua bulatan" font-family="Inter, sans-serif">${s}</svg>`;
-}
-
-/* =================== data bersama =================== */
-const SBBS1 = [
-  ['Sudut pada lilitan yang dicangkum oleh lengkok yang sama adalah sama.', true, 'Semua sudut pada lilitan dalam tembereng yang sama dan dicangkum oleh lengkok yang sama adalah sama.'],
-  ['Sudut pusat ialah separuh daripada sudut pada lilitan yang dicangkum oleh lengkok yang sama.', false, 'Sudut pusat ialah DUA kali sudut pada lilitan.'],
-  ['Sudut dalam semibulatan ialah 90°.', true, 'Sudut pada lilitan yang dicangkum oleh diameter ialah ½ × 180° = 90°.'],
-  ['Sudut pada lilitan yang dicangkum oleh lengkok yang sama panjang adalah sama.', true, 'Lengkok yang sama panjang mencangkum sudut pada lilitan yang sama besar.'],
-  ['Jika sudut pusat ialah 100°, maka sudut pada lilitan yang dicangkum oleh lengkok yang sama ialah 200°.', false, 'Sudut pada lilitan = ½ × 100° = 50°.'],
-  ['Sudut dalam semibulatan ialah 180°.', false, 'Sudut dalam semibulatan ialah 90°. Sudut pusat bagi diameter ialah 180°.'],
-  ['Segi tiga yang dibentuk oleh dua jejari dan satu perentas ialah segi tiga sama kaki.', true, 'Dua sisinya ialah jejari yang sama panjang.'],
-  ['Semakin panjang lengkok, semakin kecil sudut pada lilitan yang dicangkumnya.', false, 'Semakin panjang lengkok, semakin BESAR sudut pada lilitan yang dicangkumnya.']
-];
-const SBBS2 = [
-  ['Hasil tambah sudut pedalaman yang bertentangan dalam sisi empat kitaran ialah 180°.', true, '∠A + ∠C = 180° dan ∠B + ∠D = 180°.'],
-  ['Sudut peluaran sisi empat kitaran sama dengan sudut pedalaman yang bertentangan.', true, 'Sudut peluaran = 180° − sudut pedalaman bersebelahan = sudut pedalaman bertentangan.'],
-  ['Sudut pedalaman yang bertentangan dalam sisi empat kitaran adalah sama.', false, 'Sudut bertentangan berjumlah 180°, tidak semestinya sama.'],
-  ['Semua bucu sisi empat kitaran terletak pada lilitan bulatan.', true, 'Itulah takrif sisi empat kitaran.'],
-  ['Dua sudut bersebelahan dalam sisi empat kitaran sentiasa berjumlah 180°.', false, 'Yang berjumlah 180° ialah sudut yang BERTENTANGAN.'],
-  ['Sisi empat dengan sudut 70°, 100°, 110° dan 80° mengikut tertib ialah sisi empat kitaran.', true, '70° + 110° = 180° dan 100° + 80° = 180°.'],
-  ['Segi empat tepat boleh dilukis sebagai sisi empat kitaran.', true, 'Sudut bertentangan 90° + 90° = 180°.'],
-  ['Sisi empat dengan sudut 85°, 95°, 85° dan 95° mengikut tertib ialah sisi empat kitaran.', false, 'Sudut bertentangan 85° + 85° = 170° ≠ 180°.']
-];
-const SBBS3 = [
-  ['Tangen kepada bulatan menyentuh bulatan pada satu titik sahaja.', true, 'Itulah takrif tangen. Titik itu dipanggil titik ketangenan.'],
-  ['Tangen berserenjang dengan jejari di titik ketangenan.', true, 'Sudut di antara tangen dan jejari di titik ketangenan ialah 90°.'],
-  ['Dua tangen yang dilukis dari satu titik luar adalah sama panjang.', true, 'PA = PB kerana ∆OAP dan ∆OBP kongruen.'],
-  ['Sudut di antara tangen dan perentas sama dengan sudut dalam tembereng selang-seli.', true, 'Ini ialah sifat sudut dalam tembereng selang-seli.'],
-  ['Garis lurus yang memotong bulatan pada dua titik ialah tangen.', false, 'Garis itu ialah sekan. Tangen menyentuh pada satu titik sahaja.'],
-  ['Sudut di antara tangen dan jejari di titik ketangenan ialah 45°.', false, 'Sudutnya ialah 90°.'],
-];
-const SBSEP = [['berasingan (tidak bersentuh dan tidak bersilang)', 4], ['bersentuhan di luar', 3], ['bersilang pada dua titik', 2], ['bersentuhan di dalam', 1], ['berada satu di dalam yang lain tanpa bersentuhan', 0]];
-const SBTRI = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [7, 24, 25], [9, 12, 15], [12, 16, 20], [9, 40, 41]];
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 6.1 ---------- */
-  lilPusat: [
-    ({ L, x }) => ({ q: `Dalam rajah di bawah, O ialah pusat bulatan. Diberi ∠${L[0]}${L[2]}${L[1]} = ${x}°. Cari ∠${L[0]}O${L[1]}.` }),
-    ({ L, x }) => ({ q: `O ialah pusat bulatan ${L.join('')}. Sudut pada lilitan ${L[0]}${L[2]}${L[1]} ialah ${x}°. Hitung sudut pusat ${L[0]}O${L[1]}.` }),
-    ({ L, x }) => ({ q: `Berdasarkan rajah di bawah, nyatakan nilai ∠${L[0]}O${L[1]} jika ∠${L[0]}${L[2]}${L[1]} = ${x}° dan O ialah pusat bulatan.` }),
-    ({ L, x, ans }) => { const N = vnama(); return Object.assign({ q: `O ialah pusat bulatan dan ∠${L[0]}${L[2]}${L[1]} = ${x}°. ${N} berkata ∠${L[0]}O${L[1]} = ${x}° kerana kedua-dua sudut dicangkum oleh lengkok yang sama. Adakah ${N} betul?` }, salah(N, ans, `Sudut pusat ialah DUA kali sudut pada lilitan, bukan sama.`)); }
-  ],
-  pusatLil: [
-    ({ L, y }) => ({ q: `Dalam rajah di bawah, O ialah pusat bulatan dan ∠${L[0]}O${L[1]} = ${y}°. Cari ∠${L[0]}${L[2]}${L[1]}.` }),
-    ({ L, y }) => ({ q: `Sudut pusat ${L[0]}O${L[1]} ialah ${y}°. Berapakah sudut pada lilitan ${L[0]}${L[2]}${L[1]} yang dicangkum oleh lengkok yang sama?` }),
-    ({ L, y }) => ({ q: `Lengkapkan: ∠${L[0]}${L[2]}${L[1]} = ½ × ∠${L[0]}O${L[1]} = ½ × ${y}° = ___` }),
-    ({ L, y, ans }) => { const N = vnama(); return Object.assign({ q: `O ialah pusat bulatan dan ∠${L[0]}O${L[1]} = ${y}°. ${N} mendapati ∠${L[0]}${L[2]}${L[1]} = ${2 * y}°. Adakah ${N} betul?` }, salah(N, ans, `${N} mendarab dengan 2. Sudut pada lilitan ialah SEPARUH sudut pusat.`)); }
-  ],
-  samaLengkok: [
-    ({ L, x }) => ({ q: `Dalam rajah di bawah, ∠${L[0]}${L[3]}${L[1]} = ${x}°. Cari ∠${L[0]}${L[2]}${L[1]}.` }),
-    ({ L, x }) => ({ q: `Titik ${L.join(', ')} terletak pada lilitan sebuah bulatan. Diberi ∠${L[0]}${L[3]}${L[1]} = ${x}°. Nyatakan nilai ∠${L[0]}${L[2]}${L[1]} dan berikan sebabnya.`, ans: `${x}° (dicangkum oleh lengkok ${L[0]}${L[1]} yang sama)` }),
-    ({ L, x }) => ({ q: `Berdasarkan rajah di bawah, berapakah ∠${L[0]}${L[2]}${L[1]} jika ∠${L[0]}${L[3]}${L[1]} = ${x}°?` }),
-    ({ L, x, ans }) => { const N = vnama(); return Object.assign({ q: `Dalam rajah di bawah, ∠${L[0]}${L[3]}${L[1]} = ${x}°. ${N} berkata ∠${L[0]}${L[2]}${L[1]} = ${2 * x}°. Adakah ${N} betul?` }, salah(N, ans, `Kedua-dua sudut berada pada lilitan dan dicangkum oleh lengkok yang sama, jadi sudutnya sama.`)); }
-  ],
-  semibul: [
-    ({ L, x }) => ({ q: `Dalam rajah di bawah, ${L[0]}${L[1]} ialah diameter bulatan berpusat O. Diberi ∠${L[2]}${L[0]}${L[1]} = ${x}°. Cari ∠${L[0]}${L[1]}${L[2]}.` }),
-    ({ L, x }) => ({ q: `${L[0]}${L[1]} ialah diameter sebuah bulatan dan ${L[2]} ialah satu titik pada lilitan. Jika ∠${L[2]}${L[0]}${L[1]} = ${x}°, hitung ∠${L[0]}${L[1]}${L[2]}.` }),
-    ({ L, x }) => ({ q: `Berdasarkan rajah di bawah, nyatakan ∠${L[0]}${L[2]}${L[1]}, seterusnya cari ∠${L[0]}${L[1]}${L[2]}.`, ans: `∠${L[0]}${L[2]}${L[1]} = 90°, ∠${L[0]}${L[1]}${L[2]} = ${90 - x}°` }),
-    ({ L, x, ans }) => { const N = vnama(); return Object.assign({ q: `${L[0]}${L[1]} ialah diameter dan ∠${L[2]}${L[0]}${L[1]} = ${x}°. ${N} berkata ∠${L[0]}${L[1]}${L[2]} = ${180 - x}°. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa ∠${L[0]}${L[2]}${L[1]} = 90° (sudut dalam semibulatan).`)); }
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  samaKaki: [
-    ({ L, x }) => ({ q: `Dalam rajah di bawah, O ialah pusat bulatan dan ∠O${L[0]}${L[1]} = ${x}°. Cari ∠${L[0]}${L[2]}${L[1]}.` }),
-    ({ L, x }) => ({ q: `O ialah pusat bulatan ${L.join('')}. Diberi ∠O${L[0]}${L[1]} = ${x}°. Hitung (a) ∠${L[0]}O${L[1]}, (b) ∠${L[0]}${L[2]}${L[1]}.`, ans: `(a) ${180 - 2 * x}° (b) ${90 - x}°` }),
-    ({ L, x }) => ({ q: `Berdasarkan rajah di bawah, O ialah pusat bulatan. Jika ∠O${L[1]}${L[0]} = ${x}°, berapakah ∠${L[0]}${L[2]}${L[1]}?` })
-  ],
-  refleks: [
-    ({ L, y }) => ({ q: `Dalam rajah di bawah, O ialah pusat bulatan dan ∠${L[0]}O${L[1]} = ${y}°. Titik ${L[2]} terletak pada lengkok minor ${L[0]}${L[1]}. Cari ∠${L[0]}${L[2]}${L[1]}.` }),
-    ({ L, y }) => ({ q: `O ialah pusat bulatan. Sudut pusat ${L[0]}O${L[1]} = ${y}°. Hitung ∠${L[0]}${L[2]}${L[1]} dengan ${L[2]} pada lengkok minor.` }),
-    ({ L, y, ans }) => { const N = vnama(); return Object.assign({ q: `Dalam rajah di bawah, ∠${L[0]}O${L[1]} = ${y}°. ${N} berkata ∠${L[0]}${L[2]}${L[1]} = ${y / 2}°. Adakah ${N} betul?` }, salah(N, ans, `${L[2]} berada pada lengkok minor, jadi ∠${L[0]}${L[2]}${L[1]} dicangkum oleh lengkok major. Gunakan sudut refleks ${L[0]}O${L[1]}.`)); }
-  ],
-  gab61: [
-    ({ L, x }) => ({ q: `Dalam rajah di bawah, ${L[0]}${L[1]} ialah diameter bulatan. Diberi ∠${L[2]}${L[0]}${L[1]} = ${x}°. Cari ∠${L[0]}${L[3]}${L[2]}.` }),
-    ({ L, x }) => ({ q: `${L[0]}${L[1]} ialah diameter dan ${L[2]}, ${L[3]} ialah titik pada lilitan seperti dalam rajah. Jika ∠${L[2]}${L[0]}${L[1]} = ${x}°, hitung ∠${L[0]}${L[1]}${L[2]} dan ∠${L[0]}${L[3]}${L[2]}.`, ans: `∠${L[0]}${L[1]}${L[2]} = ${90 - x}°, ∠${L[0]}${L[3]}${L[2]} = ${90 - x}°` }),
-    ({ L, x }) => ({ q: `Berdasarkan rajah di bawah, berapakah ∠${L[0]}${L[3]}${L[2]} jika ${L[0]}${L[1]} ialah diameter dan ∠${L[2]}${L[0]}${L[1]} = ${x}°?` })
-  ],
-  k61: [
-    ({ t }) => ({ q: `AB ialah diameter sebuah bulatan dan C ialah satu titik pada lilitan. AC = ${t[0]} cm dan BC = ${t[1]} cm. (a) Nyatakan ∠ACB. (b) Hitung panjang AB. (c) Cari jejari bulatan itu.`, ans: `(a) 90° (b) ${t[2]} cm (c) ${sbNum(t[2] / 2)} cm`, work: ['(a) ∠ACB = 90° (sudut dalam semibulatan)', `(b) AB² = ${t[0]}² + ${t[1]}² = ${t[2] * t[2]}, maka AB = ${t[2]} cm`, `(c) Jejari = ${t[2]} ÷ 2 = ${sbNum(t[2] / 2)} cm`] }),
-    ({ e }) => ({ q: `Titik A, B, C dan D terletak pada lilitan bulatan berpusat O. Panjang lengkok AB sama dengan panjang lengkok BC, dan ∠ADB = ${e}°. Cari (a) ∠BDC, (b) ∠ADC, (c) ∠AOC.`, ans: `(a) ${e}° (b) ${2 * e}° (c) ${4 * e}°`, work: [`(a) ∠BDC = ∠ADB = ${e}° (lengkok yang sama panjang)`, `(b) ∠ADC = ${e}° + ${e}° = ${2 * e}°`, `(c) ∠AOC = 2 × ∠ADC = 2 × ${2 * e}° = ${4 * e}°`] }),
-    ({ g }) => ({ q: `O ialah pusat bulatan ABC dan O terletak di dalam ∆ABC. Diberi ∠OAC = ${g[0]}° dan ∠OBC = ${g[1]}°. Cari (a) ∠ACB, (b) ∠AOB.`, ans: `(a) ${g[0] + g[1]}° (b) ${2 * (g[0] + g[1])}°`, work: [`OA = OC (jejari), maka ∠OCA = ∠OAC = ${g[0]}°`, `OB = OC (jejari), maka ∠OCB = ∠OBC = ${g[1]}°`, `(a) ∠ACB = ${g[0]}° + ${g[1]}° = ${g[0] + g[1]}°`, `(b) ∠AOB = 2 × ${g[0] + g[1]}° = ${2 * (g[0] + g[1])}°`] }),
-    ({ h }) => ({ q: `Dalam sebuah bulatan berpusat O, ∠AOB = ${h[0]}° dan ∠BOC = ${h[1]}°, dengan A, B dan C pada lilitan dan O di dalam ∆ABC. Cari (a) ∠ACB, (b) ∠BAC, (c) ∠ABC.`, ans: `(a) ${h[0] / 2}° (b) ${h[1] / 2}° (c) ${180 - h[0] / 2 - h[1] / 2}°`, work: [`(a) ∠ACB = ½ × ∠AOB = ½ × ${h[0]}° = ${h[0] / 2}°`, `(b) ∠BAC = ½ × ∠BOC = ½ × ${h[1]}° = ${h[1] / 2}°`, `(c) ∠ABC = 180° − ${h[0] / 2}° − ${h[1] / 2}° = ${180 - h[0] / 2 - h[1] / 2}°`] })
-  ],
-
-  /* ---------- 6.2 ---------- */
-  bertentangan: [
-    ({ L, v, a, b }) => ({ q: `Dalam rajah di bawah, ${L.join('')} ialah sisi empat kitaran. Diberi ∠${v} = ${a}°. Cari ∠${b}.` }),
-    ({ L, v, a, b }) => ({ q: `${L.join('')} ialah sisi empat kitaran dengan ∠${v} = ${a}°. Hitung sudut bertentangan, ∠${b}.` }),
-    ({ v, a, b }) => ({ q: `Lengkapkan: ∠${b} = 180° − ∠${v} = 180° − ${a}° = ___` }),
-    ({ L, v, a, b, ans }) => { const N = vnama(); return Object.assign({ q: `${L.join('')} ialah sisi empat kitaran dan ∠${v} = ${a}°. ${N} berkata ∠${b} = ${a}°. Adakah ${N} betul?` }, salah(N, ans, 'Sudut bertentangan dalam sisi empat kitaran berjumlah 180°, bukan sama.')); }
-  ],
-  peluaran: [
-    ({ L, x }) => ({ q: `Dalam rajah di bawah, ${L.join('')} ialah sisi empat kitaran dan ${L[1]}${L[2]} dipanjangkan ke E. Diberi ∠${L[3]}${L[0]}${L[1]} = ${x}°. Cari ∠${L[3]}${L[2]}E.` }),
-    ({ L, x }) => ({ q: `Sisi ${L[1]}${L[2]} bagi sisi empat kitaran ${L.join('')} dipanjangkan ke E. Jika ∠${L[3]}${L[0]}${L[1]} = ${x}°, berapakah sudut peluaran ${L[3]}${L[2]}E?` }),
-    ({ L, x }) => ({ q: `Berdasarkan rajah di bawah, nyatakan nilai ∠${L[3]}${L[2]}E dan berikan sebabnya.`, ans: `${x}° (sudut peluaran = sudut pedalaman bertentangan)` }),
-    ({ L, x, ans }) => { const N = vnama(); return Object.assign({ q: `Dalam rajah di bawah, ∠${L[3]}${L[0]}${L[1]} = ${x}°. ${N} berkata ∠${L[3]}${L[2]}E = ${180 - x}°. Adakah ${N} betul?` }, salah(N, ans, `${180 - x}° ialah ∠${L[1]}${L[2]}${L[3]}. Sudut peluaran = sudut pedalaman bertentangan = ${x}°.`)); }
-  ],
-  kenalKitaran: [
-    ({ a }) => ({ q: `Sudut-sudut sebuah sisi empat PQRS mengikut tertib ialah ∠P = ${a[0]}°, ∠Q = ${a[1]}°, ∠R = ${a[2]}° dan ∠S = ${a[3]}°. Adakah PQRS sisi empat kitaran?` }),
-    ({ a }) => ({ q: `Bolehkah sebuah bulatan dilukis melalui keempat-empat bucu sisi empat PQRS jika ∠P = ${a[0]}°, ∠Q = ${a[1]}°, ∠R = ${a[2]}° dan ∠S = ${a[3]}°? Beri sebab.` }),
-    ({ a }) => ({ q: `Sebuah sisi empat PQRS mempunyai ∠P = ${a[0]}°, ∠Q = ${a[1]}°, ∠R = ${a[2]}° dan ∠S = ${a[3]}°. Tentukan sama ada PQRS ialah sisi empat kitaran.` })
-  ],
-  algebra62: [
-    ({ L, e1, e2 }) => ({ q: `Dalam sisi empat kitaran ${L.join('')}, ∠${L[0]} = ${e1}° dan ∠${L[2]} = ${e2}°. Cari nilai x.` }),
-    ({ L, e1, e2 }) => ({ q: `${L.join('')} ialah sisi empat kitaran. Diberi ∠${L[0]} = ${e1}° dan ∠${L[2]} = ${e2}°. Hitung nilai x.` }),
-    ({ L, e1, e2, x, v1 }) => ({ q: `Sudut bertentangan ${L[0]} dan ${L[2]} dalam sisi empat kitaran ${L.join('')} masing-masing ialah ${e1}° dan ${e2}°. Cari nilai x dan ∠${L[0]}.`, ans: `x = ${x}, ∠${L[0]} = ${v1}°` })
-  ],
-  pusat62: [
-    ({ L, y }) => ({ q: `Dalam rajah di bawah, O ialah pusat bulatan dan ${L.join('')} ialah sisi empat kitaran. Diberi ∠${L[1]}O${L[3]} = ${y}°. Cari ∠${L[1]}${L[2]}${L[3]}.` }),
-    ({ L, y }) => ({ q: `O ialah pusat bulatan dan ∠${L[1]}O${L[3]} = ${y}°. Hitung (a) ∠${L[1]}${L[0]}${L[3]}, (b) ∠${L[1]}${L[2]}${L[3]}.`, ans: `(a) ${y / 2}° (b) ${180 - y / 2}°` }),
-    ({ L, y, ans }) => { const N = vnama(); return Object.assign({ q: `Dalam rajah di bawah, ∠${L[1]}O${L[3]} = ${y}°. ${N} berkata ∠${L[1]}${L[2]}${L[3]} = ${y / 2}°. Adakah ${N} betul?` }, salah(N, ans, `${y / 2}° ialah ∠${L[1]}${L[0]}${L[3]}. ∠${L[1]}${L[2]}${L[3]} bertentangan dengannya, jadi 180° − ${y / 2}°.`)); }
-  ],
-  duaSudut: [
-    ({ L, p, q }) => ({ q: `Dalam rajah di bawah, ${L.join('')} ialah sisi empat kitaran dengan ∠${L[3]}${L[0]}${L[1]} = ${p}° dan ∠${L[0]}${L[1]}${L[2]} = ${q}°. Cari nilai x dan y.` }),
-    ({ L, p, q }) => ({ q: `Berdasarkan rajah di bawah, hitung nilai x dan nilai y.` }),
-    ({ L, p, q }) => ({ q: `${L.join('')} ialah sisi empat kitaran. Diberi ∠${L[0]} = ${p}° dan ∠${L[1]} = ${q}°. Jika ∠${L[2]} = x° dan ∠${L[3]} = y°, cari x + y.`, ans: `x + y = ${360 - p - q}` })
-  ],
-  k62: [
-    ({ u }) => ({ q: `ABCD ialah sisi empat kitaran dengan AB = AD. Diberi ∠BCD = ${u}°. Cari (a) ∠BAD, (b) ∠ABD.`, ans: `(a) ${180 - u}° (b) ${u / 2}°`, work: [`(a) ∠BAD = 180° − ${u}° = ${180 - u}° (sudut bertentangan)`, '(b) AB = AD, maka ∆ABD sama kaki dan ∠ABD = ∠ADB.', `∠ABD = (180° − ${180 - u}°) ÷ 2 = ${u / 2}°`] }),
-    ({ w }) => ({ q: `ABCD ialah sisi empat kitaran dan AC ialah diameter bulatan. Diberi ∠BAC = ${w[0]}° dan ∠CAD = ${w[1]}°. Cari (a) ∠ABC, (b) ∠BCA, (c) ∠BCD.`, ans: `(a) 90° (b) ${90 - w[0]}° (c) ${180 - w[0] - w[1]}°`, work: ['(a) ∠ABC = 90° (sudut dalam semibulatan)', `(b) ∠BCA = 180° − 90° − ${w[0]}° = ${90 - w[0]}°`, `(c) ∠BAD = ${w[0]}° + ${w[1]}° = ${w[0] + w[1]}°, maka ∠BCD = 180° − ${w[0] + w[1]}° = ${180 - w[0] - w[1]}°`] }),
-    ({ z }) => ({ q: `Dalam sisi empat kitaran PQRS, ∠P = ${z.a}x°, ∠R = (x + ${z.c})°, ∠Q = ${z.b}y° dan ∠S = (y + ${z.d})°. Cari nilai x dan y.`, ans: `x = ${z.x}, y = ${z.y}`, work: [`∠P + ∠R = 180°: ${z.a}x + x + ${z.c} = 180`, `${z.a + 1}x = ${180 - z.c}, maka x = ${z.x}`, `∠Q + ∠S = 180°: ${z.b}y + y + ${z.d} = 180`, `${z.b + 1}y = ${180 - z.d}, maka y = ${z.y}`] })
-  ],
-
-  /* ---------- 6.3 ---------- */
-  tjSudut: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, PA ialah tangen kepada bulatan berpusat O di A. Diberi ∠AOP = ${x}°. Cari ∠APO.` }),
-    ({ x }) => ({ q: `PA menyentuh bulatan berpusat O di titik A. Jika ∠AOP = ${x}°, hitung ∠OPA.` }),
-    ({ x }) => ({ q: `Berdasarkan rajah di bawah, nyatakan ∠OAP, seterusnya cari ∠APO.`, ans: `∠OAP = 90°, ∠APO = ${90 - x}°` }),
-    ({ x, ans }) => { const N = vnama(); return Object.assign({ q: `PA ialah tangen di A dan ∠AOP = ${x}°. ${N} berkata ∠APO = ${180 - x}°. Adakah ${N} betul?` }, salah(N, ans, '∠OAP = 90° (tangen ⊥ jejari). Hasil tambah sudut dalam ∆OAP ialah 180°.')); }
-  ],
-  tjPanjang: [
-    ({ r, h }) => ({ q: `PA ialah tangen kepada bulatan berpusat O di A. Jejari bulatan ialah ${r} cm dan OP = ${h} cm. Hitung panjang PA.` }),
-    ({ r, h }) => ({ q: `Sebuah bulatan berpusat O mempunyai jejari ${r} cm. Titik P berada ${h} cm dari O. Cari panjang tangen dari P ke bulatan itu.` }),
-    ({ r, h }) => ({ q: `Lengkapkan: PA² = OP² − OA² = ${h}² − ${r}² = ___, maka PA = ___` })
-  ],
-  tjOP: [
-    ({ r, t }) => ({ q: `PA ialah tangen di A kepada bulatan berpusat O. Diberi OA = ${r} cm dan PA = ${t} cm. Cari OP.` }),
-    ({ r, t }) => ({ q: `Tangen PA sepanjang ${t} cm menyentuh bulatan berjejari ${r} cm di A. Berapakah jarak titik P dari pusat O?` }),
-    ({ r, t, h, ans }) => { const N = vnama(); return Object.assign({ q: `PA ialah tangen di A, OA = ${r} cm dan PA = ${t} cm. ${N} berkata OP = ${r + t} cm. Adakah ${N} betul?` }, salah(N, ans, `${N} menambah panjang sisi. ∠OAP = 90°, jadi guna Teorem Pythagoras.`)); }
-  ],
-  duaTangen: [
-    ({ a }) => ({ q: `PA dan PB ialah tangen kepada bulatan berpusat O. Jika PA = ${a} cm, nyatakan panjang PB.` }),
-    ({ x }) => ({ q: `Dalam rajah di bawah, PA dan PB ialah tangen kepada bulatan berpusat O. Diberi ∠APO = ${x}°. Cari ∠APB.` }),
-    ({ x }) => ({ q: `PA dan PB ialah tangen dari titik P kepada bulatan berpusat O. Jika ∠APB = ${2 * x}°, cari ∠OPB.` }),
-    ({ x }) => ({ q: `Berdasarkan rajah di bawah, PA dan PB ialah tangen. Diberi ∠AOP = ${x}°. Cari ∠AOB.` })
-  ],
-  temberengSS: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, SAT ialah tangen kepada bulatan di A. Diberi ∠TAB = ${x}°. Cari ∠ACB.` }),
-    ({ x }) => ({ q: `SAT menyentuh bulatan di A. Jika sudut di antara tangen AT dan perentas AB ialah ${x}°, berapakah ∠ACB?` }),
-    ({ x }) => ({ q: `Berdasarkan rajah di bawah, nyatakan nilai ∠ACB dan berikan sebabnya.`, ans: `${x}° (sudut dalam tembereng selang-seli)` }),
-    ({ x, ans }) => { const N = vnama(); return Object.assign({ q: `SAT ialah tangen di A dan ∠TAB = ${x}°. ${N} berkata ∠ACB = ${90 - x}°. Adakah ${N} betul?` }, salah(N, ans, 'Sudut di antara tangen dan perentas SAMA dengan sudut dalam tembereng selang-seli.')); }
-  ],
-  sepunya: [
-    ({ pos }) => ({ q: `Dua bulatan ${pos}. Berapakah bilangan tangen sepunya yang boleh dilukis?` }),
-    ({ pos }) => ({ q: `Nyatakan bilangan tangen sepunya bagi dua bulatan yang ${pos}.` }),
-    ({ pos }) => ({ q: `Sebuah tali sawat perlu melilit dua takal bulat. Jika dua takal itu ${pos}, berapakah bilangan garis tangen sepunya bagi kedua-dua takal?` })
-  ],
-  tjKite: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, PA dan PB ialah tangen kepada bulatan berpusat O. Diberi ∠APB = ${x}°. Cari ∠AOB.` }),
-    ({ x }) => ({ q: `PA dan PB menyentuh bulatan berpusat O di A dan B. Jika ∠APB = ${x}°, hitung sudut refleks AOB.`, ans: `${180 + x}°`, work: ['∠OAP = ∠OBP = 90° (tangen ⊥ jejari)', `∠AOB = 360° − 90° − 90° − ${x}° = ${180 - x}°`, `Sudut refleks AOB = 360° − ${180 - x}° = ${180 + x}°`] }),
-    ({ x }) => ({ q: `Tangen PA dan PB dilukis dari titik P. ∠APB = ${x}°. Berapakah ∠AOB, dengan O pusat bulatan?` }),
-    ({ x, ans }) => { const N = vnama(); return Object.assign({ q: `PA dan PB ialah tangen dan ∠APB = ${x}°. ${N} berkata ∠AOB = ${2 * x}°. Adakah ${N} betul?` }, salah(N, ans, '∠OAP = ∠OBP = 90°. Hasil tambah sudut dalam sisi empat OAPB ialah 360°.')); }
-  ],
-  ssTiga: [
-    ({ x, y }) => ({ q: `Dalam rajah di bawah, SAT ialah tangen di A. Diberi ∠TAB = ${x}° dan ∠ABC = ${y}°. Cari ∠BAC.` }),
-    ({ x, y }) => ({ q: `SAT ialah tangen kepada bulatan ABC di A. Jika ∠TAB = ${x}° dan ∠ABC = ${y}°, hitung ∠ACB dan ∠BAC.`, ans: `∠ACB = ${x}°, ∠BAC = ${180 - x - y}°` }),
-    ({ x, y }) => ({ q: `Berdasarkan rajah di bawah, cari nilai ∠BAC.` })
-  ],
-  tjDua: [
-    ({ r, h }) => ({ q: `PA dan PB ialah tangen kepada bulatan berpusat O berjejari ${r} cm. OP = ${h} cm. Hitung perimeter sisi empat OAPB.` }),
-    ({ r, h }) => ({ q: `Dari titik P yang berada ${h} cm dari pusat O, dua tangen PA dan PB dilukis kepada bulatan berjejari ${r} cm. Cari jumlah panjang PA + PB.` }),
-    ({ r, h }) => ({ q: `PA dan PB ialah tangen kepada bulatan berpusat O. OA = ${r} cm dan OP = ${h} cm. Hitung luas sisi empat OAPB.` })
-  ],
-  k63: [
-    ({ t }) => ({ q: `PA dan PB ialah tangen kepada bulatan berpusat O di A dan B. Jejari bulatan ialah ${t[0]} cm dan PA = ${t[1]} cm. Hitung (a) OP, (b) luas sisi empat OAPB.`, ans: `(a) ${t[2]} cm (b) ${t[0] * t[1]} cm²`, work: ['∠OAP = 90° (tangen ⊥ jejari)', `(a) OP² = ${t[0]}² + ${t[1]}² = ${t[2] * t[2]}, maka OP = ${t[2]} cm`, `(b) Luas = 2 × ½ × ${t[0]} × ${t[1]} = ${t[0] * t[1]} cm²`] }),
-    ({ x }) => ({ q: `PA dan PB ialah tangen kepada bulatan berpusat O. C ialah titik pada lengkok major AB. Diberi ∠APB = ${x}°. Cari (a) ∠AOB, (b) ∠ACB, (c) ∠PAB.`, ans: `(a) ${180 - x}° (b) ${(180 - x) / 2}° (c) ${(180 - x) / 2}°`, work: [`(a) ∠AOB = 360° − 90° − 90° − ${x}° = ${180 - x}°`, `(b) ∠ACB = ½ × ${180 - x}° = ${(180 - x) / 2}°`, `(c) PA = PB, maka ∠PAB = (180° − ${x}°) ÷ 2 = ${(180 - x) / 2}° (sama dengan ∠ACB: tembereng selang-seli)`] }),
-    ({ x }) => ({ q: `SAT ialah tangen kepada bulatan di A dan AB ialah diameter. C ialah titik pada lilitan dengan ∠TAC = ${x}°. Cari (a) ∠ABC, (b) ∠ACB, (c) ∠BAC.`, ans: `(a) ${x}° (b) 90° (c) ${90 - x}°`, work: [`(a) ∠ABC = ∠TAC = ${x}° (tembereng selang-seli)`, '(b) ∠ACB = 90° (sudut dalam semibulatan)', `(c) ∠BAC = 180° − 90° − ${x}° = ${90 - x}°`] })
-  ],
-
-  /* ---------- 6.4 ---------- */
-  gTanDia: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, PAQ ialah tangen di A dan AB ialah diameter bulatan berpusat O. Diberi ∠QAC = ${x}°. Cari ∠BAC.` }),
-    ({ x }) => ({ q: `PAQ menyentuh bulatan di A dan AB ialah diameter. Jika ∠QAC = ${x}°, hitung ∠BAC.` }),
-    ({ x }) => ({ q: `Berdasarkan rajah di bawah, AB ialah diameter dan PAQ ialah tangen. Nyatakan ∠QAB, seterusnya cari ∠BAC.`, ans: `∠QAB = 90°, ∠BAC = ${90 - x}°` })
-  ],
-  gTanJej: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, SAT ialah tangen di A kepada bulatan berpusat O. Diberi ∠OBA = ${x}°. Cari ∠TAB.` }),
-    ({ x }) => ({ q: `O ialah pusat bulatan dan SAT ialah tangen di A. Jika ∠OBA = ${x}°, hitung (a) ∠OAB, (b) ∠TAB.`, ans: `(a) ${x}° (b) ${90 - x}°` }),
-    ({ x }) => ({ q: `Berdasarkan rajah di bawah, O ialah pusat bulatan. Berapakah ∠TAB jika ∠OBA = ${x}°?` })
-  ],
-  gTanIsos: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, PA dan PB ialah tangen kepada bulatan di A dan B. Diberi ∠APB = ${x}°. Cari ∠PAB.` }),
-    ({ x }) => ({ q: `Dua tangen, PA dan PB, dilukis dari titik P. Jika ∠APB = ${x}°, hitung ∠PBA.` }),
-    ({ x, ans }) => { const N = vnama(); return Object.assign({ q: `PA dan PB ialah tangen dan ∠APB = ${x}°. ${N} berkata ∠PAB = ${180 - x}°. Adakah ${N} betul?` }, salah(N, ans, 'PA = PB, jadi ∆PAB sama kaki: ∠PAB = (180° − ∠APB) ÷ 2.')); }
-  ],
-  gPusatKit: [
-    ({ L, y }) => ({ q: `Dalam rajah di bawah, O ialah pusat bulatan. ${L[1]}${L[2]} dipanjangkan ke E dan ∠${L[1]}O${L[3]} = ${y}°. Cari ∠${L[3]}${L[2]}E.` }),
-    ({ L, y }) => ({ q: `O ialah pusat bulatan ${L.join('')}. Diberi ∠${L[1]}O${L[3]} = ${y}° dan ${L[1]}${L[2]} dipanjangkan ke E. Hitung sudut peluaran ${L[3]}${L[2]}E.` }),
-    ({ L, y }) => ({ q: `Berdasarkan rajah di bawah, cari ∠${L[1]}${L[0]}${L[3]}, seterusnya ∠${L[3]}${L[2]}E.`, ans: `∠${L[1]}${L[0]}${L[3]} = ${y / 2}°, ∠${L[3]}${L[2]}E = ${y / 2}°` })
-  ],
-  gTanSS: [
-    ({ x }) => ({ q: `Dalam rajah di bawah, PA dan PB ialah tangen kepada bulatan di A dan B. Diberi ∠APB = ${x}°. Cari ∠ACB.` }),
-    ({ x }) => ({ q: `Tangen PA dan PB menyentuh bulatan di A dan B, dan C ialah titik pada lengkok major AB. Jika ∠APB = ${x}°, hitung ∠ACB.` }),
-    ({ x }) => ({ q: `Berdasarkan rajah di bawah, cari ∠PAB, seterusnya ∠ACB.`, ans: `∠PAB = ${(180 - x) / 2}°, ∠ACB = ${(180 - x) / 2}°` })
-  ],
-  gKitTan: [
-    ({ x, y }) => ({ q: `Dalam rajah di bawah, ABCD ialah sisi empat kitaran dan SAT ialah tangen di A. Diberi ∠TAB = ${x}° dan ∠BDC = ${y}°. Cari ∠ABC.` }),
-    ({ x, y }) => ({ q: `SAT menyentuh bulatan di A. ABCD ialah sisi empat kitaran dengan ∠TAB = ${x}° dan ∠BDC = ${y}°. Hitung (a) ∠ADB, (b) ∠ABC.`, ans: `(a) ${x}° (b) ${180 - x - y}°` }),
-    ({ x, y }) => ({ q: `Berdasarkan rajah di bawah, hitung ∠ABC.` })
-  ],
-  gHarian: [
-    ({ r, h, u }) => ({ q: `Sebuah roda berjejari ${r} ${u} berpusat O. Dua utas tali, PA dan PB, menyentuh roda di A dan B, dan diikat pada titik P yang berada ${h} ${u} dari O. Hitung jumlah panjang kedua-dua utas tali itu.` }),
-    ({ r, h, u }) => ({ q: `Sebuah kolam bulat berjejari ${r} ${u}. Ali berdiri di P, ${h} ${u} dari pusat kolam. Dia berjalan lurus ke tepi kolam sehingga laluannya menyentuh kolam di A. Berapakah jarak PA?` }),
-    ({ r, h, u }) => ({ q: `Seutas tali sawat lurus PA menyentuh takal berjejari ${r} ${u} di A. Jika P berada ${h} ${u} dari pusat takal, cari panjang PA.` })
-  ],
-  k64: [
-    ({ x }) => ({ q: `PAT ialah tangen kepada bulatan di A dan AB ialah diameter. C dan D ialah titik pada lilitan dengan D pada lengkok yang bertentangan dengan C. Diberi ∠PAC = ${x}°. Cari (a) ∠ABC, (b) ∠BAC, (c) ∠BDC.`, ans: `(a) ${x}° (b) ${90 - x}° (c) ${90 - x}°`, work: [`(a) ∠ABC = ∠PAC = ${x}° (tembereng selang-seli)`, `(b) ∠ACB = 90° (semibulatan), maka ∠BAC = 180° − 90° − ${x}° = ${90 - x}°`, `(c) ∠BDC = ∠BAC = ${90 - x}° (dicangkum lengkok BC yang sama)`] }),
-    ({ x }) => ({ q: `PA dan PB ialah tangen kepada bulatan berpusat O. C ialah titik pada lengkok major AB dan D ialah titik pada lengkok minor AB. Diberi ∠APB = ${x}°. Cari (a) ∠AOB, (b) ∠ACB, (c) ∠ADB.`, ans: `(a) ${180 - x}° (b) ${(180 - x) / 2}° (c) ${180 - (180 - x) / 2}°`, work: [`(a) ∠AOB = 360° − 90° − 90° − ${x}° = ${180 - x}°`, `(b) ∠ACB = ½ × ${180 - x}° = ${(180 - x) / 2}°`, `(c) ACBD ialah sisi empat kitaran: ∠ADB = 180° − ${(180 - x) / 2}° = ${180 - (180 - x) / 2}°`] }),
-    ({ t }) => ({ q: `Sebuah cakera berjejari ${t[0]} cm berpusat O. Dua tangen, PA dan PB, dilukis dari titik P dengan OP = ${t[2]} cm. Hitung (a) panjang PA, (b) perimeter sisi empat OAPB, (c) luas sisi empat OAPB.`, ans: `(a) ${t[1]} cm (b) ${2 * (t[0] + t[1])} cm (c) ${t[0] * t[1]} cm²`, work: ['∠OAP = 90° (tangen ⊥ jejari)', `(a) PA = √(${t[2]}² − ${t[0]}²) = √${t[1] * t[1]} = ${t[1]} cm`, `(b) PB = PA = ${t[1]} cm; perimeter = 2(${t[0]} + ${t[1]}) = ${2 * (t[0] + t[1])} cm`, `(c) Luas = 2 × ½ × ${t[0]} × ${t[1]} = ${t[0] * t[1]} cm²`] })
-  ]
-};
-
-/* =================== rajah khusus =================== */
-// 6.1
-const sbF = {
-  pusat: (L, x, labC, labO) => { const c0 = 90 + 0; const o = { c: { [L[0]]: 270 - x, [L[1]]: 270 + x, [L[2]]: c0 }, seg: [['O', L[0], 'pa', 3.5], ['O', L[1], 'pa', 3.5], [L[2], L[0], 'tr', 3.5], [L[2], L[1], 'tr', 3.5]], ang: [[L[2], L[0], L[1], labC, 'tr'], ['O', L[0], L[1], labO, 'pa']], lp: { O: [16, -12] }, label: 'Bulatan berpusat O dengan sudut pusat dan sudut pada lilitan' }; return sbFig(o); },
-  sama: (L, x, labC, labD, dc, dd) => sbFig({ O: false, c: { [L[0]]: 270 - x, [L[1]]: 270 + x, [L[2]]: dc, [L[3]]: dd }, seg: [[L[2], L[0], 'tr', 3], [L[2], L[1], 'tr', 3], [L[3], L[0], 'pk', 3], [L[3], L[1], 'pk', 3]], ang: [[L[2], L[0], L[1], labC, 'tr'], [L[3], L[0], L[1], labD, 'pk']], label: 'Dua sudut pada lilitan dicangkum lengkok yang sama' }),
-  semi: (L, x, labA, labB) => sbFig({ c: { [L[0]]: 180, [L[1]]: 0, [L[2]]: 2 * x }, seg: [[L[0], L[1], 'am', 3.5], [L[2], L[0], 'tr', 3.5], [L[2], L[1], 'tr', 3.5]], rt: [[L[2], L[0], L[1]]], ang: [[L[0], L[2], L[1], labA, 'pk'], [L[1], L[0], L[2], labB, 'gr']], lp: { O: [0, 16] }, label: 'Sudut dalam semibulatan' }),
-  samaKaki: (L, x, labA, labC) => sbFig({ c: { [L[0]]: 180 + x, [L[1]]: 360 - x, [L[2]]: 95 }, poly: [[['O', L[0], L[1]], 'pa']], seg: [['O', L[0], 'pa', 3.5], ['O', L[1], 'pa', 3.5], [L[0], L[1], 'mu', 3], [L[2], L[0], 'tr', 3.5], [L[2], L[1], 'tr', 3.5]], ang: [[L[0], 'O', L[1], labA, 'pk'], [L[2], L[0], L[1], labC, 'tr']], lp: { O: [0, -16] }, label: 'Segi tiga sama kaki OAB dalam bulatan' }),
-  refleks: (L, y, labO, labC) => sbFig({ c: { [L[0]]: 270 - y / 2, [L[1]]: 270 + y / 2, [L[2]]: 270 }, seg: [['O', L[0], 'pa', 3.5], ['O', L[1], 'pa', 3.5], [L[2], L[0], 'tr', 3.5], [L[2], L[1], 'tr', 3.5]], ang: [['O', L[0], L[1], labO, 'pa', false, 18, 32], [L[2], L[0], L[1], labC, 'tr']], lp: { O: [0, -16] }, label: 'Titik pada lengkok minor' }),
-  gab: (L, x, labA, labD, dd) => sbFig({ c: { [L[0]]: 180, [L[1]]: 0, [L[2]]: 2 * x, [L[3]]: dd }, seg: [[L[0], L[1], 'am', 3.5], [L[0], L[2], 'tr', 3], [L[1], L[2], 'tr', 3], [L[3], L[0], 'pk', 3], [L[3], L[2], 'pk', 3]], ang: [[L[0], L[2], L[1], labA, 'tr'], [L[3], L[0], L[2], labD, 'pk']], lp: { O: [0, 16] }, label: 'Diameter dan sudut pada lilitan' }),
-  // 6.2
-  quad: (L, al, be, s0, angs, extra) => { const d = sbQuad(al, be, s0), c = {}; L.forEach((n, i) => { c[n] = d[i]; }); return sbFig(Object.assign({ O: false, c, poly: [[L, 'pu']], seg: [[L[0], L[1], 'pu', 3.5], [L[1], L[2], 'pu', 3.5], [L[2], L[3], 'pu', 3.5], [L[3], L[0], 'pu', 3.5]], ang: angs, label: 'Sisi empat kitaran' }, extra || {})); },
-  pusatKit: (L, y, angs, ext) => { const c = { [L[0]]: 100, [L[1]]: 270 - y / 2, [L[2]]: 270 + y / 5, [L[3]]: 270 + y / 2 }; return sbFig({ c, poly: [[L, 'pu']], seg: [[L[0], L[1], 'pu', 3.5], [L[1], L[2], 'pu', 3.5], [L[2], L[3], 'pu', 3.5], [L[3], L[0], 'pu', 3.5], ['O', L[1], 'pa', 3], ['O', L[3], 'pa', 3]], ext: ext ? [[L[1], L[2], 60, 'E']] : [], ang: angs.map(g => (g[0] === 'O' ? g.concat([false, 18, 32]) : g)), lp: { O: [0, -16] }, label: 'Sisi empat kitaran dengan sudut pusat' }); },
-  // 6.3
-  ss: (x, labT, labC) => sbFig({ O: false, c: { A: 270, B: 270 + 2 * x, C: 270 + 2 * x + (360 - 2 * x) / 2 }, tan: [['A', 140, 140, 'T', 'S']], poly: [[['A', 'B', 'C'], 'tr']], seg: [['A', 'B', 'pa', 3.5], ['C', 'A', 'tr', 3], ['C', 'B', 'tr', 3]], ang: [['A', 'T', 'B', labT, 'am'], ['C', 'A', 'B', labC, 'am']], label: 'Tangen SAT dan sudut dalam tembereng selang-seli' }),
-  ss3: (x, y) => sbFig({ O: false, c: { A: 270, B: 270 + 2 * x, C: 270 - 2 * y }, tan: [['A', 140, 140, 'T', 'S']], poly: [[['A', 'B', 'C'], 'tr']], seg: [['A', 'B', 'pa', 3.5], ['C', 'A', 'tr', 3], ['C', 'B', 'tr', 3]], ang: [['A', 'T', 'B', `${x}°`, 'am'], ['B', 'A', 'C', `${y}°`, 'pk'], ['A', 'B', 'C', '?', 'tr']], label: 'Tangen dan segi tiga dalam bulatan' }),
-  // 6.4
-  tanDia: (x, labQ, labB) => sbFig({ c: { A: 270, B: 90, C: 270 + 2 * x }, tan: [['A', 140, 140, 'Q', 'P']], seg: [['A', 'B', 'am', 3.5], ['A', 'C', 'pa', 3.5], ['B', 'C', 'pa', 3.5]], rt: [['C', 'A', 'B']], ang: [['A', 'Q', 'C', labQ, 'gr'], ['A', 'C', 'B', labB, 'pk']], lp: { O: [-14, 0] }, label: 'Tangen PAQ dan diameter AB' }),
-  tanJej: x => sbFig({ c: { A: 270, B: 90 - 2 * x }, tan: [['A', 140, 140, 'T', 'S']], poly: [[['O', 'A', 'B'], 'pa']], seg: [['O', 'A', 'pa', 3.5], ['O', 'B', 'pa', 3.5], ['A', 'B', 'tr', 3.5]], rt: [['A', 'O', 'S']], ang: [['B', 'O', 'A', `${x}°`, 'pk'], ['A', 'T', 'B', '?', 'am']], lp: { O: [-14, 0] }, label: 'Tangen SAT dan jejari OA, OB' }),
-  kitTan: (x, y) => { const b = 270 + 2 * x, cc = b + 2 * y, d = cc + (360 + 270 - cc) / 2; return sbFig({ O: false, c: { A: 270, B: b, C: cc, D: d }, tan: [['A', 140, 140, 'T', 'S']], poly: [[['A', 'B', 'C', 'D'], 'pu']], seg: [['A', 'B', 'pu', 3.5], ['B', 'C', 'pu', 3.5], ['C', 'D', 'pu', 3.5], ['D', 'A', 'pu', 3.5], ['D', 'B', 'mu', 2.5]], ang: [['A', 'T', 'B', `${x}°`, 'am'], ['D', 'B', 'C', `${y}°`, 'pk'], ['B', 'A', 'C', '?', 'tr']], label: 'Sisi empat kitaran dan tangen' }); }
-};
-
-/* =================== pembina soalan (r = SBG atau SBW) =================== */
+/* =================== pembantu soalan =================== */
+const sbC = (d, x) => { const p = {}; Object.keys(d).forEach(k => { p[k] = sbP(d[k]); }); return Object.assign(p, x || {}); };
+const SBO = { O: [0, 0] };
+const SBLIL = 'Sudut pada lilitan yang dicangkum oleh lengkok yang sama adalah sama besar.';
+const SBPUS = 'Sudut pada pusat bulatan ialah dua kali sudut pada lilitan yang dicangkum oleh lengkok yang sama.';
+const SBDIA = 'Sudut pada lilitan yang dicangkum oleh diameter ialah 90°.';
+const SBBSQ = 'Tentukan sama ada pernyataan yang berikut betul atau salah. ' + SBSBB + '<br>';
 const SB = {};
-SB.lilPusat = r => {
-  const L = r.p(SBL3), x = r.i(20, 75), ans = `${2 * x}°`;
-  return GEN_LQ('lilPusat', { L, x, ans, work: [`∠${L[0]}O${L[1]} dan ∠${L[0]}${L[2]}${L[1]} dicangkum oleh lengkok ${L[0]}${L[1]} yang sama.`, `∠${L[0]}O${L[1]} = 2 × ${x}° = ${2 * x}°`] }, { fig: sbF.pusat(L, x, `${x}°`, '?') });
-};
-SB.pusatLil = r => {
-  const L = r.p(SBL3), y = sbE(r, 40, 160), ans = `${y / 2}°`;
-  return GEN_LQ('pusatLil', { L, y, ans, work: ['Sudut pada lilitan = ½ × sudut pusat (lengkok yang sama)', `∠${L[0]}${L[2]}${L[1]} = ½ × ${y}° = ${y / 2}°`] }, { fig: sbF.pusat(L, y / 2, '?', `${y}°`) });
-};
-SB.samaLengkok = r => {
-  const L = r.p(SBL4), x = r.i(25, 75), dc = r.i(50, 75), dd = r.i(105, 135), ans = `${x}°`;
-  return GEN_LQ('samaLengkok', { L, x, ans, work: [`∠${L[0]}${L[2]}${L[1]} dan ∠${L[0]}${L[3]}${L[1]} dicangkum oleh lengkok ${L[0]}${L[1]} yang sama.`, `Maka ∠${L[0]}${L[2]}${L[1]} = ∠${L[0]}${L[3]}${L[1]} = ${x}°`] }, { fig: sbF.sama(L, x, '?', `${x}°`, dc, dd) });
-};
-SB.semibul = r => {
-  const L = r.p(SBL3), x = r.i(20, 70), ans = `${90 - x}°`;
-  return GEN_LQ('semibul', { L, x, ans, work: [`∠${L[0]}${L[2]}${L[1]} = 90° (sudut dalam semibulatan)`, `∠${L[0]}${L[1]}${L[2]} = 180° − 90° − ${x}° = ${90 - x}°`] }, { fig: sbF.semi(L, x, `${x}°`, '?') });
-};
-SB.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-SB.samaKaki = r => {
-  const L = r.p(SBL3), x = r.i(15, 70), ans = `${90 - x}°`;
-  return GEN_LQ('samaKaki', { L, x, ans, work: [`O${L[0]} = O${L[1]} (jejari), maka ∠O${L[1]}${L[0]} = ∠O${L[0]}${L[1]} = ${x}°`, `∠${L[0]}O${L[1]} = 180° − ${x}° − ${x}° = ${180 - 2 * x}°`, `∠${L[0]}${L[2]}${L[1]} = ½ × ${180 - 2 * x}° = ${90 - x}°`] }, { fig: sbF.samaKaki(L, x, `${x}°`, '?') });
-};
-SB.refleks = r => {
-  const L = r.p(SBL3), y = sbE(r, 70, 160), ans = `${180 - y / 2}°`;
-  return GEN_LQ('refleks', { L, y, ans, work: [`Sudut refleks ${L[0]}O${L[1]} = 360° − ${y}° = ${360 - y}°`, `∠${L[0]}${L[2]}${L[1]} = ½ × ${360 - y}° = ${180 - y / 2}°`] }, { fig: sbF.refleks(L, y, `${y}°`, '?') });
-};
-SB.gab61 = r => {
-  const L = r.p(SBL4), x = r.i(20, 65), dd = r.i(230, 300), ans = `${90 - x}°`;
-  return GEN_LQ('gab61', { L, x, ans, work: [`∠${L[0]}${L[2]}${L[1]} = 90° (sudut dalam semibulatan)`, `∠${L[0]}${L[1]}${L[2]} = 180° − 90° − ${x}° = ${90 - x}°`, `∠${L[0]}${L[3]}${L[2]} = ∠${L[0]}${L[1]}${L[2]} = ${90 - x}° (dicangkum lengkok ${L[0]}${L[2]} yang sama)`] }, { fig: sbF.gab(L, x, `${x}°`, '?', dd) });
-};
-SB.k61 = r => {
-  const t = r.p([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25]]), e = r.i(12, 40);
-  let g; do { g = [r.i(12, 45), r.i(12, 45)]; } while (g[0] + g[1] >= 85 || g[0] === g[1]);
-  let h; do { h = [sbE(r, 80, 170), sbE(r, 80, 170)]; } while (h[0] + h[1] <= 180 || h[0] + h[1] >= 340);
-  return GEN_LQ('k61', { t, e, g, h });
-};
-/* ---------- 6.2 ---------- */
-SB.bertentangan = r => {
-  const L = r.p(SBL4), al = r.i(62, 125), be = r.i(62, 125), i = r.i(0, 3), vals = [al, be, 180 - al, 180 - be], a = vals[i], b = 180 - a;
-  const v = L[i], o = L[(i + 2) % 4], ans = `${b}°`;
-  const angs = [[v, L[(i + 3) % 4], L[(i + 1) % 4], `${a}°`, 'am'], [o, L[(i + 1) % 4], L[(i + 3) % 4], '?', 'tr']];
-  return GEN_LQ('bertentangan', { L, v, a, b: o, ans, work: [`∠${v} dan ∠${o} ialah sudut bertentangan dalam sisi empat kitaran.`, `∠${o} = 180° − ${a}° = ${b}°`] }, { fig: sbF.quad(L, al, be, r.i(95, 140), angs) });
-};
-SB.peluaran = r => {
-  const L = r.p(SBL4), x = r.i(65, 120), be = r.i(70, 110), ans = `${x}°`;
-  const fig = sbF.quad(L, x, be, r.i(100, 135), [[L[0], L[1], L[3], `${x}°`, 'am'], [L[2], L[3], 'E', '?', 'tr']], { ext: [[L[1], L[2], 60, 'E']] });
-  return GEN_LQ('peluaran', { L, x, ans, work: [`∠${L[1]}${L[2]}${L[3]} = 180° − ${x}° = ${180 - x}° (sudut bertentangan)`, `∠${L[3]}${L[2]}E = 180° − ${180 - x}° = ${x}° (sudut pada garis lurus)`, 'Iaitu sudut peluaran = sudut pedalaman bertentangan.'] }, { fig });
-};
-SB.kenalKitaran = (r, yes) => {
-  yes = yes == null ? r.f() < .5 : yes;
-  let a; do {
-    const p = r.i(60, 125), q = r.i(60, 125);
-    if (yes) a = [p, q, 180 - p, 180 - q];
-    else { const k = r.p([5, 10, 15, 20]); a = [p, q, 180 - p + k, 180 - q - k]; }
-  } while (a.some(v => v < 40 || v > 150) || new Set(a).size < 3);
-  const ans = yes ? `Ya, kerana ∠P + ∠R = 180° dan ∠Q + ∠S = 180°` : `Bukan, kerana ∠P + ∠R = ${a[0] + a[2]}° ≠ 180°`;
-  return GEN_LQ('kenalKitaran', { a, ans, work: [`∠P + ∠R = ${a[0]}° + ${a[2]}° = ${a[0] + a[2]}°`, `∠Q + ∠S = ${a[1]}° + ${a[3]}° = ${a[1] + a[3]}°`, yes ? 'Kedua-dua pasangan sudut bertentangan berjumlah 180°, maka PQRS ialah sisi empat kitaran.' : 'Sudut bertentangan tidak berjumlah 180°, maka PQRS bukan sisi empat kitaran.'] });
-};
-SB.algebra62 = r => {
-  let x, p, q, c1, c2, v1; do { x = r.i(10, 40); p = r.i(1, 4); q = r.i(1, 4); v1 = r.i(60, 125); c1 = v1 - p * x; c2 = 180 - v1 - q * x; } while (p === q || c1 === 0 || c2 === 0 || Math.abs(c1) > 90 || Math.abs(c2) > 90);
-  const ex = (k, c) => `${k === 1 ? '' : k}x ${c < 0 ? '−' : '+'} ${Math.abs(c)}`, e1 = `(${ex(p, c1)})`, e2 = `(${ex(q, c2)})`;
-  const L = r.p(SBL4);
-  const sc = c1 + c2, sp = p + q;
-  return GEN_LQ('algebra62', { L, e1, e2, x, v1, ans: `x = ${x}`, work: [`∠${L[0]} + ∠${L[2]} = 180° (sudut bertentangan)`, `${ex(p, c1)} + ${ex(q, c2)} = 180`, `${sp}x${sc === 0 ? '' : ` ${sc < 0 ? '−' : '+'} ${Math.abs(sc)}`} = 180`].concat(sc === 0 ? [`x = 180 ÷ ${sp} = ${x}`] : [`${sp}x = ${180 - sc}, maka x = ${x}`]) });
-};
-SB.pusat62 = r => {
-  const L = r.p(SBL4), y = sbE(r, 80, 170), ans = `${180 - y / 2}°`;
-  return GEN_LQ('pusat62', { L, y, ans, work: [`∠${L[1]}${L[0]}${L[3]} = ½ × ${y}° = ${y / 2}° (sudut pusat = 2 × sudut pada lilitan)`, `∠${L[1]}${L[2]}${L[3]} = 180° − ${y / 2}° = ${180 - y / 2}° (sudut bertentangan)`] }, { fig: sbF.pusatKit(L, y, [['O', L[1], L[3], `${y}°`, 'pa'], [L[2], L[1], L[3], '?', 'tr']]) });
-};
-SB.duaSudut = r => {
-  const L = r.p(SBL4), p = r.i(65, 120), q = r.i(65, 120);
-  const fig = sbF.quad(L, p, q, r.i(100, 135), [[L[0], L[1], L[3], `${p}°`, 'am'], [L[1], L[2], L[0], `${q}°`, 'pk'], [L[2], L[3], L[1], 'x', 'tr'], [L[3], L[0], L[2], 'y', 'gr']]);
-  return GEN_LQ('duaSudut', { L, p, q, ans: `x = ${180 - p}, y = ${180 - q}`, work: [`x = 180 − ${p} = ${180 - p} (bertentangan dengan ∠${L[0]})`, `y = 180 − ${q} = ${180 - q} (bertentangan dengan ∠${L[1]})`] }, { fig });
-};
-SB.k62 = r => {
-  const u = sbE(r, 70, 130);
-  let w; do { w = [r.i(20, 60), r.i(20, 60)]; } while (w[0] === w[1]);
-  let z; do { const a = r.p([2, 3, 4]), b = r.p([2, 3, 4]), x = r.i(15, 40), y = r.i(15, 40); z = { a, b, x, y, c: 180 - (a + 1) * x, d: 180 - (b + 1) * y }; } while (z.c <= 5 || z.d <= 5 || z.a === z.b);
-  return GEN_LQ('k62', { u, w, z });
-};
-/* ---------- 6.3 ---------- */
-SB.tjSudut = r => {
-  const x = r.i(42, 70), ans = `${90 - x}°`;
-  return GEN_LQ('tjSudut', { x, ans, work: ['∠OAP = 90° (tangen ⊥ jejari)', `∠APO = 180° − 90° − ${x}° = ${90 - x}°`] }, { fig: sbTanFig(x, { ang: [['O', 'A', 'P', `${x}°`, 'pa', false, 16, 32], ['P', 'A', 'O', '?', 'gr', false, 30, 46]], label: 'Tangen PA dan jejari OA' }) });
-};
-SB.tjPanjang = (r, k) => {
-  const [a, b, c] = r.p(SBTRI.slice(0, 7)), sw = r.f() < .5, rr = sw ? a : b, t = sw ? b : a, findOP = k == null ? r.f() < .35 : k % 3 === 2;
-  const phi = Math.acos(rr / c) * 180 / Math.PI;
-  if (findOP) return GEN_LQ('tjOP', { r: rr, t, h: c, ans: `${c} cm`, work: ['∠OAP = 90° (tangen ⊥ jejari)', `OP² = ${rr}² + ${t}² = ${c * c}`, `OP = √${c * c} = ${c} cm`] }, { fig: sbTanFig(phi, { label: 'Tangen PA dan jejari OA' }) });
-  return GEN_LQ('tjPanjang', { r: rr, t, h: c, ans: `${t} cm`, work: ['∠OAP = 90° (tangen ⊥ jejari)', `PA² = ${c}² − ${rr}² = ${c * c - rr * rr}`, `PA = √${t * t} = ${t} cm`] }, { fig: sbTanFig(phi, { label: 'Tangen PA dan jejari OA' }) });
-};
-SB.duaTangen = r => {
-  const a = r.i(5, 20), x = r.i(20, 60);
-  const d = GEN_LQ('duaTangen', { a, x, ans: '' }, {});
-  let ans, work, fig;
-  if (d.q.includes('PA =')) { ans = `${a} cm`; work = ['Dua tangen dari titik luar yang sama adalah sama panjang.', `PB = PA = ${a} cm`]; fig = sbTanFig(60, { two: true, op: false, label: 'Dua tangen PA dan PB' }); }
-  else if (d.q.includes('∠APO')) { ans = `${2 * x}°`; work = [`∠BPO = ∠APO = ${x}° (OP membahagi dua sama ∠APB)`, `∠APB = 2 × ${x}° = ${2 * x}°`]; fig = sbTanFig(90 - x, { two: true, ang: [['P', 'A', 'O', `${x}°`, 'am', false, 26, 40]], label: 'Dua tangen PA dan PB' }); }
-  else if (d.q.includes('∠OPB')) { ans = `${x}°`; work = ['OP membahagi dua sama ∠APB.', `∠OPB = ${2 * x}° ÷ 2 = ${x}°`]; fig = sbTanFig(90 - x, { two: true, ang: [['P', 'A', 'B', `${2 * x}°`, 'am', false, 18, 30]], label: 'Dua tangen PA dan PB' }); }
-  else { const y = r.i(45, 75); ans = `${2 * y}°`; work = [`∠BOP = ∠AOP = ${y}° (∆OAP dan ∆OBP kongruen)`, `∠AOB = 2 × ${y}° = ${2 * y}°`]; d.q = d.q.replace(`${x}°`, `${y}°`); fig = sbTanFig(y, { two: true, ang: [['O', 'A', 'P', `${y}°`, 'pa']], label: 'Dua tangen PA dan PB' }); }
-  return Object.assign(d, { ans, work, fig });
-};
-SB.temberengSS = r => {
-  const x = r.i(30, 80), ans = `${x}°`;
-  return GEN_LQ('temberengSS', { x, ans, work: ['∠TAB ialah sudut di antara tangen AT dan perentas AB.', `∠ACB = ∠TAB = ${x}° (sudut dalam tembereng selang-seli)`] }, { fig: sbF.ss(x, `${x}°`, '?') });
-};
-SB.sepunya = (r, k) => {
-  const [pos, n] = k == null ? r.p(SBSEP) : SBSEP[k % SBSEP.length];
-  return GEN_LQ('sepunya', { pos, ans: String(n), work: [`Dua bulatan yang ${pos} mempunyai ${n} tangen sepunya.`] }, { fig: sbSepFig(n) });
-};
-SB.tjKite = r => {
-  const x = r.i(30, 100), ans = `${180 - x}°`;
-  return GEN_LQ('tjKite', { x, ans, work: ['∠OAP = ∠OBP = 90° (tangen ⊥ jejari)', `∠AOB = 360° − 90° − 90° − ${x}° = ${180 - x}°`] }, { fig: sbTanFig(90 - x / 2, { two: true, op: false, ang: [['P', 'A', 'B', `${x}°`, 'am', false, 18, 30], ['O', 'A', 'B', '?', 'pk']], label: 'Sisi empat OAPB' }) });
-};
-SB.ssTiga = r => {
-  let x, y; do { x = r.i(35, 75); y = r.i(35, 75); } while (x + y > 140);
-  return GEN_LQ('ssTiga', { x, y, ans: `${180 - x - y}°`, work: [`∠ACB = ∠TAB = ${x}° (tembereng selang-seli)`, `∠BAC = 180° − ${x}° − ${y}° = ${180 - x - y}°`] }, { fig: sbF.ss3(x, y) });
-};
-SB.tjDua = r => {
-  const [a, b, c] = r.p(SBTRI), sw = r.f() < .5, rr = sw ? a : b, t = sw ? b : a, phi = Math.acos(rr / c) * 180 / Math.PI;
-  const d = GEN_LQ('tjDua', { r: rr, h: c, ans: '' }, { fig: sbTanFig(phi, { two: true, label: 'Dua tangen PA dan PB' }) });
-  const base = ['∠OAP = 90° (tangen ⊥ jejari)', `PA = √(${c}² − ${rr}²) = √${t * t} = ${t} cm`, `PB = PA = ${t} cm`];
-  if (d.q.includes('perimeter')) return Object.assign(d, { ans: `${2 * (rr + t)} cm`, work: base.concat([`Perimeter = ${rr} + ${t} + ${t} + ${rr} = ${2 * (rr + t)} cm`]) });
-  if (d.q.includes('luas')) return Object.assign(d, { ans: `${rr * t} cm²`, work: base.slice(0, 2).concat([`Luas OAPB = 2 × ½ × ${rr} × ${t} = ${rr * t} cm²`]) });
-  return Object.assign(d, { ans: `${2 * t} cm`, work: base.concat([`PA + PB = ${2 * t} cm`]) });
-};
-SB.k63 = r => GEN_LQ('k63', { t: r.p(SBTRI.slice(0, 7)), x: sbE(r, 30, 80) });
-/* ---------- 6.4 ---------- */
-SB.gTanDia = r => {
-  const x = r.i(25, 70);
-  return GEN_LQ('gTanDia', { x, ans: `${90 - x}°`, work: ['∠QAB = 90° (tangen ⊥ jejari/diameter)', `∠BAC = 90° − ${x}° = ${90 - x}°`, `Semak: ∠ABC = ${x}° (tembereng selang-seli) dan ∠ACB = 90°, maka ∠BAC = 180° − 90° − ${x}° = ${90 - x}°`] }, { fig: sbF.tanDia(x, `${x}°`, '?') });
-};
-SB.gTanJej = r => {
-  const x = r.i(20, 65);
-  return GEN_LQ('gTanJej', { x, ans: `${90 - x}°`, work: [`OA = OB (jejari), maka ∠OAB = ∠OBA = ${x}°`, '∠OAT = 90° (tangen ⊥ jejari)', `∠TAB = 90° − ${x}° = ${90 - x}°`] }, { fig: sbF.tanJej(x) });
-};
-SB.gTanIsos = r => {
-  const x = sbE(r, 30, 100);
-  return GEN_LQ('gTanIsos', { x, ans: `${(180 - x) / 2}°`, work: ['PA = PB (tangen dari titik luar), maka ∆PAB sama kaki.', `∠PAB = ∠PBA = (180° − ${x}°) ÷ 2 = ${(180 - x) / 2}°`] }, { fig: sbTanFig(90 - x / 2, { two: true, op: false, chord: true, O: false, ang: [['P', 'A', 'B', `${x}°`, 'am', false, 18, 30], ['A', 'P', 'B', '?', 'pk']], label: 'Dua tangen dan perentas AB' }) });
-};
-SB.gPusatKit = r => {
-  const L = r.p(SBL4), y = sbE(r, 80, 170);
-  return GEN_LQ('gPusatKit', { L, y, ans: `${y / 2}°`, work: [`∠${L[1]}${L[0]}${L[3]} = ½ × ${y}° = ${y / 2}° (sudut pusat = 2 × sudut pada lilitan)`, `∠${L[1]}${L[2]}${L[3]} = 180° − ${y / 2}° = ${180 - y / 2}° (sudut bertentangan)`, `∠${L[3]}${L[2]}E = 180° − ${180 - y / 2}° = ${y / 2}° (sudut pada garis lurus)`] }, { fig: sbF.pusatKit(L, y, [['O', L[1], L[3], `${y}°`, 'pa'], [L[2], L[3], 'E', '?', 'tr']], true) });
-};
-SB.gTanSS = r => {
-  const x = sbE(r, 30, 100), h = (180 - x) / 2;
-  return GEN_LQ('gTanSS', { x, ans: `${h}°`, work: ['PA = PB, maka ∆PAB sama kaki.', `∠PAB = (180° − ${x}°) ÷ 2 = ${h}°`, `∠ACB = ∠PAB = ${h}° (tembereng selang-seli)`] }, { fig: sbTanFig(90 - x / 2, { two: true, op: false, chord: true, O: false, C: 180, ang: [['P', 'A', 'B', `${x}°`, 'am', false, 18, 30], ['C', 'A', 'B', '?', 'tr']], label: 'Dua tangen dan sudut ACB' }) });
-};
-SB.gKitTan = r => {
-  let x, y; do { x = r.i(25, 60); y = r.i(20, 50); } while (x + y > 110);
-  return GEN_LQ('gKitTan', { x, y, ans: `${180 - x - y}°`, work: [`∠ADB = ∠TAB = ${x}° (tembereng selang-seli)`, `∠ADC = ${x}° + ${y}° = ${x + y}°`, `∠ABC = 180° − ${x + y}° = ${180 - x - y}° (sudut bertentangan sisi empat kitaran)`] }, { fig: sbF.kitTan(x, y) });
-};
-SB.gHarian = r => {
-  const [a, b, c] = r.p(SBTRI), k = r.p([1, 2, 3, 5]), u = r.p(['cm', 'm']), rr = a * k, t = b * k, h = c * k, phi = Math.acos(a / c) * 180 / Math.PI;
-  const d = GEN_LQ('gHarian', { r: rr, h, u, ans: '' }, {});
-  const base = ['∠OAP = 90° (tangen ⊥ jejari)', `PA = √(${h}² − ${rr}²) = √${t * t} = ${t} ${u}`];
-  if (d.q.includes('jumlah')) return Object.assign(d, { ans: `${2 * t} ${u}`, work: base.concat([`PB = PA, maka jumlah = 2 × ${t} = ${2 * t} ${u}`]), fig: sbTanFig(phi, { two: true, label: 'Roda dan dua tali tangen' }) });
-  return Object.assign(d, { ans: `${t} ${u}`, work: base, fig: sbTanFig(phi, { label: 'Tangen PA kepada bulatan' }) });
-};
-SB.k64 = r => GEN_LQ('k64', { x: sbE(r, 26, 64), t: (([a, b, c], k) => [a * k, b * k, c * k])(r.p(SBTRI.slice(0, 6)), r.p([1, 2, 3])) });
 
-/* =================== GEN: Latihan Kelas =================== */
-const GEN = {
-  '6.1': {
-    m: [() => SB.lilPusat(SBG), () => SB.pusatLil(SBG), () => SB.samaLengkok(SBG), () => SB.semibul(SBG), () => SB.bs(SBG, SBBS1)],
-    s: [() => SB.samaKaki(SBG), () => SB.refleks(SBG), () => SB.gab61(SBG)],
-    k: [() => SB.k61(SBG)]
-  },
-  '6.2': {
-    m: [() => SB.bertentangan(SBG), () => SB.bertentangan(SBG), () => SB.peluaran(SBG), () => SB.kenalKitaran(SBG), () => SB.bs(SBG, SBBS2)],
-    s: [() => SB.algebra62(SBG), () => SB.pusat62(SBG), () => SB.duaSudut(SBG)],
-    k: [() => SB.k62(SBG)]
-  },
-  '6.3': {
-    m: [() => SB.tjSudut(SBG), () => SB.tjPanjang(SBG), () => SB.duaTangen(SBG), () => SB.temberengSS(SBG), () => SB.bs(SBG, SBBS3)],
-    s: [() => SB.tjKite(SBG), () => SB.ssTiga(SBG), () => SB.tjDua(SBG)],
-    k: [() => SB.k63(SBG)]
-  },
-  '6.4': {
-    m: [() => SB.gTanDia(SBG), () => SB.gTanJej(SBG), () => SB.gTanIsos(SBG), () => SB.gPusatKit(SBG)],
-    s: [() => SB.gTanSS(SBG), () => SB.gKitTan(SBG), () => SB.gHarian(SBG)],
-    k: [() => SB.k64(SBG)]
+/* =================== 6.1 · mudah =================== */
+// empat titik: lengkok AB = 2n, lengkok CD = 2m; B → C → D → A lawan arah jam
+const sb4 = (r, n, m, c = .5) => { const s = 360 - 2 * n - 2 * m, bc = s * c, B = 270 + n; return { A: 270 - n, B, C: B + bc, D: B + bc + 2 * m }; };
+SB.lilitan = (r, i) => {
+  const n = r.i(24, 58), m = r.i(20, 40), [A, B, C, D] = r.p(SBH), d = sb4(r, n, m, r.p([.4, .5, .6])), k = sbK(r, i, 3), p = sbC({ [A]: d.A, [B]: d.B, [C]: d.C, [D]: d.D }), seg = [A + C, B + C, A + D, B + D], R = sbPut(r);
+  if (k === 0) return sbQ(`${SBG}. Hitung nilai *x*.`, `*x* = ${n}°`, [`${sbS(A, C, B)} dan ${sbS(A, D, B)} dicangkum oleh lengkok *${A}${B}* yang sama.`, `*x* = ${sbS(A, C, B)} = ${n}°`], { p, seg, r: R, ang: [[A + C + B, `${n}°`], [A + D + B, 'x']], v: { x: n } });
+  if (k === 1) return sbQ(`${SBG}. Hitung nilai *x* dan nilai *y*.`, `*x* = ${n}°, *y* = ${m}°`, [`*x* = ${sbS(A, C, B)} = ${n}° (dicangkum oleh lengkok *${A}${B}* yang sama)`, `*y* = ${sbS(C, A, D)} = ${m}° (dicangkum oleh lengkok *${C}${D}* yang sama)`], { p, seg, r: R, ang: [[A + C + B, `${n}°`], [A + D + B, 'x'], [C + A + D, `${m}°`], [C + B + D, 'y']], v: { x: n, y: m } });
+  return sbQ(`Dalam gambar rajah, ${sbS(C, A, D)} = ${m}°. Cari nilai ${sbS(C, B, D)}. ${SBSBB}`, `${sbS(C, B, D)} = ${m}°, kerana ${sbS(C, A, D)} dan ${sbS(C, B, D)} dicangkum oleh lengkok *${C}${D}* yang sama.`, [SBLIL, `${sbS(C, B, D)} = ${sbS(C, A, D)} = ${m}°`], { p, seg, r: R, ang: [[C + A + D, `${m}°`]], j: [[C + B + D, m]] });
+};
+SB.nama61 = (r, i) => {
+  const n = r.i(30, 50), m = r.i(24, 40), [A, B, C, D] = r.p(SBH), d = sb4(r, n, m), k = sbK(r, i, 2), o = { p: sbC({ [A]: d.A, [B]: d.B, [C]: d.C, [D]: d.D }), seg: [A + C, B + C, A + D, B + D], r: sbPut(r) };
+  const [U, V, M, N] = r.p([[A, B, C, D], [C, D, A, B]]);
+  if (k) return sbQ(sbJ('Gambar rajah menunjukkan empat titik pada lilitan sebuah bulatan.', `Namakan lengkok minor yang mencangkum ${sbS(U, M, V)}.`, `Namakan satu lagi sudut pada lilitan yang sama besar dengan ${sbS(U, M, V)}.`), sbAb(`Lengkok *${U}${V}*`, sbS(U, N, V)), [`Perentas *${M}${U}* dan perentas *${M}${V}* bertemu di titik *${M}*, maka ${sbS(U, M, V)} dicangkum oleh lengkok *${U}${V}*.`, `${sbS(U, N, V)} juga dicangkum oleh lengkok *${U}${V}*.`], o);
+  return sbQ(`Gambar rajah menunjukkan empat titik pada lilitan sebuah bulatan. Namakan dua sudut pada lilitan yang dicangkum oleh lengkok minor *${U}${V}*.`, `${sbS(U, M, V)} dan ${sbS(U, N, V)}`, [`Bucu kedua-dua sudut itu terletak pada lilitan, iaitu di titik *${M}* dan di titik *${N}*.`, `Kedua-dua sudut itu dicangkum oleh lengkok *${U}${V}*.`], o);
+};
+SB.pusat = (r, i) => {
+  const n = r.i(26, 64), f = r.p([.5, .42, .6, .2, .82]), [A, B, C] = r.p(SBH), T = 360 - 2 * n, o = { p: sbC({ [A]: 270 - n, [B]: 270 + n, [C]: 270 + n + T * f }, SBO), seg: [A + C, B + C, ['O' + A, 'pa'], ['O' + B, 'pa']], r: sbPut(r) }, k = sbK(r, i, 2);
+  if (k) return sbQ(`${SBGO}. Hitung nilai *x*.`, `*x* = ${2 * n}°`, [`*x* = 2 × ${sbS(A, C, B)}`, `*x* = 2 × ${n}°`, `*x* = ${2 * n}°`], Object.assign(o, { ang: [[A + C + B, `${n}°`], [A + 'O' + B, 'x']], v: { x: 2 * n } }));
+  return sbQ(`${SBGO}. Hitung nilai *x*.`, `*x* = ${n}°`, [`*x* = ${fr(1, 2)} × ${sbS(A, 'O', B)}`, `*x* = ${fr(1, 2)} × ${2 * n}°`, `*x* = ${n}°`], Object.assign(o, { ang: [[A + 'O' + B, `${2 * n}°`], [A + C + B, 'x']], v: { x: n } }));
+};
+SB.diameter = (r, i) => {
+  const n = r.p([24, 28, 32, 35, 38, 40, 48, 52, 55, 57, 62, 66]), [A, B, C] = r.p(SBH), k = sbK(r, i, 2), o = { p: sbC({ [A]: 180, [B]: 0, [C]: 2 * n }, SBO), seg: [[A + B, 'pa'], A + C, B + C], r: sbPut(r) };
+  if (k) return sbQ(`${SBGO}. *${A}O${B}* ialah garis lurus. Nyatakan nilai ${sbS(A, C, B)}. ${SBSBB}`, `${sbS(A, C, B)} = 90°, kerana sudut itu dicangkum oleh diameter *${A}${B}*.`, [`*${A}O${B}* melalui pusat bulatan, maka *${A}${B}* ialah diameter.`, SBDIA], Object.assign(o, { j: [[A + C + B, 90]] }));
+  return sbQ(`${SBGO}. *${A}O${B}* ialah diameter. Hitung nilai *x*.`, `*x* = ${90 - n}°`, [`${sbS(A, C, B)} = 90° (dicangkum oleh diameter)`, `*x* + 90° + ${n}° = 180°`, `*x* = 180° − 90° − ${n}°`, `*x* = ${90 - n}°`], Object.assign(o, { ang: [[C + A + B, `${n}°`], [C + B + A, 'x']], v: { x: 90 - n } }));
+};
+// dua lengkok di atas: CD (kanan, sudut n1) dan AB (kiri, sudut n2); bucu U mencangkum CD, bucu V mencangkum AB
+const sb2L = (n1, n2, sil) => { const D = 84 - 2 * n1, A = 96 + 2 * n2, s = 360 + D - A, u = A + s * (sil ? .3 : .68), v = A + s * (sil ? .7 : .32); return { C: 84, D, A, B: 96, U: u, V: v }; };
+SB.sama = (r, i) => {
+  const n = r.i(22, 40), H = r.p(SBH), [A, B, C, D, U, V] = H, d = sb2L(n, n, r.f() < .5), k = sbK(r, i, 2), o = { p: sbC({ [A]: d.A, [B]: d.B, [C]: d.C, [D]: d.D, [U]: d.U, [V]: d.V }), seg: [C + U, D + U, A + V, B + V], atik: [[d.D, d.C, 2], [d.B, d.A, 2]], r: sbPut(r) };
+  if (k) return sbQ(`Dalam gambar rajah, panjang lengkok *${A}${B}* sama dengan panjang lengkok *${C}${D}*. Diberi ${sbS(A, V, B)} = ${n}°, cari nilai ${sbS(C, U, D)}. ${SBSBB}`, `${sbS(C, U, D)} = ${n}°, kerana kedua-dua sudut dicangkum oleh lengkok yang sama panjang.`, ['Sudut pada lilitan yang dicangkum oleh lengkok yang sama panjang adalah sama besar.', `${sbS(C, U, D)} = ${sbS(A, V, B)} = ${n}°`], Object.assign(o, { ang: [[A + V + B, `${n}°`]], j: [[C + U + D, n]] }));
+  return sbQ(`Gambar rajah menunjukkan sebuah bulatan dengan panjang lengkok *${A}${B}* = panjang lengkok *${C}${D}*. Tentukan nilai *x*.`, `*x* = ${n}°`, ['Sudut pada lilitan yang dicangkum oleh lengkok yang sama panjang adalah sama besar.', `*x* = ${sbS(A, V, B)} = ${n}°`], Object.assign(o, { ang: [[A + V + B, `${n}°`], [C + U + D, 'x']], v: { x: n } }));
+};
+const SBKD = [[25, 3, 2], [30, 2, 4], [20, 3, 3], [35, 2, 5], [24, 2.5, 4], [18, 4, 2], [32, 1.5, 6], [22, 3, 5], [28, 2, 3], [40, 1.5, 4], [26, 2.5, 2], [36, 2, 6]];
+SB.kadaran = (r, i) => {
+  const [n, k, L] = r.p(SBKD), m = n * k, M = L * k, d = sb2L(n, m, r.f() < .5), q = sbK(r, i, 2), o = { p: sbC({ a: d.A, b: d.B, c: d.C, d: d.D, u: d.U, v: d.V }), seg: ['cu', 'du', 'av', 'bv'], r: sbPut(r) }, ws = 'Saiz sudut pada lilitan adalah berkadaran dengan panjang lengkok yang mencangkumnya.';
+  if (q) return sbQ(`Berdasarkan gambar rajah, hitung nilai *x*.`, `*x* = ${m}°`, [ws, `${fr('*x*', `${n}°`)} = ${fr(M, L)}`, `*x* = ${sbN(k)} × ${n}°`, `*x* = ${m}°`], Object.assign(o, { ark: [[d.D, d.C, `${L} cm`], [d.B, d.A, `${M} cm`]], ang: [['cud', `${n}°`], ['avb', 'x']], v: { x: m } }));
+  return sbQ('Berdasarkan gambar rajah, hitung panjang lengkok yang berlabel *x* cm.', `*x* = ${M}`, [ws, `${fr('*x*', L)} = ${fr(`${m}°`, `${n}°`)}`, `*x* = ${sbN(k)} × ${L}`, `*x* = ${M}`], Object.assign(o, { ark: [[d.D, d.C, `${L} cm`], [d.B, d.A, 'x cm']], ang: [['cud', `${n}°`], ['avb', `${m}°`]] }));
+};
+SB.kadaranPusat = (r, i) => {
+  const [n, k, L] = r.p([[50, 2, 5], [40, 3, 4], [60, 2, 7], [45, 2, 6], [70, 1, 9], [65, 1, 8], [36, 2.5, 4], [80, 1.5, 6], [55, 2, 3], [30, 4, 2]]), m = n * k, M = L * k, q = sbK(r, i, 2), g = (360 - n - m) / 2, o = { p: sbC({ a: 0, b: n, c: n + g, d: n + g + m }, SBO), seg: [['Oa', 'pa'], ['Ob', 'pa'], ['Oc', 'pa'], ['Od', 'pa']], r: sbPut(r) }, ws = k === 1 ? 'Sudut pada pusat bulatan adalah sama jika panjang lengkok sama.' : 'Saiz sudut pada pusat bulatan adalah berkadaran dengan panjang lengkok.';
+  if (q) return sbQ(`${SBGO}. Hitung nilai *x*.`, `*x* = ${m}°`, [ws, ...(k === 1 ? [`*x* = ${m}°`] : [`${fr('*x*', `${n}°`)} = ${fr(M, L)}`, `*x* = ${sbN(k)} × ${n}° = ${m}°`])], Object.assign(o, { ark: [[0, n, `${L} cm`], [n + g, n + g + m, `${M} cm`]], ang: [['aOb', `${n}°`], ['cOd', 'x']], v: { x: m } }));
+  return sbQ(`${SBGO}. Hitung panjang lengkok yang berlabel *x* cm.`, `*x* = ${M}`, [ws, ...(k === 1 ? [`*x* = ${M}`] : [`${fr('*x*', L)} = ${fr(`${m}°`, `${n}°`)}`, `*x* = ${sbN(k)} × ${L} = ${M}`])], Object.assign(o, { ark: [[0, n, `${L} cm`], [n + g, n + g + m, 'x cm']], ang: [['aOb', `${n}°`], ['cOd', `${m}°`]] }));
+};
+const SBISI1 = [
+  ['Sudut pada lilitan yang dicangkum oleh lengkok yang sama adalah ___ besar.', 'sama', 'Kedudukan bucu sudut pada lilitan tidak mengubah saiz sudut itu.'],
+  ['Saiz sudut pada pusat bulatan ialah ___ kali saiz sudut pada lilitan yang dicangkum oleh lengkok yang sama.', 'dua', 'Sudut pada pusat = 2 × sudut pada lilitan'],
+  ['Sudut pada lilitan yang dicangkum oleh diameter ialah ___.', '90°', 'Sudut pada pusat bagi diameter ialah 180°, maka sudut pada lilitan = 180° ÷ 2 = 90°.'],
+  ['Saiz sudut pada lilitan adalah ___ dengan panjang lengkok yang mencangkumnya.', 'berkadaran', 'Jika panjang lengkok digandakan dua, sudut yang dicangkumnya juga menjadi dua kali ganda.'],
+  ['Dua perentas yang bertemu pada lilitan bulatan membentuk satu sudut pada ___.', 'lilitan', 'Bucu sudut itu ialah titik pertemuan dua perentas pada lilitan.']
+];
+SB.isi61 = (r, i) => { const [q, a, w] = sbK(r, i, 5) >= 0 && i != null ? SBISI1[i % 5] : r.p(SBISI1); return sbQ(`Isi tempat kosong.<br>${q}`, vcap(a), [w]); };
+
+/* =================== 6.1 · sederhana =================== */
+SB.silang = (r, i) => {
+  const [A, B, C, D] = r.p(SBH), k = sbK(r, i, 2), E = 'o';
+  if (k) { // AE = BE, ∠AEB diberi
+    const w = 2 * r.i(28, 62), x = w / 2, s = 360 - 4 * x, a = s * r.p([.42, .5, .58]), p = sbC({ [A]: 0, [B]: a, [C]: a + 2 * x, [D]: a + 2 * x + (s - a) }); p.e = sbX(p[A], p[C], p[B], p[D]);
+    return sbQ(`Dalam gambar rajah, perentas *${A}${C}* dan perentas *${B}${D}* bersilang. Dua garis yang bertanda adalah sama panjang. Hitung nilai *x*.`, `*x* = ${x}°`, [`Segi tiga yang mempunyai dua sisi bertanda ialah segi tiga sama kaki.`, `${sbS(A, B, D)} = ${sbS(B, A, C)} = ${w}° ÷ 2 = ${x}° (sudut peluaran segi tiga = hasil tambah dua sudut pedalaman bertentangan)`, `*x* = ${sbS(A, B, D)} = ${x}° (dicangkum oleh lengkok *${A}${D}* yang sama)`], { p, seg: [A + B, A + C, B + D, C + D], tik: [[A + 'e', 2], [B + 'e', 2]], ang: [[B + 'e' + C, `${w}°`], [A + C + D, 'x']], v: { x }, r: sbPut(r) });
   }
+  const u = r.i(26, 52), x = r.p([24, 28, 32, 36, 44, 48].filter(v => Math.abs(v - u) > 3)), w = u + x, s = 360 - 2 * w, a = s * r.p([.4, .5, .6]), p = sbC({ [A]: 0, [B]: a, [C]: a + 2 * u, [D]: a + 2 * u + (s - a) }); p.e = sbX(p[A], p[C], p[B], p[D]);
+  return sbQ(`Dalam gambar rajah, perentas *${A}${C}* dan perentas *${B}${D}* bersilang. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS(A, B, D)} + ${u}° = ${w}° (sudut peluaran segi tiga)`, `${sbS(A, B, D)} = ${w}° − ${u}° = ${x}°`, `*x* = ${sbS(A, B, D)} = ${x}° (dicangkum oleh lengkok *${A}${D}* yang sama)`], { p, seg: [A + B, A + C, B + D, C + D], ang: [[B + A + C, `${u}°`], [B + 'e' + C, `${w}°`], [A + C + D, 'x']], v: { x }, r: sbPut(r) });
+};
+SB.kipas = r => {
+  const [a, b] = r.p([[44, 32], [36, 40], [48, 28], [40, 38], [52, 30], [32, 36], [56, 26], [50, 34]]), [Q, R, S, T, W] = r.p(SBH), g = 180 - a, st = g - 2 * b, u = Math.max(26, Math.round(st * .55)), p = sbC({ [Q]: 90 + a, [R]: 90 - a, [S]: 90 - a - u, [T]: 90 - a - st, [W]: 90 - a - g }), c = (180 - a) / 2;
+  return sbQ(sbJ(`Dalam gambar rajah, perentas *${Q}${W}* = perentas *${R}${W}*. Diberi ${sbS(Q, W, R)} = ${a}° dan ${sbS(W, R, T)} = ${b}°. Tentukan nilai`, sbS(Q, S, R), sbS(W, Q, T), sbS(W, R, Q), sbS(Q, R, T)), sbAb(...[[[Q, S, R], a], [[W, Q, T], b], [[W, R, Q], c], [[Q, R, T], c + b]].map(([n, v]) => `${sbS(...n)} = ${v}°`)), [`${sbS(Q, S, R)} = ${sbS(Q, W, R)} = ${a}° (lengkok *${Q}${R}* yang sama)`, `${sbS(W, Q, T)} = ${sbS(W, R, T)} = ${b}° (lengkok *${W}${T}* yang sama)`, `${sbS(W, R, Q)} = (180° − ${a}°) ÷ 2 = ${c}° (segi tiga sama kaki)`, `${sbS(Q, R, T)} = ${c}° + ${b}° = ${c + b}°`], { p, seg: [Q + W, R + W, Q + R, Q + T, Q + S, R + T, R + S], tik: [[Q + W, 2], [R + W, 2]], tp: .62, ang: [[Q + W + R, `${a}°`], [W + R + T, `${b}°`]], r: [r.p([0, 90, 180, 270]), r.p([1, -1])] });
+};
+SB.refleks = (r, i) => {
+  const t = 2 * r.i(48, 80), y = 180 - t / 2, [A, B, C, D] = r.p(SBH), k = sbK(r, i, 3), o = { p: sbC({ [A]: 270 - t / 2, [B]: 270 + t / 2, [C]: 270 + r.p([-14, 0, 12]) }, SBO), seg: [['O' + A, 'pa'], ['O' + B, 'pa'], A + C, B + C], r: sbPut(r) };
+  if (k === 1) return sbQ(`${SBGO}. Hitung nilai *x*.`, `*x* = ${t}°`, [`Sudut refleks *${A}O${B}* = 2 × ${y}° = ${2 * y}°`, `*x* = 360° − ${2 * y}°`, `*x* = ${t}°`], Object.assign(o, { ang: [[A + C + B, `${y}°`], [A + 'O' + B, 'x']], v: { x: t } }));
+  if (k === 2) { const p = sbC({ [A]: 270 - t / 2, [B]: 270 + t / 2, [C]: 262, [D]: 84 }, SBO); return sbQ(`${SBGO}. Hitung nilai *x*, nilai *y* dan nilai *z*.`, `*x* = ${t}°, *y* = ${t / 2}°, *z* = ${y}°`, [`*x* = 360° − ${360 - t}° = ${t}°`, `*y* = ${fr(1, 2)} × ${t}° = ${t / 2}°`, `*z* = ${fr(1, 2)} × ${360 - t}° = ${y}°`], { p, seg: [...o.seg, A + D, B + D], ang: [[A + 'O' + B, `${360 - t}°`, 'am', 'R'], [A + 'O' + B, 'x'], [A + D + B, 'y'], [A + C + B, 'z']], v: { x: t, y: t / 2, z: y }, r: o.r }); }
+  return sbQ(`${SBGO}. Hitung nilai *x*.`, `*x* = ${y}°`, [`Sudut refleks *${A}O${B}* = 360° − ${t}° = ${360 - t}°`, `*x* = ${fr(1, 2)} × ${360 - t}°`, `*x* = ${y}°`], Object.assign(o, { ang: [[A + 'O' + B, `${t}°`], [A + C + B, 'x']], v: { x: y } }));
+};
+SB.samaKaki = (r, i) => {
+  const n = r.p([20, 23, 26, 28, 31, 34, 36, 38, 40, 42, 48, 50, 52]), [A, B, C] = r.p(SBH), t = 180 - 2 * n, k = sbK(r, i, 2), o = { p: sbC({ [A]: 270 - t / 2, [B]: 270 + t / 2, [C]: 90 + r.p([-22, 0, 18]) }, SBO), seg: [['O' + A, 'pa'], ['O' + B, 'pa'], A + B, A + C, B + C], r: sbPut(r) };
+  if (k) return sbQ(`${SBGO}. Hitung nilai *x*.`, `*x* = ${n}°`, [`${sbS(A, 'O', B)} = 2 × ${90 - n}° = ${t}°`, `*O${A}* = *O${B}* (jejari), maka segi tiga *O${A}${B}* ialah segi tiga sama kaki.`, `*x* = (180° − ${t}°) ÷ 2 = ${n}°`], Object.assign(o, { ang: [[A + C + B, `${90 - n}°`], ['O' + A + B, 'x']], v: { x: n } }));
+  return sbQ(`${SBGO}. Hitung nilai *x* dan nilai *y*.`, `*x* = ${t}°, *y* = ${90 - n}°`, [`*O${A}* = *O${B}* (jejari), maka ${sbS('O', B, A)} = ${sbS('O', A, B)} = ${n}°.`, `*x* = 180° − ${n}° − ${n}° = ${t}°`, `*y* = ${fr(1, 2)} × ${t}° = ${90 - n}°`], Object.assign(o, { ang: [['O' + A + B, `${n}°`], [A + 'O' + B, 'x'], [A + C + B, 'y']], v: { x: t, y: 90 - n } }));
+};
+SB.nisbahLengkok = (r, i) => {
+  const [P, Q, R, S, T] = r.p(SBH), k = sbK(r, i, 2);
+  if (k) { const [n, m, w] = r.p([[52, 2, 'dua'], [48, 3, 'tiga'], [56, 2, 'dua'], [45, 3, 'tiga'], [54, 2, 'dua'], [42, 2, 'dua']]), t = 180 - 2 * n, x = t / m, a = 2 * t, g = (a - 2 * x) * .5, p = sbC({ [T]: 270, [P]: 90 + t, [S]: 90 - t, [R]: 90 - t + g * .8, [Q]: 90 - t + g * .8 + 2 * x });
+    return sbQ(`Dalam gambar rajah, *${T}${P}* = *${T}${S}*. Panjang lengkok minor *${P}${S}* ialah ${w} kali panjang lengkok *${Q}${R}*. Tentukan nilai *x*.`, `*x* = ${x}°`, [`${sbS(P, T, S)} = 180° − 2(${n}°) = ${t}° (segi tiga sama kaki)`, `Panjang lengkok *${Q}${R}* = ${fr(1, m)} × panjang lengkok *${P}${S}*`, `*x* = ${fr(`${t}°`, m)} = ${x}°`], { p, seg: [T + P, T + S, P + S, T + Q, T + R], tik: [[T + P, 2], [T + S, 2]], ang: [[P + S + T, `${n}°`], [Q + T + R, 'x']], v: { x }, r: [r.p([0, 90, 180, 270]), r.p([1, -1])] }); }
+  const [a, m, b, w] = r.p([[34, 2, 42, '2'], [28, 2, 50, '2'], [25, 3, 40, '3'], [22, 3, 46, '3'], [30, 2, 38, '2'], [32, 2, 44, '2']]), c = m * a, d = 180 - a - c - b, p = sbC({ [P]: 180, [Q]: 180 - 2 * b, [R]: 180 - 2 * b - 2 * a, [S]: 180 - 2 * b - 2 * a - 2 * c });
+  return sbQ(sbJ(`${SBG}. Panjang lengkok *${R}${S}* = ${w} × panjang lengkok *${Q}${R}*. Diberi ${sbS(Q, P, R)} = ${a}° dan ${sbS(P, S, Q)} = ${b}°. Tentukan nilai`, sbS(S, P, R), sbS(S, R, P)), sbAb(`${sbS(S, P, R)} = ${c}°`, `${sbS(S, R, P)} = ${d}°`), [`${sbS(S, P, R)} = ${w} × ${a}° = ${c}° (sudut berkadaran dengan panjang lengkok)`, `${sbS(Q, S, R)} = ${sbS(Q, P, R)} = ${a}° (lengkok *${Q}${R}* yang sama)`, `${sbS(P, S, R)} = ${b}° + ${a}° = ${a + b}°`, `${sbS(S, R, P)} = 180° − ${c}° − ${a + b}° = ${d}°`], { p, seg: [P + Q, P + R, P + S, Q + S, R + S], ang: [[Q + P + R, `${a}°`], [P + S + Q, `${b}°`]], j: [[S + P + R, c], [S + R + P, d]], r: sbPut(r) });
+};
+SB.luarDalam = (r, i) => {
+  const k = sbK(r, i, 3), n = r.i(30, 46), [A, B, C, D] = r.p(SBH), c = 90 + r.i(18, 34), dd = 90 - r.i(24, 40), j = [1.42, .55, 1][k], q = sbP(dd), p = sbC({ [A]: 270 - n, [B]: 270 + n, [C]: c }, { [D]: [q[0] * j, q[1] * j] });
+  const ans = [`Tidak. Titik *${D}* berada di luar bulatan, maka ${sbS(A, D, B)} bukan sudut pada lilitan.`, `Tidak. Titik *${D}* berada di dalam bulatan, maka ${sbS(A, D, B)} bukan sudut pada lilitan.`, `Ya. Kedua-dua sudut terletak pada lilitan dan dicangkum oleh lengkok *${A}${B}* yang sama.`][k];
+  return sbQ(`Gambar rajah menunjukkan titik *${A}*, *${B}* dan *${C}* pada lilitan sebuah bulatan. Adakah ${sbS(A, D, B)} = ${sbS(A, C, B)}? ${SBSBB}`, ans, ['Periksa kedudukan bucu setiap sudut.', `*${C}* terletak pada lilitan. *${D}* ${['berada di luar bulatan', 'berada di dalam bulatan', 'juga terletak pada lilitan'][k]}.`, 'Sifat sudut yang sama besar hanya benar apabila kedua-dua bucu terletak pada lilitan.'], { p, seg: [A + C, B + C, [A + D, 'pu'], [B + D, 'pu']], r: sbPut(r) });
+};
+SB.semi = r => { const n = r.i(16, 40), x = 90 - n, y = 180 - 2 * n, [A, B, C] = r.p(SBH), bawah = r.p([1, 0]); return sbQ(`Gambar rajah menunjukkan sebuah semi bulatan berpusat *O*. Hitung nilai *x* + *y*.`, `*x* + *y* = ${x + y}°`, [`${sbS(A, C, B)} = 90° (dicangkum oleh diameter)`, `*x* = 180° − 90° − ${n}° = ${x}°`, `*O${B}* = *O${C}* (jejari), maka *y* = 180° − 2(${n}°) = ${y}°`, `*x* + *y* = ${x}° + ${y}° = ${x + y}°`], { circ: [[0, 0, 1, 180, 360]], p: sbC({ [A]: 180, [B]: 0, [C]: -(180 - 2 * n) }, SBO), seg: [[A + B, 'pa'], A + C, B + C, ['O' + C, 'pa']], ang: [[C + B + A, `${n}°`], [C + A + B, 'x'], [B + 'O' + C, 'y']], v: { x, y }, r: bawah ? [0, 1] : [180, 1] }); };
+SB.gabDiam = (r, i) => {
+  const [A, B, C, D] = r.p(SBH), k = sbK(r, i, 2);
+  if (k) { const t = 2 * r.i(48, 68), x = 90 - t / 2; return sbQ(`${SBGO}. *${A}O${C}* dan *${B}O${D}* ialah diameter. Hitung nilai *x*.`, `*x* = ${x}°`, [`*O${B}* = *O${C}* (jejari), maka segi tiga *O${B}${C}* ialah segi tiga sama kaki.`, `${sbS('O', C, B)} = (180° − ${t}°) ÷ 2 = ${x}°`, `*x* = ${sbS(A, C, B)} = ${x}° (dicangkum oleh lengkok *${A}${B}* yang sama)`], { p: sbC({ [B]: 270 - t / 2, [C]: 270 + t / 2, [A]: 90 + t / 2, [D]: 90 - t / 2 }, SBO), seg: [[A + C, 'pa'], [B + D, 'pa'], B + C, A + D], ang: [[B + 'O' + C, `${t}°`], [A + D + B, 'x']], v: { x }, r: sbPut(r) }); }
+  const n = r.p([28, 31, 34, 37, 40, 42, 49, 52, 56, 59]), x = 90 - n; return sbQ(`${SBGO}. *${A}O${B}* ialah diameter. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS(A, C, B)} = 90° (dicangkum oleh diameter)`, `${sbS(A, B, C)} = 180° − 90° − ${n}° = ${x}°`, `*x* = ${sbS(A, B, C)} = ${x}° (dicangkum oleh lengkok *${A}${C}* yang sama)`], { p: sbC({ [A]: 180, [B]: 0, [C]: 2 * n, [D]: 270 + r.i(-10, 40) }, SBO), seg: [[A + B, 'pa'], A + C, B + C, A + D, C + D], ang: [[C + A + B, `${n}°`], [A + D + C, 'x']], v: { x }, r: sbPut(r) });
+};
+SB.silap61 = (r, i) => {
+  const N = r.p(SBNAMA), [A, B, C] = r.p(SBH), k = sbK(r, i, 3);
+  if (k === 0) { const n = r.i(28, 60); return sbQ(`${SBGO}. ${N} menulis ${sbS(A, 'O', B)} = ${sbS(A, C, B)} = ${n}° kerana kedua-dua sudut dicangkum oleh lengkok *${A}${B}* yang sama.<br>Adakah jawapan ${N} betul? ${SBSBB}`, `Tidak betul. ${sbS(A, 'O', B)} ialah sudut pada pusat, maka ${sbS(A, 'O', B)} = ${2 * n}°.`, [SBPUS, `${sbS(A, 'O', B)} = 2 × ${n}° = ${2 * n}°`], { p: sbC({ [A]: 270 - n, [B]: 270 + n, [C]: 90 + r.i(-15, 15) }, SBO), seg: [A + C, B + C, ['O' + A, 'pa'], ['O' + B, 'pa']], ang: [[A + C + B, `${n}°`]], j: [[A + 'O' + B, 2 * n]], r: sbPut(r) }); }
+  if (k === 1) { const t = 2 * r.i(50, 76), y = 180 - t / 2; return sbQ(`${SBGO}. ${N} menulis ${sbS(A, C, B)} = ${fr(1, 2)} × ${t}° = ${t / 2}°.<br>Kenal pasti kesilapan ${N}. Seterusnya, cari nilai ${sbS(A, C, B)} yang betul.`, `${N} tidak menggunakan sudut refleks *${A}O${B}*. ${sbS(A, C, B)} = ${y}°`, [`Titik *${C}* terletak pada lengkok minor *${A}${B}*, maka ${sbS(A, C, B)} dicangkum oleh lengkok major *${A}${B}*.`, `Sudut refleks *${A}O${B}* = 360° − ${t}° = ${360 - t}°`, `${sbS(A, C, B)} = ${fr(1, 2)} × ${360 - t}° = ${y}°`], { p: sbC({ [A]: 270 - t / 2, [B]: 270 + t / 2, [C]: 276 }, SBO), seg: [['O' + A, 'pa'], ['O' + B, 'pa'], A + C, B + C], ang: [[A + 'O' + B, `${t}°`]], j: [[A + C + B, y]], r: sbPut(r) }); }
+  const n = r.p([25, 31, 34, 38, 41, 52, 57, 63]); return sbQ(`${SBGO}. *${A}O${B}* ialah garis lurus. ${N} menulis ${sbS(A, B, C)} = 180° − ${n}° = ${180 - n}°.<br>Kenal pasti kesilapan ${N}. Seterusnya, cari nilai ${sbS(A, B, C)} yang betul.`, `${N} tidak menolak ${sbS(A, C, B)} = 90°. ${sbS(A, B, C)} = ${90 - n}°`, [`${sbS(A, C, B)} = 90° (dicangkum oleh diameter)`, `${sbS(A, B, C)} = 180° − 90° − ${n}° = ${90 - n}°`], { p: sbC({ [A]: 180, [B]: 0, [C]: 2 * n }, SBO), seg: [[A + B, 'pa'], A + C, B + C], ang: [[C + A + B, `${n}°`]], j: [[A + B + C, 90 - n]], r: sbPut(r) });
+};
+const SBBS1 = [
+  ['Semua sudut pada lilitan yang dicangkum oleh diameter ialah sudut tegak.', 'Betul. Sudut pada pusat bagi diameter ialah 180°, maka sudut pada lilitan ialah 90°.'],
+  ['Jika sudut pada pusat bulatan ialah 110°, maka sudut pada lilitan yang dicangkum oleh lengkok yang sama ialah 220°.', 'Salah. Sudut pada lilitan ialah separuh daripada sudut pada pusat, iaitu 55°.'],
+  ['Jika panjang satu lengkok digandakan tiga, maka sudut pada pusat yang dicangkumnya juga menjadi tiga kali ganda.', 'Betul. Sudut pada pusat adalah berkadaran dengan panjang lengkok.'],
+  ['Apabila satu titik digerakkan sepanjang lengkok major <i>AB</i>, sudut yang dicangkum oleh lengkok minor <i>AB</i> di titik itu akan berubah.', 'Salah. Sudut pada lilitan yang dicangkum oleh lengkok yang sama adalah sama besar di semua kedudukan pada lengkok major itu.'],
+  ['Sudut pada lilitan yang dicangkum oleh lengkok major sebuah bulatan ialah sudut cakah.', 'Betul. Sudut pada pusat bagi lengkok major melebihi 180°, maka sudut pada lilitan melebihi 90°.'],
+  ['Dua sudut pada lilitan yang sama besar mesti dicangkum oleh lengkok yang sama.', 'Salah. Dua lengkok yang berlainan tetapi sama panjang juga mencangkum sudut yang sama besar.']
+];
+SB.bs61 = (r, i) => { const [s, a] = i == null ? r.p(SBBS1) : SBBS1[(i * 2 + 1) % 6 + (i > 2 ? -1 : 0)]; return sbQ(SBBSQ + s, a, ['Bandingkan pernyataan itu dengan sifat sudut pada lilitan dan sudut pada pusat bulatan.']); };
+
+/* =================== 6.1 · sukar =================== */
+const SBK1 = [
+  r => { const t = 2 * r.i(22, 38), a = t / 2; return sbQ(sbJ(`Kelab Robotik mereka bentuk sebuah logo berbentuk bulatan berpusat *O*. Lengkok *PQ* sama panjang dengan lengkok *QR*. *SOQ* ialah garis lurus. Tentukan nilai`, sbS('Q', 'S', 'R'), sbS('P', 'Q', 'S')), sbAb(`${sbS('Q', 'S', 'R')} = ${a}°`, `${sbS('P', 'Q', 'S')} = ${90 - a}°`), [`${sbS('Q', 'S', 'R')} = ${fr(1, 2)} × ${sbS('Q', 'O', 'R')} = ${fr(1, 2)} × ${t}° = ${a}°`, `${sbS('P', 'S', 'Q')} = ${sbS('Q', 'S', 'R')} = ${a}° (lengkok yang sama panjang)`, `${sbS('S', 'P', 'Q')} = 90° (dicangkum oleh diameter)`, `${sbS('P', 'Q', 'S')} = 180° − 90° − ${a}° = ${90 - a}°`], { p: sbC({ Q: 20, R: 20 - t, P: 20 + t, S: 200 }, SBO), seg: [['SQ', 'pa'], 'PQ', 'PS', 'SR', ['OR', 'pa']], atik: [[20, 20 + t, 2], [20 - t, 20, 2]], ang: [['QOR', `${t}°`]], j: [['QSR', a], ['PQS', 90 - a]] }); },
+  r => { const [t, n, d] = r.p([[70, 38, 14], [64, 42, 18], [76, 35, 20], [60, 40, 24], [72, 36, 15]]), S = sbP(180 + t), P = [1, 0], u = sbAdd(S, P, -1), l = Math.hypot(...u), k = .52, T = sbAdd(S, [u[0] / l, u[1] / l], k), U = sbAdd(S, S, 2 * k * Math.cos(t / 2 * Math.PI / 180)), x = 180 - t, q = d * Math.sin(n * Math.PI / 180); return sbQ(sbJ(`${SBGO}. *ROP*, *OSU* dan *PST* ialah garis lurus. Diameter bulatan itu ialah ${d} cm dan *ST* = *TU*.`, 'Hitung nilai *x*.', `Hitung panjang *PQ*, dalam cm. ${SBDUA}`), sbAb(`*x* = ${x}°`, `*PQ* = ${sb2(q)} cm`), [`${sbS('R', 'P', 'S')} = ${fr(1, 2)} × ${t}° = ${t / 2}°`, `*OP* = *OS* (jejari), maka ${sbS('O', 'S', 'P')} = ${t / 2}°.`, `${sbS('T', 'S', 'U')} = ${sbS('O', 'S', 'P')} = ${t / 2}° (sudut bertentang bucu)`, `*x* = 180° − 2(${t / 2}°) = ${x}°`, `${sbS('P', 'Q', 'R')} = 90° (dicangkum oleh diameter)`, `*PQ* = ${d} × sin ${n}° = ${sb2(q)} cm`], { p: { P, R: [-1, 0], Q: sbP(2 * n), S, T, U, O: [0, 0] }, seg: [['RP', 'pa'], 'RQ', 'QP', ['OU', 'pa'], 'PT', 'TU'], tik: [['ST', 1], ['TU', 1]], ang: [['ROS', `${t}°`], ['QRP', `${n}°`], ['STU', 'x']], v: { x }, sk: d / 2 }); },
+  r => { const a = r.i(36, 54), V = [-1, 0], Q = [1, 0], P = sbP(-(2 * a)), S = sbAdd(V, sbAdd(V, P, -1), .75), T = sbAdd(S, P, 1.05); return sbQ(`${SBGO}. *VOQ* dan *SVP* ialah garis lurus. Diberi *TS* adalah selari dengan *PO* dan ${sbS('T', 'S', 'P')} = ${a}°. Hitung nilai *x* + *y*.`, `*x* + *y* = ${3 * a}°`, [`${sbS('S', 'P', 'O')} = ${sbS('T', 'S', 'P')} = ${a}° (sudut selang-seli)`, `*OV* = *OP* (jejari), maka ${sbS('O', 'V', 'P')} = ${a}°.`, `*x* = 2 × ${a}° = ${2 * a}° (sudut pada pusat)`, `*y* = ${sbS('O', 'V', 'P')} = ${a}° (lengkok *PQ* yang sama)`, `*x* + *y* = ${2 * a}° + ${a}° = ${3 * a}°`], { p: { V, Q, P, S, T, R: sbP(48), O: [0, 0] }, seg: [['VQ', 'pa'], 'SP', 'TS', 'TP', ['PO', 'pa'], 'PR', 'RQ', 'PQ'], sel: ['TS', 'PO'], ang: [['TSP', `${a}°`], ['POQ', 'x'], ['PRQ', 'y']], v: { x: 2 * a, y: a } }); },
+  r => { const [p, v] = r.p([[108, 50], [116, 52], [104, 46], [120, 54], [110, 48]]), a = (180 - p) / 2, u = a + v, q = sbC({ R: 0, P: p, T: 180, S: 360 - 2 * v, Q: p * .52 }, SBO); q.U = sbX(q.P, q.S, q.T, q.R); return sbQ(sbJ(`${SBGO}. *TOR* ialah garis lurus dan *PS* memotong *TR* di titik *U*. Diberi ${sbS('P', 'O', 'R')} = ${p}° dan ${sbS('P', 'U', 'T')} = ${u}°. Tentukan nilai`, sbS('P', 'Q', 'R'), sbS('U', 'S', 'T'), sbS('R', 'T', 'S')), sbAb(`${sbS('P', 'Q', 'R')} = ${180 - p / 2}°`, `${sbS('U', 'S', 'T')} = ${a}°`, `${sbS('R', 'T', 'S')} = ${v}°`), [`Sudut refleks *POR* = 360° − ${p}° = ${360 - p}°`, `${sbS('P', 'Q', 'R')} = ${fr(1, 2)} × ${360 - p}° = ${180 - p / 2}°`, `${sbS('P', 'O', 'T')} = 180° − ${p}° = ${180 - p}°`, `${sbS('U', 'S', 'T')} = ${fr(1, 2)} × ${180 - p}° = ${a}°`, `${sbS('R', 'T', 'S')} = ${u}° − ${a}° = ${v}° (sudut peluaran segi tiga *UST*)`], { p: q, seg: [['TR', 'pa'], ['OP', 'pa'], 'PQ', 'QR', 'PS', 'ST'], ang: [['POR', `${p}°`], ['PUT', `${u}°`]], r: [r.p([0, 45]), 1] }); },
+  r => { const [a, b, c] = r.p([[36, 116, 14], [40, 112, 16], [34, 120, 12], [42, 108, 18], [38, 114, 15]]), e = 180 - a - b, q = sbC({ R: 30, Q: 30 + r.i(110, 125) }); const s = 360 - 2 * a - 2 * e; const x = Math.round(s * .52); q.Q = sbP(30 + x); q.P = sbP(30 + x + 2 * a); q.S = sbP(30 - 2 * e); q.U = sbX(q.P, q.R, q.Q, q.S); const w = Math.atan2(q.S[1] - q.P[1], q.S[0] - q.P[0]) * 180 / Math.PI - c; q.T = sbX(q.P, sbAdd(q.P, sbP(w)), q.Q, q.S); return sbQ(sbJ(`Dalam gambar rajah, *PUR* dan *QUST* ialah garis lurus. Titik *P*, *Q*, *R* dan *S* terletak pada lilitan bulatan. Diberi ${sbS('Q', 'R', 'P')} = ${a}°, ${sbS('Q', 'U', 'R')} = ${b}° dan ${sbS('S', 'P', 'T')} = ${c}°. Tentukan nilai`, sbS('R', 'P', 'S'), sbS('P', 'T', 'Q')), sbAb(`${sbS('R', 'P', 'S')} = ${e}°`, `${sbS('P', 'T', 'Q')} = ${a - c}°`), [`${sbS('R', 'Q', 'S')} = 180° − ${a}° − ${b}° = ${e}°`, `${sbS('R', 'P', 'S')} = ${sbS('R', 'Q', 'S')} = ${e}° (lengkok *RS* yang sama)`, `${sbS('P', 'S', 'Q')} = ${sbS('Q', 'R', 'P')} = ${a}° (lengkok *PQ* yang sama)`, `${sbS('P', 'T', 'Q')} = ${a}° − ${c}° = ${a - c}° (sudut peluaran segi tiga *PST*)`], { p: q, seg: ['QR', 'PR', 'QT', 'PS', 'PT'], ang: [['QRP', `${a}°`], ['QUR', `${b}°`], ['SPT', `${c}°`]] }); },
+  r => { const [s, n] = r.p([[35, 6], [40, 5], [25, 8], [50, 4], [28, 7]]); return sbQ(sbJ(`Sebuah galeri seni mempunyai lantai berbentuk bulatan. Kamera keselamatan akan dipasang pada dinding galeri itu. Sudut pandangan setiap kamera ialah ${s}°, seperti yang ditunjukkan oleh kamera di titik *K* dalam gambar rajah.<br>Berapakah bilangan minimum kamera yang diperlukan untuk merakam keseluruhan dinding galeri itu? Tunjukkan pengiraan anda.`), `${n} buah kamera`, [`Sudut pada lilitan bagi sebuah kamera = ${s}°`, `Sudut pada pusat yang dicangkum oleh lengkok dinding itu = 2 × ${s}° = ${2 * s}°`, `360° ÷ ${2 * s}° = ${sbN(Math.round(18000 / s) / 100)}`, `Maka, bilangan minimum kamera ialah ${n}.`], { p: sbC({ K: 90, a: 270 - s, b: 270 + s, c: 270 - s * .66, d: 270 - s * .33, e: 270, f: 270 + s * .33, g: 270 + s * .66 }), seg: [['Ka', 'am'], ['Kb', 'am']], isi: [['Kacdefgb', 'am']], ang: [['aKb', `${s}°`]] }); },
+  r => { const [n, a, b, c] = r.p([[12, 0, 3, 7], [12, 0, 2, 7], [10, 0, 3, 6], [18, 0, 4, 11], [24, 0, 7, 15], [10, 0, 2, 6]]), k = 360 / n, p = {}; for (let i = 0; i < n; i++) if (![a, b, c].includes(i)) p[String.fromCharCode(97 + i)] = sbP(90 - i * k); Object.assign(p, sbC({ A: 90 - a * k, B: 90 - b * k, C: 90 - c * k })); const x = (b - a) * k / 2, y = (c - b) * k / 2; return sbQ(sbJ(`Sebuah roda Ferris mempunyai ${n} buah kabin yang dipasang pada jarak yang sama di sepanjang lilitannya. Kabin *A*, *B* dan *C* disambungkan dengan tiga batang besi lurus. Hitung`, sbS('A', 'C', 'B'), sbS('A', 'B', 'C')), sbAb(`${sbS('A', 'C', 'B')} = ${x}°`, `${sbS('A', 'B', 'C')} = ${180 - x - y}°`), [`Sudut pada pusat bagi dua kabin yang bersebelahan = 360° ÷ ${n} = ${k}°`, `Lengkok *AB* meliputi ${b - a} bahagian: ${sbS('A', 'C', 'B')} = ${fr(1, 2)} × ${b - a} × ${k}° = ${x}°`, `Lengkok *AC* yang tidak melalui *B* meliputi ${n - c} bahagian: ${sbS('A', 'B', 'C')} = ${fr(1, 2)} × ${n - c} × ${k}° = ${180 - x - y}°`], { p, nok: Object.keys(p).filter(h => h >= 'a').join(''), seg: ['AB', 'BC', 'AC'] }); },
+  r => { const [a, b, c] = r.p([[2, 3, 4], [3, 4, 5], [1, 2, 3], [4, 5, 6], [2, 3, 5]]), u = 180 / (a + b + c), A = b * u, B = c * u, C = a * u; return sbQ(sbJ(`Titik *A*, *B* dan *C* terletak pada lilitan sebuah bulatan. Nisbah panjang lengkok *AB* kepada lengkok *BC* kepada lengkok *CA* ialah ${a} : ${b} : ${c}.`, 'Hitung setiap sudut pedalaman segi tiga *ABC*.', 'Adakah *CA* diameter bulatan itu? ' + SBSBB), sbAb(`${sbS('A', 'C', 'B')} = ${C}°, ${sbS('B', 'A', 'C')} = ${A}°, ${sbS('A', 'B', 'C')} = ${B}°`, B === 90 ? `Ya, kerana ${sbS('A', 'B', 'C')} = 90°.` : `Bukan, kerana ${sbS('A', 'B', 'C')} bukan 90°.`), [`Jumlah bahagian = ${a} + ${b} + ${c} = ${a + b + c}`, 'Sudut pada lilitan berkadaran dengan panjang lengkok dan jumlah sudut segi tiga ialah 180°.', `${sbS('A', 'C', 'B')} = ${fr(a, a + b + c)} × 180° = ${C}°`, `${sbS('B', 'A', 'C')} = ${fr(b, a + b + c)} × 180° = ${A}°`, `${sbS('A', 'B', 'C')} = ${fr(c, a + b + c)} × 180° = ${B}°`], { p: sbC({ A: 200, B: 200 - 2 * C, C: 200 - 2 * C - 2 * A }), seg: ['AB', 'BC', 'CA'], j: [['ACB', C], ['BAC', A], ['ABC', B]], soal: false }); },
+  r => { const a = r.i(20, 34), b = 90 - 2 * a; return sbQ(`${SBGO}. *POS* ialah diameter dan *PQ* = *QR*. Diberi ${sbS('P', 'S', 'Q')} = ${a}°. Hitung nilai *x* + *y* + *z*.`, `*x* + *y* + *z* = ${6 * a}°`, [`*PQ* = *QR*, maka ${sbS('Q', 'S', 'R')} = ${sbS('P', 'S', 'Q')} = ${a}°.`, `*x* = 2 × ${sbS('P', 'S', 'R')} = 2 × ${2 * a}° = ${4 * a}°`, `*y* = ${sbS('Q', 'S', 'R')} = ${a}° (lengkok *QR* yang sama)`, `*z* = ${sbS('P', 'S', 'Q')} = ${a}° (lengkok *PQ* yang sama)`, `*x* + *y* + *z* = ${4 * a}° + ${a}° + ${a}° = ${6 * a}°`], { p: sbC({ S: 90, P: 270, Q: 270 + 2 * a, R: 270 + 4 * a }, SBO), seg: [['PS', 'pa'], ['OR', 'pa'], 'SQ', 'PR', 'PQ', 'QR'], tik: [['PQ', 1], ['QR', 1]], ang: [['PSQ', `${a}°`], ['POR', 'x'], ['RPQ', 'y'], ['PRQ', 'z']], v: { x: 4 * a, y: a, z: a } }); },
+  r => { const [a, b] = r.p([['Encik Halim ingin mencari pusat sebuah meja bulat', 'meja'], ['Puan Devi ingin mencari pusat sekeping papan bulat untuk dijadikan jam dinding', 'papan'], ['Seorang tukang kayu ingin menebuk lubang di pusat penutup tong yang berbentuk bulatan', 'penutup tong'], ['Mei Xin ingin mencari pusat sekeping kadbod berbentuk bulatan', 'kadbod']]); return sbQ(sbJ(`${a}. Alat yang ada hanyalah sebatang pensel dan sebuah sesiku L yang bersudut 90°.<br>Terangkan cara mencari pusat ${b} itu.`), `Letakkan bucu sesiku L pada lilitan ${b}. Tandakan dua titik persilangan kaki sesiku L dengan lilitan, kemudian sambungkan dua titik itu untuk mendapat satu diameter. Ulang dari kedudukan lain. Titik persilangan dua diameter itu ialah pusat.`, [SBDIA, 'Oleh itu, sudut 90° pada lilitan mesti dicangkum oleh diameter.', 'Dua diameter bersilang di pusat bulatan.']); }
+];
+SB.k61 = (r, i) => sbPilih(SBK1, r, i);
+
+/* =================== 6.2 · mudah =================== */
+const SBTEN = 'Hasil tambah sudut yang bertentangan dalam sisi empat kitaran ialah 180°.';
+const SBPEL = 'Sudut peluaran sisi empat kitaran sama dengan sudut pedalaman bertentangan yang sepadan.';
+const sbSEK = L => `sisi empat kitaran *${L.join('')}*`;
+// sisi empat kitaran L dengan sudut di L[0] = a dan di L[1] = b
+function sbKit(L, a, b, r) { const d = sbQd(a, b), p = {}; L.forEach((k, i) => { p[k] = sbP(d[i]); }); return { p, seg: L.map((k, i) => k + L[(i + 1) % 4]), isi: [[L.join(''), 'pu']], r: sbPut(r), d }; }
+const sbDg = (L, i) => L[(i + 3) % 4] + L[i % 4] + L[(i + 1) % 4];                  // nama sudut di bucu ke-i
+SB.kenal62 = (r, i) => {
+  const L = r.p(SBH).slice(0, 4), k = i == null ? r.i(0, 4) : (i * 2) % 5, [A, B, C, D] = L, N = L.join('');
+  const o = [() => { const e = sbKit(L, r.i(75, 105), r.i(75, 105), r); e.p.O = [0, 0]; return e; }, () => { const t = r.i(55, 70); return { p: Object.assign(sbC({ [A]: 90, [B]: 270 - t, [D]: 270 + t }), { [C]: [0, 0] }) }; }, () => { const q = sbC({ [A]: 150, [B]: 215, [D]: 50 }); q[C] = [1.35, -.62]; return { p: q }; }, () => { const q = sbC({ [A]: 130, [B]: 210, [C]: 320 }); q[D] = [.5, .38]; return { p: q }; }, () => ({ p: sbC({ [A]: 180, [B]: 250, [C]: 0, [D]: 60 }, SBO) })][k]();
+  o.seg = L.map((h, n) => h + L[(n + 1) % 4]); o.isi = [[N, 'pu']]; o.r = o.r || sbPut(r);
+  const J = [`Ya, kerana keempat-empat bucu *${N}* terletak pada lilitan bulatan.`, `Bukan, kerana bucu *${C}* ialah pusat bulatan dan tidak terletak pada lilitan.`, `Bukan, kerana bucu *${C}* berada di luar bulatan.`, `Bukan, kerana bucu *${D}* berada di dalam bulatan.`, `Ya, kerana keempat-empat bucu *${N}* terletak pada lilitan bulatan.`][k];
+  return sbQ(`Tentukan sama ada *${N}* dalam gambar rajah ialah sisi empat kitaran atau bukan. ${SBSBB}`, J, ['Bagi sisi empat kitaran, keempat-empat bucu mesti terletak pada lilitan bulatan.', 'Periksa kedudukan setiap bucu.'], o);
+};
+SB.pasangan = r => { const L = r.p(SBH).slice(0, 4), o = sbKit(L, r.i(75, 105), r.i(75, 105), r); return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. Nyatakan dua pasang sudut bertentangan dalam sisi empat kitaran itu.`, `${sbS(sbDg(L, 0))} dan ${sbS(sbDg(L, 2))}, ${sbS(sbDg(L, 1))} dan ${sbS(sbDg(L, 3))}`, ['Sudut bertentangan ialah dua sudut pedalaman yang tidak berkongsi sisi.', `Bucu *${L[0]}* bertentangan dengan bucu *${L[2]}*. Bucu *${L[1]}* bertentangan dengan bucu *${L[3]}*.`], o); };
+SB.tentang = (r, i) => {
+  const L = r.p(SBH).slice(0, 4), a = r.i(66, 114), b = r.i(66, 114), k = sbK(r, i, 3), o = sbKit(L, a, b, r), [w0, w1, w2, w3] = [0, 1, 2, 3].map(q => sbDg(L, q));
+  if (k === 0) return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. Hitung nilai *x*.`, `*x* = ${180 - a}°`, [`*x* + ${a}° = 180° (sudut bertentangan)`, `*x* = 180° − ${a}°`, `*x* = ${180 - a}°`], Object.assign(o, { ang: [[w0, `${a}°`], [w2, 'x']], v: { x: 180 - a } }));
+  if (k === 1) return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. Hitung nilai *x* dan nilai *y*.`, `*x* = ${180 - a}°, *y* = ${180 - b}°`, [`*x* = 180° − ${a}° = ${180 - a}°`, `*y* = 180° − ${b}° = ${180 - b}°`], Object.assign(o, { ang: [[w0, `${a}°`], [w1, `${b}°`], [w2, 'x'], [w3, 'y']], v: { x: 180 - a, y: 180 - b } }));
+  return sbQ(`Diberi *${L.join('')}* ialah sisi empat kitaran, ${sbS(w0)} = ${a}° dan ${sbS(w1)} = ${b}°. Cari nilai ${sbS(w2)} dan nilai ${sbS(w3)}.`, `${sbS(w2)} = ${180 - a}°, ${sbS(w3)} = ${180 - b}°`, [SBTEN, `${sbS(w2)} = 180° − ${a}° = ${180 - a}°`, `${sbS(w3)} = 180° − ${b}° = ${180 - b}°`], Object.assign(o, { ang: [[w0, `${a}°`], [w1, `${b}°`]], j: [[w2, 180 - a], [w3, 180 - b]] }));
+};
+// panjangkan L[1]L[2] ke T
+const sbLuar = (o, L, T, k = .55) => { const a = o.p[L[1]], b = o.p[L[2]], d = sbJar(a, b); o.p[T] = sbAdd(b, sbAdd(b, a, -1), k / d); o.bebas = (o.bebas || '') + T; o.seg = o.seg.map(s => { const n = typeof s === 'string' ? s : s[0], y = n === L[1] + L[2]; return y ? (typeof s === 'string' ? L[1] + T : [L[1] + T, ...s.slice(1)]) : s; }); return o; };
+SB.peluaran = (r, i) => {
+  const H = r.p(SBH), L = H.slice(0, 4), T = H[4], a = r.i(64, 116), k = sbK(r, i, 3), o = sbLuar(sbKit(L, a, r.i(75, 105), r), L, T), w = sbDg(L, 0), e = L[3] + L[2] + T, Q = `Gambar rajah menunjukkan ${sbSEK(L)} dan garis lurus *${L[1]}${L[2]}${T}*.`;
+  if (k === 0) return sbQ(`${Q} Hitung nilai *x*.`, `*x* = ${a}°`, [SBPEL, `*x* = ${sbS(w)} = ${a}°`], Object.assign(o, { ang: [[w, `${a}°`], [e, 'x']], v: { x: a } }));
+  if (k === 1) return sbQ(`${Q} Hitung nilai *x*.`, `*x* = ${a}°`, [`*x* ialah sudut pedalaman bertentangan yang sepadan dengan ${sbS(e)}.`, `*x* = ${sbS(e)} = ${a}°`], Object.assign(o, { ang: [[e, `${a}°`], [w, 'x']], v: { x: a } }));
+  return sbQ(`${Q} Diberi ${sbS(e)} = ${a}°. Cari nilai ${sbS(w)} dan nilai ${sbS(L[1], L[2], L[3])}.`, `${sbS(w)} = ${a}°, ${sbS(L[1], L[2], L[3])} = ${180 - a}°`, [`${sbS(w)} = ${sbS(e)} = ${a}° (sudut pedalaman bertentangan yang sepadan)`, `${sbS(L[1], L[2], L[3])} = 180° − ${a}° = ${180 - a}° (sudut pada garis lurus)`], Object.assign(o, { ang: [[e, `${a}°`]], j: [[w, a]] }));
+};
+SB.padan62 = r => {
+  const L = ['s', 't', 'u', 'v'], h = sbShuf(r, ['a', 'b', 'c', 'd', 'e', 'f']), o = sbKit(L, r.i(72, 108), r.i(72, 108), r); sbLuar(o, L, 'w', .6); const [p, q] = [o.p.v, o.p.s]; o.p.z = sbAdd(q, sbAdd(q, p, -1), .6 / sbJar(p, q)); o.seg = o.seg.filter(s => s !== 'vs').concat('vz');   // tu → w, vs → z
+  Object.assign(o, { ang: [['vst', h[0], 'am'], ['stu', h[1], 'am'], ['tuv', h[2], 'am'], ['uvs', h[3], 'am'], ['vuw', h[4], 'pk'], ['tsz', h[5], 'pk']] });
+  const B = [[h[4], h[0]], [h[5], h[2]]].sort((x, y) => (x[0] < y[0] ? -1 : 1));
+  return sbQ('Gambar rajah menunjukkan sebuah sisi empat kitaran yang dua sisinya dipanjangkan. Nyatakan setiap sudut peluaran dan sudut pedalaman bertentangan yang sepadan dengannya.', B.map(b => `Sudut peluaran *${b[0]}*: sudut pedalaman bertentangan *${b[1]}*`).join('<br>'), ['Sudut peluaran terletak di antara satu sisi dengan sisi lain yang dipanjangkan.', ...B.map(b => `Bucu bagi *${b[0]}* bertentangan dengan bucu bagi *${b[1]}*.`)], o);
+};
+SB.alg62 = (r, i) => {
+  const L = r.p(SBH).slice(0, 4), k = sbK(r, i, 2), b = r.i(76, 104);
+  if (k) { const [m, n] = r.p([[2, 3], [1, 2], [4, 5], [3, 2], [5, 4]]), x = 180 / (m + n), t = c => (c === 1 ? 'x' : c + 'x'), T = c => (c === 1 ? '*x*' : `${c}*x*`), o = sbKit(L, m * x, b, r); return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. Hitung nilai *x*.`, `*x* = ${x}°`, [`${T(m)} + ${T(n)} = 180° (sudut bertentangan)`, `${m + n}*x* = 180°`, `*x* = ${fr('180°', m + n)} = ${x}°`], Object.assign(o, { ang: [[sbDg(L, 0), t(m), 'pk'], [sbDg(L, 2), t(n), 'pk']], v: { [t(m)]: m * x, [t(n)]: n * x } })); }
+  const [c, x] = r.p([[2, 36], [3, 27], [4, 22], [5, 19], [6, 14], [8, 9.5], [4, 17.5], [3, 34], [2, 53], [5, 21]]), a = 180 - c * x, o = sbKit(L, a, b, r);
+  return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. Hitung nilai *x*.`, `*x* = ${x}°`, [`${a}° + ${c}*x* = 180° (sudut bertentangan)`, `${c}*x* = 180° − ${a}° = ${c * x}°`, `*x* = ${fr(`${c * x}°`, c)} = ${x}°`], Object.assign(o, { ang: [[sbDg(L, 0), `${a}°`], [sbDg(L, 2), c + 'x', 'pk']], v: { [c + 'x']: c * x } }));
 };
 
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
-const WG = {};
-// 6.1
-WG.lilPusat = () => SB.lilPusat(SBW);
-WG.pusatLil = () => SB.pusatLil(SBW);
-WG.samaLengkok = () => SB.samaLengkok(SBW);
-WG.semibul = () => SB.semibul(SBW);
-WG.bs1 = i => SB.bs(SBW, SBBS1, [0, 1, 2, 5][i % 4] + (i >= 4 ? 3 : 0));
-WG.samaKaki = () => SB.samaKaki(SBW);
-WG.refleks = () => SB.refleks(SBW);
-WG.gab61 = () => SB.gab61(SBW);
-WG.k61 = () => SB.k61(SBW);
-// 6.2
-WG.bertentangan = () => SB.bertentangan(SBW);
-WG.peluaran = () => SB.peluaran(SBW);
-WG.kenalKitaran = i => SB.kenalKitaran(SBW, i % 2 === 0);
-WG.bs2 = i => SB.bs(SBW, SBBS2, [0, 2, 1, 4][i % 4]);
-WG.algebra62 = () => SB.algebra62(SBW);
-WG.pusat62 = () => SB.pusat62(SBW);
-WG.duaSudut = () => SB.duaSudut(SBW);
-WG.k62 = () => SB.k62(SBW);
-// 6.3
-WG.tjSudut = () => SB.tjSudut(SBW);
-WG.tjPanjang = i => SB.tjPanjang(SBW, i);
-WG.duaTangen = () => SB.duaTangen(SBW);
-WG.temberengSS = () => SB.temberengSS(SBW);
-WG.sepunya = i => SB.sepunya(SBW, i);
-WG.bs3 = i => SB.bs(SBW, SBBS3, [1, 4, 2, 6][i % 4]);
-WG.tjKite = () => SB.tjKite(SBW);
-WG.ssTiga = () => SB.ssTiga(SBW);
-WG.tjDua = () => SB.tjDua(SBW);
-WG.k63 = () => SB.k63(SBW);
-// 6.4
-WG.gTanDia = () => SB.gTanDia(SBW);
-WG.gTanJej = () => SB.gTanJej(SBW);
-WG.gTanIsos = () => SB.gTanIsos(SBW);
-WG.gPusatKit = () => SB.gPusatKit(SBW);
-WG.gTanSS = () => SB.gTanSS(SBW);
-WG.gKitTan = () => SB.gKitTan(SBW);
-WG.gHarian = () => SB.gHarian(SBW);
-WG.k64 = () => SB.k64(SBW);
+/* =================== 6.2 · sederhana =================== */
+SB.sudut62 = (r, i) => {
+  const ok = i == null ? r.i(0, 1) : (i + 1) % 2, N = r.p(['ABCD', 'PQRS', 'KLMN', 'EFGH']), a = r.i(65, 112), b = r.i(65, 112), q = ok ? [a, b, 180 - a, 180 - b] : r.p([[75, 98, 95, 92], [84, 96, 84, 96], [110, 72, 80, 98], [68, 112, 68, 112], [102, 88, 88, 82], [95, 85, 95, 85], [116, 64, 90, 90]]);
+  const S = [N[3] + N[0] + N[1], N[0] + N[1] + N[2], N[1] + N[2] + N[3], N[2] + N[3] + N[0]];
+  return sbQ(`Jadual menunjukkan sudut pedalaman sebuah sisi empat *${N}*. Tentukan sama ada *${N}* ialah sisi empat kitaran atau bukan. ${SBSBB}`, ok ? 'Ya, kerana hasil tambah setiap pasangan sudut bertentangan ialah 180°.' : `Bukan, kerana ${sbS(S[0])} + ${sbS(S[2])} = ${q[0] + q[2]}°, bukan 180°.`, [`${sbS(S[0])} + ${sbS(S[2])} = ${q[0]}° + ${q[2]}° = ${q[0] + q[2]}°`, `${sbS(S[1])} + ${sbS(S[3])} = ${q[1]}° + ${q[3]}° = ${q[1] + q[3]}°`], sbTbl(['Sudut', 'Nilai'], S.map((s, n) => [sbS(s), `${q[n]}°`])));
+};
+SB.algS62 = (r, i) => {
+  const H = r.p(SBH), L = H.slice(0, 4), T = H[4], k = sbK(r, i, 2);
+  if (k) { const [m, n] = r.p([[4, 2], [7, 3], [5, 4], [3, 2], [7, 5], [2, 3], [4, 5]]), y = 180 / (m + n), o = sbLuar(sbKit(L, m * y, r.i(78, 102), r), L, T), e = L[3] + L[2] + T; return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)} dan garis lurus *${L[1]}${L[2]}${T}*. Hitung nilai ${sbS(e)}.`, `${sbS(e)} = ${m * y}°`, [`${m}*y* + ${n}*y* = 180° (sudut bertentangan)`, `${m + n}*y* = 180°, maka *y* = ${y}°`, `${sbS(e)} = ${sbS(sbDg(L, 0))} = ${m}(${y}°) = ${m * y}°`], Object.assign(o, { ang: [[sbDg(L, 0), m + 'y', 'pk'], [sbDg(L, 2), n + 'y', 'pk']], v: { [m + 'y']: m * y, [n + 'y']: n * y }, j: [[e, m * y]] })); }
+  const [a, b, c, d] = r.p([[2, 4, 4, 5], [3, 2, 7, 5], [5, 7, 2, 3], [4, 5, 3, 2], [2, 3, 5, 4], [7, 8, 5, 4]]), x = 180 / (a + b), y = 180 / (c + d), o = sbKit(L, a * x, c * y, r);
+  return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. Hitung nilai *x* + *y*.`, `*x* + *y* = ${x + y}°`, [`${a}*x* + ${b}*x* = 180°, maka *x* = ${x}°`, `${c}*y* + ${d}*y* = 180°, maka *y* = ${y}°`, `*x* + *y* = ${x}° + ${y}° = ${x + y}°`], Object.assign(o, { ang: [[sbDg(L, 0), a + 'x', 'pk'], [sbDg(L, 1), c + 'y', 'pk'], [sbDg(L, 2), b + 'x', 'pk'], [sbDg(L, 3), d + 'y', 'pk']], v: { [a + 'x']: a * x, [b + 'x']: b * x, [c + 'y']: c * y, [d + 'y']: d * y } }));
+};
+SB.dia62 = (r, i) => {
+  const H = r.p(SBH), [A, B, C, D, E] = H, k = sbK(r, i, 2), u = r.i(28, 58), v = r.i(26, 60), L = [A, B, C, D];
+  const p = sbC({ [A]: 180, [C]: 0, [B]: 180 + 2 * (90 - u), [D]: 180 - 2 * (90 - v) }, SBO), o = { p, seg: [A + B, B + C, C + D, D + A, [A + C, 'pa']], isi: [[A + B + C + D, 'pu']], r: sbPut(r) };
+  if (k) { sbLuar(o, L, E, .5); return sbQ(`${SBGO}. *${A}O${C}* ialah diameter dan *${B}${C}${E}* ialah garis lurus. Hitung nilai *x*.`, `*x* = ${u + v}°`, [`${sbS(D, A, B)} = ${v}° + ${u}° = ${u + v}°`, `*x* = ${sbS(D, A, B)} = ${u + v}° (sudut pedalaman bertentangan yang sepadan)`], Object.assign(o, { ang: [[C + A + B, `${u}°`], [C + A + D, `${v}°`], [D + C + E, 'x']], v: { x: u + v } })); }
+  return sbQ(`${SBGO}. *${A}O${C}* ialah diameter bulatan itu. Hitung nilai *x* dan nilai *y*.`, `*x* = ${90 - u}°, *y* = ${90 - v}°`, [`${sbS(A, B, C)} = ${sbS(A, D, C)} = 90° (dicangkum oleh diameter)`, `*x* = 180° − 90° − ${u}° = ${90 - u}°`, `*y* = 180° − 90° − ${v}° = ${90 - v}°`, `Semak: ${sbS(D, A, B)} + ${sbS(B, C, D)} = ${u + v}° + ${180 - u - v}° = 180°`], Object.assign(o, { ang: [[C + A + B, `${u}°`], [C + A + D, `${v}°`], [A + C + B, 'x'], [A + C + D, 'y']], v: { x: 90 - u, y: 90 - v } }));
+};
+SB.pusat62 = (r, i) => {
+  const H = r.p(SBH), [A, B, C, D, E] = H, t = 2 * r.i(56, 80), a = t / 2, k = sbK(r, i, 2), p = sbC({ [B]: 270 - a, [D]: 270 + a, [C]: 270 + r.p([-16, 10, 20]), [A]: 90 + r.p([-20, 14, 24]) }, SBO), o = { p, seg: [A + B, B + C, C + D, D + A, ['O' + B, 'pa'], ['O' + D, 'pa']], r: sbPut(r) };
+  if (k) { sbLuar(o, [A, B, C, D], E, .5); return sbQ(`${SBGO}. *${A}${B}${C}${D}* ialah sisi empat kitaran dan *${B}${C}${E}* ialah garis lurus. Hitung nilai *x*.`, `*x* = ${a}°`, [`${sbS(B, A, D)} = ${fr(1, 2)} × ${t}° = ${a}°`, `*x* = ${sbS(B, A, D)} = ${a}° (sudut pedalaman bertentangan yang sepadan)`], Object.assign(o, { ang: [[B + 'O' + D, `${t}°`], [D + C + E, 'x']], v: { x: a } })); }
+  return sbQ(`${SBGO}. *${A}${B}${C}${D}* ialah sisi empat kitaran. Hitung nilai *x* dan nilai *y*.`, `*x* = ${a}°, *y* = ${180 - a}°`, [`*x* = ${fr(1, 2)} × ${t}° = ${a}° (sudut pada lilitan)`, `*y* = 180° − ${a}° = ${180 - a}° (sudut bertentangan)`], Object.assign(o, { ang: [[B + 'O' + D, `${t}°`], [B + A + D, 'x'], [B + C + D, 'y']], v: { x: a, y: 180 - a } }));
+};
+SB.perentas62 = (r, i) => {
+  const [A, B, C, D] = r.p(SBH), u = r.i(22, 44), v = r.i(22, 44), k = sbK(r, i, 2), w = 180 - u - v, o = { p: sbC({ [D]: 0, [A]: 2 * v, [B]: 2 * u + 2 * v, [C]: 2 * u + 2 * v + (360 - 2 * u - 2 * v) * .5 }), seg: [A + B, B + C, C + D, D + A, [B + D, 'pa']], r: sbPut(r) };
+  if (k) { const o2 = Object.assign(o, { p: sbC({ [D]: 0, [A]: 2 * u, [B]: 4 * u, [C]: 4 * u + (360 - 4 * u) * .5 }), tik: [[A + B, 2], [A + D, 2]] }); return sbQ(`Gambar rajah menunjukkan ${sbSEK([A, B, C, D])}. Diberi *${A}${B}* = *${A}${D}* dan ${sbS(B, C, D)} = ${2 * u}°. Hitung nilai *x*.`, `*x* = ${u}°`, [`${sbS(B, A, D)} = 180° − ${2 * u}° = ${180 - 2 * u}° (sudut bertentangan)`, `*${A}${B}* = *${A}${D}*, maka segi tiga *${A}${B}${D}* ialah segi tiga sama kaki.`, `*x* = (180° − ${180 - 2 * u}°) ÷ 2 = ${u}°`], Object.assign(o2, { ang: [[B + C + D, `${2 * u}°`], [A + B + D, 'x']], v: { x: u } })); }
+  return sbQ(`Gambar rajah menunjukkan ${sbSEK([A, B, C, D])}. Diberi ${sbS(A, D, B)} = ${u}° dan ${sbS(A, B, D)} = ${v}°. Hitung nilai ${sbS(B, C, D)}.`, `${sbS(B, C, D)} = ${u + v}°`, [`${sbS(B, A, D)} = 180° − ${u}° − ${v}° = ${w}°`, `${sbS(B, C, D)} = 180° − ${w}° = ${u + v}° (sudut bertentangan)`], Object.assign(o, { ang: [[A + D + B, `${u}°`], [A + B + D, `${v}°`]], j: [[B + C + D, u + v]] }));
+};
+SB.gab62 = (r, i) => {
+  const H = r.p(SBH), L = H.slice(0, 4), T = H[4], [A, B, C, D] = L, k = sbK(r, i, 2);
+  if (k) { const n = r.i(40, 56), w = 180 - 2 * n, d = 180 - w; const p = sbC({ [B]: 0, [A]: 2 * n, [C]: -2 * n, [D]: 2 * n + (360 - 4 * n) * .5 }), o = sbLuar({ p, seg: [A + B, B + C, C + D, D + A, [A + C, 'pa']], r: sbPut(r) }, [B, C, D, A], T, .5); return sbQ(sbJ(`Gambar rajah menunjukkan ${sbSEK(L)} dan garis lurus *${C}${D}${T}*. Diberi *${A}${B}* = *${B}${C}*. Hitung nilai`, '*x*', '*y*'), sbAb(`*x* = ${w}°`, `*y* = ${w}°`), [`${sbS(C, A, B)} = ${sbS(A, C, B)} = ${n}° (segi tiga sama kaki)`, `*x* = 180° − ${n}° − ${n}° = ${w}°`, `*y* = *x* = ${w}° (sudut peluaran = sudut pedalaman bertentangan yang sepadan)`], Object.assign(o, { tik: [[A + B, 2], [B + C, 2]], ang: [[A + C + B, `${n}°`], [A + B + C, 'x'], [A + D + T, 'y']], v: { x: w, y: w } })); }
+  const a = r.i(66, 112), b = r.i(66, 112), o = sbLuar(sbKit(L, a, b, r), L, T); return sbQ(sbJ(`Gambar rajah menunjukkan ${sbSEK(L)} dan garis lurus *${B}${C}${T}*. Hitung nilai`, '*x*', '*y*'), sbAb(`*x* = ${a}°`, `*y* = ${180 - b}°`), [`*x* = ${sbS(D, C, T)} = ${a}° (sudut pedalaman bertentangan yang sepadan)`, `*y* = 180° − ${b}° = ${180 - b}° (sudut bertentangan)`], Object.assign(o, { ang: [[D + C + T, `${a}°`], [A + B + C, `${b}°`], [D + A + B, 'x'], [C + D + A, 'y']], v: { x: a, y: 180 - b } }));
+};
+SB.cari62 = r => { const [K, L, M, N, P, Q] = r.p([['K', 'L', 'M', 'N', 'P', 'Q'], ['A', 'B', 'C', 'D', 'E', 'F'], ['P', 'Q', 'R', 'S', 'T', 'U']]), k = r.i(0, 1), d = [0, 55, 115, 175, 240, 300].map(v => v + r.i(-6, 6)), p = {}; [K, L, M, N, P, Q].forEach((h, n) => { p[h] = sbP(d[n]); }); const s = [K + L, L + M, M + N, N + P, P + Q, Q + K, k ? L + P : K + N], j = k ? [[L, M, N, P], [P, Q, K, L]] : [[K, L, M, N], [N, P, Q, K]]; return sbQ('Kenal pasti dua sisi empat kitaran dalam gambar rajah. ' + SBSBB, `*${j[0].join('')}* dan *${j[1].join('')}*, kerana semua bucunya terletak pada lilitan bulatan.`, [`Garis *${k ? L + P : K + N}* membahagikan bentuk itu kepada dua sisi empat.`, 'Semua bucu kedua-dua sisi empat itu terletak pada lilitan bulatan.'], { p, seg: s, r: sbPut(r) }); };
+SB.silap62 = (r, i) => {
+  const N = r.p(SBNAMA), H = r.p(SBH), L = H.slice(0, 4), T = H[4], k = sbK(r, i, 3), a = r.p([68, 72, 76, 84, 98, 104, 108]), b = r.i(74, 106);
+  if (k === 0) return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)}. ${N} menulis ${sbS(sbDg(L, 2))} = ${a}° kerana sudut bertentangan adalah sama besar.<br>Adakah jawapan ${N} betul? ${SBSBB}`, `Tidak betul. Hasil tambah sudut bertentangan ialah 180°, maka ${sbS(sbDg(L, 2))} = ${180 - a}°.`, [SBTEN, `${sbS(sbDg(L, 2))} = 180° − ${a}° = ${180 - a}°`], Object.assign(sbKit(L, a, b, r), { ang: [[sbDg(L, 0), `${a}°`]], j: [[sbDg(L, 2), 180 - a]] }));
+  if (k === 1) { const e = L[3] + L[2] + T; return sbQ(`Gambar rajah menunjukkan ${sbSEK(L)} dan garis lurus *${L[1]}${L[2]}${T}*. ${N} menulis ${sbS(e)} = 180° − ${a}° = ${180 - a}°.<br>Kenal pasti kesilapan ${N}. Seterusnya, cari nilai ${sbS(e)} yang betul.`, `${180 - a}° ialah nilai ${sbS(L[1], L[2], L[3])}, bukan sudut peluaran. ${sbS(e)} = ${a}°`, [SBPEL, `${sbS(e)} = ${sbS(sbDg(L, 0))} = ${a}°`], Object.assign(sbLuar(sbKit(L, a, b, r), L, T), { ang: [[sbDg(L, 0), `${a}°`]], j: [[e, a]] })); }
+  const t = 2 * r.i(52, 66), [A, B, C] = L; return sbQ(`Dalam gambar rajah, *O* ialah pusat bulatan. ${N} menulis ${sbS(A, B, C)} = 180° − ${t}° = ${180 - t}° kerana *O${A}${B}${C}* ialah sisi empat kitaran.<br>Adakah jawapan ${N} betul? ${SBSBB}`, `Tidak betul. Bucu *O* tidak terletak pada lilitan, maka *O${A}${B}${C}* bukan sisi empat kitaran. ${sbS(A, B, C)} = ${180 - t / 2}°`, [`Sudut refleks *${A}O${C}* = 360° − ${t}° = ${360 - t}°`, `${sbS(A, B, C)} = ${fr(1, 2)} × ${360 - t}° = ${180 - t / 2}°`], { p: sbC({ [A]: 270 - t / 2, [C]: 270 + t / 2, [B]: 262 }, SBO), seg: [['O' + A, 'pa'], ['O' + C, 'pa'], A + B, B + C], ang: [[A + 'O' + C, `${t}°`]], j: [[A + B + C, 180 - t / 2]], r: sbPut(r) });
+};
+const SBBS2 = [
+  ['Semua segi empat tepat boleh dilukis dengan keempat-empat bucunya pada lilitan sebuah bulatan.', 'Betul. Hasil tambah setiap pasangan sudut bertentangan ialah 90° + 90° = 180°.'],
+  ['Sebuah rombus dengan sudut 70°, 110°, 70° dan 110° ialah sisi empat kitaran.', 'Salah. Hasil tambah sudut bertentangan ialah 70° + 70° = 140°, bukan 180°.'],
+  ['Hasil tambah dua sudut yang bersebelahan dalam sisi empat kitaran sentiasa 180°.', 'Salah. Sudut yang sentiasa berjumlah 180° ialah sudut yang bertentangan.'],
+  ['Jika satu sudut sisi empat kitaran ialah 90°, maka sudut yang bertentangan dengannya juga ialah 90°.', 'Betul. 180° − 90° = 90°.'],
+  ['Sudut peluaran sisi empat kitaran sentiasa sudut tirus.', 'Salah. Sudut peluaran sama dengan sudut pedalaman bertentangan yang sepadan, yang boleh menjadi sudut cakah.'],
+  ['Trapezium sama kaki dengan sudut 65°, 65°, 115° dan 115° mengikut tertib ialah sisi empat kitaran.', 'Betul. Hasil tambah setiap pasangan sudut bertentangan ialah 65° + 115° = 180°.']
+];
+SB.bs62 = (r, i) => { const [s, a] = i == null ? r.p(SBBS2) : SBBS2[(i + 1) % 6]; return sbQ(SBBSQ + s, a, [SBTEN]); };
 
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+/* =================== 6.2 · sukar =================== */
+const SBK2 = [
+  r => { const [n, m] = r.p([[44, 38], [50, 33], [42, 45], [38, 40], [46, 36]]), K = 210, M = K + 2 * (n + m), p = sbC({ K, M, P: M + 2 * m - 6, L: K + n + m }), d = sbJar(p.K, p.P); p.N = sbAdd(p.P, sbAdd(p.P, p.K, -1), sbJar(p.P, p.M) * Math.sin(m * Math.PI / 180) / Math.sin(n * Math.PI / 180) / d); return sbQ(`Gambar rajah menunjukkan ${sbSEK(['K', 'L', 'M', 'P'])} dan garis lurus *KPN*. Diberi ${sbS('KNM')} = ${n}° dan ${sbS('NMP')} = ${m}°. Hitung nilai ${sbS('KLM')}.`, `${sbS('KLM')} = ${180 - n - m}°`, [`${sbS('NPM')} = 180° − ${n}° − ${m}° = ${180 - n - m}°`, `${sbS('NPM')} ialah sudut peluaran sisi empat kitaran *KLMP*.`, `${sbS('KLM')} = ${sbS('NPM')} = ${180 - n - m}°`], { p, seg: ['KL', 'LM', 'MP', 'KN', 'NM'], isi: [['KLMP', 'pu']], ang: [['KNM', `${n}°`], ['NMP', `${m}°`]], j: [['KLM', 180 - n - m]] }); },
+  r => { const [a, b] = r.p([[92, 54], [96, 48], [88, 52], [100, 46], [84, 58]]), x = a - b, p = sbC({ T: 270 - b, R: 270 + b, Q: 270 + b + 2 * x, P: 270 + 3 * b + 2 * x }), o = sbLuar({ p, seg: ['PQ', 'QR', 'TR', 'PT', 'PR'], sel: ['TP', 'RQ'] }, ['P', 'T', 'R', 'Q'], 'S', .6); return sbQ(`Gambar rajah menunjukkan ${sbSEK(['P', 'Q', 'R', 'T'])} dan garis lurus *TRS*. *PT* adalah selari dengan *QR*. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('QPT')} = ${sbS('QRS')} = ${a}° (sudut pedalaman bertentangan yang sepadan)`, `${sbS('TPR')} = ${sbS('PRQ')} = ${b}° (sudut selang-seli)`, `*x* = ${a}° − ${b}° = ${x}°`], Object.assign(o, { ang: [['PRQ', `${b}°`], ['QRS', `${a}°`], ['QPR', 'x']], v: { x } })); },
+  r => { const c = r.i(28, 52), x = 135 - c, o = sbLuar({ p: sbC({ S: 200, Q: 20, P: 110, R: 20 - 2 * c }, SBO), seg: ['PQ', 'QR', 'RS', 'SP', ['QS', 'pa']] }, ['P', 'R', 'S', 'Q'], 'T', .65); return sbQ(`${SBGO}. *PQRS* ialah sisi empat kitaran dan *SOQ* ialah diameter. Diberi *PS* = *PQ* dan *RST* ialah garis lurus. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('SPQ')} = 90° (dicangkum oleh diameter)`, `*PS* = *PQ*, maka ${sbS('PSQ')} = 90° ÷ 2 = 45°.`, `*x* = 180° − 45° − ${c}° = ${x}° (sudut pada garis lurus)`], Object.assign(o, { tik: [['PS', 2], ['PQ', 2]], ang: [['QSR', `${c}°`], ['PST', 'x']], v: { x } })); },
+  r => { const e = r.p([116, 118, 120, 122, 124, 126, 128]), u = 180 - e, k = 180 - 2 * u, A = 65, o = sbLuar({ p: sbC({ A, B: A - k, C: A - 2 * k, D: A - 180 }, SBO), seg: ['AB', 'BC', 'CD', ['AD', 'pa']] }, ['B', 'A', 'D', 'C'], 'E', .5); return sbQ(`${SBGO}. *AODE* ialah garis lurus dan panjang lengkok *AB* = panjang lengkok *BC*. Diberi ${sbS('BCD')} = ${e}°. Hitung nilai *x*.`, `*x* = ${2 * u}°`, [`${sbS('BAD')} = 180° − ${e}° = ${u}° (sudut bertentangan)`, `${sbS('ABD')} = 90° (dicangkum oleh diameter), maka ${sbS('ADB')} = 180° − 90° − ${u}° = ${90 - u}°.`, `${sbS('BDC')} = ${sbS('ADB')} = ${90 - u}° (lengkok yang sama panjang)`, `${sbS('ADC')} = 2 × ${90 - u}° = ${180 - 2 * u}°`, `*x* = 180° − ${180 - 2 * u}° = ${2 * u}°`], Object.assign(o, { atik: [[A - k, A, 2], [A - 2 * k, A - k, 2]], ang: [['BCD', `${e}°`], ['CDE', 'x']], v: { x: 2 * u } })); },
+  r => { const n = 2 * r.i(24, 34); return sbQ(sbJ(`${SBGO}. *KON* ialah diameter dan *KL* = *LM*. Diberi ${sbS('KNM')} = ${n}°. Tentukan nilai`, sbS('KLM'), sbS('LMN')), sbAb(`${sbS('KLM')} = ${180 - n}°`, `${sbS('LMN')} = ${90 + n / 2}°`), [`${sbS('KLM')} = 180° − ${n}° = ${180 - n}° (sudut bertentangan)`, `${sbS('KML')} = (180° − ${180 - n}°) ÷ 2 = ${n / 2}° (segi tiga sama kaki)`, `${sbS('KMN')} = 90° (dicangkum oleh diameter)`, `${sbS('LMN')} = 90° + ${n / 2}° = ${90 + n / 2}°`], { p: sbC({ K: 90, N: 270, M: 90 - 2 * n, L: 90 - n }, SBO), seg: [['KN', 'pa'], 'KL', 'LM', 'MN', 'KM'], tik: [['KL', 2], ['LM', 2]], ang: [['KNM', `${n}°`]], j: [['KLM', 180 - n], ['LMN', 90 + n / 2]] }); },
+  r => { const [a, b, c] = r.p([[2, 3, 4], [3, 4, 6], [4, 5, 5], [7, 8, 5], [5, 4, 4]]), u = 180 / (a + c), A = a * u, B = b * u; return sbQ(sbJ(`*ABCD* ialah sisi empat kitaran. Nisbah ${sbS('A')} kepada ${sbS('B')} kepada ${sbS('C')} ialah ${a} : ${b} : ${c}. Hitung nilai`, sbS('A'), sbS('D')), sbAb(`${sbS('A')} = ${A}°`, `${sbS('D')} = ${180 - B}°`), [`${sbS('A')} dan ${sbS('C')} ialah sudut bertentangan, maka jumlahnya 180°.`, `${a} bahagian + ${c} bahagian = ${a + c} bahagian = 180°`, `1 bahagian = 180° ÷ ${a + c} = ${u}°`, `${sbS('A')} = ${a} × ${u}° = ${A}°`, `${sbS('B')} = ${b} × ${u}° = ${B}°`, `${sbS('D')} = 180° − ${B}° = ${180 - B}°`], Object.assign(sbKit(['A', 'B', 'C', 'D'], A, B, r), { j: [['DAB', A], ['ABC', B], ['BCD', c * u], ['CDA', 180 - B]], soal: false })); },
+  r => { const [u, v, w] = r.p([[36, 44, 62], [40, 38, 56], [32, 48, 66], [42, 36, 60], [34, 50, 58]]), p = sbC({ A: 180, B: 180 + 2 * w, C: 180 + 2 * w + 2 * u }), a = u + v; p.D = sbP(180 + 2 * a + 2 * w); p.D = sbP(180 + 2 * w + 2 * u + 2 * v); return sbQ(sbJ(`Sebuah taman permainan berbentuk bulatan mempunyai empat buah pintu masuk *A*, *B*, *C* dan *D* di sepanjang lilitannya. Pintu-pintu itu disambungkan dengan lorong pejalan kaki yang lurus seperti dalam gambar rajah. Diberi ${sbS('BAC')} = ${u}°, ${sbS('CAD')} = ${v}° dan ${sbS('ACB')} = ${w}°. Hitung nilai`, sbS('BCD'), sbS('ADC')), sbAb(`${sbS('BCD')} = ${180 - a}°`, `${sbS('ADC')} = ${u + w}°`), [`${sbS('BAD')} = ${u}° + ${v}° = ${a}°`, `${sbS('BCD')} = 180° − ${a}° = ${180 - a}° (sudut bertentangan)`, `${sbS('ABC')} = 180° − ${u}° − ${w}° = ${180 - u - w}°`, `${sbS('ADC')} = 180° − ${180 - u - w}° = ${u + w}° (sudut bertentangan)`], { p, seg: ['AB', 'BC', 'CD', 'DA', ['AC', 'pa']], isi: [['ABCD', 'gr']], ang: [['BAC', `${u}°`], ['CAD', `${v}°`], ['ACB', `${w}°`]], j: [['ADC', u + w]] }); },
+  r => { const [a, c] = r.p([[118, 126], [110, 130], [124, 112], [128, 122], [115, 117]]), e = 360 - a - c, A = 150, B = A + 180 - a, D = B + 360 - 2 * c, p = sbC({ A, B, C: (B + D) / 2, D, F: A - 180 + a, E: (D + A + 180 + a) / 2 }); return sbQ(`Sebuah tingkap berbentuk heksagon *ABCDEF* dipasang di dalam bingkai bulat supaya semua bucunya menyentuh bingkai itu. Diberi ${sbS('FAB')} = ${a}° dan ${sbS('BCD')} = ${c}°. Dengan menyambungkan titik *A* dan titik *D*, hitung nilai ${sbS('DEF')}.`, `${sbS('DEF')} = ${e}°`, [`*ABCD* ialah sisi empat kitaran, maka ${sbS('BAD')} = 180° − ${c}° = ${180 - c}°.`, `${sbS('DAF')} = ${a}° − ${180 - c}° = ${a + c - 180}°`, `*ADEF* ialah sisi empat kitaran, maka ${sbS('DEF')} = 180° − ${a + c - 180}° = ${e}°.`], { p, seg: ['AB', 'BC', 'CD', 'DE', 'EF', 'FA'], isi: [['ABCDEF', 'tr']], ang: [['FAB', `${a}°`], ['BCD', `${c}°`]], j: [['DEF', e]] }); },
+  r => { const e = r.p([128, 132, 136, 140, 144, 130, 138]), c = 180 - (360 - 2 * e), p = sbC({ A: 180, D: 0, C: c, B: (180 + c) / 2 }, SBO); p.E = [1 + sbJar(p.C, p.D), 0]; return sbQ(`${SBGO}. *AODE* ialah garis lurus dan *CD* = *DE*. Hitung nilai *x*.`, `*x* = ${(180 - e) / 2}°`, [`${sbS('ADC')} = 180° − ${e}° = ${180 - e}° (sudut bertentangan)`, `${sbS('CDE')} = 180° − ${180 - e}° = ${e}° (sudut pada garis lurus)`, `*CD* = *DE*, maka *x* = (180° − ${e}°) ÷ 2 = ${(180 - e) / 2}°`], { p, seg: ['AB', 'BC', 'CD', ['AE', 'pa'], 'CE'], tik: [['CD', 2], ['DE', 2]], ang: [['ABC', `${e}°`], ['CED', 'x']], v: { x: (180 - e) / 2 } }); },
+  r => { const a = r.i(68, 82), c = [1.3, 0], p = sbC({ D: 34, C: -34, A: 148, B: 34 - 2 * a }), pot = (u, v) => { const q = sbAdd(v, u, -1), l = Math.hypot(...q), n = [q[0] / l, q[1] / l], w = sbAdd(v, c, -1); return sbAdd(v, n, -2 * (n[0] * w[0] + n[1] * w[1])); }; p.E = pot(p.A, p.D); p.F = pot(p.B, p.C); return sbQ(sbJ(`Gambar rajah menunjukkan dua bulatan yang bersilang di titik *C* dan titik *D*. *ADE* dan *BCF* ialah garis lurus. Diberi ${sbS('DAB')} = ${a}°.`, `Hitung nilai ${sbS('DEF')}.`, `Adakah *AB* selari dengan *EF*? ${SBSBB}`), sbAb(`${sbS('DEF')} = ${180 - a}°`, `Ya, kerana ${sbS('DAB')} + ${sbS('DEF')} = 180° (sudut pedalaman).`), [`${sbS('DCF')} = ${sbS('DAB')} = ${a}° (sudut peluaran sisi empat kitaran *ABCD*)`, `${sbS('DEF')} = 180° − ${a}° = ${180 - a}° (sudut bertentangan dalam sisi empat kitaran *CDEF*)`, `${a}° + ${180 - a}° = 180°, maka *AB* adalah selari dengan *EF*.`], { circ: [[0, 0, 1], [c[0], c[1], sbJar(c, p.D)]], p, seg: ['AB', 'AE', 'BF', 'EF', ['CD', 'pa']], ang: [['DAB', `${a}°`]], j: [['DEF', 180 - a]] }); }
+];
+SB.k62 = (r, i) => sbPilih(SBK2, r, i);
+
+/* =================== 6.3 · mudah =================== */
+const SBTJ = 'Jejari adalah berserenjang dengan tangen di titik ketangenan.';
+const SBDT = 'Dua tangen dari satu titik luar yang sama adalah sama panjang.';
+const SBSS = 'Sudut di antara tangen dengan perentas sama dengan sudut dalam tembereng selang-seli.';
+const SBTGL = 'tangen kepada bulatan';
+// segi tiga L = [A, B, C] pada lilitan, tangen P–C–Q di C (di bawah). ∠PCA = b (= ∠ABC), ∠QCB = a (= ∠BAC); P di kiri
+const sbSel = (L, P, Q, a, b, r, k = 1.05) => ({ p: Object.assign(sbC({ [L[2]]: 270, [L[0]]: 270 - 2 * b, [L[1]]: 270 + 2 * a }), { [P]: sbTt(270, -k), [Q]: sbTt(270, k) }), bebas: P + Q, seg: [[P + Q, 'gr'], L[0] + L[1], L[1] + L[2], L[2] + L[0]], r: sbPut(r) });
+SB.kenal63 = (r, i) => {
+  const k = sbK(r, i, 3), [P, Q, R, S, U, V] = ['P', 'Q', 'R', 'S', 'U', 'V'], a = 62 + r.i(-10, 10), p = sbC({ X: a, Y: a - 120, A: a + 85, B: a + 160 }); Object.assign(p, { P: sbTt(a, .95), Q: sbTt(a, -.8), R: sbTt(a - 120, .7), S: sbTt(a - 120, -.7) }); const u = sbAdd(p.B, p.A, -1), l = Math.hypot(...u); p.U = sbAdd(p.A, u, -.42 / l); p.V = sbAdd(p.B, u, .42 / l);
+  const o = { p, bebas: 'PQRSUV', seg: [['PQ', 'gr'], ['RS', 'pu'], ['UV', 'am']], r: [r.p([0, 90, 180, 270]), r.p([1, -1])] }, Q0 = 'Gambar rajah menunjukkan sebuah bulatan dan tiga garis lurus.';
+  if (k === 0) return sbQ(sbJ(Q0, 'Namakan semua tangen kepada bulatan itu.', 'Namakan titik ketangenan bagi setiap tangen itu.'), sbAb('*PQ* dan *RS*', '*X* bagi *PQ* dan *Y* bagi *RS*'), ['Tangen menyentuh bulatan pada satu titik sahaja.', '*PQ* menyentuh bulatan di *X* dan *RS* menyentuh bulatan di *Y*.'], o);
+  if (k === 1) return sbQ(`${Q0} Adakah *UV* ialah tangen kepada bulatan itu? ${SBSBB}`, 'Bukan, kerana *UV* melalui dua titik pada bulatan, iaitu *A* dan *B*.', ['Tangen kepada bulatan menyentuh bulatan pada satu titik sahaja.', '*UV* memotong bulatan di titik *A* dan titik *B*.'], o);
+  return sbQ(`${Q0} Antara titik *A*, *B*, *X* dan *Y*, yang manakah titik ketangenan? ${SBSBB}`, '*X* dan *Y*, kerana di titik itu garis lurus menyentuh bulatan pada satu titik sahaja.', ['Titik ketangenan ialah titik sentuhan di antara tangen dengan bulatan.', '*A* dan *B* terletak pada *UV* yang memotong bulatan pada dua titik.'], o);
+};
+SB.tegak63 = (r, i) => {
+  const [A, B, C, D] = r.p(SBH), n = r.i(34, 62), k = sbK(r, i, 3), P = [1 / Math.cos(n * Math.PI / 180), 0], o = { p: Object.assign(sbC({ [B]: n }, SBO), { [A]: P }), bebas: C, seg: [['O' + A, 'pa'], ['O' + B, 'pa'], [A + C, 'gr']], r: sbPut(r) }; o.p[C] = sbTt(n, .5);
+  const Q = `${SBGO}. *${A}${B}${C}* ialah ${SBTGL} di titik *${B}*.`;
+  if (k === 1) return sbQ(`${Q} Hitung nilai *x*.`, `*x* = ${n}°`, [`${sbS('O', B, A)} = 90° (tangen dan jejari)`, `*x* = 180° − 90° − ${90 - n}°`, `*x* = ${n}°`], Object.assign(o, { ang: [['O' + A + B, `${90 - n}°`], [A + 'O' + B, 'x']], v: { x: n } }));
+  if (k === 2) { o.p[D] = [-1, 0]; o.seg[0] = [D + A, 'pa']; return sbQ(`${Q} *${D}O${A}* ialah garis lurus. Hitung nilai *x*.`, `*x* = ${90 - n}°`, [`${sbS(A, 'O', B)} = 180° − ${180 - n}° = ${n}°`, `${sbS('O', B, A)} = 90° (tangen dan jejari)`, `*x* = 90° − ${n}° = ${90 - n}°`], Object.assign(o, { ang: [[B + 'O' + D, `${180 - n}°`], ['O' + A + B, 'x']], v: { x: 90 - n } })); }
+  return sbQ(`${Q} Hitung nilai *x*.`, `*x* = ${90 - n}°`, [`${sbS('O', B, A)} = 90° (tangen dan jejari)`, `*x* = 180° − 90° − ${n}°`, `*x* = ${90 - n}°`], Object.assign(o, { ang: [[A + 'O' + B, `${n}°`], ['O' + A + B, 'x']], v: { x: 90 - n } }));
+};
+const sbDua = (P, A, B, n, r) => ({ p: Object.assign(sbC({ [A]: n, [B]: -n }, SBO), { [P]: [1 / Math.cos(n * Math.PI / 180), 0] }), seg: [['O' + A, 'pa'], ['O' + B, 'pa'], [P + A, 'gr'], [P + B, 'gr'], ['O' + P, 'mu', 1]], r: sbPut(r) });
+SB.dua63 = (r, i) => {
+  const [P, A, B] = r.p([['P', 'A', 'B'], ['T', 'R', 'S'], ['K', 'L', 'M'], ['Q', 'P', 'R']]), n = r.i(52, 68), L = r.i(8, 24), k = sbK(r, i, 2), o = sbDua(P, A, B, n, r), Q = `${SBGO}. *${P}${A}* dan *${P}${B}* ialah tangen kepada bulatan.`;
+  if (k) return sbQ(sbJ(`${Q} Diberi *${P}${A}* = ${L} cm dan ${sbS(A, P, 'O')} = ${90 - n}°. Nyatakan`, `panjang *${P}${B}*`, `nilai ${sbS(B, P, 'O')}`, `nilai ${sbS('O', A, P)}`), sbAb(`${L} cm`, `${90 - n}°`, '90°'), [`*${P}${B}* = *${P}${A}* = ${L} cm (dua tangen dari titik *${P}*)`, `${sbS(B, P, 'O')} = ${sbS(A, P, 'O')} = ${90 - n}°`, SBTJ], Object.assign(o, { ang: [[A + P + 'O', `${90 - n}°`]], len: [[P + A, `${L} cm`]], j: [[B + P + 'O', 90 - n]] }));
+  return sbQ(`${Q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${90 - n}°, *y* = ${L}`, [`${sbS('O', A, P)} = 90° (tangen dan jejari)`, `*x* = 180° − 90° − ${n}° = ${90 - n}°`, `*${P}${B}* = *${P}${A}*, maka *y* = ${L}.`], Object.assign(o, { ang: [[A + 'O' + P, `${n}°`], [A + P + 'O', 'x']], len: [[P + A, `${L} cm`], [P + B, 'y cm']], v: { x: 90 - n }, vl: { 'y cm': `${L} cm` } }));
+};
+const SBHT = [['A', 'B', 'C', 'P', 'Q'], ['K', 'L', 'M', 'P', 'N'], ['D', 'E', 'F', 'S', 'T'], ['R', 'S', 'T', 'P', 'Q']];
+SB.selang = (r, i) => {
+  const [A, B, C, P, Q] = r.p(SBHT), a = r.i(44, 72), b = r.i(44, Math.min(74, 128 - a)), k = sbK(r, i, 2), o = sbSel([A, B, C], P, Q, a, b, r), q = `Dalam gambar rajah, *${P}${C}${Q}* ialah ${SBTGL} di titik *${C}*.`;
+  if (k) return sbQ(`${q} Hitung nilai *x*.`, `*x* = ${b}°`, [`*x* ialah sudut dalam tembereng selang-seli bagi ${sbS(P, C, A)}.`, `*x* = ${sbS(P, C, A)} = ${b}°`], Object.assign(o, { ang: [[P + C + A, `${b}°`], [A + B + C, 'x']], v: { x: b } }));
+  return sbQ(`${q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${b}°, *y* = ${a}°`, [`*x* = ${sbS(P, C, A)} = ${b}° (sudut dalam tembereng selang-seli)`, `*y* = ${sbS(B, A, C)} = ${a}° (sudut dalam tembereng selang-seli)`], Object.assign(o, { ang: [[P + C + A, `${b}°`], [A + B + C, 'x'], [B + A + C, `${a}°`], [Q + C + B, 'y']], v: { x: b, y: a } }));
+};
+SB.nama63 = r => { const [A, B, C, P, Q] = r.p(SBHT), a = r.i(48, 68), b = r.i(48, 68), o = sbSel([A, B, C], P, Q, a, b, r); return sbQ(sbJ(`Dalam gambar rajah, *${P}${C}${Q}* ialah ${SBTGL}. Namakan sudut dalam tembereng selang-seli bagi`, sbS(P, C, A), sbS(Q, C, B)), sbAb(sbS(A, B, C), sbS(B, A, C)), [`${sbS(P, C, A)} terletak di antara tangen dengan perentas *${A}${C}*. Sudut yang dicangkum oleh perentas *${A}${C}* dalam tembereng selang-seli ialah ${sbS(A, B, C)}.`, `${sbS(Q, C, B)} terletak di antara tangen dengan perentas *${B}${C}*. Sudut yang dicangkum oleh perentas *${B}${C}* dalam tembereng selang-seli ialah ${sbS(B, A, C)}.`], o); };
+const SBSEP = [[4, 'tidak bersentuhan', [[2.4, .7], [2.7, 1], [2.5, .8]]], [3, 'bersentuhan di luar', [[1.7, .7], [2, 1], [1.6, .6]]], [2, 'bersilang pada dua titik', [[1.2, .7], [1.2, 1], [1.3, .8]]], [1, 'bersentuhan di dalam', [[.4, .6], [.3, .7], [.5, .5]]], [0, 'tidak bersentuhan dan satu bulatan berada di dalam bulatan yang satu lagi', [[.2, .5], [.3, .45], [0, .6]]]];
+const sbSepFig = (n, v, r) => { const [d, j] = SBSEP.find(s => s[0] === n)[2][v]; return { circ: [[0, 0, 1], [d, 0, j]], p: { a: [0, 0], b: [d, 0] }, r: [r.p([0, 0, 30, 330, 180]), 1], nama: 'Dua bulatan' }; };
+// garis tangen sepunya: luar (kos = (R − j)/d) dan dalam (kos = (R + j)/d)
+function sbSepJwb(n, v, r) { const o = sbSepFig(n, v, r), [[, , R], [d, , j]] = o.circ; let h = 0; const tambah = (q, s, m) => { const w = Math.acos(Math.max(-1, Math.min(1, q))) * 180 / Math.PI, u = sbP(w * m), A = [u[0] * R, u[1] * R], B = [d + u[0] * j * s, u[1] * j * s], l = sbJar(A, B), t = l > .05 ? [(B[0] - A[0]) / l, (B[1] - A[1]) / l] : [-u[1], u[0]], c = String.fromCharCode(99 + h); h += 2; const e = String.fromCharCode(98 + h); o.p[c] = sbAdd(A, t, -.45 - (l > .05 ? 0 : .5)); o.p[e] = sbAdd(B, t, .45 + (l > .05 ? 0 : .5)); (o.seg = o.seg || []).push([c + e, 'gr']); };
+  if (n >= 2) [1, -1].forEach(m => tambah((R - j) / d, 1, m)); if (n === 4) [1, -1].forEach(m => tambah((R + j) / d, -1, m)); if (n === 3) tambah(1, -1, 1); if (n === 1) tambah(1, 1, 1); return o; }
+SB.sepunya = (r, i) => { const n = i == null ? r.i(0, 4) : [4, 2, 3, 1, 0][i % 5], v = r.i(0, 2), z = r.i(0, 1e6), kk = () => ({ p: a => a[z % a.length] }), [, t] = SBSEP.find(s => s[0] === n), q = sbQ('Gambar rajah menunjukkan dua bulatan. Berapakah bilangan tangen sepunya bagi dua bulatan itu?', n ? `${n} tangen sepunya` : 'Tiada tangen sepunya', [`Dua bulatan itu ${t}.`, n ? `Bilangan garis lurus yang menjadi tangen kepada kedua-dua bulatan ialah ${n}.` : 'Tiada garis lurus yang boleh menjadi tangen kepada kedua-dua bulatan itu.'], sbSepFig(n, v, kk())); if (n) q.figAns = sbR(sbSepJwb(n, v, kk())); return q; };
+const SBISI3 = [
+  ['Garis lurus yang menyentuh sebuah bulatan pada satu titik sahaja dinamakan ___.', 'tangen', 'Garis yang melalui dua titik pada bulatan bukan tangen.'],
+  ['Titik sentuhan di antara tangen dengan bulatan dinamakan titik ___.', 'ketangenan', 'Setiap tangen mempunyai satu titik ketangenan.'],
+  ['Sudut di antara tangen dengan jejari di titik ketangenan ialah ___.', '90°', SBTJ],
+  ['Panjang dua tangen dari satu titik luar ke sebuah bulatan adalah ___.', 'sama', SBDT],
+  ['Garis lurus yang menjadi tangen kepada dua bulatan dinamakan tangen ___.', 'sepunya', 'Contohnya, lantai yang rata ialah tangen sepunya bagi dua roda sebuah basikal.']
+];
+SB.isi63 = (r, i) => { const [q, a, w] = i == null ? r.p(SBISI3) : SBISI3[i % 5]; return sbQ(`Isi tempat kosong.<br>${q}`, vcap(a), [w]); };
+const SBRUANG = `<svg viewBox="-150 -120 300 240" role="img" aria-label="Ruang untuk membina bulatan"><rect x="-140" y="-110" width="280" height="220" rx="10" style="fill:none;stroke:var(--mu)" stroke-width="1.5" stroke-dasharray="6 6"/></svg>`;
+SB.binaDua = r => { const j = r.p([[3, 7], [2.5, 6], [3, 8], [3.5, 7.5]]), d = j[1] / j[0], h = Math.acos(1 / d) * 180 / Math.PI; return sbQ(`Bina sebuah bulatan berpusat *O* dengan jejari ${j[0]} cm. Tandakan titik *P* supaya *OP* = ${j[1]} cm. Seterusnya, bina dua tangen dari titik *P* kepada bulatan itu.`, '*PA* dan *PB* ialah dua tangen itu. Rujuk rajah.', ['Lukis bulatan dan garis *OP*.', 'Bina pembahagi dua sama serenjang bagi *OP* untuk mendapat titik tengah *M*.', 'Lukis bulatan berpusat *M* yang melalui *O*. Bulatan ini memotong bulatan asal di *A* dan *B*.', `Lukis garis *PA* dan *PB*. ${sbS('OAP')} = ${sbS('OBP')} = 90° kerana *OP* ialah diameter bulatan berpusat *M*.`], { circ: [[0, 0, 1], [d / 2, 0, d / 2]], p: Object.assign(sbC({ A: h, B: -h }, SBO), { P: [d, 0], M: [d / 2, 0] }), seg: [['OP', 'mu', 1], ['PA', 'gr'], ['PB', 'gr'], ['OA', 'pa'], ['OB', 'pa']], rt: ['OAP', 'OBP'], soal: false, j: [], sk: j[0] }, { kind: 'lukis', fig: SBRUANG }); };
+SB.binaTgn = r => {
+  const a = r.i(0, 11) * 30 + 10, z = [0, 1];
+  const o = { p: Object.assign(sbC({ A: a }, SBO)), r: z }, q = sbQ('Gambar rajah menunjukkan sebuah bulatan berpusat *O* dan titik *A* pada lilitan. Bina tangen kepada bulatan itu di titik *A*.', 'Garis lurus yang melalui *A* dan berserenjang dengan *OA*. Rujuk rajah.', ['Sambungkan *O* dan *A* dengan garis lurus.', `Bina garis yang membentuk sudut 90° dengan *OA* di titik *A*.`, 'Garis itu ialah tangen kepada bulatan di titik *A*.'], o, { kind: 'lukis' });
+  q.figAns = sbR({ p: Object.assign(sbC({ A: a }, SBO), { p: sbTt(a, .9), q: sbTt(a, -.9) }), seg: [['OA', 'pa'], ['pq', 'gr']], rt: ['OAp'], r: z }); return q;
+};
+
+/* =================== 6.3 · sederhana =================== */
+const SBTRI = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [7, 24, 25], [9, 12, 15], [12, 16, 20], [10, 24, 26], [15, 20, 25]];
+SB.pita63 = (r, i) => {
+  const [a, b, c] = r.p(SBTRI.filter(t => t[1] / t[0] < 2.5)), k = sbK(r, i, 3), n = Math.atan(b / a) * 180 / Math.PI, o = { p: Object.assign(sbC({ A: n }, SBO), { P: [c / a, 0] }), seg: [['OA', 'pa'], ['PA', 'gr'], ['OP', 'mu']], r: sbPut(r), sk: a }, Q = `${SBGO}. *PA* ialah ${SBTGL} di titik *A*.`;
+  if (k === 0) return sbQ(`${Q} Hitung panjang *OP*.`, `*OP* = ${c} cm`, [`${sbS('OAP')} = 90° (tangen dan jejari)`, `*OP*² = ${a}² + ${b}² = ${c * c}`, `*OP* = ${rt(c * c)} = ${c} cm`], Object.assign(o, { len: [['OA', `${a} cm`], ['PA', `${b} cm`]] }));
+  if (k === 1) return sbQ(`${Q} Hitung panjang *PA*.`, `*PA* = ${b} cm`, [`${sbS('OAP')} = 90° (tangen dan jejari)`, `*PA*² = ${c}² − ${a}² = ${b * b}`, `*PA* = ${rt(b * b)} = ${b} cm`], Object.assign(o, { len: [['OA', `${a} cm`], ['OP', `${c} cm`]] }));
+  return sbQ(`${Q} Hitung jejari bulatan itu.`, `${a} cm`, [`${sbS('OAP')} = 90° (tangen dan jejari)`, `*OA*² = ${c}² − ${b}² = ${a * a}`, `*OA* = ${rt(a * a)} = ${a} cm`], Object.assign(o, { len: [['PA', `${b} cm`], ['OP', `${c} cm`]] }));
+};
+SB.trig63 = (r, i) => {
+  const n = r.i(54, 68), k = sbK(r, i, 2), T = Math.tan(n * Math.PI / 180), o = sbDua('Q', 'P', 'R', n, r), Q = `${SBGO}. Tangen *PQ* dan tangen *RQ* bertemu di titik *Q*.`;
+  if (k) { const j = r.i(4, 9), y = j * T; return sbQ(sbJ(`${Q} Jejari bulatan itu ialah ${j} cm. Hitung`, 'nilai *x*', `panjang *QR*, dalam cm. ${SBDUA}`), sbAb(`*x* = ${n}°`, `*QR* = ${sb2(y)} cm`), [`*x* = ${sbS('POQ')} = 180° − 90° − ${90 - n}° = ${n}°`, `tan ${n}° = ${fr('*QR*', j)}`, `*QR* = ${j} × tan ${n}° = ${sb2(y)} cm`], Object.assign(o, { ang: [['PQO', `${90 - n}°`], ['ROQ', 'x']], len: [['OP', `${j} cm`]], v: { x: n }, sk: j })); }
+  const L = r.i(9, 20), j = L / T; return sbQ(sbJ(`${Q} Hitung`, 'nilai *x*', 'nilai *y*', `jejari bulatan, dalam cm. ${SBDUA}`), sbAb(`*x* = ${90 - n}°`, `*y* = ${L}`, `${sb2(j)} cm`), [`*x* = 180° − 90° − ${n}° = ${90 - n}°`, `*RQ* = *PQ*, maka *y* = ${L}.`, `tan ${90 - n}° = ${fr('*OP*', L)}`, `*OP* = ${L} × tan ${90 - n}° = ${sb2(j)} cm`], Object.assign(o, { ang: [['POQ', `${n}°`], ['PQO', 'x']], len: [['PQ', `${L} cm`], ['RQ', 'y cm']], v: { x: 90 - n }, vl: { 'y cm': `${L} cm` }, sk: j }));
+};
+SB.jumlah63 = (r, i) => {
+  const [P, A, B] = r.p([['P', 'A', 'B'], ['T', 'R', 'S'], ['K', 'L', 'M']]), t = 2 * r.i(20, 34), n = 90 - t / 2, k = sbK(r, i, 3), o = sbDua(P, A, B, n, r); o.seg.pop(); const Q = `${SBGO}. *${P}${A}* dan *${P}${B}* ialah tangen kepada bulatan.`;
+  if (k === 1) return sbQ(`${Q} Hitung nilai *x*.`, `*x* = ${t}°`, [`${sbS('O', A, P)} = ${sbS('O', B, P)} = 90°`, `*x* = 360° − 90° − 90° − ${180 - t}°`, `*x* = ${t}°`], Object.assign(o, { ang: [[A + 'O' + B, `${180 - t}°`], [A + P + B, 'x']], v: { x: t } }));
+  if (k === 2) { o.seg = [[P + A, 'gr'], [P + B, 'gr'], [A + B, 'pa']]; delete o.p.O; return sbQ(`Gambar rajah menunjukkan sebuah bulatan. *${P}${A}* dan *${P}${B}* ialah tangen kepada bulatan. Hitung nilai *x*.`, `*x* = ${n}°`, [`*${P}${A}* = *${P}${B}* (dua tangen dari titik *${P}*)`, `Maka, segi tiga *${P}${A}${B}* ialah segi tiga sama kaki.`, `*x* = (180° − ${t}°) ÷ 2 = ${n}°`], Object.assign(o, { ang: [[A + P + B, `${t}°`], [P + A + B, 'x']], v: { x: n } })); }
+  return sbQ(`${Q} Hitung nilai *x*.`, `*x* = ${180 - t}°`, [`${sbS('O', A, P)} = ${sbS('O', B, P)} = 90° (tangen dan jejari)`, 'Jumlah sudut pedalaman sisi empat ialah 360°.', `*x* = 360° − 90° − 90° − ${t}°`, `*x* = ${180 - t}°`], Object.assign(o, { ang: [[A + P + B, `${t}°`], [A + 'O' + B, 'x']], v: { x: 180 - t } }));
+};
+SB.selang2 = (r, i) => {
+  const k = sbK(r, i, 3);
+  if (k === 0) { const n = r.p([36, 38, 40, 42, 44, 46]), x = 90 - n / 2 - n, D = 270 + 180 + (90 - n) * 0 + 0, p = sbC({ A: 270, C: 270 + 2 * n, D: 270 + 2 * n + 180 - n }); p.B = sbX(p.D, p.C, p.A, sbTt(270, 1)); return sbQ(`Dalam gambar rajah, *AB* ialah ${SBTGL} di titik *A* dan *DCB* ialah garis lurus. Diberi *DA* = *DC* dan ${sbS('BAC')} = ${n}°. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('ADC')} = ${sbS('BAC')} = ${n}° (sudut dalam tembereng selang-seli)`, `${sbS('DCA')} = (180° − ${n}°) ÷ 2 = ${90 - n / 2}° (segi tiga sama kaki)`, `*x* + ${n}° = ${90 - n / 2}° (sudut peluaran segi tiga *ACB*)`, `*x* = ${x}°`], { p, seg: [['AB', 'gr'], 'AC', 'AD', 'DB'], tik: [['DA', 2], ['DC', 2]], ang: [['BAC', `${n}°`], ['ABC', 'x']], v: { x } }); }
+  if (k === 1) { const n = r.i(28, 46), x = 90 - n, p = sbC({ R: 130, S: -50, P: -50 + 2 * (90 - n) }, SBO), d = 130 - 2 * n; p.P = sbP(d); p.Q = sbTt(d, -1.1); return sbQ(`${SBGO}. *ROS* ialah garis lurus dan *PQ* ialah tangen kepada bulatan di titik *P*. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('RPS')} = 90° (dicangkum oleh diameter)`, `${sbS('PRS')} = 180° − 90° − ${n}° = ${x}°`, `*x* = ${sbS('PRS')} = ${x}° (sudut dalam tembereng selang-seli)`], { p, bebas: 'Q', seg: [['RS', 'pa'], 'RP', 'PS', ['PQ', 'gr']], ang: [['PSR', `${n}°`], ['SPQ', 'x']], v: { x }, r: sbPut(r) }); }
+  const n = r.i(56, 74), x = 180 - 2 * n, o = sbSel(['K', 'M', 'L'], 'N', 'P', n, n, r); return sbQ(`Dalam gambar rajah, *NLP* ialah ${SBTGL} di titik *L*. Diberi *LK* = *LM* dan ${sbS('KLN')} = ${n}°. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('KML')} = ${sbS('KLN')} = ${n}° (sudut dalam tembereng selang-seli)`, `${sbS('LKM')} = ${sbS('KML')} = ${n}° (segi tiga sama kaki)`, `*x* = 180° − ${n}° − ${n}° = ${x}°`], Object.assign(o, { tik: [['LK', 2], ['LM', 2]], ang: [['KLN', `${n}°`], ['KLM', 'x']], v: { x } }));
+};
+SB.sandar63 = r => { const n = r.i(22, 31), h = 90 - 2 * n, Y = Math.tan(h * Math.PI / 180), p = { O: [0, 0], C: [0, 1], B: [-Y, 1] }; p.A = [-Math.tan((90 - n) * Math.PI / 180), 1]; return sbQ(`${SBGO}. *ABC* ialah ${SBTGL} di titik *C*. Diberi *AB* = *OB* dan ${sbS('BAO')} = ${n}°. Hitung nilai *x*.`, `*x* = ${h}°`, [`*AB* = *OB*, maka ${sbS('AOB')} = ${sbS('BAO')} = ${n}°.`, `${sbS('OBC')} = ${n}° + ${n}° = ${2 * n}° (sudut peluaran segi tiga)`, `${sbS('OCB')} = 90° (tangen dan jejari)`, `*x* = 180° − 90° − ${2 * n}° = ${h}°`], { p, seg: [['AC', 'gr'], ['OA', 'pa'], ['OB', 'pa'], ['OC', 'pa']], tik: [['AB', 2], ['OB', 2]], tp: .42, ang: [['BAO', `${n}°`], ['BOC', 'x']], v: { x: h }, r: [r.p([0, 180]), r.p([1, -1])] }); };
+SB.luas63 = r => { const [a, b, c] = r.p(SBTRI.filter(t => t[1] / t[0] < 2.5)), n = Math.atan(b / a) * 180 / Math.PI; return sbQ(sbJ(`${SBGO} dan berjejari ${a} cm. *PA* dan *PB* ialah tangen kepada bulatan. Diberi *OP* = ${c} cm. Hitung`, 'panjang *PB*', 'luas sisi empat *OAPB*'), sbAb(`${b} cm`, `${a * b} cm²`), [`*PB* = ${rt(`${c}² − ${a}²`)} = ${b} cm`, `Luas segi tiga *OBP* = ${fr(1, 2)} × ${b} × ${a} = ${a * b / 2} cm²`, `Segi tiga *OAP* dan segi tiga *OBP* adalah kongruen.`, `Luas *OAPB* = 2 × ${a * b / 2} = ${a * b} cm²`], Object.assign(sbDua('P', 'A', 'B', n, r), { sk: a, len: [['OA', `${a} cm`], ['OP', `${c} cm`]] })); };
+SB.pasang63 = r => { const h = sbShuf(r, ['a', 'b', 'c', 'd', 'e', 'f']), a = r.i(54, 62), b = r.i(54, 62), o = sbSel(['a', 'b', 'c'], 'p', 'q', a, b, r); const T = [['pca', h[0]], ['cab', h[1]], ['abc', h[2]], ['qcb', h[3]]], u = (x, y) => [x, y].sort(), A = u(h[0], h[2]), B = u(h[1], h[3]); return sbQ('Dalam gambar rajah, garis yang menyentuh bulatan ialah tangen. Nyatakan dua pasang sudut yang sama besar.', `*${A[0]}* = *${A[1]}* dan *${B[0]}* = *${B[1]}*`, [SBSS, `*${h[0]}* dan *${h[2]}* melibatkan perentas yang sama. *${h[1]}* dan *${h[3]}* juga melibatkan perentas yang sama.`], Object.assign(o, { bebas: 'pq', ang: T.map(t => [...t, 'am']) })); };
+SB.silap63 = (r, i) => {
+  const N = r.p(SBNAMA), k = sbK(r, i, 3);
+  if (k === 0) { const [a, b, c] = r.p([[5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15]]), n = Math.atan(b / a) * 180 / Math.PI; return sbQ(`${SBGO}. *PA* ialah ${SBTGL}. ${N} mencari panjang *PA* seperti yang berikut.<br>*PA* = ${rt(`${c}² + ${a}²`)}<br>Adakah cara ${N} betul? ${SBSBB}`, `Tidak betul. *OP* ialah hipotenus, maka *PA* = ${rt(`${c}² − ${a}²`)} = ${b} cm.`, [`${sbS('OAP')} = 90°, maka sisi yang bertentangan dengannya, *OP*, ialah hipotenus.`, `*PA*² = ${c}² − ${a}² = ${b * b}`, `*PA* = ${b} cm`], { p: Object.assign(sbC({ A: n }, SBO), { P: [c / a, 0] }), sk: a, seg: [['OA', 'pa'], ['PA', 'gr'], ['OP', 'mu']], len: [['OA', `${a} cm`], ['OP', `${c} cm`]], r: sbPut(r) }); }
+  const a = r.i(48, 66), b = r.i(48, 66), o = sbSel(['A', 'B', 'C'], 'P', 'Q', a, b, r);
+  if (k === 1 && a !== b) return sbQ(`Dalam gambar rajah, *PCQ* ialah ${SBTGL}. ${N} menulis ${sbS('BAC')} = ${sbS('PCA')} = ${b}°.<br>Kenal pasti kesilapan ${N}. Seterusnya, nyatakan sudut yang bernilai ${b}°.`, `${sbS('BAC')} bukan sudut dalam tembereng selang-seli bagi ${sbS('PCA')}. Sudut yang bernilai ${b}° ialah ${sbS('ABC')}.`, [`${sbS('PCA')} terletak di antara tangen dengan perentas *AC*.`, `Sudut yang dicangkum oleh perentas *AC* dalam tembereng selang-seli ialah ${sbS('ABC')}.`], Object.assign(o, { ang: [['PCA', `${b}°`]], j: [['ABC', b]] }));
+  const t = 2 * r.i(22, 33), n = 90 - t / 2, u = sbDua('P', 'A', 'B', n, r); u.seg.pop(); return sbQ(`${SBGO}. *PA* dan *PB* ialah tangen kepada bulatan. ${N} menulis ${sbS('AOB')} = 2 × ${t}° = ${2 * t}°.<br>Adakah jawapan ${N} betul? ${SBSBB}`, `Tidak betul. *P* bukan titik pada lilitan. ${sbS('AOB')} = 180° − ${t}° = ${180 - t}°`, [`${sbS('OAP')} = ${sbS('OBP')} = 90° (tangen dan jejari)`, `${sbS('AOB')} = 360° − 90° − 90° − ${t}° = ${180 - t}°`], Object.assign(u, { ang: [['APB', `${t}°`]], j: [['AOB', 180 - t]] }));
+};
+const SBBS3 = [
+  ['Garis lurus yang memotong sebuah bulatan pada dua titik ialah tangen.', 'Salah. Tangen menyentuh bulatan pada satu titik sahaja.'],
+  ['Hanya dua tangen boleh dilukis dari satu titik di luar sebuah bulatan.', 'Betul. Dua tangen itu juga adalah sama panjang.'],
+  ['Satu tangen boleh dilukis dari satu titik di dalam sebuah bulatan.', 'Salah. Setiap garis lurus yang melalui titik di dalam bulatan akan memotong bulatan pada dua titik.'],
+  ['Dua bulatan yang bersilang pada dua titik mempunyai empat tangen sepunya.', 'Salah. Dua bulatan yang bersilang hanya mempunyai dua tangen sepunya.'],
+  ['Tangen di kedua-dua hujung satu diameter adalah selari.', 'Betul. Kedua-dua tangen itu berserenjang dengan diameter yang sama.'],
+  ['Jika sudut di antara tangen dengan perentas ialah 90°, maka perentas itu ialah diameter.', 'Betul. Garis yang berserenjang dengan tangen di titik ketangenan melalui pusat bulatan.']
+];
+SB.bs63 = (r, i) => { const [s, a] = i == null ? r.p(SBBS3) : SBBS3[(i + 2) % 6]; return sbQ(SBBSQ + s, a, ['Bandingkan pernyataan itu dengan sifat tangen kepada bulatan.']); };
+
+/* =================== 6.3 · sukar =================== */
+const sbAtan = v => Math.atan(v) * 180 / Math.PI, sbAcos = v => Math.acos(v) * 180 / Math.PI;
+const SBK3 = [
+  r => { const [R, j] = r.p([[5, 3], [6, 4], [7, 4], [8, 5], [9, 6]]), k = j / R, d = Math.sqrt((1 + k) ** 2 - (1 - k) ** 2), x = sbAcos((R - j) / (R + j)); return sbQ(`Gambar rajah menunjukkan dua bulatan yang bersentuhan, berpusat di *A* dan di *B* dengan jejari ${R} cm dan ${j} cm masing-masing. *PQRS* ialah tangen sepunya kepada kedua-dua bulatan. Hitung nilai *x*. ${SBDUA}`, `*x* = ${sb2(x)}°`, [`*AB* = ${R} + ${j} = ${R + j} cm`, `*AQ* dan *BR* adalah berserenjang dengan *PQRS*.`, `Beza tinggi *A* dan *B* = ${R} − ${j} = ${R - j} cm`, `kos *x* = ${fr(R - j, R + j)}`, `*x* = ${sb2(x)}°`], { circ: [[0, 0, 1], [d, k - 1, k]], p: { A: [0, 0], B: [d, k - 1], Q: [0, -1], R: [d, -1], P: [-1, -1], S: [d + k + .3, -1] }, bebas: 'PS', seg: [['PS', 'gr'], ['AQ', 'pa'], ['BR', 'pa'], 'AB'], len: [['AQ', `${R} cm`], ['BR', `${j} cm`]], ang: [['BAQ', 'x']], v: { x }, vt: { x: sb2(x) + '°' }, sk: R }); },
+  r => { const [R, j, t] = r.p([[6, 4, 128], [8, 5, 124], [9, 6, 120], [7, 5, 126], [10, 6, 122]]), h = t / 2, k = j / R, c = Math.cos(h * Math.PI / 180), T = Math.tan(h * Math.PI / 180), d = (1 + k) / c, p = Object.assign(sbC({ A: h, B: -h }, SBO), { D: [d, 0], M: [1 / c, 0] }); p.C = sbAdd(p.D, sbP(180 - h), k); p.E = sbAdd(p.D, sbP(180 + h), k); return sbQ(sbJ(`Tali sawat sebuah mesin dipasang secara bersilang pada dua takal yang berpusat di *O* dan di *D*. *AE* dan *BC* ialah tangen sepunya kepada dua takal itu. Diberi *OA* = ${R} cm, *DC* = ${j} cm dan ${sbS('CDE')} = ${t}°. Hitung yang berikut. Bagi (b) dan (c), berikan jawapan betul kepada dua tempat perpuluhan.`, 'Nilai *x*', 'Panjang *AM* dan panjang *CM*, dalam cm', 'Jarak *OD*, dalam cm'), sbAb(`*x* = ${t}°`, `*AM* = ${sb2(R * T)} cm, *CM* = ${sb2(j * T)} cm`, `*OD* = ${sb2((R + j) / c)} cm`), [`${sbS('CME')} = 360° − 90° − 90° − ${t}° = ${180 - t}°`, `${sbS('AMB')} = ${sbS('CME')} = ${180 - t}° (sudut bertentang bucu), maka *x* = 180° − ${180 - t}° = ${t}°.`, `*AM* = ${R} × tan ${h}° = ${sb2(R * T)} cm`, `*CM* = ${j} × tan ${h}° = ${sb2(j * T)} cm`, `*OD* = *OM* + *MD* = ${fr(R, `kos ${h}°`)} + ${fr(j, `kos ${h}°`)} = ${sb2((R + j) / c)} cm`], { circ: [[0, 0, 1], [d, 0, k]], p, seg: [['AE', 'gr'], ['BC', 'gr'], ['OA', 'pa'], ['OB', 'pa'], ['DC', 'pa'], ['DE', 'pa']], ang: [['AOB', 'x'], ['CDE', `${t}°`]], len: [['OA', `${R} cm`], ['DC', `${j} cm`]], v: { x: t }, sk: R }); },
+  r => { const [d, L] = r.p([[60, .8], [64, .6], [70, 1.2], [80, .75], [60, .9]]), j = d / 200, k = L / j, OY = Math.hypot(j, L), a = 2 * sbAtan(1 / k), y = [k, -1], W = sbP(270 + 2 * sbAtan(k)), bulat = Math.abs(OY * 100 - Math.round(OY * 100)) < 1e-9; return sbQ(sbJ(`Sebatang kayu disandarkan pada sebuah tayar seperti dalam gambar rajah. Tayar itu menyentuh lantai di titik *V* dan menyentuh kayu di titik *W*. Kayu itu menyentuh lantai di titik *Y*. Diameter tayar ialah ${d} cm dan jarak *WY* ialah ${L} m. Hitung`, 'jarak *VY*, dalam m', `jarak dari pusat tayar ke titik *Y*, dalam m${bulat ? '' : ', betul kepada dua tempat perpuluhan'}`), sbAb(`*VY* = ${L} m`, `*OY* = ${bulat ? sbN(OY) : sb2(OY)} m`), [`*VY* dan *WY* ialah tangen dari titik *Y*, maka *VY* = *WY* = ${L} m.`, `Jejari = ${d} ÷ 2 = ${d / 2} cm = ${j} m`, `${sbS('OVY')} = 90° (tangen dan jejari)`, `*OY* = ${rt(`${L}² + ${j}²`)} = ${rt(sbN(L * L + j * j))}`, `*OY* = ${bulat ? sbN(OY) : sb2(OY)} m`], { p: { O: [0, 0], V: [0, -1], W, Y: y, w: sbL(y, W, 1.22), l: [-1.1, -1], m: [k + .3, -1] }, seg: [['lm', 'mu'], ['Yw', 'am']], sk: j }); },
+  r => { const [a, b] = r.p([[74, 62], [70, 66], [68, 58], [76, 60], [72, 56]]), o = sbSel(['N', 'P', 'L'], 'K', 'M', b, a, r), x = a + b - 90; o.r = [r.p([-38, 38, 0]), 1]; o.p.O = [0, 0]; o.seg = [['KM', 'gr'], 'LN', 'NP', 'PL', ['OL', 'pa'], ['OP', 'pa']]; return sbQ(`Gambar rajah menunjukkan pandangan atas sebuah tong yang berpusat di *O*. Dinding lurus *KLM* menyentuh tong itu di titik *L*. Diberi ${sbS('KLN')} = ${a}° dan ${sbS('LNP')} = ${b}°. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('LPN')} = ${sbS('KLN')} = ${a}° (sudut dalam tembereng selang-seli)`, `${sbS('LOP')} = 2 × ${b}° = ${2 * b}° (sudut pada pusat)`, `${sbS('OPL')} = (180° − ${2 * b}°) ÷ 2 = ${90 - b}° (segi tiga sama kaki)`, `*x* = ${a}° − ${90 - b}° = ${x}°`], Object.assign(o, { ang: [['KLN', `${a}°`], ['LNP', `${b}°`], ['OPN', 'x']], v: { x } })); },
+  r => { const k = r.p([2, 3, 1.5, 2.5, 4]), x = sbAtan(1 / k), y = (90 - x) / 2, p = { O: [0, 0], P: [0, -1], R: [0, 1], Q: [k, -1] }; p.t = sbP(-x); return sbQ(`${SBGO}. *PQ* ialah ${SBTGL} di titik *P* dan *POR* ialah diameter. Diberi *PQ* = ${k}*OP*. Hitung nilai *x* dan nilai *y*. Nyatakan jawapan dalam darjah dan minit.`, `*x* = ${sbDm(x)}, *y* = ${sbDm(y)}`, [`${sbS('OPQ')} = 90° (tangen dan jejari)`, `tan *x* = ${fr('*OP*', '*PQ*')} = ${fr(1, k)}`, `*x* = ${sbDm(x)}`, `${sbS('POQ')} = 180° − 90° − ${sbDm(x)} = ${sbDm(90 - x)}`, `*y* = ${fr(1, 2)} × ${sbDm(90 - x)} = ${sbDm(y)} (sudut pada lilitan)`], { p, seg: [['PR', 'pa'], ['OQ', 'pa'], ['PQ', 'gr'], 'Rt'], ang: [['PQO', 'x'], ['PRt', 'y']], v: { x, y }, vt: { x: sbDm(x), y: sbDm(y) } }); },
+  r => { const [R, j] = r.p([[3, 2], [4, 2], [5, 2], [6, 3], [8, 4]]), OP = R + j / 2, BS = Math.sqrt(OP * OP - (R - j) ** 2), h = sbAcos((R - j) / OP), BT = R * Math.tan(h * Math.PI / 180), k = j / R, d = OP / R, p = Object.assign(sbC({ A: h, B: -h }, SBO), { P: [d, 0], C: [d - k, 0], D: [1, 0], T: [1 / Math.cos(h * Math.PI / 180), 0] }); p.R = sbAdd(p.P, sbP(h), k); p.S = sbAdd(p.P, sbP(-h), k); return sbQ(sbJ(`Gambar rajah menunjukkan dua bulatan berpusat di *O* dan di *P* dengan jejari ${R} cm dan ${j} cm masing-masing. *ART* dan *BST* ialah tangen sepunya. Titik *C* dan *D* terletak pada *OP* dengan *CD* = *DP*. Hitung panjang yang berikut, dalam cm. Berikan jawapan betul kepada dua tempat perpuluhan jika perlu.`, '*OP*', '*BS*', '*BT*'), sbAb(`*OP* = ${sbN(OP)} cm`, `*BS* = ${sb2(BS)} cm`, `*BT* = ${sb2(BT)} cm`), [`*CP* = ${j} cm, maka *CD* = *DP* = ${j / 2} cm.`, `*OP* = *OD* + *DP* = ${R} + ${j / 2} = ${sbN(OP)} cm`, `*OB* dan *PS* adalah berserenjang dengan *BST*. Beza jejari = ${R} − ${j} = ${R - j} cm`, `*BS* = ${rt(`${sbN(OP)}² − ${R - j}²`)} = ${sb2(BS)} cm`, `kos ${sbS('BOT')} = ${fr(R - j, sbN(OP))}, maka ${sbS('BOT')} = ${sb2(h)}°.`, `*BT* = ${R} × tan ${sb2(h)}° = ${sb2(BT)} cm`], { circ: [[0, 0, 1], [d, 0, k]], p, seg: [['AT', 'gr'], ['BT', 'gr'], ['OA', 'pa'], ['OB', 'pa'], ['PR', 'pa'], ['PS', 'pa'], ['OP', 'mu']], len: [['OA', `${R} cm`], ['PR', `${j} cm`]], sk: R }); },
+  r => { const n = r.i(54, 66), S = 360 - 2 * n, p = Object.assign(sbC({ Q: 180, S, T: S - 180 }, SBO), { P: [-1, 1.2] }); p.R = sbX(p.T, p.S, p.Q, [-1, 0.5]); return sbQ(sbJ(`${SBGO}. *PQR* ialah ${SBTGL} di titik *Q* dan *TOSR* ialah garis lurus. Diberi ${sbS('OQS')} = ${n}°. Hitung nilai`, '*x*', '*y*', '*z*'), sbAb(`*x* = ${2 * n}°`, `*y* = ${n}°`, `*z* = ${2 * n - 90}°`), [`*OQ* = *OS* (jejari), maka ${sbS('OSQ')} = ${n}°.`, `*x* = ${n}° + ${n}° = ${2 * n}° (sudut peluaran segi tiga *OQS*)`, `*y* = ${sbS('QST')} = ${n}° (sudut dalam tembereng selang-seli)`, `${sbS('OQR')} = 90° (tangen dan jejari)`, `*z* = ${2 * n}° − 90° = ${2 * n - 90}° (sudut peluaran segi tiga *OQR*)`], { p, bebas: 'P', seg: [['PR', 'gr'], ['TR', 'pa'], ['OQ', 'pa'], 'QT', 'QS'], ang: [['OQS', `${n}°`], ['QOT', 'x'], ['PQT', 'y'], ['QRT', 'z']], v: { x: 2 * n, y: n, z: 2 * n - 90 } }); },
+  r => { const [a, b, c] = r.p([[21, 28, 35], [15, 36, 39], [18, 24, 30], [16, 30, 34], [20, 48, 52]]), n = sbAtan(b / a); return sbQ(sbJ(`${r.p(['Hana', 'Chong Wei', 'Devi', 'Irfan'])} membina kerangka layang-layang *OAPB* daripada empat batang buluh. *PA* dan *PB* ialah tangen kepada bulatan berpusat *O* seperti dalam gambar rajah. Diberi *OA* = ${a} cm dan *OP* = ${c} cm. Hitung`, 'jumlah panjang empat batang buluh itu', 'luas layang-layang itu'), sbAb(`${2 * (a + b)} cm`, `${a * b} cm²`), [`${sbS('OAP')} = 90° (tangen dan jejari)`, `*PA* = ${rt(`${c}² − ${a}²`)} = ${b} cm`, `*PB* = *PA* = ${b} cm dan *OB* = *OA* = ${a} cm`, `Jumlah panjang = 2 × (${a} + ${b}) = ${2 * (a + b)} cm`, `Luas = 2 × ${fr(1, 2)} × ${a} × ${b} = ${a * b} cm²`], Object.assign(sbDua('P', 'A', 'B', n, r), { isi: [['OAPB', 'gr']], r: [90, 1], len: [['OA', `${a} cm`], ['OP', `${c} cm`]], sk: a })); },
+  r => { const [a, b, c] = r.p([[5, 6, 4], [4, 6, 8], [6, 7, 5], [3, 5, 7], [7, 8, 6]]), j = Math.sqrt(a * b * c / (a + b + c)), D = 270, E = D + 2 * sbAtan(b / j), F = D - 2 * sbAtan(a / j), p = sbC({ D, E, F: F + 360 }); Object.assign(p, { A: sbTg(F, D), B: sbTg(D, E), C: sbTg(E, F + 360) }); return sbQ(`Gambar rajah menunjukkan sebuah bulatan yang menyentuh ketiga-tiga sisi segi tiga *ABC* di titik *D*, *E* dan *F*. Diberi *AB* = ${a + b} cm, *BC* = ${b + c} cm dan *AC* = ${a + c} cm. Hitung panjang *AD*.`, `*AD* = ${a} cm`, ['Katakan *AD* = *AF* = *p* cm (dua tangen dari titik *A*).', `*BE* = *BD* = (${a + b} − *p*) cm dan *CE* = *CF* = (${a + c} − *p*) cm`, `*BE* + *CE* = *BC*, maka (${a + b} − *p*) + (${a + c} − *p*) = ${b + c}`, `${2 * a + b + c} − 2*p* = ${b + c}`, `*p* = ${a}, maka *AD* = ${a} cm.`], { p, seg: [['AB', 'gr'], ['BC', 'gr'], ['CA', 'gr']], sk: j }); }
+];
+SB.k63 = (r, i) => sbPilih(SBK3, r, i);
+
+/* =================== 6.4 · mudah =================== */
+SB.dia64 = (r, i) => {
+  const [A, B, C, D, E] = r.p([['A', 'B', 'C', 'D', 'E'], ['P', 'Q', 'R', 'S', 'T'], ['K', 'L', 'M', 'N', 'P']]), n = r.p([34, 36, 38, 40, 42, 47, 50, 53, 55, 58, 61]), k = sbK(r, i, 2), o = { p: Object.assign(sbC({ [B]: 270, [D]: 90, [E]: 270 - 2 * n }, SBO), { [A]: sbTt(270, -1.05), [C]: sbTt(270, .8) }), bebas: A + C, seg: [[A + C, 'gr'], [B + D, 'pa'], D + E, E + B], r: sbPut(r) }, Q = `${SBGO}. *${A}${B}${C}* ialah ${SBTGL} di titik *${B}* dan *${B}O${D}* ialah diameter.`;
+  if (k) return sbQ(`${Q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${90 - n}°, *y* = ${n}°`, [`${sbS(A, B, D)} = 90° (tangen dan jejari), maka *x* = 90° − ${n}° = ${90 - n}°.`, `*y* = ${sbS(A, B, E)} = ${n}° (sudut dalam tembereng selang-seli)`], Object.assign(o, { ang: [[A + B + E, `${n}°`], [E + B + D, 'x'], [B + D + E, 'y']], v: { x: 90 - n, y: n } }));
+  return sbQ(`${Q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${90 - n}°, *y* = ${n}°`, [`${sbS(B, E, D)} = 90° (dicangkum oleh diameter)`, `*x* = 180° − 90° − ${n}° = ${90 - n}°`, `*y* = ${sbS(B, D, E)} = ${n}° (sudut dalam tembereng selang-seli)`], Object.assign(o, { ang: [[B + D + E, `${n}°`], [E + B + D, 'x'], [A + B + E, 'y']], v: { x: 90 - n, y: n } }));
+};
+SB.pusat64 = (r, i) => {
+  const [P, A, Q, B] = r.p([['P', 'A', 'Q', 'B'], ['K', 'L', 'M', 'N'], ['R', 'S', 'T', 'U']]), n = r.p([32, 35, 37, 39, 41, 43, 47, 49, 52, 54, 56, 58, 62]), k = sbK(r, i, 3), o = { p: Object.assign(sbC({ [A]: 270, [B]: 270 - 2 * n }, SBO), { [P]: sbTt(270, -1.05), [Q]: sbTt(270, .75) }), bebas: P + Q, seg: [[P + Q, 'gr'], ['O' + A, 'pa'], ['O' + B, 'pa'], A + B], r: sbPut(r) }, q = `${SBGO}. *${P}${A}${Q}* ialah ${SBTGL} di titik *${A}*.`;
+  if (k === 0) return sbQ(`${q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${90 - n}°, *y* = ${n}°`, [`*O${A}* = *O${B}* (jejari), maka *x* = (180° − ${2 * n}°) ÷ 2 = ${90 - n}°.`, `${sbS('O', A, P)} = 90° (tangen dan jejari)`, `*y* = 90° − ${90 - n}° = ${n}°`], Object.assign(o, { ang: [[A + 'O' + B, `${2 * n}°`], ['O' + A + B, 'x'], [P + A + B, 'y']], v: { x: 90 - n, y: n } }));
+  if (k === 1) return sbQ(`${q} Hitung nilai *x*.`, `*x* = ${2 * n}°`, [`${sbS('O', A, B)} = 90° − ${n}° = ${90 - n}° (tangen dan jejari)`, `${sbS('O', B, A)} = ${sbS('O', A, B)} = ${90 - n}° (segi tiga sama kaki)`, `*x* = 180° − ${90 - n}° − ${90 - n}° = ${2 * n}°`], Object.assign(o, { ang: [[P + A + B, `${n}°`], [A + 'O' + B, 'x']], v: { x: 2 * n } }));
+  return sbQ(`${q} Hitung nilai *x*.`, `*x* = ${n}°`, [`${sbS('O', A, B)} = ${sbS('O', B, A)} = ${90 - n}° (segi tiga sama kaki)`, `${sbS('O', A, P)} = 90° (tangen dan jejari)`, `*x* = 90° − ${90 - n}° = ${n}°`], Object.assign(o, { ang: [['O' + B + A, `${90 - n}°`], [P + A + B, 'x']], v: { x: n } }));
+};
+SB.dua64 = (r, i) => {
+  const [P, A, B, C] = r.p([['P', 'A', 'B', 'C'], ['T', 'R', 'S', 'Q'], ['K', 'L', 'M', 'N']]), n = r.p([54, 56, 58, 59, 62, 64, 65, 66, 68, 70]), k = sbK(r, i, 3), t = 180 - 2 * n, o = sbDua(P, A, B, n, r); o.seg.pop(); o.p[C] = sbP(180 + r.i(-20, 20)); o.seg.push(C + A, C + B); const Q = `*${P}${A}* dan *${P}${B}* ialah tangen kepada bulatan.`;
+  if (k === 1) return sbQ(`${SBGO}. ${Q} Hitung nilai *x*.`, `*x* = ${t}°`, [`${sbS(A, 'O', B)} = 2 × ${n}° = ${2 * n}° (sudut pada pusat)`, `${sbS('O', A, P)} = ${sbS('O', B, P)} = 90° (tangen dan jejari)`, `*x* = 360° − 90° − 90° − ${2 * n}° = ${t}°`], Object.assign(o, { ang: [[A + C + B, `${n}°`], [A + P + B, 'x']], v: { x: t } }));
+  if (k === 2) { delete o.p.O; o.seg = [[P + A, 'gr'], [P + B, 'gr'], [A + B, 'pa'], C + A, C + B]; return sbQ(`${SBG}. ${Q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${n}°, *y* = ${t}°`, [`*x* = ${sbS(P, A, B)} = ${n}° (sudut dalam tembereng selang-seli)`, `*${P}${A}* = *${P}${B}*, maka ${sbS(P, B, A)} = ${n}°.`, `*y* = 180° − ${n}° − ${n}° = ${t}°`], Object.assign(o, { ang: [[P + A + B, `${n}°`], [A + C + B, 'x'], [A + P + B, 'y']], v: { x: n, y: t } })); }
+  return sbQ(`${SBGO}. ${Q} Hitung nilai *x* dan nilai *y*.`, `*x* = ${n}°, *y* = ${t}°`, [`*x* = ${fr(1, 2)} × ${2 * n}° = ${n}° (sudut pada lilitan)`, `*y* = 360° − 90° − 90° − ${2 * n}° = ${t}°`], Object.assign(o, { ang: [[A + 'O' + B, `${2 * n}°`], [A + C + B, 'x'], [A + P + B, 'y']], v: { x: n, y: t } }));
+};
+SB.sebab64 = r => {
+  const [P, A, Q, B, C] = r.p([['P', 'A', 'Q', 'B', 'C'], ['K', 'L', 'M', 'N', 'P'], ['R', 'S', 'T', 'U', 'V']]), n = r.i(36, 56), T = sbShuf(r, [[`${sbS('O', A, P)} = 90°`, 'jejari adalah berserenjang dengan tangen di titik ketangenan'], [`${sbS(A, B, C)} = 90°`, 'sudut itu dicangkum oleh diameter'], [`${sbS(P, A, B)} = ${sbS(A, C, B)}`, `${sbS(A, C, B)} ialah sudut dalam tembereng selang-seli bagi ${sbS(P, A, B)}`], [`*O${A}* = *O${C}*`, 'kedua-duanya ialah jejari bulatan']]).slice(0, 3);
+  return sbQ(sbJ(`${SBGO}. *${P}${A}${Q}* ialah ${SBTGL} di titik *${A}* dan *${A}O${C}* ialah diameter. Berikan sebab bagi setiap yang berikut.`, ...T.map(t => t[0])), sbAb(...T.map(t => vcap(t[1]) + '.')), ['Kenal pasti jejari, diameter, tangen dan perentas dalam gambar rajah.', 'Padankan setiap pernyataan dengan sifat sudut atau tangen yang sesuai.'], { p: Object.assign(sbC({ [A]: 270, [C]: 90, [B]: 270 - 2 * n }, SBO), { [P]: sbTt(270, -1.05), [Q]: sbTt(270, .8) }), bebas: P + Q, seg: [[P + Q, 'gr'], [A + C, 'pa'], A + B, B + C], r: sbPut(r) });
+};
+SB.kit64 = (r, i) => {
+  const a = r.i(30, 48), b = r.i(32, 52), k = sbK(r, i, 2), o = { p: Object.assign(sbC({ Q: 180, T: 180 - 2 * a, W: 180 + 2 * b, S: 180 + 2 * b + (360 - 2 * a - 2 * b) * r.p([.45, .55]) }), { R: sbTt(180, -1.15), P: sbTt(180, 1.15) }), bebas: 'PR', seg: [['PR', 'gr'], 'QT', 'TS', 'SW', 'WQ'], r: sbPut(r) }, q = `${SBG}. *PQR* ialah ${SBTGL} di titik *Q*. Diberi ${sbS('RQT')} = ${a}° dan ${sbS('PQW')} = ${b}°.`, A = [['RQT', `${a}°`], ['PQW', `${b}°`]];
+  if (k) return sbQ(`${q} Hitung nilai *x*.`, `*x* = ${a + b}°`, [`${sbS('TQW')} = 180° − ${a}° − ${b}° = ${180 - a - b}° (sudut pada garis lurus)`, `*x* = 180° − ${180 - a - b}° = ${a + b}° (sudut bertentangan dalam sisi empat kitaran)`], Object.assign(o, { ang: [...A, ['TSW', 'x']], v: { x: a + b } }));
+  o.seg.push(['QS', 'pa']); return sbQ(`${q} Hitung nilai *x*, nilai *y* dan nilai ${sbS('TSW')}.`, `*x* = ${a}°, *y* = ${b}°, ${sbS('TSW')} = ${a + b}°`, [`*x* = ${sbS('RQT')} = ${a}° (sudut dalam tembereng selang-seli)`, `*y* = ${sbS('PQW')} = ${b}° (sudut dalam tembereng selang-seli)`, `${sbS('TSW')} = ${a}° + ${b}° = ${a + b}°`], Object.assign(o, { ang: [...A, ['QST', 'x'], ['QSW', 'y']], v: { x: a, y: b } }));
+};
+
+/* =================== 6.4 · sederhana =================== */
+SB.knm64 = r => { const [a, b] = r.p([[52, 136], [50, 138], [48, 140], [46, 144], [55, 130], [44, 148], [54, 134]]), x = 270 - b - 2 * a, p = sbC({ L: 290, N: 290 + 2 * a, K: 470 - 2 * b }, SBO); p.M = sbX(p.K, p.L, p.N, sbTt(290 + 2 * a, 1)); return sbQ(`Dalam gambar rajah, *O* ialah pusat bulatan dan *MN* ialah ${SBTGL} di titik *N*. *KLM* ialah garis lurus. Diberi ${sbS('LKN')} = ${a}° dan ${sbS('MLO')} = ${b}°. Hitung nilai *x*.`, `*x* = ${x}°`, [`${sbS('LON')} = 2 × ${a}° = ${2 * a}° (sudut pada pusat)`, `${sbS('ONM')} = 90° (tangen dan jejari)`, `*x* = 360° − ${b}° − ${2 * a}° − 90° = ${x}° (sisi empat *LONM*)`], { p, seg: ['KN', 'KM', ['MN', 'gr'], ['OL', 'pa'], ['ON', 'pa']], ang: [['LKN', `${a}°`], ['MLO', `${b}°`], ['LMN', 'x']], v: { x }, r: [0, r.p([1, -1])] }); };
+SB.bde64 = r => { const n = r.i(56, 70), o = sbSel(['D', 'E', 'B'], 'C', 'A', n, n, r); o.p.O = [0, 0]; o.seg.push(['OB', 'pa'], ['OE', 'pa']); return sbQ(`${SBGO}. *ABC* ialah ${SBTGL} di titik *B*. Diberi *BD* = *BE* dan ${sbS('CBD')} = ${n}°. Hitung nilai *x*.`, `*x* = ${2 * n}°`, [`${sbS('BED')} = ${sbS('CBD')} = ${n}° (sudut dalam tembereng selang-seli)`, `*BD* = *BE*, maka ${sbS('BDE')} = ${sbS('BED')} = ${n}°.`, `*x* = 2 × ${n}° = ${2 * n}° (sudut pada pusat)`], Object.assign(o, { tik: [['BD', 2], ['BE', 2]], tp: .6, ang: [['CBD', `${n}°`], ['BOE', 'x']], v: { x: 2 * n } })); };
+SB.dce64 = r => { const c = 2 * r.i(20, 32), n = 90 - c / 2, o = sbDua('C', 'B', 'D', n, r); o.seg = [['CB', 'gr'], ['CE', 'gr'], 'BD', ['OB', 'pa'], ['OD', 'pa']]; o.p.E = sbTt(-n, -.75); o.bebas = 'E'; o.p.E = sbAdd(o.p.D, sbAdd(o.p.D, o.p.C, -1), .7 / sbJar(o.p.D, o.p.C)); return sbQ(`${SBGO}. *CB* ialah tangen di titik *B* dan *CDE* ialah tangen di titik *D*. Diberi ${sbS('BCD')} = ${c}°. Hitung nilai *x*.`, `*x* = ${90 + c / 2}°`, [`*CB* = *CD* (dua tangen dari titik *C*)`, `${sbS('CDB')} = (180° − ${c}°) ÷ 2 = ${n}°`, `*x* = 180° − ${n}° = ${90 + c / 2}° (sudut pada garis lurus)`], Object.assign(o, { ang: [['BCD', `${c}°`], ['BDE', 'x']], v: { x: 90 + c / 2 } })); };
+SB.bcs64 = (r, i) => { const s = r.i(16, 27), k = sbK(r, i, 2), x = 90 - 2 * s, p = Object.assign(sbC({ B: 180, R: 180 + 2 * s, S: 360 - r.i(4, 24) }, SBO), { A: sbTt(180, -.9), C: sbTt(180, Math.tan(2 * s * Math.PI / 180)) }); p.D = sbTt(180, Math.tan(2 * s * Math.PI / 180) + .45); return sbQ(`${SBGO}. *ABCD* ialah ${SBTGL} di titik *B* dan *ORC* ialah garis lurus. Hitung nilai *x*.`, k ? `*x* = ${s}°` : `*x* = ${x}°`, k ? [`${sbS('OBC')} = 90° (tangen dan jejari)`, `${sbS('BOC')} = 180° − 90° − ${x}° = ${2 * s}°`, `*x* = ${fr(1, 2)} × ${2 * s}° = ${s}° (sudut pada lilitan)`] : [`${sbS('BOR')} = 2 × ${s}° = ${2 * s}° (sudut pada pusat)`, `${sbS('OBC')} = 90° (tangen dan jejari)`, `*x* = 180° − 90° − ${2 * s}° = ${x}°`], { p, bebas: 'AD', seg: [['AD', 'gr'], ['OB', 'pa'], ['OC', 'pa'], 'BS', 'RS'], ang: k ? [['BCO', `${x}°`], ['BSR', 'x']] : [['BSR', `${s}°`], ['BCO', 'x']], v: { x: k ? s : x }, r: [r.p([0, 90, 180, 270]), r.p([1, -1])] }); };
+SB.qts64 = r => { const n = 2 * r.i(20, 32), o = { p: Object.assign(sbC({ Q: 270 - n, S: 270 + n, T: 90 }, SBO), { P: sbTt(270 - n, -1), R: sbTt(270 - n, 1.05) }), bebas: 'PR', seg: [['PR', 'gr'], 'QT', 'TS', 'QS', ['OQ', 'pa'], ['OS', 'pa']], tik: [['QT', 2], ['ST', 2]], tp: .5, ang: [['QTS', `${n}°`], ['OSQ', 'x'], ['SQR', 'y'], ['OQT', 'z']], v: { x: 90 - n, y: n, z: n / 2 }, r: [r.p([0, 90, 180, 270]), r.p([1, -1])] }; return sbQ(`Dalam gambar rajah, *O* ialah pusat bulatan dan *PQR* ialah ${SBTGL} di titik *Q*. Diberi *QT* = *ST* dan ${sbS('QTS')} = ${n}°. Hitung nilai *x* + *y* + *z*.`, `*x* + *y* + *z* = ${90 + n / 2}°`, [`${sbS('QOS')} = 2 × ${n}° = ${2 * n}°, maka *x* = (180° − ${2 * n}°) ÷ 2 = ${90 - n}°.`, `*y* = ${sbS('QTS')} = ${n}° (sudut dalam tembereng selang-seli)`, `${sbS('SQT')} = (180° − ${n}°) ÷ 2 = ${90 - n / 2}°`, `*z* = ${90 - n / 2}° − ${90 - n}° = ${n / 2}°`, `*x* + *y* + *z* = ${90 - n}° + ${n}° + ${n / 2}° = ${90 + n / 2}°`], o); };
+SB.alg64 = (r, i) => { const [a, b] = r.p([[2, 3], [1, 3], [4, 5], [4, 6], [3, 7], [2, 4], [1, 2]]), x = 180 / (a + b), t = c => (c === 1 ? 'x' : c + 'x'), T = c => (c === 1 ? '*x*' : `${c}*x*`), n = b * x / 2, o = sbDua('P', 'A', 'B', n, r); o.seg.pop(); o.p.C = sbP(180 + r.i(-16, 16)); o.seg.push('CA', 'CB'); return sbQ(sbJ(`${SBGO}. *PA* dan *PB* ialah tangen kepada bulatan. Hitung`, 'nilai *x*', `nilai ${sbS('ACB')}`), sbAb(`*x* = ${x}°`, `${sbS('ACB')} = ${n}°`), [`${sbS('OAP')} = ${sbS('OBP')} = 90° (tangen dan jejari)`, `${T(a)} + ${T(b)} + 90° + 90° = 360°`, `${a + b}*x* = 180°, maka *x* = ${x}°.`, `${sbS('AOB')} = ${b === 1 ? '' : b + ' × '}${x}° = ${b * x}°`, `${sbS('ACB')} = ${fr(1, 2)} × ${b * x}° = ${n}° (sudut pada lilitan)`], Object.assign(o, { ang: [['APB', t(a), 'pk'], ['AOB', t(b), 'pk']], v: { [t(a)]: a * x, [t(b)]: b * x }, j: [['ACB', n]] })); };
+SB.silap64 = (r, i) => {
+  const N = r.p(SBNAMA), k = sbK(r, i, 3);
+  if (k === 0) { const t = 2 * r.i(20, 34), n = 90 - t / 2, o = sbDua('P', 'A', 'B', n, r); o.seg.pop(); o.p.C = sbP(180 + r.i(-18, 18)); o.seg.push('CA', 'CB'); return sbQ(`${SBGO}. *PA* dan *PB* ialah tangen kepada bulatan. ${N} menulis ${sbS('ACB')} = 180° − ${t}° = ${180 - t}°.<br>Kenal pasti kesilapan ${N}. Seterusnya, cari nilai ${sbS('ACB')} yang betul.`, `${180 - t}° ialah nilai ${sbS('AOB')}, iaitu sudut pada pusat. ${sbS('ACB')} = ${n}°`, [`${sbS('AOB')} = 360° − 90° − 90° − ${t}° = ${180 - t}°`, `${sbS('ACB')} = ${fr(1, 2)} × ${180 - t}° = ${n}° (sudut pada lilitan)`], Object.assign(o, { ang: [['APB', `${t}°`]], j: [['ACB', n]] })); }
+  if (k === 1) { const n = r.i(32, 60); return sbQ(`${SBGO}. *PAQ* ialah ${SBTGL} di titik *A*. ${N} menulis ${sbS('AOB')} = ${sbS('PAB')} = ${n}°.<br>Adakah jawapan ${N} betul? ${SBSBB}`, `Tidak betul. ${sbS('AOB')} ialah sudut pada pusat, bukan sudut dalam tembereng selang-seli. ${sbS('AOB')} = ${2 * n}°`, [`${sbS('OAB')} = 90° − ${n}° = ${90 - n}° (tangen dan jejari)`, `${sbS('AOB')} = 180° − 2(${90 - n}°) = ${2 * n}°`], { p: Object.assign(sbC({ A: 270, B: 270 - 2 * n }, SBO), { P: sbTt(270, -1.05), Q: sbTt(270, .75) }), bebas: 'PQ', seg: [['PQ', 'gr'], ['OA', 'pa'], ['OB', 'pa'], 'AB'], ang: [['PAB', `${n}°`]], j: [['AOB', 2 * n]], r: sbPut(r) }); }
+  const a = r.i(34, 46), b = r.i(36, 50); return sbQ(`Dalam gambar rajah, *PQR* ialah ${SBTGL} di titik *Q*. ${N} menulis ${sbS('TSW')} = ${sbS('TQW')} = ${180 - a - b}°.<br>Kenal pasti kesilapan ${N}. Seterusnya, cari nilai ${sbS('TSW')} yang betul.`, `Sudut bertentangan dalam sisi empat kitaran *QTSW* berjumlah 180°, bukan sama besar. ${sbS('TSW')} = ${a + b}°`, [`${sbS('TQW')} = 180° − ${a}° − ${b}° = ${180 - a - b}°`, `${sbS('TSW')} = 180° − ${180 - a - b}° = ${a + b}°`], { p: Object.assign(sbC({ Q: 180, T: 180 - 2 * a, W: 180 + 2 * b, S: 180 + 2 * b + (360 - 2 * a - 2 * b) * .5 }), { R: sbTt(180, -1.15), P: sbTt(180, 1.15) }), bebas: 'PR', seg: [['PR', 'gr'], 'QT', 'TS', 'SW', 'WQ'], ang: [['RQT', `${a}°`], ['PQW', `${b}°`]], j: [['TSW', a + b]], r: sbPut(r) });
+};
+
+/* =================== 6.4 · sukar =================== */
+const SBK4 = [
+  r => { const [R, j] = r.p([[9, 4], [8, 2], [16, 9], [6, 3], [5, 3]]), k = j / R, q = 2 * Math.sqrt(R * j), b = Number.isInteger(q), d = q / R, A = (R + j) / 2 * q; return sbQ(sbJ(`Gambar rajah menunjukkan dua bulatan yang bersentuhan dengan pusat *C* dan *D*. Jejari dua bulatan itu ialah ${R} cm dan ${j} cm masing-masing. *PQRS* ialah tangen sepunya kepada kedua-dua bulatan. Hitung${b ? '' : ' yang berikut, betul kepada dua tempat perpuluhan'}`, 'panjang *QR*, dalam cm', 'luas sisi empat *CDRQ*, dalam cm²'), sbAb(`*QR* = ${b ? q : sb2(q)} cm`, `${b ? sbN(A) : sb2(A)} cm²`), [`*CD* = ${R} + ${j} = ${R + j} cm`, `Beza jejari = ${R} − ${j} = ${R - j} cm`, `*QR* = ${rt(`${R + j}² − ${R - j}²`)} = ${rt(4 * R * j)} = ${b ? q : sb2(q)} cm`, `*CDRQ* ialah trapezium kerana *CQ* dan *DR* berserenjang dengan *PQRS*.`, `Luas = ${fr(1, 2)} × (${R} + ${j}) × ${b ? q : rt(4 * R * j)} = ${b ? sbN(A) : sb2(A)} cm²`], { circ: [[0, 0, 1], [d, k - 1, k]], p: { C: [0, 0], D: [d, k - 1], Q: [0, -1], R: [d, -1], P: [-1, -1], S: [d + k + .3, -1] }, bebas: 'PS', seg: [['PS', 'gr'], ['CQ', 'pa'], ['DR', 'pa'], 'CD'], len: [['CQ', `${R} cm`], ['DR', `${j} cm`]], sk: R }); },
+  r => { const [R, j, t] = r.p([[8, 4, 72], [7, 3, 68], [9, 5, 74], [8, 3, 66], [10, 6, 76]]), k = j / R, c = Math.cos(t * Math.PI / 180), P = [-1 / c, 0], A = [P[0] + k / c, 0], q = (R - j) * Math.tan(t * Math.PI / 180), p = { P, A, B: [0, 0], W: [1, 0], R: sbP(180 - t), U: sbP(180 + t), Q: sbAdd(A, sbP(180 - t), k), T: sbAdd(A, sbP(180 + t), k) }; p.S = sbL(p.P, p.R, 1.24); p.V = sbL(p.P, p.U, 1.24); return sbQ(sbJ(`Gambar rajah menunjukkan dua bulatan berpusat di *A* dan di *B* dengan jejari ${j} cm dan ${R} cm masing-masing. *PQRS* dan *PTUV* ialah tangen sepunya kepada kedua-dua bulatan. *PABW* ialah garis lurus. Diberi ${sbS('PAQ')} = ${t}°. Hitung`, 'nilai *x*', 'nilai *y*', `panjang *QR*, dalam cm. ${SBDUA}`), sbAb(`*x* = ${t / 2}°`, `*y* = ${90 - t / 2}°`, `*QR* = ${sb2(q)} cm`), [`*AQ* dan *BR* berserenjang dengan *PS*, maka *AQ* selari dengan *BR* dan ${sbS('PBR')} = ${t}°.`, `*x* = ${fr(1, 2)} × ${t}° = ${t / 2}° (sudut pada lilitan)`, `${sbS('BRW')} = *x* = ${t / 2}° (segi tiga sama kaki), maka *y* = 90° − ${t / 2}° = ${90 - t / 2}°.`, `*PR* = ${R} × tan ${t}° dan *PQ* = ${j} × tan ${t}°`, `*QR* = (${R} − ${j}) × tan ${t}° = ${sb2(q)} cm`], { circ: [[0, 0, 1], [A[0], 0, k]], p, bebas: 'SV', seg: [['PS', 'gr'], ['PV', 'gr'], ['PW', 'mu'], ['AQ', 'pa'], ['BR', 'pa'], 'RW'], len: [['BR', `${R} cm`]], ang: [['PAQ', `${t}°`], ['RWB', 'x'], ['SRW', 'y']], v: { x: t / 2, y: 90 - t / 2 }, sk: R }); },
+  r => { const [a, b] = r.p([[61, 42], [63, 40], [58, 36], [64, 45], [60, 38]]), q = .74, c = [-1, 0], K = sbAdd(c, sbP(2 * a)), L = sbAdd(c, sbP(-2 * a)), p = { K, L, T: [0, 0], M: [-q * K[0], -q * K[1]], N: [-q * L[0], -q * L[1]], S: sbAdd([q, 0], sbP(180 - 2 * b), q), P: [0, 1.15], Q: [0, -1.15] }; p.x = sbX(p.T, p.N, p.S, p.M); return sbQ(sbJ(`Gambar rajah menunjukkan dua bulatan yang bersentuhan di titik *T*. *PTQ* ialah tangen sepunya kepada kedua-dua bulatan. *KTM* dan *LTN* ialah garis lurus. Diberi *KT* = *LT*, ${sbS('KLT')} = ${a}° dan ${sbS('SNT')} = ${b}°. Hitung`, sbS('LTQ'), 'nilai *x*'), sbAb(`${sbS('LTQ')} = ${a}°`, `*x* = ${2 * a - b}°`), [`${sbS('LKT')} = ${sbS('KLT')} = ${a}° (segi tiga sama kaki)`, `${sbS('LTQ')} = ${sbS('LKT')} = ${a}° (sudut dalam tembereng selang-seli)`, `${sbS('KTL')} = 180° − ${a}° − ${a}° = ${180 - 2 * a}°, maka ${sbS('MTN')} = ${180 - 2 * a}° (sudut bertentang bucu).`, `${sbS('SMT')} = ${sbS('SNT')} = ${b}° (lengkok *ST* yang sama)`, `*x* = 180° − ${180 - 2 * a}° − ${b}° = ${2 * a - b}°`], { circ: [[c[0], 0, 1], [q, 0, q]], p, bebas: 'PQ', seg: [['PQ', 'gr'], 'KL', 'KM', 'LN', 'SN', 'SM'], tik: [['TK', 2], ['TL', 2]], ang: [['KLT', `${a}°`], ['SNT', `${b}°`], ['TxM', 'x']], v: { x: 2 * a - b }, j: [['LTQ', a]] }); },
+  r => { const [R, j, w] = r.p([[5, 3.8, 95], [6, 4.8, 95], [7, 5, 98], [6.4, 5, 96], [5.5, 4, 97]]), e = w - 90, L = (R - j) / Math.tan(e * Math.PI / 180), A = (R + j) / 2 * L, k = j / R, d = L / R; return sbQ(`Gambar rajah menunjukkan dua bulatan berpusat di *O* dan di *P*. *ABCD* ialah tangen sepunya kepada kedua-dua bulatan. Hitung luas trapezium *OBCP*, dalam cm². ${SBDUA}`, `${sb2(A)} cm²`, [`*OB* dan *PC* berserenjang dengan *ABCD* (tangen dan jejari).`, `Beza jejari = ${R} − ${j} = ${sbN(R - j)} cm`, `Sudut di antara *OP* dengan garis mengufuk = ${w}° − 90° = ${e}°`, `*BC* = ${fr(sbN(R - j), `tan ${e}°`)} = ${sb2(L)} cm`, `Luas = ${fr(1, 2)} × (${R} + ${j}) × ${fr(sbN(R - j), `tan ${e}°`)} = ${sb2(A)} cm²`], { circ: [[0, 0, 1], [d, k - 1, k]], p: { O: [0, 0], P: [d, k - 1], B: [0, -1], C: [d, -1], A: [-1, -1], D: [d + k + .2, -1] }, bebas: 'AD', seg: [['AD', 'gr'], ['OB', 'pa'], ['PC', 'pa'], 'OP'], len: [['OB', `${R} cm`], ['PC', `${j} cm`]], ang: [['OPC', `${w}°`]], sk: R }); },
+  r => { const [d, L, h] = r.p([[6, 8, 10], [12, 16, 20], [8, 6, 10], [10, 24, 26], [16, 12, 20]]), x = sbAtan(d / L), s = d * d / h, b = Math.abs(s * 100 - Math.round(s * 100)) < 1e-9, p = { O: [0, 0], S: [0, 1], Q: [0, -1], P: [-.95, -1], R: [2 * L / d, -1] }; p.T = sbL(p.S, p.R, s / h); return sbQ(sbJ(`${SBGO} dan berjejari ${d / 2} cm. *PQR* ialah ${SBTGL} di titik *Q* dan *STR* ialah garis lurus. Diberi *QR* = ${L} cm. Hitung`, `${sbS('TRQ')}, dalam darjah dan minit`, `panjang *ST*, dalam cm${b ? '' : ', betul kepada dua tempat perpuluhan'}`), sbAb(`${sbS('TRQ')} = ${sbDm(x)}`, `*ST* = ${b ? sbN(s) : sb2(s)} cm`), [`${sbS('SQR')} = 90° (tangen dan jejari)`, `tan ${sbS('TRQ')} = ${fr(d, L)}, maka ${sbS('TRQ')} = ${sbDm(x)}.`, `*SR* = ${rt(`${d}² + ${L}²`)} = ${h} cm`, `${sbS('STQ')} = 90° (dicangkum oleh diameter)`, `${sbS('SQT')} = ${sbS('TRQ')} kerana kedua-duanya = 90° − ${sbS('QST')}.`, `*ST* = ${d} × sin ${sbS('SQT')} = ${d} × ${fr(d, h)} = ${b ? sbN(s) : sb2(s)} cm`], { p, bebas: 'P', seg: [['PR', 'gr'], ['SQ', 'pa'], 'SR', 'QT'], len: [['OQ', `${d / 2} cm`], ['QR', `${L} cm`]], sk: d / 2 }); },
+  r => { const [e, L] = r.p([[8, 12], [2, 4], [4, 8], [9, 15], [2, 6]]), j = (L * L - e * e) / (2 * e), p = { O: [0, 0], Q: [0, -1], P: [-L / j, -1] }; p.t = [-L / (j + e), -j / (j + e)]; return sbQ(sbJ(`${SBGO}. *PQ* ialah ${SBTGL} di titik *Q*. *PO* memotong bulatan di titik *T* dengan *PT* = ${e} cm. Hitung`, 'jejari bulatan itu', 'panjang *OP*', 'luas segi tiga *OPQ*'), sbAb(`${j} cm`, `${j + e} cm`, `${L * j / 2} cm²`), [`Katakan jejari = *j* cm. Maka, *OP* = (*j* + ${e}) cm.`, `${sbS('OQP')} = 90°, maka *j*² + ${L}² = (*j* + ${e})²`, `*j*² + ${L * L} = *j*² + ${2 * e}*j* + ${e * e}`, `${2 * e}*j* = ${L * L - e * e}, maka *j* = ${j}.`, `*OP* = ${j} + ${e} = ${j + e} cm`, `Luas = ${fr(1, 2)} × ${L} × ${j} = ${L * j / 2} cm²`], { p: { O: p.O, Q: p.Q, P: p.P, T: p.t }, seg: [['PQ', 'gr'], ['OP', 'mu'], ['OQ', 'pa']], len: [['PQ', `${L} cm`], ['PT', `${e} cm`]], sk: j }); },
+  r => { const w = r.p([104, 106, 108, 110, 112]), k = .45, d = (1 - k) / Math.tan((w - 90) * Math.PI / 180), A = [0, 0], O = [-d, 1 - k], u = sbAdd(O, A, -1), l = Math.hypot(...u); return sbQ(`Gambar rajah menunjukkan dua takal berpusat *O* dan *A* yang digantung pada siling rata *BC*. *BC* ialah tangen kepada kedua-dua takal. *ODA* ialah garis lurus yang memotong takal berpusat *A* di titik *D*. Diberi ${sbS('AOC')} = ${w}°. Hitung nilai *x*.`, `*x* = ${w / 2}°`, [`${sbS('OCB')} = ${sbS('ABC')} = 90° (tangen dan jejari)`, `${sbS('OAB')} = 360° − 90° − 90° − ${w}° = ${180 - w}°`, `*AB* = *AD* (jejari), maka segi tiga *ABD* ialah segi tiga sama kaki.`, `*x* = (180° − ${180 - w}°) ÷ 2 = ${w / 2}°`], { circ: [[0, 0, 1], [O[0], O[1], k]], p: { A, O, B: [0, 1], C: [-d, 1], D: [u[0] / l, u[1] / l], s: [-d - .5, 1], t: [.7, 1] }, seg: [['st', 'gr'], ['OC', 'pa'], ['AB', 'pa'], 'OA', 'BD'], ang: [['AOC', `${w}°`], ['ABD', 'x']], v: { x: w / 2 } }); },
+  r => { const [t, j] = r.p([[50, 60], [40, 45], [52, 80], [48, 55], [56, 70]]), h = t / 2, n = 90 - h, s = Math.sin(h * Math.PI / 180), T = Math.tan(h * Math.PI / 180); return sbQ(sbJ(`Sebuah tasik berbentuk bulatan berpusat *O* mempunyai jejari ${j} m. Dua batang jalan lurus dari pondok rehat *P* menyentuh tepi tasik itu di titik *A* dan di titik *B*. Diberi ${sbS('APB')} = ${t}°. Hitung yang berikut, dalam m, betul kepada dua tempat perpuluhan.`, 'Panjang jalan *PA*', 'Jarak terdekat dari pondok *P* ke tepi tasik'), sbAb(`${sb2(j / T)} m`, `${sb2(j / s - j)} m`), [`${sbS('APO')} = ${t}° ÷ 2 = ${h}° dan ${sbS('OAP')} = 90°`, `*PA* = ${fr(j, `tan ${h}°`)} = ${sb2(j / T)} m`, `*OP* = ${fr(j, `sin ${h}°`)} = ${sb2(j / s)} m`, `Jarak terdekat = *OP* − jejari = ${sb2(j / s)} − ${j} = ${sb2(j / s - j)} m`], Object.assign(sbDua('P', 'A', 'B', n, r), { isi: [], seg: [['PA', 'gr'], ['PB', 'gr'], ['OA', 'pa']], len: [['OA', `${j} m`]], ang: [['APB', `${t}°`]], sk: j })); },
+  r => { const [R, j, d, L] = r.p([[14, 5, 41, 40], [17, 7, 26, 24], [21, 9, 37, 35], [22, 10, 37, 35], [16, 7, 41, 40]]), x = sbAcos((R - j) / d), k = j / R, D = d / R, p = { O: [0, 0], P: [D, 0], A: sbP(x), C: sbP(-x) }; p.B = sbAdd(p.P, sbP(x), k); p.D = sbAdd(p.P, sbP(-x), k); return sbQ(sbJ(`Sebuah mesin menggunakan tali sawat yang dipasang pada dua roda berpusat *O* dan *P* dengan jejari ${R} cm dan ${j} cm masing-masing. Bahagian lurus tali sawat, *AB* dan *CD*, ialah tangen sepunya kepada kedua-dua roda. Diberi *OP* = ${d} cm. Hitung`, 'panjang *AB*', `${sbS('AOP')}, dalam darjah, betul kepada dua tempat perpuluhan`), sbAb(`*AB* = ${L} cm`, `${sbS('AOP')} = ${sb2(x)}°`), [`*OA* dan *PB* berserenjang dengan *AB* (tangen dan jejari).`, `Beza jejari = ${R} − ${j} = ${R - j} cm`, `*AB* = ${rt(`${d}² − ${R - j}²`)} = ${L} cm`, `kos ${sbS('AOP')} = ${fr(R - j, d)}`, `${sbS('AOP')} = ${sb2(x)}°`], { circ: [[0, 0, 1], [D, 0, k]], p, seg: [['AB', 'gr'], ['CD', 'gr'], ['OA', 'pa'], ['PB', 'pa'], ['OP', 'mu']], len: [['OA', `${R} cm`], ['PB', `${j} cm`], ['OP', `${d} cm`]], sk: R }); },
+  r => { const t = 2 * r.i(21, 34), m = 90 - t / 2, p = Object.assign(sbC({ A: m, B: -m, C: -3 * m }), { P: [1 / Math.cos(m * Math.PI / 180), 0] }); return sbQ(`${SBG}. *PA* dan *PB* ialah tangen kepada bulatan. *AC* adalah selari dengan *PB*. Diberi ${sbS('APB')} = ${t}°. Hitung nilai *x*.`, `*x* = ${t}°`, [`*PA* = *PB*, maka ${sbS('PAB')} = ${sbS('PBA')} = (180° − ${t}°) ÷ 2 = ${m}°.`, `${sbS('ACB')} = ${sbS('PAB')} = ${m}° (sudut dalam tembereng selang-seli)`, `${sbS('BAC')} = ${sbS('PBA')} = ${m}° (sudut selang-seli)`, `*x* = 180° − ${m}° − ${m}° = ${t}°`], { p, seg: [['PA', 'gr'], ['PB', 'gr'], 'AB', 'BC', 'AC'], sel: ['AC', 'PB'], ang: [['APB', `${t}°`], ['ABC', 'x']], v: { x: t }, r: sbPut(r) }); }
+];
+SB.k64 = (r, i) => sbPilih(SBK4, r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const sbGen = (...k) => k.map(n => () => SB[n](sbRG));
+const GEN = {
+  '6.1': { m: sbGen('lilitan', 'nama61', 'pusat', 'diameter', 'sama', 'kadaran', 'kadaranPusat', 'isi61'), s: sbGen('silang', 'kipas', 'refleks', 'samaKaki', 'nisbahLengkok', 'luarDalam', 'semi', 'gabDiam', 'silap61', 'bs61'), k: sbGen('k61', 'k61', 'k61') },
+  '6.2': { m: sbGen('kenal62', 'pasangan', 'tentang', 'peluaran', 'padan62', 'alg62'), s: sbGen('sudut62', 'algS62', 'dia62', 'pusat62', 'perentas62', 'gab62', 'cari62', 'silap62', 'bs62'), k: sbGen('k62', 'k62', 'k62') },
+  '6.3': { m: sbGen('kenal63', 'tegak63', 'dua63', 'selang', 'nama63', 'sepunya', 'isi63', 'binaTgn'), s: sbGen('pita63', 'trig63', 'jumlah63', 'selang2', 'sandar63', 'luas63', 'pasang63', 'silap63', 'bs63', 'binaDua'), k: sbGen('k63', 'k63', 'k63') },
+  '6.4': { m: sbGen('dia64', 'pusat64', 'dua64', 'sebab64', 'kit64'), s: sbGen('knm64', 'bde64', 'dce64', 'bcs64', 'qts64', 'alg64', 'silap64'), k: sbGen('k64', 'k64', 'k64') }
+};
+const WG = {};
+Object.keys(SB).forEach(n => { WG[n] = i => SB[n](sbRW, i); });
 const WSPLAN = {
-  '6.1': [['m', 'lilPusat', 5], ['m', 'pusatLil', 4], ['m', 'samaLengkok', 4], ['m', 'semibul', 3], ['m', 'bs1', 2], ['s', 'samaKaki', 3], ['s', 'refleks', 3], ['s', 'gab61', 3], ['k', 'k61', 3]],
-  '6.2': [['m', 'bertentangan', 7], ['m', 'peluaran', 5], ['m', 'kenalKitaran', 4], ['m', 'bs2', 2], ['s', 'algebra62', 3], ['s', 'pusat62', 3], ['s', 'duaSudut', 3], ['k', 'k62', 3]],
-  '6.3': [['m', 'tjSudut', 4], ['m', 'tjPanjang', 4], ['m', 'duaTangen', 4], ['m', 'temberengSS', 5], ['m', 'bs3', 1], ['s', 'tjKite', 3], ['s', 'ssTiga', 3], ['s', 'tjDua', 3], ['k', 'k63', 3]],
-  '6.4': [['m', 'gTanDia', 5], ['m', 'gTanJej', 5], ['m', 'gTanIsos', 4], ['m', 'gPusatKit', 4], ['s', 'gTanSS', 3], ['s', 'gKitTan', 3], ['s', 'gHarian', 3], ['k', 'k64', 3]]
+  '6.1': [['m', 'lilitan', 3], ['m', 'nama61', 2], ['m', 'pusat', 4], ['m', 'diameter', 2], ['m', 'sama', 2], ['m', 'kadaran', 3], ['m', 'kadaranPusat', 3], ['m', 'isi61', 3], ['s', 'silang', 2], ['s', 'kipas', 1], ['s', 'refleks', 3], ['s', 'samaKaki', 2], ['s', 'nisbahLengkok', 2], ['s', 'luarDalam', 3], ['s', 'semi', 1], ['s', 'gabDiam', 2], ['s', 'silap61', 3], ['s', 'bs61', 3], ['k', 'k61', 10]],
+  '6.2': [['m', 'kenal62', 5], ['m', 'pasangan', 2], ['m', 'tentang', 3], ['m', 'peluaran', 3], ['m', 'padan62', 2], ['m', 'alg62', 4], ['s', 'sudut62', 2], ['s', 'algS62', 2], ['s', 'dia62', 2], ['s', 'pusat62', 2], ['s', 'perentas62', 2], ['s', 'gab62', 2], ['s', 'cari62', 1], ['s', 'silap62', 3], ['s', 'bs62', 2], ['k', 'k62', 10]],
+  '6.3': [['m', 'kenal63', 3], ['m', 'tegak63', 4], ['m', 'dua63', 2], ['m', 'selang', 3], ['m', 'nama63', 2], ['m', 'sepunya', 5], ['m', 'isi63', 3], ['m', 'binaTgn', 1], ['s', 'pita63', 3], ['s', 'trig63', 2], ['s', 'jumlah63', 3], ['s', 'selang2', 3], ['s', 'sandar63', 1], ['s', 'luas63', 1], ['s', 'pasang63', 1], ['s', 'silap63', 3], ['s', 'bs63', 3], ['s', 'binaDua', 1], ['k', 'k63', 9]],
+  '6.4': [['m', 'dia64', 4], ['m', 'pusat64', 6], ['m', 'dua64', 4], ['m', 'sebab64', 2], ['m', 'kit64', 2], ['s', 'knm64', 2], ['s', 'bde64', 2], ['s', 'dce64', 2], ['s', 'bcs64', 2], ['s', 'qts64', 1], ['s', 'alg64', 2], ['s', 'silap64', 3], ['k', 'k64', 10]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-function sbOpts(ans, cands, f) {
-  f = f || sbD;
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!Number.isFinite(c) || c <= 0 || c >= 360 || c !== Math.round(c)) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 5; if (v <= 0) continue; const s = f(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
+// Soalan game mengambil soalan latihan yang mempunyai satu jawapan *x*. Pilihan salah ialah kesilapan lazim daripada nilai yang diberi:
+// menyangka sudut sama, 180° −, 90° −, dua kali, separuh dan terlupa langkah terakhir.
+function sbGame(q) {
+  const A = +q.ans.match(/<\/i> = ([\d.]+)°/)[1], f = v => `${Math.round(v * 10) / 10}°`, g = [...new Set((((q.fig || '') + q.q).match(/[\d.]+(?=°)/g) || []).map(Number))].filter(v => v !== 90 && v !== 180);
+  const L = [], c = [...(q.fig || '').matchAll(/>(\d+)<tspan[^>]*>[xy]</g)].map(m => +m[1]); if (c.length > 1) L.push([180 / c[0], 0], [180 / c[1], 0], [360 / (c[0] + c[1]), 0], [90 / (c[0] + c[1]), 0]); else if (c.length) g.forEach(v => L.push([v / c[0], 0], [(360 - v) / c[0], 0], [180 / c[0], 0], [180 - v, 1]));
+  g.forEach(v => L.push([v, 1], [180 - v, 1], [90 - v, 2], [2 * v, 2], [v / 2, 2], [180 - 2 * v, 3], [90 - v / 2, 3], [180 - v / 2, 3], [360 - v, 4])); if (g.length > 1) L.push([g[0] + g[1], 1], [Math.abs(g[0] - g[1]), 1], [180 - g[0] - g[1], 1]); L.push([180 - A, 3], [2 * A, 4], [A / 2, 4], [90 - A, 3]);
+  const s = new Set([f(A)]), w = []; L.filter(v => v[0] > 4 && v[0] < 300 && Math.abs(v[0] - A) > .4).map(v => [v[0], v[1] + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]).forEach(([v]) => { if (w.length < 3 && !s.has(f(v))) { s.add(f(v)); w.push(f(v)); } });
+  for (let k = 10; w.length < 3; k += 10) if (!s.has(f(A + k))) { s.add(f(A + k)); w.push(f(A + k)); }
+  const opts = shuffle([f(A), ...w]); return { type: 'mcq', q: q.q, fig: q.fig, opts, c: opts.indexOf(f(A)) };
 }
-function sbOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const sbMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
+const sbDari = L => { const [n, k] = pick(L); return sbGame(typeof n === 'string' ? SB[n](sbRG, k) : n[k](sbRG)); };
+const sbTeks = (q, fig, a, s) => { const opts = shuffle([a, ...shuffle(s.filter(v => v !== a)).slice(0, 3)]); return { type: 'mcq', q: sbI(q), fig, opts, c: opts.indexOf(a) }; };
 const CQGEN = {
-  lilitan: [
-    () => { const L = pick(SBL3); if (Math.random() < .5) { const x = ri(20, 75); return sbMcq(`O ialah pusat. ∠${L[0]}${L[2]}${L[1]} = ${x}°. Cari ∠${L[0]}O${L[1]}.`, sbF.pusat(L, x, `${x}°`, '?'), sbOpts(2 * x, [x, x / 2, 180 - x, 90 + x, 180 - 2 * x])); } const y = 2 * ri(20, 80); return sbMcq(`O ialah pusat. ∠${L[0]}O${L[1]} = ${y}°. Cari ∠${L[0]}${L[2]}${L[1]}.`, sbF.pusat(L, y / 2, '?', `${y}°`), sbOpts(y / 2, [y, 2 * y, 180 - y, 180 - y / 2, 90 - y / 2])); },
-    () => { const L = pick(SBL3); if (Math.random() < .5) { const x = ri(20, 70); return sbMcq(`${L[0]}${L[1]} ialah diameter. ∠${L[2]}${L[0]}${L[1]} = ${x}°. Cari ∠${L[0]}${L[1]}${L[2]}.`, sbF.semi(L, x, `${x}°`, '?'), sbOpts(90 - x, [x, 180 - x, 90 + x, 2 * x, 90])); } const L4 = pick(SBL4), x = ri(25, 75); return sbMcq(`∠${L4[0]}${L4[3]}${L4[1]} = ${x}°. Cari ∠${L4[0]}${L4[2]}${L4[1]}.`, sbF.sama(L4, x, '?', `${x}°`, ri(50, 75), ri(105, 135)), sbOpts(x, [2 * x, 180 - x, 90 - x, x / 2])); },
-    () => { const L = pick(SBL3); if (Math.random() < .5) { const x = ri(15, 70); return sbMcq(`O ialah pusat. ∠O${L[0]}${L[1]} = ${x}°. Cari ∠${L[0]}${L[2]}${L[1]}.`, sbF.samaKaki(L, x, `${x}°`, '?'), sbOpts(90 - x, [180 - 2 * x, x, 2 * x, 90 + x])); } const y = 2 * ri(35, 80); return sbMcq(`O ialah pusat. ∠${L[0]}O${L[1]} = ${y}°. Cari ∠${L[0]}${L[2]}${L[1]}.`, sbF.refleks(L, y, `${y}°`, '?'), sbOpts(180 - y / 2, [y / 2, 360 - y, y, 180 - y])); }
-  ],
-  kitaran: [
-    () => { const L = pick(SBL4), al = ri(62, 125), be = ri(62, 125); return sbMcq(`${L.join('')} ialah sisi empat kitaran. ∠${L[0]} = ${al}°. Cari ∠${L[2]}.`, sbF.quad(L, al, be, ri(95, 140), [[L[0], L[3], L[1], `${al}°`, 'am'], [L[2], L[1], L[3], '?', 'tr']]), sbOpts(180 - al, [al, 360 - al, 90 - al / 2, 180 - be, be])); },
-    () => { const L = pick(SBL4), x = ri(65, 120), be = ri(70, 110); return sbMcq(`${L[1]}${L[2]} dipanjangkan ke E. ∠${L[3]}${L[0]}${L[1]} = ${x}°. Cari ∠${L[3]}${L[2]}E.`, sbF.quad(L, x, be, ri(100, 135), [[L[0], L[1], L[3], `${x}°`, 'am'], [L[2], L[3], 'E', '?', 'tr']], { ext: [[L[1], L[2], 60, 'E']] }), sbOpts(x, [180 - x, be, 180 - be, 90])); },
-    () => { const L = pick(SBL4), y = 2 * ri(40, 85); return sbMcq(`O ialah pusat. ∠${L[1]}O${L[3]} = ${y}°. Cari ∠${L[1]}${L[2]}${L[3]}.`, sbF.pusatKit(L, y, [['O', L[1], L[3], `${y}°`, 'pa'], [L[2], L[1], L[3], '?', 'tr']]), sbOpts(180 - y / 2, [y / 2, 180 - y, 360 - y, y])); }
-  ],
-  tangen: [
-    () => { const x = ri(42, 70); return sbMcq(`PA ialah tangen di A. ∠AOP = ${x}°. Cari ∠APO.`, sbTanFig(x, { ang: [['O', 'A', 'P', `${x}°`, 'pa', false, 16, 32], ['P', 'A', 'O', '?', 'gr', false, 30, 46]], label: 'Tangen PA' }), sbOpts(90 - x, [x, 180 - x, 90 + x, 2 * x])); },
-    () => { if (Math.random() < .5) { const x = ri(30, 80); return sbMcq(`SAT ialah tangen di A. ∠TAB = ${x}°. Cari ∠ACB.`, sbF.ss(x, `${x}°`, '?'), sbOpts(x, [90 - x, 180 - x, 2 * x, 90 + x])); } const [a, b, c] = pick(SBTRI.slice(0, 7)); return sbMcq(`PA ialah tangen di A. OA = ${a} cm, OP = ${c} cm. Cari PA.`, sbTanFig(Math.acos(a / c) * 180 / Math.PI, { label: 'Tangen PA' }), sbOpts(b, [c - a, c + a, a, b + 1, c], v => `${v} cm`)); },
-    () => { const x = ri(30, 100); return sbMcq(`PA dan PB ialah tangen. ∠APB = ${x}°. Cari ∠AOB.`, sbTanFig(90 - x / 2, { two: true, op: false, ang: [['P', 'A', 'B', `${x}°`, 'am', false, 18, 30], ['O', 'A', 'B', '?', 'pk']], label: 'Sisi empat OAPB' }), sbOpts(180 - x, [x, 2 * x, 360 - x, 90 - x / 2])); }
-  ],
-  gabung: [
-    () => { const x = ri(25, 70); return sbMcq(`PAQ tangen di A, AB diameter. ∠QAC = ${x}°. Cari ∠BAC.`, sbF.tanDia(x, `${x}°`, '?'), sbOpts(90 - x, [x, 180 - x, 90 + x, 2 * x])); },
-    () => { if (Math.random() < .5) { const x = 2 * ri(15, 50); return sbMcq(`PA dan PB ialah tangen. ∠APB = ${x}°. Cari ∠PAB.`, sbTanFig(90 - x / 2, { two: true, op: false, chord: true, O: false, ang: [['P', 'A', 'B', `${x}°`, 'am', false, 18, 30], ['A', 'P', 'B', '?', 'pk']], label: 'Dua tangen' }), sbOpts((180 - x) / 2, [180 - x, x, x / 2, 90 + x / 2])); } const x = ri(20, 65); return sbMcq(`O ialah pusat, SAT tangen di A. ∠OBA = ${x}°. Cari ∠TAB.`, sbF.tanJej(x), sbOpts(90 - x, [x, 180 - 2 * x, 2 * x, 90 + x])); },
-    () => { if (Math.random() < .5) { const x = 2 * ri(15, 50), h = (180 - x) / 2; return sbMcq(`PA dan PB ialah tangen. ∠APB = ${x}°. Cari ∠ACB.`, sbTanFig(90 - x / 2, { two: true, op: false, chord: true, O: false, C: 180, ang: [['P', 'A', 'B', `${x}°`, 'am', false, 18, 30], ['C', 'A', 'B', '?', 'tr']], label: 'Dua tangen' }), sbOpts(h, [180 - x, x, x / 2, 180 - h])); } let x, y; do { x = ri(25, 60); y = ri(20, 50); } while (x + y > 110); return sbMcq(`SAT tangen di A, ABCD kitaran. ∠TAB = ${x}°, ∠BDC = ${y}°. Cari ∠ABC.`, sbF.kitTan(x, y), sbOpts(180 - x - y, [x + y, 180 - x, 180 - y, 90 - x])); }
-  ]
+  lilitan: L => sbDari([[['lilitan', 0], ['pusat', 0], ['pusat', 1], ['sama', 0]], [['diameter', 0], ['diameter', 0], ['samaKaki', 1], ['kadaran', 1], ['kadaranPusat', 1]], [['refleks', 0], ['refleks', 1], ['silang', 0], ['silang', 1], ['gabDiam', 0], ['gabDiam', 1]]][L]),
+  kitaran: L => sbDari([[['tentang', 0], ['tentang', 0], ['peluaran', 0], ['peluaran', 1]], [['alg62', 0], ['alg62', 1], ['dia62', 1]], [['pusat62', 1], ['perentas62', 1], [SBK2, 1], [SBK2, 2], [SBK2, 3], [SBK2, 8]]][L]),
+  tangen: L => {
+    if (L === 1 && Math.random() < .5) {
+      if (Math.random() < .4) { const n = ri(0, 4); return sbTeks('Berapakah bilangan tangen sepunya bagi dua bulatan ini?', sbR(sbSepFig(n, ri(0, 2), sbRG)), String(n), ['0', '1', '2', '3', '4']); }
+      const k = ri(0, 2), q = SB.pita63(sbRG, k), A = +q.ans.match(/(\d+) cm/)[1], g = [...new Set(q.fig.match(/\d+(?= cm)/g).map(Number))]; return sbTeks(q.q, q.fig, `${A} cm`, [...new Set([g[0] + g[1], Math.abs(g[0] - g[1]), A + 1, A + 2, Math.max(...g)])].filter(v => v !== A).slice(0, 4).map(v => `${v} cm`));
+    }
+    return sbDari([[['tegak63', 0], ['tegak63', 1], ['selang', 1]], [['jumlah63', 0], ['jumlah63', 1], ['jumlah63', 2], ['tegak63', 2]], [['selang2', 0], ['selang2', 1], ['selang2', 2], ['sandar63', 0], [SBK3, 3]]][L]);
+  },
+  gabung: L => sbDari([[['pusat64', 1], ['pusat64', 2]], [['dua64', 1], ['kit64', 1], ['bde64', 0]], [['bcs64', 0], ['bcs64', 1], ['dce64', 0], ['knm64', 0], [SBK4, 9], [SBK4, 6]]][L])
 };
 const CQT = { lilitan: 'Sudut lilitan & pusat', kitaran: 'Sisi empat kitaran', tangen: 'Tangen', gabung: 'Gabungan sudut & tangen' };
-function sbCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.lilitan;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['lilitan', 'lilitan', 'kitaran', 'tangen'] : Object.keys(CQT);
-  return sbCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return sbCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
-
-/* pecahan bertingkat & punca (25 Nov): semua soalan Latihan, Lembaran, game & kuiz melalui sbBtO */
-for (const s in GEN) for (const l in GEN[s]) GEN[s][l] = GEN[s][l].map(f => (...a) => sbBtO(f(...a)));
-if (typeof WG === 'object') for (const k in WG) { const f = WG[k]; WG[k] = (...a) => sbBtO(f(...a)); }
-{ const c0 = cq, g0 = gq; cq = (...a) => sbBtO(c0(...a)); gq = (...a) => sbBtO(g0(...a)); }
+const sbAras = L => Math.max(0, Math.min(2, L | 0));
+function gq(level) { return CQGEN[pick(level === 0 ? ['lilitan', 'lilitan', 'kitaran', 'tangen'] : Object.keys(CQT))](sbAras(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](sbAras(level)); }

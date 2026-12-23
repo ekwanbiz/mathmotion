@@ -1,599 +1,402 @@
 'use strict';
 /* =================== LOKUS · SOALAN BAB 8 LOKUS DALAM DUA DIMENSI (Tingkatan 3) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "lk" / "LK" supaya tidak bertembung dengan teras.
+// Nama global berawalan "lk" / "LK". Satu kemahiran satu ayat arahan (gaya buku teks); kepelbagaian datang daripada jenis soalan.
+// lkR melukis rajah daripada koordinat sebenar (y ke atas). Setiap lokus (lkC, lkB, lkD, lkM, lkA) membawa bentuk lukisan dan
+// fungsi jarak "g" (sifar pada lokus), jadi titik persilangan boleh disemak secara bebas. *AB* dalam teks menjadi huruf condong.
 
-/* =================== pembantu =================== */
-// rawak: lkRG untuk Latihan Kelas / games, lkRW (berbenih) untuk Lembaran Kerja
-const lkRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
-const lkRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
+/* =================== nombor dan teks =================== */
+const lkN = x => String(Math.round(x * 1e4) / 1e4).replace('-', '−').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const lkI = s => (typeof s === 'string' ? s.replace(/\*([^*<>]+)\*/g, '<i>$1</i>') : s);
+const lkRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
+const lkRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
 const lkShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const lkDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-const lkN = x => { const v = Math.round(x * 1000) / 1000; return fmt(Object.is(v, -0) ? 0 : v); };
-const lkIsInt = x => Math.abs(x - Math.round(x)) < 1e-9;
-const lkSq = (dx, dy) => dx * dx + dy * dy;
-// jarak dalam bentuk punca: "5" jika kuasa dua sempurna, jika tidak rt(20) (garis atas penuh)
-const lkRt = d2 => (lkIsInt(Math.sqrt(d2)) ? String(Math.round(Math.sqrt(d2))) : rt(d2));
-const lkPyth = (dx, dy) => { dx = Math.abs(dx); dy = Math.abs(dy); if (!dx || !dy) return `${dx + dy}`; return `${rt(`${dx}² + ${dy}²`)} = ${rt(lkSq(dx, dy))}${lkIsInt(Math.sqrt(lkSq(dx, dy))) ? ' = ' + Math.sqrt(lkSq(dx, dy)) : ''}`; };
-const LKHUR = ['P', 'Q', 'R', 'S', 'T', 'K', 'L', 'M', 'N', 'G', 'H', 'U', 'V', 'W'];
-const LKCAND = ['A', 'B', 'C', 'D', 'E', 'F'];
+const lkJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcde'[i]})</b> ${b}</span>`).join('')}</span>`;
+const lkAb = (...a) => a.map((x, i) => `(${'abcde'[i]}) ${x}`).join('<br>');
+const lkTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${lkI(k)}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${lkI(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const lkNb = s => `<span style="white-space:nowrap">${s}</span>`;
+const LK7 = lkNb(`(Guna π = ${fr(22, 7)})`);
+const LKSB = 'Berikan sebab untuk jawapan anda.';
+const LKNAMA = ['Hakim', 'Mei Xin', 'Kavitha', 'Nurin', 'Wei Jie', 'Arvind', 'Jeffrey', 'Aina'];
+const QV = { s: [d => ({ q: d.q })] };
+// o, oj: rajah lkR (objek) atau rentetan SVG/jadual
+const lkF = o => (o == null ? undefined : typeof o === 'string' ? o : lkR(o));
+function lkQ(q, ans, work, o, oj, ex) { const e = Object.assign({}, ex || {}); if (o) e.fig = lkF(o); if (oj) e.figAns = lkF(oj); return GEN_LQ('s', { q: lkI(q), ans: lkI(ans), work: work.map(lkI) }, e); }
+const lkPilih = (L, r, i) => L[i == null ? r.i(0, L.length - 1) : i % L.length](r);
+const lkK = (r, i, n) => (i == null ? r.i(0, n - 1) : i % n);
 
-/* =================== rajah grid (var(--…)) =================== */
-let LKID = 0;
-// o = { nx, ny, axes, u, polys:[{pts,c}], segs:[{a,b,c,w,dash}], inf:[{L:[A,B,C],c,w,dash}], circ:[{x,y,r,c,w,dash,fill}], pts:[{x,y,l,c,dx,dy,anchor,r}], texts:[{x,y,s,c,size,anchor}], label }
-function lkFig(o) {
-  const nx = o.nx || 10, ny = o.ny || 10, u = o.u || 34, pad = o.axes ? 34 : 18;
-  const W = nx * u + pad * 2, H = ny * u + pad * 2;
-  const X = x => +(pad + x * u).toFixed(1), Y = y => +(pad + (ny - y) * u).toFixed(1);
-  const id = 'lkc' + (++LKID);
-  let s = `<defs><clipPath id="${id}"><rect x="${X(0)}" y="${Y(ny)}" width="${nx * u}" height="${ny * u}"/></clipPath></defs>`;
-  for (let x = 0; x <= nx; x++) s += `<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(ny)}" style="stroke:var(--grid)" stroke-width="1.5"/>`;
-  for (let y = 0; y <= ny; y++) s += `<line x1="${X(0)}" y1="${Y(y)}" x2="${X(nx)}" y2="${Y(y)}" style="stroke:var(--grid)" stroke-width="1.5"/>`;
-  if (o.axes) {
-    s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(nx) + 12}" y2="${Y(0)}" style="stroke:var(--mu)" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(ny) - 12}" style="stroke:var(--mu)" stroke-width="2.5"/>`;
-    for (let x = 0; x <= nx; x += 2) s += `<text x="${X(x)}" y="${Y(0) + 20}" style="fill:var(--mu)" font-size="14" font-weight="600" text-anchor="middle">${x}</text>`;
-    for (let y = 2; y <= ny; y += 2) s += `<text x="${X(0) - 8}" y="${Y(y) + 5}" style="fill:var(--mu)" font-size="14" font-weight="600" text-anchor="end">${y}</text>`;
-    s += `<text x="${X(nx) + 14}" y="${Y(0) - 8}" style="fill:var(--mu)" font-size="15" font-style="italic" font-weight="700">x</text><text x="${X(0) + 8}" y="${Y(ny) - 10}" style="fill:var(--mu)" font-size="15" font-style="italic" font-weight="700">y</text>`;
-  }
-  let clip = '';
-  (o.polys || []).forEach(p => { clip += `<polygon points="${p.pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}" style="fill:var(--${p.c});fill-opacity:.12;stroke:var(--${p.c})" stroke-width="3" stroke-linejoin="round"/>`; });
-  (o.circ || []).forEach(c => { clip += `<circle cx="${X(c.x)}" cy="${Y(c.y)}" r="${+(c.r * u).toFixed(1)}" style="fill:${c.fill ? `var(--${c.c})` : 'none'};fill-opacity:.1;stroke:var(--${c.c})" stroke-width="${c.w || 3.5}"${c.dash ? ' stroke-dasharray="9 6"' : ''}/>`; });
-  (o.inf || []).forEach(l => {
-    const [A, B, C] = l.L, M = 2 * Math.max(nx, ny); let p, q;
-    if (Math.abs(B) > 1e-9) { p = [-M, (C + A * M) / B]; q = [nx + M, (C - A * (nx + M)) / B]; } else { p = [C / A, -M]; q = [C / A, ny + M]; }
-    clip += `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" style="stroke:var(--${l.c})" stroke-width="${l.w || 3.5}"${l.dash ? ' stroke-dasharray="9 6"' : ''}/>`;
-  });
-  s += `<g clip-path="url(#${id})">${clip}</g>`;
-  (o.segs || []).forEach(l => { s += `<line x1="${X(l.a[0])}" y1="${Y(l.a[1])}" x2="${X(l.b[0])}" y2="${Y(l.b[1])}" style="stroke:var(--${l.c})" stroke-width="${l.w || 4}" stroke-linecap="round"${l.dash ? ' stroke-dasharray="9 6"' : ''}/>`; });
-  (o.texts || []).forEach(t => { s += `<text x="${X(t.x)}" y="${Y(t.y)}" style="fill:var(--${t.c || 'tx'})" font-size="${t.size || 16}" font-weight="700" text-anchor="${t.anchor || 'middle'}" dominant-baseline="central" font-family="Space Grotesk, sans-serif">${t.s}</text>`; });
-  (o.pts || []).forEach(p => {
-    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r || 6}" style="fill:var(--${p.c || 'tx'})"/>`;
-    if (p.ring) s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="12" style="fill:none;stroke:var(--${p.c || 'tx'})" stroke-width="2.5"/>`;
-    if (p.l) {
-      const right = p.x > nx - 1.2, top = p.y > ny - .8;
-      const dx = p.dx ?? (right ? -11 : 11), dy = p.dy ?? (top ? 20 : -11), an = p.anchor || (dx < 0 ? 'end' : 'start');
-      s += `<text x="${X(p.x) + dx}" y="${Y(p.y) + dy}" style="fill:var(--${p.c || 'tx'})" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" text-anchor="${an}">${p.l}</text>`;
-    }
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Rajah lokus')}" font-family="Inter, sans-serif">${s}</svg>`;
+/* =================== lokus asas =================== */
+const lkJar = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const lkJg = (p, a, b) => Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (b[1] - a[1]) * (a[0] - p[0])) / lkJar(a, b);   // jarak titik ke garis lurus
+const lkTp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const lkC = (c, r) => ({ ty: 'C', b: [['C', c, r]], g: p => lkJar(p, c) - r });
+const lkB = (a, b) => { const m = lkTp(a, b, .5); return { ty: 'B', b: [['L', m, [m[0] - (b[1] - a[1]), m[1] + (b[0] - a[0])]]], g: p => lkJar(p, a) - lkJar(p, b) }; };
+const lkD = (a, b, d) => { const l = lkJar(a, b), n = [-(b[1] - a[1]) / l * d, (b[0] - a[0]) / l * d]; return { ty: 'D', b: [1, -1].map(s => ['L', [a[0] + s * n[0], a[1] + s * n[1]], [b[0] + s * n[0], b[1] + s * n[1]]]), g: p => lkJg(p, a, b) - d }; };
+const lkM = (a, b, c, d) => ({ ty: 'M', b: [['L', lkTp(a, d, .5), lkTp(b, c, .5)]], g: p => lkJg(p, a, b) - lkJg(p, c, d) });   // garis ab dan dc selari
+const lkA = (v, a, b) => { const p = lkTp(v, a, 1 / lkJar(v, a)), q = lkTp(v, b, 1 / lkJar(v, b)); return { ty: 'A', b: [['L', v, lkTp(p, q, .5)]], g: x => lkJg(x, v, a) - lkJg(x, v, b), v }; };
+const lkDalam = (p, G) => { let ok = true; const e = 1e-7; G.forEach((a, i) => { const b = G[(i + 1) % G.length]; if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) < -e) ok = false; }); return ok; };
+const lkKotak = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const lkLawan = G => { let s = 0; G.forEach((a, i) => { const b = G[(i + 1) % G.length]; s += a[0] * b[1] - a[1] * b[0]; }); return s < 0 ? G.slice().reverse() : G; };
+// potong bentuk kepada bahagian di dalam poligon cembung G → senarai polilin
+function lkPotong([t, a, b], G) {
+  if (t === 'L') { let u = -1e6, v = 1e6; const d = [b[0] - a[0], b[1] - a[1]]; for (let i = 0; i < G.length; i++) { const p = G[i], q = G[(i + 1) % G.length], e = [q[0] - p[0], q[1] - p[1]], n = e[0] * (a[1] - p[1]) - e[1] * (a[0] - p[0]), m = e[0] * d[1] - e[1] * d[0]; if (Math.abs(m) < 1e-12) { if (n < -1e-9) return []; } else { const k = -n / m; if (m > 0) u = Math.max(u, k); else v = Math.min(v, k); } } return v - u > 1e-9 ? [[lkTp(a, b, u), lkTp(a, b, v)]] : []; }
+  const out = []; let cur = null; const N = 720; let mula = 0; for (let i = 0; i < N; i++) { const w = i * 2 * Math.PI / N; if (!lkDalam([a[0] + b * Math.cos(w), a[1] + b * Math.sin(w)], G)) { mula = i; break; } }
+  for (let i = 0; i <= N; i++) { const w = (i + mula) * 2 * Math.PI / N, p = [a[0] + b * Math.cos(w), a[1] + b * Math.sin(w)]; if (lkDalam(p, G)) (cur = cur || (out.push([]), out[out.length - 1])).push(p); else cur = null; } return out.filter(L => L.length > 1);
 }
-const lkMerge = (...os) => { const r = {}; os.forEach(o => Object.keys(o || {}).forEach(k => { if (Array.isArray(o[k])) r[k] = (r[k] || []).concat(o[k]); else r[k] = o[k]; })); return r; };
-
-/* =================== 8.1 data: situasi harian =================== */
-// [situasi, titik, kategori, huraian lokus, sebab]
-const LKCAT = { bul: 'Bulatan', lengkok: 'Lengkok bulatan', suku: 'Sukuan bulatan', lurus: 'Garis lurus' };
-const LKHARI = [
-  ['jarum minit sebuah jam dinding berputar satu pusingan', 'hujung jarum minit', 'bul', 'Bulatan berpusat di pusat jam', 'Hujung jarum sentiasa berjarak sama (panjang jarum) dari pusat jam dan berputar satu pusingan penuh.'],
-  ['sebuah buaian berayun ke depan dan ke belakang', 'tempat duduk buaian', 'lengkok', 'Lengkok bulatan berpusat di palang buaian', 'Tempat duduk sentiasa berjarak sama (panjang rantai) dari palang tetapi tidak berputar satu pusingan penuh.'],
-  ['sebuah pintu dibuka dari keadaan tertutup hingga 90° (dilihat dari atas)', 'hujung pintu', 'suku', 'Sukuan bulatan berpusat di engsel pintu', 'Hujung pintu sentiasa berjarak sama (lebar pintu) dari engsel dan berputar sebanyak 90°.'],
-  ['sebuah lif bergerak dari tingkat bawah ke tingkat atas', 'lantai lif', 'lurus', 'Garis lurus mencancang', 'Lif bergerak tegak ke atas tanpa berpusing.'],
-  ['sebuah kipas siling berputar', 'hujung bilah kipas', 'bul', 'Bulatan berpusat di paksi kipas', 'Hujung bilah sentiasa berjarak sama (panjang bilah) dari paksi kipas dan berputar penuh.'],
-  ['seorang pelari berlari di lorong lurus 100 m', 'pelari', 'lurus', 'Garis lurus di sepanjang lorong', 'Pelari bergerak di sepanjang lorong yang lurus.'],
-  ['sebuah roda Ferris berputar satu pusingan', 'sebuah kabin roda Ferris', 'bul', 'Bulatan berpusat di paksi roda Ferris', 'Kabin sentiasa berjarak sama dari paksi roda dan berputar satu pusingan penuh.'],
-  ['sebiji bola dijatuhkan tegak dari bumbung sebuah bangunan', 'bola', 'lurus', 'Garis lurus mencancang', 'Bola jatuh tegak ke bawah.'],
-  ['sebuah basikal bergerak di atas jalan rata yang lurus', 'pusat roda basikal', 'lurus', 'Garis lurus yang selari dengan jalan', 'Pusat roda sentiasa berada pada ketinggian yang sama (jejari roda) dari jalan.'],
-  ['seekor kambing yang ditambat pada sebatang tiang berjalan dengan talinya sentiasa tegang', 'kambing', 'bul', 'Bulatan berpusat di tiang', 'Kambing sentiasa berjarak sama (panjang tali) dari tiang.'],
-  ['bandul sebuah jam datuk berayun', 'hujung bandul', 'lengkok', 'Lengkok bulatan berpusat di titik gantungan bandul', 'Hujung bandul sentiasa berjarak sama dari titik gantungan tetapi hanya berayun sebahagian bulatan.'],
-  ['palang di pintu masuk tempat letak kereta diangkat dari kedudukan mengufuk hingga tegak', 'hujung palang', 'suku', 'Sukuan bulatan berpusat di pangkal palang', 'Hujung palang berputar 90° pada pangkalnya dengan jarak yang tetap.'],
-  ['pengelap cermin hadapan kereta bergerak ke kiri dan ke kanan', 'hujung pengelap', 'lengkok', 'Lengkok bulatan berpusat di pangkal pengelap', 'Hujung pengelap sentiasa berjarak sama dari pangkalnya tetapi tidak berputar penuh.'],
-  ['sebuah kereta api bergerak di atas landasan yang lurus', 'kepala kereta api', 'lurus', 'Garis lurus di sepanjang landasan', 'Kereta api bergerak di sepanjang landasan yang lurus.']
-];
-const LKBS1 = [
-  ['Lokus ialah surihan atau laluan bagi satu set titik yang memenuhi syarat tertentu.', true, 'Ini ialah maksud lokus.'],
-  ['Lokus hanya terdiri daripada satu titik sahaja.', false, 'Lokus ialah set semua titik yang memenuhi syarat, biasanya banyak titik.'],
-  ['Lokus hujung jarum jam yang berputar satu pusingan ialah sebuah bulatan.', true, 'Hujung jarum sentiasa berjarak sama dari pusat jam.'],
-  ['Lokus hujung pintu yang dibuka 90° ialah sebuah bulatan penuh.', false, 'Pintu hanya berputar 90°, jadi lokusnya ialah sukuan bulatan.'],
-  ['Lokus sebuah lif yang bergerak naik ialah garis lurus mencancang.', true, 'Lif bergerak tegak ke atas.'],
-  ['Lokus engsel pintu ketika pintu dibuka ialah lengkok bulatan.', false, 'Engsel tidak bergerak; ia ialah pusat putaran pintu.'],
-  ['Lokus pusat roda yang bergolek di atas jalan rata ialah garis lurus yang selari dengan jalan.', true, 'Pusat roda sentiasa berada sejauh jejari roda dari jalan.'],
-  ['Lokus tempat duduk buaian yang berayun ialah garis lurus.', false, 'Tempat duduk berjarak tetap dari palang, jadi lokusnya ialah lengkok bulatan.'],
-  ['Lokus dalam dua dimensi terletak pada satu satah.', true, 'Lokus 2D dilukis pada satah, contohnya pada kertas.']
-];
-
-/* =================== 8.2 data: lima lokus =================== */
-const LKJN = { C: 'Bulatan', B: 'Pembahagi dua sama serenjang', D: 'Sepasang garis selari', M: 'Garis selari di tengah', A: 'Pembahagi dua sama sudut' };
-const LKJK = ['C', 'B', 'D', 'M', 'A'];
-const LKBS2 = [
-  ['Lokus titik yang berjarak tetap dari satu titik tetap ialah sebuah bulatan.', true, 'Semua titik itu berjarak sama (jejari) dari pusat.'],
-  ['Lokus titik yang sama jarak dari dua titik tetap P dan Q ialah garis lurus PQ.', false, 'Lokusnya ialah pembahagi dua sama serenjang bagi PQ, bukan garis PQ.'],
-  ['Pembahagi dua sama serenjang bagi PQ melalui titik tengah PQ dan berserenjang dengan PQ.', true, 'Itulah maksud pembahagi dua sama serenjang.'],
-  ['Lokus titik yang berjarak 3 cm dari garis lurus AB ialah satu garis lurus sahaja.', false, 'Lokusnya ialah sepasang garis selari, satu di setiap belah AB.'],
-  ['Lokus titik yang sama jarak dari dua garis selari ialah garis lurus selari di tengah-tengah kedua-dua garis itu.', true, 'Garis tengah itu sama jarak dari kedua-dua garis.'],
-  ['Lokus titik yang sama jarak dari dua garis bersilang ialah pembahagi dua sama sudut antara garis-garis itu.', true, 'Setiap titik pada pembahagi dua sama sudut sama jarak dari kedua-dua garis.'],
-  ['Titik yang memenuhi dua syarat ialah titik persilangan dua lokus.', true, 'Titik itu mesti berada pada kedua-dua lokus.'],
-  ['Dua lokus sentiasa bersilang pada tepat satu titik.', false, 'Dua lokus boleh bersilang pada 0, 1, 2 atau lebih titik.'],
-  ['Semasa membina pembahagi dua sama serenjang, bukaan jangka lukis mesti kurang daripada separuh panjang PQ.', false, 'Bukaan jangka lukis mesti lebih daripada separuh panjang PQ supaya lengkok bersilang.'],
-  ['Pembahagi dua sama sudut membahagikan sudut kepada dua sudut yang sama besar.', true, 'Sudut asal dibahagi dua sama.']
-];
-
-/* =================== enjin lokus: primitif & persilangan =================== */
-// primitif: { t:'L', L:[A,B,C] } untuk Ax + By = C ; { t:'C', x, y, r }
-function lkMeet(p, q) {
-  const E = 1e-9;
-  if (p.t === 'C' && q.t === 'L') return lkMeet(q, p);
-  if (p.t === 'L' && q.t === 'L') {
-    const [a1, b1, c1] = p.L, [a2, b2, c2] = q.L, det = a1 * b2 - a2 * b1;
-    if (Math.abs(det) < E) { const k = Math.abs(a1) > E ? a2 / a1 : b2 / b1; return Math.abs(c2 - k * c1) < E ? null : []; }
-    return [[(c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det]];
-  }
-  if (p.t === 'L') {
-    const [a, b, c] = p.L, n = Math.hypot(a, b), d = (a * q.x + b * q.y - c) / n;
-    if (Math.abs(d) > q.r + E) return [];
-    const fx = q.x - a * d / n, fy = q.y - b * d / n, h2 = q.r * q.r - d * d;
-    if (h2 < E) return [[fx, fy]];
-    const h = Math.sqrt(h2), ux = -b / n, uy = a / n;
-    return [[fx + ux * h, fy + uy * h], [fx - ux * h, fy - uy * h]];
-  }
-  const dx = q.x - p.x, dy = q.y - p.y, D = Math.hypot(dx, dy);
-  if (D < E) return Math.abs(p.r - q.r) < E ? null : [];
-  if (D > p.r + q.r + E || D < Math.abs(p.r - q.r) - E) return [];
-  const a = (p.r * p.r - q.r * q.r + D * D) / (2 * D), h2 = p.r * p.r - a * a, mx = p.x + a * dx / D, my = p.y + a * dy / D;
-  if (h2 < E) return [[mx, my]];
-  const h = Math.sqrt(h2);
-  return [[mx - h * dy / D, my + h * dx / D], [mx + h * dy / D, my - h * dx / D]];
-}
-// persilangan dua set primitif dalam rantau [0,n]x[0,m]; null = tak terhingga
-function lkMeetAll(A, B, n, m) {
-  let out = [];
-  for (const p of A) for (const q of B) { const r = lkMeet(p, q); if (r === null) return null; out = out.concat(r); }
-  const E = 1e-7, uniq = [];
-  out.forEach(([x, y]) => {
-    if (x < -E || y < -E || x > n + E || y > m + E) return;
-    if (!uniq.some(u => Math.abs(u[0] - x) < 1e-6 && Math.abs(u[1] - y) < 1e-6)) uniq.push([x, y]);
-  });
-  return uniq.map(([x, y]) => [lkIsInt(x) ? Math.round(x) : x, lkIsInt(y) ? Math.round(y) : y]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-}
-const lkPtsTxt = a => lkDan(a.map(([x, y]) => P(x, y)));
-
-/* ---------- syarat pada satah Cartes 0..10 (untuk persilangan) ---------- */
-// nm() memberi huruf seterusnya. Pulangkan { ty, s (klausa), lok, prims, given, loc, chk(x,y) }
-function lkCond(r, ty, nm) {
-  const N = 10, line = (a, b, c, w) => ({ a, b, c, w: w || 4 });
-  if (ty === 'C') {
-    const x = r.i(2, 8), y = r.i(2, 8), rad = r.p([2, 3, 4, 5]), T = nm();
-    return { ty, s: `sentiasa berjarak ${rad} unit dari titik ${T}${P(x, y)}`, lok: `bulatan berpusat ${T} dengan jejari ${rad} unit`,
-      prims: [{ t: 'C', x, y, r: rad }], given: { pts: [{ x, y, l: T, c: 'tr' }] }, loc: { circ: [{ x, y, r: rad, c: 'pk', dash: true }] },
-      chk: (a, b) => `jarak dari ${T} = ${lkPyth(a - x, b - y)}`, pts: [[x, y]] };
-  }
-  if (ty === 'B') {
-    const o = r.p(['h', 'v', 's']), Q = nm(), R = nm(); let q, w, L;
-    if (o === 's') { let a, b; do { a = r.i(0, 10); b = r.i(0, 10); } while (Math.abs(a - b) < 2); q = [a, b]; w = [b, a]; L = [1, -1, 0]; }
-    else { const c = r.i(1, 9), x1 = r.i(0, 6), k = r.i(1, Math.floor((N - x1) / 2)), x2 = x1 + 2 * k; q = o === 'h' ? [x1, c] : [c, x1]; w = o === 'h' ? [x2, c] : [c, x2]; L = o === 'h' ? [1, 0, x1 + k] : [0, 1, x1 + k]; }
-    return { ty, s: `sentiasa sama jarak dari titik ${Q}${P(...q)} dan titik ${R}${P(...w)}`, lok: `pembahagi dua sama serenjang bagi garis ${Q}${R}`,
-      prims: [{ t: 'L', L }], given: { pts: [{ x: q[0], y: q[1], l: Q, c: 'tr' }, { x: w[0], y: w[1], l: R, c: 'tr' }] }, loc: { inf: [{ L, c: 'pk', dash: true }] },
-      chk: (a, b) => `jarak ke ${Q} = jarak ke ${R} = ${lkRt(lkSq(a - q[0], b - q[1]))}`, pts: [q, w] };
-  }
-  if (ty === 'D') {
-    const o = r.p(['h', 'v']), K = nm(), L2 = nm(); let c, d;
-    do { c = r.i(1, 9); d = r.i(1, 4); } while (c - d < 0 && c + d > N);
-    const ks = [c - d, c + d].filter(v => v >= 0 && v <= N), h = o === 'h';
-    const prims = ks.map(v => ({ t: 'L', L: h ? [0, 1, v] : [1, 0, v] }));
-    const ep = h ? [[0, c], [N, c]] : [[c, 0], [c, N]];
-    return { ty, s: `sentiasa berjarak ${d} unit dari garis lurus ${K}${L2}`, lok: `sepasang garis lurus yang selari dengan ${K}${L2} dan berjarak ${d} unit dari ${K}${L2}`,
-      prims, given: { segs: [line(ep[0], ep[1], 'tr')], pts: [{ x: ep[0][0], y: ep[0][1], l: K, c: 'tr', r: 5 }, { x: ep[1][0], y: ep[1][1], l: L2, c: 'tr', r: 5 }] },
-      loc: { inf: prims.map(p => ({ L: p.L, c: 'pk', dash: true })) }, chk: (a, b) => `jarak dari ${K}${L2} = ${Math.abs((h ? b : a) - c)}`, pts: ep, lines: [h ? [0, 1, c] : [1, 0, c]] };
-  }
-  if (ty === 'M') {
-    const o = r.p(['h', 'v']), E1 = nm(), F1 = nm(), G1 = nm(), H1 = nm(), c1 = r.i(1, 6), g = 2 * r.i(1, Math.floor((9 - c1) / 2)), c2 = c1 + g, md = c1 + g / 2, h = o === 'h';
-    const ep = v => (h ? [[0, v], [N, v]] : [[v, 0], [v, N]]), e1 = ep(c1), e2 = ep(c2), L = h ? [0, 1, md] : [1, 0, md];
-    return { ty, s: `sentiasa sama jarak dari garis lurus ${E1}${F1} dan ${G1}${H1}`, lok: `garis lurus yang selari dengan ${E1}${F1} dan ${G1}${H1} di tengah-tengah kedua-dua garis itu`,
-      prims: [{ t: 'L', L }], given: { segs: [line(e1[0], e1[1], 'tr'), line(e2[0], e2[1], 'tr')], pts: [{ x: e1[0][0], y: e1[0][1], l: E1, c: 'tr', r: 5 }, { x: e1[1][0], y: e1[1][1], l: F1, c: 'tr', r: 5 }, { x: e2[0][0], y: e2[0][1], l: G1, c: 'tr', r: 5 }, { x: e2[1][0], y: e2[1][1], l: H1, c: 'tr', r: 5 }] },
-      loc: { inf: [{ L, c: 'pk', dash: true }] }, chk: () => `jarak dari ${E1}${F1} = jarak dari ${G1}${H1} = ${g / 2}`, pts: e1.concat(e2), lines: [h ? [0, 1, c1] : [1, 0, c1], h ? [0, 1, c2] : [1, 0, c2]] };
-  }
-  // A: sama jarak dari dua garis bersilang
-  if (r.f() < .45) return { ty, s: 'sentiasa sama jarak dari paksi-x dan paksi-y', lok: 'pembahagi dua sama sudut antara paksi-x dan paksi-y',
-    prims: [{ t: 'L', L: [1, -1, 0] }], given: {}, loc: { inf: [{ L: [1, -1, 0], c: 'pk', dash: true }] }, chk: (a, b) => `jarak dari paksi-x = jarak dari paksi-y = ${b}`, pts: [], lines: [[0, 1, 0], [1, 0, 0]] };
-  const a = r.i(2, 8), b = r.i(2, 8), S1 = nm(), T1 = nm(), U1 = nm(), V1 = nm(), Ls = [[1, -1, a - b], [1, 1, a + b]];
-  return { ty, s: `sentiasa sama jarak dari garis lurus ${S1}${T1} dan ${U1}${V1}`, lok: `sepasang pembahagi dua sama sudut antara ${S1}${T1} dan ${U1}${V1}`,
-    prims: Ls.map(L => ({ t: 'L', L })), given: { segs: [line([0, b], [N, b], 'tr'), line([a, 0], [a, N], 'tr')], pts: [{ x: 0, y: b, l: S1, c: 'tr', r: 5 }, { x: N, y: b, l: T1, c: 'tr', r: 5 }, { x: a, y: 0, l: U1, c: 'tr', r: 5, dy: -10 }, { x: a, y: N, l: V1, c: 'tr', r: 5 }] },
-    loc: { inf: Ls.map(L => ({ L, c: 'pk', dash: true })) }, chk: (x, y) => `jarak dari ${S1}${T1} = jarak dari ${U1}${V1} = ${Math.abs(y - b)}`, pts: [[0, b], [N, b], [a, 0], [a, N]], lines: [[0, 1, b], [1, 0, a]] };
-}
-// dua syarat berbeza yang bersilang pada 1–4 titik integer dalam grid
-function lkPair(r, opt) {
-  opt = opt || {};
-  for (let t = 0; t < 600; t++) {
-    const pool = lkShuf(r, LKHUR), nm = () => pool.shift();
-    const [t1, t2] = opt.types || lkShuf(r, LKJK).slice(0, 2);
-    if (t1 === t2) continue;
-    const a = lkCond(r, t1, nm), b = lkCond(r, t2, nm);
-    // objek diberi tidak bertindih
-    const gp = a.pts.concat(b.pts), key = gp.map(p => p.join(','));
-    if (new Set(key).size !== key.length) continue;
-    const X = lkMeetAll(a.prims, b.prims, 10, 10);
-    if (!X || !X.length || X.length > (opt.max || 4) || X.length < (opt.min || 1)) continue;
-    if (!opt.any && !X.every(p => Number.isInteger(p[0]) && Number.isInteger(p[1]))) continue;
-    // titik persilangan bukan objek diberi
-    if (X.some(p => key.includes(p.join(',')) || (Math.abs(p[0]) < 1e-9 && Math.abs(p[1]) < 1e-9))) continue;
-    return { a, b, X };
-  }
-  // sandaran: X sama jarak dari Q(1, 5) dan R(7, 5); X berjarak 5 unit dari P(1, 1)
-  const a = { ty: 'B', s: 'sentiasa sama jarak dari titik Q(1, 5) dan titik R(7, 5)', lok: 'pembahagi dua sama serenjang bagi garis QR', prims: [{ t: 'L', L: [1, 0, 4] }], given: { pts: [{ x: 1, y: 5, l: 'Q', c: 'tr' }, { x: 7, y: 5, l: 'R', c: 'tr' }] }, loc: { inf: [{ L: [1, 0, 4], c: 'pk', dash: true }] }, chk: (x, y) => `jarak ke Q = jarak ke R = ${lkRt(lkSq(x - 1, y - 5))}`, pts: [[1, 5], [7, 5]] };
-  const b = { ty: 'C', s: 'sentiasa berjarak 5 unit dari titik P(1, 1)', lok: 'bulatan berpusat P dengan jejari 5 unit', prims: [{ t: 'C', x: 1, y: 1, r: 5 }], given: { pts: [{ x: 1, y: 1, l: 'P', c: 'tr' }] }, loc: { circ: [{ x: 1, y: 1, r: 5, c: 'pk', dash: true }] }, chk: (x, y) => `jarak dari P = ${lkPyth(x - 1, y - 1)}`, pts: [[1, 1]] };
-  return { a, b, X: [[4, 5]] };
-}
-function lkPairFig(pr, ans) {
-  const lc = o => Object.assign({}, o, { circ: (o.circ || []).map(c => Object.assign({}, c, { c: 'pu' })), inf: (o.inf || []).map(l => Object.assign({}, l, { c: 'pu' })) });
-  const base = lkMerge({ nx: 10, ny: 10, axes: true, u: 30, label: 'Satah Cartes dengan objek tetap bagi dua syarat lokus' }, pr.a.given, pr.b.given);
-  if (!ans) return lkFig(base);
-  return lkFig(lkMerge(pr.a.loc, lc(pr.b.loc), base, { pts: pr.X.map(([x, y]) => ({ x, y, c: 'gr', ring: true, l: Number.isInteger(x) && Number.isInteger(y) ? P(x, y) : '' })) }));
+// titik persilangan dua lokus di dalam G
+function lkSilang(A, B, G) {
+  const S = []; A.b.forEach(p => B.b.forEach(q => { const L = p[0] === 'L', M = q[0] === 'L';
+    if (L && M) { const e = (p[2][0] - p[1][0]) * (q[2][1] - q[1][1]) - (p[2][1] - p[1][1]) * (q[2][0] - q[1][0]); if (Math.abs(e) > 1e-9) S.push(lkTp(p[1], p[2], ((q[1][0] - p[1][0]) * (q[2][1] - q[1][1]) - (q[1][1] - p[1][1]) * (q[2][0] - q[1][0])) / e)); return; }
+    const garis = (g, c) => { const l = lkJar(g[1], g[2]), d = [(g[2][0] - g[1][0]) / l, (g[2][1] - g[1][1]) / l], w = [g[1][0] - c[1][0], g[1][1] - c[1][1]], h = d[0] * w[0] + d[1] * w[1], k = h * h - (w[0] ** 2 + w[1] ** 2 - c[2] ** 2); if (k < -1e-9) return; const s = Math.sqrt(Math.max(0, k)); (s < 1e-6 ? [0] : [s, -s]).forEach(t => S.push([g[1][0] + d[0] * (-h + t), g[1][1] + d[1] * (-h + t)])); };
+    if (L) return garis(p, q); if (M) return garis(q, p);
+    const d = lkJar(p[1], q[1]); if (d < 1e-9 || d > p[2] + q[2] + 1e-9 || d < Math.abs(p[2] - q[2]) - 1e-9) return; const a = (p[2] ** 2 - q[2] ** 2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, p[2] ** 2 - a * a)), m = lkTp(p[1], q[1], a / d), n = [-(q[1][1] - p[1][1]) / d, (q[1][0] - p[1][0]) / d]; (h < 1e-6 ? [0] : [h, -h]).forEach(t => S.push([m[0] + n[0] * t, m[1] + n[1] * t]));
+  }));
+  return S.filter((p, i) => lkDalam(p, G) && !S.slice(0, i).some(q => lkJar(p, q) < 1e-6));
 }
 
-/* ---------- bentuk lokus pada grid 10 × 8 tanpa paksi (8.2 Mudah) ---------- */
-function lkShape(r, ty, u) {
-  u = u || 'unit';
-  const nm = lkShuf(r, LKHUR), seg = (a, b) => ({ a, b, c: 'tr', w: 4 });
-  if (ty === 'C') {
-    const x = r.i(3, 7), y = r.i(3, 5), rad = r.p([2, 3]), T = nm[0];
-    return { ty, s: `sentiasa berjarak ${rad} ${u} dari titik ${T}`, lok: `Bulatan berpusat ${T} dengan jejari ${rad} ${u}`,
-      given: { pts: [{ x, y, l: T, c: 'tr' }] }, loc: { circ: [{ x, y, r: rad, c: 'pk', dash: true }] }, key: `C${x}${y}${rad}` };
-  }
-  if (ty === 'B') {
-    const o = r.p(['h', 'v', 's']), Q = nm[0], R = nm[1]; let q, w, L;
-    if (o === 'h') { const y = r.i(2, 6), x1 = r.i(1, 3), k = r.i(2, 3); q = [x1, y]; w = [x1 + 2 * k, y]; L = [1, 0, x1 + k]; }
-    else if (o === 'v') { const x = r.i(2, 8), y1 = r.i(1, 2), k = r.i(2, 3); q = [x, y1]; w = [x, y1 + 2 * k]; L = [0, 1, y1 + k]; }
-    else { const a = r.i(1, 3), b = a + 2 * r.i(2, 3); q = [a, b]; w = [b, a]; L = [1, -1, 0]; }
-    return { ty, s: `sentiasa sama jarak dari titik ${Q} dan titik ${R}`, lok: `Pembahagi dua sama serenjang bagi garis ${Q}${R}`,
-      given: { pts: [{ x: q[0], y: q[1], l: Q, c: 'tr' }, { x: w[0], y: w[1], l: R, c: 'tr' }], segs: [{ a: q, b: w, c: 'mu', w: 2, dash: true }] }, loc: { inf: [{ L, c: 'pk', dash: true }] }, key: `B${q}${w}` };
-  }
-  if (ty === 'D') {
-    const h = r.f() < .6, K = nm[0], L2 = nm[1], d = r.p([2, 3]);
-    const c = h ? r.i(3, 5) : r.i(3, 7), ep = h ? [[1, c], [9, c]] : [[c, 1], [c, 7]];
-    const ls = [c - d, c + d].filter(v => v >= 0 && v <= (h ? 8 : 10));
-    return { ty, s: `sentiasa berjarak ${d} ${u} dari garis lurus ${K}${L2}`, lok: `Sepasang garis lurus yang selari dengan ${K}${L2} dan berjarak ${d} ${u} dari ${K}${L2}`,
-      given: { segs: [seg(ep[0], ep[1])], pts: [{ x: ep[0][0], y: ep[0][1], l: K, c: 'tr', r: 5 }, { x: ep[1][0], y: ep[1][1], l: L2, c: 'tr', r: 5 }] },
-      loc: { inf: ls.map(v => ({ L: h ? [0, 1, v] : [1, 0, v], c: 'pk', dash: true })) }, key: `D${h}${c}${d}` };
-  }
-  if (ty === 'M') {
-    const h = r.f() < .6, [E1, F1, G1, H1] = nm, g = r.p([4, 6]), c1 = h ? r.i(1, 7 - g) : r.i(1, 9 - g), md = c1 + g / 2;
-    const ep = v => (h ? [[0, v], [10, v]] : [[v, 0], [v, 8]]), e1 = ep(c1), e2 = ep(c1 + g);
-    return { ty, s: `sentiasa sama jarak dari dua garis selari ${E1}${F1} dan ${G1}${H1}`, lok: `Garis lurus yang selari dengan ${E1}${F1} dan ${G1}${H1}, di tengah-tengah kedua-dua garis itu (${g / 2} ${u} dari setiap garis)`,
-      given: { segs: [seg(e1[0], e1[1]), seg(e2[0], e2[1])], texts: [{ x: e1[0][0] + (h ? .6 : .5), y: e1[0][1] + (h ? .45 : .5), s: E1 + F1, c: 'tr', size: 16, anchor: 'start' }, { x: e2[0][0] + (h ? .6 : .5), y: e2[0][1] + (h ? .45 : .5), s: G1 + H1, c: 'tr', size: 16, anchor: 'start' }] },
-      loc: { inf: [{ L: h ? [0, 1, md] : [1, 0, md], c: 'pk', dash: true }] }, key: `M${h}${c1}${g}`, names: [E1 + F1, G1 + H1] };
-  }
-  const O = nm[0], A1 = nm[1], B1 = nm[2];
-  if (r.f() < .5) {
-    const ox = r.i(1, 2), oy = 1, a = [9, oy], b = [ox, 7];
-    return { ty, s: `sentiasa sama jarak dari garis lurus ${O}${A1} dan ${O}${B1}`, lok: `Pembahagi dua sama sudut ${A1}${O}${B1}`,
-      given: { segs: [seg([ox, oy], a), seg([ox, oy], b)], pts: [{ x: ox, y: oy, l: O, c: 'tr', dx: -8, dy: 20, anchor: 'end' }, { x: a[0], y: a[1], l: A1, c: 'tr', r: 5 }, { x: b[0], y: b[1], l: B1, c: 'tr', r: 5 }] },
-      loc: { segs: [{ a: [ox, oy], b: [ox + 6, oy + 6], c: 'pk', w: 3.5, dash: true }] }, key: `A${ox}` };
-  }
-  const x = r.i(4, 6), y = 4;
-  return { ty, s: `sentiasa sama jarak dari dua garis lurus ${A1}${O} dan ${B1}${O} yang bersilang di ${O}`, lok: `Sepasang pembahagi dua sama sudut yang dibentuk oleh garis ${A1}${O} dan ${B1}${O}`,
-    given: { segs: [seg([0, y], [10, y]), seg([x, 0], [x, 8])], pts: [{ x, y, l: O, c: 'tr', dx: 10, dy: 22 }, { x: 0, y, l: A1, c: 'tr', r: 5, dx: 6, dy: -10, anchor: 'start' }, { x, y: 8, l: B1, c: 'tr', r: 5, dx: 10, dy: 18 }] },
-    loc: { inf: [{ L: [1, -1, x - y], c: 'pk', dash: true }, { L: [1, 1, x + y], c: 'pk', dash: true }] }, key: `X${x}` };
+/* =================== lkR: pelukis rajah =================== */
+// p: titik (huruf kecil = titik bantu) · seg: ['AB' | ['AB', warna, putus]] · grid: [x0, y0, x1, y1] · paksi: [x0, y0, x1, y1] · circ: [[x, y, j, warna, dari, hingga]]
+// lok: [[lokus, label, warna]] dipotong oleh G (poligon cembung) · x: titik ⊗ · lor: [[fungsi, warna]] lorek · len: [['AB', label]] · txt: [[x, y, label, warna]]
+// tik, sel, rt, isi seperti biasa · bebas: huruf tanpa noktah · rom: [[x, y, 'I']]
+function lkR(o) {
+  const P = o.p || {}, xs = [], ys = [], muat = q => { xs.push(q[0]); ys.push(q[1]); };
+  Object.values(P).forEach(muat); [o.grid, o.paksi].forEach(g => { if (g) { muat([g[0], g[1]]); muat([g[2], g[3]]); } }); (o.circ || []).forEach(([x, y, j, , a, b]) => { for (let t = 0; t <= 24; t++) { const w = (a == null ? t * 15 : a + (b - a) * t / 24) * Math.PI / 180; muat([x + j * Math.cos(w), y + j * Math.sin(w)]); } }); (o.G || []).forEach(muat);
+  const w = Math.max(...xs) - Math.min(...xs) || 1, h = Math.max(...ys) - Math.min(...ys) || 1, S = Math.min(o.skala || 999, 310 / w, 290 / h), T = p => [p[0] * S, -p[1] * S], X = {}; Object.keys(P).forEach(k => { X[k] = T(P[k]); });
+  const f = v => +v.toFixed(1), LIN = [], BOX = [], TIT = []; let s = '', tx = '';
+  const laluan = (L, n) => { let d = 'M'; L.forEach((q, i) => { d += `${i ? 'L' : ''}${f(q[0])} ${f(q[1])} `; }); return d.trim() + (n || ''); };
+  const garis = (a, b, c, tb, putus, op) => `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" style="stroke:var(--${c})${op ? `;stroke-opacity:${op}` : ''}" stroke-width="${tb}" stroke-linecap="round"${putus ? ' stroke-dasharray="6 5"' : ''}/>`;
+  const lebar = (t, z) => [...String(t)].reduce((n, ch) => n + (ch === ' ' ? .28 : /[°′.,|()Iijl]/.test(ch) ? .34 : /[mMW]/.test(ch) ? .84 : .6), 0) * z;
+  const condong = t => String(t).replace(/[A-Za-z]+/g, k => (/^[A-HJ-UW-Za-ln-z]$|^[A-Z]{2}$/.test(k) && !/^I|V?I+$/.test(k) || /^[MV]$/.test(k) && !o.rom ? `<tspan font-style="italic">${k}</tspan>` : k));
+  const kotak = (x, y, t, z) => { const a = lebar(t, z) / 2 + 2, b = z * .46 + 1; return [x - a, y - b, x + a, y + b]; };
+  const tulis = (q, t, c, z) => { tx += `<text x="${f(q[0])}" y="${f(q[1])}" style="fill:var(--${c});paint-order:stroke;stroke:var(--diag);stroke-width:4px;stroke-linejoin:round" font-size="${z}" font-weight="700" font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central">${condong(t)}</text>`; };
+  const potong = (b, p, q) => { let a = 0, c = 1; const d = [q[0] - p[0], q[1] - p[1]]; for (let i = 0; i < 2; i++) { if (Math.abs(d[i]) < 1e-9) { if (p[i] < b[i] || p[i] > b[i + 2]) return 0; } else { let u = (b[i] - p[i]) / d[i], v = (b[i + 2] - p[i]) / d[i]; if (u > v) [u, v] = [v, u]; a = Math.max(a, u); c = Math.min(c, v); if (a > c) return 0; } } return (c - a) * Math.hypot(d[0], d[1]); };
+  const kos = b => { let k = 0; BOX.forEach(e => { const u = Math.min(b[2], e[2]) - Math.max(b[0], e[0]), v = Math.min(b[3], e[3]) - Math.max(b[1], e[1]); if (u > 0 && v > 0) k += 60 + u * v; }); LIN.forEach(([p, q]) => { const l = potong(b, p, q); if (l) k += 6 + l; }); TIT.forEach(p => { if (p[0] > b[0] - 2 && p[0] < b[2] + 2 && p[1] > b[1] - 2 && p[1] < b[3] + 2) k += 14; }); return k; };
+  const letak = (calon, t, z) => { let b = null, bk = 1e9; calon.forEach(q => { const k = q[2] + kos(kotak(q[0], q[1], t, z)); if (k < bk) { bk = k; b = q; } }); BOX.push(kotak(b[0], b[1], t, z)); return b; };
+  if (o.grid) { const [x0, y0, x1, y1] = o.grid; for (let x = x0; x <= x1; x++) s += garis(T([x, y0]), T([x, y1]), 'mu', 1, 0, .4); for (let y = y0; y <= y1; y++) s += garis(T([x0, y]), T([x1, y]), 'mu', 1, 0, .4); }
+  (o.lor || []).forEach(([fn, c]) => { const G = o.G, X0 = Math.min(...G.map(q => q[0])), X1 = Math.max(...G.map(q => q[0])), Y0 = Math.min(...G.map(q => q[1])), Y1 = Math.max(...G.map(q => q[1])), jr = 9 * 1.414 / S, n = 160; let d = ''; for (let k = X0 - Y1; k <= X1 - Y0; k += jr) { let m = null, z = null; const tutup = () => { if (m && lkJar(m, z) * S > 2) d += `M${f(m[0] * S)} ${f(-m[1] * S)}L${f(z[0] * S)} ${f(-z[1] * S)}`; m = null; }; for (let i = 0; i <= n; i++) { const y = Y0 + (Y1 - Y0) * i / n, q = [k + y, y]; if (lkDalam(q, G) && fn(q)) { if (!m) m = q; z = q; } else tutup(); } tutup(); } s += `<path d="${d}" style="fill:none;stroke:var(--${c || 'gr'})" stroke-width="2"/>`; });
+  if (o.paksi) { const [x0, y0, x1, y1] = o.paksi, a = (p, q) => { s += garis(T(p), T(q), 'tx', 2); LIN.push([T(p), T(q)]); const e = T(q), d = T(p), l = Math.hypot(e[0] - d[0], e[1] - d[1]), u = [(e[0] - d[0]) / l, (e[1] - d[1]) / l]; s += `<path d="${laluan([[e[0] + u[0] * 8, e[1] + u[1] * 8], [e[0] - u[0] * 3 - u[1] * 5, e[1] - u[1] * 3 + u[0] * 5], [e[0] - u[0] * 3 + u[1] * 5, e[1] - u[1] * 3 - u[0] * 5]], ' Z')}" style="fill:var(--tx)"/>`; }; a([x0, 0], [x1, 0]); a([0, y0], [0, y1]); const L = o.sela || 2; for (let x = Math.ceil(x0 / L) * L; x <= x1; x += L) if (x) { const q = T([x, 0]); tulis([q[0], q[1] + 13], lkN(x), 'mu', 13); BOX.push(kotak(q[0], q[1] + 13, lkN(x), 13)); } for (let y = Math.ceil(y0 / L) * L; y <= y1; y += L) if (y) { const q = T([0, y]); tulis([q[0] - 12, q[1]], lkN(y), 'mu', 13); BOX.push(kotak(q[0] - 12, q[1], lkN(y), 13)); } const e = T([x1, 0]), d = T([0, y1]), z = T([0, 0]); tulis([e[0] + 17, e[1]], 'x', 'tx', 16); tulis([d[0], d[1] - 17], 'y', 'tx', 16); tulis([z[0] - 11, z[1] + 12], 'O', 'tx', 15); BOX.push(kotak(e[0] + 17, e[1], 'x', 16), kotak(d[0], d[1] - 17, 'y', 16), kotak(z[0] - 11, z[1] + 12, 'O', 15)); }
+  (o.isi || []).forEach(([n, c]) => { s += `<path d="${laluan([...n].map(k => X[k]), ' Z')}" style="fill:var(--${c || 'tr'});fill-opacity:.18"/>`; });
+  (o.circ || []).forEach(([x, y, j, c, a, b]) => { const L = Array.from({ length: 61 }, (_, i) => { const u = (a == null ? i * 6 : a + (b - a) * i / 60) * Math.PI / 180; return T([x + j * Math.cos(u), y + j * Math.sin(u)]); }); L.slice(1).forEach((q, i) => LIN.push([L[i], q])); s += `<path d="${laluan(L)}" style="fill:none;stroke:var(--${c || 'tr'})" stroke-width="2.6"/>`; });
+  (o.seg || []).forEach(e => { const [n, c, d] = typeof e === 'string' ? [e] : e, a = X[n[0]], b = X[n[1]]; LIN.push([a, b]); s += garis(a, b, c || 'tr', 3.2, d); });
+  const LL = (o.lok || []).map(([l, t, c]) => { const G = lkLawan(o.G); let L = l.b.flatMap(q => lkPotong(q, G)); if (l.sinar) L = lkPotong(l.b[0], G).map(q => { const u = l.b[0][2], v = l.v, d = p => (p[0] - v[0]) * (u[0] - v[0]) + (p[1] - v[1]) * (u[1] - v[1]); return d(q[0]) < 0 ? [v, q[1]] : d(q[1]) < 0 ? [q[0], v] : q; }); L = L.map(q => q.map(T)); L.forEach(q => { q.slice(1).forEach((u, i) => LIN.push([q[i], u])); s += `<path d="${laluan(q)}" style="fill:none;stroke:var(--${c || 'pk'})" stroke-width="3.2" stroke-dasharray="8 5" stroke-linecap="round"/>`; }); return [L, t, c || 'pk']; });
+  const unit = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+  (o.tik || []).forEach(([n, k]) => { const a = X[n[0]], b = X[n[1]], u = unit(a, b), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; for (let i = 0; i < k; i++) { const e = (i - (k - 1) / 2) * 5, q = [c[0] + u[0] * e, c[1] + u[1] * e]; s += garis([q[0] - u[1] * 7, q[1] + u[0] * 7], [q[0] + u[1] * 7, q[1] - u[0] * 7], 'tx', 2); TIT.push(q); } });
+  (o.sel || []).forEach(n => { const a = X[n[0]], b = X[n[1]], u = unit(a, b), c = lkTp(a, b, .56); s += `<path d="${laluan([[c[0] - u[0] * 9 - u[1] * 6, c[1] - u[1] * 9 + u[0] * 6], c, [c[0] - u[0] * 9 + u[1] * 6, c[1] - u[1] * 9 - u[0] * 6]])}" style="fill:none;stroke:var(--tx)" stroke-width="2.2"/>`; });
+  Object.keys(X).forEach(k => { if ((o.bebas || '').includes(k) || (k >= 'a' && k <= 'z' && !(o.nok || '').includes(k))) return; TIT.push(X[k]); tx += `<circle cx="${f(X[k][0])}" cy="${f(X[k][1])}" r="4.3" style="fill:var(--tx)"/>`; });
+  (o.x || []).forEach(p => { const q = T(p); TIT.push(q, [q[0] - 7, q[1]], [q[0] + 7, q[1]], [q[0], q[1] - 7], [q[0], q[1] + 7]); tx += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="8" style="fill:var(--diag);stroke:var(--gr)" stroke-width="2.6"/><path d="M${f(q[0] - 5.6)} ${f(q[1] - 5.6)} l11.2 11.2 M${f(q[0] + 5.6)} ${f(q[1] - 5.6)} l-11.2 11.2" style="stroke:var(--gr)" stroke-width="2.6"/>`; });
+  (o.rt || []).forEach(n => { const [a, v, b] = [...n].map(k => X[k]), u = unit(v, a), w = unit(v, b), k = 10; s += `<path d="${laluan([[v[0] + u[0] * k, v[1] + u[1] * k], [v[0] + (u[0] + w[0]) * k, v[1] + (u[1] + w[1]) * k], [v[0] + w[0] * k, v[1] + w[1] * k]])}" style="fill:none;stroke:var(--tx)" stroke-width="2"/>`; });
+  (o.len || []).forEach(([n, t]) => { const a = X[n[0]], b = X[n[1]], u = unit(a, b), z = 15, w = lebar(t, z) / 2, cal = []; [.5, .4, .6, .3, .7].forEach((k, i) => [1, -1].forEach(e => [0, 5, 10].forEach((d, y) => { const g = Math.abs(u[1]) * w + Math.abs(u[0]) * 7 + 5 + d; cal.push([a[0] + (b[0] - a[0]) * k - u[1] * e * g, a[1] + (b[1] - a[1]) * k + u[0] * e * g, i * .7 + y * .6]); }))); tulis(letak(cal, t, z), t, 'tx', z); });
+  (o.rom || []).forEach(([x, y, t]) => { const q = T([x, y]); BOX.push(kotak(q[0], q[1], t, 17)); tulis(q, t, 'am', 17); });
+  (o.txt || []).forEach(([x, y, t, c]) => { const q = T([x, y]); BOX.push(kotak(q[0], q[1], t, 15)); tulis(q, t, c || 'mu', 15); });
+  const nm = Object.keys(X), cx = nm.reduce((a, k) => a + X[k][0], 0) / (nm.length || 1), cy = nm.reduce((a, k) => a + X[k][1], 0) / (nm.length || 1);
+  nm.forEach(k => { if (k >= 'a' && k <= 'z') return; const v = X[k], a0 = Math.atan2(v[1] - cy, v[0] - cx || .01), cal = []; for (let e = 0; e < 24; e++) [14, 17, 21].forEach((d, y) => { let b = e * 15; if (b > 180) b -= 360; const q = [v[0] + Math.cos(a0 + b * Math.PI / 180) * d, v[1] + Math.sin(a0 + b * Math.PI / 180) * d]; let g = 0; if (o.grid) { const G = [o.grid[0] * S, -o.grid[3] * S, o.grid[2] * S, -o.grid[1] * S]; if (q[0] > G[0] && q[0] < G[2] && q[1] > G[1] && q[1] < G[3]) g = 1.5; } cal.push([q[0], q[1], Math.abs(b) * .012 + y * .5 + g]); }); tulis(letak(cal, k, 18), k, 'tx', 18); });
+  LL.forEach(([L, t, c]) => { if (!t) return; const z = 15, w = lebar(t, z) / 2, cal = []; L.forEach(q => { const n = q.length; for (let i = 0; i <= 14; i++) { const k = i / 14 * (n - 1), a = q[Math.floor(k)], b = q[Math.min(n - 1, Math.floor(k) + 1)], p = lkTp(a, b, k % 1), u = unit(q[Math.max(0, Math.floor(k) - 1)], q[Math.min(n - 1, Math.floor(k) + 1)]); [1, -1].forEach(e => [6, 11].forEach((d, y) => { const g = Math.abs(u[1]) * w + Math.abs(u[0]) * 7 + d; cal.push([p[0] - u[1] * e * g, p[1] + u[0] * e * g, y + Math.abs(i - 7) * .1]); })); if (i === 0 || i === 14) { const v = i ? u : [-u[0], -u[1]], g = Math.abs(v[0]) * w + Math.abs(v[1]) * 8 + 6; cal.push([p[0] + v[0] * g, p[1] + v[1] * g, .2]); } } }); tulis(letak(cal, t, z), t, c, z); });
+  const X0 = [], Y0 = []; BOX.forEach(b => { X0.push(b[0], b[2]); Y0.push(b[1], b[3]); }); LIN.concat(xs.length ? [[T([Math.min(...xs), Math.min(...ys)]), T([Math.max(...xs), Math.max(...ys)])]] : []).forEach(l => l.forEach(q => { X0.push(q[0]); Y0.push(q[1]); }));
+  (o.x || []).forEach(p => { const q = T(p); X0.push(q[0] - 9, q[0] + 9); Y0.push(q[1] - 9, q[1] + 9); });
+  const x0 = Math.min(...X0) - 10, y0 = Math.min(...Y0) - 10, x1 = Math.max(...X0) + 10, y1 = Math.max(...Y0) + 10, lb = Math.max(x1 - x0, 300);
+  return `<svg viewBox="${f((x0 + x1 - lb) / 2)} ${f(y0)} ${f(lb)} ${f(y1 - y0)}" role="img" aria-label="${esc(o.nama || 'Rajah lokus')}" font-family="Inter, sans-serif">${s}${tx}</svg>`;
 }
-const lkShapeFig = (sh, ans, label) => lkFig(lkMerge({ nx: 10, ny: 8, u: 32, label: label || 'Rajah pada grid segi empat sama' }, ans ? sh.loc : {}, sh.given));
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 8.1 Lokus ---------- */
-  harian: [
-    ({ sit, tt }) => ({ q: `Huraikan lokus bagi ${tt} apabila ${sit}.` }),
-    ({ sit, tt }) => ({ q: `Apakah bentuk lokus ${tt} apabila ${sit}?` }),
-    ({ sit, tt }) => { const N = vnama(); return { q: `${N} memerhatikan ${sit}. Nyatakan lokus bagi ${tt}.` }; },
-    ({ sit, tt, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata lokus ${tt} apabila ${sit} ialah ${wrong.toLowerCase()}. Adakah ${N} betul?` }, salah(N, ans, `Lokus ${tt} bukan ${wrong.toLowerCase()}.`)); },
-    ({ sit, tt }) => ({ q: `Lengkapkan: Apabila ${sit}, lokus bagi ${tt} ialah ___.` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  titik: [
-    ({ s }) => ({ q: `Rajah di bawah dilukis pada grid segi empat sama bersisi 1 unit. Titik X bergerak dengan keadaan X ${s}. Antara titik A hingga F, yang manakah terletak pada lokus X?` }),
-    ({ s }) => ({ q: `Titik X ${s}. Berdasarkan rajah di bawah (grid 1 unit), senaraikan semua titik berlabel A hingga F yang memenuhi syarat itu.` }),
-    ({ s }) => ({ q: `Seekor semut X merayap di atas grid dengan keadaan ia ${s}. Titik berlabel manakah dalam rajah di bawah boleh dilalui oleh semut itu?` }),
-    ({ s, n }) => ({ q: `Dalam rajah di bawah, ada ${n} titik berlabel yang terletak pada lokus titik X yang ${s}. Namakan titik-titik itu. (Grid bersisi 1 unit.)` })
-  ],
-  ferris: [
-    ({ D, h0 }) => ({ q: `Sebuah roda Ferris berdiameter ${D} m. Titik terendah kabinnya berada ${h0} m dari tanah. Huraikan lokus sebuah kabin apabila roda itu berputar satu pusingan, dan nyatakan ketinggian maksimum kabin dari tanah.` }),
-    ({ D, h0 }) => ({ q: `Kabin sebuah roda Ferris bergerak pada lokus berbentuk bulatan berdiameter ${D} m. Jika kedudukan terendah kabin ialah ${h0} m dari tanah, berapakah ketinggian pusat roda dan ketinggian maksimum kabin?`, ans: `Pusat: ${h0 + D / 2} m, maksimum: ${h0 + D} m` }),
-    ({ D, h0 }) => ({ q: `Pusat sebuah roda Ferris berada ${h0 + D / 2} m dari tanah dan jejarinya ${D / 2} m. Nyatakan ketinggian terendah dan tertinggi bagi lokus sebuah kabin.`, ans: `Terendah: ${h0} m, tertinggi: ${h0 + D} m` })
-  ],
-  tambat: [
-    ({ L }) => ({ q: `Seekor kambing ditambat pada tiang T dengan tali sepanjang ${L} m di padang rata. Huraikan lokus kambing apabila talinya sentiasa tegang, dan cari jarak terjauh antara dua kedudukan kambing itu.` }),
-    ({ L }) => ({ q: `Seekor lembu ditambat pada sebatang pokok dengan tali ${L} m. Lembu itu berjalan mengelilingi pokok dengan tali sentiasa tegang. Apakah lokusnya dan berapakah diameter lokus itu?` }),
-    ({ L }) => { const N = vnama(); return Object.assign({ q: `Seekor kambing ditambat pada tiang dengan tali ${L} m dan berjalan dengan tali sentiasa tegang. ${N} berkata lokusnya ialah bulatan berjejari ${2 * L} m. Adakah ${N} betul?` }, salah(N, `bulatan berjejari ${L} m`, `Jejari lokus ialah panjang tali, iaitu ${L} m. ${2 * L} m ialah diameter.`)); }
-  ],
-  roda: [
-    ({ D }) => ({ q: `Sebuah roda berdiameter ${D} cm bergolek di atas jalan rata yang lurus. Huraikan lokus pusat roda itu.` }),
-    ({ D }) => ({ q: `Sebuah tayar basikal berdiameter ${D} cm bergolek di atas jalan rata yang lurus. Pada ketinggian berapakah lokus pusat tayar itu dari jalan? Huraikan lokus itu.` }),
-    ({ D }) => ({ q: `Lengkapkan: Lokus pusat roda berdiameter ${D} cm yang bergolek di atas jalan rata ialah garis lurus yang selari dengan jalan dan berjarak ___ cm dari jalan.`, ans: `${D / 2} cm` })
-  ],
-  k81: [
-    ({ w }) => ({ q: `Sebuah pintu selebar ${w} cm dibuka dari keadaan tertutup hingga 90°. (a) Huraikan lokus hujung pintu itu (dilihat dari atas). (b) Hitung panjang lokus itu. (Guna π = ${fr(22, 7)})`, ans: `(a) Sukuan bulatan berpusat di engsel, jejari ${w} cm (b) ${w * 11 / 7} cm`, work: ['(a) Hujung pintu sentiasa berjarak sama (lebar pintu) dari engsel dan berputar 90°.', `(b) Panjang = ${fr(1, 4)} × 2 × ${fr(22, 7)} × ${w}`, `= ${w * 11 / 7} cm`] }),
-    ({ L }) => ({ q: `Seekor kambing ditambat dengan tali ${L} m pada bucu sebuah padang segi empat tepat yang berpagar. Kambing itu berada di dalam padang. (a) Huraikan lokus kambing apabila tali sentiasa tegang. (b) Hitung panjang lokus itu. (Guna π = ${fr(22, 7)})`, ans: `(a) Sukuan bulatan berpusat di bucu, jejari ${L} m (b) ${L * 11 / 7} m`, work: ['(a) Pagar membentuk sudut tegak (90°) di bucu, jadi kambing hanya boleh bergerak dalam sukuan bulatan.', `(b) Panjang lengkok = ${fr(1, 4)} × 2 × ${fr(22, 7)} × ${L}`, `= ${L * 11 / 7} m`] }),
-    ({ rr, n }) => ({ q: `Sebuah roda berjejari ${rr} cm bergolek di atas jalan lurus sebanyak ${n} pusingan lengkap. (a) Huraikan lokus pusat roda. (b) Hitung panjang lokus pusat roda itu dalam meter. (Guna π = ${fr(22, 7)})`, ans: `(a) Garis lurus selari dengan jalan, ${rr} cm dari jalan (b) ${lkN(n * 44 * rr / 7 / 100)} m`, work: ['(a) Pusat roda sentiasa berada sejauh jejari dari jalan.', `(b) Lilitan = 2 × ${fr(22, 7)} × ${rr} = ${44 * rr / 7} cm`, `Panjang lokus = ${n} × ${44 * rr / 7} = ${n * 44 * rr / 7} cm = ${lkN(n * 44 * rr / 7 / 100)} m`] }),
-    ({ D, h0 }) => ({ q: `Sebuah roda Ferris berdiameter ${D} m. Kabin paling rendah berada ${h0} m dari tanah. (a) Huraikan lokus sebuah kabin dalam satu pusingan. (b) Pada ketinggian berapakah kabin itu apabila ia berada sama aras dengan pusat roda? (c) Berapakah jarak yang dilalui oleh kabin dalam satu pusingan? (Guna π = ${fr(22, 7)})`, ans: `(a) Bulatan berpusat di paksi roda, jejari ${D / 2} m (b) ${h0 + D / 2} m (c) ${D * 22 / 7} m`, work: [`(a) Jejari = ${D} ÷ 2 = ${D / 2} m`, `(b) Tinggi pusat = ${h0} + ${D / 2} = ${h0 + D / 2} m`, `(c) Lilitan = ${fr(22, 7)} × ${D} = ${D * 22 / 7} m`] })
-  ],
-
-  /* ---------- 8.2 Lokus dalam Dua Dimensi ---------- */
-  jenis: [
-    ({ s }) => ({ q: `Titik X bergerak supaya X ${s}. Huraikan lokus X.` }),
-    ({ s }) => ({ q: `Huraikan lokus bagi titik X yang ${s}.` }),
-    ({ s }) => ({ q: `Apakah lokus suatu titik yang ${s}?` }),
-    ({ s, wrong, ans, why }) => { const N = vnama(); return Object.assign({ q: `${N} berkata lokus titik X yang ${s} ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, why)); },
-    ({ s }) => ({ q: `Lengkapkan: Lokus titik X yang ${s} ialah ___.` })
-  ],
-  rajah: [
-    () => ({ q: 'Rajah di bawah dilukis pada grid segi empat sama bersisi 1 unit. Garis atau lengkung putus-putus ialah lokus titik X. Nyatakan syarat pergerakan X.' }),
-    () => ({ q: 'Lokus titik X ditunjukkan oleh garisan putus-putus dalam rajah di bawah (grid 1 unit). Huraikan syarat yang dipenuhi oleh X.' }),
-    ({ jn, sy }) => ({ q: `Rajah di bawah menunjukkan lokus titik X (garisan putus-putus) pada grid bersisi 1 unit. (a) Namakan jenis lokus itu. (b) Nyatakan syarat bagi X.`, ans: `(a) ${jn} (b) X ${sy}` })
-  ],
-  lukis: [
-    ({ s }) => ({ q: `Pada rajah di ruang jawapan, lukis lokus titik X yang ${s}. (Grid bersisi 1 unit.)` }),
-    ({ s }) => ({ q: `Rajah di bawah dilukis pada grid segi empat sama bersisi 1 unit. Bina lokus bagi titik X yang ${s}.` }),
-    ({ s }) => ({ q: `Dengan menggunakan grid di bawah (sisi 1 unit), lukis dan labelkan lokus X yang ${s}.` })
-  ],
-  silang: [
-    ({ s1, s2 }) => ({ q: `Pada satah Cartes di bawah, X ialah titik yang bergerak di dalam grid dengan keadaan X ${s1} dan X ${s2}. Nyatakan koordinat semua kedudukan X.` }),
-    ({ s1, s2 }) => ({ q: `Titik X bergerak di dalam grid di bawah. Diberi X ${s1}, dan X juga ${s2}. Cari koordinat titik X yang memenuhi kedua-dua syarat.` }),
-    ({ s1, s2 }) => ({ q: `Pada rajah di bawah, lukis lokus titik yang ${s1} dan lokus titik yang ${s2}. Seterusnya, nyatakan koordinat titik persilangan kedua-dua lokus di dalam grid.` }),
-    ({ s1, s2 }) => ({ q: `Sebuah dron mainan X terbang di atas padang bergrid di bawah. Dron itu ${s1} dan ${s2}. Nyatakan koordinat semua kedudukan dron itu.` })
-  ],
-  bilSilang: [
-    ({ s1, s2 }) => ({ q: `Berdasarkan rajah di bawah, berapakah bilangan titik di dalam grid yang ${s1} dan ${s2}?` }),
-    ({ s1, s2 }) => ({ q: `Titik X ${s1} dan ${s2}. Dengan melukis kedua-dua lokus pada rajah di bawah, tentukan berapa banyak kedudukan X di dalam grid.` }),
-    ({ s1, s2, ans, wn }) => { const N = vnama(); return Object.assign({ q: `${N} berkata hanya ada ${wn} kedudukan bagi titik X yang ${s1} dan ${s2} di dalam grid di bawah. Adakah ${N} betul?` }, salah(N, ans, 'Lukis kedua-dua lokus dengan lengkap dan kira semua titik persilangan di dalam grid.')); }
-  ],
-  bina: [
-    ({ what }) => ({ q: `Huraikan langkah-langkah untuk membina ${what} dengan menggunakan jangka lukis dan pembaris sahaja.` }),
-    ({ what, lok }) => ({ q: `Lokus titik X ialah ${lok}. Terangkan cara membina ${what} dengan jangka lukis dan pembaris.` }),
-    ({ what }) => { const N = vnama(); return { q: `${N} perlu membina ${what}. Senaraikan langkah yang betul untuk ${N}.` }; }
-  ],
-  k82: [
-    ({ L }) => ({ q: `Dua buah rumah, R${P(L.x1, L.y)} dan S${P(L.x2, L.y)}, terletak di tepi sebatang jalan lurus di sepanjang paksi-x. Sebatang tiang lampu L perlu dipasang supaya sama jarak dari R dan S, dan berjarak ${L.d} unit dari jalan itu (di sebelah rumah). (a) Huraikan lokus titik yang sama jarak dari R dan S. (b) Cari koordinat L.`, ans: `(a) Pembahagi dua sama serenjang bagi RS (garis mencancang melalui ${P(L.m, 0)}) (b) L${P(L.m, L.d)}`, work: [`(a) Titik tengah RS = ${P(L.m, L.y)}; pembahagi dua sama serenjang ialah garis mencancang melalui titik itu.`, `(b) Lokus ${L.d} unit dari jalan (paksi-x): garis mengufuk melalui ${P(0, L.d)}.`, `Persilangan: L${P(L.m, L.d)}. Semak: LR = LS = ${lkRt(lkSq(L.m - L.x1, L.d - L.y))} unit.`] }),
-    ({ H }) => ({ q: `ABCD ialah sebuah segi empat sama dengan A(0, 0), B(${H.s}, 0), C(${H.s}, ${H.s}) dan D(0, ${H.s}). Harta karun T terletak di dalam ABCD dengan keadaan T sama jarak dari AB dan DC, dan T berjarak ${H.r} unit dari ${H.cn}. (a) Huraikan lokus bagi setiap syarat. (b) Cari koordinat T.`, ans: `(a) Garis selari di tengah AB dan DC; bulatan berpusat ${H.cn} jejari ${H.r} unit (b) T${P(H.tx, H.h)}`, work: [`Lokus 1: garis mengufuk di tengah AB dan DC, iaitu ${H.h} unit dari AB.`, `Lokus 2: bulatan berpusat ${H.cn} dengan jejari ${H.r} unit.`, `Jarak mengufuk dari ${H.cn} = ${rt(`${H.r}² − ${H.h}²`)} = ${rt(H.r * H.r - H.h * H.h)} = ${H.k}`, `T${P(H.tx, H.h)}`] }),
-    ({ G }) => ({ q: `Seekor kambing ditambat pada tiang T${P(G.tx, G.ty)} dengan tali ${G.r} m (1 unit = 1 m). Sebuah baldi air hendak diletakkan pada kedudukan yang boleh dicapai oleh kambing apabila tali tegang dan sama jarak dari dua pokok, M${P(G.m1[0], G.m1[1])} dan N${P(G.m2[0], G.m2[1])}. Cari koordinat semua kedudukan yang mungkin bagi baldi itu.`, ans: lkPtsTxt(G.X), work: [`Lokus 1: bulatan berpusat T dengan jejari ${G.r} unit.`, `Lokus 2: pembahagi dua sama serenjang bagi MN, iaitu ${G.desc}.`, `Persilangan: ${lkPtsTxt(G.X)}.`, `Semak: ${G.X.map(([x, y]) => `${P(x, y)} → jarak dari T = ${lkPyth(x - G.tx, y - G.ty)}`).join('; ')}`] }),
-    ({ Q }) => ({ q: `Pada satah Cartes, titik X bergerak dengan keadaan X sama jarak dari paksi-x dan paksi-y, dan X berjarak ${Q.d} unit dari garis lurus yang melalui ${P(0, Q.c)} dan selari dengan paksi-x. (a) Huraikan kedua-dua lokus. (b) Cari koordinat semua kedudukan X dalam sukuan pertama.`, ans: `(a) Pembahagi dua sama sudut antara paksi-x dan paksi-y; sepasang garis selari ${Q.d} unit dari garis itu (b) ${lkPtsTxt(Q.X)}`, work: ['Lokus 1: garis yang membahagi dua sama sudut di antara paksi-x dan paksi-y (titik-titik dengan koordinat x = y).', `Lokus 2: dua garis mengufuk melalui ${lkDan(Q.ys.map(v => P(0, v)))}.`, `Persilangan dalam sukuan pertama: ${lkPtsTxt(Q.X)}`] })
-  ]
+/* =================== rajah 8.1: situasi harian =================== */
+const lkSv = (vb, s, n) => `<svg viewBox="${vb}" role="img" aria-label="${esc(n)}" font-family="Inter, sans-serif">${s}</svg>`;
+const lkGr = (d, c = 'mu', w = 3, putus, isi) => `<path d="${d}" style="fill:${isi ? `var(--${isi});fill-opacity:.22` : 'none'};stroke:var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${putus ? ' stroke-dasharray="8 6"' : ''}/>`;
+const lkTx = (x, y, t, c = 'tx', z = 18, i) => `<text x="${x}" y="${y}" style="fill:var(--${c});paint-order:stroke;stroke:var(--diag);stroke-width:4px" font-size="${z}" font-weight="700"${i ? ' font-style="italic"' : ''} font-family="Space Grotesk, sans-serif" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+const lkTk = (x, y, h, dx = 14, dy = 14) => `<circle cx="${x}" cy="${y}" r="5" style="fill:var(--pa)"/>` + (h ? lkTx(x + dx, y + dy, h, 'pa', 19, 1) : '');
+const lkBl = (x, y, r, c = 'mu', isi) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${isi ? `var(--${isi});fill-opacity:.22` : 'none'};stroke:var(--${c})" stroke-width="3"/>`;
+const LKAD = {
+  kipas: (h, j) => lkSv('0 0 320 250', [0, 120, 240].map(a => `<path d="M160 125 L${(160 + 95 * Math.cos((a - 38) * Math.PI / 180)).toFixed(1)} ${(125 + 95 * Math.sin((a - 38) * Math.PI / 180)).toFixed(1)} A95 95 0 0 1 ${(160 + 95 * Math.cos((a - 8) * Math.PI / 180)).toFixed(1)} ${(125 + 95 * Math.sin((a - 8) * Math.PI / 180)).toFixed(1)} Z" style="fill:var(--tr);fill-opacity:.25;stroke:var(--tr)" stroke-width="2.5"/>`).join('') + lkBl(160, 125, 16, 'mu', 'mu') + (j ? lkGr('M75 125 a85 85 0 1 0 170 0 a85 85 0 1 0 -170 0', 'pk', 3.2, 1) + lkTx(160, 232, `Lokus ${h}`, 'pk', 15) : '') + lkTk(238.4, 92.1, h, 22, -4), 'Kipas dengan satu titik pada bilah'),
+  bola: (h, j) => { const u = [Math.cos(.31), Math.sin(.31)], n = [u[1], -u[0]], t = (k, d) => [40 + u[0] * k + n[0] * d, 110 + u[1] * k + n[1] * d].map(v => v.toFixed(1)).join(' '); return lkSv('0 0 320 230', lkGr(`M${t(0, 0)} L${t(262, 0)}`, 'tr', 5) + lkGr(`M20 208 H305 M40 114 V208`, 'mu', 2.5) + (j ? lkGr(`M${t(34, 28)} L${t(250, 28)}`, 'pk', 3.2, 1) + lkTx(236, 112, `Lokus ${h}`, 'pk', 15) : '') + (() => { const [x, y] = t(34, 28).split(' ').map(Number); return lkBl(x, y, 28, 'mu', 'am') + lkTk(x, y, h, -14, -10); })(), 'Bola di atas satah condong'); },
+  bandul: (h, j) => { const g = a => [160 + 150 * Math.sin(a * Math.PI / 180), 30 + 150 * Math.cos(a * Math.PI / 180)].map(v => +v.toFixed(1)), a = g(-32), b = g(32), c = g(20); return lkSv('0 0 320 235', lkGr('M80 30 H240', 'mu', 6) + lkGr(`M160 30 L${c.join(' ')}`, 'tx', 2.5) + (j ? lkGr(`M160 30 L${a.join(' ')} M160 30 L${b.join(' ')}`, 'mu', 1.6, 1) + lkGr(`M${a.join(' ')} A150 150 0 0 0 ${b.join(' ')}`, 'pk', 3.4, 1) + lkTx(120, 206, `Lokus ${h}`, 'pk', 15) : '') + lkBl(c[0], c[1], 17, 'tr', 'tr') + lkTk(c[0], c[1], h, 28, 8), 'Bandul yang berayun'); },
+  gelongsor: (h, j) => lkSv('0 0 320 235', lkGr('M70 45 L270 205', 'tr', 6) + lkGr('M70 45 V210 M95 65 V210 M70 90 H95 M70 120 H95 M70 150 H95 M70 180 H95', 'mu', 3) + lkGr('M25 212 H305', 'mu', 2.5) + (j ? lkGr('M86 40 L272 188.8', 'pk', 3.2, 1) + lkTx(222, 104, `Lokus ${h}`, 'pk', 15) : '') + `<circle cx="128" cy="38" r="12" style="fill:none;stroke:var(--tx)" stroke-width="2.5"/>` + lkGr('M128 50 L122 72 L148 90 M126 58 L146 62', 'tx', 2.5) + lkTk(148.5, 90, h, -20, 17), 'Kanak-kanak di atas papan gelongsor'),
+  yoyo: (h, j) => lkSv('0 0 320 235', lkGr('M60 40 H140 q20 0 20 18', 'mu', 9) + lkGr('M160 58 V140', 'tx', 2) + (j ? lkGr('M160 66 V215', 'pk', 3.4, 1) + lkTx(214, 196, `Lokus ${h}`, 'pk', 15) : '') + lkBl(160, 140, 21, 'tr', 'tr') + lkTk(160, 140, h, 36, 0), 'Yo-yo yang bergerak turun dan naik'),
+  pintu: (h, j) => { const e = a => [80 + 150 * Math.cos(a * Math.PI / 180), 190 - 150 * Math.sin(a * Math.PI / 180)].map(v => +v.toFixed(1)), c = e(50); return lkSv('0 0 320 235', lkGr('M20 190 H80 M230 190 H305', 'mu', 9) + lkGr(`M80 190 L${c.join(' ')}`, 'tr', 6) + lkBl(80, 190, 6, 'mu', 'mu') + (j ? lkGr(`M80 190 H230 M80 190 V40`, 'mu', 1.6, 1) + lkGr(`M230 190 A150 150 0 0 0 80 40`, 'pk', 3.4, 1) + lkTx(250, 78, `Lokus ${h}`, 'pk', 15) : '') + lkTx(70, 216, 'engsel', 'mu', 14) + lkTk(c[0], c[1], h, 16, -8), 'Pandangan atas sebuah pintu'); },
+  lif: (h, j) => lkSv('0 0 320 235', lkGr('M110 15 V220 M210 15 V220', 'mu', 4) + lkGr('M95 220 H225', 'mu', 3) + lkGr('M118 130 H202 V205 H118 Z M160 130 V205', 'tr', 3, 0, 'tr') + lkGr('M160 130 V18', 'tx', 2) + (j ? lkGr('M135 200 V30', 'pk', 3.4, 1) + lkTx(258, 70, `Lokus ${h}`, 'pk', 15) : '') + lkTk(135, 165, h, 13, 13), 'Lif yang bergerak ke atas')
 };
 
-/* =================== pembina soalan (r = lkRG atau lkRW) =================== */
+/* =================== rajah 8.1: papan yang diputarkan =================== */
+// bentuk: garis luar papan [[jarak dari tiang, tinggi]] dari atas ke bawah; elips: [jarak, tinggi, belakang putus?]
+const lkLk = (cx, cy, r, a, b) => Array.from({ length: 25 }, (_, i) => { const w = (a + (b - a) * i / 24) * Math.PI / 180; return [cx + r * Math.cos(w), cy + r * Math.sin(w)]; });
+const LKPT = {
+  empat: { papan: 'segi empat tepat', pepejal: 'silinder', q: (a, h) => [[a, h], [a, 0]], e: (a, h) => [[a, h, 0], [a, 0, 1]] },
+  semi: { papan: 'semi bulatan', pepejal: 'sfera', q: a => lkLk(0, a, a, 90, -90), e: a => [[a, a, 1]] },
+  tiga: { papan: 'segi tiga bersudut tegak', pepejal: 'kon', q: (a, h) => [[0, h], [a, 0]], e: a => [[a, 0, 1]] },
+  tigaB: { papan: 'segi tiga bersudut tegak', pepejal: 'kon', q: (a, h) => [[a, h], [0, 0]], e: (a, h) => [[a, h, 0]] },
+  suku: { papan: 'sukuan bulatan', pepejal: 'hemisfera', q: a => lkLk(0, a, a, 0, -90), e: a => [[a, a, 0]] },
+  trapezium: { papan: 'trapezium', pepejal: 'frustum', q: (a, h, b) => [[a, h], [b, 0]], e: (a, h, b) => [[a, h, 0], [b, 0, 1]] },
+  rumah: { papan: 'gabungan segi tiga bersudut tegak dan segi empat tepat', pepejal: 'gabungan kon dan silinder', q: (a, h, b) => [[0, h], [a, b], [a, 0]], e: (a, h, b) => [[a, b, 1], [a, 0, 1]] }
+};
+function lkPutar(k, a, h, b, o = {}) {
+  const t = LKPT[k], H = k === 'semi' ? 2 * a : k === 'suku' ? a : h, S = Math.min(150 / H, (o.pepejal ? 95 : 130) / a), Y = v => 190 - v * S, X = v => 160 + v * S, P = q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`, Q = t.q(a, h, b), M = Q.map(([x, y]) => [-x, y]);
+  let s = lkGr(`M160 ${Y(H) - 26} V216`, 'am', 6) + lkTx(160, Y(H) - 38, 'T', 'tx', 18, 1) + lkTx(160, 229, 'S', 'tx', 18, 1);
+  const bw = q => lkGr('M' + q.map(P).join(' L'), 'tr', 3);
+  if (!o.pepejal) { s += lkGr(`M160 ${Y(Q[0][1])} L` + Q.map(P).join(' L') + ` L160 ${Y(Q[Q.length - 1][1])} Z`, 'tr', 3, 0, 'tr'); if (o.a) s += k === 'semi' || k === 'suku' ? '' : lkTx(X(k === 'tiga' ? a / 2 : k === 'tigaB' || k === 'trapezium' ? a / 2 : a / 2), k === 'tiga' ? 207 : Y(H) - 14, o.a, 'tx', 15); if (o.h) s += lkTx(k === 'empat' ? X(a) + 30 : 128, Y(H / 2), o.h, 'tx', 15); }
+  else { s += bw(Q) + bw(M); t.e(a, h, b).forEach(([r, y, z]) => { const R = r * S, E = R * .24; s += lkGr(`M${X(-r)} ${Y(y)} A${R} ${E} 0 0 0 ${X(r)} ${Y(y)}`, 'tr', 3) + lkGr(`M${X(-r)} ${Y(y)} A${R} ${E} 0 0 1 ${X(r)} ${Y(y)}`, 'tr', z ? 2 : 3, z); }); }
+  return lkSv(`20 ${Y(H) - 52} 280 ${296 - Y(H)}`, s, o.pepejal ? 'Bentuk tiga dimensi yang terhasil' : 'Bentuk dua dimensi yang disambung pada tiang');
+}
+
+/* =================== 8.1 · mudah =================== */
 const LK = {};
-/* ---------- 8.1 ---------- */
-LK.harian = (r, k) => {
-  const [sit, tt, cat, desc, why] = k == null ? r.p(LKHARI) : LKHARI[k % LKHARI.length];
-  const wrong = LKCAT[r.p(Object.keys(LKCAT).filter(c => c !== cat))];
-  return GEN_LQ('harian', { sit, tt, wrong, ans: desc, why, work: [why, `Maka lokus ${tt} ialah ${desc[0].toLowerCase() + desc.slice(1)}.`] });
+const LKMAK = 'Lokus ialah surihan atau lintasan satu set titik yang memenuhi syarat tertentu.';
+const LKHARI = [
+  ['satu titik pada sebiji rambutan yang gugur dari pokok', 'Garis lurus mencancang', 'Buah itu jatuh terus ke bawah.'],
+  ['hujung jarum minit sebuah jam dinding dalam masa satu jam', 'Bulatan', 'Hujung jarum minit sentiasa berjarak tetap dari pusat jam dan membuat satu pusingan lengkap.'],
+  ['satu titik pada sebuah tren yang bergerak di landasan yang lurus dan rata', 'Garis lurus mengufuk', 'Semua titik pada tren itu bergerak mengikut arah landasan.'],
+  ['sebiji bola keranjang yang dibaling ke arah jaring', 'Lengkung', 'Bola itu naik, kemudian turun semula sambil bergerak ke hadapan.'],
+  ['hujung bilah pengelap cermin kereta yang sedang bergerak', 'Lengkok bulatan', 'Hujung bilah sentiasa berjarak tetap dari paksi putaran tetapi tidak membuat satu pusingan lengkap.'],
+  ['satu titik pada kabin roda Ferris yang membuat satu pusingan lengkap', 'Bulatan', 'Kabin itu sentiasa berjarak tetap dari pusat roda.'],
+  ['satu titik pada sebuah lif yang bergerak dari tingkat bawah ke tingkat 10', 'Garis lurus mencancang', 'Lif itu bergerak terus ke atas.'],
+  ['seekor belalang yang melompat ke hadapan', 'Lengkung', 'Belalang itu naik, kemudian turun semula sambil bergerak ke hadapan.'],
+  ['tempat duduk sebuah buaian yang sedang berayun', 'Lengkok bulatan', 'Tempat duduk itu sentiasa berjarak tetap dari palang buaian.'],
+  ['satu titik di tepi piring hitam yang berputar pada pemain piring hitam', 'Bulatan', 'Titik itu sentiasa berjarak tetap dari pusat piring hitam.'],
+  ['satu titik pada kotak yang bergerak di atas tali sawat yang lurus dan condong', 'Garis lurus condong', 'Kotak itu bergerak mengikut arah tali sawat.']
+];
+LK.harian = (r, i) => { const [s, a, w] = i == null ? r.p(LKHARI) : LKHARI[i % 11]; return lkQ(`Nyatakan bentuk lokus bagi ${s}.`, a, [w]); };
+const LKRH = [
+  ['kipas', 'Gambar rajah menunjukkan titik *C* pada bilah sebuah kipas yang sedang berputar.', 'Bulatan yang berpusat di pusat kipas', 'Titik *C* sentiasa berjarak tetap dari pusat kipas.'],
+  ['bola', 'Gambar rajah menunjukkan sebiji bola berpusat *C* yang berguling di atas satah condong.', 'Garis lurus yang selari dengan satah condong', 'Jarak *C* dari satah condong sentiasa sama dengan jejari bola.'],
+  ['bandul', 'Gambar rajah menunjukkan titik *C* pada sebuah bandul yang sedang berayun.', 'Lengkok bulatan', 'Panjang tali bandul tidak berubah, maka *C* sentiasa berjarak tetap dari titik gantungan.'],
+  ['gelongsor', 'Gambar rajah menunjukkan titik *C* pada kasut seorang kanak-kanak yang sedang turun di papan gelongsor.', 'Garis lurus yang selari dengan papan gelongsor', 'Titik *C* bergerak mengikut permukaan papan gelongsor yang lurus.'],
+  ['yoyo', 'Gambar rajah menunjukkan titik *C* di pusat sebuah yo-yo yang bergerak turun dan naik.', 'Garis lurus mencancang', 'Yo-yo itu bergerak terus ke bawah dan ke atas mengikut tali.'],
+  ['pintu', 'Gambar rajah menunjukkan pandangan atas sebuah pintu yang dibuka 90°. *C* ialah satu titik di hujung pintu itu.', 'Lengkok bulatan yang berpusat di engsel', 'Lebar pintu tidak berubah, maka *C* sentiasa berjarak tetap dari engsel.'],
+  ['lif', 'Gambar rajah menunjukkan titik *C* pada pintu sebuah lif yang sedang bergerak ke atas.', 'Garis lurus mencancang', 'Lif itu bergerak terus ke atas.']
+];
+LK.lakar = (r, i) => { const [k, s, a, w] = i == null ? r.p(LKRH) : LKRH[i % 7], h = r.p(['C', 'P', 'X', 'K']), g = t => t.replace(/\*C\*/g, `*${h}*`); return lkQ(`${g(s)} Terangkan dan lakarkan lokus bagi titik *${h}*.`, `${a}. Rujuk rajah.`, [g(w)], LKAD[k](h, 0), LKAD[k](h, 1)); };
+const lkPtR = (r, k) => (k === 'empat' ? [r.p([3, 4, 5]), r.p([6, 7, 8])] : k === 'semi' || k === 'suku' ? [r.p([3, 4, 5])] : k === 'trapezium' ? [r.p([4, 5]), r.p([6, 7]), 2.4] : k === 'rumah' ? [r.p([3, 3.6]), r.p([7, 8]), r.p([3.4, 4])] : [r.p([3, 4, 5]), r.p([6, 7, 8])]);
+LK.putar1 = (r, i) => { const k = i == null ? r.p(['empat', 'semi', 'tiga']) : ['empat', 'semi', 'tiga'][i % 3], a = lkPtR(r, k), T = LKPT[k]; return lkQ(`Gambar rajah menunjukkan sekeping papan berbentuk ${T.papan} yang disambung pada tiang *ST*. Papan itu diputarkan 360° mengelilingi tiang *ST*. Apakah bentuk tiga dimensi yang terbentuk?`, vcap(T.pepejal), [{ empat: 'Sisi yang selari dengan tiang membentuk permukaan melengkung silinder.', semi: 'Setiap titik pada lengkok semi bulatan berjarak sama dari pusat, maka bentuk yang terhasil ialah sfera.', tiga: 'Sisi condong membentuk permukaan melengkung kon dan sisi mengufuk membentuk tapaknya.' }[k]], lkPutar(k, ...a), lkPutar(k, a[0], a[1], a[2], { pepejal: 1 })); };
+const LKISI = [
+  ['Satu surihan atau lintasan oleh satu set titik yang memenuhi syarat tertentu dinamakan ___.', 'lokus', 'Contohnya, lintasan hujung jarum jam ialah satu lokus.'],
+  ['Lokus dua dimensi terletak pada satu ___.', 'satah', 'Lokus tiga dimensi pula berada dalam ruang.'],
+  ['Apabila sebuah segi empat tepat diputarkan 360° mengelilingi salah satu sisinya, bentuk yang terhasil ialah ___.', 'silinder', 'Sisi yang bertentangan dengan paksi putaran membentuk permukaan melengkung.'],
+  ['Lokus bagi satu titik pada bola yang ditendang tinggi ke hadapan berbentuk ___.', 'lengkung', 'Bola itu naik dan turun semula sambil bergerak ke hadapan.']
+];
+LK.isi81 = (r, i) => { const [q, a, w] = i == null ? r.p(LKISI) : LKISI[i % 4]; return lkQ(`Isi tempat kosong.<br>${q}`, vcap(a), [w]); };
+const LKSY = [
+  r => { const j = r.p([12, 14, 15, 18]); return [`Panjang jarum minit sebuah jam dinding ialah ${j} cm.`, 'hujung jarum minit itu', 'pusat jam', `${j} cm`, 'Bulatan']; },
+  r => { const j = r.p([28, 30, 32, 35]); return [`Jejari sebuah roda basikal ialah ${j} cm. Sekeping pelekat ditampal di tepi roda itu. Basikal itu diterbalikkan dan rodanya diputarkan.`, 'pelekat itu', 'pusat roda', `${j} cm`, 'Bulatan']; },
+  r => { const j = r.p([80, 85, 90]); return [`Lebar sebuah pintu ialah ${j} cm. Pintu itu dibuka dengan sudut 90°.`, 'tepi pintu yang paling jauh dari engsel', 'engsel pintu', `${j} cm`, 'Lengkok bulatan']; },
+  r => { const j = r.p([1.8, 2, 2.4]); return [`Sebuah buaian digantung pada palang dengan rantai yang panjangnya ${j} m. Buaian itu berayun.`, 'tempat duduk buaian itu', 'palang buaian', `${j} m`, 'Lengkok bulatan']; }
+];
+LK.syarat = (r, i) => { const [s, t, p, j, b] = lkPilih(LKSY, r, i); return lkQ(lkJ(s, `Nyatakan titik tetap dan jarak tetap bagi lokus ${t}.`, 'Nyatakan bentuk lokus itu.'), lkAb(`Titik tetap: ${p}. Jarak tetap: ${j}`, b), [`${vcap(t)} sentiasa berjarak ${j} dari ${p}.`, b === 'Bulatan' ? 'Satu pusingan lengkap menghasilkan bulatan.' : 'Pergerakan itu tidak membuat satu pusingan lengkap, maka lokusnya ialah lengkok bulatan.']); };
+LK.kelas = r => { const g = b => r.p(LKHARI.filter(h => h[1].startsWith(b))), L = lkShuf(r, [g('Garis lurus'), g('Bulatan'), g('Lengkok'), g('Lengkung')]); return lkQ('Jadual menunjukkan empat situasi harian. Nyatakan bentuk lokus bagi setiap situasi sama ada garis lurus, bulatan, lengkok bulatan atau lengkung.', L.map((h, i) => `${'PQRS'[i]}: ${h[1].replace(/ (mencancang|mengufuk|condong)/, '')}`).join('<br>'), L.map((h, i) => `*${'PQRS'[i]}*: ${h[2]}`), lkTbl(['', 'Situasi'], L.map((h, i) => ['*' + 'PQRS'[i] + '*', vcap(h[0])]))); };
+
+/* =================== 8.1 · sederhana =================== */
+LK.putar2 = (r, i) => { const K = ['tigaB', 'suku', 'trapezium', 'rumah'], k = i == null ? r.p(K) : K[i % 4], a = lkPtR(r, k), T = LKPT[k]; return lkQ(`Bentuk dua dimensi yang berlorek diputarkan 360° mengelilingi tiang *ST*. Namakan dan lakarkan lokus tiga dimensi yang terhasil.`, `${{ tigaB: 'Kon yang terbalik', suku: 'Hemisfera', trapezium: 'Frustum', rumah: 'Gabungan kon dan silinder' }[k]}. Rujuk rajah.`, [`Bentuk yang diputarkan ialah ${T.papan}.`, { tigaB: 'Sisi mengufuk di atas membentuk tapak kon dan bucu di bawah menjadi puncak kon.', suku: 'Semua titik pada lengkok berjarak sama dari pusat sukuan, maka permukaan yang terhasil ialah separuh sfera.', trapezium: 'Sisi atas dan sisi bawah membentuk dua bulatan yang berlainan saiz.', rumah: 'Bahagian segi tiga membentuk kon dan bahagian segi empat tepat membentuk silinder.' }[k]], lkPutar(k, ...a), lkPutar(k, a[0], a[1], a[2], { pepejal: 1 })); };
+LK.ukuran = (r, i) => {
+  const k = lkK(r, i, 3), a = r.i(3, 7), h = r.p([8, 9, 10, 12]);
+  if (k === 2) return lkQ(lkJ(`Sekeping kad berbentuk semi bulatan dengan diameter ${2 * a} cm ditampal pada sebatang lidi di sepanjang diameternya. Lidi itu diputarkan 360°.`, 'Namakan bentuk tiga dimensi yang terbentuk.', 'Nyatakan jejari bentuk itu.'), lkAb('Sfera', `${a} cm`), ['Diameter semi bulatan menjadi paksi putaran.', `Jejari sfera = ${2 * a} ÷ 2 = ${a} cm`]);
+  const t = k ? 'tiga' : 'empat'; return lkQ(lkJ(`Gambar rajah menunjukkan sekeping kad berbentuk ${LKPT[t].papan} yang disambung pada tiang *ST*. Kad itu diputarkan 360° mengelilingi tiang *ST*.`, 'Namakan bentuk tiga dimensi yang terbentuk.', 'Nyatakan jejari tapak dan tinggi bentuk itu.'), lkAb(vcap(LKPT[t].pepejal), `Jejari tapak = ${a} cm, tinggi = ${h} cm`), [`Sisi yang panjangnya ${h} cm terletak pada tiang, maka sisi itu menjadi tinggi ${LKPT[t].pepejal}.`, `Sisi mengufuk yang panjangnya ${a} cm menjadi jejari tapak.`], lkPutar(t, a, h, 0, { a: `${a} cm`, h: `${h} cm` }), lkPutar(t, a, h, 0, { pepejal: 1 }));
 };
-LK.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-// syarat untuk soalan "titik manakah pada lokus" (grid 10 × 8)
-function lkTitikCond(r, ty) {
-  const nm = lkShuf(r, LKHUR), seg = (a, b) => ({ a, b, c: 'tr', w: 4 });
-  if (ty === 'D') {
-    const c = r.i(3, 5), d = r.p([1, 2, 3]), K = nm[0], L = nm[1];
-    return { s: `sentiasa berjarak ${d} unit dari garis lurus ${K}${L}`, g: (x, y) => Math.abs(Math.abs(y - c) - d), chk: (x, y) => `jarak dari ${K}${L} = ${Math.abs(y - c)}`,
-      given: { segs: [seg([0, c], [10, c])], texts: [{ x: .3, y: c + .4, s: K, c: 'tr', anchor: 'start' }, { x: 9.7, y: c + .4, s: L, c: 'tr', anchor: 'end' }] },
-      loc: { inf: [c - d, c + d].filter(v => v >= 0 && v <= 8).map(v => ({ L: [0, 1, v], c: 'pk', dash: true })) }, bad: (x, y) => y === c };
-  }
-  if (ty === 'M') {
-    const c1 = r.i(1, 3), g = r.p([2, 4]), c2 = c1 + g, md = c1 + g / 2, nmz = [nm[0] + nm[1], nm[2] + nm[3]];
-    return { s: `sentiasa sama jarak dari dua garis selari ${nmz[0]} dan ${nmz[1]}`, g: (x, y) => Math.abs(y - md), chk: (x, y) => `jarak dari ${nmz[0]} = ${Math.abs(y - c1)}, dari ${nmz[1]} = ${Math.abs(y - c2)}`,
-      given: { segs: [seg([0, c1], [10, c1]), seg([0, c2], [10, c2])], texts: [{ x: .3, y: c1 + .4, s: nmz[0], c: 'tr', anchor: 'start' }, { x: .3, y: c2 + .4, s: nmz[1], c: 'tr', anchor: 'start' }] },
-      loc: { inf: [{ L: [0, 1, md], c: 'pk', dash: true }] }, bad: (x, y) => y === c1 || y === c2 };
-  }
-  if (ty === 'Bh') {
-    const y0 = r.i(2, 6), x1 = r.i(1, 3), k = r.i(2, 3), x2 = x1 + 2 * k, md = x1 + k, Q = nm[0], R = nm[1];
-    return { s: `sentiasa sama jarak dari titik ${Q} dan titik ${R}`, g: (x, y) => Math.abs(Math.sqrt(lkSq(x - x1, y - y0)) - Math.sqrt(lkSq(x - x2, y - y0))), chk: (x, y) => `${Q} → ${lkRt(lkSq(x - x1, y - y0))}, ${R} → ${lkRt(lkSq(x - x2, y - y0))}`,
-      given: { pts: [{ x: x1, y: y0, l: Q, c: 'tr' }, { x: x2, y: y0, l: R, c: 'tr' }] }, loc: { inf: [{ L: [1, 0, md], c: 'pk', dash: true }] }, bad: (x, y) => (x === x1 || x === x2) && y === y0 };
-  }
-  if (ty === 'Cs') {
-    const x0 = r.i(3, 7), y0 = r.i(3, 5), rad = r.p([2, 3]), T = nm[0];
-    return { s: `sentiasa berjarak ${rad} unit dari titik ${T}`, g: (x, y) => Math.abs(Math.sqrt(lkSq(x - x0, y - y0)) - rad), chk: (x, y) => `jarak dari ${T} = ${lkPyth(x - x0, y - y0)}`,
-      given: { pts: [{ x: x0, y: y0, l: T, c: 'tr' }] }, loc: { circ: [{ x: x0, y: y0, r: rad, c: 'pk', dash: true }] }, bad: (x, y) => x === x0 && y === y0 };
-  }
-  if (ty === 'C5') {
-    const x0 = r.i(4, 6), y0 = 4, T = nm[0];
-    return { s: `sentiasa berjarak 5 unit dari titik ${T}`, g: (x, y) => Math.abs(Math.sqrt(lkSq(x - x0, y - y0)) - 5), chk: (x, y) => `jarak dari ${T} = ${lkPyth(x - x0, y - y0)}`,
-      given: { pts: [{ x: x0, y: y0, l: T, c: 'tr' }] }, loc: { circ: [{ x: x0, y: y0, r: 5, c: 'pk', dash: true }] }, bad: (x, y) => x === x0 && y === y0 };
-  }
-  if (ty === 'Bg') {
-    let q, w; do { q = [r.i(1, 5), r.i(1, 4)]; w = [q[0] + r.p([2, 4]), q[1] + r.p([2, -2, 4])]; } while (w[1] < 0 || w[1] > 8 || w[0] > 9);
-    const Q = nm[0], R = nm[1], A = 2 * (w[0] - q[0]), B = 2 * (w[1] - q[1]), Cc = lkSq(w[0], w[1]) - lkSq(q[0], q[1]);
-    return { s: `sentiasa sama jarak dari titik ${Q} dan titik ${R}`, g: (x, y) => Math.abs(lkSq(x - q[0], y - q[1]) - lkSq(x - w[0], y - w[1])) / 4, chk: (x, y) => `${Q} → ${lkRt(lkSq(x - q[0], y - q[1]))}, ${R} → ${lkRt(lkSq(x - w[0], y - w[1]))}`,
-      given: { pts: [{ x: q[0], y: q[1], l: Q, c: 'tr' }, { x: w[0], y: w[1], l: R, c: 'tr' }], segs: [{ a: q, b: w, c: 'mu', w: 2, dash: true }] }, loc: { inf: [{ L: [A, B, Cc], c: 'pk', dash: true }] }, bad: (x, y) => (x === q[0] && y === q[1]) || (x === w[0] && y === w[1]) };
-  }
-  // A: sudut tegak di O
-  const ox = r.i(0, 2), oy = r.i(0, 1), O = nm[0], A1 = nm[1], B1 = nm[2];
-  return { s: `sentiasa sama jarak dari garis lurus ${O}${A1} dan ${O}${B1}`, g: (x, y) => (x < ox || y < oy ? 9 : Math.abs((x - ox) - (y - oy))), chk: (x, y) => `jarak dari ${O}${A1} = ${y - oy}, dari ${O}${B1} = ${x - ox}`,
-    given: { segs: [seg([ox, oy], [10, oy]), seg([ox, oy], [ox, 8])], pts: [{ x: ox, y: oy, l: O, c: 'tr', dx: 8, dy: -8 }, { x: 10, y: oy, l: A1, c: 'tr', r: 5 }, { x: ox, y: 8, l: B1, c: 'tr', r: 5 }] },
-    loc: { segs: [{ a: [ox, oy], b: [ox + 8 - oy, 8], c: 'pk', w: 3.5, dash: true }] }, bad: (x, y) => x === ox || y === oy };
-}
-LK.titik = (r, tys) => {
-  const ty = r.p(tys), cd = lkTitikCond(r, ty);
-  for (let t = 0; t < 200; t++) {
-    const on = [], off = [];
-    for (let x = 0; x <= 10; x++) for (let y = 0; y <= 8; y++) {
-      if (cd.bad(x, y)) continue; const g = cd.g(x, y);
-      if (g < 1e-9) on.push([x, y]); else if (g < 1.6) off.push([x, y]);
-    }
-    const nOn = r.i(2, 3), pickSet = [], far = p => pickSet.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) >= 1.9);
-    lkShuf(r, on).forEach(p => { if (pickSet.length < nOn && far(p)) pickSet.push(p); });
-    const nOnGot = pickSet.length;
-    lkShuf(r, off).forEach(p => { if (pickSet.length < 6 && far(p)) pickSet.push(p); });
-    if (nOnGot < 2 || pickSet.length < 6) continue;
-    const cand = pickSet.sort((a, b) => a[0] - b[0] || b[1] - a[1]).map((p, i) => ({ x: p[0], y: p[1], l: LKCAND[i], on: cd.g(p[0], p[1]) < 1e-9 }));
-    const yes = cand.filter(c => c.on).map(c => c.l);
-    const fig = lkFig(lkMerge({ nx: 10, ny: 8, u: 32, label: 'Titik A hingga F pada grid' }, cd.given, { pts: cand.map(c => ({ x: c.x, y: c.y, l: c.l, c: 'am', r: 5.5 })) }));
-    const figAns = lkFig(lkMerge({ nx: 10, ny: 8, u: 32, label: 'Lokus dan titik yang terletak padanya' }, cd.loc, cd.given, { pts: cand.map(c => ({ x: c.x, y: c.y, l: c.l, c: c.on ? 'gr' : 'mu', r: 5.5, ring: c.on })) }));
-    return GEN_LQ('titik', { s: cd.s, n: yes.length, ans: lkDan(yes), work: cand.map(c => `${c.l}: ${cd.chk(c.x, c.y)} ${c.on ? '✓' : '✗'}`) }, { fig, figAns });
-  }
-  return LK.titik(r, ['D']);
-};
-LK.ferris = r => {
-  const D = r.p([14, 20, 28, 30, 40, 42, 50, 56, 60]), h0 = r.i(1, 5);
-  return GEN_LQ('ferris', { D, h0, ans: `Bulatan berjejari ${D / 2} m; ketinggian maksimum = ${h0 + D} m`, work: [`Jejari = ${D} ÷ 2 = ${D / 2} m`, `Tinggi pusat roda = ${h0} + ${D / 2} = ${h0 + D / 2} m`, `Tinggi maksimum = ${h0} + ${D} = ${h0 + D} m`] });
-};
-LK.tambat = r => {
-  const L = r.i(2, 12);
-  return GEN_LQ('tambat', { L, ans: `Bulatan berpusat di tempat tambatan, jejari ${L} m; jarak terjauh = diameter = ${2 * L} m`, work: ['Haiwan itu sentiasa berjarak sama (panjang tali) dari tempat tambatan, jadi lokusnya bulatan.', `Jejari = ${L} m`, `Diameter = 2 × ${L} = ${2 * L} m`] });
-};
-LK.roda = r => {
-  const D = r.p([24, 30, 40, 50, 56, 60, 64, 70]);
-  return GEN_LQ('roda', { D, ans: `Garis lurus selari dengan jalan, ${D / 2} cm dari jalan`, work: [`Jejari roda = ${D} ÷ 2 = ${D / 2} cm`, 'Pusat roda sentiasa berada sejauh jejari dari jalan.', `Lokus: garis lurus selari dengan jalan pada ketinggian ${D / 2} cm.`] });
-};
-LK.k81 = r => {
-  const [rr, n] = r.p([[35, 5], [14, 25], [21, 50], [35, 10], [7, 50], [28, 25]]);
-  return GEN_LQ('k81', { w: r.p([70, 77, 84, 91, 105]), L: r.p([7, 14, 21, 28]), rr, n, D: r.p([14, 28, 42, 56, 70]), h0: r.i(1, 4) });
+LK.balik = (r, i) => { const L = [['sebuah kon', 'segi tiga bersudut tegak', 'salah satu sisi yang membentuk sudut tegak', 'tiga', [4, 7]], ['sebuah silinder', 'segi empat tepat', 'salah satu sisinya', 'empat', [4, 7]], ['sebuah sfera', 'semi bulatan', 'diameternya', 'semi', [4]], ['sebuah hemisfera', 'sukuan bulatan', 'salah satu jejarinya', 'suku', [4]]], [s, b, p, k, a] = i == null ? r.p(L) : L[i % 4], d = r.p(['sebatang tiang', 'sebatang lidi', 'sebatang rod']); return lkQ(`Bentuk dua dimensi yang manakah perlu diputarkan 360° mengelilingi ${d} untuk menghasilkan ${s}? Nyatakan juga sisi yang perlu disambungkan pada ${d.replace('sebatang ', '')} itu.`, `${vcap(b)}. Sambungkan ${p} pada ${d.replace('sebatang ', '')} itu.`, [`Keratan ${s.replace('sebuah ', '')} yang melalui paksinya dibahagi dua sama oleh paksi itu.`, `Setiap separuh berbentuk ${b}.`], null, lkPutar(k, ...a)); };
+const LKBS1 = [
+  ['Lokus bagi satu titik mesti berbentuk garis lurus.', 'Salah. Lokus dua dimensi boleh berbentuk garis lurus, bulatan, lengkok atau lengkung.'],
+  ['Lokus bagi pusat sebuah roda yang bergolek di atas jalan yang lurus dan rata ialah garis lurus.', 'Betul. Pusat roda sentiasa berjarak tetap dari jalan, iaitu sama dengan jejari roda.'],
+  ['Semua titik pada suatu lokus memenuhi syarat yang sama.', 'Betul. Lokus ialah satu set titik yang memenuhi syarat tertentu.'],
+  ['Lokus bagi hujung jarum jam dalam masa 3 jam ialah bulatan.', 'Salah. Jarum jam hanya berputar 90° dalam masa 3 jam, maka lokusnya ialah lengkok bulatan.'],
+  ['Lokus bagi titik dalam ruang yang sentiasa berjarak 5 cm dari satu titik tetap ialah permukaan sfera.', 'Betul. Dalam tiga dimensi, semua titik itu membentuk permukaan sfera berjejari 5 cm.'],
+  ['Segi tiga bersudut tegak yang diputarkan 360° mengelilingi salah satu sisi tegaknya menghasilkan piramid.', 'Salah. Bentuk yang terhasil mempunyai tapak berbentuk bulatan, maka bentuk itu ialah kon.']
+];
+const LKBSQ = 'Tentukan sama ada pernyataan yang berikut betul atau salah. ' + LKSB + '<br>';
+LK.bs81 = (r, i) => { const [s, a] = i == null ? r.p(LKBS1) : LKBS1[(i + 1) % 6]; return lkQ(LKBSQ + s, a, [LKMAK]); };
+LK.silap81 = (r, i) => { const N = r.p(LKNAMA), L = [
+  [`${N} berkata lokus bagi hujung pengelap cermin kereta ialah bulatan kerana hujungnya sentiasa berjarak tetap dari paksi putaran.`, `Tidak betul. Pengelap itu tidak membuat satu pusingan lengkap, maka lokusnya ialah lengkok bulatan.`, ['Syarat jarak tetap dari satu titik tetap memang dipenuhi.', 'Pengelap hanya bergerak dari satu sisi ke sisi yang lain, bukan 360°.']],
+  [`${N} memutarkan sekeping kad berbentuk segi tiga bersudut tegak sebanyak 360° mengelilingi salah satu sisi tegaknya. ${N} berkata bentuk yang terhasil ialah silinder.`, 'Tidak betul. Bentuk yang terhasil ialah kon.', ['Hipotenus segi tiga bertemu paksi putaran pada satu titik, iaitu puncak kon.', 'Silinder terhasil apabila segi empat tepat diputarkan.']],
+  [`Sebiji bola berguling di atas satah condong. ${N} berkata lokus bagi pusat bola itu ialah bulatan kerana bola itu berputar.`, 'Tidak betul. Pusat bola sentiasa berjarak tetap dari satah condong, maka lokusnya ialah garis lurus yang selari dengan satah itu.', ['Bola berputar mengelilingi pusatnya, tetapi pusat itu sendiri bergerak ke bawah di sepanjang satah.', 'Jarak pusat dari satah condong = jejari bola']]
+], [s, a, w] = i == null ? r.p(L) : L[i % 3]; return lkQ(`${s}<br>Adakah ${N} betul? ${LKSB}`, a, w); };
+LK.panjang81 = (r, i) => {
+  const k = lkK(r, i, 3), j = r.p([14, 21, 28, 35, 42]);
+  if (k === 0) { const t = r.p([90, 120, 135]); return lkQ(`Panjang sebatang pengelap cermin kereta ialah ${j + 14} cm. Pengelap itu berputar sebanyak ${t}° pada satu hujungnya. Hitung panjang lokus hujung yang satu lagi. ${LK7}`, `${lkN(t / 360 * 44 / 7 * (j + 14))} cm`, ['Lokus hujung pengelap ialah lengkok bulatan.', `Panjang lokus = ${fr(`${t}°`, '360°')} × 2 × ${fr(22, 7)} × ${j + 14}`, `= ${lkN(t / 360 * 44 / 7 * (j + 14))} cm`]); }
+  if (k === 1) { const m = r.p([15, 30, 45]), J = r.p([14, 21, 7, 10.5]); return lkQ(`Panjang jarum minit sebuah jam ialah ${J} cm. Hitung panjang lokus hujung jarum minit itu dalam masa ${m} minit. ${LK7}`, `${lkN(m / 60 * 44 / 7 * J)} cm`, [`Sudut yang dilalui = ${fr(m, 60)} × 360° = ${6 * m}°`, `Panjang lokus = ${fr(`${6 * m}°`, '360°')} × 2 × ${fr(22, 7)} × ${J}`, `= ${lkN(m / 60 * 44 / 7 * J)} cm`]); }
+  const n = r.p([5, 10, 20]); return lkQ(`Sebuah roda berjejari ${j} cm bergolek di atas jalan yang lurus. Roda itu membuat ${n} pusingan lengkap. Nyatakan bentuk lokus bagi pusat roda itu dan hitung panjangnya, dalam m. ${LK7}`, `Garis lurus yang selari dengan jalan, ${lkN(44 / 7 * j * n / 100)} m`, ['Pusat roda sentiasa berjarak tetap dari jalan.', `Jarak satu pusingan = 2 × ${fr(22, 7)} × ${j} = ${lkN(44 / 7 * j)} cm`, `Panjang lokus = ${n} × ${lkN(44 / 7 * j)} = ${lkN(44 / 7 * j * n)} cm = ${lkN(44 / 7 * j * n / 100)} m`]);
 };
 
-/* ---------- 8.2 ---------- */
-function lkJenisData(r, ty) {
-  const nm = lkShuf(r, LKHUR);
-  if (ty === 'C') { const a = r.i(2, 9), T = nm[0]; return { s: `sentiasa berjarak ${a} cm dari titik ${T}`, ans: `Bulatan berpusat ${T} dengan jejari ${a} cm`, wrong: `bulatan berpusat ${T} dengan diameter ${a} cm`, why: 'Jarak tetap dari pusat ialah jejari, bukan diameter.', work: [`Semua titik yang berjarak ${a} cm dari ${T} membentuk bulatan.`, `Pusat = ${T}, jejari = ${a} cm`] }; }
-  if (ty === 'B') { const [p, q] = nm; return { s: `sentiasa sama jarak dari titik ${p} dan titik ${q}`, ans: `Pembahagi dua sama serenjang bagi garis ${p}${q}`, wrong: `garis lurus ${p}${q}`, why: `Titik pada garis ${p}${q} (kecuali titik tengahnya) tidak sama jarak dari ${p} dan ${q}.`, work: [`Titik yang sama jarak dari ${p} dan ${q} terletak pada garis yang melalui titik tengah ${p}${q} dan berserenjang dengan ${p}${q}.`] }; }
-  if (ty === 'D') { const d = r.i(2, 8), [k, l] = nm; return { s: `sentiasa berjarak ${d} cm dari garis lurus ${k}${l}`, ans: `Sepasang garis lurus yang selari dengan ${k}${l} dan berjarak ${d} cm dari ${k}${l}`, wrong: `satu garis lurus yang selari dengan ${k}${l}`, why: `Titik yang memenuhi syarat ada di kedua-dua belah ${k}${l}.`, work: [`Jarak ${d} cm boleh diukur di atas dan di bawah ${k}${l}.`, `Maka lokus ialah dua garis selari, ${d} cm dari ${k}${l}.`] }; }
-  if (ty === 'M') { const g = 2 * r.i(2, 6), [e, f, gg, h] = nm; return { s: `sentiasa sama jarak dari dua garis selari ${e}${f} dan ${gg}${h} yang berjarak ${g} cm antara satu sama lain`, ans: `Garis lurus yang selari dengan ${e}${f} dan ${gg}${h}, berjarak ${g / 2} cm dari setiap garis`, wrong: `garis lurus yang selari dengan ${e}${f} dan berjarak ${g} cm daripadanya`, why: `Lokus terletak di tengah-tengah, iaitu ${g} ÷ 2 = ${g / 2} cm dari setiap garis.`, work: [`Lokus terletak di tengah-tengah kedua-dua garis selari.`, `Jarak dari setiap garis = ${g} ÷ 2 = ${g / 2} cm`] }; }
-  const [o, a, b] = nm;
-  return { s: `sentiasa sama jarak dari garis lurus ${o}${a} dan ${o}${b} yang bersilang di ${o}`, ans: `Pembahagi dua sama sudut ${a}${o}${b}`, wrong: `pembahagi dua sama serenjang bagi garis ${a}${b}`, why: 'Sama jarak dari dua garis yang bersilang menghasilkan pembahagi dua sama sudut.', work: [`Titik yang sama jarak dari ${o}${a} dan ${o}${b} terletak pada garis yang membahagi dua sama sudut ${a}${o}${b}.`] };
-}
-LK.jenis = (r, k) => { const ty = k == null ? r.p(LKJK) : LKJK[k % 5]; return GEN_LQ('jenis', lkJenisData(r, ty)); };
-LK.rajah = (r, k) => {
-  const ty = k == null ? r.p(LKJK) : LKJK[k % 5], sh = lkShape(r, ty);
-  return GEN_LQ('rajah', { jn: LKJN[ty], sy: sh.s, ans: `X ${sh.s}`, work: [`Lokus dalam rajah: ${sh.lok[0].toLowerCase() + sh.lok.slice(1)}.`, `Maka X ${sh.s}.`] }, { fig: lkShapeFig(sh, true, 'Lokus titik X pada grid') });
-};
-LK.lukis = (r, k) => {
-  const ty = k == null ? r.p(LKJK) : LKJK[k % 5], sh = lkShape(r, ty);
-  const tip = { C: 'Gunakan jangka lukis: letak mata di pusat dan lukis bulatan.', B: 'Lukis garis yang melalui titik tengah dan berserenjang dengan garis yang menyambung dua titik itu.', D: 'Lukis garis selari di kedua-dua belah garis, sama jauh.', M: 'Lukis garis selari di tengah-tengah dua garis itu.', A: 'Lukis garis yang membahagi dua sama sudut di antara dua garis itu.' }[ty];
-  return GEN_LQ('lukis', { s: sh.s, ans: `${sh.lok} (rujuk rajah jawapan)`, work: [tip] }, { fig: lkShapeFig(sh, false), figAns: lkShapeFig(sh, true, 'Lokus X dilukis'), kind: 'lukis' });
-};
-LK.silang = r => {
-  const pr = lkPair(r);
-  return GEN_LQ('silang', { s1: pr.a.s, s2: pr.b.s, ans: lkPtsTxt(pr.X), work: [`Lokus pertama: ${pr.a.lok}.`, `Lokus kedua: ${pr.b.lok}.`].concat(pr.X.map(([x, y]) => `${P(x, y)}: ${pr.a.chk(x, y)}; ${pr.b.chk(x, y)}`)) }, { fig: lkPairFig(pr), figAns: lkPairFig(pr, true) });
-};
-LK.bilSilang = r => {
-  const pr = lkPair(r, { any: true }), n = pr.X.length;
-  return GEN_LQ('bilSilang', { s1: pr.a.s, s2: pr.b.s, wn: n === 1 ? 2 : n - 1, ans: `${n} titik`, work: [`Lokus pertama: ${pr.a.lok}.`, `Lokus kedua: ${pr.b.lok}.`, `Kedua-dua lokus bersilang pada ${n} titik di dalam grid.`] }, { fig: lkPairFig(pr), figAns: lkPairFig(pr, true) });
-};
-LK.bina = (r, k) => {
-  const nm = lkShuf(r, LKHUR), [a, b, c] = nm, d = r.i(2, 6);
-  const L = [
-    { what: `pembahagi dua sama serenjang bagi garis ${a}${b}`, lok: `titik yang sama jarak dari ${a} dan ${b}`, ans: `Lukis lengkok berjejari sama (lebih separuh ${a}${b}) dari ${a} dan dari ${b}; sambungkan dua titik silang lengkok`, work: [`Buka jangka lukis lebih daripada separuh panjang ${a}${b}.`, `Dengan mata di ${a}, lukis lengkok di atas dan di bawah ${a}${b}.`, `Ulang dari ${b} dengan bukaan yang sama.`, 'Sambungkan dua titik persilangan lengkok dengan pembaris.'] },
-    { what: `pembahagi dua sama sudut ${a}${b}${c}`, lok: `titik yang sama jarak dari garis ${b}${a} dan ${b}${c}`, ans: `Lukis lengkok dari ${b} memotong ${b}${a} dan ${b}${c}; dari kedua-dua titik potong lukis lengkok sama jejari; sambungkan ${b} dengan titik silang`, work: [`Dengan mata di ${b}, lukis lengkok yang memotong ${b}${a} dan ${b}${c}.`, 'Dari setiap titik potong, lukis lengkok dengan bukaan yang sama sehingga bersilang.', `Sambungkan ${b} dengan titik silang itu.`] },
-    { what: `lokus titik yang berjarak ${d} cm dari titik ${a}`, lok: `bulatan berpusat ${a} dengan jejari ${d} cm`, ans: `Buka jangka lukis ${d} cm, letak mata di ${a} dan lukis bulatan penuh`, work: [`Ukur bukaan jangka lukis ${d} cm dengan pembaris.`, `Letak mata jangka lukis di ${a}.`, 'Lukis bulatan penuh.'] },
-    { what: `lokus titik yang berjarak ${d} cm dari garis lurus ${a}${b}`, lok: `sepasang garis selari ${d} cm dari ${a}${b}`, ans: `Tandakan dua titik ${d} cm dari ${a}${b} (diukur serenjang) di setiap belah, kemudian lukis dua garis selari dengan ${a}${b}`, work: [`Pada dua kedudukan di sepanjang ${a}${b}, ukur ${d} cm secara serenjang di atas dan di bawah ${a}${b}.`, 'Sambungkan tanda-tanda di sebelah yang sama dengan pembaris.', `Dua garis selari itu ialah lokus.`] }
-  ][k == null ? r.i(0, 3) : k % 4];
-  return GEN_LQ('bina', L);
-};
-LK.k82 = r => {
-  let x1, x2, y, d; do { x1 = r.i(0, 4); x2 = x1 + 2 * r.i(2, 4); y = r.i(1, 3); d = r.i(2, 6); } while (d === y);
-  const L = { x1, x2, y, d, m: (x1 + x2) / 2 };
-  const [s, h, rr, kk] = r.p([[8, 4, 5, 3], [6, 3, 5, 4], [12, 6, 10, 8], [16, 8, 10, 6], [10, 5, 13, 12]].filter(v => v[3] < v[0])), cn = r.p(['A', 'B', 'C', 'D']);
-  const H = { s, h, r: rr, k: kk, cn, tx: cn === 'A' || cn === 'D' ? kk : s - kk };
-  let tx, dx; do { tx = r.i(4, 8); dx = r.p([0, 3, 4, -3, -4]); } while (tx + dx < 3);
-  const ty = r.i(5, 8), dy = Math.round(Math.sqrt(25 - dx * dx)), kx = r.i(1, 3), yy = r.i(0, 3);
-  const G = { tx, ty, r: 5, m1: [tx + dx - kx, yy], m2: [tx + dx + kx, yy], X: [[tx + dx, ty - dy], [tx + dx, ty + dy]], desc: `garis mencancang melalui ${P(tx + dx, yy)}` };
-  const c = r.i(3, 7), dd = r.i(1, c - 1), Q = { c, d: dd, ys: [c - dd, c + dd], X: [[c - dd, c - dd], [c + dd, c + dd]] };
-  return GEN_LQ('k82', { L, H, G, Q });
-};
+/* =================== 8.1 · sukar =================== */
+const LKK1 = [
+  r => { const [a, h] = r.p([[7, 10], [7, 12], [14, 5], [21, 10]]), V = 22 / 7 * a * a * h; return lkQ(lkJ(`Gambar rajah menunjukkan sekeping papan berbentuk segi empat tepat dengan ukuran ${a} cm × ${h} cm. Papan itu disambung pada tiang *ST* dan diputarkan 360° mengelilingi tiang itu. ${LK7}`, 'Namakan bentuk tiga dimensi yang terbentuk.', 'Hitung isi padu bentuk itu.'), lkAb('Silinder', `${lkN(V)} cm³`), [`Jejari tapak = ${a} cm dan tinggi = ${h} cm`, `Isi padu = ${fr(22, 7)} × ${a}² × ${h}`, `= ${lkN(V)} cm³`], lkPutar('empat', a, h, 0, { a: `${a} cm`, h: `${h} cm` }), lkPutar('empat', a, h, 0, { pepejal: 1 })); },
+  r => { const [a, b] = r.p([[7, 21], [14, 21], [6, 7], [21, 28]]), V = 22 / 21 * a * a * b, W = 22 / 21 * b * b * a; return lkQ(lkJ(`Sekeping kad berbentuk segi tiga *ABC* bersudut tegak di *B* dengan *AB* = ${b} cm dan *BC* = ${a} cm. Kad itu diputarkan 360° mengelilingi *AB* untuk menghasilkan pepejal *P*. Kemudian, kad itu diputarkan 360° mengelilingi *BC* untuk menghasilkan pepejal *Q*. ${LK7}`, 'Namakan bentuk kedua-dua pepejal itu.', 'Pepejal yang manakah mempunyai isi padu yang lebih besar? Tunjukkan pengiraan anda.'), lkAb('Kon', `Pepejal *${W > V ? 'Q' : 'P'}*`), [`Pepejal *P*: jejari ${a} cm, tinggi ${b} cm`, `Isi padu *P* = ${fr(1, 3)} × ${fr(22, 7)} × ${a}² × ${b} = ${lkN(V)} cm³`, `Pepejal *Q*: jejari ${b} cm, tinggi ${a} cm`, `Isi padu *Q* = ${fr(1, 3)} × ${fr(22, 7)} × ${b}² × ${a} = ${lkN(W)} cm³`], lkR({ p: { A: [0, b], B: [0, 0], C: [a, 0] }, seg: ['AB', 'BC', 'CA'], isi: [['ABC', 'tr']], rt: ['ABC'], len: [['AB', `${b} cm`], ['BC', `${a} cm`]], bebas: 'ABC' })); },
+  r => { const [a, k] = r.p([[21, 'Sebuah globe'], [10.5, 'Sebiji bola hiasan'], [14, 'Sebuah lampu bulat'], [7, 'Sebiji bola getah']]), L = 4 * 22 / 7 * a * a; return lkQ(lkJ(`${k} mempunyai permukaan dengan semua titiknya berjarak ${a} cm dari satu titik tetap *O* di dalamnya.`, 'Namakan bentuk tiga dimensi objek itu.', 'Bentuk dua dimensi yang manakah boleh diputarkan 360° untuk menghasilkan objek itu?', `Hitung luas permukaan objek itu. ${LK7}`), lkAb('Sfera', `Semi bulatan berjejari ${a} cm`, `${lkN(L)} cm²`), ['Titik dalam ruang yang berjarak tetap dari satu titik tetap membentuk sfera.', 'Semi bulatan diputarkan mengelilingi diameternya.', `Luas permukaan = 4 × ${fr(22, 7)} × ${a}² = ${lkN(L)} cm²`]); },
+  r => { const [l, g] = r.p([[42, 28], [56, 42], [35, 28], [49, 28]]), q = l - g, A = 120 / 360 * 22 / 7 * l * l, S = 90 / 360 * 22 / 7 * (l * l - q * q); return lkQ(lkJ(`Sebatang pengelap cermin kereta *OAB* berputar sebanyak 90° pada titik *O*. Bilah getah *AB* yang panjangnya ${g} cm menyapu cermin. Diberi *OB* = ${l} cm. ${LK7}`, 'Nyatakan bentuk lokus bagi titik *A* dan titik *B*.', 'Hitung luas kawasan cermin yang disapu oleh bilah getah itu.'), lkAb('Kedua-duanya ialah lengkok bulatan yang berpusat di *O*.', `${lkN(S)} cm²`), [`*OA* = ${l} − ${g} = ${q} cm`, `Titik *A* sentiasa berjarak ${q} cm dari *O* dan titik *B* sentiasa berjarak ${l} cm dari *O*.`, `Luas = ${fr('90°', '360°')} × ${fr(22, 7)} × (${l}² − ${q}²)`, `= ${lkN(S)} cm²`], lkR({ p: { O: [0, 0], A: [q * .7071, q * .7071], B: [l * .7071, l * .7071] }, circ: [[0, 0, q, 'mu', 45, 135], [0, 0, l, 'mu', 45, 135]], seg: [['OA', 'tx'], ['AB', 'pa']], G: [[-l * .71, 0], [l * .71, 0], [l * .71, l], [-l * .71, l]], lor: [[p => { const d = Math.hypot(...p); return d > q && d < l && p[1] > Math.abs(p[0]); }, 'tr']] })); },
+  r => { const j = r.p([14, 21, 28]), a = r.p([30, 42, 50]), b = r.p([60, 72, 84]); return lkQ(lkJ(`Sekeping syiling berjejari ${j} mm bergolek di sepanjang bahagian luar tepi sebuah kotak berbentuk segi empat tepat dengan ukuran ${b} mm × ${a} mm. Syiling itu sentiasa menyentuh tepi kotak dan bergerak satu pusingan lengkap mengelilingi kotak. ${LK7}`, 'Huraikan lokus bagi pusat syiling itu.', 'Hitung panjang lokus itu.'), lkAb(`Empat garis lurus yang selari dengan sisi kotak dan berjarak ${j} mm daripadanya, disambungkan oleh empat lengkok sukuan bulatan berjejari ${j} mm di setiap bucu.`, `${lkN(2 * (a + b) + 44 / 7 * j)} mm`), ['Di sepanjang sisi kotak, pusat syiling berjarak tetap dari sisi itu.', 'Di setiap bucu, pusat syiling berjarak tetap dari bucu itu, maka lokusnya ialah sukuan bulatan.', `Panjang empat garis lurus = 2 × (${b} + ${a}) = ${2 * (a + b)} mm`, `Panjang empat lengkok = 2 × ${fr(22, 7)} × ${j} = ${lkN(44 / 7 * j)} mm`, `Panjang lokus = ${2 * (a + b)} + ${lkN(44 / 7 * j)} = ${lkN(2 * (a + b) + 44 / 7 * j)} mm`], lkSyiling(a, b, j, 0), lkSyiling(a, b, j, 1)); },
+  r => { const L = lkShuf(r, [['garis lurus', 'satu titik pada bendera yang sedang dinaikkan pada tiang'], ['bulatan', 'satu titik di tepi piring kaca ketuhar gelombang mikro yang berputar satu pusingan lengkap'], ['lengkok bulatan', 'hujung jarum meter kelajuan kereta yang sedang memecut'], ['lengkung', 'sebiji bola badminton yang dipukul melepasi jaring'], ['garis lurus', 'sebuah laci yang ditarik keluar'], ['bulatan', 'hujung bilah kincir angin yang membuat satu pusingan lengkap']]), A = L[0], B = L.find(x => x[0] !== A[0]); return lkQ(`Berikan satu contoh situasi harian bagi setiap lokus yang berikut. Nyatakan titik yang bergerak dalam setiap contoh.<br>Lokus I: ${A[0]}<br>Lokus II: ${B[0]}`, `Contoh jawapan:<br>Lokus I: ${A[1]}<br>Lokus II: ${B[1]}`, ['Pilih satu titik pada objek yang bergerak.', 'Pastikan pergerakan titik itu memenuhi syarat bagi bentuk lokus yang diberi.']); }
+];
+const lkSyiling = (a, b, j, z) => lkR({ p: Object.assign({ a: [0, 0], b: [b, 0], c: [b, a], d: [0, a], o: [b * .4, a + j] }, z ? { e: [0, -j], f: [b, -j], g: [b + j, 0], h: [b + j, a], k: [b, a + j], l: [0, a + j], m: [-j, a], n: [-j, 0] } : {}), nok: 'o', seg: ['ab', 'bc', 'cd', 'da', ...(z ? ['ef', 'gh', 'kl', 'mn'].map(n => [n, 'pk', 1]) : [])], isi: [['abcd', 'tr']], circ: [[b * .4, a + j, j, 'am'], ...(z ? [[0, 0, j, 'pk', 180, 270], [b, 0, j, 'pk', 270, 360], [b, a, j, 'pk', 0, 90], [0, a, j, 'pk', 90, 180]] : [])], len: [['ab', `${b} mm`], ['bc', `${a} mm`]] });
+LK.k81 = (r, i) => lkPilih(LKK1, r, i);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 8.2 · syarat dan huraian =================== */
+const LKPK = [['P', 'Q', 'R', 'S'], ['A', 'B', 'C', 'D'], ['K', 'L', 'M', 'N'], ['E', 'F', 'G', 'H'], ['R', 'S', 'T', 'U']];
+// lima lokus asas dalam cm: { s: syarat, h: huraian lengkap, w: jalan kerja, o: rajah diberi, G, l: lokus }
+function lkAsas(r, k, T = 'X') {
+  const [A, B, C, D] = r.p(LKPK);
+  if (k === 0) { const j = r.p([2, 2.5, 3, 3.5, 4, 5]); return { s: `berjarak ${j} cm dari titik tetap *${A}*`, t: `Gambar rajah menunjukkan titik tetap *${A}*.`, h: `Bulatan yang berpusat di *${A}* dan berjejari ${j} cm`, w: ['Lokus titik yang berjarak tetap dari satu titik tetap ialah bulatan.', `Pusat: titik *${A}*. Jejari: ${j} cm.`], o: { p: { [A]: [0, 0] } }, G: lkKotak(-j - .6, -j - .4, j + .6, j + .4), l: lkC([0, 0], j), e: { p: { z: [-j, 0] }, seg: [[A + 'z', 'mu', 1]], len: [[A + 'z', `${j} cm`]] } }; }
+  if (k === 1) { const d = r.p([4, 5, 6, 7, 8]), a = r.p([0, 0, 25, 90]) * Math.PI / 180, P = [-d / 2 * Math.cos(a), -d / 2 * Math.sin(a)], Q = [-P[0], -P[1]]; return { s: `berjarak sama dari titik *${A}* dan titik *${B}*`, t: `Gambar rajah menunjukkan dua titik tetap *${A}* dan *${B}* yang jaraknya ${d} cm.`, h: `Pembahagi dua sama serenjang bagi garis *${A}${B}*`, w: ['Lokus titik yang berjarak sama dari dua titik tetap ialah pembahagi dua sama serenjang bagi garis yang menyambungkan dua titik itu.', `Garis itu melalui titik tengah *${A}${B}*, iaitu ${d / 2} cm dari *${A}* dan *${B}*.`], o: { p: { [A]: P, [B]: Q }, seg: [[A + B, 'mu', 1]], len: [[A + B, `${d} cm`]] }, G: lkKotak(-d * .6, -d * .5, d * .6, d * .5), l: lkB(P, Q), e: {} }; }
+  if (k === 2) { const d = r.p([1.5, 2, 2.5, 3]), L = r.p([6, 7, 8]), v = r.f() < .3, P = v ? [0, 0] : [0, 0], Q = v ? [0, L] : [L, 0]; return { s: `berjarak ${d} cm dari garis lurus *${A}${B}*`, t: `Gambar rajah menunjukkan garis lurus *${A}${B}*.`, h: `Sepasang garis lurus yang selari dengan *${A}${B}* dan berjarak ${d} cm dari *${A}${B}*`, w: ['Lokus titik yang berjarak tetap dari satu garis lurus ialah sepasang garis lurus yang selari dengan garis itu.', `Satu garis berada di setiap belah *${A}${B}*.`], o: { p: { [A]: P, [B]: Q }, seg: [A + B] }, G: v ? lkKotak(-d - 1, 0, d + 1, L) : lkKotak(0, -d - 1, L, d + 1), l: lkD(P, Q, d), e: { p: { y: lkTp(P, Q, .8), z: v ? [d, L * .8] : [L * .8, d] }, seg: [['yz', 'mu', 1]], len: [['yz', `${d} cm`]] } }; }
+  if (k === 3) { const d = r.p([3, 4, 5, 6]), L = 7, p = { [A]: [0, d], [B]: [L, d], [C]: [0, 0], [D]: [L, 0] }; return { s: `berjarak sama dari garis lurus *${A}${B}* dan garis lurus *${C}${D}*`, t: `Gambar rajah menunjukkan dua garis lurus selari *${A}${B}* dan *${C}${D}*. Jarak di antara dua garis itu ialah ${d} cm.`, h: `Satu garis lurus yang selari dengan *${A}${B}* dan *${C}${D}* serta berjarak ${d / 2} cm dari kedua-dua garis itu`, w: ['Lokus titik yang berjarak sama dari dua garis lurus yang selari ialah satu garis lurus yang selari di tengah-tengahnya.', `Jarak dari setiap garis = ${d} ÷ 2 = ${d / 2} cm`], o: { p, seg: [A + B, C + D], sel: [A + B, C + D] }, G: lkKotak(0, 0, L, d), l: lkM(p[A], p[B], p[D], p[C]), e: {} }; }
+  const a = r.p([40, 50, 60, 70, 80]), z = r.p([0, 15, -15]), q = (w, L) => [L * Math.cos(w * Math.PI / 180), L * Math.sin(w * Math.PI / 180)], p = { [A]: [0, 0], [B]: q(z + a / 2, 7), [C]: q(z - a / 2, 7) }, l = lkA([0, 0], p[B], p[C]); l.sinar = 1;
+  return { s: `berjarak sama dari garis lurus *${A}${B}* dan garis lurus *${A}${C}*`, t: `Gambar rajah menunjukkan garis lurus *${A}${B}* dan *${A}${C}* yang bersilang di *${A}*.`, h: `Pembahagi dua sama ∠*${B}${A}${C}*`, w: ['Lokus titik yang berjarak sama dari dua garis lurus yang bersilang ialah pembahagi dua sama sudut di antara garis-garis itu.', `Garis itu melalui *${A}* dan membahagi ∠*${B}${A}${C}* kepada dua sudut yang sama besar.`], o: { p, seg: [A + B, A + C] }, G: [[0, 0], q(z - a / 2, 7), q(z, 7.4), q(z + a / 2, 7)], l, e: {} };
+}
+const lkGab = (o, e) => { const c = Object.assign({}, o, e, { p: Object.assign({}, o.p, e.p || {}) }); ['seg', 'len', 'x', 'lok', 'lor', 'circ'].forEach(k => { if (o[k] || e[k]) c[k] = (o[k] || []).concat(e[k] || []); }); return c; };
+const lkJwb = (a, T) => lkGab(a.o, Object.assign({}, a.e, { lok: [[a.l, `Lokus ${T}`]], G: a.G }));
+
+/* =================== 8.2 · mudah =================== */
+LK.huraikan = (r, i) => { const k = lkK(r, i, 5), T = r.p(['X', 'Y', 'Z']), a = lkAsas(r, k); return lkQ(`${a.t} *${T}* ialah satu titik yang sentiasa ${a.s}. Huraikan selengkapnya lokus bagi titik *${T}*.`, `${a.h}.`, a.w, a.o, lkJwb(a, T)); };
+LK.kenal = (r, i) => { const k = lkK(r, i, 5), T = r.p(['X', 'Y', 'W']), a = lkAsas(r, k); return lkQ(`Garis putus-putus dalam gambar rajah menunjukkan lokus bagi titik *${T}*. Nyatakan syarat yang dipenuhi oleh titik *${T}*.`, `Titik *${T}* sentiasa ${a.s}.`, [`${['Lokus itu ialah bulatan', 'Lokus itu ialah pembahagi dua sama serenjang', 'Lokus itu ialah sepasang garis lurus yang selari', 'Lokus itu ialah satu garis lurus yang selari dan terletak di tengah-tengah dua garis', 'Lokus itu ialah pembahagi dua sama sudut'][k]}.`, `Maka, titik *${T}* sentiasa ${a.s}.`], Object.assign(lkJwb(a, T), k === 1 ? { tik: [] } : {})); };
+// segi empat sama n × n dengan bucu A, B, C, D (ikut arah jam dari kiri atas) dan titik tengah E, F, G, H
+const lkSg = (n, L) => ({ [L[0]]: [0, n], [L[1]]: [n, n], [L[2]]: [n, 0], [L[3]]: [0, 0] });
+LK.huruf = (r, i) => {
+  const n = r.p([6, 8]), h = n / 2, [A, B, C, D, E, F, G, H] = r.p([['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], ['P', 'Q', 'R', 'S', 'K', 'L', 'M', 'N'], ['J', 'K', 'L', 'M', 'P', 'Q', 'R', 'S']]), p = Object.assign(lkSg(n, [A, B, C, D]), { [E]: [h, n], [F]: [n, h], [G]: [h, 0], [H]: [0, h] }), ti = (a, b) => [`berjarak sama dari titik *${a}* dan titik *${b}*`, lkB(p[a], p[b]), 'B'], ga = (a, b, c, d) => [`berjarak sama dari garis lurus *${a}${b}* dan garis lurus *${c}${d}*`, a === c ? lkA(p[a], p[b], p[d]) : lkM(p[a], p[b], p[d], p[c]), a === c ? 'A' : 'M'], ja = (a, b) => [`berjarak ${h} unit dari garis lurus *${a}${b}*`, lkD(p[a], p[b], h), 'D'];
+  const S = lkShuf(r, [[ti(A, D), [H + F]], [ti(A, B), [E + G]], [ga(A, B, D, C), [H + F]], [ga(A, D, B, C), [E + G]]]).slice(0, 1).concat(lkShuf(r, [[ti(B, D), [A + C]], [ti(A, C), [B + D]], [ga(A, B, A, D), [A + C]], [ga(B, A, B, C), [B + D]], [ga(D, A, D, C), [B + D]]]).slice(0, 1), lkShuf(r, [[ja(B, C), [E + G]], [ja(D, C), [H + F]], [ja(E, G), [A + D, B + C]], [ja(H, F), [A + B, D + C]]]).slice(0, 1));
+  const T = ['X', 'Y', 'Z'], o = { p, grid: [0, 0, n, n], seg: [A + B, B + C, C + D, D + A], bebas: A + B + C + D };
+  return lkQ(lkJ(`Gambar rajah menunjukkan segi empat sama *${A}${B}${C}${D}* yang dilukis pada grid segi empat sama bersisi 1 unit. *X*, *Y* dan *Z* ialah tiga titik yang bergerak di dalam segi empat sama itu. Dengan menggunakan huruf dalam gambar rajah, nyatakan lokus bagi titik`, ...S.map(([c], j) => `*${T[j]}* yang sentiasa ${c[0]}`)), lkAb(...S.map(([, a]) => a.map(x => `*${x}*`).join(' dan '))), S.map(([c, a], j) => `Lokus *${T[j]}*: ${{ B: 'pembahagi dua sama serenjang', A: 'pembahagi dua sama sudut', M: 'garis lurus selari di tengah-tengah', D: a.length > 1 ? 'sepasang garis lurus selari' : 'garis lurus selari di dalam segi empat sama' }[c[2]]}, iaitu ${a.map(x => `*${x}*`).join(' dan ')}.`), o, Object.assign({}, o, { G: lkKotak(0, 0, n, n), lok: S.map(([c], j) => [c[1], T[j], ['pk', 'pa', 'gr'][j]]), sah: S.map(([c, a]) => [c[1], a]) }));
+};
+LK.lukisG = (r, i) => {
+  const k = lkK(r, i, 5), T = r.p(['X', 'Y', 'Z']), [A, B, C, D] = r.p(LKPK), n = 8; let p, s, l, seg = [], m = 8, h;
+  if (k === 0) { const j = r.p([2, 3]); p = { [A]: [r.i(3, 5), r.i(3, 5)] }; l = lkC(p[A], j); s = [`titik *${A}*`, `berjarak ${j} unit dari titik *${A}*`]; h = `Bulatan yang berpusat di *${A}* dan berjejari ${j} unit`; }
+  if (k === 1) { const y = r.i(3, 5), d = r.p([2, 3]), v = r.i(0, 1); p = v ? { [A]: [y, n], [B]: [y, 0] } : { [A]: [0, y], [B]: [n, y] }; seg = [A + B]; l = lkD(p[A], p[B], d); s = [`garis lurus *${A}${B}*`, `berjarak ${d} unit dari garis lurus *${A}${B}*`]; h = `Sepasang garis lurus yang selari dengan *${A}${B}* dan berjarak ${d} unit dari *${A}${B}*`; }
+  if (k === 2) { m = r.p([4, 6]); p = { [A]: [0, m], [B]: [n, m], [C]: [n, 0], [D]: [0, 0] }; seg = [A + B, B + C, C + D, D + A]; l = lkM(p[A], p[B], p[C], p[D]); s = [`segi empat tepat *${A}${B}${C}${D}*`, `berjarak sama dari garis *${A}${B}* dan garis *${D}${C}*`]; h = `Garis lurus yang selari dengan *${A}${B}* dan *${D}${C}* serta berjarak ${m / 2} unit dari kedua-dua garis itu`; }
+  if (k === 3) { const [a, b] = r.p([[[1, 4], [7, 4]], [[2, 1], [2, 7]], [[1, 1], [7, 7]], [[2, 6], [6, 2]], [[1, 5], [5, 5]]]); p = { [A]: a, [B]: b }; l = lkB(a, b); s = [`titik *${A}* dan titik *${B}*`, `berjarak sama dari titik *${A}* dan titik *${B}*`]; h = `Pembahagi dua sama serenjang bagi garis *${A}${B}*`; }
+  if (k === 4) { p = lkSg(n, [A, B, C, D]); seg = [A + B, B + C, C + D, D + A]; const [v, a, b] = r.p([[A, B, D], [B, A, C], [C, B, D], [D, A, C]]); l = lkA(p[v], p[a], p[b]); s = [`segi empat sama *${A}${B}${C}${D}*`, `berjarak sama dari garis *${v}${a}* dan garis *${v}${b}*`]; h = `Pembahagi dua sama ∠*${a}${v}${b}*, iaitu pepenjuru *${v === A || v === C ? A + C : B + D}*`; }
+  const o = { p, seg, grid: [0, 0, n, m], bebas: k === 1 || k === 2 || k === 4 ? Object.keys(p).join('') : '' };
+  return lkQ(`Gambar rajah menunjukkan ${s[0]} pada grid segi empat sama bersisi 1 unit. Pada gambar rajah, lukis lokus bagi titik *${T}* yang sentiasa ${s[1]}.`, `${h}. Rujuk rajah.`, [`Lokus: ${h.charAt(0).toLowerCase() + h.slice(1)}.`, 'Gunakan grid untuk mengukur jarak.'], o, Object.assign({}, o, { G: lkKotak(0, 0, n, m), lok: [[l, `Lokus ${T}`]] }), { kind: 'lukis' });
+};
+LK.bina = (r, i) => {
+  const k = lkK(r, i, 4), T = r.p(['X', 'Y', 'P']), rg = `<svg viewBox="-150 -110 300 220" role="img" aria-label="Ruang untuk membina lokus"><rect x="-140" y="-100" width="280" height="200" rx="10" style="fill:none;stroke:var(--mu)" stroke-width="1.5" stroke-dasharray="6 6"/></svg>`;
+  if (k === 0) { const d = r.p([5, 6, 7]), a = r.p([-35, 20, 30, -25]) * Math.PI / 180, [A, B] = r.p([['C', 'D'], ['M', 'N'], ['A', 'B']]), P = [-d / 2 * Math.cos(a), -d / 2 * Math.sin(a)], Q = [-P[0], -P[1]], j = d * .68, h = Math.sqrt(j * j - d * d / 4), w = w0 => Math.atan2(w0[1], w0[0]) * 180 / Math.PI, U = [-Math.sin(a) * h, Math.cos(a) * h], V = [-U[0], -U[1]], ar = (c, e) => [c[0], c[1], j, 'am', w([e[0] - c[0], e[1] - c[1]]) - 10, w([e[0] - c[0], e[1] - c[1]]) + 10], o = { p: { [A]: P, [B]: Q }, seg: [A + B] }; return lkQ(`Gambar rajah menunjukkan garis lurus *${A}${B}*. Dengan menggunakan pembaris dan jangka lukis, bina lokus bagi titik *${T}* dengan keadaan *${T}${A}* = *${T}${B}*.`, `Pembahagi dua sama serenjang bagi garis *${A}${B}*. Rujuk rajah.`, [`Lukis dua lengkok dari titik *${A}* dengan bukaan jangka lukis lebih daripada separuh panjang *${A}${B}*.`, `Dengan bukaan yang sama, lukis dua lengkok dari titik *${B}* yang memotong lengkok tadi.`, 'Sambungkan dua titik persilangan lengkok itu dengan garis lurus.'], o, lkGab(o, { circ: [ar(P, U), ar(P, V), ar(Q, U), ar(Q, V)], G: lkKotak(-d * .55, -h - .9, d * .55, h + .9), lok: [[lkB(P, Q), `Lokus ${T}`]] }), { kind: 'lukis' }); }
+  if (k === 1) { const a = r.p([50, 60, 70, 80]), z = r.p([90, 0, 20]), [V, A, B] = r.p([['Q', 'P', 'R'], ['B', 'A', 'C'], ['L', 'K', 'M']]), q = (w, L) => [L * Math.cos(w * Math.PI / 180), L * Math.sin(w * Math.PI / 180)], p = { [V]: [0, 0], [A]: q(z + a / 2, 7), [B]: q(z - a / 2, 7) }, l = lkA([0, 0], p[A], p[B]), u = q(z + a / 2, 3), v = q(z - a / 2, 3), g = 3 * Math.cos(a / 2 * Math.PI / 180) + Math.sqrt(9 - (3 * Math.sin(a / 2 * Math.PI / 180)) ** 2), e = q(z, g), w = c => Math.atan2(e[1] - c[1], e[0] - c[0]) * 180 / Math.PI, o = { p, seg: [V + A, V + B] }; l.sinar = 1; return lkQ(`Gambar rajah menunjukkan garis lurus *${V}${A}* dan garis lurus *${V}${B}*. Dengan menggunakan pembaris dan jangka lukis, bina lokus bagi titik *Y* dengan keadaan ∠*${A}${V}Y* = ∠*${B}${V}Y*.`, `Pembahagi dua sama ∠*${A}${V}${B}*. Rujuk rajah.`, [`Lukis satu lengkok dari titik *${V}* yang memotong *${V}${A}* dan *${V}${B}*.`, 'Dari kedua-dua titik persilangan itu, lukis dua lengkok yang bersilang dengan bukaan jangka lukis yang sama.', `Lukis garis lurus dari *${V}* melalui titik persilangan lengkok itu.`], o, lkGab(o, { circ: [[0, 0, 3, 'am', z - a / 2 - 6, z + a / 2 + 6], [u[0], u[1], 3, 'am', w(u) - 9, w(u) + 9], [v[0], v[1], 3, 'am', w(v) - 9, w(v) + 9]], G: [[0, 0], q(z - a / 2, 7), q(z, 7.4), q(z + a / 2, 7)], lok: [[l, 'Lokus Y']] }), { kind: 'lukis' }); }
+  if (k === 2) { const j = r.p([2.5, 3, 3.5, 4]); return lkQ(`Bina lokus bagi titik *${T}* yang sentiasa berjarak ${j} cm dari satu titik tetap *O*.`, `Bulatan yang berpusat di *O* dan berjejari ${j} cm. Rujuk rajah.`, ['Tandakan titik *O*.', `Buka jangka lukis selebar ${j} cm.`, `Bina bulatan yang berpusat di *O* dengan jejari ${j} cm.`], rg, { p: { O: [0, 0], z: [j, 0] }, seg: [['Oz', 'mu', 1]], len: [['Oz', `${j} cm`]], G: lkKotak(-j - .5, -j - .5, j + .5, j + .5), lok: [[lkC([0, 0], j), `Lokus ${T}`]] }, { kind: 'lukis' }); }
+  const L = r.p([5, 6, 7]), d = r.p([1.5, 2, 2.5]); return lkQ(lkJ(`Garis lurus *CD* mempunyai panjang ${L} cm. *T* ialah satu titik yang sentiasa berjarak ${d} cm dari garis lurus *CD*.`, 'Lukis garis *CD* dan lokus bagi titik *T*.', 'Huraikan selengkapnya lokus bagi titik *T*.'), lkAb('Rujuk rajah.', `Sepasang garis lurus yang selari dengan *CD* dan berjarak ${d} cm dari *CD*.`), [`Tandakan titik yang jarak tegaknya ${d} cm di kedua-dua belah *CD*.`, 'Lukis dua garis lurus yang selari dengan *CD* melalui titik-titik itu.'], rg, { p: { C: [0, 0], D: [L, 0], y: [L * .75, 0], z: [L * .75, d] }, seg: ['CD', ['yz', 'mu', 1]], len: [['CD', `${L} cm`], ['yz', `${d} cm`]], G: lkKotak(0, -d - .6, L, d + .6), lok: [[lkD([0, 0], [L, 0], d), 'Lokus T']] }, { kind: 'lukis' });
+};
+const LKPD = [['Berjarak tetap dari satu titik tetap', 'Bulatan'], ['Berjarak sama dari dua titik tetap', 'Pembahagi dua sama serenjang'], ['Berjarak tetap dari satu garis lurus', 'Sepasang garis lurus yang selari'], ['Berjarak sama dari dua garis lurus yang selari', 'Satu garis lurus yang selari di tengah-tengah'], ['Berjarak sama dari dua garis lurus yang bersilang', 'Pembahagi dua sama sudut']];
+LK.padan = r => { const L = lkShuf(r, LKPD).slice(0, 3); return lkQ('Jadual menunjukkan syarat bagi pergerakan tiga titik dalam satu satah. Nyatakan lokus bagi setiap titik.', L.map((x, j) => `*${'PQR'[j]}*: ${x[1]}`).join('<br>'), L.map((x, j) => `Titik *${'PQR'[j]}* ${x[0].charAt(0).toLowerCase() + x[0].slice(1)}, maka lokusnya ialah ${x[1].charAt(0).toLowerCase() + x[1].slice(1)}.`), lkTbl(['Titik', 'Syarat'], L.map((x, j) => ['*' + 'PQR'[j] + '*', x[0]]))); };
+const LKISI2 = [
+  ['Lokus bagi titik yang berjarak tetap dari satu titik tetap ialah sebuah ___.', 'bulatan', 'Titik tetap itu ialah pusat bulatan dan jarak tetap itu ialah jejarinya.'],
+  ['Lokus bagi titik yang berjarak sama dari dua titik tetap ialah ___ bagi garis yang menyambungkan dua titik itu.', 'pembahagi dua sama serenjang', 'Garis itu melalui titik tengah dan membentuk sudut 90°.'],
+  ['Lokus bagi titik yang berjarak tetap dari satu garis lurus ialah sepasang garis lurus yang ___ dengan garis itu.', 'selari', 'Satu garis berada di setiap belah garis yang diberi.'],
+  ['Lokus bagi titik yang berjarak sama dari dua garis lurus yang bersilang ialah pembahagi dua sama ___.', 'sudut', 'Setiap titik pada pembahagi dua sama sudut mempunyai jarak tegak yang sama dari kedua-dua garis.'],
+  ['Titik yang memenuhi dua syarat serentak terletak pada ___ dua lokus.', 'persilangan', 'Titik itu mesti berada pada kedua-dua lokus.']
+];
+LK.isi82 = (r, i) => { const [q, a, w] = i == null ? r.p(LKISI2) : LKISI2[i % 5]; return lkQ(`Isi tempat kosong.<br>${q}`, vcap(a), [w]); };
+
+/* =================== 8.2 · sederhana =================== */
+// syarat ringkas pada segi empat sama n × n ABCD (A kiri atas); M = pusat; kod: c titik jarak · d garis jarak · g dua garis · t dua titik
+function lkSy(n, kod) {
+  const h = n / 2, p = Object.assign(lkSg(n, ['A', 'B', 'C', 'D']), { M: [h, h], E: [h, n], F: [n, h], G: [h, 0], H: [0, h] }), a = kod.slice(1), z = +a.replace(/\D/g, ''), q = [...a.replace(/\d/g, '')];
+  if (kod[0] === 'c') return [`berjarak ${z} unit dari titik *${q[0]}*`, lkC(p[q[0]], z), q, `${q[0] === 'M' && z <= h ? 'Bulatan' : 'Lengkok bulatan'} yang berpusat di *${q[0]}* dan berjejari ${z} unit`];
+  if (kod[0] === 'd') return [`berjarak ${z} unit dari garis *${q[0]}${q[1]}*`, lkD(p[q[0]], p[q[1]], z), [], `Garis lurus yang selari dengan *${q[0]}${q[1]}* dan berjarak ${z} unit daripadanya`];
+  if (kod[0] === 't') return [`berjarak sama dari titik *${q[0]}* dan titik *${q[1]}*`, lkB(p[q[0]], p[q[1]]), q, `Pembahagi dua sama serenjang bagi garis *${q[0]}${q[1]}*`];
+  const s = q.slice(0, 2).find(x => q.slice(2).includes(x)), u = q.slice(0, 2).find(x => x !== s), v = q.slice(2).find(x => x !== s);
+  return [`berjarak sama dari garis *${q[0]}${q[1]}* dan garis *${q[2]}${q[3]}*`, s ? lkA(p[s], p[u], p[v]) : lkM(p[q[0]], p[q[1]], p[q[3]], p[q[2]]), [], s ? `Pembahagi dua sama ∠*${u}${s}${v}*` : `Garis lurus yang selari dengan *${q[0]}${q[1]}* dan *${q[2]}${q[3]}* di tengah-tengah`];
+}
+const lkBil = n => ['tiada', 'satu', 'dua', 'tiga', 'empat', 'lima'][n];
+const lkSgO = (n, S) => { const p = Object.assign(lkSg(n, ['A', 'B', 'C', 'D'])), h = n / 2, T = { M: [h, h], E: [h, n], F: [n, h], G: [h, 0], H: [0, h] }; S.flatMap(s => s[2]).forEach(k => { if (T[k]) p[k] = T[k]; }); return { p, grid: [0, 0, n, n], seg: ['AB', 'BC', 'CD', 'DA'], bebas: 'ABCD' }; };
+const LKSL = [[8, 'cA6', 'gABDC'], [7, 'cD5', 'dBC3'], [8, 'cD6', 'gABBC'], [8, 'tAC', 'dAB3'], [8, 'cM3', 'gABAD'], [8, 'cB7', 'tAB'], [8, 'cC5', 'gADBC'], [7, 'dAD2', 'tBD'], [8, 'cH5', 'gADDC'], [8, 'cE4', 'dAB2'], [6, 'cM2', 'tAB'], [7, 'cA5', 'cC6'], [8, 'cG5', 'tAD']];
+LK.silangG = (r, i) => {
+  const [n, a, b] = i == null ? r.p(LKSL) : LKSL[(i * 4 + 0) % 13], A = lkSy(n, a), B = lkSy(n, b), G = lkKotak(0, 0, n, n), X = lkSilang(A[1], B[1], G), o = lkSgO(n, [A, B]), [U, V] = r.p([['X', 'Y'], ['P', 'Q'], ['V', 'W']]);
+  return lkQ(lkJ(`Gambar rajah menunjukkan segi empat sama *ABCD* yang dilukis pada grid segi empat sama bersisi 1 unit. *${U}* dan *${V}* ialah dua titik yang bergerak di dalam segi empat sama itu. Pada gambar rajah,`, `lukis lokus bagi titik *${U}* yang sentiasa ${A[0]}`, `lukis lokus bagi titik *${V}* yang sentiasa ${B[0]}`, `tandakan semua titik persilangan lokus *${U}* dan lokus *${V}* dengan simbol ⊗`), lkAb(A[3], B[3], `${vcap(lkBil(X.length))} titik persilangan. Rujuk rajah.`), ['Kenal pasti jenis lokus bagi setiap syarat.', 'Gunakan grid untuk mengukur jarak dan lukis bahagian di dalam segi empat sama sahaja.', 'Titik ⊗ memenuhi kedua-dua syarat.'], o, Object.assign({}, o, { G, lok: [[A[1], `Lokus ${U}`], [B[1], `Lokus ${V}`, 'pa']], x: X }), { kind: 'lukis' });
+};
+const LKKO = [
+  [['berjarak 5 unit dari asalan', lkC([0, 0], 5)], ['berjarak 3 unit dari paksi-*x*', lkD([-6, 0], [6, 0], 3)], {}],
+  [['berjarak 5 unit dari asalan', lkC([0, 0], 5)], ['berjarak 4 unit dari paksi-*x*', lkD([-6, 0], [6, 0], 4)], {}],
+  [['berjarak 4 unit dari paksi-*y*', lkD([0, -6], [0, 6], 4)], ['berjarak sama dari paksi-*x* dan paksi-*y*', { ty: 'A', b: [['L', [0, 0], [1, 1]], ['L', [0, 0], [1, -1]]], g: p => Math.abs(p[0]) - Math.abs(p[1]) }], {}],
+  [['berjarak 5 unit dari titik *P*', lkC([1, 1], 5)], ['berjarak sama dari titik *Q* dan titik *R*', lkB([2, -5], [6, -5])], { P: [1, 1], Q: [2, -5], R: [6, -5] }],
+  [['berjarak 5 unit dari titik *K*', lkC([0, 1], 5)], ['berjarak 3 unit dari paksi-*y*', lkD([0, -6], [0, 6], 3)], { K: [0, 1] }],
+  [['berjarak sama dari titik *P* dan titik *Q*', lkB([-3, 2], [5, 2])], ['berjarak 3 unit dari paksi-*x*', lkD([-6, 0], [6, 0], 3)], { P: [-3, 2], Q: [5, 2] }],
+  [['berjarak sama dari titik *A* dan titik *B*', lkB([-4, 1], [-4, 5])], ['berjarak 5 unit dari asalan', lkC([0, 0], 5)], { A: [-4, 1], B: [-4, 5] }]
+];
+LK.koor = (r, i) => { const [a, b, p] = i == null ? r.p(LKKO) : LKKO[i % 7], G = lkKotak(-6, -6, 6, 6), X = lkSilang(a[1], b[1], G).map(q => q.map(v => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) + 0 : v))).filter(q => q.every(Number.isInteger)).sort((u, v) => u[0] - v[0] || u[1] - v[1]), [U, V] = r.p([['F', 'G'], ['X', 'Y'], ['V', 'W']]), o = { p, paksi: [-6, -6, 6, 6], grid: [-6, -6, 6, 6] }; return lkQ(`Gambar rajah menunjukkan satah Cartes. Titik *${U}* sentiasa ${a[0]} manakala titik *${V}* sentiasa ${b[0]}. Nyatakan koordinat bagi semua titik persilangan lokus *${U}* dan lokus *${V}*.`, lkDan(X.map(q => `(${q.map(lkN).join(', ')})`)), ['Lukis kedua-dua lokus pada satah Cartes yang sama.', `Tandakan titik persilangan dan baca koordinatnya.`, `Semak: setiap titik itu ${a[0]} dan ${b[0]}.`], o, Object.assign({}, o, { G, lok: [[a[1], `Lokus ${U}`], [b[1], `Lokus ${V}`, 'pa']], x: X })); };
+const LKTM = [[5, [2, 5], [6, 6], [3, 3], [5, 0]], [6, [4, 4], [5, 5], [2, 6], [6, 3]], [4, [3, 3], [2, 2], [4, 1], [0, 3]], [7, [6, 2], [4, 4], [6, 6], [3, 5]]];
+LK.titikMana = (r, i) => { const [d, ...q] = lkPilih(LKTM.map(x => () => x), r, i), H = r.p([['E', 'F', 'G', 'H'], ['P', 'Q', 'R', 'S'], ['K', 'L', 'M', 'N']]), N = r.p(['Faruq', 'Li Ying', 'Suresh', 'Aminah']), ok = q.findIndex(p => p[0] === p[1] && Math.hypot(...p) < d), p = {}; q.forEach((v, j) => { p[H[j]] = v; }); return lkQ(`Gambar rajah menunjukkan satah Cartes dengan empat titik *${H[0]}*, *${H[1]}*, *${H[2]}* dan *${H[3]}*. Kedudukan ${N} berjarak sama dari paksi-*x* dan paksi-*y*. Jaraknya dari asalan *O* kurang daripada ${d} unit.<br>Antara empat titik itu, yang manakah kedudukan ${N}? ${LKSB}`, `Titik *${H[ok]}*. Titik itu berjarak ${q[ok][0]} unit dari kedua-dua paksi dan jaraknya dari *O* kurang daripada ${d} unit.`, [`Titik yang berjarak sama dari kedua-dua paksi: ${lkDan(q.map((v, j) => [v, H[j]]).filter(v => v[0][0] === v[0][1]).map(v => `*${v[1]}*${`(${v[0].join(', ')})`}`))}`, ...q.map((v, j) => [v, H[j]]).filter(v => v[0][0] === v[0][1]).map(v => `*O${v[1]}* = ${rt(`${v[0][0]}² + ${v[0][1]}²`)} = ${(Math.round(Math.hypot(...v[0]) * 100) / 100).toFixed(2)} unit`)], { p, paksi: [0, 0, 7, 7], grid: [0, 0, 7, 7] }); };
+const lkPg = (n, R, z) => Array.from({ length: n }, (_, i) => { const w = (z - i * 360 / n) * Math.PI / 180; return [R * Math.cos(w), R * Math.sin(w)]; });
+const LKBT = [
+  r => { const t = r.p([.55, .65, .75]), p = { A: [-3, 2.6], B: [3, 2.6], C: [0, 2.6 - 3 * Math.sqrt(3)] }; p.S = lkTp(p.A, p.B, t); return ['segi tiga sama sisi *ABC*. *S* ialah satu titik pada garis *AB*', p, 'ABC', ['*AX* = *AS*', lkC(p.A, 6 * t)], ['*Y* berjarak sama dari garis *AC* dan garis *BC*', lkA(p.C, p.A, p.B)], [`Lengkok bulatan yang berpusat di *A* dan berjejari *AS*`, 'Pembahagi dua sama ∠*ACB*']]; },
+  r => { const H = r.p([['M', 'N', 'P', 'Q', 'R'], ['A', 'B', 'C', 'D', 'E']]), q = lkPg(5, 3.4, 90), p = {}; H.forEach((h, i) => { p[h] = q[i]; }); return [`pentagon sekata *${H.join('')}*`, p, H.join(''), [`*X${H[4]}* = *X${H[1]}*`, lkB(p[H[4]], p[H[1]])], [`*${H[4]}Y* = *${H[4]}${H[3]}*`, lkC(p[H[4]], lkJar(p[H[4]], p[H[3]]))], [`Pembahagi dua sama serenjang bagi garis *${H[4]}${H[1]}*`, `Lengkok bulatan yang berpusat di *${H[4]}* dan berjejari *${H[4]}${H[3]}*`]]; },
+  r => { const w = r.p([50, 60, 70]) * Math.PI / 180, L = 5, p = { P: [0, 0], Q: [L, 0], N: [L + L * Math.cos(w), L * Math.sin(w)], M: [L * Math.cos(w), L * Math.sin(w)] }; return ['rombus *MNQP*', p, 'MNQP', ['*X* berjarak sama dari garis *PM* dan garis *PQ*', lkA(p.P, p.M, p.Q)], ['*YP* = *PQ*', lkC(p.P, L)], ['Pembahagi dua sama ∠*MPQ*', 'Lengkok bulatan yang berpusat di *P* dan berjejari *PQ*']]; },
+  r => { const c = r.p([[4.6, 3], [4.2, 3.4], [5, 3.2]]), p = { Q: [0, 0], P: [6.5, 0], R: c }; return ['kawasan hutan yang berbentuk segi tiga *PQR*', p, 'PQR', ['*X* berjarak sama dari garis *QP* dan garis *QR*', lkA(p.Q, p.P, p.R)], ['*YP* = *PR*', lkC(p.P, lkJar(p.P, p.R))], ['Pembahagi dua sama ∠*PQR*', 'Lengkok bulatan yang berpusat di *P* dan berjejari *PR*']]; },
+  r => { const s = r.p([2, 2.5, 3]), p = { P: [-s, s], Q: [0, s], R: [s, s], S: [s, 0], T: [s, -s], U: [0, -s], V: [-s, -s], W: [-s, 0], M: [0, 0] }; return [`empat buah segi empat sama bersisi ${s} cm yang digabungkan`, p, 'PRTV', [`*X* berjarak ${s} cm dari titik *M*`, lkC([0, 0], s - 1e-6)], ['*Y* berjarak sama dari garis *PR* dan garis *PV*', lkA(p.P, p.R, p.V)], [`Bulatan yang berpusat di *M* dan berjejari ${s} cm`, 'Pepenjuru *PT*'], ['QU', 'WS']]; }
+];
+LK.bentuk = (r, i) => { const [n, p, h, a, b, j, ex] = lkPilih(LKBT, r, i), G = [...h].map(k => p[k]), X = lkSilang(a[1], b[1], lkLawan(G)), H = [...h], o = { p, seg: H.map((k, q) => k + H[(q + 1) % H.length]).concat((ex || []).map(e => [e, 'mu'])), bebas: Object.keys(p).filter(k => k !== 'S' || h !== 'ABC').join('') }, dg = s => (/^\*\w+\* =/.test(s) ? `dengan keadaan ${s}` : `yang sentiasa ${s.replace(/^\*[XY]\* /, '')}`); return lkQ(lkJ(`Gambar rajah menunjukkan ${n}. *X* dan *Y* ialah dua titik yang bergerak di dalam ${/hutan/.test(n) ? 'kawasan' : 'bentuk'} itu. Pada gambar rajah,`, `lukis lokus bagi titik *X* ${dg(a[0])}`, `lukis lokus bagi titik *Y* ${dg(b[0])}`, 'tandakan semua titik persilangan lokus *X* dan lokus *Y* dengan simbol ⊗'), lkAb(j[0], j[1], `${vcap(lkBil(X.length))} titik persilangan. Rujuk rajah.`), ['Kenal pasti jenis lokus bagi setiap syarat.', 'Lukis kedua-dua lokus di dalam bentuk yang diberi sahaja.', 'Titik ⊗ memenuhi kedua-dua syarat.'], o, Object.assign({}, o, { G, lok: [[a[1], 'Lokus X'], [b[1], 'Lokus Y', 'pa']], x: X }), { kind: 'lukis' }); };
+LK.bilangan = (r, i) => {
+  const k = lkK(r, i, 2);
+  if (k) { const [j, d] = r.p([[5, 3], [4, 4], [3, 5], [6, 2], [2, 2]]), n = d < j ? 2 : d === j ? 1 : 0; return lkQ(`Jarak tegak titik *P* dari garis lurus *AB* ialah ${d} cm. *X* ialah titik pada garis *AB* yang berjarak ${j} cm dari *P*. Berapakah bilangan kedudukan yang mungkin bagi titik *X*? ${LKSB}`, n ? `${vcap(lkBil(n))} kedudukan. Bulatan berpusat di *P* dengan jejari ${j} cm ${n === 2 ? 'memotong garis *AB* pada dua titik' : 'menyentuh garis *AB* pada satu titik'}.` : `Tiada. Bulatan berpusat di *P* dengan jejari ${j} cm tidak sampai ke garis *AB*.`, [`Lokus titik yang berjarak ${j} cm dari *P* ialah bulatan berjejari ${j} cm.`, `Bandingkan jejari dengan jarak tegak: ${j} cm ${j > d ? '>' : j === d ? '=' : '<'} ${d} cm`], { p: { P: [0, d], A: [-7, 0], B: [7, 0], z: [0, 0] }, bebas: 'AB', seg: ['AB', ['Pz', 'mu', 1]], len: [['Pz', `${d} cm`]], rt: ['PzB'] }, { p: { P: [0, d], A: [-7, 0], B: [7, 0] }, bebas: 'AB', seg: ['AB'], G: lkKotak(-7, d - j - .3, 7, d + j + .3), lok: [[lkC([0, d], j), '']], x: lkSilang(lkC([0, d], j), { b: [['L', [-7, 0], [7, 0]]] }, lkKotak(-7, -9, 7, 12)) }); }
+  const [d, a, b] = r.p([[6, 4, 3], [7, 4, 3], [8, 3, 4], [5, 4, 4], [9, 5, 4], [10, 5, 4]]), n = a + b > d ? 2 : a + b === d ? 1 : 0; return lkQ(`Dua titik tetap *P* dan *Q* berjarak ${d} cm. Titik *X* berjarak ${a} cm dari *P* dan ${b} cm dari *Q*. Berapakah bilangan kedudukan yang mungkin bagi titik *X* dalam satah itu? ${LKSB}`, n === 2 ? 'Dua kedudukan. Dua bulatan itu bersilang pada dua titik.' : n ? 'Satu kedudukan. Dua bulatan itu bersentuhan pada satu titik.' : 'Tiada. Dua bulatan itu tidak bertemu.', [`Lokus pertama: bulatan berpusat di *P* dengan jejari ${a} cm`, `Lokus kedua: bulatan berpusat di *Q* dengan jejari ${b} cm`, `Hasil tambah jejari = ${a} + ${b} = ${a + b} cm, ${n === 2 ? 'lebih daripada' : n ? 'sama dengan' : 'kurang daripada'} ${d} cm`], { p: { P: [0, 0], Q: [d, 0] }, seg: [['PQ', 'mu', 1]], len: [['PQ', `${d} cm`]] }, { p: { P: [0, 0], Q: [d, 0] }, G: lkKotak(-a - .4, -Math.max(a, b) - .4, d + b + .4, Math.max(a, b) + .4), lok: [[lkC([0, 0], a), ''], [lkC([d, 0], b), '', 'pa']], x: lkSilang(lkC([0, 0], a), lkC([d, 0], b), lkKotak(-20, -20, 30, 20)) });
+};
+LK.trek = r => { const [L, k] = r.p([[4, 1], [5, 1], [4, 2], [5, 2], [3, 1], [6, 1]]), a = L - k - 1, b = L + k + 1, N = r.p(LKNAMA), w = { 1: 'satu', 2: 'dua' }[k], J = [a, b].filter(v => v > 0 && v < 9), fig = z => { const p = {}, seg = [], txt = []; for (let i = 0; i <= 8; i++) { const [u, v] = [String.fromCharCode(97 + i), String.fromCharCode(106 + i)]; p[u] = [0, 8 - i]; p[v] = [11, 8 - i]; seg.push([u + v, 'mu']); if (i < 8) txt.push([.6, 7.5 - i, String(i + 1), i + 1 === L ? 'am' : 'mu']); } return { p, seg, txt, ...(z ? { G: lkKotak(1.5, 0, 11, 8), lok: J.map(q => [{ b: [['L', [0, 8.5 - q], [11, 8.5 - q]]], g: t => t[1] - 8.5 + q }, '']) } : {}), nama: 'Lapan lorong pada trek larian' }; }; return lkQ(`Gambar rajah menunjukkan sebahagian trek larian lurus yang mempunyai lapan lorong. Semasa latihan, ${N} sentiasa berlari selang ${w} lorong dari lorong ${L}. Nyatakan lorong yang mungkin digunakan oleh ${N} dan huraikan lokus lariannya.`, `Lorong ${J.join(' atau lorong ')}. Lokusnya ialah sepasang garis lurus yang selari dengan lorong ${L}.`, [`Selang ${w} lorong bermaksud terdapat ${w} lorong di antara lorong ${N} dengan lorong ${L}.`, `${L} − ${k + 1} = ${a} dan ${L} + ${k + 1} = ${b}`, `Lorong ${J.join(' dan lorong ')} berjarak sama dari lorong ${L}.`], fig(0), fig(1)); };
+const LKLR = [
+  [8, 'kurang daripada 5 unit dari titik *A*', q => lkJar(q, [0, 8]) < 5, lkC([0, 8], 5), 'lebih dekat dengan garis *AB* daripada garis *DC*', q => q[1] > 4, lkSy(8, 'gABDC')[1]],
+  [8, 'lebih daripada 6 unit dari titik *D*', q => lkJar(q, [0, 0]) > 6, lkC([0, 0], 6), 'lebih dekat dengan garis *BC* daripada garis *DC*', q => 8 - q[0] < q[1], lkSy(8, 'gBCDC')[1]],
+  [8, 'kurang daripada 3 unit dari titik *M*, pusat segi empat sama itu', q => lkJar(q, [4, 4]) < 3, lkC([4, 4], 3), 'lebih dekat dengan titik *A* daripada titik *C*', q => lkJar(q, [0, 8]) < lkJar(q, [8, 0]), lkSy(8, 'tAC')[1]],
+  [7, 'kurang daripada 6 unit dari titik *B*', q => lkJar(q, [7, 7]) < 6, lkC([7, 7], 6), 'lebih daripada 2 unit dari garis *BC*', q => 7 - q[0] > 2, lkSy(7, 'dBC2')[1]],
+  [8, 'lebih dekat dengan titik *B* daripada titik *A*', q => q[0] > 4, lkSy(8, 'tAB')[1], 'kurang daripada 3 unit dari garis *AB*', q => 8 - q[1] < 3, lkSy(8, 'dAB3')[1]]
+];
+LK.lorek = (r, i) => { const [n, a, fa, la, b, fb, lb] = i == null ? r.p(LKLR) : LKLR[i % 5], T = r.p(['X', 'Y', 'P', 'W']), S = [[0, 0, /M/.test(a) ? ['M'] : []]], o = lkSgO(n, S), G = lkKotak(0, 0, n, n); return lkQ(`Gambar rajah menunjukkan segi empat sama *ABCD* yang dilukis pada grid segi empat sama bersisi 1 unit. Titik *${T}* bergerak di dalam segi empat sama itu dan memenuhi dua syarat yang berikut.<br>I: ${vcap(a)}<br>II: ${vcap(b)}<br>Lorekkan rantau bagi lokus titik *${T}*.`, 'Rujuk rajah. Rantau yang berlorek memenuhi kedua-dua syarat.', ['Lukis sempadan bagi setiap syarat dengan garis putus-putus.', 'Kenal pasti bahagian yang memenuhi setiap syarat.', 'Lorekkan bahagian yang bertindih.'], o, Object.assign({}, o, { G, lor: [[q => fa(q) && fb(q), 'gr']], lok: [[la, 'I'], [lb, 'II', 'pa']], rom: [] }), { kind: 'lukis' }); };
+const LKBS2 = [
+  ['Lokus bagi titik yang berjarak sama dari dua titik tetap *P* dan *Q* ialah garis *PQ*.', 'Salah. Lokusnya ialah pembahagi dua sama serenjang bagi garis *PQ*.'],
+  ['Lokus bagi titik yang berjarak 4 cm dari garis lurus *AB* ialah satu garis lurus sahaja.', 'Salah. Lokusnya ialah sepasang garis lurus yang selari, satu di setiap belah *AB*.'],
+  ['Titik persilangan dua lokus memenuhi kedua-dua syarat lokus itu.', 'Betul. Titik itu terletak pada kedua-dua lokus.'],
+  ['Dua lokus sentiasa bersilang pada sekurang-kurangnya satu titik.', 'Salah. Contohnya, dua bulatan yang berjauhan tidak bersilang.'],
+  ['Pepenjuru *AC* bagi segi empat sama *ABCD* ialah lokus bagi titik yang berjarak sama dari garis *AB* dan garis *AD*.', 'Betul. Pepenjuru *AC* membahagi dua sama ∠*BAD*.'],
+  ['Lokus bagi titik yang jaraknya kurang daripada 3 cm dari titik *O* ialah satu bulatan berjejari 3 cm.', 'Salah. Lokusnya ialah rantau di dalam bulatan itu, bukan bulatan itu sendiri.']
+];
+LK.bs82 = (r, i) => { const [s, a] = i == null ? r.p(LKBS2) : LKBS2[(i * 2 + 1) % 6 + (i > 2 ? -1 : 0)]; return lkQ(LKBSQ + s, a, ['Bandingkan pernyataan itu dengan huraian lokus yang berkaitan.']); };
+LK.silap82 = (r, i) => {
+  const N = r.p(LKNAMA), k = lkK(r, i, 3), n = 8, G = lkKotak(0, 0, n, n);
+  if (k === 0) { const d = r.p([2, 3]), o = { p: { A: [0, 4], B: [8, 4] }, seg: ['AB'], bebas: 'AB', grid: [0, 0, 8, 8] }; return lkQ(`Titik *X* sentiasa berjarak ${d} unit dari garis lurus *AB*. ${N} melukis lokus *X* seperti dalam gambar rajah.<br>Kenal pasti kesilapan ${N}. Seterusnya, huraikan lokus yang betul.`, `${N} hanya melukis satu garis. Lokus *X* ialah sepasang garis lurus yang selari dengan *AB* dan berjarak ${d} unit dari *AB*.`, [`Titik yang berjarak ${d} unit berada di atas dan juga di bawah *AB*.`], Object.assign({}, o, { G, lok: [[{ b: [['L', [0, 4 + d], [8, 4 + d]]], g: q => q[1] - 4 - d }, 'Lokus X']] }), Object.assign({}, o, { G, lok: [[lkD([0, 4], [8, 4], d), 'Lokus X']] })); }
+  if (k === 1) { const [a, b, m] = r.p([[[1, 2], [7, 2], 4], [[2, 3], [6, 3], 4], [[1, 5], [5, 5], 3]]), o = { p: { P: a, Q: b }, grid: [0, 0, 8, 8] }; return lkQ(`Titik *Y* sentiasa berjarak sama dari titik *P* dan titik *Q*. ${N} melukis lokus *Y* seperti dalam gambar rajah.<br>Adakah lokus itu betul? ${LKSB}`, `Tidak betul. Garis itu tidak melalui titik tengah *PQ*. Lokus *Y* mesti membahagi dua sama *PQ* dan berserenjang dengannya.`, [`Titik tengah *PQ* berjarak ${m - a[0]} unit dari *P* dan ${b[0] - m} unit dari *Q*.`, 'Garis yang dilukis lebih dekat dengan salah satu titik.'], Object.assign({}, o, { G, lok: [[{ b: [['L', [m + 1, 0], [m + 1, 8]]], g: q => q[0] - m - 1 }, 'Lokus Y']] }), Object.assign({}, o, { G, lok: [[lkB(a, b), 'Lokus Y']] })); }
+  const j = r.p([3, 4]); return lkQ(`Titik *Z* bergerak di dalam segi empat sama *ABCD* dan jaraknya dari titik *D* tidak melebihi ${j} unit. ${N} berkata lokus *Z* ialah lengkok bulatan yang berpusat di *D* dan berjejari ${j} unit.<br>Adakah ${N} betul? ${LKSB}`, `Tidak betul. Jarak *Z* boleh kurang daripada ${j} unit, maka lokusnya ialah rantau yang dibatasi oleh lengkok itu, termasuk lengkok itu.`, [`"Tidak melebihi ${j} unit" bermaksud jaraknya ${j} unit atau kurang.`, 'Semua titik di dalam sukuan bulatan itu juga memenuhi syarat.'], lkSgO(8, []), Object.assign(lkSgO(8, []), { G, lor: [[q => Math.hypot(...q) <= j, 'gr']], lok: [[lkC([0, 0], j), '']] }));
+};
+LK.jarak = (r, i) => { const [a, b, c] = r.p([[3, 4, 5], [6, 8, 10], [5, 12, 13], [4, 3, 5], [8, 6, 10], [12, 5, 13]]), o = { p: { P: [-a, 0], Q: [a, 0] }, seg: ['PQ'], len: [['PQ', `${2 * a} cm`]] }; return lkQ(lkJ(`Titik *P* dan titik *Q* berjarak ${2 * a} cm. Titik *X* berjarak sama dari *P* dan *Q*. Diberi *XP* = ${c} cm.`, 'Hitung jarak *X* dari titik tengah *PQ*.', 'Terdapat dua kedudukan yang mungkin bagi *X*. Hitung jarak di antara dua kedudukan itu.'), lkAb(`${b} cm`, `${2 * b} cm`), ['*X* terletak pada pembahagi dua sama serenjang bagi *PQ*.', `Jarak *P* dari titik tengah *PQ* = ${2 * a} ÷ 2 = ${a} cm`, `Jarak *X* dari titik tengah = ${rt(`${c}² − ${a}²`)} = ${b} cm`, `Dua kedudukan *X* berada di setiap belah *PQ*: ${b} + ${b} = ${2 * b} cm`], o, lkGab(o, { G: lkKotak(-a - 1, -b - 1.5, a + 1, b + 1.5), lok: [[lkB([-a, 0], [a, 0]), '']], x: [[0, b], [0, -b]], p: { x: [0, b], m: [0, 0] }, seg: [['Px', 'mu', 1]], len: [['Px', `${c} cm`]] })); };
+
+/* =================== 8.2 · sukar =================== */
+const LKK2 = [
+  r => { const [P, Q, y, d, sk, J] = r.p([[[2, 6], [6, 8], 3, 2, 200, 'Sebuah klinik desa'], [[2, 8], [6, 8], 4, 2, 100, 'Sebuah balai raya'], [[3, 5], [7, 7], 3, 1, 500, 'Sebuah perpustakaan'], [[1, 7], [5, 5], 4, 1, 300, 'Sebuah surau']]), G = lkKotak(0, 0, 10, 9), a = lkB(P, Q), b = lkD([0, y], [10, y], d), X = lkSilang(a, b, G), at = X.reduce((m, q) => (q[1] > m[1] ? q : m)), o = { p: { P, Q, A: [0, y], B: [10, y] }, grid: [0, 0, 10, 9], seg: [['AB', 'am']], bebas: 'AB' }; return lkQ(lkJ(`${J} akan dibina di sebuah kampung. Bangunan itu mesti berjarak sama dari rumah *P* dan rumah *Q*, serta berjarak ${d * sk} m dari jalan raya *AB*. Gambar rajah menunjukkan peta kampung itu pada grid segi empat sama dengan skala 1 unit kepada ${sk} m.`, 'Pada gambar rajah, tandakan semua kedudukan yang mungkin bagi bangunan itu dengan simbol ⊗.', 'Kedudukan yang manakah lebih sesuai untuk penduduk rumah *P* dan rumah *Q*? ' + LKSB), lkAb(`${vcap(lkBil(X.length))} kedudukan. Rujuk rajah.`, 'Kedudukan di sebelah atas jalan raya, kerana jaraknya dari kedua-dua rumah lebih dekat dan penduduk tidak perlu melintas jalan.'), ['Berjarak sama dari *P* dan *Q*: lukis pembahagi dua sama serenjang bagi *PQ*.', `${d * sk} m ÷ ${sk} m = ${d} unit`, `Berjarak ${d} unit dari *AB*: lukis sepasang garis lurus yang selari dengan *AB*.`, 'Tandakan titik persilangan dua lokus itu.'], o, Object.assign({}, o, { G, lok: [[a, ''], [b, '', 'pa']], x: X }), { kind: 'lukis' }); },
+  r => { const [w, h, t] = r.p([[8, 10, 7], [9, 12, 7], [16, 20, 14], [15, 18, 10.5]]), L = 22 / 28 * t * t, H = r.p([['Seekor kambing', 'kambing'], ['Seekor lembu', 'lembu'], ['Seekor kuda', 'kuda']]), p = { P: [0, h], Q: [w, h], R: [w, 0], S: [0, 0] }, o = { p, seg: ['PQ', 'QR', 'RS', 'SP'], bebas: 'PRS', len: [['PQ', `${w} m`], ['SP', `${h} m`]] }; return lkQ(lkJ(`Gambar rajah menunjukkan padang rumput *PQRS* yang berpagar dan berbentuk segi empat tepat. ${H[0]} diikat pada tiang di titik *Q* dengan seutas tali yang panjangnya ${t} m.`, `Lorekkan rantau yang boleh dicapai oleh ${H[1]} itu.`, `Hitung luas rantau itu. ${LK7}`), lkAb('Rujuk rajah.', `${lkN(L)} m²`), [`Jarak ${H[1]} dari *Q* tidak melebihi ${t} m.`, `Di dalam pagar, rantau itu ialah sukuan bulatan yang berpusat di *Q* dan berjejari ${t} m.`, `Luas = ${fr(1, 4)} × ${fr(22, 7)} × ${t}² = ${lkN(L)} m²`], o, Object.assign({}, o, { G: lkKotak(0, 0, w, h), lor: [[q => lkJar(q, p.Q) <= t, 'gr']], luas: L, lok: [[lkC(p.Q, t), '']] })); },
+  r => { const [t, a, b] = r.p([[7, 10, 8], [14, 7, 20], [21, 14, 30], [14, 18, 16]]), L = .75 * 22 / 7 * t * t, e = t > a ? t - a : 0, M = e ? 22 / 28 * e * e : 0, p = { A: [0, b], B: [a, b], C: [a, 0], D: [0, 0] }, G = lkKotak(-t - 1, b - t - 1, Math.max(a, t) + 1, b + t + 1), di = q => q[0] > 0 && q[0] < a && q[1] > 0 && q[1] < b, fn = q => !di(q) && ((lkJar(q, p.A) <= t && !(q[0] > 0 && q[1] < b)) || (e && q[0] > a && q[1] < b && lkJar(q, p.B) <= e)), o = { p, seg: ['AB', 'BC', 'CD', 'DA'], isi: [['ABCD', 'tr']], bebas: 'BCD', len: [['AB', `${a} m`], ['DA', `${b} m`]] }; return lkQ(lkJ(`Gambar rajah menunjukkan sebuah stor *ABCD* yang berbentuk segi empat tepat di tengah-tengah sebidang padang. Seekor kambing diikat pada penjuru *A*, di bahagian luar stor, dengan seutas tali yang panjangnya ${t} m. Kambing itu tidak boleh memasuki stor.`, 'Lorekkan rantau yang boleh dicapai oleh kambing itu.', `Hitung luas rantau itu. ${LK7}`), lkAb('Rujuk rajah.', `${lkN(L + M)} m²`), [`Tiga perempat bulatan berpusat di *A* dengan jejari ${t} m:`, `Luas = ${fr(3, 4)} × ${fr(22, 7)} × ${t}² = ${lkN(L)} m²`, ...(e ? [`Panjang tali yang tinggal selepas melepasi *B* = ${t} − ${a} = ${e} m`, `Sukuan bulatan berpusat di *B* = ${fr(1, 4)} × ${fr(22, 7)} × ${e}² = ${lkN(M)} m²`, `Jumlah luas = ${lkN(L)} + ${lkN(M)} = ${lkN(L + M)} m²`] : [`${t} m kurang daripada panjang sisi stor, maka tiada bahagian tambahan.`])], o, { p, seg: o.seg, isi: o.isi, bebas: 'BCD', len: o.len, G, lor: [[fn, 'gr']], circ: [[0, b, t, 'pk', 0, 270], ...(e ? [[a, b, e, 'pk', -90, 0]] : [])], luas: L + M }); },
+  r => { const [P, d, j] = r.p([[[7, 5], 4, 5], [[8, 5], 4, 5], [[3, 5], 6, 5], [[9, 5], 5, 5], [[7, 5], 3, 5]]), a = lkC(P, j), G = lkKotak(0, 0, 11, 10), b = { ty: 'D', b: [['L', [d, 0], [d, 10]]], g: q => q[0] - d }, X = lkSilang(a, b, G), h = Math.abs(X[0][1] - X[1][1]), N = r.p(LKNAMA), o = { p: { P, a: [0, 0], b: [0, 10] }, seg: [['ab', 'am']], grid: [0, 0, 11, 10], txt: [[1.6, 9.5, 'Jalan', 'am']] }; return lkQ(lkJ(`${N} melukis pelan untuk permainan mencari harta karun pada grid segi empat sama dengan skala 1 unit kepada 1 m. *P* ialah tiang bendera dan tepi kiri grid ialah sebatang jalan. Kotak harta karun berada ${j} m dari tiang bendera *P* dan ${d} m dari jalan itu.`, 'Pada gambar rajah, tandakan semua kedudukan yang mungkin bagi kotak itu dengan simbol ⊗.', 'Hitung jarak, dalam m, di antara dua kedudukan itu.'), lkAb('Rujuk rajah.', `${lkN(h)} m`), [`Lokus pertama: bulatan berpusat di *P* dengan jejari ${j} unit`, `Lokus kedua: garis lurus yang selari dengan jalan dan berjarak ${d} unit daripadanya`, `Jarak tegak *P* dari garis itu = ${Math.abs(P[0] - d)} unit`, `Separuh jarak = ${rt(`${j}² − ${Math.abs(P[0] - d)}²`)} = ${lkN(h / 2)} unit, maka jarak = 2 × ${lkN(h / 2)} = ${lkN(h)} m`], o, Object.assign({}, o, { G, lok: [[a, ''], [b, '', 'pa']], x: X }), { kind: 'lukis' }); },
+  r => { const a = r.p([2, 3, 5, 6]), b = 2 * a, Z = { I: [-1.25, .85], II: [-.55, .4], III: [0, .75], IV: [.55, .4], V: [1.25, .85], VI: [0, 1.5] }, P = [-2, 0], R = [0, 0], T = [2, 0], S = lkShuf(r, [[`kurang daripada ${b} cm dari *P* dan lebih daripada ${a} cm dari *R*`, 'I'], [`kurang daripada ${b} cm dari *P* dan kurang daripada ${a} cm dari *R*`, 'II'], [`kurang daripada ${b} cm dari *T* dan kurang daripada ${a} cm dari *R*`, 'IV'], [`kurang daripada ${b} cm dari *T* dan lebih daripada ${a} cm dari *R*`, 'V'], [`lebih daripada ${b} cm dari *P*, lebih daripada ${b} cm dari *T* dan lebih daripada ${a} cm dari *R*`, 'VI'], [`lebih daripada ${b} cm dari *P*, lebih daripada ${b} cm dari *T* dan kurang daripada ${a} cm dari *R*`, 'III']]).slice(0, 2), y = Math.sqrt(1 - 1 / 16), k = 75.52248781, tt = r.p([['N', `${a} cm dari *R* dan ${b} cm dari *P*`], ['M', `${a} cm dari *R* dan ${b} cm dari *T*`]]); return lkQ(lkJ(`Gambar rajah menunjukkan dua semi bulatan, *PKLT* dan *QNMS*, yang berpusat di *R* dengan diameter ${2 * b} cm dan ${b} cm masing-masing. *KNR* dan *RML* ialah lengkok bulatan yang berpusat di *P* dan di *T* masing-masing. Nyatakan`, `titik yang berjarak ${tt[1]}`, `kawasan bagi lokus titik *X* yang jaraknya ${S[0][0]}`, `kawasan bagi lokus titik *Y* yang jaraknya ${S[1][0]}`), lkAb(`*${tt[0]}*`, `Kawasan ${S[0][1]}`, `Kawasan ${S[1][1]}`), [`Jejari semi bulatan besar = ${b} cm dan jejari semi bulatan kecil = ${a} cm`, `Titik pada lengkok *KNR* berjarak ${b} cm dari *P*. Titik pada lengkok *RML* berjarak ${b} cm dari *T*.`, `Titik di dalam semi bulatan *QNMS* berjarak kurang daripada ${a} cm dari *R*.`], { p: { P, Q: [-1, 0], R, S: [1, 0], T, K: [-1, Math.sqrt(3)], L: [1, Math.sqrt(3)], N: [-.25, y], M: [.25, y] }, seg: ['PT'], circ: [[0, 0, 2, 'tr', 0, 180], [0, 0, 1, 'tr', 0, 180], [-2, 0, 2, 'tr', 0, 60], [2, 0, 2, 'tr', 120, 180]], rom: Object.keys(Z).map(z => [Z[z][0], Z[z][1], z]), bebas: 'PQRSTKL', zon: Z, sy: S.map(s => s) }); },
+  r => { const s = r.p([4, 5, 6, 8]), d = .5358983849, Z = { I: [.14, .83], II: [.86, .83], III: [.5, .5], IV: [.14, .17], V: [.86, .17] }, S = lkShuf(r, [[`*XQ* > ${s} cm`, 'I'], [`*XP* > ${s} cm`, 'II'], [`*XR* > ${s} cm`, 'IV'], [`*XS* > ${s} cm`, 'V']]), k = [.5, Math.sqrt(3) / 2], T = r.p([['L', 'P', 'Q'], ['M', 'P', 'S'], ['N', 'R', 'S'], ['K', 'Q', 'R']]); return lkQ(lkJ(`Dalam gambar rajah, *SLMQ*, *PKLR*, *QNKS* dan *RMNP* ialah lengkok bulatan berjejari ${s} cm yang berpusat di *P*, *Q*, *R* dan *S* masing-masing. Nyatakan`, `titik di atas lengkok, selain bucu, yang berjarak ${s} cm dari *${T[1]}* dan juga dari *${T[2]}*`, `kawasan bagi lokus titik *X* di dalam gambar rajah dengan keadaan ${S[0][0]}`, `kawasan bagi lokus titik *Y* di dalam gambar rajah yang jaraknya kurang daripada ${s} cm dari setiap titik *P*, *Q*, *R* dan *S*`), lkAb(`*${T[0]}*`, `Kawasan ${S[0][1]}`, 'Kawasan III'), [`Titik pada lengkok *SLMQ* berjarak ${s} cm dari *P*, titik pada lengkok *PKLR* berjarak ${s} cm dari *Q*, dan seterusnya.`, `Titik *${T[0]}* ialah persilangan lengkok yang berpusat di *${T[1]}* dan di *${T[2]}*.`, 'Kawasan III berada di dalam keempat-empat lengkok.'], { p: { P: [0, 0], Q: [1, 0], R: [1, 1], S: [0, 1], L: [.5, k[1]], N: [.5, 1 - k[1]], K: [1 - k[1], .5], M: [k[1], .5] }, circ: [[0, 0, 1, 'tr', 0, 90], [1, 0, 1, 'tr', 90, 180], [1, 1, 1, 'tr', 180, 270], [0, 1, 1, 'tr', 270, 360]], rom: Object.keys(Z).map(z => [Z[z][0], Z[z][1], z]), bebas: 'PQRS' }); },
+  r => { const [s, j] = r.p([[4, 1], [6, 2], [8, 3], [10, 3], [5, 1.5]]), h = s / 2, c = j * Math.SQRT1_2, k = r.i(0, 1); return lkQ(lkJ(`Gambar rajah menunjukkan segi empat sama *PQRS* bersisi ${s} cm dan sebuah bulatan berpusat *O* dengan jejari ${j} cm. *X* dan *Y* ialah dua titik yang bergerak di dalam segi empat sama itu. Lokus *X* dan lokus *Y* bersilang hanya di titik *${k ? 'A' : 'B'}* dan titik *${k ? 'C' : 'D'}*.<br>Huraikan lokus yang mungkin bagi titik *X* dan titik *Y*.`), `Lokus *X*: sentiasa berjarak ${j} cm dari titik *O*.<br>Lokus *Y*: sentiasa berjarak sama dari titik *${k ? 'Q' : 'P'}* dan titik *${k ? 'S' : 'R'}*.`, [`*${k ? 'A' : 'B'}* dan *${k ? 'C' : 'D'}* terletak pada bulatan, maka satu lokus ialah bulatan itu.`, `*${k ? 'A' : 'B'}* dan *${k ? 'C' : 'D'}* juga terletak pada pepenjuru *${k ? 'PR' : 'QS'}*, maka satu lagi lokus ialah pepenjuru itu.`, `Pepenjuru *${k ? 'PR' : 'QS'}* ialah pembahagi dua sama serenjang bagi *${k ? 'QS' : 'PR'}*.`], { p: { P: [-h, h], Q: [h, h], R: [h, -h], S: [-h, -h], O: [0, 0], A: [-c, c], B: [c, c], C: [c, -c], D: [-c, -c] }, seg: ['PQ', 'QR', 'RS', 'SP', ['PR', 'mu'], ['QS', 'mu']], circ: [[0, 0, j, 'tr']], bebas: 'PQRS', len: [['RS', `${s} cm`]] }); },
+  r => { const s = r.p([7, 14, 21, 28]), h = s / 2, A = s * s - 22 / 7 * h * h, p = { P: [0, s], Q: [s, s], R: [s, 0], S: [0, 0], M: [0, h], N: [s, h] }, o = { p, seg: ['PQ', 'QR', 'RS', 'SP'], circ: [[0, h, h, 'tr', -90, 90], [s, h, h, 'tr', 90, 270]], bebas: 'PQRS', len: [['RS', `${s} cm`]] }; return lkQ(lkJ(`Gambar rajah menunjukkan segi empat sama *PQRS* dengan sisi ${s} cm. *M* dan *N* ialah titik tengah *PS* dan *QR*. Dua semi bulatan yang berpusat di *M* dan di *N* dilukis di dalam segi empat sama itu. Titik *Y* bergerak di dalam segi empat sama itu dengan keadaan *YM* ≥ ${h} cm dan *YN* ≥ ${h} cm.`, 'Lorekkan rantau bagi lokus titik *Y*.', `Hitung luas rantau itu. ${LK7}`), lkAb('Rujuk rajah.', `${lkN(A)} cm²`), [`*YM* ≥ ${h} cm: *Y* berada di luar atau pada semi bulatan berpusat *M*.`, `*YN* ≥ ${h} cm: *Y* berada di luar atau pada semi bulatan berpusat *N*.`, `Luas dua semi bulatan = ${fr(22, 7)} × ${lkN(h)}² = ${lkN(22 / 7 * h * h)} cm²`, `Luas rantau = ${s}² − ${lkN(22 / 7 * h * h)} = ${lkN(A)} cm²`], o, Object.assign({}, o, { G: lkKotak(0, 0, s, s), lor: [[q => lkJar(q, p.M) >= h && lkJar(q, p.N) >= h, 'gr']], luas: A })); },
+  r => { const [d, a, b, H] = r.p([[10, 6, 7, [[4, 7], [5.5, 6.2], [7, 5]]], [12, 8, 7, [[7, 6], [9, 5], [6.5, 8]]], [9, 5, 6, [[6, 4], [4.5, 5.5], [3, 7]]]]), N = ['Kampung *P*', 'Kampung *Q*', 'Kampung *R*'], ya = H.map(q => q[0] <= a && q[1] <= b), o = { p: { A: [0, 0], B: [d, 0] }, seg: [['AB', 'mu', 1]], len: [['AB', `${d} km`]] }; return lkQ(lkJ(`Dua menara pemancar *A* dan *B* berjarak ${d} km. Isyarat menara *A* boleh diterima dalam jarak ${a} km dan isyarat menara *B* boleh diterima dalam jarak ${b} km.<br>Jarak tiga buah kampung dari dua menara itu ialah: Kampung *P*, ${H[0][0]} km dari *A* dan ${H[0][1]} km dari *B*; Kampung *Q*, ${H[1][0]} km dari *A* dan ${H[1][1]} km dari *B*; Kampung *R*, ${H[2][0]} km dari *A* dan ${H[2][1]} km dari *B*.`, 'Lorekkan kawasan yang menerima isyarat daripada kedua-dua menara.', 'Kampung yang manakah menerima isyarat daripada kedua-dua menara?'), lkAb('Rujuk rajah.', lkDan(N.filter((_, i) => ya[i]))), [`Kawasan isyarat menara *A*: jarak dari *A* tidak melebihi ${a} km`, `Kawasan isyarat menara *B*: jarak dari *B* tidak melebihi ${b} km`, ...H.map((q, i) => `${N[i]}: ${ya[i] ? `${q[0]} km ≤ ${a} km dan ${q[1]} km ≤ ${b} km, maka menerima kedua-dua isyarat.` : q[0] > a ? `${q[0]} km > ${a} km, maka tidak menerima isyarat menara *A*.` : `${q[1]} km > ${b} km, maka tidak menerima isyarat menara *B*.`}`)], o, Object.assign({}, o, { G: lkKotak(-a - .4, -Math.max(a, b) - .4, d + b + .4, Math.max(a, b) + .4), lok: [[lkC([0, 0], a), ''], [lkC([d, 0], b), '', 'pa']], lor: [[q => lkJar(q, [0, 0]) < a && lkJar(q, [d, 0]) < b, 'gr']] })); },
+  r => { const [m, k, L] = r.p([[4, 3, [[3, 5], [6, 2], [6, 5], [2, 6]]], [5, 4, [[3, 5], [4, 6], [7, 1], [5, 5]]], [5, 5, [[3, 5], [5, 3], [2, 4], [6, 6]]]]), H = r.p([['P', 'Q', 'R', 'S'], ['K', 'L', 'M', 'N'], ['E', 'F', 'G', 'H']]), z = lkShuf(r, L), ok = z.findIndex(q => q[0] + q[1] === 8 && Math.hypot(q[0], 8 - q[1]) > m && 8 - q[0] < k), o = lkSgO(8, []); z.forEach((q, i) => { o.p[H[i]] = q; }); return lkQ(lkJ(`Gambar rajah menunjukkan pelan kebun *ABCD* pada grid segi empat sama dengan skala 1 unit kepada 1 m. Puan Rohani ingin menanam sebatang pokok durian yang memenuhi tiga syarat yang berikut.<br>I: Berjarak sama dari pagar *AB* dan pagar *AD*<br>II: Lebih daripada ${m} m dari penjuru *A*<br>III: Kurang daripada ${k} m dari pagar *BC*<br>Antara titik *${H.join('*, *').replace(/, \*(\w)$/, ' dan *$1')}*, yang manakah kedudukan yang sesuai? Tunjukkan bagaimana anda memperoleh jawapan.`), `Titik *${H[ok]}*`, [`Syarat I: titik mesti terletak pada pembahagi dua sama ∠*BAD*, iaitu pepenjuru *AC*. Titik ${lkDan(z.map((q, i) => [q, H[i]]).filter(q => q[0][0] + q[0][1] === 8).map(q => `*${q[1]}*`))} memenuhi syarat ini.`, `Syarat II dan III: titik *${H[ok]}* berjarak ${(Math.round(Math.hypot(z[ok][0], 8 - z[ok][1]) * 100) / 100).toFixed(2)} m dari *A* dan ${8 - z[ok][0]} m dari *BC*.`, `Maka, titik *${H[ok]}* memenuhi ketiga-tiga syarat.`], o, Object.assign({}, o, { G: lkKotak(0, 0, 8, 8), lok: [[lkSy(8, 'gABAD')[1], 'I'], [lkC([0, 8], m), 'II', 'pa'], [lkSy(8, 'dBC' + k)[1], 'III', 'gr']] })); }
+];
+LK.k82 = (r, i) => lkPilih(LKK2, r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const lkGen = (...k) => k.map(n => () => LK[n](lkRG));
 const GEN = {
-  '8.1': {
-    m: [() => LK.harian(lkRG), () => LK.harian(lkRG), () => LK.bs(lkRG, LKBS1), () => LK.titik(lkRG, ['D', 'M', 'Bh', 'Cs'])],
-    s: [() => LK.titik(lkRG, ['C5', 'Bg', 'A']), () => LK.ferris(lkRG), () => LK.tambat(lkRG), () => LK.roda(lkRG)],
-    k: [() => LK.k81(lkRG)]
-  },
-  '8.2': {
-    m: [() => LK.jenis(lkRG), () => LK.rajah(lkRG), () => LK.lukis(lkRG), () => LK.bs(lkRG, LKBS2)],
-    s: [() => LK.silang(lkRG), () => LK.silang(lkRG), () => LK.bilSilang(lkRG), () => LK.bina(lkRG)],
-    k: [() => LK.k82(lkRG)]
-  }
+  '8.1': { m: lkGen('harian', 'lakar', 'putar1', 'isi81', 'syarat', 'kelas'), s: lkGen('putar2', 'ukuran', 'balik', 'bs81', 'silap81', 'panjang81'), k: lkGen('k81', 'k81', 'k81') },
+  '8.2': { m: lkGen('huraikan', 'kenal', 'huruf', 'lukisG', 'bina', 'padan', 'isi82'), s: lkGen('silangG', 'koor', 'titikMana', 'bentuk', 'bilangan', 'trek', 'lorek', 'bs82', 'silap82', 'jarak'), k: lkGen('k82', 'k82', 'k82') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 8.1
-WG.harian = i => LK.harian(lkRW, i * 3 + wri(0, 2));
-WG.bs1 = i => LK.bs(lkRW, LKBS1, i * 3 + wri(0, 2));
-WG.titikM = i => LK.titik(lkRW, [['D', 'M', 'Bh', 'Cs'][i % 4]]);
-WG.titikS = i => LK.titik(lkRW, [['C5', 'Bg', 'A'][i % 3]]);
-WG.ferris = () => LK.ferris(lkRW);
-WG.tambat = () => LK.tambat(lkRW);
-WG.roda = () => LK.roda(lkRW);
-WG.k81 = () => LK.k81(lkRW);
-// 8.2
-WG.jenis = i => LK.jenis(lkRW, i);
-WG.rajah = i => LK.rajah(lkRW, i + 2);
-WG.lukis = i => LK.lukis(lkRW, i * 2);
-WG.bs2 = i => LK.bs(lkRW, LKBS2, i * 3 + wri(0, 2));
-WG.silang = () => LK.silang(lkRW);
-WG.bilSilang = () => LK.bilSilang(lkRW);
-WG.bina = i => LK.bina(lkRW, i);
-WG.k82 = () => LK.k82(lkRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(LK).forEach(n => { WG[n] = i => LK[n](lkRW, i); });
 const WSPLAN = {
-  '8.1': [['m', 'harian', 9], ['m', 'bs1', 3], ['m', 'titikM', 6], ['s', 'titikS', 3], ['s', 'ferris', 2], ['s', 'tambat', 2], ['s', 'roda', 2], ['k', 'k81', 3]],
-  '8.2': [['m', 'jenis', 7], ['m', 'rajah', 5], ['m', 'lukis', 3], ['m', 'bs2', 3], ['s', 'silang', 5], ['s', 'bilSilang', 2], ['s', 'bina', 2], ['k', 'k82', 3]]
+  '8.1': [['m', 'harian', 8], ['m', 'lakar', 7], ['m', 'putar1', 3], ['m', 'isi81', 3], ['m', 'syarat', 3], ['m', 'kelas', 1], ['s', 'putar2', 4], ['s', 'ukuran', 3], ['s', 'balik', 2], ['s', 'bs81', 3], ['s', 'silap81', 3], ['s', 'panjang81', 3], ['k', 'k81', 6]],
+  '8.2': [['m', 'huraikan', 5], ['m', 'kenal', 5], ['m', 'huruf', 3], ['m', 'lukisG', 5], ['m', 'bina', 4], ['m', 'padan', 1], ['m', 'isi82', 4], ['s', 'silangG', 5], ['s', 'koor', 3], ['s', 'titikMana', 2], ['s', 'bentuk', 5], ['s', 'bilangan', 3], ['s', 'trek', 1], ['s', 'lorek', 3], ['s', 'bs82', 3], ['s', 'silap82', 3], ['s', 'jarak', 1], ['k', 'k82', 10]]
 };
 
 /* =================== GAMES: soalan pilih jawapan =================== */
-function lkOptsT(ans, cands, pad) {
-  const w = []; shuffle(cands).forEach(c => { if (c !== ans && !w.includes(c) && w.length < 3) w.push(c); });
-  (pad || []).forEach(c => { if (c !== ans && !w.includes(c) && w.length < 3) w.push(c); });
-  const opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-function lkOptsN(ans, cands, f) {
-  const A = f(ans), w = [];
-  shuffle(cands).forEach(c => { if (c > 0 && Number.isFinite(c)) { const s = f(c); if (s !== A && !w.includes(s) && w.length < 3) w.push(s); } });
-  for (let k = 1; w.length < 3 && k < 40; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (v > 0) { const s = f(v); if (s !== A && !w.includes(s)) w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-const lkMcq = (q, fig, o, reveal) => Object.assign({ type: 'mcq', q, fig: fig || '', opts: o.opts, c: o.c }, reveal ? { reveal } : {});
-const LK3D = [['Titik dalam ruang yang berjarak tetap dari satu titik', 'Permukaan sfera'], ['Titik dalam ruang yang berjarak tetap dari satu garis lurus', 'Permukaan silinder'],
-  ['Titik pada satah yang berjarak tetap dari satu titik', 'Bulatan'], ['Titik pada satah yang berjarak tetap dari satu garis lurus', 'Sepasang garis selari']];
-// rajah pasangan: hanya objek + lokus (tanpa titik persilangan)
-const lkPairLoc = pr => lkFig(lkMerge(pr.a.loc, { circ: (pr.b.loc.circ || []).map(c => Object.assign({}, c, { c: 'pu' })), inf: (pr.b.loc.inf || []).map(l => Object.assign({}, l, { c: 'pu' })) }, { nx: 10, ny: 10, axes: true, u: 30, label: 'Dua lokus pada satah Cartes' }, pr.a.given, pr.b.given));
-function lkCoordOpts(pr) {
-  const [x, y] = r0(pr.X), key = p => p.join(','), inX = p => pr.X.some(q => key(q) === key(p));
-  const near = [[y, x], [x + 1, y], [x, y + 1], [x - 1, y], [x, y - 1], [x + 2, y], [x, y + 2], [x + 1, y + 1], [x - 1, y - 1]].filter(p => p[0] >= 0 && p[1] >= 0 && p[0] <= 10 && p[1] <= 10 && !inX(p));
-  return lkOptsT(P(x, y), near.map(p => P(...p)));
-  function r0(a) { return a[Math.floor(Math.random() * a.length)]; }
-}
+const lkMcq = (q, fig, a, s, reveal) => { const w = shuffle([...new Set(s)].filter(v => v !== a)).slice(0, 3), opts = shuffle([a, ...w]).map(lkI); return Object.assign({ type: 'mcq', q: lkI(q), fig: fig || '', opts, c: opts.indexOf(lkI(a)) }, reveal ? { reveal } : {}); };
+const LKBK = ['Garis lurus', 'Bulatan', 'Lengkok bulatan', 'Lengkung'];
+const lkBkt = s => LKBK.find(b => s.startsWith(b)) || s;
+const LKPP = ['Silinder', 'Kon', 'Sfera', 'Hemisfera', 'Frustum'];
+const lkHd = [['berjarak sama dari garis *AB* dan garis *AD*', '*AC*', 'gABAD'], ['berjarak sama dari garis *AB* dan garis *BC*', '*BD*', 'gABBC'], ['berjarak sama dari titik *A* dan titik *B*', '*EG*', 'tAB'], ['berjarak sama dari titik *A* dan titik *D*', '*HF*', 'tAD'], ['berjarak sama dari titik *B* dan titik *D*', '*AC*', 'tBD'], ['berjarak sama dari titik *A* dan titik *C*', '*BD*', 'tAC'], ['berjarak sama dari garis *AB* dan garis *DC*', '*HF*', 'gABDC'], ['berjarak sama dari garis *AD* dan garis *BC*', '*EG*', 'gADBC'], ['berjarak 4 unit dari garis *AD*', '*EG*', 'dAD4'], ['berjarak 4 unit dari garis *DC*', '*HF*', 'dDC4']];
 const CQGEN = {
-  harian: [
-    () => { const [sit, tt, cat] = pick(LKHARI); return lkMcq(`Apakah lokus ${tt} apabila ${sit}?`, '', lkOptsT(LKCAT[cat], Object.values(LKCAT))); },
-    () => {
-      const [sit, tt, cat] = pick(LKHARI); return lkMcq(`Apabila ${sit}, apakah lokus ${tt}?`, '', lkOptsT(LKCAT[cat], Object.values(LKCAT)));
-    },
-    () => {
-      const k = ri(0, 2);
-      if (k === 0) { const D = pick([20, 28, 30, 40, 50, 60]), h0 = ri(1, 5); return lkMcq(`Roda Ferris berdiameter ${D} m. Kabin terendah berada ${h0} m dari tanah. Berapakah ketinggian maksimum kabin?`, '', lkOptsN(h0 + D, [h0 + D / 2, D, h0 + 2 * D, D / 2], v => `${v} m`)); }
-      if (k === 1) { const D = pick([30, 40, 50, 56, 60, 70]); return lkMcq(`Roda berdiameter ${D} cm bergolek di atas jalan rata. Lokus pusatnya ialah garis selari dengan jalan pada ketinggian…`, '', lkOptsN(D / 2, [D, 2 * D, D / 4], v => `${v} cm`)); }
-      const L = ri(3, 12); return lkMcq(`Kambing ditambat pada tiang dengan tali ${L} m (tali tegang). Berapakah diameter lokus kambing itu?`, '', lkOptsN(2 * L, [L, L / 2, 4 * L, L + 2], v => `${v} m`));
-    }
-  ],
-  jenis: [
-    () => { const ty = pick(LKJK), d = lkJenisData(lkRG, ty); return lkMcq(`Lokus titik yang ${d.s} ialah…`, '', lkOptsT(LKJN[ty], Object.values(LKJN))); },
-    () => { const ty = pick(LKJK), sh = lkShape(lkRG, ty); return lkMcq('Garisan putus-putus ialah lokus titik X. Apakah jenis lokus itu?', lkShapeFig(sh, true, 'Lokus titik X'), lkOptsT(LKJN[ty], Object.values(LKJN))); },
-    () => {
-      const k = ri(0, 2);
-      if (k === 0) { const g = 2 * ri(2, 7); return lkMcq(`Dua garis selari berjarak ${g} cm. Lokus titik yang sama jarak dari kedua-dua garis itu berjarak berapa dari setiap garis?`, '', lkOptsN(g / 2, [g, 2 * g, g / 2 + 1], v => `${v} cm`)); }
-      if (k === 1) { const sh = lkShape(lkRG, 'C'), m = sh.s.match(/(\d+) unit/); const rad = +m[1]; return lkMcq('Lokus titik X dalam rajah ialah bulatan. Berapakah jarak tetap X dari pusatnya? (Grid 1 unit)', lkShapeFig(sh, true, 'Bulatan lokus'), lkOptsN(rad, [2 * rad, rad + 1, rad - 1], v => `${v} unit`)); }
-      const d = ri(2, 6); return lkMcq(`Berapakah bilangan garis lurus dalam lokus titik yang berjarak ${d} cm dari sebatang garis lurus AB?`, '', lkOptsT('2', ['1', '3', '4']));
-    }
-  ],
-  silang: [
-    () => { const pr = lkPair(lkRG, { any: true }); const n = pr.X.length; return lkMcq('Berapakah bilangan titik persilangan dua lokus di dalam grid?', lkPairLoc(pr), lkOptsT(String(n), ['1', '2', '3', '4', '0'])); },
-    () => { const pr = lkPair(lkRG); return lkMcq(`X ${pr.a.s} dan X ${pr.b.s}. Yang manakah satu kedudukan X?`, lkPairFig(pr), lkCoordOpts(pr)); },
-    () => { const pr = lkPair(lkRG, { types: shuffle(['C', pick(['B', 'D', 'M', 'A'])]) }); return lkMcq(`X ${pr.a.s} dan X ${pr.b.s}. Yang manakah satu kedudukan X?`, lkPairFig(pr), lkCoordOpts(pr)); }
-  ]
+  harian: L => {
+    if (L === 0) { const h = pick(LKHARI); return lkMcq(`Apakah bentuk lokus bagi ${h[0]}?`, '', lkBkt(h[1]), LKBK); }
+    if (L === 1) { const k = pick(['empat', 'semi', 'tiga', 'tigaB', 'suku', 'trapezium']), a = lkPtR(lkRG, k); return lkMcq('Papan ini diputarkan 360° mengelilingi tiang *ST*. Apakah bentuk yang terhasil?', lkPutar(k, ...a), vcap(LKPT[k].pepejal), LKPP); }
+    if (Math.random() < .5) { const k = pick(['empat', 'semi', 'tiga', 'suku', 'trapezium']), a = lkPtR(lkRG, k), n = q => vcap(LKPT[q].papan); return lkMcq('Bentuk manakah yang diputarkan 360° untuk menghasilkan pepejal ini?', lkPutar(k, a[0], a[1], a[2], { pepejal: 1 }), n(k), ['empat', 'semi', 'tiga', 'suku', 'trapezium'].map(n)); }
+    return pick([() => lkMcq('Sebuah roda bergolek di jalan yang lurus dan rata. Apakah lokus bagi pusat roda itu?', '', 'Garis lurus yang selari dengan jalan', ['Bulatan', 'Lengkok bulatan', 'Garis lurus mencancang']), () => { const t = pick([[2, '60°'], [3, '90°'], [4, '120°'], [5, '150°']]); return lkMcq(`Apakah lokus bagi hujung jarum jam dalam masa ${t[0]} jam?`, '', `Lengkok bulatan bersudut ${t[1]}`, ['Bulatan penuh', 'Garis lurus', `Lengkok bulatan bersudut ${t[0] * 6}°`]); }, () => { const j = ri(3, 9); return lkMcq(`Titik dalam ruang sentiasa berjarak ${j} cm dari satu titik tetap. Apakah lokusnya?`, '', `Permukaan sfera berjejari ${j} cm`, [`Bulatan berjejari ${j} cm`, `Permukaan sfera berdiameter ${j} cm`, `Permukaan silinder berjejari ${j} cm`]); }])();
+  },
+  jenis: L => {
+    if (L === 0) { const x = pick(LKPD); return lkMcq(`Apakah lokus bagi titik yang ${x[0].charAt(0).toLowerCase() + x[0].slice(1)}?`, '', x[1], LKPD.map(v => v[1])); }
+    if (L === 1) { const k = ri(0, 4), a = lkAsas(lkRG, k), S = ['Berjarak tetap dari satu titik', 'Berjarak sama dari dua titik', 'Berjarak tetap dari satu garis lurus', 'Berjarak sama dari dua garis selari', 'Berjarak sama dari dua garis bersilang']; return lkMcq('Garis putus-putus ialah lokus titik *X*. Apakah syarat bagi titik *X*?', lkR(lkJwb(a, 'X')), S[k], S); }
+    const [s, a] = pick(lkHd), p = Object.assign(lkSg(8, ['A', 'B', 'C', 'D']), { E: [4, 8], F: [8, 4], G: [4, 0], H: [0, 4] }); return lkMcq(`Titik *X* di dalam segi empat sama *ABCD* sentiasa ${s}. Apakah lokus *X*?`, lkR({ p, grid: [0, 0, 8, 8], seg: ['AB', 'BC', 'CD', 'DA'], bebas: 'ABCD' }), a, ['*AC*', '*BD*', '*EG*', '*HF*']);
+  },
+  silang: L => {
+    if (L === 0) { const T = shuffle(['P', 'Q', 'R', 'S']), A = [ri(3, 5), ri(3, 5)], j = 3, U = shuffle([[1, 0], [-1, 0], [0, 1], [0, -1]]), q = [[A[0] + U[0][0] * j, A[1] + U[0][1] * j], [A[0] + U[1][0] * 2, A[1] + U[1][1] * 2], [A[0] + U[2][0], A[1] + U[2][1]], [A[0] + 2 * (U[3][0] || 1), A[1] + 2 * (U[3][1] || 1)]], p = { A }; T.forEach((t, i) => { p[t] = q[i]; }); return lkMcq(`Titik manakah terletak pada lokus titik yang berjarak ${j} unit dari titik *A*?`, lkR({ p, grid: [0, 0, 8, 8] }), `*${T[0]}*`, T.map(t => `*${t}*`)); }
+    if (L === 1) { const [n, a, b] = pick(LKSL), A = lkSy(n, a), B = lkSy(n, b), G = lkKotak(0, 0, n, n), X = lkSilang(A[1], B[1], G); return lkMcq(`*X* ${A[0]}. *Y* ${B[0]}. Berapakah titik persilangan lokus *X* dan lokus *Y* di dalam segi empat sama itu?`, lkR(Object.assign(lkSgO(n, [A, B]), { G, lok: [[A[1], 'X'], [B[1], 'Y', 'pa']] })), String(X.length), ['0', '1', '2', '3', '4']); }
+    const x = ri(2, 6), y = ri(2, 6), d = pick([1, 2]), a = lkB([x - 2, 7], [x + 2, 7]), k = y > 4 ? 0 : 1, Y = k ? y + d : y - d, f = q => `(${q.join(', ')})`; return lkMcq(`*X* berjarak sama dari titik *P* dan titik *Q*, serta ${d} unit dari garis *AB*. Yang manakah kedudukan *X*?`, lkR({ p: { P: [x - 2, 7], Q: [x + 2, 7], A: [0, y], B: [8, y] }, bebas: 'AB', seg: ['AB'], paksi: [0, 0, 8, 8], grid: [0, 0, 8, 8] }), f([x, Y]), [f([Y, x]), f([x, y]), f([x + d, y]), f([x - 2, Y]), f([x, 7])].filter(v => v !== f([x, Y]) && v !== f([x, k ? y - d : y + d])));
+  }
 };
 const CQT = { harian: 'Lokus harian', jenis: 'Lima lokus asas', silang: 'Persilangan lokus' };
-function lkCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.harian;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['harian', 'harian', 'jenis', 'jenis', 'silang'] : Object.keys(CQT);
-  return lkCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return lkCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const lkAras = L => Math.max(0, Math.min(2, L | 0));
+function gq(level) { return CQGEN[pick(level === 0 ? ['harian', 'harian', 'jenis', 'silang'] : Object.keys(CQT))](lkAras(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](lkAras(level)); }
