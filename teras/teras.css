@@ -189,7 +189,7 @@ g.rv.hid{visibility:hidden}
 .qwrap.nofig{grid-template-columns:minmax(0,1fr)}
 .qtext{margin:0;font-family:var(--head);font-size:clamp(24px,2.6vw,36px);line-height:1.3;font-weight:700}
 /* soalan panjang (situasi + bahagian (a), (b)) dan jadual dalam ruang rajah */
-.qtext .qj{display:block;font-family:Inter,system-ui,sans-serif;font-size:.74em;font-weight:500;line-height:1.5}.qj .bh{display:block;margin-top:.45em;padding-left:1.9em;text-indent:-1.9em}.qj .bh .fr,.qj .bh .rt,.qj .bh table{text-indent:0}
+.wsqt .qj,.wqt .qj{display:block}.qtext .qj{display:block;font-family:Inter,system-ui,sans-serif;font-size:.74em;font-weight:500;line-height:1.5}.qj .bh{display:block;margin-top:.45em;padding-left:1.9em;text-indent:-1.9em}.qj .bh .fr,.qj .bh .rt,.qj .bh table{text-indent:0}
 table.ld{display:inline-table;border-collapse:collapse;vertical-align:top;margin:2px 0}table.ld td{padding:3px 9px;text-align:center;border-bottom:1.5px solid var(--mu)}table.ld td:first-child{border-bottom:0;border-right:1.5px solid var(--mu);color:var(--tr);font-weight:700}table.ld tr:last-child td{border:0;font-weight:700}
 table.jd{width:100%;border-collapse:collapse;background:var(--diag);color:var(--tx);font-size:18px;border-radius:14px;overflow:hidden}table.jd th,table.jd td{border:1px solid var(--bd);padding:10px 14px;text-align:center}table.jd th{background:color-mix(in srgb,var(--tr) 16%,transparent);font-weight:700}
 .ansbox{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:20px;background:color-mix(in srgb,var(--gr) 10%,transparent);border:2px solid var(--gr)}
@@ -692,6 +692,7 @@ html.light{--lat-am:#FEF3C7;--lat-tr:#E0F2FE;--lat-gr:#DCFCE7;--lat-pk:#FCE7F3}
  .wsfig svg.shp{width:38mm;border:0}
  .wsfig table.jd,.wqf table.jd{font-size:10pt;background:none;color:inherit;border-radius:0}.wskq table.ld{display:table}.wskq table.ld td{padding:.4mm 1.6mm}.wsfig table.jd th,.wsfig table.jd td{border:.3mm solid #8A93A5;padding:1.2mm 2mm}
  .wslukis{break-inside:avoid;height:62mm;width:112mm;margin:3mm 0 2mm 7mm;border:.3mm solid #D5DCE8;border-radius:2mm}
+ .wskg{margin:1mm 0 2mm 7mm;font-style:italic}
  .wslukis.penuh{height:130mm;width:160mm}
  .wsdoc table.jd{font-size:10pt!important;background:none;color:inherit;border-radius:0}.wsdoc table.jd th,.wsdoc table.jd td{border:.3mm solid #8A93A5;padding:1.2mm 2mm!important}
  .wsqt table.jd{width:auto;margin:1.5mm 0}

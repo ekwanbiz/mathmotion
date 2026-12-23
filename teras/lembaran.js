@@ -16,6 +16,8 @@
   SLIDES.forEach(sl => { idx[sl.sub] = (idx[sl.sub] || 0) + 1; sl.n = idx[sl.sub]; sl.N = cnt[sl.sub]; });
   const merge = (obj, join) => { const out = {}; Object.keys(obj).forEach(k => { const n = to(k); out[n] = out[n] ? join(out[n], obj[k]) : obj[k]; }); Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, out); };
   merge(WSPLAN, (a, b) => a.concat(b));
+  Object.keys(SUBSIM).forEach(k => { const n = to(k); if (!SUBSIM[n]) SUBSIM[n] = SUBSIM[k]; });
+  SUBS.forEach(s => { if (!SHORT[s.no]) SHORT[s.no] = s.name; });
   merge(GEN, (a, b) => { const o = {}; ['m', 's', 'k'].forEach(l => { o[l] = (a[l] || []).concat(b[l] || []); }); return o; });
 })();
 
@@ -103,12 +105,12 @@ function wsDocHTML() {
   const body = qs.map((q, i) => {
     // soalan melukis: kotak kosong jika tiada grid/rajah untuk dilukis; ruang kira hanya jika ada bahagian yang perlu dijawab
     const luk = q.kind === 'lukis', kira = !luk || /\b(Tentukan|Hitung|Nyatakan|Namakan|Huraikan|Jelaskan|Terangkan|Berikan|Berapa|Adakah|Bolehkah|Cari |Cadangkan|Calculate|State|Find|Determine|Name|Describe|Explain)/i.test(q.q);
-    const penuh = luk && /Lukis dengan skala penuh/i.test(q.q) && !/Pada grid/i.test(q.q);
-    const kotak = penuh || luk && (!/<svg/.test(q.fig) || /Lukis (satu|dua|tiga) (subgraf|pokok)|Lakar(kan)? (bentuk|objek)/i.test(q.q));
+    const penuh = luk && (/Lukis dengan skala penuh/i.test(q.q) && !/Pada grid/i.test(q.q) || !/<svg/.test(q.fig) && /berjejari|jangka lukis|skala/i.test(q.q));
+    const kotak = penuh || luk && (!/<svg/.test(q.fig) || /Lukis (satu|dua|tiga) (subgraf|pokok)|corak seterusnya|Lakar(kan)? (bentuk|objek)/i.test(q.q));
     const sp = (kotak ? `<div class="wslukis${penuh ? ' penuh' : ''}"></div>` : '') + (kira ? `<div class="wspace sp-${luk ? 'm' : q.lvl}"></div>` : '');
     return `<section class="wsq"><div class="wsqh"><b>${i + 1}.</b><span class="wsqt">${q.q}</span><span class="wslv">[${LVLN[q.lvl][0]}]</span></div>
       ${q.fig ? `<div class="wsfig${q.kind === 'lukis' ? ' big' : ''}">${q.fig}</div>` : ''}
-      ${sp}${kira ? '<div class="wsans">Jawapan: <i></i></div>' : ''}</section>`;
+      ${luk && /skala \d+ cm kepada/.test(q.q) ? '<p class="wskg">Lukis graf pada kertas graf.</p>' : ''}${sp}${kira ? '<div class="wsans">Jawapan: <i></i></div>' : ''}</section>`;
   }).join('');
   let key = '';
   if (WS.key) key = `<div class="wskey"><header class="wshead"><h1>Skema Jawapan · Bab ${BAB.no}: ${BAB.tajuk}</h1><p>Untuk kegunaan guru</p></header>
