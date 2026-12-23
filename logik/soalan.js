@@ -1,869 +1,395 @@
 'use strict';
-/* =================== LOGIK · SOALAN BAB 3 PENAAKULAN LOGIK (Tingkatan 4) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "lg" / "LG" supaya tidak bertembung dengan teras.
+/* =================== PENAAKULAN LOGIK · SOALAN BAB 3 (Tingkatan 4) =================== */
+// Semua nama global berawalan "lg" / "LG". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Setiap pernyataan, penafian, implikasi dan hujah ditulis satu per satu bersama nilai kebenaran yang disemak.
+// "Sebilangan" digunakan hanya apabila sebahagian (bukan semua) memenuhi ciri itu, supaya tiada dua tafsiran.
 
 /* =================== pembantu =================== */
-// rawak: lgRG untuk Latihan Kelas / games, lgRW (berbenih) untuk Lembaran Kerja
-const lgRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
-const lgRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
-const lgShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const lgBP = v => (v ? 'Benar' : 'Palsu');
-const lgB1 = v => (v ? 'B' : 'P');
-// huruf kecil/besar pada perkataan pertama sahaja; nama khas, label (PQRS) dan pemboleh ubah (x) tidak diubah
-const LGNAMA = ['Amir', 'Siti', 'Mei', 'Ravi', 'Aisyah', 'Daniel', 'Aina', 'Kuala', 'Malaysia', 'Pak', 'Kelantan'];
-const lgW1 = s => (s.match(/^[^\s,.]+/) || [''])[0];
-const lgLow = s => { const w = lgW1(s); return /^[A-Z][a-z]+$/.test(w) && !LGNAMA.includes(w) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
-const lgCap = s => (/^[a-z][a-z]+$/.test(lgW1(s)) ? s.charAt(0).toUpperCase() + s.slice(1) : s);
-const lgSup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
-const lgPr = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-const lgPm = c => (c === 0 ? '' : c > 0 ? ` + ${c}` : ` − ${-c}`);   // " + c" / " − c"
+const lgRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const lgRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const lgShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r.i(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lgAmbil = (r, a, n) => lgShuf(r, a).slice(0, n);
+const lgV = v => (v < 0 ? '−' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const lgI = t => `<i>${t}</i>`;
+const lgB = v => (v ? 'Benar' : 'Palsu');
+const lgBk = v => (v ? 'benar' : 'palsu');
+const lgCap = s => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 const lgDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+const LGSUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const lgPet = s => `“${s}”`;
+const LGNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey', 'Suria', 'Daniel'];
+const lgBh = a => a.map(([k, t]) => `<span class="bh"><b>${k}</b> ${t}</span>`).join('');
+const lgJ = (cerita, ...bhg) => `<span class="qj">${cerita}${lgBh(bhg.map((b, i) => [`(${'abcd'[i]})`, b]))}</span>`;
+const lgA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const lgTbl = (kepala, baris) => `<table class="jd">${kepala ? `<thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead>` : ''}<tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const LGK = '___________';
+// hujah: premis 1, premis 2, kesimpulan
+const lgHj = (a, b, k) => lgBh([['Premis 1:', a || LGK], ['Premis 2:', b || LGK], ['Kesimpulan:', k || LGK]]);
+const lgHujah = (arahan, a, b, k) => `<span class="qj">${arahan}${lgHj(a, b, k)}</span>`;
+const lgT = s => lgCap(s) + '.';
+const lgJika = (p, q) => `Jika ${p}, maka ${q}.`;
 
-/* =================== pernyataan mudah (nilai kebenaran dikira) =================== */
-const LGGEO = [
-  ['Segi tiga mempunyai tiga sisi', 'Segi tiga tidak mempunyai tiga sisi', true, 'Setiap segi tiga mempunyai tepat tiga sisi.'],
-  ['Pentagon mempunyai enam sisi', 'Pentagon tidak mempunyai enam sisi', false, 'Pentagon mempunyai lima sisi.'],
-  ['Segi empat sama mempunyai empat paksi simetri', 'Segi empat sama tidak mempunyai empat paksi simetri', true, 'Dua pepenjuru dan dua garis tengah ialah paksi simetri segi empat sama.'],
-  ['Hasil tambah sudut pedalaman segi tiga ialah 180°', 'Hasil tambah sudut pedalaman segi tiga bukan 180°', true, 'Hasil tambah tiga sudut pedalaman segi tiga ialah 180°.'],
-  ['Kubus mempunyai lapan muka', 'Kubus tidak mempunyai lapan muka', false, 'Kubus mempunyai enam muka (dan lapan bucu).'],
-  ['Heksagon mempunyai enam bucu', 'Heksagon tidak mempunyai enam bucu', true, 'Heksagon mempunyai enam sisi dan enam bucu.'],
-  ['Sudut tegak ialah 90°', 'Sudut tegak bukan 90°', true, 'Sudut tegak ialah sudut 90°.'],
-  ['Kon mempunyai dua bucu', 'Kon tidak mempunyai dua bucu', false, 'Kon mempunyai satu bucu sahaja.'],
-  ['Oktagon mempunyai lapan sisi', 'Oktagon tidak mempunyai lapan sisi', true, 'Oktagon ialah poligon lapan sisi.'],
-  ['Silinder mempunyai tiga muka rata', 'Silinder tidak mempunyai tiga muka rata', false, 'Silinder mempunyai dua muka rata (dan satu permukaan melengkung).'],
-  ['Sudut refleks lebih kecil daripada 90°', 'Sudut refleks tidak lebih kecil daripada 90°', false, 'Sudut refleks lebih besar daripada 180° dan kurang daripada 360°.'],
-  ['Hasil tambah sudut pedalaman sisi empat ialah 360°', 'Hasil tambah sudut pedalaman sisi empat bukan 360°', true, '(4 − 2) × 180° = 360°.']
-];
-const LGKINDS = ['perdana', 'genap', 'faktor', 'gandaan', 'kuasa2', 'banding', 'kuasa', 'punca', 'geo'];
-function lgSt(r, kind, want) {
-  kind = kind || r.p(LGKINDS);
-  for (let t = 0; t < 60; t++) {
-    const o = lgSt1(r, kind);
-    if (want == null || o.v === want) return o;
-  }
-  return lgSt1(r, kind);
-}
-function lgSt1(r, kind) {
-  if (kind === 'perdana') {
-    const n = r.i(2, 49), v = lgPr(n); let d = 2; while (!v && n % d) d++;
-    return { s: `${n} ialah nombor perdana`, ns: `${n} bukan nombor perdana`, v, why: v ? `${n} hanya mempunyai dua faktor, iaitu 1 dan ${n}.` : `${n} = ${d} × ${n / d}, jadi ${n} mempunyai faktor selain 1 dan ${n}.` };
-  }
-  if (kind === 'genap') {
-    const n = r.i(11, 99), v = n % 2 === 0;
-    return { s: `${n} ialah nombor genap`, ns: `${n} bukan nombor genap`, v, why: v ? `${n} ÷ 2 = ${n / 2}` : `${n} ÷ 2 = ${Math.floor(n / 2)} baki 1` };
-  }
-  if (kind === 'faktor' || kind === 'gandaan') {
-    const a = r.i(3, 12), b = a * r.i(2, 9) + (r.f() < .5 ? 0 : r.i(1, a - 1)), v = b % a === 0;
-    const why = v ? `${b} ÷ ${a} = ${b / a}` : `${b} ÷ ${a} = ${Math.floor(b / a)} baki ${b % a}`;
-    if (kind === 'faktor') return { s: `${a} ialah faktor bagi ${b}`, ns: `${a} bukan faktor bagi ${b}`, v, why };
-    return { s: `${b} ialah gandaan ${a}`, ns: `${b} bukan gandaan ${a}`, v, why };
-  }
-  if (kind === 'kuasa2') {
-    const k = r.i(3, 12), n = r.f() < .5 ? k * k : k * k + r.i(1, 2 * k), v = Number.isInteger(Math.sqrt(n));
-    return { s: `${n} ialah nombor kuasa dua sempurna`, ns: `${n} bukan nombor kuasa dua sempurna`, v, why: v ? `${k}² = ${n}` : `${k}² = ${k * k} dan ${k + 1}² = ${(k + 1) * (k + 1)}, tiada integer yang kuasa duanya ${n}.` };
-  }
-  if (kind === 'banding') {
-    let a, b; do { a = r.i(-12, 12); b = r.i(-12, 12); } while (a === b || (a >= 0 && b >= 0));
-    const v = a > b;
-    return { s: `${fmt(a)} lebih besar daripada ${fmt(b)}`, ns: `${fmt(a)} tidak lebih besar daripada ${fmt(b)}`, v, why: `Pada garis nombor, ${fmt(a)} berada di sebelah ${v ? 'kanan' : 'kiri'} ${fmt(b)}.` };
-  }
-  if (kind === 'kuasa') {
-    const a = r.i(2, 6), e = a > 4 ? 2 : r.p([2, 3]), t = Math.pow(a, e), c = r.f() < .5 ? t : r.p([a * e, t + a, t - 1, t + 1]), v = c === t;
-    return { s: `${a}${lgSup(e)} = ${c}`, ns: `${a}${lgSup(e)} ≠ ${c}`, v, why: `${a}${lgSup(e)} = ${Array(e).fill(a).join(' × ')} = ${t}` };
-  }
-  if (kind === 'punca') {
-    const k = r.i(2, 13), n = k * k, c = r.f() < .5 ? k : r.p([2 * k, k + 1, n / 2 | 0]), v = c === k;
-    return { s: `${rt(n)} = ${c}`, ns: `${rt(n)} ≠ ${c}`, v, why: `${k} × ${k} = ${n}, maka ${rt(n)} = ${k}.` };
-  }
-  const [s, ns, v, why] = r.p(LGGEO);
-  return { s, ns, v, why };
-}
-function lgSt2(r, va, vb) {   // dua pernyataan berbeza jenis
-  const [ka, kb] = lgShuf(r, LGKINDS).slice(0, 2);
-  return [lgSt(r, ka, va), lgSt(r, kb, vb)];
-}
-
-/* bukan pernyataan */
-const LGNOT = [
-  ['Adakah 15 nombor ganjil?', 'soalan'], ['Selesaikan 2x + 3 = 9.', 'arahan'], ['Lukis sebuah segi tiga sama sisi.', 'arahan'],
-  ['Wah, cantiknya corak itu!', 'seruan'], ['x + 5 = 12', 'nilai kebenarannya bergantung pada nilai x'], ['2y lebih besar daripada 10', 'nilai kebenarannya bergantung pada nilai y'],
-  ['Berapakah nilai 3²?', 'soalan'], ['Kira luas segi empat tepat itu.', 'arahan'], ['k ialah nombor perdana', 'nilai kebenarannya bergantung pada nilai k'],
-  ['Tolong tutup tingkap itu.', 'arahan'], ['Alangkah sukarnya soalan ini!', 'seruan'], ['Adakah segi empat sama mempunyai empat sisi?', 'soalan'],
-  ['3m − 1 = 8', 'nilai kebenarannya bergantung pada nilai m'], ['Senaraikan semua faktor bagi 12.', 'arahan'], ['p² ialah nombor genap', 'nilai kebenarannya bergantung pada nilai p']
-];
-/* pengkuantiti: [pernyataan, nilai, sebab, pembetulan (atau '')] */
-const LGQ = [
-  ['Semua segi empat sama ialah segi empat tepat', true, 'Setiap segi empat sama mempunyai empat sudut tegak.', ''],
-  ['Semua segi empat tepat ialah segi empat sama', false, 'Segi empat tepat 2 cm × 5 cm bukan segi empat sama.', 'Sebilangan segi empat tepat ialah segi empat sama'],
-  ['Sebilangan segi empat tepat ialah segi empat sama', true, 'Segi empat tepat 3 cm × 3 cm ialah segi empat sama, tetapi 2 cm × 5 cm bukan.', ''],
-  ['Semua gandaan 10 ialah gandaan 5', true, '10 = 2 × 5, maka setiap gandaan 10 juga gandaan 5.', ''],
-  ['Semua gandaan 5 ialah gandaan 10', false, '15 ialah gandaan 5 tetapi bukan gandaan 10.', 'Sebilangan gandaan 5 ialah gandaan 10'],
-  ['Semua nombor perdana ialah nombor ganjil', false, '2 ialah nombor perdana tetapi genap.', ''],
-  ['Sebilangan nombor ganjil ialah nombor perdana', true, '3 ialah nombor ganjil dan perdana, tetapi 9 ialah nombor ganjil yang bukan perdana.', ''],
-  ['Semua nombor ganjil ialah nombor perdana', false, '9 ialah nombor ganjil tetapi 9 = 3 × 3 bukan nombor perdana.', 'Sebilangan nombor ganjil ialah nombor perdana'],
-  ['Semua segi tiga mempunyai satu sudut tegak', false, 'Segi tiga sama sisi mempunyai tiga sudut 60°.', 'Sebilangan segi tiga mempunyai satu sudut tegak'],
-  ['Semua nombor genap ialah gandaan 4', false, '6 ialah nombor genap tetapi bukan gandaan 4.', 'Sebilangan nombor genap ialah gandaan 4'],
-  ['Sebilangan nombor genap ialah gandaan 4', true, '8 ialah gandaan 4 tetapi 6 bukan.', ''],
-  ['Semua faktor bagi 6 ialah faktor bagi 12', true, 'Faktor bagi 6 (1, 2, 3, 6) semuanya membahagi tepat 12.', ''],
-  ['Semua faktor bagi 12 ialah faktor bagi 6', false, '4 ialah faktor bagi 12 tetapi bukan faktor bagi 6.', 'Sebilangan faktor bagi 12 ialah faktor bagi 6'],
-  ['Semua heksagon mempunyai enam sisi', true, 'Heksagon ialah poligon enam sisi.', ''],
-  ['Sebilangan pentagon mempunyai enam sisi', false, 'Setiap pentagon mempunyai lima sisi; tiada pentagon dengan enam sisi.', ''],
-  ['Semua kuasa dua sempurna ialah nombor genap', false, '9 = 3² ialah kuasa dua sempurna tetapi ganjil.', 'Sebilangan kuasa dua sempurna ialah nombor genap']
-];
-
-/* =================== implikasi (nilai: [implikasi, akas, songsangan, kontrapositif]) =================== */
-const LGIMN = ['implikasi', 'akas', 'songsangan', 'kontrapositif'];
-const LGIMK = [['p', 'q'], ['q', 'p'], ['np', 'nq'], ['nq', 'np']];
-function lgImp(r, t) {
-  t = t == null ? r.i(0, 8) : t;
-  if (t === 0) { const k = r.i(2, 9); return { p: `x = ${k}`, np: `x ≠ ${k}`, q: `x² = ${k * k}`, nq: `x² ≠ ${k * k}`, v: [1, 0, 0, 1], ce: ['', `x = −${k}: x² = ${k * k} tetapi x ≠ ${k}`, `x = −${k}: x ≠ ${k} tetapi x² = ${k * k}`, ''] }; }
-  if (t === 1) { const a = r.p([2, 3, 4, 5]), m = r.p([2, 3]), A = a * m; return { p: `n ialah gandaan ${A}`, np: `n bukan gandaan ${A}`, q: `n ialah gandaan ${a}`, nq: `n bukan gandaan ${a}`, v: [1, 0, 0, 1], ce: ['', `n = ${a}: gandaan ${a} tetapi bukan gandaan ${A}`, `n = ${a}: bukan gandaan ${A} tetapi gandaan ${a}`, ''] }; }
-  if (t === 2) { const b = r.i(0, 6), a = b + r.i(2, 5); return { p: `x > ${a}`, np: `x ≤ ${a}`, q: `x > ${b}`, nq: `x ≤ ${b}`, v: [1, 0, 0, 1], ce: ['', `x = ${b + 1}: ${b + 1} > ${b} tetapi ${b + 1} ≤ ${a}`, `x = ${b + 1}: ${b + 1} ≤ ${a} tetapi ${b + 1} > ${b}`, ''] }; }
-  if (t === 3) { const M = r.p([4, 6, 8, 9, 10]), k = r.p([2, 3]); return { p: `y ialah faktor bagi ${M}`, np: `y bukan faktor bagi ${M}`, q: `y ialah faktor bagi ${k * M}`, nq: `y bukan faktor bagi ${k * M}`, v: [1, 0, 0, 1], ce: ['', `y = ${k * M}: faktor bagi ${k * M} tetapi bukan faktor bagi ${M}`, `y = ${k * M}: bukan faktor bagi ${M} tetapi faktor bagi ${k * M}`, ''] }; }
-  if (t === 4) { const a = r.i(2, 6), b = r.i(2, 9); return { p: `${a}x = ${a * b}`, np: `${a}x ≠ ${a * b}`, q: `x = ${b}`, nq: `x ≠ ${b}`, v: [1, 1, 1, 1], ce: ['', '', '', ''] }; }
-  if (t === 5) { const a = r.i(2, 9), c = r.i(1, 12); return { p: `x + ${a} = ${a + c}`, np: `x + ${a} ≠ ${a + c}`, q: `x = ${c}`, nq: `x ≠ ${c}`, v: [1, 1, 1, 1], ce: ['', '', '', ''] }; }
-  if (t === 6) { const k = r.i(2, 9); return { p: `x² = ${k * k}`, np: `x² ≠ ${k * k}`, q: `x = ${k}`, nq: `x ≠ ${k}`, v: [0, 1, 1, 0], ce: [`x = −${k}: x² = ${k * k} tetapi x ≠ ${k}`, '', '', `x = −${k}: x ≠ ${k} tetapi x² = ${k * k}`] }; }
-  if (t === 7) return r.p([
-    { p: 'ABCD ialah segi empat sama', np: 'ABCD bukan segi empat sama', q: 'ABCD mempunyai empat sisi yang sama panjang', nq: 'ABCD tidak mempunyai empat sisi yang sama panjang', v: [1, 0, 0, 1], ce: ['', 'rombus bersudut 60° dan 120° mempunyai empat sisi sama panjang tetapi bukan segi empat sama', 'rombus bersudut 60° dan 120° bukan segi empat sama tetapi empat sisinya sama panjang', ''] },
-    { p: 'PQR ialah segi tiga sama sisi', np: 'PQR bukan segi tiga sama sisi', q: 'setiap sudut pedalaman PQR ialah 60°', nq: 'bukan setiap sudut pedalaman PQR ialah 60°', v: [1, 1, 1, 1], ce: ['', '', '', ''] },
-    { p: 'sebuah poligon ialah heksagon', np: 'sebuah poligon bukan heksagon', q: 'poligon itu mempunyai enam sisi', nq: 'poligon itu tidak mempunyai enam sisi', v: [1, 1, 1, 1], ce: ['', '', '', ''] }]);
-  return { p: 'n ialah nombor perdana', np: 'n bukan nombor perdana', q: 'n ialah nombor ganjil', nq: 'n bukan nombor ganjil', v: [0, 0, 0, 0], ce: ['n = 2: nombor perdana tetapi bukan ganjil', 'n = 9: ganjil tetapi bukan perdana', 'n = 9: bukan perdana tetapi ganjil', 'n = 2: bukan ganjil tetapi perdana'] };
-}
-const lgImpTxt = (I, j) => `Jika ${I[LGIMK[j][0]]}, maka ${I[LGIMK[j][1]]}`;
-
-/* contoh penyangkal: [pernyataan, jawapan, kerja] */
-function lgCe(r, t) {
-  t = t == null ? r.i(0, 6) : t;
-  if (t === 0) return ['Semua nombor perdana ialah nombor ganjil.', '2', ['2 ialah nombor perdana (faktornya 1 dan 2 sahaja).', '2 ialah nombor genap, bukan ganjil.', 'Maka pernyataan itu palsu.']];
-  if (t === 1) { const a = r.p([2, 3, 4, 5, 6]), m = r.p([2, 3]); return [`Semua gandaan ${a} ialah gandaan ${a * m}.`, `${a * (m + 1)} (gandaan ${a} tetapi bukan gandaan ${a * m})`, [`${a * (m + 1)} = ${a} × ${m + 1}, maka ${a * (m + 1)} gandaan ${a}.`, `${a * (m + 1)} ÷ ${a * m} bukan nombor bulat, maka ${a * (m + 1)} bukan gandaan ${a * m}.`, `Jawapan lain yang diterima: ${a}, ${a * (2 * m + 1)}, ...`]]; }
-  if (t === 2) { const k = r.i(2, 9); return [`Jika x² = ${k * k}, maka x = ${k}.`, `x = −${k}`, [`(−${k})² = ${k * k}, maka antejadian benar.`, `Tetapi −${k} ≠ ${k}, maka akibat palsu.`]]; }
-  if (t === 3) { const b = r.i(1, 6), a = b + r.i(2, 4); return [`Jika x > ${b}, maka x > ${a}.`, `x = ${b + 1}`, [`${b + 1} > ${b}, maka antejadian benar.`, `${b + 1} ≤ ${a}, maka akibat palsu.`, `Jawapan lain yang diterima: sebarang x dengan ${b} < x ≤ ${a}.`]]; }
-  if (t === 4) { const M = r.p([4, 6, 9, 10]), k = r.p([2, 3]); return [`Semua faktor bagi ${k * M} ialah faktor bagi ${M}.`, `${k * M}`, [`${k * M} ialah faktor bagi ${k * M}.`, `${k * M} > ${M}, maka ${k * M} bukan faktor bagi ${M}.`]]; }
-  if (t === 5) return ['Jika n ialah nombor genap, maka n ialah gandaan 4.', 'n = 6', ['6 ialah nombor genap, maka antejadian benar.', '6 ÷ 4 = 1 baki 2, maka 6 bukan gandaan 4.', 'Jawapan lain yang diterima: 2, 10, 14, ...']];
-  return r.p([['Semua nombor ganjil ialah nombor perdana.', '9', ['9 ialah nombor ganjil.', '9 = 3 × 3, maka 9 bukan nombor perdana.', 'Jawapan lain yang diterima: 15, 21, 25, ...']],
-    ['Semua segi empat tepat ialah segi empat sama.', 'segi empat tepat 2 cm × 5 cm', ['Segi empat tepat 2 cm × 5 cm mempunyai empat sudut tegak.', 'Sisinya tidak sama panjang, maka bukan segi empat sama.']],
-    ['Jika x ialah nombor bulat, maka x² > x.', 'x = 1 (atau x = 0)', ['1² = 1, dan 1 tidak lebih besar daripada 1.', 'Maka akibat palsu walaupun antejadian benar.']]]);
-}
-
-/* =================== hujah deduktif =================== */
-const LGPOLI = [[5, 'pentagon'], [6, 'heksagon'], [7, 'heptagon'], [8, 'oktagon'], [9, 'nonagon'], [10, 'dekagon']];
-// Bentuk I: { p1, p2, k, A } (Semua A ...)
-function lgFormI(r) {
-  const t = r.i(0, 4);
-  if (t === 0) { const a = r.p([2, 3, 4, 5]), m = r.p([2, 3, 5]), C = a * m * r.i(2, 9); return { p1: `Semua gandaan ${a * m} ialah gandaan ${a}.`, p2: `${C} ialah gandaan ${a * m}.`, k: `${C} ialah gandaan ${a}.`, nb: `${C} bukan gandaan ${a}.`, na: `${C} bukan gandaan ${a * m}.` }; }
-  if (t === 1) { const [n, nm] = r.p(LGPOLI), o = 'ABCDEFGHIJ'.slice(0, n); return { p1: `Semua ${nm} mempunyai ${n} sisi.`, p2: `${o} ialah ${nm}.`, k: `${o} mempunyai ${n} sisi.`, nb: `${o} tidak mempunyai ${n} sisi.`, na: `${o} bukan ${nm}.` }; }
-  if (t === 2) { const o = r.p(['PQRS', 'KLMN', 'ABCD']); return r.p([
-    { p1: 'Semua segi empat sama mempunyai empat paksi simetri.', p2: `${o} ialah segi empat sama.`, k: `${o} mempunyai empat paksi simetri.`, nb: `${o} tidak mempunyai empat paksi simetri.`, na: `${o} bukan segi empat sama.` },
-    { p1: 'Semua segi empat tepat mempunyai dua pepenjuru yang sama panjang.', p2: `${o} ialah segi empat tepat.`, k: `Pepenjuru ${o} sama panjang.`, nb: `Pepenjuru ${o} tidak sama panjang.`, na: `${o} bukan segi empat tepat.` }]); }
-  if (t === 3) { const o = r.p(['KLM', 'PQR', 'XYZ']); return { p1: 'Semua segi tiga sama sisi mempunyai tiga paksi simetri.', p2: `${o} ialah segi tiga sama sisi.`, k: `${o} mempunyai tiga paksi simetri.`, nb: `${o} tidak mempunyai tiga paksi simetri.`, na: `${o} bukan segi tiga sama sisi.` }; }
-  const N = vnama(); return r.p([
-    { p1: 'Semua murid Tingkatan 4 Cerdik mengambil subjek Matematik.', p2: `${N} ialah murid Tingkatan 4 Cerdik.`, k: `${N} mengambil subjek Matematik.`, nb: `${N} tidak mengambil subjek Matematik.`, na: `${N} bukan murid Tingkatan 4 Cerdik.` },
-    { p1: 'Semua ahli kelab robotik menyertai pertandingan sains.', p2: `${N} ialah ahli kelab robotik.`, k: `${N} menyertai pertandingan sains.`, nb: `${N} tidak menyertai pertandingan sains.`, na: `${N} bukan ahli kelab robotik.` }]);
-}
-// Bentuk II / III: implikasi dengan objek khusus { p1, p, q, np, nq }
-function lgB23(r) {
-  const t = r.i(0, 5);
-  if (t === 0) { const a = r.i(2, 9), b = r.i(2, 5), c = r.i(1, 9); return { p1: `Jika x = ${a}, maka ${b}x + ${c} = ${a * b + c}.`, p: `x = ${a}`, q: `${b}x + ${c} = ${a * b + c}`, np: `x ≠ ${a}`, nq: `${b}x + ${c} ≠ ${a * b + c}` }; }
-  if (t === 1) { const [n, nm] = r.p(LGPOLI), o = 'PQRSTUVWXY'.slice(0, n), S = (n - 2) * 180; return { p1: `Jika sebuah poligon ialah ${nm}, maka hasil tambah sudut pedalamannya ialah ${S}°.`, p: `${o} ialah ${nm}`, q: `hasil tambah sudut pedalaman ${o} ialah ${S}°`, np: `${o} bukan ${nm}`, nq: `hasil tambah sudut pedalaman ${o} bukan ${S}°` }; }
-  if (t === 2) { const a = r.p([2, 3, 5]), m = r.p([2, 3]), C = a * m * r.i(2, 9); return { p1: `Jika suatu nombor ialah gandaan ${a * m}, maka nombor itu ialah gandaan ${a}.`, p: `${C} ialah gandaan ${a * m}`, q: `${C} ialah gandaan ${a}`, np: `${C} bukan gandaan ${a * m}`, nq: `${C} bukan gandaan ${a}` }; }
-  if (t === 3) return r.p([
-    { p1: 'Jika hari ini hujan, maka padang sekolah basah.', p: 'hari ini hujan', q: 'padang sekolah basah', np: 'hari ini tidak hujan', nq: 'padang sekolah tidak basah' },
-    { p1: 'Jika Aisyah lulus ujian memandu, maka Aisyah mendapat lesen memandu.', p: 'Aisyah lulus ujian memandu', q: 'Aisyah mendapat lesen memandu', np: 'Aisyah tidak lulus ujian memandu', nq: 'Aisyah tidak mendapat lesen memandu' },
-    { p1: 'Jika air dipanaskan hingga 100°C, maka air itu mendidih.', p: 'air dalam cerek dipanaskan hingga 100°C', q: 'air dalam cerek mendidih', np: 'air dalam cerek tidak dipanaskan hingga 100°C', nq: 'air dalam cerek tidak mendidih' }]);
-  if (t === 4) { const o = r.p(['ABCD', 'PQRS', 'EFGH']); return { p1: 'Jika sebuah sisi empat ialah segi empat sama, maka sisi empat itu mempunyai empat paksi simetri.', p: `${o} ialah segi empat sama`, q: `${o} mempunyai empat paksi simetri`, np: `${o} bukan segi empat sama`, nq: `${o} tidak mempunyai empat paksi simetri` }; }
-  const k = r.i(2, 9); return { p1: `Jika m = ${k}, maka m² = ${k * k}.`, p: `m = ${k}`, q: `m² = ${k * k}`, np: `m ≠ ${k}`, nq: `m² ≠ ${k * k}` };
-}
-// hujah lengkap: f = 1/2/3 (sah) atau 'ak'/'na'/'b1' (tidak sah)
-function lgArg(r, f) {
-  if (f === 1 || f === 'b1') { const a = lgFormI(r); return f === 1 ? { P1: a.p1, P2: a.p2, K: a.k, f, sah: true } : { P1: a.p1, P2: lgCap(a.k), K: a.p2, f, sah: false }; }
-  const b = lgB23(r);
-  if (f === 2) return { P1: b.p1, P2: lgCap(b.p) + '.', K: lgCap(b.q) + '.', f, sah: true };
-  if (f === 3) return { P1: b.p1, P2: lgCap(b.nq) + '.', K: lgCap(b.np) + '.', f, sah: true };
-  if (f === 'ak') return { P1: b.p1, P2: lgCap(b.q) + '.', K: lgCap(b.p) + '.', f, sah: false };
-  return { P1: b.p1, P2: lgCap(b.np) + '.', K: lgCap(b.nq) + '.', f, sah: false };
-}
-const LGBN = { 1: 'Bentuk I', 2: 'Bentuk II', 3: 'Bentuk III' };
-const LGBW = {
-  1: 'Premis 1 berbentuk "Semua A ialah B" dan premis 2 "C ialah A", maka kesimpulan "C ialah B" (Bentuk I).',
-  2: 'Premis 1 berbentuk "Jika p, maka q" dan premis 2 mengesahkan p, maka kesimpulan q (Bentuk II).',
-  3: 'Premis 1 berbentuk "Jika p, maka q" dan premis 2 menafikan q, maka kesimpulan ~p (Bentuk III).',
-  ak: 'Premis 2 mengesahkan akibat q, bukan antejadian p. Ini bukan Bentuk II, maka kesimpulan tidak pasti benar.',
-  na: 'Premis 2 menafikan antejadian p, bukan akibat q. Ini bukan Bentuk III, maka kesimpulan tidak pasti benar.',
-  b1: 'Premis 2 menyatakan C mempunyai sifat B, bukan "C ialah A". Ini bukan Bentuk I, maka kesimpulan tidak pasti benar.'
-};
-// hujah untuk sah & munasabah: { P1, P2, K, sah, mun, why[] }
-function lgMun(r) {
-  const t = r.i(0, 5);
-  if (t === 0) return { P1: 'Semua nombor perdana ialah nombor ganjil.', P2: '2 ialah nombor perdana.', K: '2 ialah nombor ganjil.', sah: true, mun: false, why: ['Hujah mengikut Bentuk I, maka hujah sah.', 'Premis 1 palsu (2 ialah perdana tetapi genap), maka hujah tidak munasabah.'] };
-  if (t === 1) { const a = r.p([2, 3, 5]), m = r.p([2, 3]), C = a * m * r.i(2, 9); return { P1: `Semua gandaan ${a * m} ialah gandaan ${a}.`, P2: `${C} ialah gandaan ${a * m}.`, K: `${C} ialah gandaan ${a}.`, sah: true, mun: true, why: ['Hujah mengikut Bentuk I, maka hujah sah.', `Premis 1 benar dan premis 2 benar (${C} = ${a * m} × ${C / (a * m)}), maka hujah munasabah.`] }; }
-  if (t === 2) { const a = r.p([2, 3, 5]), m = r.p([2, 3]); let C; do C = a * r.i(3, 19); while (C % (a * m) === 0); return { P1: `Jika suatu nombor ialah gandaan ${a * m}, maka nombor itu ialah gandaan ${a}.`, P2: `${C} ialah gandaan ${a * m}.`, K: `${C} ialah gandaan ${a}.`, sah: true, mun: false, why: ['Hujah mengikut Bentuk II, maka hujah sah.', `Premis 2 palsu (${C} ÷ ${a * m} bukan nombor bulat), maka hujah tidak munasabah.`] }; }
-  if (t === 3) { const a = r.p([2, 3, 5]), m = r.p([2, 3]); let C; do C = r.i(11, 59); while (C % a === 0); return { P1: `Jika suatu nombor ialah gandaan ${a * m}, maka nombor itu ialah gandaan ${a}.`, P2: `${C} bukan gandaan ${a}.`, K: `${C} bukan gandaan ${a * m}.`, sah: true, mun: true, why: ['Hujah mengikut Bentuk III, maka hujah sah.', `Premis 1 benar dan premis 2 benar (${C} ÷ ${a} bukan nombor bulat), maka hujah munasabah.`] }; }
-  if (t === 4) return r.p([
-    { P1: 'Semua segi empat tepat ialah segi empat sama.', P2: 'PQRS ialah segi empat tepat.', K: 'PQRS ialah segi empat sama.', sah: true, mun: false, why: ['Hujah mengikut Bentuk I, maka hujah sah.', 'Premis 1 palsu (segi empat tepat 2 cm × 5 cm bukan segi empat sama), maka hujah tidak munasabah.'] },
-    { P1: 'Semua pentagon mempunyai lima sisi.', P2: 'ABCDE ialah pentagon.', K: 'ABCDE mempunyai lima sisi.', sah: true, mun: true, why: ['Hujah mengikut Bentuk I, maka hujah sah.', 'Kedua-dua premis benar, maka hujah munasabah.'] }]);
-  const a = lgArg(r, r.p(['ak', 'na', 'b1'])); return { P1: a.P1, P2: a.P2, K: a.K, sah: false, mun: false, why: [LGBW[a.f], 'Hujah yang tidak sah juga tidak munasabah.'] };
-}
-
-/* =================== hujah induktif =================== */
-// pola: { g:'lin'|'kuad'|'eksp', k, c, b }
-function lgPola(r, g) {
-  g = g || r.p(['lin', 'lin', 'kuad', 'eksp']);
-  if (g === 'lin') return { g, k: r.i(2, 9), c: r.n(-6, 12) };
-  if (g === 'kuad') return { g, k: r.p([1, 1, 2, 3]), c: r.n(-4, 9) };
-  return { g, k: r.i(1, 5), c: r.p([0, 0, 1, -1, 2]), b: r.p([2, 2, 3]) };
-}
-const lgTv = (o, n) => (o.g === 'lin' ? o.k * n + o.c : o.g === 'kuad' ? o.k * n * n + o.c : o.k * Math.pow(o.b, n) + o.c);
-function lgExpr(o) {
-  const kk = o.k === 1 ? '' : o.k;
-  if (o.g === 'lin') return `${kk}n${lgPm(o.c)}`;
-  if (o.g === 'kuad') return `${kk}n²${lgPm(o.c)}`;
-  return (o.k === 1 ? `${o.b}ⁿ` : `${o.k}(${o.b}ⁿ)`) + lgPm(o.c);
-}
-function lgRow(o, n) {   // "5 = 4(1) + 1"
-  let m;
-  if (o.g === 'lin') m = `${o.k}(${n})`;
-  else if (o.g === 'kuad') m = o.k === 1 ? `${n}²` : `${o.k}(${n}²)`;
-  else m = o.k === 1 ? `${o.b}${lgSup(n)}` : `${o.k}(${o.b}${lgSup(n)})`;
-  return `${fmt(lgTv(o, n))} = ${m}${lgPm(o.c)}`;
-}
-function lgSub(o, N) {    // gantian n = N
-  let m;
-  if (o.g === 'lin') m = `${o.k}(${N})`;
-  else if (o.g === 'kuad') m = o.k === 1 ? `${N}²` : `${o.k}(${N}²)`;
-  else m = o.k === 1 ? `${o.b}${lgSup(N)}` : `${o.k}(${o.b}${lgSup(N)})`;
-  return `${m}${lgPm(o.c)} = ${fmt(lgTv(o, N))}`;
-}
-const lgSeq = (o, m = 4) => [1, 2, 3, 4, 5].slice(0, m).map(n => fmt(lgTv(o, n)));
-// hujah induktif: [teks, kuat?, premis benar?, sebab]
-const LGIND = [
-  ['Sejak 10 tahun lalu, hujan lebat turun di Kelantan setiap bulan Disember. Maka hujan lebat akan turun di Kelantan pada bulan Disember tahun ini.', true, true, 'Pemerhatian berulang selama 10 tahun menjadikan kesimpulan berkemungkinan besar benar.'],
-  ['Dua orang murid Tingkatan 4 Bestari suka bermain bola sepak. Maka semua murid di sekolah itu suka bermain bola sepak.', false, true, 'Hanya dua kes daripada ratusan murid; bukti terlalu sedikit.'],
-  ['Hasil tambah sudut pedalaman 50 buah segi tiga yang diukur ialah 180°. Maka hasil tambah sudut pedalaman semua segi tiga ialah 180°.', true, true, 'Banyak kes diperiksa dan semuanya sepadan.'],
-  ['Seekor kucing yang dilihat oleh Ravi berwarna hitam. Maka semua kucing berwarna hitam.', false, true, 'Satu pemerhatian sahaja tidak mencukupi.'],
-  ['Matahari terbit dari arah timur setiap hari yang direkodkan dalam sejarah. Maka matahari akan terbit dari arah timur esok.', true, true, 'Rekod yang sangat banyak dan konsisten.'],
-  ['Harga petrol naik pada bulan Januari. Maka harga petrol akan naik setiap bulan.', false, true, 'Satu bulan sahaja tidak menunjukkan corak.'],
-  ['Bas sekolah tiba lewat pada hari Isnin dan Selasa. Maka bas sekolah sentiasa tiba lewat.', false, true, 'Dua hari sahaja ialah sampel yang terlalu kecil.'],
-  ['Dalam 200 kali lambungan, syiling itu menunjukkan angka kira-kira separuh daripada lambungan. Maka kebarangkalian mendapat angka bagi syiling itu ialah kira-kira ' + fr(1, 2) + '.', true, true, 'Sampel yang besar memberi anggaran yang boleh dipercayai.'],
-  ['Dua orang pemain bola keranjang sekolah itu lebih tinggi daripada 180 cm. Maka semua murid sekolah itu lebih tinggi daripada 180 cm.', false, true, 'Dua pemain bola keranjang tidak mewakili semua murid.'],
-  ['Setiap minggu dalam tahun lalu, kedai Pak Ali menjual lebih daripada 100 buku. Maka minggu depan kedai Pak Ali akan menjual lebih daripada 100 buku.', true, true, 'Corak konsisten selama 52 minggu.'],
-  ['Setiap ekor daripada 100 ekor ikan jerung yang dikaji bernafas menggunakan peparu. Maka semua ikan jerung bernafas menggunakan peparu.', true, false, 'Jika premis benar, kesimpulan berkemungkinan besar benar (hujah kuat). Tetapi premis palsu kerana ikan jerung bernafas menggunakan insang.'],
-  ['Setiap tahun sejak tahun 2000, salji turun di Kuala Lumpur pada bulan Julai. Maka salji akan turun di Kuala Lumpur pada bulan Julai tahun hadapan.', true, false, 'Corak yang berulang setiap tahun menjadikan hujah kuat, tetapi premis palsu kerana salji tidak turun di Kuala Lumpur.'],
-  ['Setiap kali Siti menanam benih kacang di dalam gelap selama 20 kali percubaan, benih itu bercambah. Maka benih kacang boleh bercambah di dalam gelap.', true, true, '20 percubaan dengan keputusan yang sama.'],
-  ['Kereta Daniel rosak sekali pada tahun 2020. Maka kereta Daniel akan rosak setiap tahun.', false, true, 'Satu kejadian sahaja.'],
-  ['Bulan berbentuk bulan penuh setiap kira-kira 29 hari sejak rekod dibuat. Maka bulan penuh seterusnya akan berlaku kira-kira 29 hari lagi.', true, true, 'Pemerhatian yang sangat banyak dan konsisten.'],
-  ['Lima ekor ikan paus yang dikaji bernafas menggunakan peparu. Maka semua ikan paus bernafas menggunakan insang.', false, true, 'Kesimpulan bercanggah dengan premis.'],
-  ['Setiap murid dalam 12 kelas yang ditinjau mempunyai sekurang-kurangnya seorang adik-beradik. Maka setiap murid di Malaysia ialah anak tunggal.', false, true, 'Kesimpulan bercanggah dengan premis.']
-];
+const LG1 = d => ({ q: d.q });
+const QV = { lg: [LG1] };
+const lgQ = (q, ans, work, fig, figAns) => GEN_LQ('lg', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const LG = {};
+const lgPilih = (r, i, S) => S[i == null ? r.i(0, S.length - 1) : i % S.length];
+const lgKes = S => (r, i) => { const o = lgPilih(r, i, S)(r); return lgQ(o.q, o.ans, o.work, o.fig, o.figAns); };
 
 /* =================== rajah =================== */
-const lgTx = (x, y, t, c = 'tx', sz = 15, a = 'start', w = 700) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="fill:var(--${c})" font-size="${sz}" font-weight="${w}" font-family="Inter, sans-serif" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
-function lgWrap(t, max) { const w = String(t).split(' '), L = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > max) { L.push(c.trim()); c = x; } else c += ' ' + x; }); if (c.trim()) L.push(c.trim()); return L; }
-// satu baris teks rajah; √n dilukis dengan garis atas penuh (svgRt)
-function lgMix(x, y, t, c, sz, w) {
-  const parts = String(t).split(/(√(?:\d+|\([^()]*\)))/);
-  if (parts.length === 1) return lgTx(x, y, t, c, sz, 'start', w);
-  let cx = x, s = '';
-  parts.forEach((p, i) => {
-    if (!p) return;
-    if (i % 2) { const r = p.slice(1).replace(/^\((.*)\)$/, '$1'); s += svgRt(cx, y + sz * .35, r, `var(--${c})`, sz, 'start'); cx += sz * .62 + mathW(r, sz) + 4 + sz * .1; return; }
-    const lead = p.length - p.trimStart().length, core = p.trim();
-    cx += lead * sz * .28;
-    if (core) { s += lgTx(cx, y, core, c, sz, 'start', w); cx += mathW(core, sz); }
-    cx += (p.length - p.trimEnd().length) * sz * .28;
-  });
-  return s;
+const lgSvg = (w, h, g, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" font-family="Inter, sans-serif">${g}</svg>`;
+const lgTx = (x, y, t, c = 'tx', sz = 18) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${sz}" font-weight="700" style="fill:var(--${c})">${t}</text>`;
+const lgPoli = (cx, cy, j, n, rot, c) => `<polygon points="${Array.from({ length: n }, (_, i) => { const a = (rot + i * 360 / n) * Math.PI / 180; return `${(cx + j * Math.cos(a)).toFixed(1)},${(cy + j * Math.sin(a)).toFixed(1)}`; }).join(' ')}" style="fill:var(--${c});fill-opacity:.2;stroke:var(--${c})" stroke-width="2.5"/>`;
+const lgLima = () => lgSvg(440, 200, lgPoli(70, 62, 44, 3, -90, 'tr') + lgPoli(190, 52, 48, 4, 45, 'pa') + `<rect x="272" y="22" width="110" height="60" style="fill:var(--gr);fill-opacity:.2;stroke:var(--gr)" stroke-width="2.5"/>` + lgPoli(130, 146, 42, 5, -90, 'pu') + lgPoli(290, 144, 44, 6, 0, 'pk') + lgTx(70, 60, 'P') + lgTx(190, 52, 'Q') + lgTx(327, 52, 'R') + lgTx(130, 148, 'S') + lgTx(290, 144, 'T'), 'Lima poligon berlabel P, Q, R, S dan T');
+const lgKad = t => lgSvg(40 + t.length * 90, 130, t.map((x, i) => `<rect x="${25 + i * 90}" y="16" width="70" height="96" rx="10" style="fill:var(--surf);stroke:var(--tr)" stroke-width="2.5"/>` + lgTx(60 + i * 90, 65, x, 'tx', 34)).join(''), 'Kad');
+function lgLitar() {
+  const L = (a, w = 2.5) => `<path d="${a}" fill="none" style="stroke:var(--tx)" stroke-width="${w}" stroke-linecap="round"/>`, suis = (x, y, n) => L(`M${x} ${y}L${x + 32} ${y - 16}`) + `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--tr)"/><circle cx="${x + 38}" cy="${y}" r="3.5" style="fill:var(--tr)"/>` + lgTx(x + 19, y - 28, `<tspan font-style="italic">${n}</tspan>`, 'tr', 17);
+  const mentol = (x, y) => `<circle cx="${x}" cy="${y}" r="14" style="fill:var(--am);fill-opacity:.25;stroke:var(--am)" stroke-width="2.5"/>` + L(`M${x - 9} ${y - 9}L${x + 9} ${y + 9}M${x + 9} ${y - 9}L${x - 9} ${y + 9}`, 2), bat = (x, y) => L(`M${x} ${y - 14}V${y + 14}`, 3) + L(`M${x + 10} ${y - 7}V${y + 7}`, 5);
+  const a = L('M20 70H50M88 70H118M156 70H190V150H138M110 150H75M65 150H20V70') + suis(50, 70, 'P') + suis(118, 70, 'Q') + mentol(124, 150) + bat(65, 150);
+  const b = L('M250 80H275V50H295M333 50H375V110H333M295 110H275V80M375 80H410V160H354M326 160H305M295 160H250V80') + suis(295, 50, 'P') + suis(295, 110, 'Q') + mentol(340, 160) + bat(295, 160);
+  return lgSvg(430, 215, a + b + lgTx(105, 198, 'Litar I', 'mu', 16) + lgTx(330, 198, 'Litar II', 'mu', 16), 'Litar I: suis P dan suis Q bersiri. Litar II: suis P dan suis Q selari.');
 }
-// kad bertindan: rows = [[label, teks, warna, nilai?]]
-function lgCards(rows, label) {
-  let y = 8, s = '';
-  rows.forEach(([lab, txt, c, v]) => {
-    const L = lgWrap(mathPlain(txt), 38), h = 30 + L.length * 20;
-    s += `<rect x="6" y="${y}" width="348" height="${h}" rx="12" style="fill:var(--surf);stroke:var(--${c})" stroke-width="2.5"/>`;
-    s += lgTx(18, y + 14, lab, c, 12.5, 'start', 800);
-    if (v != null) s += lgTx(342, y + 14, v === true ? 'B' : v === false ? 'P' : v, v === true ? 'gr' : v === false ? 'rd' : 'mu', 15, 'end', 800);
-    L.forEach((l, i) => { s += lgMix(18, y + 36 + i * 20, l, 'tx', 15, 600); });
-    y += h + 8;
-  });
-  return `<svg viewBox="0 0 360 ${y}" role="img" aria-label="${esc(label || 'Kad pernyataan')}" font-family="Inter, sans-serif">${s}</svg>`;
+// pola batang mancis: k = 3 segi tiga berangkai, 4 segi empat berangkai
+function lgMancis(k) {
+  let g = ''; const m = (x1, y1, x2, y2) => { const d = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / d * 3, w = (y2 - y1) / d * 3; g += `<line x1="${x1 + u}" y1="${y1 + w}" x2="${x2 - u}" y2="${y2 - w}" style="stroke:var(--pa)" stroke-width="4" stroke-linecap="round"/>`; };
+  let x = 20; const s = 36;
+  for (let n = 1; n <= 3; n++) {
+    if (k === 4) { m(x, 24, x, 24 + s); for (let i = 0; i < n; i++) { m(x + i * s, 24, x + (i + 1) * s, 24); m(x + i * s, 24 + s, x + (i + 1) * s, 24 + s); m(x + (i + 1) * s, 24, x + (i + 1) * s, 24 + s); } g += lgTx(x + n * s / 2, 92, `Corak ${n}`, 'mu', 15); x += n * s + 40; }
+    else { const h = 31, P = i => [x + i * s / 2, i % 2 ? 26 : 26 + h]; m(...P(0), ...P(1)); for (let i = 0; i < n; i++) { m(...P(i), ...P(i + 2)); m(...P(i + 1), ...P(i + 2)); } const w = (n + 1) * s / 2; g += lgTx(x + w / 2, 92, `Corak ${n}`, 'mu', 15); x += w + 52; }
+  }
+  return lgSvg(x - (k === 4 ? 20 : 26), 108, g, 'Tiga corak pertama daripada batang mancis');
 }
-// jadual kebenaran: head [..], rows [[...]] (true/false/'?'/teks), hl = lajur diserlahkan
-function lgTT(head, rows, hl, label) {
-  const cw = head.map(h => Math.max(62, h.length * 9 + 22)), W = cw.reduce((a, b) => a + b, 0), RH = 34, H = RH * (rows.length + 1);
-  let s = `<rect x="1" y="1" width="${W}" height="${H}" rx="10" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/>`;
-  if (hl != null) { const x = cw.slice(0, hl).reduce((a, b) => a + b, 0); s += `<rect x="${x + 3}" y="3" width="${cw[hl] - 6}" height="${H - 4}" rx="8" style="fill:var(--am);fill-opacity:.12;stroke:var(--am)" stroke-width="1.5"/>`; }
-  s += `<line x1="1" y1="${RH}" x2="${W + 1}" y2="${RH}" style="stroke:var(--bd)" stroke-width="2"/>`;
-  let x = 1;
-  head.forEach((h, i) => { if (i) s += `<line x1="${x}" y1="4" x2="${x}" y2="${H - 2}" style="stroke:var(--bd)" stroke-width="1.5"/>`; s += lgTx(x + cw[i] / 2, RH / 2 + 1, h, i < 2 ? 'tr' : 'pa', 14, 'middle', 800); x += cw[i]; });
-  rows.forEach((row, j) => { x = 1; row.forEach((v, i) => { const y = RH * (j + 1.5) + 1; s += lgTx(x + cw[i] / 2, y, v === true ? 'B' : v === false ? 'P' : v, v === true ? 'gr' : v === false ? 'rd' : 'mu', 16, 'middle', 800); x += cw[i]; }); });
-  return `<svg viewBox="0 0 ${W + 2} ${H + 2}" role="img" aria-label="${esc(label || 'Jadual kebenaran')}" font-family="Inter, sans-serif">${s}</svg>`;
+function lgTitik(f, nama) {     // timbunan f(n) bulatan, n = 1 … 4
+  let g = '', x = 14;
+  for (let n = 1; n <= 4; n++) { const t = f(n), w = 4 * 22 + 10; for (let i = 0; i < t; i++) g += `<circle cx="${x + 16 + (i % 4) * 22}" cy="${112 - Math.floor(i / 4) * 22}" r="8.5" style="fill:var(--tr);fill-opacity:.45;stroke:var(--tr)" stroke-width="2"/>`; g += `<rect x="${x}" y="8" width="${w}" height="122" rx="10" fill="none" style="stroke:var(--bd)" stroke-width="2"/>` + lgTx(x + w / 2, 148, `${nama} ${n}`, 'mu', 15); x += w + 8; }
+  return lgSvg(x + 6, 164, g, `Susunan dalam empat ${nama.toLowerCase()} pertama`);
 }
-// carta bar pola
-function lgBars(vals, label, hide) {
-  const n = vals.length, mx = Math.max(...vals, 1), mn = Math.min(0, ...vals), bw = 46, gap = 18, W = n * (bw + gap) + gap, Hc = 150, sc = Hc / (mx - mn || 1), y0 = 24 + mx * sc;
-  let s = `<line x1="4" y1="${+y0.toFixed(1)}" x2="${W - 4}" y2="${+y0.toFixed(1)}" style="stroke:var(--mu)" stroke-width="2"/>`;
-  vals.forEach((v, i) => {
-    const x = gap + i * (bw + gap), h = Math.max(2, Math.abs(v) * sc), y = v >= 0 ? y0 - h : y0;
-    const q = hide && i === n - 1;
-    s += `<rect x="${x}" y="${+y.toFixed(1)}" width="${bw}" height="${+h.toFixed(1)}" rx="6" style="fill:var(--${q ? 'dim' : 'pk'});fill-opacity:.35;stroke:var(--${q ? 'mu' : 'pk'})" stroke-width="2"${q ? ' stroke-dasharray="5 4"' : ''}/>`;
-    s += lgTx(x + bw / 2, v >= 0 ? y - 12 : y + h + 12, q ? '?' : fmt(v), q ? 'mu' : 'pk', 15, 'middle', 800);
-    s += lgTx(x + bw / 2, y0 + (v >= 0 ? 16 : -14), `n = ${i + 1}`, 'mu', 12, 'middle', 700);
-  });
-  return `<svg viewBox="0 0 ${W} ${Math.ceil(y0 + 30 + (mn < 0 ? -mn * sc : 0))}" role="img" aria-label="${esc(label || 'Carta pola')}" font-family="Inter, sans-serif">${s}</svg>`;
+function lgSegiDalam(a) {       // segi empat sama, setiap satu separuh sisi yang sebelumnya
+  const c = ['tr', 'pa', 'gr', 'pk']; let s = 192, x = 24, y = 16, g = ''; for (let i = 0; i < 4; i++) { g += `<rect x="${x}" y="${y}" width="${s}" height="${s}" style="fill:var(--${c[i]});fill-opacity:.2;stroke:var(--${c[i]})" stroke-width="2.5"/>`; s /= 2; y += s; }
+  return lgSvg(300, 244, g + lgTx(120, 226, `${a} cm`, 'tx', 18), 'Empat segi empat sama yang disusun mengikut pola');
 }
-const lgArgFig = (a, show) => lgCards([['PREMIS 1', a.P1, 'tr'], ['PREMIS 2', a.P2 || '______', 'pu'], ['KESIMPULAN', a.K || '______', 'am']], 'Hujah: premis dan kesimpulan');
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 3.1.1 Pernyataan & Penafian ---------- */
-  kenal: [
-    ({ a }) => ({ q: `Tentukan sama ada ayat berikut ialah pernyataan atau bukan pernyataan: "${a}"` }),
-    ({ a }) => ({ q: `Adakah ayat "${a}" suatu pernyataan? Jika ya, nyatakan nilai kebenarannya.` }),
-    ({ a }) => ({ q: `Nyatakan sama ada ayat di bawah ialah pernyataan. Beri sebab.<br>"${a}"` }),
-    ({ a, isSt, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata ayat "${a}" ${isSt ? 'bukan pernyataan' : 'ialah pernyataan'}. Adakah ${N} betul?` }, salah(N, ans, isSt ? 'Ayat itu boleh ditentukan sama ada benar atau palsu, maka ia ialah pernyataan.' : 'Pernyataan mesti boleh ditentukan sama ada benar atau palsu.')); }
-  ],
-  nilai: [
-    ({ s }) => ({ q: `Tentukan nilai kebenaran pernyataan berikut: ${s}.` }),
-    ({ s }) => ({ q: `Adakah pernyataan "${s}" benar atau palsu?` }),
-    ({ s }) => ({ q: `Nyatakan sama ada pernyataan berikut benar atau palsu.<br>${s}.` }),
-    ({ s, v, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata pernyataan "${s}" ialah ${v ? 'palsu' : 'benar'}. Adakah ${N} betul?` }, salah(N, ans, 'Semak fakta matematik pernyataan itu.')); }
-  ],
-  nafi: [
-    ({ s }) => ({ q: `Tulis penafian bagi pernyataan <i>p</i>: ${s}. Seterusnya, nyatakan nilai kebenaran ~<i>p</i>.` }),
-    ({ s }) => ({ q: `Diberi <i>p</i>: ${s}. Tuliskan ~<i>p</i> dan tentukan sama ada ~<i>p</i> benar atau palsu.` }),
-    ({ s }) => ({ q: `Bentuk penafian bagi pernyataan "${s}" dengan menggunakan perkataan "bukan" atau "tidak". Nyatakan nilai kebenaran penafian itu.` }),
-    ({ s }) => ({ q: `Pernyataan <i>p</i>: ${s}. Nyatakan nilai kebenaran <i>p</i> dan ~<i>p</i>, kemudian tulis ~<i>p</i>.` })
-  ],
-  kuant: [
-    ({ s }) => ({ q: `Tentukan nilai kebenaran pernyataan berikut. Beri sebab.<br>${s}.` }),
-    ({ s }) => ({ q: `Adakah pernyataan "${s}" benar atau palsu? Jelaskan.` }),
-    ({ s, ans }) => { const N = vnama(); return { q: `${N} berkata, "${s}." Adakah ${N} betul? Beri sebab.`, ans: ans.startsWith('Benar') ? `Ya, ${N} betul. ` + ans : `Tidak, ${N} tidak betul. ` + ans }; }
-  ],
-  betul: [
-    ({ s }) => ({ q: `Pernyataan "${s}" adalah palsu. Tukar pengkuantiti "semua" kepada "sebilangan" supaya pernyataan itu menjadi benar.` }),
-    ({ s }) => ({ q: `Tentukan nilai kebenaran "${s}". Jika palsu, tulis semula dengan pengkuantiti yang sesuai supaya pernyataan itu benar.` }),
-    ({ s }) => ({ q: `Gunakan pengkuantiti "sebilangan" untuk membetulkan pernyataan palsu berikut: ${s}.` })
-  ],
-  nafiSemua: [
-    ({ s }) => ({ q: `Tulis penafian bagi pernyataan <i>p</i>: ${s}. Nyatakan nilai kebenaran <i>p</i> dan ~<i>p</i>.` }),
-    ({ s }) => ({ q: `Diberi <i>p</i>: ${s}. Bentuk ~<i>p</i> dan tentukan nilai kebenarannya.` }),
-    ({ s, ns, v }) => { const N = vnama(); return Object.assign({ q: `${N} menulis penafian bagi "${s}" sebagai "${s.replace('Semua ', 'Semua ').replace(' ialah ', ' bukan ').replace(' mempunyai ', ' tidak mempunyai ')}". Adakah ${N} betul?` }, salah(N, `~p: ${ns} (${lgBP(!v)})`, 'Penafian bagi "semua" ialah "bukan semua", bukan "semua ... bukan".')); }
-  ],
-  k111: [
-    ({ A, B }) => ({ q: `Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}.<br>(a) Nyatakan nilai kebenaran <i>p</i> dan <i>q</i>.<br>(b) Tulis ~<i>p</i> dan ~<i>q</i>, serta nilai kebenarannya.`, ans: `(a) p: ${lgBP(A.v)}, q: ${lgBP(B.v)} (b) ~p: ${A.ns} (${lgBP(!A.v)}); ~q: ${B.ns} (${lgBP(!B.v)})`, work: [`p: ${A.why}`, `q: ${B.why}`, 'Penafian menterbalikkan nilai kebenaran.'] }),
-    ({ L }) => ({ q: `Antara ayat berikut, kenal pasti ayat yang merupakan pernyataan dan nyatakan nilai kebenarannya.<br>${L.map((x, i) => `(${['i', 'ii', 'iii', 'iv'][i]}) ${x.a}`).join('<br>')}`, ans: L.map((x, i) => `(${['i', 'ii', 'iii', 'iv'][i]}) ${x.ans}`).join('; '), work: L.map((x, i) => `(${['i', 'ii', 'iii', 'iv'][i]}) ${x.why}`) }),
-    ({ fx, okv, bad }) => ({ q: `Diberi ayat "x ialah faktor bagi ${fx}".<br>(a) Adakah ayat ini suatu pernyataan? Beri sebab.<br>(b) Gantikan x dengan satu nilai supaya ayat itu menjadi pernyataan benar, dan satu nilai lain supaya menjadi pernyataan palsu.`, ans: `(a) Bukan pernyataan (b) Contoh: x = ${okv} (benar), x = ${bad} (palsu)`, work: ['(a) Nilai kebenaran bergantung pada nilai x.', `(b) ${fx} ÷ ${okv} = ${fx / okv}, maka "${okv} ialah faktor bagi ${fx}" benar.`, `${fx} ÷ ${bad} bukan nombor bulat, maka "${bad} ialah faktor bagi ${fx}" palsu.`] })
-  ],
-
-  /* ---------- 3.1.3 Pernyataan Majmuk ---------- */
-  majNilai: [
-    ({ txt }) => ({ q: `Tentukan nilai kebenaran pernyataan majmuk berikut:<br>${txt}.` }),
-    ({ txt }) => ({ q: `Adakah pernyataan majmuk "${txt}" benar atau palsu?` }),
-    ({ txt }) => ({ q: `Nyatakan sama ada pernyataan berikut benar atau palsu. Tunjukkan nilai kebenaran setiap komponen.<br>${txt}.` }),
-    ({ txt, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata pernyataan "${txt}" ialah ${ans === 'Benar' ? 'palsu' : 'benar'}. Adakah ${N} betul?` }, salah(N, ans, 'Nilai setiap pernyataan dahulu, kemudian guna peraturan "dan" atau "atau".')); }
-  ],
-  pecah: [
-    ({ txt }) => ({ q: `Kenal pasti dua pernyataan, <i>p</i> dan <i>q</i>, dalam pernyataan majmuk berikut. Seterusnya, tentukan nilai kebenaran pernyataan majmuk itu.<br>${txt}.` }),
-    ({ txt }) => ({ q: `Pecahkan pernyataan majmuk "${txt}" kepada dua pernyataan mudah dan tentukan nilai kebenarannya.` }),
-    ({ txt }) => ({ q: `Tulis dua pernyataan yang membentuk "${txt}". Adakah pernyataan majmuk itu benar?` })
-  ],
-  bina: [
-    ({ A, B, c }) => ({ q: `Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}. Bina pernyataan majmuk menggunakan perkataan "${c}". Nyatakan nilai kebenarannya.` }),
-    ({ A, B, c }) => ({ q: `Gabungkan dua pernyataan berikut dengan perkataan "${c}", kemudian tentukan sama ada pernyataan majmuk itu benar atau palsu.<br><i>p</i>: ${A.s}<br><i>q</i>: ${B.s}` }),
-    ({ A, B, c }) => ({ q: `Tulis "<i>p</i> ${c} <i>q</i>" bagi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}. Adakah pernyataan itu benar?` })
-  ],
-  pilih: [
-    ({ A, B, want }) => ({ q: `Lengkapkan dengan "dan" atau "atau" supaya pernyataan majmuk berikut ${want}:<br>${A.s} ___ ${B.s}.` }),
-    ({ A, B, want }) => ({ q: `Pilih "dan" atau "atau" untuk membentuk pernyataan majmuk yang ${want}.<br><i>p</i>: ${A.s}<br><i>q</i>: ${B.s}` }),
-    ({ A, B, want }) => ({ q: `Perkataan penghubung manakah, "dan" atau "atau", menjadikan pernyataan "${A.s} ___ ${B.s}" ${want}?` })
-  ],
-  majNeg: [
-    ({ A, B, form }) => ({ q: `Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}. Tentukan nilai kebenaran bagi "${form}".` }),
-    ({ A, B, form }) => ({ q: `Pernyataan <i>p</i>: ${A.s}. Pernyataan <i>q</i>: ${B.s}. Tulis pernyataan "${form}" dan nyatakan nilai kebenarannya.`, ans: null }),
-    ({ A, B, form }) => ({ q: `Jika <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}, adakah "${form}" benar atau palsu?` })
-  ],
-  jadual: [
-    ({ form }) => ({ q: `Lengkapkan lajur "${form}" dalam jadual kebenaran di bawah.` }),
-    ({ form }) => ({ q: `Salin dan lengkapkan jadual kebenaran bagi "${form}".` }),
-    ({ form }) => ({ q: `Tentukan nilai kebenaran "${form}" bagi setiap baris jadual di bawah.` })
-  ],
-  k113: [
-    ({ a, m, sDan, sAtauP }) => ({ q: `Diberi x ialah integer dengan 1 ≤ x ≤ 12, <i>p</i>: x > ${a} dan <i>q</i>: x ialah gandaan ${m}.<br>(a) Senaraikan semua nilai x yang menjadikan "<i>p</i> dan <i>q</i>" benar.<br>(b) Senaraikan semua nilai x yang menjadikan "<i>p</i> atau <i>q</i>" palsu.`, ans: `(a) ${sDan.join(', ')} (b) ${sAtauP.join(', ')}`, work: [`Gandaan ${m} dalam 1 hingga 12: ${[...Array(12)].map((_, i) => i + 1).filter(x => x % m === 0).join(', ')}`, `(a) "dan" benar jika x > ${a} DAN x gandaan ${m}: ${sDan.join(', ')}`, `(b) "atau" palsu jika kedua-dua palsu: x ≤ ${a} dan x bukan gandaan ${m}: ${sAtauP.join(', ')}`] }),
-    ({ f1, f2, c1, c2 }) => ({ q: `Lengkapkan jadual kebenaran bagi "${f1}" dan "${f2}" dalam jadual di bawah.`, ans: `${f1}: ${c1.join(', ')}; ${f2}: ${c2.join(', ')}`, work: ['Tulis ~p dan ~q dahulu dengan menterbalikkan nilai p dan q.', `${f1}: ${c1.join(', ')}`, `${f2}: ${c2.join(', ')}`] }),
-    ({ A, B }) => ({ q: `Diberi <i>p</i>: ${A.s} dan <i>q</i>: ${B.s}.<br>Tentukan nilai kebenaran bagi (a) <i>p</i> dan <i>q</i> (b) <i>p</i> atau <i>q</i> (c) ~<i>p</i> atau <i>q</i> (d) <i>p</i> dan ~<i>q</i>.`, ans: `(a) ${lgBP(A.v && B.v)} (b) ${lgBP(A.v || B.v)} (c) ${lgBP(!A.v || B.v)} (d) ${lgBP(A.v && !B.v)}`, work: [`p: ${lgBP(A.v)} (${A.why}) · q: ${lgBP(B.v)} (${B.why})`, `~p: ${lgBP(!A.v)} · ~q: ${lgBP(!B.v)}`, '"dan" benar hanya jika kedua-dua benar; "atau" palsu hanya jika kedua-dua palsu.'] })
-  ],
-
-  /* ---------- 3.1.4 Implikasi ---------- */
-  tulisImp: [
-    ({ p, q }) => ({ q: `Diberi <i>p</i>: ${p} dan <i>q</i>: ${q}. Bina implikasi "jika <i>p</i>, maka <i>q</i>".` }),
-    ({ p, q }) => ({ q: `Tulis satu implikasi dengan antejadian "${p}" dan akibat "${q}".` }),
-    ({ p, q }) => ({ q: `Gabungkan dua pernyataan berikut dalam bentuk "jika <i>p</i>, maka <i>q</i>".<br><i>p</i>: ${p}<br><i>q</i>: ${q}` })
-  ],
-  ante: [
-    ({ imp }) => ({ q: `Kenal pasti antejadian dan akibat bagi implikasi berikut:<br>${imp}.` }),
-    ({ imp }) => ({ q: `Dalam implikasi "${imp}", nyatakan antejadian dan akibatnya.` }),
-    ({ imp, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata antejadian bagi implikasi "${imp}" ialah bahagian selepas perkataan "maka". Adakah ${N} betul?` }, salah(N, ans, 'Antejadian ialah bahagian selepas "jika"; akibat ialah bahagian selepas "maka".')); }
-  ],
-  dwiPecah: [
-    ({ p, q }) => ({ q: `Tulis dua implikasi berdasarkan pernyataan berikut:<br>${lgCap(p)} jika dan hanya jika ${q}.` }),
-    ({ p, q }) => ({ q: `Pernyataan "${lgCap(p)} jika dan hanya jika ${q}" terdiri daripada dua implikasi. Tuliskan kedua-duanya.` }),
-    ({ p, q }) => ({ q: `Nyatakan implikasi 1 dan implikasi 2 bagi "${p} jika dan hanya jika ${q}".` })
-  ],
-  dwiGabung: [
-    ({ p, q }) => ({ q: `Gabungkan dua implikasi berikut menjadi satu pernyataan dalam bentuk "<i>p</i> jika dan hanya jika <i>q</i>".<br>Implikasi 1: Jika ${p}, maka ${q}.<br>Implikasi 2: Jika ${q}, maka ${p}.` }),
-    ({ p, q }) => ({ q: `Tulis satu pernyataan "jika dan hanya jika" daripada: "Jika ${p}, maka ${q}" dan "Jika ${q}, maka ${p}".` }),
-    ({ p, q }) => ({ q: `Implikasi "Jika ${p}, maka ${q}" dan akasnya kedua-duanya benar. Tulis kedua-duanya sebagai satu pernyataan dwisyarat.` })
-  ],
-  nilaiImp: [
-    ({ imp }) => ({ q: `Tentukan nilai kebenaran implikasi berikut:<br>${imp}.` }),
-    ({ imp }) => ({ q: `Adakah implikasi "${imp}" benar atau palsu? Beri sebab.` }),
-    ({ imp, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata implikasi "${imp}" ${ans === 'Benar' ? 'palsu' : 'benar'}. Adakah ${N} betul?` }, salah(N, ans, 'Implikasi palsu hanya apabila antejadian benar dan akibat palsu.')); }
-  ],
-  akasDll: [
-    ({ imp, nm }) => ({ q: `Tulis ${nm} bagi implikasi berikut dan nyatakan nilai kebenarannya.<br>${imp}.` }),
-    ({ imp, nm }) => ({ q: `Diberi implikasi "${imp}". Bina ${nm}nya. Adakah ${nm} itu benar?` }),
-    ({ imp, nm }) => ({ q: `Bentuk ${nm} bagi "${imp}", kemudian tentukan nilai kebenarannya.` }),
-    ({ imp, nm, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menulis ${nm} bagi "${imp}" sebagai "${wrong}". Adakah ${N} betul?` }, salah(N, ans, `Itu bukan ${nm}. Semak sama ada perlu tukar tempat, nafikan atau kedua-duanya.`)); }
-  ],
-  penyangkal: [
-    ({ st }) => ({ q: `Berikan satu contoh penyangkal bagi pernyataan berikut:<br>${st}` }),
-    ({ st }) => ({ q: `Tunjukkan bahawa pernyataan "${st.replace(/\.$/, '')}" adalah palsu dengan memberikan satu contoh penyangkal.` }),
-    ({ st }) => ({ q: `Pernyataan berikut adalah palsu. Nyatakan satu contoh penyangkal.<br>${st}` })
-  ],
-  k114: [
-    ({ I }) => ({ q: `Diberi implikasi: Jika ${I.p}, maka ${I.q}.<br>Tulis (a) akas, (b) songsangan, (c) kontrapositif bagi implikasi itu, dan nyatakan nilai kebenaran setiap satu.` }),
-    ({ I }) => ({ q: `Bagi implikasi "Jika ${I.p}, maka ${I.q}":<br>(a) Bina akas, songsangan dan kontrapositifnya.<br>(b) Tentukan nilai kebenaran setiap satu. Beri contoh penyangkal bagi yang palsu.` }),
-    ({ I }) => ({ q: `Implikasi: Jika ${I.p}, maka ${I.q}.<br>(a) Adakah implikasi ini benar? (b) Tulis akas dan kontrapositifnya serta nilai kebenaran masing-masing.` })
-  ],
-
-  /* ---------- 3.2.1 Hujah Deduktif ---------- */
-  jenisHujah: [
-    ({ t }) => ({ q: `Tentukan sama ada hujah berikut ialah hujah deduktif atau hujah induktif.<br>${t}` }),
-    ({ t }) => ({ q: `Adakah hujah di bawah deduktif atau induktif? Beri sebab.<br>${t}` }),
-    ({ t, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata hujah berikut ialah hujah ${ans === 'Deduktif' ? 'induktif' : 'deduktif'}. Adakah ${N} betul?<br>${t}` }, salah(N, ans, 'Deduktif: umum → khusus. Induktif: khusus → umum.')); }
-  ],
-  lengkapK: [
-    ({ a }) => ({ q: `Lengkapkan hujah berikut.<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ______`, rev: true }),
-    () => ({ q: 'Berdasarkan premis dalam rajah di bawah, tulis kesimpulan yang sah.' }),
-    ({ a }) => ({ q: `Buat satu kesimpulan secara deduktif daripada dua premis berikut.<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}`, rev: true }),
-    ({ a, bn }) => ({ q: 'Tulis kesimpulan bagi hujah dalam rajah di bawah dan nyatakan bentuk hujah itu.', ans: `Kesimpulan: ${a.K} (${bn})` })
-  ],
-  kenalBentuk: [
-    () => ({ q: 'Nyatakan bentuk hujah deduktif dalam rajah di bawah (Bentuk I, II atau III).' }),
-    ({ a }) => ({ q: `Hujah berikut mengikut bentuk yang mana?<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ${a.K}`, rev: true }),
-    () => ({ q: 'Kenal pasti sama ada hujah di bawah ialah Bentuk I, Bentuk II atau Bentuk III.' })
-  ],
-  lengkapP: [
-    ({ a, which }) => ({ q: `Lengkapkan premis yang tertinggal dalam hujah berikut.<br>Premis 1: ${which === 1 ? '______' : a.P1}<br>Premis 2: ${which === 2 ? '______' : a.P2}<br>Kesimpulan: ${a.K}`, rev: true }),
-    () => ({ q: 'Tulis premis yang tertinggal supaya hujah dalam rajah di bawah menjadi sah.' }),
-    ({ which }) => ({ q: `Rajah di bawah menunjukkan satu hujah yang sah. Nyatakan premis ${which} yang tertinggal.` })
-  ],
-  sah: [
-    () => ({ q: 'Adakah hujah dalam rajah di bawah sah? Beri sebab.' }),
-    ({ a }) => ({ q: `Tentukan sama ada hujah berikut sah atau tidak sah. Jelaskan.<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ${a.K}`, rev: true }),
-    ({ ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata hujah dalam rajah di bawah ${ans.startsWith('Sah') ? 'tidak sah' : 'sah'}. Adakah ${N} betul?` }, salah(N, ans, 'Semak sama ada hujah mengikut Bentuk I, II atau III.')); }
-  ],
-  mun: [
-    () => ({ q: 'Tentukan sama ada hujah dalam rajah di bawah sah dan munasabah. Beri sebab.' }),
-    ({ a }) => ({ q: `Adakah hujah berikut sah? Adakah hujah itu munasabah?<br>Premis 1: ${a.P1}<br>Premis 2: ${a.P2}<br>Kesimpulan: ${a.K}`, rev: true }),
-    () => ({ q: 'Nilaikan hujah di bawah: sah atau tidak sah, munasabah atau tidak munasabah.' })
-  ],
-  dedNum: [
-    ({ p1, p2 }) => ({ q: `Buat kesimpulan secara deduktif.<br>Premis 1: ${p1}<br>Premis 2: ${p2}` }),
-    ({ p1, p2 }) => ({ q: `Lengkapkan hujah deduktif berikut dengan kesimpulan yang sesuai.<br>Premis 1: ${p1}<br>Premis 2: ${p2}<br>Kesimpulan: ______` }),
-    ({ p1, p2 }) => ({ q: `Gunakan penaakulan deduktif untuk menulis kesimpulan bagi:<br>${p1} ${p2}` })
-  ],
-  k121: [
-    ({ S, n }) => ({ q: `Premis 1: Hasil tambah sudut pedalaman sebuah poligon <i>n</i> sisi ialah (<i>n</i> − 2) × 180°.<br>Premis 2: Hasil tambah sudut pedalaman poligon P ialah ${S}°.<br>Buat kesimpulan secara deduktif tentang bilangan sisi poligon P.`, ans: `Poligon P mempunyai ${n} sisi`, work: [`(n − 2) × 180° = ${S}°`, `n − 2 = ${S} ÷ 180 = ${n - 2}`, `n = ${n}`] }),
-    ({ b, f }) => ({ q: `Diberi premis 1: ${b.p1}<br>(a) Tulis premis 2 dan kesimpulan supaya terbentuk hujah ${LGBN[f]} yang sah.<br>(b) Nyatakan bentuk hujah yang tidak sah jika premis 2 ialah "${lgCap(b.q)}".`, ans: f === 2 ? `(a) Premis 2: ${lgCap(b.p)}. Kesimpulan: ${lgCap(b.q)}. (b) Mengesahkan akibat; kesimpulan "${lgCap(b.p)}" tidak pasti benar` : `(a) Premis 2: ${lgCap(b.nq)}. Kesimpulan: ${lgCap(b.np)}. (b) Mengesahkan akibat; kesimpulan "${lgCap(b.p)}" tidak pasti benar`, work: [f === 2 ? 'Bentuk II: premis 2 mengesahkan antejadian p, kesimpulan q.' : 'Bentuk III: premis 2 menafikan akibat q, kesimpulan ~p.', 'Premis 2 yang mengesahkan q tidak memastikan p benar (tidak sah).'] }),
-    ({ m }) => ({ q: `Premis 1: ${m.P1}<br>Premis 2: ${m.P2}<br>Kesimpulan: ${m.K}<br>(a) Adakah hujah ini sah? (b) Adakah hujah ini munasabah? Beri sebab bagi setiap jawapan.`, ans: `(a) ${m.sah ? 'Sah' : 'Tidak sah'} (b) ${m.mun ? 'Munasabah' : 'Tidak munasabah'}`, work: m.why })
-  ],
-
-  /* ---------- 3.2.4 Hujah Induktif ---------- */
-  umum: [
-    ({ rows }) => ({ q: `Buat satu kesimpulan umum secara induktif bagi senarai nombor yang mengikut pola berikut:<br>${rows.join(', &nbsp;')}, ...` }),
-    ({ rows, seq }) => ({ q: `Senarai nombor ${seq.join(', ')}, ... mengikut pola ${rows.join('; ')}. Tulis kesimpulan umum bagi pola itu.` }),
-    ({ rows }) => ({ q: `Perhatikan pola ini: ${rows.join(', ')}. Apakah kesimpulan umum yang boleh dibuat secara induktif?` })
-  ],
-  umumNom: [
-    ({ seq }) => ({ q: `Buat kesimpulan umum secara induktif bagi senarai nombor ${seq.join(', ')}, ...` }),
-    ({ seq }) => ({ q: 'Rajah di bawah menunjukkan sebutan pertama hingga keempat suatu pola. Tulis kesimpulan umum bagi pola itu.', rev: false }),
-    ({ seq }) => ({ q: `Senarai nombor ${seq.join(', ')}, ... boleh ditulis dalam bentuk umum. Tentukan bentuk umum itu.` })
-  ],
-  sebutan: [
-    ({ rows, N }) => ({ q: `Diberi ${rows.join(', ')}, ...<br>(a) Buat kesimpulan umum secara induktif. (b) Hitung sebutan ke-${N}.` }),
-    ({ ex, N }) => ({ q: `Kesimpulan umum bagi suatu pola nombor ialah ${ex}, n = 1, 2, 3, ... Hitung sebutan ke-${N}.`, ans: null }),
-    ({ seq, N }) => ({ q: `Pola ${seq.join(', ')}, ... dalam rajah di bawah mengikut satu rumus umum. Cari rumus itu dan sebutan ke-${N}.` })
-  ],
-  kuat: [
-    ({ t }) => ({ q: `Tentukan sama ada hujah induktif berikut kuat atau lemah.<br>${t}` }),
-    ({ t }) => ({ q: `Adakah hujah ini kuat atau lemah? Beri sebab.<br>${t}` }),
-    ({ t, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata hujah berikut ialah hujah induktif yang ${ans === 'Kuat' ? 'lemah' : 'kuat'}. Adakah ${N} betul?<br>${t}` }, salah(N, ans, 'Hujah kuat: kesimpulan berkemungkinan besar benar berdasarkan premis.')); }
-  ],
-  yakin: [
-    ({ t }) => ({ q: `Tentukan sama ada hujah induktif berikut kuat atau lemah, dan sama ada ia meyakinkan.<br>${t}` }),
-    ({ t }) => ({ q: `Nilaikan hujah di bawah: kuat atau lemah? Meyakinkan atau tidak meyakinkan?<br>${t}` }),
-    ({ t }) => ({ q: `Adakah hujah berikut meyakinkan? Jelaskan dengan merujuk kepada kekuatan hujah dan kebenaran premis.<br>${t}` })
-  ],
-  masalah: [
-    ({ c }) => ({ q: c.q1 }),
-    ({ c }) => ({ q: c.q2 }),
-    ({ c }) => ({ q: c.q3 })
-  ]
+/* =================== pernyataan tunggal: { s, ns, v, w } =================== */
+const lgSt = (s, ns, v, w) => ({ s, ns, v, w });
+const LGUNIT = [['1.5 jam', '90 minit', 1, '1.5 × 60 = 90'], ['2.4 kg', '240 g', 0, '2.4 × 1\u00a0000 = 2\u00a0400'], ['0.35 m', '35 cm', 1, '0.35 × 100 = 35'], ['5 minit', '500 saat', 0, '5 × 60 = 300'], ['0.6 km', '60 m', 0, '0.6 × 1\u00a0000 = 600'], ['7.2 cm', '72 mm', 1, '7.2 × 10 = 72'], ['3 hari', '72 jam', 1, '3 × 24 = 72'], ['4 minggu', '30 hari', 0, '4 × 7 = 28']];
+const LGGEO = [['segi empat sama', 'mempunyai', 'empat paksi simetri', 1, 'Segi empat sama mempunyai empat paksi simetri.'], ['kuboid', 'mempunyai', '12 tepi', 1, 'Kuboid mempunyai 12 tepi, 8 bucu dan 6 permukaan.'], ['kubus', 'mempunyai', '12 bucu', 0, 'Kubus mempunyai 8 bucu.'], ['oktagon', 'mempunyai', 'lapan sisi', 1, 'Oktagon mempunyai lapan sisi.'], ['heksagon', 'mempunyai', 'tujuh bucu', 0, 'Heksagon mempunyai enam bucu.'], ['segi tiga sama sisi', 'mempunyai', 'tiga paksi simetri', 1, 'Segi tiga sama sisi mempunyai tiga paksi simetri.'], ['silinder', 'mempunyai', 'dua permukaan melengkung', 0, 'Silinder mempunyai satu permukaan melengkung.'], ['pentagon', 'mempunyai', 'lima pepenjuru', 1, 'Pentagon mempunyai lima pepenjuru.']];
+const LGKUASA = [[2, 5, 32, 10], [3, 4, 81, 12], [5, 3, 125, 15], [2, 6, 64, 12], [4, 3, 64, 12], [7, 2, 49, 14], [10, 3, 1000, 30]];
+const LGN = {
+  gandaan: r => { const b = r.p([6, 7, 8, 9, 11, 12, 13]), k = r.i(4, 12), v = r.i(0, 1), n = b * k + (v ? 0 : r.i(1, b - 1)); return lgSt(`${n} ialah gandaan ${b}`, `${n} bukan gandaan ${b}`, !!v, v ? `${n} = ${b} × ${k}` : `${n} ÷ ${b} = ${k} baki ${n - b * k}`); },
+  faktor: r => { const d = r.p([4, 6, 7, 8, 9, 12, 14, 15]), k = r.i(3, 9), v = r.i(0, 1), n = d * k + (v ? 0 : r.i(1, d - 1)); return lgSt(`${d} ialah faktor bagi ${n}`, `${d} bukan faktor bagi ${n}`, !!v, v ? `${n} ÷ ${d} = ${k}` : `${n} ÷ ${d} = ${k} baki ${n - d * k}`); },
+  perdana: r => { const v = r.i(0, 1), n = v ? r.p([23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]) : r.p([27, 33, 39, 49, 51, 57, 63, 69, 77, 87, 91]); let d = 2; while (n % d) d++; return lgSt(`${n} ialah nombor perdana`, `${n} bukan nombor perdana`, !!v, v ? `${n} hanya mempunyai dua faktor, iaitu 1 dan ${n}.` : `${n} = ${d} × ${n / d}`); },
+  kuasa2: r => { const a = r.i(6, 15), v = r.i(0, 1), n = a * a + (v ? 0 : r.p([-3, 2, 4, 5])); return lgSt(`${n} ialah nombor kuasa dua sempurna`, `${n} bukan nombor kuasa dua sempurna`, !!v, v ? `${n} = ${a}²` : n > a * a ? `${a}² = ${a * a} dan ${a + 1}² = ${(a + 1) ** 2}` : `${a - 1}² = ${(a - 1) ** 2} dan ${a}² = ${a * a}`); },
+  banding: r => { let a, b; do { a = r.i(-12, 5); b = r.i(-12, 5); } while (a === b || a > 0 && b > 0); const besar = r.i(0, 1), v = besar ? a > b : a < b, t = besar ? 'lebih besar' : 'lebih kecil'; return lgSt(`${lgV(a)} ${t} daripada ${lgV(b)}`, `${lgV(a)} tidak ${t} daripada ${lgV(b)}`, v, `Pada garis nombor, ${lgV(a)} terletak di sebelah ${a > b ? 'kanan' : 'kiri'} ${lgV(b)}.`); },
+  kuasa: r => { const [a, n, y, x] = r.p(LGKUASA), v = r.i(0, 1); return lgSt(`${a}${LGSUP[n]} sama dengan ${lgV(v ? y : x)}`, `${a}${LGSUP[n]} tidak sama dengan ${lgV(v ? y : x)}`, !!v, `${a}${LGSUP[n]} = ${Array(n).fill(a).join(' × ')} = ${lgV(y)}`); },
+  unit: r => { const [a, b, v, w] = r.p(LGUNIT); return lgSt(`${a} bersamaan dengan ${b}`, `${a} tidak bersamaan dengan ${b}`, !!v, w); },
+  geo: r => { const [a, k, b, v, w] = r.p(LGGEO); return lgSt(`${a} ${k} ${b}`, `${a} tidak ${k} ${b}`, !!v, w); },
+  set: r => { const b = r.i(2, 5), S = [1, 2, 3, 4].map(k => k * b), v = r.i(0, 1), x = v ? r.p(S) : r.p(S) + 1; return lgSt(`${x} ∈ {${S.join(', ')}}`, `${x} ∉ {${S.join(', ')}}`, !!v, `${x} ${v ? 'ialah' : 'bukan'} unsur bagi set itu.`); }
 };
+const LGNK = Object.keys(LGN);
+const lgDuaSt = r => lgAmbil(r, LGNK, 2).map(k => LGN[k](r));
 
-/* =================== pembina soalan (r = lgRG atau lgRW) =================== */
-const LG = {};
-/* ---------- 3.1.1 ---------- */
-LG.kenal = (r, k) => {
-  const mode = k == null ? r.i(0, 2) : k % 3;
-  if (mode === 0) { const [a, why] = r.p(LGNOT); return GEN_LQ('kenal', { a, isSt: false, ans: 'Bukan pernyataan', work: [`Ayat ini ${why.startsWith('nilai') ? 'tidak mempunyai nilai kebenaran yang tetap kerana ' + why : 'ialah ' + why}, maka ia bukan pernyataan.`] }); }
-  const o = lgSt(r, null, mode === 1);
-  return GEN_LQ('kenal', { a: o.s + '.', isSt: true, ans: `Pernyataan (${lgLow(lgBP(o.v))})`, work: ['Ayat ini boleh ditentukan sama ada benar atau palsu, maka ia ialah pernyataan.', `${o.why} Maka pernyataan ini ${lgLow(lgBP(o.v))}.`] });
+/* =================== 3.1.1, 3.1.2 Pernyataan dan penafian =================== */
+const X = lgI('x');
+const LGAYAT = {
+  bukan: [['Berapakah bilangan sisi sebuah heksagon?', 'tanya'], ['Adakah 51 nombor perdana?', 'tanya'], ['Di manakah letaknya Muzium Negara?', 'tanya'], ['Pada pukul berapakah bas itu bertolak?', 'tanya'], ['Lukis sebuah bulatan yang berjejari 5 cm.', 'perintah'], ['Sila beratur sebelum menaiki bas.', 'perintah'], ['Hantar buku latihan anda esok.', 'perintah'], ['Selesaikan persamaan 2' + X + ' + 1 = 9.', 'perintah'], ['Wah, tingginya bangunan itu!', 'seruan'], ['Aduh, sakitnya kaki saya!', 'seruan'], [X + ' + 4 = 9', 'x'], ['2' + lgI('y') + ' − 1 &gt; 7', 'y'], ['3' + lgI('k') + ' + 2 = 11', 'k']],
+  ya: [['Sebuah kubus mempunyai 12 tepi.', 1], ['Ipoh ialah ibu negeri Perak.', 1], ['7 + 5 = 13', 0], ['−9 &lt; −4', 1], ['Semua nombor perdana ialah nombor ganjil.', 0], ['8 ∈ {2, 4, 6}', 0], ['1 km = 100 m', 0], ['Seminggu mempunyai tujuh hari.', 1], ['√36 = 6', 1], ['4² + 3² = 7²', 0], ['Pulau Langkawi terletak di Kedah.', 1], ['(' + X + ' + 3)² = ' + X + '² + 6' + X + ' + 9', 1]]
 };
-LG.nilai = (r, k) => {
-  const o = lgSt(r, k == null ? null : LGKINDS[k % LGKINDS.length]);
-  return GEN_LQ('nilai', { s: o.s, v: o.v, ans: lgBP(o.v), work: [o.why] });
+LG.kenal = r => {
+  const j = r.p(['tanya', 'perintah', 'seruan', 'x']), b = LGAYAT.bukan.filter(x => (j === 'x' ? x[1].length === 1 : x[1] === j)), y = lgAmbil(r, LGAYAT.ya, 2), A = lgShuf(r, [[r.p(b)[0], null], y[0], y[1]]), K = { tanya: 'ayat tanya', perintah: 'ayat perintah', seruan: 'ayat seruan' };
+  return lgQ(lgJ('Tentukan sama ada setiap ayat yang berikut ialah pernyataan atau bukan pernyataan. Berikan justifikasi anda.', ...A.map(x => x[0])), lgA(...A.map(x => (x[1] == null ? 'Bukan pernyataan kerana nilai kebenarannya tidak dapat ditentukan.' : `Pernyataan kerana ayat itu ${lgBk(x[1])}.`))), ['Pernyataan ialah ayat yang benar atau palsu, tetapi bukan kedua-duanya.', j === 'x' ? 'Nilai kebenaran ayat yang mempunyai pemboleh ubah itu bergantung pada nilai pemboleh ubahnya.' : `Terdapat satu ${K[j]}. ${lgCap(K[j])} bukan pernyataan.`]);
 };
-LG.nafi = (r, k) => {
-  const o = lgSt(r, k == null ? null : LGKINDS[(k * 2 + 1) % LGKINDS.length]);
-  return GEN_LQ('nafi', { s: o.s, ans: `~p: ${o.ns} (${lgLow(lgBP(!o.v))})`, work: [`p ${lgLow(lgBP(o.v))}: ${o.why}`, 'Tambah perkataan "bukan" atau "tidak" untuk membentuk ~p.', `Penafian menterbalikkan nilai kebenaran, maka ~p ${lgLow(lgBP(!o.v))}.`] }, { fig: lgCards([['p', o.s, 'tr', o.v], ['~p', '?', 'pk']], 'Pernyataan p dan penafiannya'), figAns: lgCards([['p', o.s, 'tr', o.v], ['~p', o.ns, 'pk', !o.v]], 'Pernyataan p dan penafiannya') });
+LG.nilai = r => { const [a, b] = lgDuaSt(r); return lgQ(lgJ('Tentukan sama ada setiap pernyataan yang berikut benar atau palsu.', lgT(a.s), lgT(b.s)), lgA(lgB(a.v), lgB(b.v)), [`(a) ${a.w}`, `(b) ${b.w}`]); };
+LG.nafi = r => { const o = LGN[r.p(LGNK.filter(k => k !== 'set'))](r); return lgQ(`Bentuk satu penafian (~<i>p</i>) bagi pernyataan <i>p</i> dengan menggunakan perkataan “tidak” atau “bukan”. Kemudian, tentukan nilai kebenaran penafian itu.<br><i>p</i>: ${lgT(o.s)}`, `~<i>p</i>: ${lgT(o.ns)}<br>${lgB(!o.v)}`, [o.w, `<i>p</i> adalah ${lgBk(o.v)}, maka ~<i>p</i> adalah ${lgBk(!o.v)}.`]); };
+LG.bina = (r, i) => {
+  const [S, a, w] = lgPilih(r, i, [['15, 8, 21, +, &gt;', '15 + 8 &gt; 21', '15 + 8 = 23'], ['{4, 8}, {2, 4, 6, 8}, ⊂', '{4, 8} ⊂ {2, 4, 6, 8}', 'Semua unsur bagi {4, 8} terdapat dalam {2, 4, 6, 8}.'], ['6, 7, 45, ×, &lt;', '6 × 7 &lt; 45', '6 × 7 = 42'], ['√49, 3, 10, +, =', '√49 + 3 = 10', '√49 = 7'], ['−12, −5, 7, −, =', '−5 − 7 = −12', '−5 − 7 = −12'], ['3², 4², 5², +, =', '3² + 4² = 5²', '9 + 16 = 25'], ['9, {3, 6, 9}, ∈', '9 ∈ {3, 6, 9}', '9 ialah unsur bagi {3, 6, 9}.'], ['2³, 3², &gt;', '3² &gt; 2³', '3² = 9 dan 2³ = 8']]);
+  return lgQ(`Bina satu pernyataan yang benar dengan menggunakan semua angka dan simbol yang berikut.<br>${S.replace(/, (?=[^{}]*(\{|$))/g, ',&ensp;')}`, `Contoh jawapan: ${a}`, [w, 'Terima jawapan lain yang betul.']);
 };
-LG.kuant = (r, k) => {
-  const L = k == null ? LGQ : LGQ.filter((x, i) => i % 2 === k % 2), [s, v, why] = r.p(L);
-  return GEN_LQ('kuant', { s, ans: `${lgBP(v)}. ${why}`, work: [s.startsWith('Semua') ? '"Semua" benar hanya jika setiap objek memenuhi syarat.' : '"Sebilangan" benar jika sekurang-kurangnya satu objek memenuhi syarat.', why] });
-};
-LG.betul = r => {
-  const [s, , why, fix] = r.p(LGQ.filter(x => x[3]));
-  return GEN_LQ('betul', { s, ans: fix + '.', work: [`Pernyataan asal palsu: ${why}`, `Tukar "Semua" kepada "Sebilangan": ${fix}.`] });
+const LGOBJ = [['Pentagon', 'mempunyai lima bucu', 1, 'Setiap pentagon mempunyai lima bucu.'], ['Nombor perdana', 'ialah nombor ganjil', 0, '3 dan 5 ialah nombor ganjil, tetapi 2 ialah nombor genap.'], ['Gandaan 8', 'ialah gandaan 4', 1, '8 = 4 × 2, maka setiap gandaan 8 ialah gandaan 4.'], ['Segi tiga', 'mempunyai satu sudut tegak', 0, 'Ada segi tiga yang bersudut tegak dan ada yang tidak.'], ['Segi empat sama', 'mempunyai empat sisi yang sama panjang', 1, 'Setiap segi empat sama mempunyai empat sisi yang sama panjang.'], ['Faktor bagi 12', 'ialah nombor genap', 0, '2 dan 4 ialah nombor genap, tetapi 3 ialah nombor ganjil.'], ['Kuboid', 'mempunyai enam permukaan', 1, 'Setiap kuboid mempunyai enam permukaan.'], ['Bulatan', 'mempunyai jejari 5 cm', 0, 'Jejari bulatan boleh berbeza.'], ['Gandaan 3', 'ialah nombor genap', 0, '6 ialah nombor genap, tetapi 9 ialah nombor ganjil.'], ['Nombor kuasa dua sempurna', 'boleh dibahagi tepat dengan 4', 0, '16 boleh dibahagi tepat dengan 4, tetapi 9 tidak boleh.']];
+LG.kuant = r => { const [a, b, v, w] = r.p(LGOBJ), k = v ? 'Semua' : 'Sebilangan'; return lgQ('Jadual menunjukkan satu objek dan cirinya. Tulis satu pernyataan yang benar dengan menggunakan “semua” atau “sebilangan”.', `${k} ${a[0].toLowerCase() + a.slice(1)} ${b}.`, [w, `Maka, gunakan “${k.toLowerCase()}”.`], lgTbl(['Objek', 'Ciri'], [[a, lgCap(b)]])); };
+const LGSEMUA = [['Semua gandaan 9 ialah gandaan 3.', 1, '9 = 3 × 3, maka setiap gandaan 9 ialah gandaan 3.'], ['Semua nombor perdana ialah nombor ganjil.', 0, '2 ialah nombor perdana, tetapi 2 ialah nombor genap.'], ['Semua segi empat selari mempunyai sudut tegak.', 0, 'Segi empat selari dengan sudut 60° dan 120° tidak mempunyai sudut tegak.'], ['Semua faktor bagi 18 ialah nombor genap.', 0, '9 ialah faktor bagi 18, tetapi 9 ialah nombor ganjil.'], ['Semua segi empat sama ialah rombus.', 1, 'Setiap segi empat sama mempunyai empat sisi yang sama panjang.'], ['Semua nombor kuasa dua sempurna ialah nombor genap.', 0, '9 = 3², tetapi 9 ialah nombor ganjil.'], ['Semua integer lebih besar daripada 0.', 0, '−3 ialah integer, tetapi −3 kurang daripada 0.'], ['Semua gandaan 10 berakhir dengan digit 0.', 1, 'Mendarab satu integer dengan 10 menghasilkan digit terakhir 0.']];
+const LGSEB = [['Sebilangan segi tiga mempunyai sudut cakah.', 1, 'Contohnya, segi tiga dengan sudut 120°, 40° dan 20°.'], ['Sebilangan gandaan 5 ialah gandaan 10.', 1, '20 ialah gandaan 10, tetapi 15 bukan gandaan 10.'], ['Sebilangan nombor ganjil boleh dibahagi tepat dengan 2.', 0, 'Setiap nombor ganjil berbaki 1 apabila dibahagi dengan 2.'], ['Sebilangan poligon mempunyai lima sisi.', 1, 'Pentagon mempunyai lima sisi, tetapi segi tiga tidak.'], ['Sebilangan segi tiga mempunyai dua sudut cakah.', 0, 'Hasil tambah dua sudut cakah melebihi 180°.'], ['Sebilangan nombor genap ialah gandaan 6.', 1, '12 ialah gandaan 6, tetapi 8 bukan gandaan 6.']];
+LG.semua = (r, i) => { const A = lgShuf(r, i == null ? [r.p(LGSEMUA), r.p(LGSEB)] : [LGSEMUA[(i * 3 + 1) % 8], LGSEB[i % 6]]); return lgQ(lgJ('Tentukan sama ada setiap pernyataan yang berikut benar atau palsu. Sekiranya palsu, berikan sebab.', ...A.map(x => x[0])), lgA(...A.map(x => (x[1] ? 'Benar' : `Palsu. ${x[2]}`))), A.map((x, i) => `(${'ab'[i]}) ${x[2]}`)); };
+LG.identiti = (r, i) => {
+  const t = i == null ? r.i(0, 4) : i % 5, a = r.i(2, 7), k = r.i(2, 5);
+  const [s, v, w] = [[`(${X} + ${a})² = ${X}² + ${a * a}`, 0, [`Andaikan ${X} = 1.`, `(1 + ${a})² = ${(1 + a) ** 2} tetapi 1² + ${a * a} = ${1 + a * a}`]], [`(${X} + ${a})(${X} − ${a}) = ${X}² − ${a * a}`, 1, [`(${X} + ${a})(${X} − ${a}) = ${X}² − ${a}${X} + ${a}${X} − ${a * a}`, `= ${X}² − ${a * a}`]], [`${k}(${X} + ${a}) = ${k}${X} + ${a}`, 0, [`Andaikan ${X} = 1.`, `${k}(1 + ${a}) = ${k * (1 + a)} tetapi ${k}(1) + ${a} = ${k + a}`]], [`(${X} − ${a})² = ${X}² − ${2 * a}${X} + ${a * a}`, 1, [`(${X} − ${a})² = ${X}² − ${a}${X} − ${a}${X} + ${a * a}`, `= ${X}² − ${2 * a}${X} + ${a * a}`]], [`(${X} − ${a})² = ${X}² − ${a * a}`, 0, [`Andaikan ${X} = 1.`, `(1 − ${a})² = ${(1 - a) ** 2} tetapi 1² − ${a * a} = ${lgV(1 - a * a)}`]]][t];
+  return lgQ(`Tentukan sama ada pernyataan yang berikut benar atau palsu bagi semua nilai ${X}. Sekiranya palsu, buktikan.<br>${s}`, v ? 'Benar' : `Palsu. Apabila ${X} = 1, ${w[1]}.`, w.concat([v ? 'Ruas kiri sentiasa sama dengan ruas kanan.' : 'Ruas kiri tidak sama dengan ruas kanan.']));
 };
 LG.nafiSemua = r => {
-  const [s, v, why] = r.p(LGQ.filter(x => x[0].startsWith('Semua'))), ns = 'Bukan semua ' + lgLow(s.slice(6));
-  return GEN_LQ('nafiSemua', { s, ns, v, ans: `~p: ${ns} (${lgLow(lgBP(!v))})`, work: [`p ${lgLow(lgBP(v))}: ${why}`, 'Penafian bagi "semua" ialah "bukan semua".', `~p ${lgLow(lgBP(!v))}.`] });
+  const [a, b, c, v, w] = r.p([['gandaan 3', 'ialah gandaan 6', 'bukan gandaan 6', 0, '9 ialah gandaan 3, tetapi bukan gandaan 6'], ['gandaan 8', 'ialah nombor genap', 'bukan nombor genap', 1, 'setiap gandaan 8 boleh dibahagi tepat dengan 2'], ['nombor ganjil', 'ialah nombor perdana', 'bukan nombor perdana', 0, '9 ialah nombor ganjil, tetapi bukan nombor perdana'], ['segi empat tepat', 'ialah segi empat sama', 'bukan segi empat sama', 0, 'segi empat tepat berukuran 5 cm × 3 cm bukan segi empat sama'], ['kubus', 'ialah kuboid', 'bukan kuboid', 1, 'setiap kubus mempunyai enam permukaan yang berbentuk segi empat tepat'], ['faktor bagi 20', 'ialah nombor genap', 'bukan nombor genap', 0, '5 ialah faktor bagi 20, tetapi 5 bukan nombor genap']]), N = r.p(LGNAMA);
+  return lgQ(`${N} menulis penafian bagi pernyataan “Semua ${a} ${b}” sebagai “Semua ${a} ${c}”. Adakah ${N} betul? Tulis penafian yang betul dan nyatakan nilai kebenarannya.`, `Tidak betul. Penafian yang betul ialah “Bukan semua ${a} ${b}”.<br>${lgB(!v)}`, ['Penafian bagi pernyataan “semua” ditulis dengan “bukan semua”.', `Pernyataan asal adalah ${lgBk(v)} kerana ${w}.`, `Maka, penafiannya adalah ${lgBk(!v)}.`]);
 };
-LG.k111 = r => {
-  const [A, B] = lgSt2(r);
-  const L = lgShuf(r, [0, 1, 2, 3].map(i => {
-    if (i < 2) { const [a, why] = r.p(LGNOT.slice(i * 7, i * 7 + 7)); return { a, ans: 'Bukan pernyataan', why: `${why}, bukan pernyataan` }; }
-    const o = lgSt(r, null, i === 2); return { a: o.s, ans: `Pernyataan ${lgLow(lgBP(o.v))}`, why: o.why };
-  }));
-  const fx = r.p([12, 18, 20, 24, 30, 36]), fs = [...Array(fx)].map((_, i) => i + 1).filter(d => fx % d === 0 && d > 1 && d < fx), okv = r.p(fs);
-  let bad; do bad = r.i(5, 11); while (fx % bad === 0);
-  return GEN_LQ('k111', { A, B, L, fx, okv, bad });
+LG.k111 = lgKes([
+  r => { const [n, A] = r.p([[36, [['36 ialah nombor kuasa dua sempurna', 'bukan nombor kuasa dua sempurna', 1, '36 = 6²'], ['36 ialah gandaan 8', 'bukan gandaan 8', 0, '36 ÷ 8 = 4 baki 4'], ['36 mempunyai sembilan faktor', 'tidak mempunyai sembilan faktor', 1, 'Faktor bagi 36: 1, 2, 3, 4, 6, 9, 12, 18, 36']]], [45, [['45 ialah gandaan 9', 'bukan gandaan 9', 1, '45 = 9 × 5'], ['45 ialah nombor perdana', 'bukan nombor perdana', 0, '45 = 3 × 15'], ['45 mempunyai enam faktor', 'tidak mempunyai enam faktor', 1, 'Faktor bagi 45: 1, 3, 5, 9, 15, 45']]], [64, [['64 ialah nombor kuasa tiga sempurna', 'bukan nombor kuasa tiga sempurna', 1, '64 = 4³'], ['64 ialah nombor kuasa dua sempurna', 'bukan nombor kuasa dua sempurna', 1, '64 = 8²'], ['64 ialah gandaan 6', 'bukan gandaan 6', 0, '64 ÷ 6 = 10 baki 4']]]]), N = lgAmbil(r, LGNAMA, 3), P = A.findIndex(x => !x[2]); return { q: lgJ(`Jadual menunjukkan pernyataan yang dibuat oleh tiga orang murid tentang nombor ${n}.`, 'Siapakah yang membuat pernyataan palsu? Berikan sebab untuk jawapan anda.', 'Tulis penafian bagi pernyataan palsu itu dan nyatakan nilai kebenarannya.'), ans: lgA(`${N[P]}, kerana ${A[P][3]}.`, `${n} ${A[P][1]}. Benar`), work: A.map((x, i) => `${N[i]}: ${x[3]} (${lgBk(x[2])})`), fig: lgTbl(['Murid', 'Pernyataan'], A.map((x, i) => [N[i], x[0] + '.'])) }; },
+  r => { const [D, a] = r.p([[[32, 28, 35, 31], 30], [[26, 33, 29, 34], 25], [[38, 37, 40, 34], 35], [[27, 24, 30, 29], 28]]), K = ['4 Amanah', '4 Bestari', '4 Cekal', '4 Dedikasi'], S = D.every(x => x > a), E = D.filter(x => x % 2 === 0).length, kur = D.findIndex(x => x <= a); return { q: lgJ('Jadual menunjukkan bilangan murid dalam empat buah kelas Tingkatan 4.', `Tentukan sama ada pernyataan “Semua kelas mempunyai lebih daripada ${a} orang murid” benar atau palsu.`, 'Tulis penafian bagi pernyataan di (a) dan nyatakan nilai kebenarannya.', 'Tulis satu pernyataan yang benar tentang empat kelas itu dengan menggunakan “sebilangan”.'), ans: lgA(S ? 'Benar' : `Palsu. ${K[kur]} mempunyai ${D[kur]} orang murid.`, `Bukan semua kelas mempunyai lebih daripada ${a} orang murid. ${lgB(!S)}`, 'Contoh jawapan: Sebilangan kelas mempunyai bilangan murid yang genap.'), work: [`Bilangan murid: ${D.join(', ')}`, S ? `Setiap bilangan lebih besar daripada ${a}.` : `${D[kur]} tidak lebih besar daripada ${a}.`, `Bilangan genap: ${D.filter(x => x % 2 === 0).join(', ')} (${E} daripada 4 kelas)`, 'Terima jawapan lain yang betul bagi (c).'], fig: lgTbl(['Kelas', 'Bilangan murid'], K.map((k, i) => [k, D[i]])) }; },
+  r => { const [a, va, wa, b, vb, wb] = r.p([['Semua poligon itu ialah poligon sekata.', 0, 'R ialah segi empat tepat yang sisinya tidak sama panjang.', 'Sebilangan poligon itu mempunyai empat sisi.', 1, 'Q dan R mempunyai empat sisi, tetapi P, S dan T tidak.'], ['Semua poligon itu mempunyai kurang daripada tujuh sisi.', 1, 'Bilangan sisi ialah 3, 4, 4, 5 dan 6.', 'Sebilangan poligon itu mempunyai tujuh bucu.', 0, 'Tiada poligon yang mempunyai tujuh bucu.'], ['Semua poligon itu mempunyai pepenjuru.', 0, 'P ialah segi tiga yang tidak mempunyai pepenjuru.', 'Sebilangan poligon itu mempunyai lebih daripada empat sisi.', 1, 'S dan T mempunyai lebih daripada empat sisi, tetapi P, Q dan R tidak.']]); const k = t => t.replace(/\b([PQRST])\b/g, '<i>$1</i>'); return { q: lgJ('Gambar rajah menunjukkan lima poligon. <i>P</i>, <i>Q</i>, <i>S</i> dan <i>T</i> ialah poligon sekata manakala <i>R</i> ialah segi empat tepat dengan panjang yang melebihi lebarnya. Tentukan sama ada setiap pernyataan yang berikut benar atau palsu. Berikan sebab untuk jawapan anda.', a, b), ans: lgA(`${lgB(va)}. ${k(wa)}`, `${lgB(vb)}. ${k(wb)}`), work: ['<i>P</i>: segi tiga sama sisi, <i>Q</i>: segi empat sama, <i>R</i>: segi empat tepat, <i>S</i>: pentagon sekata, <i>T</i>: heksagon sekata', `(a) ${k(wa)}`, `(b) ${k(wb)}`], fig: lgLima() }; },
+  r => { const [h, a, b, c] = r.p([['kunci', 'merah', 'biru', 'hijau'], ['hadiah', 'kuning', 'ungu', 'putih'], ['cincin', 'perak', 'emas', 'hitam']]); return { q: lgJ(`Sebuah kotak ${a}, sebuah kotak ${b} dan sebuah kotak ${c} diletakkan di atas meja. Hanya satu daripada kotak itu mengandungi ${h}. Jadual menunjukkan pernyataan yang ditulis pada setiap kotak. Hanya <b>satu</b> daripada tiga pernyataan itu benar.<br>Di dalam kotak yang manakah ${h} itu berada? Berikan sebab untuk jawapan anda.`), ans: `Kotak ${b}. Jika ${h} itu berada di dalam kotak ${b}, hanya pernyataan pada kotak ${c} yang benar.`, work: [`Andaikan ${h} di dalam kotak ${a}: pernyataan kotak ${a} dan kotak ${b} benar (dua benar).`, `Andaikan ${h} di dalam kotak ${b}: hanya pernyataan kotak ${c} benar (satu benar).`, `Andaikan ${h} di dalam kotak ${c}: pernyataan kotak ${b} dan kotak ${c} benar (dua benar).`, `Maka, ${h} itu berada di dalam kotak ${b}.`], fig: lgTbl(['Kotak', 'Pernyataan'], [[lgCap(a), `${lgCap(h)} berada di dalam kotak ini.`], [lgCap(b), `${lgCap(h)} tidak berada di dalam kotak ini.`], [lgCap(c), `${lgCap(h)} tidak berada di dalam kotak ${a}.`]]) }; },
+  r => { const [a, b, x] = r.p([[2, 3, 4], [3, 5, 6], [4, 1, 5], [5, 2, 3]]), c = a * x + b; return { q: lgJ(`Diberi ayat ${a}${X} + ${b} = ${c}.`, 'Mengapakah ayat itu bukan pernyataan?', `Cari nilai ${X} yang menjadikan ayat itu satu pernyataan yang benar.`, `Berikan satu nilai ${X} yang menjadikan ayat itu satu pernyataan yang palsu. Tunjukkan pengiraan anda.`), ans: lgA(`Nilai kebenarannya tidak dapat ditentukan kerana nilai ${X} tidak diketahui.`, `${X} = ${x}`, `Contoh jawapan: ${X} = 1, kerana ${a}(1) + ${b} = ${a + b}, bukan ${c}.`), work: [`${a}${X} = ${c} − ${b} = ${a * x}`, `${X} = ${a * x} ÷ ${a} = ${x}`, `Sebarang nilai ${X} selain ${x} menjadikan ayat itu palsu.`] }; }
+]);
+
+/* =================== 3.1.3 Pernyataan majmuk =================== */
+const LGMAJ = [['3 ialah faktor perdana bagi 15', '5 ialah faktor perdana bagi 15', '3 @ 5 ialah faktor perdana bagi 15', 1, 1], ['silinder mempunyai dua permukaan rata', 'silinder mempunyai dua permukaan melengkung', 'silinder mempunyai dua permukaan rata @ dua permukaan melengkung', 1, 0], ['segi empat selari ialah sisi empat', 'trapezium ialah sisi empat', 'segi empat selari @ trapezium ialah sisi empat', 1, 1], ['18 ialah gandaan 6', '18 ialah gandaan 4', '18 ialah gandaan 6 @ gandaan 4', 1, 0], ['−5 ialah integer', '0.5 ialah integer', '−5 @ 0.5 ialah integer', 1, 0], ['√25 = 5', '5² = 10', '√25 = 5 @ 5² = 10', 1, 0], ['kubus mempunyai enam permukaan', 'kubus mempunyai lapan bucu', 'kubus mempunyai enam permukaan @ lapan bucu', 1, 1], ['64 ialah nombor kuasa dua sempurna', '64 ialah nombor kuasa tiga sempurna', '64 ialah nombor kuasa dua sempurna @ nombor kuasa tiga sempurna', 1, 1], ['21 ialah nombor perdana', '27 ialah nombor perdana', '21 @ 27 ialah nombor perdana', 0, 0], ['14 ialah faktor bagi 40', '8 ialah faktor bagi 40', '14 @ 8 ialah faktor bagi 40', 0, 1], ['heksagon mempunyai lima sisi', 'heksagon mempunyai lima bucu', 'heksagon mempunyai lima sisi @ lima bucu', 0, 0], ['2 + 6 = 26', '2 × 6 = 12', '2 + 6 = 26 @ 2 × 6 = 12', 0, 1]];
+const lgMaj = (a, b, c) => (c === 'dan' ? a && b : a || b);
+const lgSebabMaj = (a, b, c) => (c === 'dan' ? (a && b ? 'Kedua-dua <i>p</i> dan <i>q</i> adalah benar.' : 'Bukan kedua-dua <i>p</i> dan <i>q</i> adalah benar.') : (a || b ? 'Sekurang-kurangnya satu daripada <i>p</i> dan <i>q</i> adalah benar.' : 'Kedua-dua <i>p</i> dan <i>q</i> adalah palsu.'));
+LG.gabung = (r, i) => { const [p, q, s, a, b] = r.p(LGMAJ), c = (i == null ? r.i(0, 1) : i % 2) ? 'atau' : 'dan'; return lgQ(`Gabungkan pernyataan <i>p</i> dan pernyataan <i>q</i> dengan menggunakan perkataan “${c}”. Seterusnya, nyatakan nilai kebenaran pernyataan majmuk itu.<br><i>p</i>: ${lgT(p)}<br><i>q</i>: ${lgT(q)}`, `${lgT(s.replace('@', c))}<br>${lgB(lgMaj(a, b, c))}`, [`<i>p</i> adalah ${lgBk(a)} dan <i>q</i> adalah ${lgBk(b)}.`, lgSebabMaj(a, b, c)]); };
+LG.pecah = (r, i) => { const [p, q, s] = r.p(LGMAJ), c = (i == null ? r.i(0, 1) : i % 2) ? 'dan' : 'atau'; return lgQ(`Tentukan pernyataan <i>p</i> dan pernyataan <i>q</i> daripada pernyataan majmuk yang berikut.<br>${lgT(s.replace('@', c))}`, `<i>p</i>: ${lgT(p)}<br><i>q</i>: ${lgT(q)}`, [`Pernyataan majmuk itu dibentuk dengan perkataan “${c}”.`, 'Tulis setiap bahagian sebagai satu pernyataan yang lengkap.']); };
+LG.majNilai = (r, i) => { const [A, B] = lgDuaSt(r), c = (i == null ? r.i(0, 1) : i % 2) ? 'atau' : 'dan', v = lgMaj(A.v, B.v, c); return lgQ(`Tentukan nilai kebenaran pernyataan majmuk yang berikut.<br>${lgCap(A.s)} ${c} ${B.s}.`, lgB(v), [`<i>p</i>: ${lgT(A.s)} ${lgB(A.v)}. ${A.w}`, `<i>q</i>: ${lgT(B.s)} ${lgB(B.v)}. ${B.w}`, lgSebabMaj(A.v, B.v, c)].map(t => t.replace(/\.\.+/g, '.'))); };
+LG.jadual = r => {
+  const R = lgShuf(r, [[1, 1], [1, 0], [0, 1], [0, 0]]).slice(0, 3), S = lgShuf(r, [0, 1, 2]), T = R.map(([a, b]) => [lgB(a), lgB(b), lgB(a && b), lgB(a || b)]), K = [[S[0], 2], [S[1], 3], [S[2], 2]], H = T.map(x => x.slice()); K.sort((a, b) => a[0] - b[0]).forEach(([y, x], k) => { H[y][x] = lgI('KLM'[k]); });
+  return lgQ('Jadual menunjukkan nilai kebenaran bagi pernyataan <i>p</i>, pernyataan <i>q</i> dan pernyataan majmuk. Tentukan nilai kebenaran bagi <i>K</i>, <i>L</i> dan <i>M</i>.', K.map(([y, x], k) => `<i>${'KLM'[k]}</i>: ${T[y][x]}`).join('<br>'), ['“<i>p</i> dan <i>q</i>” benar hanya apabila kedua-dua <i>p</i> dan <i>q</i> benar.', '“<i>p</i> atau <i>q</i>” palsu hanya apabila kedua-dua <i>p</i> dan <i>q</i> palsu.'], lgTbl(['<i>p</i>', '<i>q</i>', '<i>p</i> dan <i>q</i>', '<i>p</i> atau <i>q</i>'], H), lgTbl(['<i>p</i>', '<i>q</i>', '<i>p</i> dan <i>q</i>', '<i>p</i> atau <i>q</i>'], T));
 };
-/* ---------- 3.1.3 ---------- */
-const LGPROP = [
-  ['nombor genap', n => n % 2 === 0], ['nombor ganjil', n => n % 2 === 1], ['nombor perdana', lgPr], ['nombor kuasa dua sempurna', n => Number.isInteger(Math.sqrt(n))],
-  ['gandaan 3', n => n % 3 === 0], ['gandaan 4', n => n % 4 === 0], ['gandaan 5', n => n % 5 === 0], ['faktor bagi 36', n => 36 % n === 0], ['faktor bagi 48', n => 48 % n === 0]
+LG.songsang = (r, i) => {
+  const t = i == null ? r.i(0, 3) : i % 4, [vp, c, vm, vq] = [[1, 'dan', 0, 0], [0, 'atau', 1, 1], [1, 'dan', 1, 1], [0, 'atau', 0, 0]][t]; let o; do o = LGN[r.p(LGNK)](r); while (o.v !== !!vp);
+  return lgQ(`Diberi <i>p</i> ialah pernyataan “${lgCap(o.s)}”. Pernyataan majmuk “<i>p</i> ${c} <i>q</i>” adalah ${lgBk(vm)}.<br>Tentukan nilai kebenaran pernyataan <i>q</i>. Berikan sebab untuk jawapan anda.`, `<i>q</i> adalah ${lgBk(vq)}. ${c === 'dan' ? (vm ? '“<i>p</i> dan <i>q</i>” benar hanya apabila kedua-duanya benar.' : 'Jika <i>q</i> benar, “<i>p</i> dan <i>q</i>” akan menjadi benar.') : (vm ? 'Jika <i>q</i> palsu, “<i>p</i> atau <i>q</i>” akan menjadi palsu.' : '“<i>p</i> atau <i>q</i>” palsu hanya apabila kedua-duanya palsu.')}`, [`${o.w}`, `<i>p</i> adalah ${lgBk(vp)}.`, `“<i>p</i> ${c} <i>q</i>” adalah ${lgBk(vm)}, maka <i>q</i> adalah ${lgBk(vq)}.`]);
+};
+LG.isi = (r, i) => { const want = i == null ? r.i(0, 1) : i % 2; let A, B; do [A, B] = lgDuaSt(r); while (A.v === B.v); return lgQ(`Isi tempat kosong dengan perkataan “dan” atau “atau” supaya pernyataan majmuk yang terbentuk adalah ${want ? 'benar' : 'palsu'}.<br>${lgCap(A.s)} ______ ${B.s}.`, want ? 'atau' : 'dan', [`${lgT(A.s)} ${lgB(A.v)}`, `${lgT(B.s)} ${lgB(B.v)}`, want ? 'Hanya satu pernyataan benar. Pernyataan majmuk dengan “atau” adalah benar.' : 'Hanya satu pernyataan benar. Pernyataan majmuk dengan “dan” adalah palsu.']); };
+LG.bagiX = (r, i) => {
+  const c = (i == null ? r.i(0, 1) : i % 2) ? 'atau' : 'dan', U = Array.from({ length: 12 }, (_, k) => k + 1), F = [['ialah nombor genap', n => n % 2 === 0], ['ialah gandaan 3', n => n % 3 === 0], ['ialah faktor bagi 12', n => 12 % n === 0], ['ialah nombor perdana', n => [2, 3, 5, 7, 11].includes(n)], ['ialah faktor bagi 20', n => 20 % n === 0], ['lebih besar daripada 7', n => n > 7], ['kurang daripada 5', n => n < 5]]; let a, b, J; do { [a, b] = lgAmbil(r, F, 2); J = U.filter(n => lgMaj(a[1](n), b[1](n), c)); } while (J.length < 2 || J.length > 9);
+  return lgQ(`Diberi ${X} ialah integer dengan 1 ≤ ${X} ≤ 12. Senaraikan semua nilai ${X} yang menjadikan pernyataan majmuk berikut benar.<br>${X} ${a[0]} ${c} ${X} ${b[0]}.`, J.join(', '), [`${X} ${a[0]}: ${U.filter(a[1]).join(', ')}`, `${X} ${b[0]}: ${U.filter(b[1]).join(', ')}`, c === 'dan' ? `Pilih nilai ${X} yang terdapat dalam kedua-dua senarai.` : `Pilih nilai ${X} yang terdapat dalam sekurang-kurangnya satu senarai.`]);
+};
+LG.k113 = lgKes([
+  r => { const N = lgAmbil(r, LGNAMA, 4), D = r.p([[[16, 1], [14, 1], [17, 0], [15, 1]], [[15, 0], [16, 1], [13, 1], [14, 0]], [[17, 1], [15, 1], [14, 0], [13, 1]]]), a = D.map(d => d[0] >= 15), b = D.map(d => !!d[1]), J = c => N.filter((_, i) => lgMaj(a[i], b[i], c)); return { q: lgJ('Seorang murid boleh menyertai kem rekreasi jika pernyataan “murid itu berumur sekurang-kurangnya 15 tahun <b>dan</b> mempunyai surat kebenaran ibu bapa” adalah benar. Jadual menunjukkan maklumat empat orang murid.', 'Siapakah yang boleh menyertai kem itu?', 'Jika perkataan “dan” ditukar kepada “atau”, siapakah yang boleh menyertai kem itu?'), ans: lgA(lgDan(J('dan')), lgDan(J('atau'))), work: ['“dan”: kedua-dua syarat mesti dipenuhi.', '“atau”: sekurang-kurangnya satu syarat dipenuhi.', ...N.map((n, i) => `${n}: umur ${a[i] ? '✓' : '✗'}, surat kebenaran ${b[i] ? '✓' : '✗'}`)], fig: lgTbl(['Nama', 'Umur (tahun)', 'Surat kebenaran'], N.map((n, i) => [n, D[i][0], D[i][1] ? 'Ada' : 'Tiada'])) }; },
+  r => { const [n, a, b, c] = r.p([[35, 18, 15, 6], [40, 22, 17, 9], [32, 14, 16, 5], [38, 20, 21, 8]]), u = a + b - c; return { q: lgJ(`Di dalam sebuah kelas yang mempunyai ${n} orang murid, ${a} orang bermain badminton, ${b} orang bermain catur dan ${c} orang bermain kedua-duanya. Seorang murid dipilih daripada kelas itu. Diberi<br><i>p</i>: Murid itu bermain badminton.<br><i>q</i>: Murid itu bermain catur.<br>Cari bilangan murid yang menjadikan`, '“<i>p</i> dan <i>q</i>” benar,', '“<i>p</i> atau <i>q</i>” benar,', '“<i>p</i> atau <i>q</i>” palsu.'), ans: lgA(`${c} orang`, `${u} orang`, `${n - u} orang`), work: ['“<i>p</i> dan <i>q</i>” benar bagi murid yang bermain kedua-duanya.', `“<i>p</i> atau <i>q</i>” benar: ${a} + ${b} − ${c} = ${u}`, `“<i>p</i> atau <i>q</i>” palsu: ${n} − ${u} = ${n - u}`] }; },
+  r => { const k = r.p([3, 4, 6, 9, 5]), L = [16, 25, 36, 49, 64, 81], J = L.filter(n => n % k === 0); return { q: lgJ(`Diberi ${X} ialah nombor dua digit. Cari semua nilai ${X} yang menjadikan pernyataan “${X} ialah gandaan ${k} dan ${X} ialah nombor kuasa dua sempurna” benar.`), ans: J.join(', '), work: [`Nombor kuasa dua sempurna yang mempunyai dua digit: ${L.join(', ')}`, `Antara nombor itu, gandaan ${k} ialah ${lgDan(J)}.`] }; },
+  r => { const [p, q] = r.p([[1, 0], [0, 1]]); return { q: lgJ('Gambar rajah menunjukkan dua litar elektrik. Setiap litar mempunyai suis <i>P</i>, suis <i>Q</i> dan sebiji mentol. Mentol menyala apabila arus elektrik dapat mengalir melalui litar yang lengkap.', 'Lengkapkan ayat ini dengan “dan” atau “atau” bagi setiap litar: Mentol menyala jika suis <i>P</i> ditutup ______ suis <i>Q</i> ditutup.', `Suis <i>${p ? 'P' : 'Q'}</i> ditutup dan suis <i>${p ? 'Q' : 'P'}</i> dibuka dalam kedua-dua litar. Mentol dalam litar yang manakah menyala? Berikan sebab untuk jawapan anda.`), ans: lgA('Litar I: dan, Litar II: atau', 'Litar II. Pernyataan “atau” benar apabila satu daripada dua pernyataan itu benar.'), work: ['Litar I (bersiri): arus mesti melalui kedua-dua suis.', 'Litar II (selari): arus boleh melalui salah satu suis.', 'Dengan satu suis sahaja ditutup, “dan” adalah palsu dan “atau” adalah benar.'], fig: lgLitar() }; },
+  r => { const [a, b] = r.p([[7, 60], [6, 65], [5, 55], [4, 60]]), U = r.p([[a - 2, a, 34, b + 3], [a - 1, 18, b, b + 8], [a + 2, a - 3, b - 4, b + 1]]), ok = U.map(u => u < a || u > b), N = lgAmbil(r, LGNAMA, 4), H = 25, j = ok.filter(x => !x).length; return { q: lgJ(`Tiket masuk ke sebuah taman burung adalah percuma jika pernyataan “umur pengunjung kurang daripada ${a} tahun <b>atau</b> melebihi ${b} tahun” adalah benar. Tiket bagi pengunjung lain berharga RM${H}. Jadual menunjukkan umur empat orang pengunjung.`, 'Siapakah yang mendapat tiket percuma?', 'Hitung jumlah bayaran tiket bagi empat orang pengunjung itu.', 'Mengapakah tiada pengunjung akan mendapat tiket percuma jika “atau” ditukar kepada “dan”?'), ans: lgA(lgDan(N.filter((_, i) => ok[i])), `RM${j * H}`, `Umur seseorang tidak mungkin kurang daripada ${a} tahun dan melebihi ${b} tahun pada masa yang sama.`), work: [...N.map((n, i) => `${n}, ${U[i]} tahun: ${ok[i] ? 'percuma' : 'perlu membayar'}`), `Jumlah bayaran = ${j} × RM${H} = RM${j * H}`], fig: lgTbl(['Nama', 'Umur (tahun)'], N.map((n, i) => [n, U[i]])) }; }
+]);
+
+/* =================== 3.1.4 – 3.1.6 Implikasi =================== */
+// p → q: v (benar/palsu) dan c (contoh penyangkal); q → p: v2 dan c2
+// c3: contoh penyangkal yang sama, ditulis untuk songsangan (jika q → p palsu) atau kontrapositif (jika p → q palsu)
+const lgIm = (p, q, np, nq, v, c, v2, c2, c3) => ({ p, q, np, nq, v, c, v2, c2, c3 });
+const LE = '≤', NE = '≠', GT = '&gt;', LT = '&lt;';
+const LGIM = [
+  r => { const a = r.i(5, 12), b = a - r.i(2, 4); return lgIm(`${X} ${GT} ${a}`, `${X} ${GT} ${b}`, `${X} ${LE} ${a}`, `${X} ${LE} ${b}`, 1, '', 0, `Apabila ${X} = ${a}, ${a} ${GT} ${b} tetapi ${a} tidak lebih besar daripada ${a}`, `Apabila ${X} = ${a}, ${a} ${LE} ${a} tetapi ${a} ${GT} ${b}`); },
+  r => { const a = r.i(4, 10), b = a - r.i(2, 3); return lgIm(`${X} ${LT} ${a}`, `${X} ${LT} ${b}`, `${X} ≥ ${a}`, `${X} ≥ ${b}`, 0, `Apabila ${X} = ${b}, ${b} ${LT} ${a} tetapi ${b} tidak kurang daripada ${b}`, 1, '', `Apabila ${X} = ${b}, ${b} ≥ ${b} tetapi ${b} ${LT} ${a}`); },
+  r => { const [a, b, c] = r.p([[6, 3, 9], [8, 4, 12], [10, 5, 15], [12, 4, 8], [15, 3, 12], [9, 3, 6]]), k = lgI('k'); return lgIm(`${k} ialah gandaan ${a}`, `${k} ialah gandaan ${b}`, `${k} bukan gandaan ${a}`, `${k} bukan gandaan ${b}`, 1, '', 0, `${c} ialah gandaan ${b} tetapi bukan gandaan ${a}`, `${c} bukan gandaan ${a} tetapi ${c} ialah gandaan ${b}`); },
+  r => { const [a, b, c] = r.p([[8, 24, 3], [6, 18, 9], [10, 30, 3], [9, 36, 4], [12, 60, 5]]), n = lgI('n'); return lgIm(`${n} ialah faktor bagi ${a}`, `${n} ialah faktor bagi ${b}`, `${n} bukan faktor bagi ${a}`, `${n} bukan faktor bagi ${b}`, 1, '', 0, `${c} ialah faktor bagi ${b} tetapi bukan faktor bagi ${a}`, `${c} bukan faktor bagi ${a} tetapi ${c} ialah faktor bagi ${b}`); },
+  r => { const a = r.i(3, 9); return lgIm(`${X} = ${a}`, `${X}² = ${a * a}`, `${X} ${NE} ${a}`, `${X}² ${NE} ${a * a}`, 1, '', 0, `Apabila ${X} = −${a}, (−${a})² = ${a * a} tetapi −${a} ${NE} ${a}`, `Apabila ${X} = −${a}, −${a} ${NE} ${a} tetapi (−${a})² = ${a * a}`); },
+  r => { const a = r.i(2, 6), m = lgI('m'); return lgIm(`${m}² ${GT} ${a * a}`, `${m} ${GT} ${a}`, `${m}² ${LE} ${a * a}`, `${m} ${LE} ${a}`, 0, `Apabila ${m} = −${a + 1}, (−${a + 1})² = ${(a + 1) ** 2} ${GT} ${a * a} tetapi −${a + 1} ${LT} ${a}`, 1, '', `Apabila ${m} = −${a + 1}, −${a + 1} ${LE} ${a} tetapi (−${a + 1})² = ${(a + 1) ** 2} ${GT} ${a * a}`); },
+  () => lgIm('<i>PQRS</i> ialah segi empat sama', '<i>PQRS</i> mempunyai empat sudut tegak', '<i>PQRS</i> bukan segi empat sama', '<i>PQRS</i> tidak mempunyai empat sudut tegak', 1, '', 0, 'Segi empat tepat berukuran 6 cm × 4 cm mempunyai empat sudut tegak tetapi bukan segi empat sama', 'Segi empat tepat berukuran 6 cm × 4 cm bukan segi empat sama tetapi mempunyai empat sudut tegak'),
+  () => lgIm('<i>ABCD</i> ialah rombus', '<i>ABCD</i> ialah segi empat selari', '<i>ABCD</i> bukan rombus', '<i>ABCD</i> bukan segi empat selari', 1, '', 0, 'Segi empat selari dengan sisi 7 cm dan 4 cm bukan rombus', 'Segi empat selari dengan sisi 7 cm dan 4 cm bukan rombus tetapi masih segi empat selari')
 ];
-LG.majNilai = (r, k) => {
-  const c = k == null ? r.p(['dan', 'atau']) : ['dan', 'atau'][k % 2];
-  const [A, B] = lgSt2(r, r.f() < .5, r.f() < .6);
-  const v = c === 'dan' ? A.v && B.v : A.v || B.v, txt = `${A.s} ${c} ${lgLow(B.s)}`;
-  return GEN_LQ('majNilai', { txt, ans: lgBP(v), work: [`p: ${A.s} → ${lgBP(A.v)} (${A.why})`, `q: ${B.s} → ${lgBP(B.v)} (${B.why})`, c === 'dan' ? `"dan" benar hanya jika kedua-dua benar → ${lgBP(v)}` : `"atau" palsu hanya jika kedua-dua palsu → ${lgBP(v)}`] }, { fig: lgTT(['p', 'q', `p ${c} q`], [[A.v, B.v, '?']], null, 'Nilai kebenaran p dan q'), figAns: lgTT(['p', 'q', `p ${c} q`], [[A.v, B.v, v]], 2, 'Nilai kebenaran pernyataan majmuk') });
+const LGIM2 = [   // kedua-dua arah benar
+  r => { const a = r.i(2, 9), b = r.i(2, 9); return lgIm(`${X} + ${a} = ${a + b}`, `${X} = ${b}`, `${X} + ${a} ${NE} ${a + b}`, `${X} ${NE} ${b}`, 1, '', 1, ''); },
+  r => { const a = r.i(3, 9), b = r.i(2, 8); return lgIm(`${X} ${LT} ${a}`, `${X} + ${b} ${LT} ${a + b}`, `${X} ≥ ${a}`, `${X} + ${b} ≥ ${a + b}`, 1, '', 1, ''); },
+  r => { const a = r.i(4, 15), y = lgI('r'); return lgIm(`√${y} = ${a}`, `${y} = ${a * a}`, `√${y} ${NE} ${a}`, `${y} ${NE} ${a * a}`, 1, '', 1, ''); },
+  r => { const [n, w] = r.p([['pentagon', 'lima'], ['heksagon', 'enam'], ['heptagon', 'tujuh'], ['oktagon', 'lapan']]); return lgIm(`poligon <i>P</i> ialah ${n}`, `poligon <i>P</i> mempunyai ${w} sisi`, `poligon <i>P</i> bukan ${n}`, `poligon <i>P</i> tidak mempunyai ${w} sisi`, 1, '', 1, ''); },
+  r => { const b = r.p([4, 5, 7, 9, 11]), k = lgI('k'); return lgIm(`${k} ialah gandaan ${b}`, `${k} boleh dibahagi tepat dengan ${b}`, `${k} bukan gandaan ${b}`, `${k} tidak boleh dibahagi tepat dengan ${b}`, 1, '', 1, ''); },
+  () => lgIm('set <i>A</i> ialah set kosong', '<i>n</i>(<i>A</i>) = 0', 'set <i>A</i> bukan set kosong', '<i>n</i>(<i>A</i>) ≠ 0', 1, '', 1, ''),
+  () => lgIm('segi tiga <i>PQR</i> ialah segi tiga sama sisi', 'setiap sudut pedalaman segi tiga <i>PQR</i> ialah 60°', 'segi tiga <i>PQR</i> bukan segi tiga sama sisi', 'bukan setiap sudut pedalaman segi tiga <i>PQR</i> ialah 60°', 1, '', 1, ''),
+  () => lgIm('<i>a</i> − <i>b</i> &gt; 0', '<i>a</i> &gt; <i>b</i>', '<i>a</i> − <i>b</i> ≤ 0', '<i>a</i> ≤ <i>b</i>', 1, '', 1, '')
+];
+const LGIM3 = LGIM.concat(LGIM2);
+// i diberi (bank): ambil bentuk implikasi yang berlainan setiap kali; a = titik mula
+const lgSemuaIm = (r, i, a) => (i == null ? r.p(r.i(0, 2) ? LGIM : LGIM2) : LGIM3[(i * 5 + a) % 16])(r);
+const lgIm1 = (r, i, a, S) => (i == null ? r.p(S) : S[(i * 3 + a) % 8])(r);
+const LGJN = ['Implikasi', 'Akas', 'Songsangan', 'Kontrapositif'];
+const lgAyat = (o, j) => lgJika(...[[o.p, o.q], [o.q, o.p], [o.np, o.nq], [o.nq, o.np]][j]);
+const lgNil = (o, j) => [[o.v, o.c], [o.v2, o.c2], [o.v2, o.c3], [o.v, o.c3]][j];
+const lgNilT = (o, j) => { const [v, c] = lgNil(o, j); return v ? 'Benar' : `Palsu. ${c}.`; };
+const LGRUMUS = ['Jika <i>p</i>, maka <i>q</i>', 'Jika <i>q</i>, maka <i>p</i>', 'Jika ~<i>p</i>, maka ~<i>q</i>', 'Jika ~<i>q</i>, maka ~<i>p</i>'];
+LG.tulisIm = (r, i) => { const o = lgSemuaIm(r, i, 0); return lgQ(`Bentuk satu implikasi “jika <i>p</i>, maka <i>q</i>” dengan antejadian dan akibat yang berikut.<br>Antejadian: ${lgT(o.p)}<br>Akibat: ${lgT(o.q)}`, lgAyat(o, 0), ['Antejadian ialah <i>p</i> dan akibat ialah <i>q</i>.', 'Tulis antejadian selepas perkataan “jika” dan akibat selepas perkataan “maka”.']); };
+LG.ante = (r, i) => { const o = lgSemuaIm(r, i, 3); return lgQ(`Tentukan antejadian dan akibat bagi implikasi yang berikut.<br>${lgAyat(o, 0)}`, `Antejadian: ${lgT(o.p)}<br>Akibat: ${lgT(o.q)}`, ['Dalam implikasi “jika <i>p</i>, maka <i>q</i>”, <i>p</i> ialah antejadian dan <i>q</i> ialah akibat.']); };
+LG.dwi = (r, i) => { const o = lgIm1(r, i, 0, LGIM2); return lgQ(`Bentuk satu implikasi “<i>p</i> jika dan hanya jika <i>q</i>” berdasarkan dua implikasi yang berikut.<br>Implikasi 1: ${lgAyat(o, 0)}<br>Implikasi 2: ${lgAyat(o, 1)}`, `${lgCap(o.p)} jika dan hanya jika ${o.q}.`, [`<i>p</i>: ${lgT(o.p)}`, `<i>q</i>: ${lgT(o.q)}`]); };
+LG.dwi2 = (r, i) => { const o = lgIm1(r, i, 2, LGIM2); return lgQ(`Tulis dua implikasi berdasarkan implikasi yang berikut.<br>${lgCap(o.p)} jika dan hanya jika ${o.q}.`, `Implikasi 1: ${lgAyat(o, 0)}<br>Implikasi 2: ${lgAyat(o, 1)}`, [`<i>p</i>: ${lgT(o.p)}`, `<i>q</i>: ${lgT(o.q)}`, '“<i>p</i> jika dan hanya jika <i>q</i>” terdiri daripada “jika <i>p</i>, maka <i>q</i>” dan “jika <i>q</i>, maka <i>p</i>”.']); };
+LG.satu = (r, i) => { const o = lgSemuaIm(r, i, 9), j = (i == null ? r.i(0, 2) : i % 3) + 1; return lgQ(`Tulis ${LGJN[j].toLowerCase()} bagi implikasi yang berikut.<br>${lgAyat(o, 0)}`, lgAyat(o, j), [`${LGJN[j]}: ${LGRUMUS[j]}.`, ...(j === 1 ? [] : [`~<i>p</i>: ${lgT(o.np)}`, `~<i>q</i>: ${lgT(o.nq)}`])]); };
+LG.akasDll = (r, i) => { const o = lgIm1(r, i, 4, LGIM); return lgQ(`Tulis akas, songsangan dan kontrapositif bagi implikasi yang berikut. Kemudian, tentukan nilai kebenaran setiap satunya.<br>${lgAyat(o, 0)}`, [1, 2, 3].map(j => `${LGJN[j]}: ${lgAyat(o, j)} ${lgB(lgNil(o, j)[0])}`).join('<br>'), [`Implikasi asal: ${lgNilT(o, 0)}`, `Akas: ${lgNilT(o, 1)}`, 'Songsangan mempunyai nilai kebenaran yang sama dengan akas.', 'Kontrapositif mempunyai nilai kebenaran yang sama dengan implikasi asal.']); };
+const LGFAKTA = [['3 × 4 = 12', '3 × 4 ≠ 12', 1], ['5 + 7 = 12', '5 + 7 ≠ 12', 1], ['2³ = 8', '2³ ≠ 8', 1], ['√81 = 9', '√81 ≠ 9', 1], ['4² = 8', '4² ≠ 8', 0], ['15 ialah gandaan 6', '15 bukan gandaan 6', 0], ['24 ialah gandaan 8', '24 bukan gandaan 8', 1], ['9 ialah nombor perdana', '9 bukan nombor perdana', 0], ['7 ialah faktor bagi 28', '7 bukan faktor bagi 28', 1], ['10 − 3 × 2 = 14', '10 − 3 × 2 ≠ 14', 0], ['20% daripada 50 ialah 10', '20% daripada 50 bukan 10', 1], ['kubus mempunyai enam bucu', 'kubus tidak mempunyai enam bucu', 0]];
+LG.nilai4 = (r, i) => {
+  const t = i == null ? r.i(0, 3) : i % 4, [a, b] = [[1, 0], [0, 1], [1, 1], [0, 0]][t]; let x, y; do [x, y] = lgAmbil(r, LGFAKTA, 2); while (x[2] !== a || y[2] !== b); const V = [!a || b, !b || a, !b || a, !a || b].map(v => !!v), o = lgIm(x[0], y[0], x[1], y[1]);
+  return lgQ(`Tentukan nilai kebenaran implikasi, akas, songsangan dan kontrapositif bagi implikasi yang berikut.<br>${lgAyat(o, 0)}`, LGJN.map((n, j) => `${n}: ${lgB(V[j])}`).join('<br>'), [`<i>p</i>: ${lgT(x[0])} ${lgB(a)}`, `<i>q</i>: ${lgT(y[0])} ${lgB(b)}`, 'Suatu implikasi palsu hanya apabila antejadiannya benar dan akibatnya palsu.'], '', lgTbl(['', 'Antejadian, akibat', 'Nilai'], [[a, b], [b, a], [!a, !b], [!b, !a]].map(([m, n], j) => [LGJN[j], `${lgB(m)}, ${lgBk(n)}`, `<b>${lgB(V[j])}</b>`])));
 };
-LG.pecah = r => {
-  let n, a, b; do { n = r.i(2, 48); [a, b] = lgShuf(r, LGPROP).slice(0, 2); } while ((a[0].includes('genap') && b[0].includes('ganjil')) || (a[0].includes('ganjil') && b[0].includes('genap')));
-  const c = r.p(['dan', 'atau']), va = a[1](n), vb = b[1](n), v = c === 'dan' ? va && vb : va || vb;
-  const txt = `${n} ialah ${a[0]} ${c} ${b[0]}`;
-  return GEN_LQ('pecah', { txt, ans: `p: ${n} ialah ${a[0]} (${lgB1(va)}); q: ${n} ialah ${b[0]} (${lgB1(vb)}); pernyataan majmuk: ${lgBP(v)}`, work: [`p: ${n} ialah ${a[0]} → ${lgBP(va)}`, `q: ${n} ialah ${b[0]} → ${lgBP(vb)}`, `p ${c} q → ${lgBP(v)}`] });
-};
-LG.bina = (r, k) => {
-  const c = k == null ? r.p(['dan', 'atau']) : ['atau', 'dan'][k % 2];
-  const [A, B] = lgSt2(r), v = c === 'dan' ? A.v && B.v : A.v || B.v;
-  return GEN_LQ('bina', { A, B, c, ans: `${A.s} ${c} ${lgLow(B.s)} (${lgLow(lgBP(v))})`, work: [`p ${lgLow(lgBP(A.v))}: ${A.why}`, `q ${lgLow(lgBP(B.v))}: ${B.why}`, `p ${c} q → ${lgBP(v)}`] });
-};
-LG.pilih = r => {
-  const first = r.f() < .5, [A, B] = lgSt2(r, first, !first), wantB = r.f() < .5;
-  return GEN_LQ('pilih', { A, B, want: wantB ? 'benar' : 'palsu', ans: wantB ? '"atau"' : '"dan"', work: [`${A.s}: ${lgBP(A.v)}; ${B.s}: ${lgBP(B.v)}`, 'Satu benar dan satu palsu: "atau" memberi benar, "dan" memberi palsu.', `Maka guna ${wantB ? '"atau"' : '"dan"'}.`] });
-};
-const LGFORMS = [['~p dan q', (p, q) => !p && q], ['p atau ~q', (p, q) => p || !q], ['~p atau ~q', (p, q) => !p || !q], ['~p dan ~q', (p, q) => !p && !q], ['p dan ~q', (p, q) => p && !q], ['~p atau q', (p, q) => !p || q]];
-LG.majNeg = (r, k) => {
-  const [form, f] = k == null ? r.p(LGFORMS) : LGFORMS[k % LGFORMS.length], [A, B] = lgSt2(r), v = f(A.v, B.v);
-  const txt = form.replace('~p', `<<NP>>`).replace('~q', '<<NQ>>').replace(/^p/, '<<P>>').replace(/ q$/, ' <<Q>>');
-  const word = txt.replace('<<NP>>', A.ns).replace('<<P>>', A.s).replace('<<NQ>>', lgLow(B.ns)).replace('<<Q>>', lgLow(B.s));
-  return GEN_LQ('majNeg', { A, B, form, ans: `${lgBP(v)} (${word})`, work: [`p: ${lgBP(A.v)}, maka ~p: ${lgBP(!A.v)}`, `q: ${lgBP(B.v)}, maka ~q: ${lgBP(!B.v)}`, `${form} → ${lgBP(v)}`] });
-};
-const LGROWS = [[true, true], [true, false], [false, true], [false, false]];
-LG.jadual = (r, k) => {
-  const [form, f] = k == null ? r.p(LGFORMS) : LGFORMS[k % LGFORMS.length], col = LGROWS.map(([p, q]) => f(p, q));
-  const extra = form.includes('~p') && form.includes('~q') ? ['~p', '~q'] : form.includes('~p') ? ['~p'] : ['~q'];
-  const ev = (h, p, q) => (h === '~p' ? !p : !q);
-  const fig = lgTT(['p', 'q', ...extra, form], LGROWS.map(([p, q]) => [p, q, ...extra.map(h => ev(h, p, q)), '?']), extra.length + 2, `Jadual kebenaran ${form}`);
-  const figAns = lgTT(['p', 'q', ...extra, form], LGROWS.map(([p, q], i) => [p, q, ...extra.map(h => ev(h, p, q)), col[i]]), extra.length + 2, `Jadual kebenaran ${form} lengkap`);
-  return GEN_LQ('jadual', { form, ans: col.map(lgB1).join(', ') + ' (dari atas ke bawah)', work: [`Tulis ${extra.join(' dan ')} dengan menterbalikkan nilai.`, form.includes('dan') ? '"dan": B hanya jika kedua-dua B.' : '"atau": P hanya jika kedua-dua P.', `Lajur ${form}: ${col.map(lgB1).join(', ')}`] }, { fig, figAns });
-};
-LG.k113 = r => {
-  const a = r.i(3, 7), m = r.p([2, 3, 4]), X = [...Array(12)].map((_, i) => i + 1);
-  const sDan = X.filter(x => x > a && x % m === 0), sAtauP = X.filter(x => x <= a && x % m !== 0);
-  const [f1, g1] = r.p(LGFORMS.slice(0, 3)); let f2, g2; do [f2, g2] = r.p(LGFORMS.slice(3)); while (f2 === f1);
-  const [A, B] = lgSt2(r);
-  const v = vq('k113', { a, m, sDan, sAtauP, f1, f2, c1: LGROWS.map(([p, q]) => lgB1(g1(p, q))), c2: LGROWS.map(([p, q]) => lgB1(g2(p, q))), A, B });
-  const o = { q: v.q, ans: v.ans, work: v.work };
-  if (v.q.includes('dalam jadual')) { o.fig = lgTT(['p', 'q', f1, f2], LGROWS.map(([p, q]) => [p, q, '?', '?']), null, 'Jadual kebenaran'); o.figAns = lgTT(['p', 'q', f1, f2], LGROWS.map(([p, q]) => [p, q, g1(p, q), g2(p, q)]), null, 'Jadual kebenaran lengkap'); }
-  return o;
-};
-/* ---------- 3.1.4 ---------- */
-LG.tulisImp = (r, k) => {
-  const I = lgImp(r, k == null ? null : k % 9), sw = r.f() < .3, p = sw ? I.q : I.p, q = sw ? I.p : I.q;
-  return GEN_LQ('tulisImp', { p, q, ans: `Jika ${p}, maka ${q}.`, work: ['Bentuk implikasi: Jika (antejadian), maka (akibat).', `Antejadian p: ${p}; akibat q: ${q}.`] }, { fig: lgCards([['p · ANTEJADIAN', p, 'tr'], ['q · AKIBAT', q, 'pk']], 'Antejadian dan akibat') });
-};
-LG.ante = (r, k) => {
-  const I = lgImp(r, k == null ? null : (k * 4 + 2) % 9), imp = `Jika ${I.p}, maka ${I.q}`;
-  return GEN_LQ('ante', { imp, ans: `Antejadian: ${I.p}; akibat: ${I.q}`, work: ['Antejadian ialah bahagian selepas "jika".', 'Akibat ialah bahagian selepas "maka".'] });
-};
-LG.dwi = (r, k) => {
-  const T = [4, 5, 7], I = lgImp(r, T[(k == null ? r.i(0, 2) : k) % 3]);
-  if (I.v.join('') !== '1111') return LG.dwi(r, k == null ? null : k + 1);
-  if ((k == null ? r.f() < .5 : k % 2 === 0)) return GEN_LQ('dwiPecah', { p: I.p, q: I.q, ans: `Implikasi 1: Jika ${I.p}, maka ${I.q}. Implikasi 2: Jika ${I.q}, maka ${I.p}.`, work: ['"p jika dan hanya jika q" = (jika p, maka q) dan (jika q, maka p).'] });
-  return GEN_LQ('dwiGabung', { p: I.p, q: I.q, ans: `${lgCap(I.p)} jika dan hanya jika ${I.q}.`, work: ['Dua implikasi "jika p, maka q" dan "jika q, maka p" digabungkan sebagai "p jika dan hanya jika q".'] });
-};
-LG.nilaiImp = (r, k) => {
-  const want = k == null ? r.i(0, 3) : k % 4, pv = want < 2, qv = want % 2 === 0;
-  const [A, B] = lgSt2(r, pv, qv), v = !A.v || B.v, imp = `Jika ${lgLow(A.s)}, maka ${lgLow(B.s)}`;
-  return GEN_LQ('nilaiImp', { imp, ans: lgBP(v), work: [`Antejadian: ${A.s} → ${lgBP(A.v)} (${A.why})`, `Akibat: ${B.s} → ${lgBP(B.v)} (${B.why})`, v ? 'Implikasi benar kerana bukan kes "antejadian benar, akibat palsu".' : 'Antejadian benar tetapi akibat palsu, maka implikasi palsu.'] }, { fig: lgTT(['p', 'q', 'Jika p, maka q'], [[A.v, B.v, '?']], null, 'Nilai kebenaran implikasi'), figAns: lgTT(['p', 'q', 'Jika p, maka q'], [[A.v, B.v, v]], 2, 'Nilai kebenaran implikasi') });
-};
-LG.akasDll = (r, k) => {
-  const j = k == null ? r.i(1, 3) : 1 + k % 3, I = lgImp(r, k == null ? null : [0, 1, 2, 3, 6, 8, 4, 7, 5][k % 9]), nm = LGIMN[j];
-  const imp = lgImpTxt(I, 0), form = lgImpTxt(I, j), v = !!I.v[j], wj = [1, 2, 3].find(x => x !== j);
-  return GEN_LQ('akasDll', { imp, nm, wrong: lgImpTxt(I, wj), ans: `${form} (${lgLow(lgBP(v))})`, work: [j === 1 ? 'Akas: tukar tempat antejadian dan akibat.' : j === 2 ? 'Songsangan: nafikan antejadian dan akibat.' : 'Kontrapositif: tukar tempat dan nafikan kedua-duanya.', `${lgCap(nm)}: ${form}.`, v ? `${lgCap(nm)} ini benar.` : `${lgCap(nm)} ini palsu. Contoh penyangkal: ${I.ce[j]}.`] });
-};
-LG.penyangkal = (r, k) => {
-  const [st, ans, work] = lgCe(r, k == null ? null : k % 7);
-  return GEN_LQ('penyangkal', { st, ans: `Contoh penyangkal: ${ans}`, work });
-};
-LG.k114 = (r, k) => {
-  const I = lgImp(r, k == null ? r.p([0, 1, 2, 3, 6, 8]) : [0, 2, 6, 1, 3, 8][k % 6]);
-  const rows = [1, 2, 3].map(j => `${['', '(a) Akas', '(b) Songsangan', '(c) Kontrapositif'][j]}: ${lgImpTxt(I, j)} (${lgLow(lgBP(I.v[j]))})`);
-  const work = [`Implikasi asal ${lgLow(lgBP(I.v[0]))}${I.v[0] ? '' : '; contoh penyangkal: ' + I.ce[0]}.`].concat([1, 2, 3].filter(j => !I.v[j]).map(j => `${lgCap(LGIMN[j])} palsu; contoh penyangkal: ${I.ce[j]}.`), ['Implikasi dan kontrapositif sentiasa sama nilai; akas dan songsangan juga sama nilai.']);
-  const v = vq('k114', { I });
-  const ans = v.q.includes('(a) Adakah implikasi') ? `(a) ${lgBP(I.v[0])} (b) Akas: ${lgImpTxt(I, 1)} (${lgLow(lgBP(I.v[1]))}); Kontrapositif: ${lgImpTxt(I, 3)} (${lgLow(lgBP(I.v[3]))})` : rows.join('; ');
-  return { q: v.q, ans, work };
-};
-/* ---------- 3.2.1 ---------- */
-function lgJenisData(r, ded) {
-  if (ded) { const a = lgArg(r, r.p([1, 2, 3])); return { t: `${a.P1} ${a.P2} Maka ${lgLow(a.K)}`, why: 'Hujah bermula dengan premis umum dan membuat kesimpulan tentang kes khusus.' }; }
-  const o = lgPola(r, r.p(['lin', 'kuad'])); if (r.f() < .5) return { t: `${[1, 2, 3].map(n => lgRow(o, n)).join(', ')}. Maka senarai nombor itu boleh ditulis sebagai ${lgExpr(o)}, n = 1, 2, 3, ...`, why: 'Kesimpulan umum dibuat berdasarkan beberapa kes khusus.' };
-  const [t] = r.p(LGIND); return { t, why: 'Kesimpulan umum dibuat berdasarkan pemerhatian kes-kes khusus.' };
-}
-LG.jenisHujah = (r, k) => {
-  const ded = k == null ? r.f() < .5 : k % 2 === 0, d = lgJenisData(r, ded);
-  return GEN_LQ('jenisHujah', { t: d.t, ans: ded ? 'Deduktif' : 'Induktif', work: [d.why, ded ? 'Umum → khusus: hujah deduktif.' : 'Khusus → umum: hujah induktif.'] });
-};
-LG.lengkapK = (r, k) => {
-  const f = k == null ? r.p([1, 2, 3]) : [1, 2, 3][k % 3], a = lgArg(r, f);
-  return GEN_LQ('lengkapK', { a, bn: LGBN[f], ans: `Kesimpulan: ${a.K}`, work: [LGBW[f]] }, { fig: lgArgFig({ P1: a.P1, P2: a.P2 }), figAns: lgArgFig(a) });
-};
-LG.kenalBentuk = (r, k) => {
-  const f = k == null ? r.p([1, 2, 3]) : [2, 3, 1][k % 3], a = lgArg(r, f);
-  return GEN_LQ('kenalBentuk', { a, ans: LGBN[f], work: [LGBW[f]] }, { fig: lgArgFig(a) });
-};
-LG.lengkapP = (r, k) => {
-  const f = k == null ? r.p([1, 2, 3]) : [3, 1, 2][k % 3], a = lgArg(r, f), which = f === 1 ? (r.f() < .4 ? 1 : 2) : 2;
-  const miss = which === 1 ? a.P1 : a.P2;
-  return GEN_LQ('lengkapP', { a, which, ans: `Premis ${which}: ${miss}`, work: [LGBW[f], `Maka premis ${which} ialah: ${miss}`] }, { fig: lgArgFig(which === 1 ? { P1: '______', P2: a.P2, K: a.K } : { P1: a.P1, K: a.K }), figAns: lgArgFig(a) });
-};
-LG.sah = (r, k) => {
-  const f = k == null ? r.p([1, 2, 3, 'ak', 'na', 'b1']) : [2, 'ak', 3, 'na', 1, 'b1'][k % 6], a = lgArg(r, f);
-  const ans = a.sah ? `Sah (${LGBN[f]})` : 'Tidak sah';
-  return GEN_LQ('sah', { a, ans, work: [LGBW[f]] }, { fig: lgArgFig(a) });
-};
-LG.mun = (r, k) => {
-  let m, tries = 0; do { m = lgMun(r); tries++; } while (k != null && tries < 30 && (k % 3 === 0 ? !(m.sah && !m.mun) : k % 3 === 1 ? !m.mun : m.sah));
-  const ans = m.sah ? (m.mun ? 'Sah dan munasabah' : 'Sah tetapi tidak munasabah') : 'Tidak sah dan tidak munasabah';
-  return GEN_LQ('mun', { a: m, ans, work: m.why }, { fig: lgArgFig(m) });
-};
-function lgDedNumData(r, t) {
-  t = t == null ? r.i(0, 4) : t;
-  if (t === 0) { const [n, nm] = r.p(LGPOLI); return { p1: 'Hasil tambah sudut pedalaman sebuah poligon <i>n</i> sisi ialah (<i>n</i> − 2) × 180°.', p2: `Sebuah ${nm} mempunyai ${n} sisi.`, ans: `Hasil tambah sudut pedalaman ${nm} ialah ${(n - 2) * 180}°`, work: [`n = ${n}`, `(${n} − 2) × 180° = ${n - 2} × 180° = ${(n - 2) * 180}°`] }; }
-  if (t === 1) { const n = r.p([5, 6, 8, 9, 10, 12]), nm = { 5: 'pentagon', 6: 'heksagon', 8: 'oktagon', 9: 'nonagon', 10: 'dekagon', 12: 'dodekagon' }[n]; return { p1: 'Sudut peluaran sebuah poligon sekata <i>n</i> sisi ialah 360° ÷ <i>n</i>.', p2: `Sebuah ${nm} sekata mempunyai ${n} sisi.`, ans: `Sudut peluaran ${nm} sekata itu ialah ${360 / n}°`, work: [`n = ${n}`, `360° ÷ ${n} = ${360 / n}°`] }; }
-  if (t === 2) { const b = r.i(4, 16), h = r.i(3, 12) * 2; return { p1: `Luas segi tiga ialah ${fr(1, 2)} × tapak × tinggi.`, p2: `Segi tiga ABC mempunyai tapak ${b} cm dan tinggi ${h} cm.`, ans: `Luas segi tiga ABC ialah ${b * h / 2} cm²`, work: [`${fr(1, 2)} × ${b} × ${h} = ${b * h / 2}`] }; }
-  if (t === 3) { const s = r.i(2, 9); return { p1: 'Isi padu kubus bersisi <i>s</i> ialah <i>s</i>³.', p2: `Sebuah kotak berbentuk kubus mempunyai sisi ${s} cm.`, ans: `Isi padu kotak itu ialah ${s * s * s} cm³`, work: [`s = ${s}`, `${s}³ = ${s} × ${s} × ${s} = ${s * s * s}`] }; }
-  const a = r.i(2, 9), b = r.i(2, 6), c = r.n(-9, 9), y = b * a + c; return { p1: `Jika x = ${a}, maka y = ${b}x${lgPm(c)}.`, p2: `x = ${a}.`, ans: `y = ${fmt(y)}`, work: ['Bentuk II: antejadian disahkan, maka akibat benar.', `y = ${b}(${a})${lgPm(c)} = ${fmt(y)}`] };
-}
-LG.dedNum = (r, k) => { const d = lgDedNumData(r, k == null ? null : k % 5); return GEN_LQ('dedNum', d); };
-LG.k121 = (r, k) => {
-  let n; do n = r.i(5, 20); while (n === 0);
-  const f = r.p([2, 3]), b = lgB23(r);
-  let m; do m = lgMun(r); while (!m.sah);
-  return GEN_LQ('k121', { S: (n - 2) * 180, n, b, f, m });
-};
-/* ---------- 3.2.4 ---------- */
-LG.umum = (r, k) => {
-  const o = lgPola(r, k == null ? null : ['lin', 'kuad', 'lin', 'eksp'][k % 4]), rows = [1, 2, 3, 4].map(n => lgRow(o, n)), ex = lgExpr(o);
-  return GEN_LQ('umum', { rows, seq: lgSeq(o), ans: `${ex}, n = 1, 2, 3, 4, ...`, work: ['Kenal pasti bahagian yang berubah (1, 2, 3, 4) dan gantikan dengan n.', `Bahagian yang tetap kekal: ${ex}`, `Kesimpulan umum: ${ex}, n = 1, 2, 3, 4, ...`] });
-};
-LG.umumNom = (r, k) => {
-  const o = lgPola(r, k == null ? r.p(['lin', 'lin', 'kuad']) : ['lin', 'kuad'][k % 2]), seq = lgSeq(o), ex = lgExpr(o);
-  const work = o.g === 'lin' ? [`Beza antara sebutan berturutan ialah ${o.k}, maka bentuknya ${o.k}n + c.`, `n = 1: ${o.k}(1) + c = ${fmt(lgTv(o, 1))} → c = ${fmt(o.c)}`, `Kesimpulan umum: ${ex}`] : [`Bandingkan dengan n²: 1, 4, 9, 16, ...${o.k > 1 ? ` dan ${o.k}n²: ${[1, 2, 3, 4].map(n => o.k * n * n).join(', ')}` : ''}`, `Setiap sebutan ${o.c >= 0 ? 'lebih' : 'kurang'} ${Math.abs(o.c)} daripada ${o.k > 1 ? o.k + 'n²' : 'n²'}.`, `Kesimpulan umum: ${ex}`];
-  return GEN_LQ('umumNom', { seq, ans: `${ex}, n = 1, 2, 3, 4, ...`, work }, { fig: lgBars(lgSeq(o).map((_, i) => lgTv(o, i + 1)), 'Pola sebutan') });
-};
-LG.sebutan = (r, k) => {
-  const o = lgPola(r, k == null ? r.p(['lin', 'kuad', 'eksp']) : ['lin', 'kuad', 'eksp'][k % 3]), N = o.g === 'eksp' ? r.i(6, 8) : r.i(10, 30), ex = lgExpr(o);
-  return GEN_LQ('sebutan', { rows: [1, 2, 3].map(n => lgRow(o, n)), seq: lgSeq(o), ex, N, ans: `${ex}; sebutan ke-${N} = ${fmt(lgTv(o, N))}`, work: [`Kesimpulan umum: ${ex}, n = 1, 2, 3, ...`, `Gantikan n = ${N}: ${lgSub(o, N)}`] }, { fig: lgBars([1, 2, 3, 4].map(n => lgTv(o, n)), 'Pola sebutan') });
-};
-LG.kuat = (r, k) => {
-  const L = k == null ? LGIND : LGIND.filter(x => x[1] === (k % 2 === 0)), [t, kt, , why] = r.p(L);
-  return GEN_LQ('kuat', { t, ans: kt ? 'Kuat' : 'Lemah', work: [why, kt ? 'Kesimpulan berkemungkinan besar benar → hujah kuat.' : 'Kesimpulan berkemungkinan tidak benar → hujah lemah.'] });
-};
-LG.yakin = (r, k) => {
-  const L = k == null ? LGIND : LGIND.filter((x, i) => (k % 3 === 0 ? x[1] && x[2] : k % 3 === 1 ? !x[1] : x[1] && !x[2])), [t, kt, pb, why] = r.p(L);
-  const ans = kt ? (pb ? 'Kuat dan meyakinkan' : 'Kuat tetapi tidak meyakinkan') : 'Lemah dan tidak meyakinkan';
-  return GEN_LQ('yakin', { t, ans, work: [why, 'Hujah meyakinkan = hujah kuat + semua premis benar.'] });
-};
-function lgMasalahData(r, t) {
-  t = t == null ? r.i(0, 2) : t;
-  if (t === 0) {
-    const k = r.p([5, 10, 15, 20]), c = r.p([10, 20, 30, 50]), W = r.i(10, 20), N = r.p([2, 3, 4]) * 100, w = Math.ceil((N - c) / k), o = { g: 'lin', k, c };
-    const vals = [1, 2, 3, 4].map(n => k * n + c), N2 = k * w + c;
-    const base = `Simpanan Aina pada minggu ke-1, ke-2, ke-3 dan ke-4 ialah RM${vals.join(', RM')}.`;
-    return { q1: `${base}<br>(a) Buat kesimpulan umum secara induktif bagi simpanan Aina pada minggu ke-n.<br>(b) Hitung simpanannya pada minggu ke-${W}.<br>(c) Pada minggu ke berapakah simpanannya mula mencapai sekurang-kurangnya RM${N}?`, q2: `${base} Corak ini berterusan.<br>(a) Tulis rumus umum simpanan pada minggu ke-n. (b) Berapakah simpanan pada minggu ke-${W}? (c) Bilakah simpanan pertama kali mencapai RM${N} atau lebih?`, q3: `${base}<br>Dengan menggunakan hujah induktif, (a) tentukan rumus simpanan minggu ke-n, (b) ramalkan simpanan minggu ke-${W}, (c) tentukan minggu pertama simpanan mencapai RM${N}.`, ans: `(a) RM(${lgExpr(o)}) (b) RM${k * W + c} (c) Minggu ke-${w}`, work: [`${vals.map((v, i) => `${v} = ${k}(${i + 1}) + ${c}`).join(', ')}`, `(a) Simpanan = ${lgExpr(o)}, n = 1, 2, 3, ...`, `(b) ${k}(${W}) + ${c} = ${k * W + c}`, `(c) ${k}n + ${c} ≥ ${N} → ${k}n ≥ ${N - c} → n ≥ ${N - c} ÷ ${k}`, `Integer terkecil: n = ${w} (RM${N2}); n = ${w - 1} memberi RM${N2 - k} sahaja`], fig: lgBars(vals, 'Simpanan mingguan') };
-  }
-  if (t === 1) {
-    const k = r.p([3, 4, 5]), c = 1, Wn = r.i(10, 25), S = r.i(12, 30), M = k * S + c, o = { g: 'lin', k, c };
-    const vals = [1, 2, 3, 4].map(n => k * n + c), sh = k === 3 ? 'segi tiga' : k === 4 ? 'segi empat sama' : 'pentagon';
-    const base = `Batang mancis disusun untuk membentuk ${sh} bersambung. Bilangan batang mancis bagi 1, 2, 3 dan 4 ${sh} ialah ${vals.join(', ')}.`;
-    return { q1: `${base}<br>(a) Buat kesimpulan umum bagi bilangan batang mancis untuk n ${sh}. (b) Berapakah batang mancis yang diperlukan untuk ${Wn} ${sh}? (c) Berapakah ${sh} yang dapat dibentuk dengan ${M} batang mancis?`, q2: `${base}<br>(a) Tulis rumus umum. (b) Cari bilangan batang mancis bagi ${Wn} ${sh}. (c) Jika ${M} batang mancis digunakan, berapakah bilangan ${sh}?`, q3: `${base}<br>Gunakan hujah induktif untuk (a) menulis rumus umum, (b) mengira batang mancis bagi ${Wn} ${sh}, (c) menentukan bilangan ${sh} yang menggunakan ${M} batang mancis.`, ans: `(a) ${lgExpr(o)} (b) ${k * Wn + c} (c) ${S}`, work: [`${vals.map((v, i) => `${v} = ${k}(${i + 1}) + 1`).join(', ')}`, `(a) ${lgExpr(o)}, n = 1, 2, 3, ...`, `(b) ${k}(${Wn}) + 1 = ${k * Wn + c}`, `(c) ${k}n + 1 = ${M} → n = ${S}`], fig: lgBars(vals, 'Bilangan batang mancis') };
-  }
-  const b = r.p([2, 3]), k = r.p([2, 3, 4, 5]), o = { g: 'eksp', k, c: 0, b }, N = b === 2 ? r.i(6, 8) : r.i(5, 6), vals = [1, 2, 3, 4].map(n => k * Math.pow(b, n));
-  const base = `Bilangan bakteria dalam satu kultur pada jam ke-1, ke-2, ke-3 dan ke-4 ialah ${vals.join(', ')}.`;
-  let h = 1; while (k * Math.pow(b, h) <= 1000) h++;
-  return { q1: `${base}<br>(a) Buat kesimpulan umum secara induktif bagi bilangan bakteria pada jam ke-n. (b) Ramalkan bilangan bakteria pada jam ke-${N}. (c) Pada jam ke berapakah bilangan bakteria mula melebihi 1000?`, q2: `${base}<br>(a) Tulis rumus umum bilangan bakteria. (b) Hitung bilangan bakteria pada jam ke-${N}. (c) Bilakah bilangan bakteria pertama kali melebihi 1000?`, q3: `${base} Pola ini berterusan.<br>(a) Bentuk kesimpulan umum. (b) Cari bilangan bakteria pada jam ke-${N}. (c) Tentukan jam pertama bilangannya melebihi 1000.`, ans: `(a) ${lgExpr(o)} (b) ${k * Math.pow(b, N)} (c) Jam ke-${h}`, work: [`${vals.map((v, i) => lgRow(o, i + 1)).join(', ')}`, `(a) ${lgExpr(o)}, n = 1, 2, 3, ...`, `(b) ${lgSub(o, N)}`, `(c) ${lgSub(o, h - 1)} ≤ 1000, ${lgSub(o, h)} > 1000 → jam ke-${h}`], fig: lgBars(vals, 'Bilangan bakteria') };
-}
-LG.masalah = (r, k) => { const c = lgMasalahData(r, k == null ? null : k % 3); return GEN_LQ('masalah', { c, ans: c.ans, work: c.work }, { fig: c.fig }); };
+const LGPENY = [['Semua nombor perdana ialah nombor ganjil.', 0, '2 ialah nombor perdana, tetapi 2 bukan nombor ganjil'], ['Semua segi empat tepat ialah segi empat sama.', 0, 'segi empat tepat berukuran 8 cm × 5 cm bukan segi empat sama'], ['4 dan 9 ialah faktor bagi 24.', 0, '9 bukan faktor bagi 24'], ['7 atau 12 mempunyai dua faktor sahaja.', 1, '7 mempunyai dua faktor sahaja, iaitu 1 dan 7'], ['54 ialah gandaan 6 dan gandaan 8.', 0, '54 tidak boleh dibahagi tepat dengan 8'], ['Sebilangan nombor kuasa dua sempurna boleh dibahagi tepat dengan 3.', 1, '36 boleh dibahagi tepat dengan 3 tetapi 16 tidak boleh'], ['Semua poligon mempunyai pepenjuru.', 0, 'segi tiga tidak mempunyai pepenjuru'], ['Hasil tambah dua nombor perdana sentiasa nombor genap.', 0, '2 + 3 = 5, dan 5 ialah nombor ganjil'], ['Semua gandaan 4 ialah gandaan 8.', 0, '12 ialah gandaan 4 tetapi bukan gandaan 8'], ['Hasil darab dua nombor ganjil sentiasa nombor ganjil.', 1, 'nombor ganjil tidak mempunyai faktor 2, maka hasil darabnya juga tidak mempunyai faktor 2'], ['Semua pecahan lebih kecil daripada 1.', 0, fr(5, 3) + ' lebih besar daripada 1'], ['Kuasa dua bagi semua nombor lebih besar daripada nombor itu sendiri.', 0, '0.5² = 0.25, dan 0.25 lebih kecil daripada 0.5']];
+LG.penyangkal = r => { const [s, v, c] = r.p(LGPENY); return lgQ(`Tentukan nilai kebenaran bagi pernyataan yang berikut. Sekiranya palsu, berikan satu contoh penyangkal untuk menyokong jawapan anda.<br>${s}`, v ? 'Benar' : `Palsu. Contohnya, ${c}.`, v ? [`${lgCap(c)}.`] : ['Satu contoh penyangkal sudah memadai untuk menunjukkan bahawa pernyataan itu palsu.', `${lgCap(c)}.`, 'Terima contoh penyangkal lain yang betul.']); };
+LG.tulisTentu = (r, i) => { const o = lgIm1(r, i, 0, LGIM), j = (i == null ? r.i(0, 2) : i % 3) + 1; return lgQ(`Tulis ${LGJN[j].toLowerCase()} bagi implikasi yang berikut. Kemudian, tentukan nilai kebenarannya. Sekiranya palsu, berikan satu contoh penyangkal.<br>${lgAyat(o, 0)}`, `${LGJN[j]}: ${lgAyat(o, j)}<br>${lgNilT(o, j)}`, [`${LGJN[j]}: ${LGRUMUS[j]}.`, j === 3 ? 'Kontrapositif mempunyai nilai kebenaran yang sama dengan implikasi asal.' : j === 2 ? 'Songsangan mempunyai nilai kebenaran yang sama dengan akas.' : 'Nilai kebenaran akas tidak semestinya sama dengan nilai kebenaran implikasi asal.', ...(lgNil(o, j)[0] ? [] : ['Terima contoh penyangkal lain yang betul.'])]); };
+LG.hubungan = (r, i) => { const o = lgSemuaIm(r, i, 14), j = (i == null ? r.i(0, 2) : i % 3) + 1; return lgQ(`Pernyataan 1: ${lgAyat(o, 0)}<br>Pernyataan 2: ${lgAyat(o, j)}<br>Adakah Pernyataan 2 ialah akas, songsangan atau kontrapositif bagi Pernyataan 1? Berikan sebab untuk jawapan anda.`, `${LGJN[j]}, kerana ${['', 'antejadian dan akibat ditukar tempat', 'antejadian dan akibat dinafikan tanpa ditukar tempat', 'antejadian dan akibat dinafikan serta ditukar tempat'][j]}.`, [`Pernyataan 1: ${LGRUMUS[0]}.`, `Pernyataan 2: ${LGRUMUS[j]}.`]); };
+LG.k114 = lgKes([
+  r => { const [p, q, np, nq, a, b, ca, cb] = r.p([['hujan turun pada waktu petang', 'latihan bola sepak dibatalkan', 'hujan tidak turun pada waktu petang', 'latihan bola sepak tidak dibatalkan', 'latihan bola sepak tidak dibatalkan', 'latihan bola sepak dibatalkan', 'Hujan tidak turun pada petang Isnin.', 'latihan mungkin dibatalkan atas sebab lain, misalnya jurulatih bercuti'], ['bekalan elektrik terputus', 'lif di pangsapuri itu berhenti', 'bekalan elektrik tidak terputus', 'lif di pangsapuri itu tidak berhenti', 'lif itu tidak berhenti', 'lif itu berhenti', 'Bekalan elektrik tidak terputus pada hari Isnin.', 'lif mungkin berhenti atas sebab lain, misalnya sedang diservis']]); return { q: lgJ(`Diberi implikasi yang berikut adalah benar.<br>${lgJika(p, q)}`, 'Tulis kontrapositif bagi implikasi itu.', `Pada hari Isnin, ${a}. Apakah yang boleh disimpulkan?`, `Pada hari Rabu, ${b}. Bolehkah kita membuat kesimpulan bahawa ${p}? Berikan sebab untuk jawapan anda.`), ans: lgA(lgJika(nq, np), ca, `Tidak boleh. ${lgCap(cb)}.`), work: ['Kontrapositif mempunyai nilai kebenaran yang sama dengan implikasi asal, maka kontrapositifnya benar.', '(b) menggunakan kontrapositif di (a).', '(c) memerlukan akas. Akas tidak semestinya benar walaupun implikasi asalnya benar.'] }; },
+  r => { const [K, v, c, g, j] = r.p([[['A', 'K', '4', '7'], 'A', 'K', '4', '7'], [['E', 'T', '6', '9'], 'E', 'T', '6', '9'], [['M', 'U', '3', '8'], 'U', 'M', '8', '3']]); return { q: lgJ('Gambar rajah menunjukkan empat keping kad. Setiap kad mempunyai satu huruf pada satu muka dan satu nombor pada muka yang satu lagi. Hakim membuat pernyataan yang berikut.<br>Jika huruf pada kad ialah huruf vokal, maka nombor pada muka yang satu lagi ialah nombor genap.<br>Dua kad yang manakah mesti diterbalikkan untuk menentukan sama ada pernyataan Hakim benar? Berikan sebab untuk jawapan anda.'), ans: `Kad ${v} dan kad ${j}. Pernyataan itu palsu hanya jika ada kad yang mempunyai huruf vokal dan nombor ganjil.`, work: ['Implikasi palsu hanya apabila antejadian benar dan akibat palsu, iaitu huruf vokal dengan nombor ganjil.', `Kad ${v}: huruf vokal, maka nombornya perlu diperiksa.`, `Kad ${j}: nombor ganjil, maka hurufnya perlu diperiksa.`, `Kad ${c}: huruf konsonan. Kad ${g}: nombor genap. Kedua-dua kad ini tidak boleh menjadikan pernyataan itu palsu.`], fig: lgKad(K) }; },
+  r => { const a = r.p([4, 6, 9, 12]), k = lgI('k'); return { q: lgJ(`Diberi ${k} ialah integer dan implikasi “Jika ${X} ${GT} ${k}, maka ${X} ${GT} ${a}” adalah benar bagi semua nilai ${X}.`, `Cari nilai ${k} yang terkecil.`, `Tulis akas bagi implikasi itu apabila ${k} = ${a + 3}. Tentukan nilai kebenarannya dan berikan satu contoh penyangkal jika akas itu palsu.`), ans: lgA(`${k} = ${a}`, `Jika ${X} ${GT} ${a}, maka ${X} ${GT} ${a + 3}. Palsu. Contohnya, ${a + 1} ${GT} ${a} tetapi ${a + 1} ${LT} ${a + 3}.`), work: [`Setiap nombor yang lebih besar daripada ${k} mesti lebih besar daripada ${a}, maka ${k} ≥ ${a}.`, `Jika ${k} = ${a - 1}, ${X} = ${a} menjadi contoh penyangkal kerana ${a} ${GT} ${a - 1} tetapi ${a} tidak lebih besar daripada ${a}.`, `Maka, nilai ${k} yang terkecil ialah ${a}.`] }; },
+  r => { const [p, q, c, d, t] = r.p([['segi empat sama', 'rombus', 'rombus dengan sudut 70° dan 110° bukan segi empat sama', 'Setiap segi empat sama mempunyai empat sisi yang sama panjang.', 0], ['segi empat tepat', 'segi empat selari', 'segi empat selari dengan sudut 60° dan 120° bukan segi empat tepat', 'Setiap segi empat tepat mempunyai dua pasang sisi bertentangan yang selari.', 1], ['segi empat sama', 'segi empat tepat', 'segi empat tepat berukuran 9 cm × 5 cm bukan segi empat sama', 'Setiap segi empat sama mempunyai empat sudut tegak.', 1]]), P = `<i>PQRS</i> ialah ${p}`, Q = `<i>PQRS</i> ialah ${q}`; return { q: lgJ(`Diberi dua pernyataan yang berikut.<br><i>a</i>: ${t ? Q : P}.<br><i>b</i>: ${t ? P : Q}.`, 'Bentuk satu implikasi “jika …, maka …” yang benar dengan menggunakan kedua-dua pernyataan itu.', 'Tulis akas bagi implikasi di (a) dan tentukan nilai kebenarannya. Sekiranya palsu, berikan satu contoh penyangkal.'), ans: lgA(lgJika(P, Q), `${lgJika(Q, P)} Palsu. Contohnya, ${c}.`), work: [d, `Bukan semua ${q} ialah ${p}.`] }; },
+  r => { const [n, k, D] = r.p([[25, 80, [21, 19, 20]], [20, 75, [14, 16, 15]], [30, 90, [27, 25, 29]], [40, 85, [33, 36, 34]]]), N = lgAmbil(r, LGNAMA, 3), m = n * k / 100, ok = N.filter((_, i) => D[i] >= m); return { q: lgJ(`Syarat pemberian sijil bagi sebuah kelab ditulis seperti yang berikut.<br>Seorang ahli menerima sijil jika dan hanya jika dia menghadiri sekurang-kurangnya ${k}% daripada ${n} perjumpaan.<br>Jadual menunjukkan kehadiran tiga orang ahli.`, 'Tulis dua implikasi berdasarkan syarat itu.', 'Siapakah yang akan menerima sijil? Tunjukkan pengiraan anda.'), ans: lgA(`Jika seorang ahli menerima sijil, maka dia menghadiri sekurang-kurangnya ${k}% daripada ${n} perjumpaan.<br>Jika seorang ahli menghadiri sekurang-kurangnya ${k}% daripada ${n} perjumpaan, maka dia menerima sijil.`, lgDan(ok)), work: [`${k}% × ${n} = ${m} perjumpaan`, ...N.map((x, i) => `${x}: ${D[i]} perjumpaan, ${D[i] >= m ? `tidak kurang daripada ${m}` : `kurang daripada ${m}`}`)], fig: lgTbl(['Nama', 'Bilangan perjumpaan dihadiri'], N.map((x, i) => [x, D[i]])) }; },
+  r => { const [a, b] = r.p([[3, 5], [2, 7], [4, 6]]); return { q: lgJ('Implikasi “jika <i>p</i>, maka <i>q</i>” adalah palsu.', 'Nyatakan nilai kebenaran <i>p</i> dan nilai kebenaran <i>q</i>.', 'Tentukan nilai kebenaran akas, songsangan dan kontrapositif bagi implikasi itu.', `Berikan satu contoh implikasi palsu yang menggunakan nombor ${a} dan ${b}.`), ans: lgA('<i>p</i> benar, <i>q</i> palsu', 'Akas: Benar, songsangan: Benar, kontrapositif: Palsu', `Contoh jawapan: Jika ${b} ${GT} ${a}, maka ${a} + ${b} = ${a + b + 1}.`), work: ['Implikasi palsu hanya apabila antejadian benar dan akibat palsu.', 'Akas: antejadian <i>q</i> palsu, maka akas benar. Songsangan sama dengan akas.', 'Kontrapositif sama dengan implikasi asal, maka palsu.', 'Terima jawapan lain dengan antejadian benar dan akibat palsu.'] }; }
+]);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 3.2.1 – 3.2.3 Hujah deduktif =================== */
+const LGKU = [['Luas segi tiga <i>PQR</i> ialah 24 cm².', 0], ['Tinggi silinder <i>K</i> ialah 35 cm.', 0], ['56 boleh dibahagi tepat dengan 7.', 0], ['6³ = 216', 0], ['Sudut <i>ABC</i> ialah 72°.', 0], ['Semua kuboid mempunyai enam permukaan.', 1], ['Semua gandaan 10 berakhir dengan digit 0.', 1], ['Hasil tambah sudut pedalaman setiap segi tiga ialah 180°.', 1], ['Semua nombor dalam asas empat menggunakan digit yang kurang daripada 4.', 1], ['Luas sebarang bulatan ialah π<i>j</i>², dengan <i>j</i> ialah jejari bulatan.', 1]];
+LG.umumKhusus = r => { const A = lgShuf(r, [r.p(LGKU.filter(x => x[1])), ...lgAmbil(r, LGKU.filter(x => !x[1]), 1), r.p(LGKU)].filter((x, i, a) => a.indexOf(x) === i)); return lgQ(lgJ('Tentukan sama ada setiap pernyataan yang berikut ialah pernyataan umum atau pernyataan khusus.', ...A.map(x => x[0])), lgA(...A.map(x => (x[1] ? 'Pernyataan umum' : 'Pernyataan khusus'))), ['Pernyataan khusus merujuk satu kes tertentu.', 'Pernyataan umum menerangkan suatu konsep secara menyeluruh.']); };
+const LGDED = [
+  ['Semua segi tiga mempunyai tiga sisi. Poligon <i>K</i> ialah segi tiga. Maka, poligon <i>K</i> mempunyai tiga sisi.', 'Semua segi tiga mempunyai tiga sisi.', 'Poligon <i>K</i> mempunyai tiga sisi.'],
+  ['Semua gandaan 12 ialah gandaan 4. 60 ialah gandaan 12. Maka, 60 ialah gandaan 4.', 'Semua gandaan 12 ialah gandaan 4.', '60 ialah gandaan 4.'],
+  ['Semua ahli Kelab Robotik menghadiri bengkel pada hari Sabtu. Farid ialah ahli Kelab Robotik. Maka, Farid menghadiri bengkel pada hari Sabtu.', 'Semua ahli Kelab Robotik menghadiri bengkel pada hari Sabtu.', 'Farid menghadiri bengkel pada hari Sabtu.'],
+  ['Luas segi empat tepat ialah hasil darab panjang dengan lebar. Segi empat tepat <i>M</i> berukuran 8 cm × 5 cm. Maka, luas segi empat tepat <i>M</i> ialah 40 cm².', 'Luas segi empat tepat ialah hasil darab panjang dengan lebar.', 'Luas segi empat tepat <i>M</i> ialah 40 cm².'],
+  ['Semua logam mengembang apabila dipanaskan. Kuprum ialah logam. Maka, kuprum mengembang apabila dipanaskan.', 'Semua logam mengembang apabila dipanaskan.', 'Kuprum mengembang apabila dipanaskan.']];
+const LGIND = [
+  ['3² ialah nombor ganjil. 5² ialah nombor ganjil. 7² ialah nombor ganjil. Maka, kuasa dua bagi setiap nombor ganjil ialah nombor ganjil.', '3² ialah nombor ganjil.', 'Kuasa dua bagi setiap nombor ganjil ialah nombor ganjil.'],
+  ['4(1) − 1 = 3, 4(2) − 1 = 7, 4(3) − 1 = 11, … Maka, pola nombor 3, 7, 11, … boleh ditulis sebagai 4<i>n</i> − 1; <i>n</i> = 1, 2, 3, …', '4(1) − 1 = 3', 'Pola nombor 3, 7, 11, … boleh ditulis sebagai 4<i>n</i> − 1.'],
+  ['Hasil tambah sudut peluaran segi empat ialah 360°. Hasil tambah sudut peluaran heksagon ialah 360°. Hasil tambah sudut peluaran oktagon ialah 360°. Maka, hasil tambah sudut peluaran setiap poligon ialah 360°.', 'Hasil tambah sudut peluaran segi empat ialah 360°.', 'Hasil tambah sudut peluaran setiap poligon ialah 360°.'],
+  ['Hasil tambah 2 dan 4 ialah nombor genap. Hasil tambah 6 dan 10 ialah nombor genap. Hasil tambah 8 dan 12 ialah nombor genap. Maka, hasil tambah dua nombor genap ialah nombor genap.', 'Hasil tambah 2 dan 4 ialah nombor genap.', 'Hasil tambah dua nombor genap ialah nombor genap.'],
+  ['2³ × 2² = 2⁵, 2⁴ × 2³ = 2⁷, 2⁵ × 2⁶ = 2¹¹. Maka, 2<sup><i>m</i></sup> × 2<sup><i>n</i></sup> = 2<sup><i>m</i> + <i>n</i></sup>.', '2³ × 2² = 2⁵', '2<sup><i>m</i></sup> × 2<sup><i>n</i></sup> = 2<sup><i>m</i> + <i>n</i></sup>']];
+LG.jenis = (r, i) => { const d = i == null ? r.i(0, 1) : i % 2 === 0, [t, p, k] = r.p(d ? LGDED : LGIND); return lgQ(`<span class="qj">Tentukan sama ada hujah yang berikut ialah hujah deduktif atau hujah induktif. Berikan sebab untuk jawapan anda.<span class="bh" style="padding-left:0;text-indent:0">${t}</span></span>`, d ? 'Hujah deduktif, kerana kesimpulan khusus dibina berdasarkan premis umum.' : 'Hujah induktif, kerana kesimpulan umum dibina berdasarkan premis khusus.', [`Premis 1: ${p} (${d ? 'Umum' : 'Khusus'})`, `Kesimpulan: ${k} (${d ? 'Khusus' : 'Umum'})`]); };
+// hujah sah: { b: bentuk, a: premis 1, c: premis 2, k: kesimpulan } — semua premis dan kesimpulan benar atau berbentuk situasi
+const LGSAH = [
+  r => { const [a, b, n] = r.p([[14, 7, 84], [18, 9, 90], [16, 8, 96], [12, 6, 132], [15, 5, 105]]); return { b: 1, a: `Semua gandaan ${a} ialah gandaan ${b}.`, c: `${n} ialah gandaan ${a}.`, k: `${n} ialah gandaan ${b}.`, w: [`${n} bukan gandaan ${b}.`, `Semua gandaan ${b} ialah gandaan ${a}.`, `${n} bukan gandaan ${a}.`] }; },
+  r => { const [N, n] = r.p([['Devi', '4 Jujur'], ['Azlan', '4 Gigih'], ['Li Ting', '4 Mesra']]); return { b: 1, a: `Semua murid ${n} mengambil bahagian dalam gotong-royong.`, c: `${N} ialah murid ${n}.`, k: `${N} mengambil bahagian dalam gotong-royong.`, w: [`${N} tidak mengambil bahagian dalam gotong-royong.`, `Semua murid yang mengambil bahagian ialah murid ${n}.`, `${N} bukan murid ${n}.`] }; },
+  r => { const n = r.p([43, 61, 73, 89]); return { b: 1, a: 'Semua nombor perdana mempunyai dua faktor sahaja.', c: `${n} ialah nombor perdana.`, k: `${n} mempunyai dua faktor sahaja.`, w: [`${n} mempunyai lebih daripada dua faktor.`, `${n} bukan nombor perdana.`, 'Semua nombor ganjil mempunyai dua faktor sahaja.'] }; },
+  () => ({ b: 1, a: 'Semua segi empat selari mempunyai dua pasang sisi yang selari.', c: '<i>PQRS</i> ialah segi empat selari.', k: '<i>PQRS</i> mempunyai dua pasang sisi yang selari.', w: ['<i>PQRS</i> tidak mempunyai dua pasang sisi yang selari.', '<i>PQRS</i> ialah segi empat sama.', '<i>PQRS</i> bukan segi empat selari.'] }),
+  r => { const x = r.i(3, 9), a = r.i(2, 5), c = r.i(1, 9); return { b: 2, a: `Jika ${X} = ${x}, maka ${a}${X} + ${c} = ${a * x + c}.`, c: `${X} = ${x}.`, k: `${a}${X} + ${c} = ${a * x + c}.`, w: [`${a}${X} + ${c} ≠ ${a * x + c}.`, `${X} ≠ ${x}.`, `${a}${X} + ${c} = ${a * x + c + a}.`] }; },
+  r => { const N = r.p(['Kumar', 'Salmah', 'Boon Keat']); return { b: 2, a: `Jika ${N} mengumpul 500 mata, maka ${N} menerima sebotol air percuma.`, c: `${N} mengumpul 500 mata.`, k: `${N} menerima sebotol air percuma.`, w: [`${N} tidak menerima sebotol air percuma.`, `${N} tidak mengumpul 500 mata.`, `${N} mengumpul lebih daripada 500 mata.`] }; },
+  r => { const [n, w] = r.p([['heptagon', 'tujuh'], ['nonagon', 'sembilan'], ['dekagon', 'sepuluh']]); return { b: 2, a: `Jika poligon <i>P</i> ialah ${n}, maka poligon <i>P</i> mempunyai ${w} bucu.`, c: `Poligon <i>P</i> ialah ${n}.`, k: `Poligon <i>P</i> mempunyai ${w} bucu.`, w: [`Poligon <i>P</i> tidak mempunyai ${w} bucu.`, `Poligon <i>P</i> bukan ${n}.`, `Poligon <i>P</i> mempunyai ${w} pepenjuru.`] }; },
+  r => { const [a, b] = r.p([[9, 4], [11, 6], [8, 3], [15, 10]]), m = lgI('m'); return { b: 3, a: `Jika ${m} &gt; ${a}, maka ${m} &gt; ${b}.`, c: `${m} ≤ ${b}.`, k: `${m} ≤ ${a}.`, w: [`${m} &gt; ${a}.`, `${m} &gt; ${b}.`, `${m} = ${a}.`] }; },
+  r => { const [a, b, n] = r.p([[6, 3, 82], [10, 5, 57], [8, 4, 90], [14, 7, 95]]); return { b: 3, a: `Jika ${X} ialah gandaan ${a}, maka ${X} ialah gandaan ${b}.`, c: `${n} bukan gandaan ${b}.`, k: `${n} bukan gandaan ${a}.`, w: [`${n} ialah gandaan ${a}.`, `${n} ialah gandaan ${b}.`, `Semua gandaan ${b} ialah gandaan ${a}.`] }; },
+  r => { const h = r.p(['Selasa', 'Khamis', 'Jumaat']); return { b: 3, a: `Jika hari ini hari ${h}, maka perpustakaan dibuka hingga pukul 5:00 petang.`, c: 'Perpustakaan tidak dibuka hingga pukul 5:00 petang.', k: `Hari ini bukan hari ${h}.`, w: [`Hari ini hari ${h}.`, 'Perpustakaan dibuka hingga pukul 5:00 petang.', `Perpustakaan ditutup pada hari ${h}.`] }; },
+  () => ({ b: 3, a: 'Jika garis lurus <i>y</i> = <i>mx</i> + <i>c</i> selari dengan paksi-<i>x</i>, maka <i>m</i> = 0.', c: '<i>m</i> ≠ 0.', k: 'Garis lurus <i>y</i> = <i>mx</i> + <i>c</i> tidak selari dengan paksi-<i>x</i>.', w: ['Garis lurus <i>y</i> = <i>mx</i> + <i>c</i> selari dengan paksi-<i>x</i>.', '<i>m</i> = 0.', 'Garis lurus <i>y</i> = <i>mx</i> + <i>c</i> melalui asalan.'] })
+];
+const LGBEN = ['', 'Bentuk I: Semua <i>A</i> ialah <i>B</i>. <i>C</i> ialah <i>A</i>. Maka, <i>C</i> ialah <i>B</i>.', 'Bentuk II: Jika <i>p</i>, maka <i>q</i>. <i>p</i> adalah benar. Maka, <i>q</i> adalah benar.', 'Bentuk III: Jika <i>p</i>, maka <i>q</i>. Bukan <i>q</i> adalah benar. Maka, bukan <i>p</i> adalah benar.'];
+const lgHb = (r, i) => { const b = (i == null ? r.i(0, 2) : i % 3) + 1; let o; do o = r.p(LGSAH)(r); while (o.b !== b); return o; };
+LG.lengkapK = (r, i) => { const o = lgHb(r, i); return lgQ(lgHujah('Tulis kesimpulan bagi hujah deduktif berikut supaya hujah itu sah.', o.a, o.c), o.k, [LGBEN[o.b], `Maka, kesimpulannya ialah “${o.k.replace(/\.$/, '')}”.`]); };
+LG.susunH = (r, i) => { const o = lgHb(r, i); return lgQ(`<span class="qj">Bentuk satu hujah deduktif yang sah berdasarkan tiga pernyataan yang berikut.${lgBh(lgShuf(r, [o.a, o.c, o.k]).map(t => ['•', t]))}</span>`, `Premis 1: ${o.a}<br>Premis 2: ${o.c}<br>Kesimpulan: ${o.k}`, ['Premis 1 ialah pernyataan umum atau implikasi.', LGBEN[o.b]]); };
+LG.bentuk = (r, i) => { const o = lgHb(r, i); return lgQ(lgHujah('Hujah deduktif yang berikut adalah sah. Nyatakan sama ada hujah itu ditulis dalam Bentuk I, Bentuk II atau Bentuk III.', o.a, o.c, o.k), `Bentuk ${['', 'I', 'II', 'III'][o.b]}`, [LGBEN[o.b]]); };
+LG.lengkapP = (r, i) => { const t = i == null ? r.i(0, 1) : i % 2, o = lgHb(r, i == null ? null : Math.floor(i / 2) + i); return lgQ(t ? lgHujah('Tulis Premis 1 bagi hujah deduktif berikut supaya hujah itu sah.', '', o.c, o.k) : lgHujah('Tulis Premis 2 bagi hujah deduktif berikut supaya hujah itu sah.', o.a, '', o.k), t ? `Premis 1: ${o.a}` : `Premis 2: ${o.c}`, [t ? 'Premis 1 menghubungkan Premis 2 dengan kesimpulan.' : 'Bandingkan kesimpulan dengan Premis 1 untuk menentukan bentuk hujah.', LGBEN[o.b], ...(t ? ['Terima jawapan lain yang membentuk hujah yang sah.'] : [])]); };
+// [premis 1, premis 2, kesimpulan, sah, munasabah, sebab]
+const LGSM = [
+  ['Semua gandaan 15 ialah gandaan 5.', '75 ialah gandaan 15.', '75 ialah gandaan 5.', 1, 1, 'Semua premis dan kesimpulan adalah benar.'],
+  ['Semua gandaan 3 ialah gandaan 9.', '24 ialah gandaan 3.', '24 ialah gandaan 9.', 1, 0, 'Premis 1 dan kesimpulan adalah palsu.'],
+  ['Semua nombor perdana ialah nombor ganjil.', '5 ialah nombor perdana.', '5 ialah nombor ganjil.', 1, 0, 'Premis 1 adalah palsu kerana 2 ialah nombor perdana yang genap.'],
+  ['Semua segi tiga mempunyai tiga bucu.', 'Pentagon ialah segi tiga.', 'Pentagon mempunyai tiga bucu.', 1, 0, 'Premis 2 dan kesimpulan adalah palsu.'],
+  ['Jika ' + X + ' &gt; 8, maka ' + X + ' &gt; 5.', '10 &gt; 8.', '10 &gt; 5.', 1, 1, 'Semua premis dan kesimpulan adalah benar.'],
+  ['Jika ' + X + ' ialah gandaan 6, maka ' + X + ' ialah nombor genap.', '35 bukan nombor genap.', '35 bukan gandaan 6.', 1, 1, 'Semua premis dan kesimpulan adalah benar.'],
+  ['Jika ' + X + ' ialah nombor genap, maka ' + X + ' ialah gandaan 4.', '10 ialah nombor genap.', '10 ialah gandaan 4.', 1, 0, 'Premis 1 dan kesimpulan adalah palsu.'],
+  ['Semua kubus ialah kuboid.', 'Kotak kapur berukuran 9 cm × 6 cm × 4 cm ialah kuboid.', 'Kotak kapur itu ialah kubus.', 0, 0, ''],
+  ['Jika ' + X + ' ialah gandaan 8, maka ' + X + ' ialah gandaan 4.', '20 bukan gandaan 8.', '20 bukan gandaan 4.', 0, 0, ''],
+  ['Jika ' + X + ' = 4, maka ' + X + '² = 16.', '(−4)² = 16.', '−4 = 4.', 0, 0, ''],
+  ['Semua burung bertelur.', 'Penyu bertelur.', 'Penyu ialah burung.', 0, 0, ''],
+  ['Jika ' + X + ' ialah faktor bagi 10, maka ' + X + ' ialah faktor bagi 30.', '6 ialah faktor bagi 30.', '6 ialah faktor bagi 10.', 0, 0, '']
+];
+LG.sahMun = (r, i) => { const t = i == null ? r.i(0, 2) : i % 3, [a, c, k, s, m, w] = r.p(LGSM.filter(x => (t === 0 ? x[3] && !x[4] : t === 1 ? !x[3] : x[4]))); return lgQ(lgHujah('Tentukan sama ada hujah yang berikut sah dan munasabah. Berikan justifikasi anda.', a, c, k), s ? (m ? 'Sah dan munasabah.' : `Sah tetapi tidak munasabah. ${w}`) : 'Tidak sah kerana hujah itu tidak mematuhi bentuk hujah deduktif yang sah. Oleh itu, hujah itu juga tidak munasabah.', s ? [LGBEN[/^Semua/.test(a) ? 1 : /bukan/.test(c) ? 3 : 2], w] : [/^Semua/.test(a) ? 'Premis 2 menyatakan “<i>C</i> ialah <i>B</i>”, bukan “<i>C</i> ialah <i>A</i>”.' : /bukan/.test(c) ? 'Premis 2 menyatakan “bukan <i>p</i>”, bukan “bukan <i>q</i>”.' : 'Premis 2 menyatakan <i>q</i>, bukan <i>p</i>.', 'Hujah itu tidak mematuhi Bentuk I, Bentuk II atau Bentuk III.', 'Kesimpulannya juga palsu.']); };
+LG.sahLagi = r => { const [a, c, k, y] = r.p([['Semua ahli pasukan bola jaring ialah murid Tingkatan 4.', 'Puteri ialah murid Tingkatan 4.', 'Puteri ialah ahli pasukan bola jaring.', 'Puteri mungkin murid Tingkatan 4 yang tidak menyertai pasukan bola jaring.'], ['Jika Ravi menaiki bas, maka dia tiba di sekolah sebelum pukul 7:15 pagi.', 'Ravi tiba di sekolah sebelum pukul 7:15 pagi.', 'Ravi menaiki bas.', 'Ravi mungkin tiba awal dengan cara lain, misalnya menaiki kereta.'], ['Jika lampu bilik darjah dibiarkan menyala, maka bil elektrik sekolah meningkat.', 'Lampu bilik darjah tidak dibiarkan menyala.', 'Bil elektrik sekolah tidak meningkat.', 'Bil elektrik mungkin meningkat atas sebab lain, misalnya penggunaan penghawa dingin.'], ['Semua gandaan 9 ialah gandaan 3.', 'Nombor <i>k</i> ialah gandaan 3.', 'Nombor <i>k</i> ialah gandaan 9.', 'Nilai <i>k</i> mungkin 6, iaitu gandaan 3 yang bukan gandaan 9.']]); return lgQ(lgHujah('Mengapakah hujah yang berikut tidak sah?', a, c, k), `Hujah itu tidak mematuhi bentuk hujah deduktif yang sah. ${y}`, ['Bentuk yang sah memerlukan Premis 2 “<i>C</i> ialah <i>A</i>”, “<i>p</i>” atau “bukan <i>q</i>”.', y]); };
+LG.kiraDed = (r, i) => {
+  const o = lgPilih(r, i, [
+    () => { const [j, s] = r.p([[7, 18], [14, 21], [7, 23], [21, 29]]), n = r.i(3, 6), L = 22 / 7 * j * (j + s), v = Math.round(L); return [`Luas permukaan sebuah kon ialah π<i>j</i>(<i>j</i> + <i>s</i>), dengan <i>j</i> ialah jejari tapak dan <i>s</i> ialah tinggi sendeng. Buat satu kesimpulan secara deduktif tentang jumlah luas permukaan ${n} buah kon yang sama, dengan <i>j</i> = ${j} cm dan <i>s</i> = ${s} cm. Gunakan π = ${fr(22, 7)}.`, `Jumlah luas permukaan ${n} buah kon itu ialah ${lgV(n * v)} cm².`, [`Luas permukaan sebuah kon = ${fr(22, 7)} × ${j} × (${j} + ${s}) = ${lgV(v)} cm²`, `${n} × ${lgV(v)} = ${lgV(n * v)} cm²`]]; },
+    () => { const m = r.p([2, 3, 4, -2, -3]), c = r.p([5, 7, -4, -1, 6]); return [`Persamaan garis lurus ialah <i>y</i> = <i>mx</i> + <i>c</i>, dengan <i>m</i> ialah kecerunan dan <i>c</i> ialah pintasan-<i>y</i>. Buat satu kesimpulan secara deduktif tentang persamaan garis lurus <i>KL</i> yang mempunyai kecerunan ${lgV(m)} dan pintasan-<i>y</i> ${lgV(c)}.`, `Persamaan garis lurus <i>KL</i> ialah <i>y</i> = ${lgV(m)}<i>x</i> ${c < 0 ? '−' : '+'} ${Math.abs(c)}.`, [`Gantikan <i>m</i> = ${lgV(m)} dan <i>c</i> = ${lgV(c)} ke dalam <i>y</i> = <i>mx</i> + <i>c</i>.`]]; },
+    () => { const [n, w] = r.p([['dekagon', 10], ['oktagon', 8], ['nonagon', 9], ['heptagon', 7]]); return [`Hasil tambah sudut pedalaman poligon dengan <i>n</i> sisi ialah (<i>n</i> − 2) × 180°. Buat satu kesimpulan secara deduktif tentang hasil tambah sudut pedalaman sebuah ${n}.`, `Hasil tambah sudut pedalaman sebuah ${n} ialah ${lgV((w - 2) * 180)}°.`, [`${lgCap(n)} mempunyai ${w} sisi, maka <i>n</i> = ${w}.`, `(${w} − 2) × 180° = ${lgV((w - 2) * 180)}°`]]; },
+    () => { const a = r.i(4, 9), t = r.i(6, 12); return [`Isi padu piramid ialah ${fr(1, 3)} × luas tapak × tinggi. Buat satu kesimpulan secara deduktif tentang isi padu piramid yang mempunyai tapak segi empat sama bersisi ${a} cm dan tinggi ${3 * t} cm.`, `Isi padu piramid itu ialah ${lgV(a * a * t)} cm³.`, [`Luas tapak = ${a} × ${a} = ${a * a} cm²`, `Isi padu = ${fr(1, 3)} × ${a * a} × ${3 * t} = ${lgV(a * a * t)} cm³`]]; }
+  ])(); return lgQ(`<span class="qj">${o[0]}</span>`, o[1], o[2]);
+};
+LG.k121 = lgKes([
+  r => { const [N, M] = r.p([['Farah', 'Kumar'], ['Zikri', 'Mei Ling'], ['Anita', 'Hafiz']]); return { q: lgJ('Diberi premis “Semua ahli Kelab Fotografi ialah murid Tingkatan 4” adalah benar.', 'Tulis semula premis itu dalam bentuk “jika …, maka …”.', `${M} bukan murid Tingkatan 4. Apakah kesimpulan yang boleh dibuat tentang ${M}?`, `${N} ialah murid Tingkatan 4. Bolehkah kita membuat kesimpulan bahawa ${N} ialah ahli Kelab Fotografi? Berikan sebab untuk jawapan anda.`), ans: lgA('Jika seseorang ialah ahli Kelab Fotografi, maka dia ialah murid Tingkatan 4.', `${M} bukan ahli Kelab Fotografi.`, 'Tidak boleh. Premis itu tidak menyatakan bahawa semua murid Tingkatan 4 ialah ahli Kelab Fotografi.'), work: ['(b) mematuhi Bentuk III: bukan <i>q</i>, maka bukan <i>p</i>.', '(c) hanya memberikan <i>q</i>. Hujah dengan premis <i>q</i> dan kesimpulan <i>p</i> tidak sah.'] }; },
+  r => { const [a, b, c, n] = r.p([[24, 12, 4, 168], [30, 15, 5, 210], [36, 18, 9, 252], [40, 20, 10, 280]]); return { q: lgJ(`Diberi tiga premis yang benar.${lgBh([['•', `Semua gandaan ${a} ialah gandaan ${b}.`], ['•', `Semua gandaan ${b} ialah gandaan ${c}.`], ['•', `${n} ialah gandaan ${a}.`]])}Dengan membentuk dua hujah deduktif yang sah, tunjukkan bahawa ${n} ialah gandaan ${c}.`), ans: `Hujah 1: Semua gandaan ${a} ialah gandaan ${b}. ${n} ialah gandaan ${a}. Maka, ${n} ialah gandaan ${b}.<br>Hujah 2: Semua gandaan ${b} ialah gandaan ${c}. ${n} ialah gandaan ${b}. Maka, ${n} ialah gandaan ${c}.`, work: ['Kedua-dua hujah ditulis dalam Bentuk I.', 'Kesimpulan Hujah 1 menjadi Premis 2 bagi Hujah 2.', `Semak: ${n} = ${a} × ${n / a} dan ${n} = ${c} × ${n / c}`] }; },
+  r => { const [a, b, n, m] = r.p([[6, 3, 21, 42], [9, 3, 24, 45], [10, 5, 35, 70], [12, 4, 28, 48]]); return { q: lgJ(`Kavitha menulis hujah yang berikut.${lgHj(`Semua gandaan ${a} ialah gandaan ${b}.`, `${n} ialah gandaan ${b}.`, `${n} ialah gandaan ${a}.`)}`, 'Mengapakah hujah itu tidak sah?', `Kekalkan Premis 1. Tulis Premis 2 dan kesimpulan yang baharu untuk membentuk hujah yang sah dan munasabah.`), ans: lgA(`Premis 2 sepatutnya menyatakan satu gandaan ${a}, bukan satu gandaan ${b}. Hujah itu tidak mematuhi Bentuk I.`, `Contoh jawapan:<br>Premis 2: ${m} ialah gandaan ${a}.<br>Kesimpulan: ${m} ialah gandaan ${b}.`), work: [`${n} = ${b} × ${n / b}, tetapi ${n} tidak boleh dibahagi tepat dengan ${a}.`, LGBEN[1], `${m} = ${a} × ${m / a} dan ${m} = ${b} × ${m / b}, maka semua premis dan kesimpulan adalah benar.`, 'Terima jawapan lain yang betul.'] }; },
+  r => { const [S, j, m] = r.p([[1260, 9, 7], [1800, 12, 5], [2340, 15, 6], [1440, 10, 8]]); return { q: lgJ('Hasil tambah sudut pedalaman poligon dengan <i>n</i> sisi ialah (<i>n</i> − 2) × 180°.', `Buat satu kesimpulan secara deduktif tentang hasil tambah sudut pedalaman poligon yang mempunyai ${m} sisi.`, `Hasil tambah sudut pedalaman poligon <i>K</i> ialah ${lgV(S)}°. Cari bilangan sisi poligon <i>K</i>.`), ans: lgA(`Hasil tambah sudut pedalaman poligon itu ialah ${lgV((m - 2) * 180)}°.`, `${j} sisi`), work: [`(${m} − 2) × 180° = ${lgV((m - 2) * 180)}°`, `(<i>n</i> − 2) × 180 = ${lgV(S)}`, `<i>n</i> − 2 = ${lgV(S)} ÷ 180 = ${j - 2}`, `<i>n</i> = ${j}`] }; },
+  r => { const N = lgAmbil(r, LGNAMA, 3), [h, d] = r.p([[80, 10], [100, 15], [150, 20], [120, 25]]), L = [h + 35, h - 12, h + 60]; return { q: lgJ(`Sebuah kedai buku menetapkan peraturan yang berikut.<br>Jika jumlah pembelian melebihi RM${h}, maka pelanggan menerima diskaun ${d}%.`, `Jumlah pembelian ${N[0]} ialah RM${L[0]}. Tulis satu hujah deduktif yang sah tentang ${N[0]}.`, `${N[1]} tidak menerima diskaun ${d}%. Tulis satu hujah deduktif yang sah tentang ${N[1]}.`, `Hitung bayaran yang perlu dibuat oleh ${N[0]} selepas diskaun.`), ans: lgA(`Premis 1: Jika jumlah pembelian melebihi RM${h}, maka pelanggan menerima diskaun ${d}%.<br>Premis 2: Jumlah pembelian ${N[0]} melebihi RM${h}.<br>Kesimpulan: ${N[0]} menerima diskaun ${d}%.`, `Premis 1: Jika jumlah pembelian melebihi RM${h}, maka pelanggan menerima diskaun ${d}%.<br>Premis 2: ${N[1]} tidak menerima diskaun ${d}%.<br>Kesimpulan: Jumlah pembelian ${N[1]} tidak melebihi RM${h}.`, `RM${(L[0] * (100 - d) / 100).toFixed(2)}`), work: ['(a) Bentuk II: <i>p</i> adalah benar, maka <i>q</i> adalah benar.', '(b) Bentuk III: bukan <i>q</i> adalah benar, maka bukan <i>p</i> adalah benar.', `(c) ${100 - d}% × RM${L[0]} = RM${(L[0] * (100 - d) / 100).toFixed(2)}`] }; },
+  r => { const [a, b, x] = r.p([[3, 7, 5], [4, 9, 6], [2, 11, 8], [5, 4, 7]]), c = a * x + b, k = lgI('k'); return { q: lgJ(`Diberi hujah yang berikut sah dan munasabah.${lgHj(`Jika ${X} = ${k}, maka ${a}${X} + ${b} = ${c}.`, `${a}${X} + ${b} ≠ ${c}.`, '')}`, `Tulis kesimpulan bagi hujah itu.`, `Cari nilai ${k}.`), ans: lgA(`${X} ≠ ${k}.`, `${k} = ${x}`), work: [LGBEN[3], `Premis 1 mesti benar, maka ${a}${k} + ${b} = ${c}.`, `${a}${k} = ${c} − ${b} = ${a * x}, maka ${k} = ${x}`] }; }
+]);
+
+/* =================== 3.2.4 – 3.2.6 Hujah induktif =================== */
+// [premis …], kesimpulan, kuat, semua premis benar, sebab
+const LGKUAT = [
+  [['Pintu bilik guru berwarna biru.', 'Pintu makmal sains berwarna biru.', 'Pintu perpustakaan berwarna biru.'], 'Semua pintu di sekolah berwarna biru.', 0, 1, 'Pintu lain di sekolah mungkin berwarna lain.'],
+  [['20 ialah gandaan 5 dan berakhir dengan digit 0.', '35 ialah gandaan 5 dan berakhir dengan digit 5.', '60 ialah gandaan 5 dan berakhir dengan digit 0.'], 'Semua gandaan 5 berakhir dengan digit 0 atau 5.', 1, 1, ''],
+  [['Burung helang boleh terbang.', 'Burung merpati boleh terbang.', 'Burung layang-layang boleh terbang.'], 'Semua burung boleh terbang.', 0, 1, 'Contohnya, burung unta tidak boleh terbang.'],
+  [['(<i>k</i>³)² = <i>k</i>⁶', '(<i>k</i>⁴)² = <i>k</i>⁸', '(<i>k</i>²)³ = <i>k</i>⁶'], '(<i>k</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>k</i><sup><i>mn</i></sup>', 1, 1, ''],
+  [['3 ialah nombor perdana yang ganjil.', '5 ialah nombor perdana yang ganjil.', '7 ialah nombor perdana yang ganjil.'], 'Semua nombor perdana ialah nombor ganjil.', 0, 1, 'Contohnya, 2 ialah nombor perdana yang genap.'],
+  [['18 ialah gandaan 6 yang genap.', '30 ialah gandaan 6 yang genap.', '44 ialah gandaan 6 yang genap.'], 'Semua gandaan 6 ialah nombor genap.', 1, 0, 'Premis 3 adalah palsu kerana 44 bukan gandaan 6.'],
+  [['3 × 5 = 15', '7 × 9 = 63', '11 × 3 = 33'], 'Hasil darab dua nombor ganjil ialah nombor ganjil.', 1, 1, ''],
+  [['12 ialah gandaan 6 dan boleh dibahagi tepat dengan 4.', '24 ialah gandaan 6 dan boleh dibahagi tepat dengan 4.', '36 ialah gandaan 6 dan boleh dibahagi tepat dengan 4.'], 'Semua gandaan 6 boleh dibahagi tepat dengan 4.', 0, 1, 'Contohnya, 18 ialah gandaan 6 tetapi tidak boleh dibahagi tepat dengan 4.'],
+  [['Kucing mempunyai empat kaki.', 'Lembu mempunyai empat kaki.', 'Arnab mempunyai empat kaki.'], 'Semua haiwan mempunyai empat kaki.', 0, 1, 'Contohnya, ayam mempunyai dua kaki.'],
+  [['Segi tiga mempunyai tiga bucu.', 'Segi empat mempunyai empat bucu.', 'Heksagon mempunyai lapan bucu.'], 'Bilangan bucu setiap poligon sama dengan bilangan sisinya.', 1, 0, 'Premis 3 adalah palsu kerana heksagon mempunyai enam bucu.']
+];
+const lgInd = (arahan, P, k) => `<span class="qj">${arahan}${lgBh([...P.map((p, i) => [`Premis ${i + 1}:`, p]), ['Kesimpulan:', k || LGK]])}</span>`;
+LG.kuat = (r, i) => { const t = i == null ? r.i(0, 2) : i % 3, [P, k, s, b, w] = r.p(LGKUAT.filter(x => (t === 0 ? !x[2] : t === 1 ? x[2] && x[3] : x[2] && !x[3]))); return lgQ(lgInd('Tentukan sama ada hujah induktif yang berikut kuat atau lemah. Seterusnya, tentukan sama ada hujah itu meyakinkan atau tidak meyakinkan. Berikan justifikasi anda.', P, k), !s ? `Lemah dan tidak meyakinkan. ${w}` : b ? 'Kuat dan meyakinkan. Semua premis dan kesimpulan adalah benar.' : `Kuat tetapi tidak meyakinkan. ${w}`, [s ? 'Kesimpulan adalah benar, maka hujah itu kuat.' : /mungkin/.test(w) ? 'Premis adalah benar tetapi kesimpulan mungkin palsu, maka hujah itu lemah.' : 'Premis adalah benar tetapi kesimpulan adalah palsu, maka hujah itu lemah.', s ? (b ? 'Semua premis juga benar, maka hujah itu meyakinkan.' : 'Ada premis yang palsu, maka hujah itu tidak meyakinkan.') : 'Hujah yang lemah tidak meyakinkan.']); };
+const Nn = lgI('n');
+const lgTmb = c => (c === 0 ? '' : c > 0 ? ` + ${lgV(c)}` : ` − ${lgV(-c)}`);
+// pola: { f(n), e: rumus, u(n): uraian sebutan }
+const LGPOLA = {
+  lin: r => { const a = r.i(2, 9), c = r.p([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]); return { f: n => a * n + c, e: `${a}${Nn}${lgTmb(c)}`, u: n => `${a}(${n})${lgTmb(c)}` }; },
+  kuad: r => { const a = r.i(1, 3), c = r.p([-4, -2, -1, 1, 2, 3, 5]); return { f: n => a * n * n + c, e: `${a > 1 ? a : ''}${Nn}²${lgTmb(c)}`, u: n => `${a > 1 ? `${a}(${n})` : n}²${lgTmb(c)}` }; },
+  eksp: r => { const a = r.i(2, 3), c = r.p([-1, 1, 2, 3, 5]); return { f: n => a ** n + c, e: `${a}<sup>${Nn}</sup>${lgTmb(c)}`, u: n => `${a}${LGSUP[n]}${lgTmb(c)}` }; },
+  tolak: r => { const a = r.i(2, 8), c = r.i(30, 60); return { f: n => c - a * n, e: `${c} − ${a}${Nn}`, u: n => `${c} − ${a}(${n})` }; }
+};
+const lgSiri = (o, m = 4) => Array.from({ length: m }, (_, i) => lgV(o.f(i + 1))).join(', ');
+LG.polaU = (r, i) => { const o = LGPOLA[lgPilih(r, i, ['lin', 'kuad', 'eksp', 'tolak'])](r); return lgQ(`<span class="qj">Bentuk satu kesimpulan induktif yang kuat bagi pola nombor ${lgSiri(o)}, …${lgBh([1, 2, 3, 4].map(n => ['', `${lgV(o.f(n))} = ${o.u(n)}`]))}</span>`, `${o.e}; ${Nn} = 1, 2, 3, 4, …`, ['Perhatikan bahagian yang sama dan bahagian yang berubah dalam setiap baris.', `Nombor yang berubah ialah 1, 2, 3, 4, …, maka gantikannya dengan ${Nn}.`]); };
+LG.sebutanN = (r, i) => { const k = lgPilih(r, i, ['lin', 'kuad', 'eksp']), o = LGPOLA[k](r), n = k === 'eksp' ? r.i(5, 7) : k === 'kuad' ? r.i(6, 12) : r.i(12, 30); return lgQ(`Kesimpulan umum bagi satu pola nombor ialah ${o.e}; ${Nn} = 1, 2, 3, 4, … Cari sebutan ke-${n} secara deduktif.`, lgV(o.f(n)), [`Gantikan ${Nn} = ${n}.`, `Sebutan ke-${n} = ${k === 'eksp' ? o.u(n) : o.u(n)} = ${lgV(o.f(n))}`]); };
+LG.rumusS = (r, i) => {
+  const t = i == null ? r.i(0, 1) : i % 2, o = LGPOLA.lin(r), d = o.f(2) - o.f(1), n = r.i(15, 30), v = o.f(n), c = o.f(0);
+  return lgQ(lgJ(`Diberi pola nombor ${lgSiri(o)}, …`, 'Bentuk satu kesimpulan umum bagi pola nombor itu.', t ? `Sebutan yang keberapakah bernilai ${lgV(v)}?` : `Cari sebutan ke-${n}.`), lgA(`${o.e}; ${Nn} = 1, 2, 3, 4, …`, t ? `Sebutan ke-${n}` : lgV(v)), [`Beza antara dua sebutan berturutan ialah ${d}.`, `${lgV(o.f(1))} = ${o.u(1)}, ${lgV(o.f(2))} = ${o.u(2)}, ${lgV(o.f(3))} = ${o.u(3)}`, ...(t ? [`${o.e} = ${lgV(v)}`, `${d}${Nn} = ${lgV(v - c)}, maka ${Nn} = ${n}`] : [`${o.u(n)} = ${lgV(v)}`])]);
+};
+LG.premisI = r => { const [k, P] = r.p([['Hasil tambah dua nombor ganjil ialah nombor genap.', ['Hasil tambah 3 dan 7 ialah nombor genap.', 'Hasil tambah 5 dan 9 ialah nombor genap.', 'Hasil tambah 11 dan 1 ialah nombor genap.']], ['Hasil darab sebarang integer dengan 2 ialah nombor genap.', ['3 × 2 = 6, dan 6 ialah nombor genap.', '8 × 2 = 16, dan 16 ialah nombor genap.', '13 × 2 = 26, dan 26 ialah nombor genap.']], ['Hasil tambah digit bagi setiap gandaan 9 boleh dibahagi tepat dengan 9.', ['Hasil tambah digit bagi 45 boleh dibahagi tepat dengan 9.', 'Hasil tambah digit bagi 63 boleh dibahagi tepat dengan 9.', 'Hasil tambah digit bagi 198 boleh dibahagi tepat dengan 9.']], ['Semua gandaan 8 ialah nombor genap.', ['8 ialah gandaan 8 dan nombor genap.', '24 ialah gandaan 8 dan nombor genap.', '40 ialah gandaan 8 dan nombor genap.']], ['Hasil darab dua nombor negatif ialah nombor positif.', ['(−2) × (−3) = 6', '(−5) × (−4) = 20', '(−7) × (−1) = 7']]]); return lgQ(`<span class="qj">Tulis tiga premis yang sesuai untuk membentuk satu hujah induktif yang kuat dan meyakinkan bagi kesimpulan yang berikut.${lgBh([['Kesimpulan:', k]])}</span>`, `Contoh jawapan:<br>${P.map((p, i) => `Premis ${i + 1}: ${p}`).join('<br>')}`, ['Premis bagi hujah induktif ialah kes khusus yang menyokong kesimpulan umum.', 'Pastikan setiap premis adalah benar.', 'Terima jawapan lain yang betul.']); };
+LG.baiki = r => {
+  const [P, k, j, w, b] = r.p([[['16 ialah gandaan 4 dan nombor genap.', '28 ialah gandaan 4 dan nombor genap.', '30 ialah gandaan 4 dan nombor genap.'], 'Semua gandaan 4 ialah nombor genap.', 3, '30 tidak boleh dibahagi tepat dengan 4', '32 ialah gandaan 4 dan nombor genap.'], [['2 ialah nombor perdana dan mempunyai dua faktor sahaja.', '9 ialah nombor perdana dan mempunyai dua faktor sahaja.', '13 ialah nombor perdana dan mempunyai dua faktor sahaja.'], 'Semua nombor perdana mempunyai dua faktor sahaja.', 2, '9 mempunyai tiga faktor, iaitu 1, 3 dan 9', '7 ialah nombor perdana dan mempunyai dua faktor sahaja.'], [['1² = 1', '2² = 4', '3² = 6'], 'Kuasa dua bagi setiap integer positif ialah integer positif.', 3, '3² = 9', '3² = 9'], [['Kubus mempunyai lapan bucu.', 'Kotak kasut berbentuk kuboid mempunyai enam bucu.', 'Kotak tisu berbentuk kuboid mempunyai lapan bucu.'], 'Semua kuboid mempunyai lapan bucu.', 2, 'setiap kuboid mempunyai lapan bucu', 'Kotak kasut berbentuk kuboid mempunyai lapan bucu.']]);
+  return lgQ(`<span class="qj">Diberi satu hujah induktif.${lgBh([...P.map((p, i) => [`Premis ${i + 1}:`, p]), ['Kesimpulan:', k]])}${lgBh([['(a)', 'Mengapakah hujah itu kuat tetapi tidak meyakinkan?'], ['(b)', 'Gantikan satu premis supaya hujah itu menjadi meyakinkan.']])}</span>`, lgA(`Kesimpulannya benar, tetapi Premis ${j} adalah palsu kerana ${w}.`, `Contoh jawapan: Premis ${j}: ${b}`), ['Hujah yang kuat hanya meyakinkan jika semua premisnya benar.', `Gantikan Premis ${j} dengan satu pernyataan yang benar.`]);
+};
+LG.rajah = (r, i) => {
+  const t = i == null ? r.i(0, 3) : i % 4, n = r.i(15, 40), [a, c, fig, nm, ben, unit] = [[3, 1, lgMancis(4), 'corak', 'batang mancis', 'batang'], [2, 1, lgMancis(3), 'corak', 'batang mancis', 'batang'], [3, 2, lgTitik(x => 3 * x + 2, 'Petak'), 'petak', 'guli', 'biji'], [4, -1, lgTitik(x => 4 * x - 1, 'Petak'), 'petak', 'guli', 'biji']][t], v = a * n + c, song = r.i(0, 1), f = x => a * x + c, m = t < 2 ? 3 : 4;
+  return lgQ(lgJ(t < 2 ? `Gambar rajah menunjukkan tiga corak pertama yang dibentuk daripada batang mancis.` : 'Gambar rajah menunjukkan susunan guli dalam empat petak yang pertama.', `Bina satu kesimpulan secara induktif bagi bilangan ${ben} dalam ${nm} ke-<i>n</i>.`, song ? `${lgCap(nm)} yang keberapakah mempunyai ${v} ${unit} ${t < 2 ? 'mancis' : 'guli'}?` : `Berapakah bilangan ${ben} dalam ${nm} ke-${n}?`), lgA(`${a}${Nn}${lgTmb(c)}; ${Nn} = 1, 2, 3, …`, song ? `${lgCap(nm)} ke-${n}` : `${v} ${unit}`), [`Bilangan ${ben}: ${Array.from({ length: m }, (_, k) => f(k + 1)).join(', ')}, …`, `Bilangannya bertambah sebanyak ${a} setiap kali.`, `${f(1)} = ${a}(1)${lgTmb(c)}, ${f(2)} = ${a}(2)${lgTmb(c)}, ${f(3)} = ${a}(3)${lgTmb(c)}`, song ? `${a}${Nn}${lgTmb(c)} = ${v}, maka ${Nn} = ${n}` : `${a}(${n})${lgTmb(c)} = ${v}`], fig);
+};
+LG.masalah = lgKes([
+  r => { const [a, b, c, m, t, j] = r.p([[5, 4, 2, 5, ['8:10 pagi', '4:35 petang'], 9], [6, 3, 2, 4, ['9:00 pagi', '3:20 petang'], 7], [4, 3, 1, 5, ['10:15 pagi', '6:05 petang'], 8]]), v = a + b * (m - 1) + c * (j - m), N = r.p(['Encik Ramli', 'Puan Goh', 'Encik Selvam']); return { q: lgJ(`Jadual menunjukkan kadar bayaran letak kereta di sebuah pusat beli-belah. ${N} meletakkan keretanya dari pukul ${t[0]} hingga pukul ${t[1]}. Sebahagian daripada satu jam dikira sebagai satu jam.<br>Hitung secara deduktif jumlah bayaran yang perlu dibuat oleh ${N}.`), ans: `RM${v}`, work: [`Tempoh letak kereta dikira sebagai ${j} jam.`, `Jam pertama: RM${a}`, `Jam ke-2 hingga jam ke-${m}: ${m - 1} × RM${b} = RM${b * (m - 1)}`, `Jam ke-${m + 1} hingga jam ke-${j}: ${j - m} × RM${c} = RM${c * (j - m)}`, `Jumlah = RM${a} + RM${b * (m - 1)} + RM${c * (j - m)} = RM${v}`], fig: lgTbl(['Masa', 'Bayaran'], [['Jam pertama', `RM${a}`], [`Setiap jam berikutnya hingga jam ke-${m}`, `RM${b}`], ['Setiap jam yang seterusnya', `RM${c}`]]) }; },
+  r => { const [k, c, t, u] = r.p([[50, 80, 6, 10], [20, 150, 5, 12], [40, 100, 7, 9], [30, 120, 8, 14]]), f = x => k * (x * x + x + c); return { q: lgJ(`Bilangan pengikut sebuah saluran video diwakili oleh <i>P</i>(<i>t</i>) = ${k}(<i>t</i>² + <i>t</i> + ${c}), dengan <i>t</i> ialah bilangan bulan selepas saluran itu dilancarkan.`, `Buat satu kesimpulan secara deduktif tentang bilangan pengikut selepas ${t} bulan.`, `Selepas berapa bulankah bilangan pengikutnya mencapai ${lgV(f(u))} orang?`), ans: lgA(`Bilangan pengikut selepas ${t} bulan ialah ${lgV(f(t))} orang.`, `${u} bulan`), work: [`<i>P</i>(${t}) = ${k}(${t}² + ${t} + ${c}) = ${k}(${t * t + t + c}) = ${lgV(f(t))}`, `${k}(<i>t</i>² + <i>t</i> + ${c}) = ${lgV(f(u))}`, `<i>t</i>² + <i>t</i> + ${c} = ${lgV(f(u) / k)}`, `<i>t</i>² + <i>t</i> − ${u * u + u} = 0`, `(<i>t</i> − ${u})(<i>t</i> + ${u + 1}) = 0`, `<i>t</i> &gt; 0, maka <i>t</i> = ${u}`] }; },
+  r => { const [a, d, y] = r.p([[48600, 1200, 2031], [36500, 900, 2030], [52400, 1500, 2032], [27800, 650, 2033]]), n = y - 2023; return { q: lgJ('Jadual menunjukkan bilangan surat khabar yang dijual oleh sebuah pengedar pada setiap tahun, dari tahun 2023 hingga tahun 2026.', 'Bina satu rumus umum bagi bilangan surat khabar yang dijual, dengan <i>n</i> = 0 mewakili tahun 2023.', `Jika pola itu berterusan, anggarkan bilangan surat khabar yang akan dijual pada tahun ${y}.`), ans: lgA(`${lgV(a)} − ${lgV(d)}<i>n</i>; <i>n</i> = 0, 1, 2, 3, …`, `${lgV(a - d * n)} naskhah`), work: [`Bilangannya berkurang sebanyak ${lgV(d)} setiap tahun.`, `${lgV(a)} = ${lgV(a)} − ${lgV(d)}(0), ${lgV(a - d)} = ${lgV(a)} − ${lgV(d)}(1), …`, `Tahun ${y}: <i>n</i> = ${y} − 2023 = ${n}`, `${lgV(a)} − ${lgV(d)}(${n}) = ${lgV(a - d * n)}`], fig: lgTbl(['Tahun', 'Bilangan surat khabar'], [0, 1, 2, 3].map(k => [2023 + k, lgV(a - d * k)])) }; },
+  r => { const [A, s, v] = r.p([[[10, 25, 40], 75, '0.9659'], [[20, 35, 50], 65, '0.9063'], [[15, 30, 40], 70, '0.9397'], [[12, 28, 33], 55, '0.8192']]), S = x => (Math.round(Math.sin(x * Math.PI / 180) * 1e4) / 1e4).toFixed(4); return { q: lgJ('Jadual menunjukkan nilai sinus dan kosinus bagi beberapa sudut, betul kepada empat tempat perpuluhan.', 'Bina satu kesimpulan secara induktif tentang hubungan antara sin θ dengan kos (90° − θ).', `Diberi sin ${s}° = ${v}. Berdasarkan kesimpulan di (a), nyatakan nilai kos ${90 - s}°.`), ans: lgA('sin θ = kos (90° − θ)', v), work: [...A.map(x => `sin ${x}° = kos ${90 - x}°, dan ${90 - x}° = 90° − ${x}°`), `90° − ${s}° = ${90 - s}°, maka kos ${90 - s}° = sin ${s}° = ${v}`], fig: lgTbl(['sin θ', 'kos (90° − θ)'], A.map(x => [`sin ${x}° = ${S(x)}`, `kos ${90 - x}° = ${S(x)}`])) }; },
+  r => { const [a, c, n, j, t] = r.p([[2, 1, 6, 7, 10], [3, 1, 5, 7, 12], [2, 3, 7, 14, 5], [3, -1, 8, 7, 20]]), v = Math.round(22 / 7 * j * j * t), k = a * n + c; return { q: lgJ(`Gambar rajah menunjukkan bilangan tin berbentuk silinder yang disusun dalam empat petak pertama. Setiap bulatan mewakili satu tin. Jejari tapak dan tinggi setiap tin masing-masing ialah ${j} cm dan ${t} cm.`, 'Bina satu kesimpulan secara induktif bagi bilangan tin dalam petak ke-<i>n</i>.', `Hitung jumlah isi padu, dalam cm³, semua tin dalam petak ke-${n}. Gunakan π = ${fr(22, 7)}.`), ans: lgA(`${a}<i>n</i>${lgTmb(c)}; <i>n</i> = 1, 2, 3, 4, …`, `${lgV(v * k)} cm³`), work: [`Bilangan tin: ${[1, 2, 3, 4].map(x => a * x + c).join(', ')}, …`, `Petak ke-${n}: ${a}(${n})${lgTmb(c)} = ${k} tin`, `Isi padu satu tin = ${fr(22, 7)} × ${j}² × ${t} = ${lgV(v)} cm³`, `Jumlah isi padu = ${k} × ${lgV(v)} = ${lgV(v * k)} cm³`], fig: lgTitik(x => a * x + c, 'Petak') }; },
+  r => { const p = r.p([5, 6, 7]), a = 2 ** p, n = r.p([6, 7]), v = 4 * a / 2 ** (n - 1), S = x => 4 * a / 2 ** (x - 1); return { q: lgJ(`Gambar rajah menunjukkan empat segi empat sama yang pertama dalam satu pola. Panjang sisi segi empat sama yang terbesar ialah ${a} cm. Panjang sisi setiap segi empat sama yang seterusnya ialah separuh daripada panjang sisi segi empat sama yang sebelumnya.`, 'Senaraikan perimeter, dalam cm, bagi empat segi empat sama itu, bermula dengan yang terbesar.', `Tunjukkan bahawa perimeter segi empat sama yang ke-<i>n</i> ialah 2<sup>${p + 3} − <i>n</i></sup> cm bagi <i>n</i> = 1, 2, 3, 4.`, `Hitung perimeter, dalam cm, segi empat sama yang ke-${n}.`), ans: lgA([1, 2, 3, 4].map(S).join(', '), [1, 2, 3, 4].map(x => `${S(x)} = 2${LGSUP[p + 3 - x]}`).join(', '), `${v} cm`), work: [`4 × ${a} = ${4 * a}, 4 × ${a / 2} = ${2 * a}, 4 × ${a / 4} = ${a}, 4 × ${a / 8} = ${a / 2}`, `Kuasa bagi 2 ialah ${[1, 2, 3, 4].map(x => p + 3 - x).join(', ')}, iaitu ${p + 3} − <i>n</i>.`, `<i>n</i> = ${n}: 2<sup>${p + 3} − ${n}</sup> = 2${LGSUP[p + 3 - n]} = ${v}`], fig: lgSegiDalam(a) }; },
+  r => { const [a, c, J, h, O] = r.p([[120, 15, 10, 6, 7500], [90, 20, 12, 5, 5400], [150, 10, 8, 6, 7500], [200, 25, 9, 5, 9000]]), s = a * J + c, T = s * h, ok = T >= O; return { q: lgJ('Jadual menunjukkan jumlah biskut yang dibakar oleh sebuah kedai roti pada satu pagi. Kedai itu mula membakar biskut pada pukul 7:00 pagi.', 'Bina satu rumus umum bagi jumlah biskut yang dibakar selepas <i>n</i> jam.', `Kedai itu membakar biskut selama ${J} jam sehari. Berapakah jumlah biskut yang dibakar dalam sehari?`, `Kedai itu menerima tempahan ${lgV(O)} keping biskut yang perlu disiapkan dalam masa ${h} hari. Adakah tempahan itu dapat disiapkan? Tunjukkan pengiraan anda.`), ans: lgA(`${a}<i>n</i> + ${c}; <i>n</i> = 1, 2, 3, 4, …`, `${lgV(s)} keping`, `${ok ? 'Ya' : 'Tidak'}. Kedai itu membakar ${lgV(T)} keping biskut dalam masa ${h} hari.`), work: [`${a + c} = ${a}(1) + ${c}, ${2 * a + c} = ${a}(2) + ${c}, ${3 * a + c} = ${a}(3) + ${c}`, `${a}(${J}) + ${c} = ${lgV(s)}`, `${lgV(s)} × ${h} = ${lgV(T)}`, `${lgV(T)} ${ok ? (T === O ? '=' : '&gt;') : '&lt;'} ${lgV(O)}`], fig: lgTbl(['Masa', 'Jumlah biskut (keping)'], [1, 2, 3, 4].map(k => [`${7 + k}:00 pagi`, lgV(a * k + c)])) }; },
+  r => { const [b, t, u] = r.p([[2, 7, 10], [3, 5, 7], [2, 9, 12], [4, 4, 6]]); return { q: lgJ(`Sejenis bakteria membiak di dalam sebuah bekas. Bilangan bakteria baharu yang terhasil pada jam ke-<i>t</i> diwakili oleh <i>B</i>(<i>t</i>) = ${b}<sup><i>t</i></sup>.`, `Buat satu kesimpulan secara deduktif tentang bilangan bakteria baharu pada jam ke-${t}.`, `Pada jam yang keberapakah ${lgV(b ** u)} bakteria baharu terhasil?`), ans: lgA(`${lgV(b ** t)} bakteria baharu terhasil pada jam ke-${t}.`, `Jam ke-${u}`), work: [`<i>B</i>(${t}) = ${b}${LGSUP[t]} = ${lgV(b ** t)}`, `${b}<sup><i>t</i></sup> = ${lgV(b ** u)}`, `${b}<sup><i>t</i></sup> = ${b}${String(u).split('').map(d => LGSUP[+d]).join('')}, maka <i>t</i> = ${u}`] }; }
+]);
+
+/* =================== GEN / WG / WSPLAN =================== */
+// Kunci subtopik dikekalkan (3.1.1, 3.1.3, 3.1.4, 3.2.1, 3.2.4); teras menggabungkannya kepada 3.1 dan 3.2.
+const lgGen = (...k) => k.map(n => () => LG[n](lgRG));
 const GEN = {
-  '3.1.1': {
-    m: [() => LG.kenal(lgRG), () => LG.nilai(lgRG), () => LG.nilai(lgRG), () => LG.nafi(lgRG)],
-    s: [() => LG.kuant(lgRG), () => LG.betul(lgRG), () => LG.nafiSemua(lgRG)],
-    k: [() => LG.k111(lgRG)]
-  },
-  '3.1.3': {
-    m: [() => LG.majNilai(lgRG), () => LG.majNilai(lgRG), () => LG.pecah(lgRG), () => LG.bina(lgRG)],
-    s: [() => LG.pilih(lgRG), () => LG.majNeg(lgRG), () => LG.jadual(lgRG)],
-    k: [() => LG.k113(lgRG)]
-  },
-  '3.1.4': {
-    m: [() => LG.tulisImp(lgRG), () => LG.ante(lgRG), () => LG.dwi(lgRG), () => LG.nilaiImp(lgRG)],
-    s: [() => LG.akasDll(lgRG), () => LG.akasDll(lgRG), () => LG.penyangkal(lgRG)],
-    k: [() => LG.k114(lgRG)]
-  },
-  '3.2.1': {
-    m: [() => LG.jenisHujah(lgRG), () => LG.lengkapK(lgRG), () => LG.kenalBentuk(lgRG)],
-    s: [() => LG.lengkapP(lgRG), () => LG.sah(lgRG), () => LG.mun(lgRG), () => LG.dedNum(lgRG)],
-    k: [() => LG.k121(lgRG)]
-  },
-  '3.2.4': {
-    m: [() => LG.umum(lgRG), () => LG.umum(lgRG), () => LG.kuat(lgRG)],
-    s: [() => LG.umumNom(lgRG), () => LG.sebutan(lgRG), () => LG.yakin(lgRG)],
-    k: [() => LG.masalah(lgRG)]
-  }
+  '3.1.1': { m: lgGen('kenal', 'nilai', 'nafi', 'bina', 'kuant'), s: lgGen('semua', 'identiti', 'nafiSemua'), k: lgGen('k111') },
+  '3.1.3': { m: lgGen('gabung', 'pecah', 'majNilai'), s: lgGen('jadual', 'songsang', 'isi', 'bagiX'), k: lgGen('k113') },
+  '3.1.4': { m: lgGen('tulisIm', 'ante', 'dwi', 'dwi2', 'satu'), s: lgGen('akasDll', 'nilai4', 'penyangkal', 'tulisTentu', 'hubungan'), k: lgGen('k114') },
+  '3.2.1': { m: lgGen('umumKhusus', 'jenis', 'lengkapK', 'susunH', 'bentuk'), s: lgGen('lengkapP', 'sahMun', 'sahLagi', 'kiraDed'), k: lgGen('k121') },
+  '3.2.4': { m: lgGen('kuat', 'polaU', 'sebutanN'), s: lgGen('rumusS', 'premisI', 'baiki', 'rajah'), k: lgGen('masalah') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 3.1.1
-WG.kenal = i => LG.kenal(lgRW, i);
-WG.nilai = i => LG.nilai(lgRW, i);
-WG.nafi = i => LG.nafi(lgRW, i);
-WG.kuant = i => LG.kuant(lgRW, i);
-WG.betul = () => LG.betul(lgRW);
-WG.nafiSemua = () => LG.nafiSemua(lgRW);
-WG.k111 = () => LG.k111(lgRW);
-// 3.1.3
-WG.majNilai = i => LG.majNilai(lgRW, i);
-WG.pecah = () => LG.pecah(lgRW);
-WG.bina = i => LG.bina(lgRW, i);
-WG.pilih = () => LG.pilih(lgRW);
-WG.majNeg = i => LG.majNeg(lgRW, i);
-WG.jadual = i => LG.jadual(lgRW, i + 3);
-WG.k113 = () => LG.k113(lgRW);
-// 3.1.4
-WG.tulisImp = i => LG.tulisImp(lgRW, i);
-WG.ante = i => LG.ante(lgRW, i);
-WG.dwi = i => LG.dwi(lgRW, i);
-WG.nilaiImp = i => LG.nilaiImp(lgRW, i);
-WG.akasDll = i => LG.akasDll(lgRW, i);
-WG.penyangkal = i => LG.penyangkal(lgRW, i * 2 + 1);
-WG.k114 = i => LG.k114(lgRW, i);
-// 3.2.1
-WG.jenisHujah = i => LG.jenisHujah(lgRW, i);
-WG.lengkapK = i => LG.lengkapK(lgRW, i);
-WG.kenalBentuk = i => LG.kenalBentuk(lgRW, i);
-WG.lengkapP = i => LG.lengkapP(lgRW, i);
-WG.sah = i => LG.sah(lgRW, i);
-WG.mun = i => LG.mun(lgRW, i);
-WG.dedNum = i => LG.dedNum(lgRW, i);
-WG.k121 = () => LG.k121(lgRW);
-// 3.2.4
-WG.umum = i => LG.umum(lgRW, i);
-WG.kuat = i => LG.kuat(lgRW, i);
-WG.umumNom = i => LG.umumNom(lgRW, i);
-WG.sebutan = i => LG.sebutan(lgRW, i);
-WG.yakin = i => LG.yakin(lgRW, i);
-WG.masalah = i => LG.masalah(lgRW, i);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(LG).forEach(n => { WG[n] = i => LG[n](lgRW, i); });
 const WSPLAN = {
-  '3.1.1': [['m', 'kenal', 6], ['m', 'nilai', 6], ['m', 'nafi', 6], ['s', 'kuant', 4], ['s', 'betul', 2], ['s', 'nafiSemua', 3], ['k', 'k111', 3]],
-  '3.1.3': [['m', 'majNilai', 7], ['m', 'pecah', 5], ['m', 'bina', 6], ['s', 'pilih', 3], ['s', 'majNeg', 3], ['s', 'jadual', 3], ['k', 'k113', 3]],
-  '3.1.4': [['m', 'tulisImp', 5], ['m', 'ante', 4], ['m', 'dwi', 4], ['m', 'nilaiImp', 5], ['s', 'akasDll', 6], ['s', 'penyangkal', 3], ['k', 'k114', 3]],
-  '3.2.1': [['m', 'jenisHujah', 5], ['m', 'lengkapK', 8], ['m', 'kenalBentuk', 5], ['s', 'lengkapP', 2], ['s', 'sah', 3], ['s', 'mun', 2], ['s', 'dedNum', 2], ['k', 'k121', 3]],
-  '3.2.4': [['m', 'umum', 10], ['m', 'kuat', 8], ['s', 'umumNom', 3], ['s', 'sebutan', 3], ['s', 'yakin', 3], ['k', 'masalah', 3]]
+  '3.1.1': [['m', 'kenal', 3], ['m', 'nilai', 4], ['m', 'nafi', 4], ['m', 'bina', 2], ['m', 'kuant', 3], ['s', 'semua', 4], ['s', 'identiti', 3], ['s', 'nafiSemua', 2], ['k', 'k111', 5]],
+  '3.1.3': [['m', 'gabung', 4], ['m', 'pecah', 2], ['m', 'majNilai', 5], ['s', 'jadual', 2], ['s', 'songsang', 3], ['s', 'isi', 2], ['s', 'bagiX', 2], ['k', 'k113', 5]],
+  '3.1.4': [['m', 'tulisIm', 3], ['m', 'ante', 3], ['m', 'dwi', 2], ['m', 'dwi2', 3], ['m', 'satu', 5], ['s', 'akasDll', 3], ['s', 'nilai4', 3], ['s', 'penyangkal', 4], ['s', 'tulisTentu', 3], ['s', 'hubungan', 2], ['k', 'k114', 6]],
+  '3.2.1': [['m', 'umumKhusus', 2], ['m', 'jenis', 4], ['m', 'lengkapK', 5], ['m', 'susunH', 3], ['m', 'bentuk', 3], ['s', 'lengkapP', 4], ['s', 'sahMun', 5], ['s', 'sahLagi', 2], ['s', 'kiraDed', 4], ['k', 'k121', 6]],
+  '3.2.4': [['m', 'kuat', 5], ['m', 'polaU', 4], ['m', 'sebutanN', 3], ['s', 'rumusS', 3], ['s', 'premisI', 2], ['s', 'baiki', 2], ['s', 'rajah', 4], ['k', 'masalah', 8]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-function lgOpts(ans, cands) {
-  const w = []; shuffle(cands).forEach(c => { if (c !== ans && !w.includes(c) && w.length < 3) w.push(c); });
-  const opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
+/* =================== GAMES =================== */
+function lgMcq(q, ans, salahan) {
+  const seen = new Set([ans]), w = []; for (const c of shuffle(salahan)) { if (seen.has(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
+  const opts = shuffle([ans, ...w]); return { type: 'mcq', q, fig: '', opts, c: opts.indexOf(ans) };
 }
-const lgMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const lgCol = f => LGROWS.map(([p, q]) => lgB1(f(p, q))).join(', ');
-const LGCOLS = [['p dan q', (p, q) => p && q], ['p atau q', (p, q) => p || q], ['Jika p, maka q', (p, q) => !p || q], ['p jika dan hanya jika q', (p, q) => p === q]].concat(LGFORMS);
+const lgPq = (p, q) => `<i>p</i>: ${p}. <i>q</i>: ${q}.`;
 const CQGEN = {
-  pernyataan: [
-    () => { const o = lgSt(lgRG), nots = shuffle(LGNOT).slice(0, 3).map(x => x[0]); const opts = shuffle([o.s + '.', ...nots]); return lgMcq('Antara berikut, yang manakah <b>pernyataan</b>?', lgCards([['PERNYATAAN', 'Ayat yang benar atau palsu, tetapi bukan kedua-duanya', 'tr']], 'Takrif pernyataan'), { opts, c: opts.indexOf(o.s + '.') }); },
-    () => { const o = lgSt(lgRG); return lgMcq(`<i>p</i>: ${o.s}. Apakah ~<i>p</i> dan nilai kebenarannya?`, lgCards([['p', o.s, 'tr', o.v]], 'Pernyataan p'), lgOpts(`${o.ns} (${lgB1(!o.v)})`, [`${o.ns} (${lgB1(o.v)})`, `${o.s} (${lgB1(!o.v)})`, `${o.s} (${lgB1(o.v)})`])); },
-    () => { const [s, v] = pick(LGQ.filter(x => x[0].startsWith('Semua'))), rest = lgLow(s.slice(6)); const ns = 'Bukan semua ' + rest; return lgMcq(`Apakah penafian bagi "${s}"?`, lgCards([['p', s, 'tr', v]], 'Pernyataan semua'), lgOpts(ns, ['Semua ' + rest.replace(' ialah ', ' bukan ').replace(' mempunyai ', ' tidak mempunyai '), 'Sebilangan ' + rest, 'Tiada ' + rest])); }
-  ],
-  majmuk: [
-    () => { const [n, f] = pick(LGCOLS.slice(0, 2)); return lgMcq(`Lajur manakah ialah nilai kebenaran "<b>${n}</b>" bagi baris (p, q) = (B, B), (B, P), (P, B), (P, P)?`, lgTT(['p', 'q', n], LGROWS.map(([p, q]) => [p, q, '?']), 2), lgOpts(lgCol(f), ['B, P, P, P', 'B, B, B, P', 'P, B, B, B', 'B, P, B, B', 'P, P, P, B'])); },
-    () => {
-      const c = pick(['dan', 'atau']), want = Math.random() < .5, mk = v => { for (let t = 0; t < 80; t++) { const [A, B] = lgSt2(lgRG, Math.random() < .5, Math.random() < .5), w = c === 'dan' ? A.v && B.v : A.v || B.v; if (w === v) return `${A.s} ${c} ${lgLow(B.s)}`; } return null; };
-      const ans = mk(want), w = []; while (w.length < 3) { const t = mk(!want); if (t && !w.includes(t)) w.push(t); }
-      const opts = shuffle([ans, ...w]); return lgMcq(`Pernyataan majmuk manakah <b>${want ? 'benar' : 'palsu'}</b>?`, lgTT(['p', 'q', 'p dan q', 'p atau q'], LGROWS.map(([p, q]) => [p, q, p && q, p || q]), null, 'Jadual kebenaran dan serta atau'), { opts, c: opts.indexOf(ans) });
-    },
-    () => { const [n, f] = pick(LGFORMS); return lgMcq(`Lajur manakah ialah nilai kebenaran "<b>${n}</b>"?`, lgTT(['p', 'q', n], LGROWS.map(([p, q]) => [p, q, '?'])), lgOpts(lgCol(f), LGCOLS.map(([, g]) => lgCol(g)))); }
-  ],
-  implikasi: [
-    () => { const j = ri(1, 3); return lgMcq(`Apakah <b>${LGIMN[j]}</b> bagi "Jika <i>p</i>, maka <i>q</i>"?`, lgCards([['IMPLIKASI', 'Jika p, maka q', 'pu']]), lgOpts(['', 'Jika q, maka p', 'Jika ~p, maka ~q', 'Jika ~q, maka ~p'][j], ['Jika p, maka q', 'Jika q, maka p', 'Jika ~p, maka ~q', 'Jika ~q, maka ~p'])); },
-    () => { const I = lgImp(lgRG), j = ri(1, 3); return lgMcq(`Apakah <b>${LGIMN[j]}</b> bagi implikasi di bawah?`, lgCards([['IMPLIKASI', lgImpTxt(I, 0), 'pu']]), lgOpts(lgImpTxt(I, j), [0, 1, 2, 3].map(x => lgImpTxt(I, x)))); },
-    () => { const t = ri(0, 3); const [st, ans] = lgCe(lgRG, [0, 2, 3, 5][t]); const opt = { 0: ['2', ['3', '5', '7', '11']], 1: [ans.replace('x = ', 'x = '), []], 2: [ans, []], 3: ['n = 6', ['n = 4', 'n = 8', 'n = 12', 'n = 16']] }[t]; let cands = opt[1]; if (t === 1) { const k = +ans.replace('x = −', ''); cands = [`x = ${k}`, `x = ${k * k}`, `x = ${2 * k}`, `x = −${k * k}`]; } if (t === 2) { const m = st.match(/x > (\d+), maka x > (\d+)/), b = +m[1], a = +m[2]; cands = [`x = ${a + 1}`, `x = ${a + 3}`, `x = ${b}`, `x = ${b - 1}`]; } return lgMcq(`Yang manakah <b>contoh penyangkal</b> bagi pernyataan di bawah?`, lgCards([['PERNYATAAN', st, 'pu']]), lgOpts(opt[0], cands)); }
-  ],
-  hujah: [
-    () => { const b = lgFormI(lgRG); return lgMcq('Apakah kesimpulan yang sah bagi hujah di bawah?', lgArgFig({ P1: b.p1, P2: b.p2, K: '?' }), lgOpts(b.k, [b.nb, lgCap(b.na), b.p2])); },
-    () => { const f = pick([2, 3]), b = lgB23(lgRG); const P2 = f === 2 ? lgCap(b.p) + '.' : lgCap(b.nq) + '.', K = f === 2 ? lgCap(b.q) + '.' : lgCap(b.np) + '.'; return lgMcq('Apakah kesimpulan yang sah?', lgArgFig({ P1: b.p1, P2, K: '?' }), lgOpts(K, [lgCap(b.q) + '.', lgCap(b.np) + '.', lgCap(b.p) + '.', lgCap(b.nq) + '.'])); },
-    () => { const f = pick([1, 2, 3, 'ak', 'na']), a = lgArg(lgRG, f); return lgMcq('Hujah di bawah ialah ...', lgArgFig(a), lgOpts(a.sah ? LGBN[f] : 'Tidak sah', ['Bentuk I', 'Bentuk II', 'Bentuk III', 'Tidak sah'])); }
-  ],
-  induktif: [
-    () => { const o = lgPola(lgRG, pick(['lin', 'kuad'])), ex = lgExpr(o); return lgMcq(`Kesimpulan umum bagi ${[1, 2, 3].map(n => lgRow(o, n)).join(', ')}, ... ialah`, lgBars([1, 2, 3].map(n => lgTv(o, n))), lgOpts(ex, [lgExpr(Object.assign({}, o, { c: o.c + o.k })), lgExpr(Object.assign({}, o, { g: o.g === 'lin' ? 'kuad' : 'lin' })), lgExpr(Object.assign({}, o, { c: -o.c })), lgExpr(Object.assign({}, o, { k: o.k + 1 }))])); },
-    () => { const o = lgPola(lgRG, 'lin'), ex = lgExpr(o); return lgMcq(`Kesimpulan umum bagi ${lgSeq(o).join(', ')}, ... ialah`, lgBars([1, 2, 3, 4].map(n => lgTv(o, n))), lgOpts(ex, [lgExpr({ g: 'lin', k: o.k, c: o.c + o.k }), lgExpr({ g: 'lin', k: lgTv(o, 1), c: o.k }), lgExpr({ g: 'lin', k: o.k + 1, c: o.c - 1 }), lgExpr({ g: 'kuad', k: 1, c: o.c }), lgExpr({ g: 'lin', k: o.k, c: -o.c })])); },
-    () => { const o = lgPola(lgRG), N = o.g === 'eksp' ? ri(5, 7) : ri(8, 20), v = lgTv(o, N); return lgMcq(`Kesimpulan umum suatu pola ialah ${lgExpr(o)}. Berapakah sebutan ke-${N}?`, lgBars([1, 2, 3].map(n => lgTv(o, n)).concat([0]), 'Pola', true), lgOpts(fmt(v), [fmt(lgTv(o, N - 1)), fmt(lgTv(o, N + 1)), fmt(v + o.k), fmt(v - o.k), fmt(v + 1)])); }
-  ]
+  pernyataan: L => {
+    if (L === 0) { const y = ri(0, 1), a = shuffle(LGAYAT.ya).map(x => x[0]), b = shuffle(LGAYAT.bukan).map(x => x[0]); return y ? lgMcq('Antara berikut, yang manakah pernyataan?', a[0], b.slice(0, 3)) : lgMcq('Antara berikut, yang manakah <b>bukan</b> pernyataan?', b[0], a.slice(0, 3)); }
+    if (L === 1) { const o = LGN[pick(LGNK.filter(k => k !== 'set'))](lgRG); return lgMcq(`Apakah penafian bagi “${lgCap(o.s)}” dan nilai kebenarannya?`, `${lgCap(o.ns)} (${lgBk(!o.v)})`, [`${lgCap(o.ns)} (${lgBk(o.v)})`, `${lgCap(o.s)} (${lgBk(!o.v)})`, `${lgCap(o.s)} (${lgBk(o.v)})`]); }
+    if (ri(0, 1)) { const [a, b, c] = pick([['gandaan 6', 'ialah gandaan 3', 'bukan gandaan 3'], ['nombor perdana', 'ialah nombor ganjil', 'bukan nombor ganjil'], ['segi empat tepat', 'ialah segi empat sama', 'bukan segi empat sama'], ['kubus', 'ialah kuboid', 'bukan kuboid']]); return lgMcq(`Apakah penafian bagi “Semua ${a} ${b}”?`, `Bukan semua ${a} ${b}`, [`Semua ${a} ${c}`, `Semua yang bukan ${a} ${b}`, `Semua yang bukan ${a} ${c}`]); }
+    const v = ri(0, 1), S = LGSEMUA.concat(LGSEB); return lgMcq(`Pernyataan yang manakah <b>${lgBk(v)}</b>?`, pick(S.filter(x => x[1] === v))[0], S.filter(x => x[1] !== v).map(x => x[0]));
+  },
+  majmuk: L => {
+    if (L === 0) { const a = ri(0, 1), b = ri(0, 1), c = pick(['dan', 'atau']), v = lgMaj(a, b, c); return lgMcq(`<i>p</i> adalah ${lgBk(a)} dan <i>q</i> adalah ${lgBk(b)}. Apakah nilai kebenaran “<i>p</i> ${c} <i>q</i>”?`, v ? (c === 'dan' ? 'Benar, kerana kedua-duanya benar' : 'Benar, kerana sekurang-kurangnya satu benar') : (c === 'dan' ? 'Palsu, kerana bukan kedua-duanya benar' : 'Palsu, kerana kedua-duanya palsu'), ['Benar, kerana kedua-duanya benar', 'Benar, kerana sekurang-kurangnya satu benar', 'Palsu, kerana bukan kedua-duanya benar', 'Palsu, kerana kedua-duanya palsu'].filter(t => t.startsWith(v ? 'Palsu' : 'Benar') || (v ? (c === 'atau' ? !(a && b) && t.includes('kedua-duanya') : false) : (c === 'dan' ? (a || b) && t.includes('kedua-duanya palsu') : false))).concat(['Tidak dapat ditentukan'])); }
+    const v = ri(0, 1), c = L === 1 ? 'dan' : null, buat = w => { for (;;) { const [A, B] = lgDuaSt(lgRG), k = c || pick(['dan', 'atau']); if (!!lgMaj(A.v, B.v, k) === !!w) return `${lgCap(A.s)} ${k} ${B.s}`; } };
+    if (L === 1) { const o = pick(LGMAJ), k = pick(['dan', 'atau']), w = lgMaj(o[3], o[4], k), Q = LGMAJ.map(x => [x, 'dan']).concat(LGMAJ.map(x => [x, 'atau'])).filter(([x, m]) => !!lgMaj(x[3], x[4], m) !== !!w).map(([x, m]) => lgCap(x[2].replace('@', m))); return lgMcq(`Pernyataan majmuk yang manakah <b>${lgBk(w)}</b>?`, lgCap(o[2].replace('@', k)), Q); }
+    return lgMcq(`Pernyataan majmuk yang manakah <b>${lgBk(v)}</b>?`, buat(v), [buat(!v), buat(!v), buat(!v), buat(!v), buat(!v)]);
+  },
+  implikasi: L => {
+    if (L === 0) { const j = ri(1, 3); return lgMcq(`Apakah ${LGJN[j].toLowerCase()} bagi “Jika <i>p</i>, maka <i>q</i>”?`, LGRUMUS[j], LGRUMUS); }
+    if (L === 1) { const o = lgSemuaIm(lgRG), j = ri(1, 3); return lgMcq(`Apakah ${LGJN[j].toLowerCase()} bagi implikasi ini?<br>${lgAyat(o, 0)}`, lgAyat(o, j), [0, 1, 2, 3].map(k => lgAyat(o, k))); }
+    if (ri(0, 1)) { const [a, b] = pick([[6, 3], [8, 4], [10, 5], [12, 4]]), J = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => k * b), y = J.filter(n => n % a); return lgMcq(`Apakah contoh penyangkal bagi “Semua gandaan ${b} ialah gandaan ${a}”?`, String(pick(y)), J.filter(n => n % a === 0).concat([a * 5, a * 6, a * 7]).map(String)); }
+    const [x, y] = shuffle(LGFAKTA).slice(0, 2), V = !x[2] || y[2], Q = `Jika ${x[0]}, maka ${y[0]}.`; return lgMcq(`Apakah nilai kebenaran implikasi ini?<br>${Q}`, V ? (x[2] ? 'Benar, kerana antejadian dan akibat benar' : 'Benar, kerana antejadian palsu') : 'Palsu, kerana antejadian benar dan akibat palsu', V ? ['Palsu, kerana antejadian benar dan akibat palsu', 'Palsu, kerana antejadian palsu', x[2] ? 'Benar, kerana antejadian palsu' : 'Benar, kerana antejadian dan akibat benar'] : ['Benar, kerana antejadian dan akibat benar', 'Benar, kerana antejadian palsu', 'Palsu, kerana antejadian palsu']);
+  },
+  hujah: L => {
+    if (L === 0) { const d = ri(0, 1), P = d ? LGDED : LGIND, B = d ? LGIND : LGDED; return lgMcq(`Hujah yang manakah hujah ${d ? 'deduktif' : 'induktif'}?`, pick(P)[0], B.map(x => x[0])); }
+    if (L === 1) { const o = lgHb(lgRG, null); return lgMcq(`Apakah kesimpulan yang sah?<br>Premis 1: ${o.a}<br>Premis 2: ${o.c}`, o.k, o.w); }
+    const t = ri(0, 2), S = LGSM.filter(x => (t === 0 ? x[3] && x[4] : t === 1 ? x[3] && !x[4] : !x[3])), [a, c, k] = pick(S), A = ['Sah dan munasabah', 'Sah tetapi tidak munasabah', 'Tidak sah dan tidak munasabah']; return lgMcq(`Hujah ini adalah<br>Premis 1: ${a}<br>Premis 2: ${c}<br>Kesimpulan: ${k}`, A[t], A.concat(['Hujah induktif yang kuat']));
+  },
+  induktif: L => {
+    if (L === 0) { const o = LGPOLA.lin(lgRG), a = o.f(2) - o.f(1), c = o.f(0), E = (x, y) => `${x}${Nn}${lgTmb(y)}`; return lgMcq(`Apakah kesimpulan umum bagi pola ${lgSiri(o)}, …; ${Nn} = 1, 2, 3, …?`, o.e, [E(a, c + a), E(a, -c), E(a + 1, c), E(a + 1, c - 1)]); }
+    if (L === 1) { const [P, k, s, b] = pick(LGKUAT), A = ['Kuat dan meyakinkan', 'Kuat tetapi tidak meyakinkan', 'Lemah dan tidak meyakinkan']; return lgMcq(`Hujah induktif ini adalah<br>${P.join('<br>')}<br>Kesimpulan: ${k}`, !s ? A[2] : b ? A[0] : A[1], A.concat(['Lemah tetapi meyakinkan'])); }
+    const k = pick(['kuad', 'eksp']), o = LGPOLA[k](lgRG), n = k === 'eksp' ? ri(5, 6) : ri(6, 10), v = o.f(n); return lgMcq(`Kesimpulan umum bagi satu pola ialah ${o.e}. Apakah sebutan ke-${n}?`, lgV(v), [o.f(n - 1), o.f(n + 1), 2 * (v - o.f(0)) + o.f(0), v + 2, v - 2, v + n].filter(x => x !== v).map(lgV));
+  }
 };
 const CQT = { pernyataan: 'Pernyataan & penafian', majmuk: 'Pernyataan majmuk', implikasi: 'Implikasi', hujah: 'Hujah deduktif', induktif: 'Hujah induktif' };
-function lgCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.pernyataan;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['pernyataan', 'pernyataan', 'majmuk', 'implikasi', 'hujah', 'induktif'] : Object.keys(CQT);
-  return lgCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return lgCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](Math.max(0, Math.min(2, level | 0))); }

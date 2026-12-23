@@ -248,11 +248,11 @@ S(s, 'KONSEP', 'Kesahan dan kemunasabahan hujah deduktif',
         p('Hujah ini tidak sah kerana tidak mematuhi ketiga-tiga bentuk deduktif yang sah.')))
 
 c17 = [('(a)', ['Semua gandaan 12 ialah nombor genap.', '48 ialah gandaan 12.', '48 ialah nombor genap.'], 'Sah dan munasabah.'),
-       ('(b)', ['Semua bola sepak berbentuk sfera.', 'Bulan berbentuk sfera.', 'Bulan ialah bola sepak.'], 'Tidak sah kerana tidak mematuhi bentuk hujah deduktif yang sah. Tidak munasabah kerana kesimpulan adalah palsu.'),
+       ('(b)', ['Semua bola sepak berbentuk sfera.', 'Bulan berbentuk sfera.', 'Bulan ialah bola sepak.'], 'Tidak sah kerana tidak mematuhi bentuk hujah deduktif yang sah. Oleh itu, hujah itu juga tidak munasabah.'),
        ('(c)', ['Jika <i>w</i> < 7, maka <i>w</i> < 15.', '3 < 7.', '3 < 15.'], 'Sah dan munasabah.'),
        ('(d)', ['Jika <i>a</i> ≠ 0, maka <i>ax</i><sup><i>n</i></sup> + <i>bx</i> + <i>c</i> ialah ungkapan kuadratik.', '<i>a</i> ≠ 0.', '<i>ax</i><sup><i>n</i></sup> + <i>bx</i> + <i>c</i> ialah ungkapan kuadratik.'], 'Sah tetapi tidak munasabah kerana premis 1 dan kesimpulan tidak benar.'),
-       ('(e)', ['Jika <i>k</i> boleh dibahagi tepat dengan 6, maka <i>k</i> boleh dibahagi tepat dengan 3.', '9 tidak boleh dibahagi tepat dengan 6.', '9 tidak boleh dibahagi tepat dengan 3.'], 'Tidak sah kerana tidak mematuhi bentuk hujah deduktif yang sah. Tidak munasabah kerana kesimpulannya palsu.'),
-       ('(f)', ['Jika <i>k</i> ialah nombor ganjil, maka <i>k</i> + 1 ialah nombor genap.', '7 + 1 ialah nombor genap.', '7 ialah nombor ganjil.'], 'Tidak sah kerana tidak mematuhi bentuk hujah deduktif yang sah, tetapi munasabah kerana semua premis dan kesimpulan benar.')]
+       ('(e)', ['Jika <i>k</i> boleh dibahagi tepat dengan 6, maka <i>k</i> boleh dibahagi tepat dengan 3.', '9 tidak boleh dibahagi tepat dengan 6.', '9 tidak boleh dibahagi tepat dengan 3.'], 'Tidak sah kerana tidak mematuhi bentuk hujah deduktif yang sah. Oleh itu, hujah itu juga tidak munasabah.'),
+       ('(f)', ['Jika <i>k</i> ialah nombor ganjil, maka <i>k</i> + 1 ialah nombor genap.', '7 + 1 ialah nombor genap.', '7 ialah nombor ganjil.'], 'Tidak sah kerana tidak mematuhi bentuk hujah deduktif yang sah. Oleh itu, hujah itu juga tidak munasabah.')]
 for half, lab in ((c17[:2], 'CONTOH 17'), (c17[2:4], 'CONTOH 17'), (c17[4:], 'CONTOH 17')):
     S(s, lab, 'Sah dan munasabah' + ('' if half[0][0] == '(a)' else ' (sambungan)'),
       (p('Adakah hujah di bawah sah dan munasabah? Sekiranya tidak, berikan justifikasi anda.') if half[0][0] == '(a)' else '')
