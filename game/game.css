@@ -40,3 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .q.amar #qtx{color:var(--ac)}
 @keyframes amar{to{background:color-mix(in srgb,var(--ac) 35%,#0B1220)}}
 .q .tag:empty{display:none}
+
+/* kad di atas dunia game yang bergerak */
+#lapis.nipis{background:radial-gradient(circle at 50% 50%,#05080F99,#05080F55)}
+#lapis.nipis .kad{box-shadow:0 2cqw 5cqw #0008}

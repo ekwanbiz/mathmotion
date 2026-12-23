@@ -100,12 +100,16 @@ TMG.ralat = m => { TMG.over = true; TMG.kad(`<h1>Maaf</h1><p>${m}</p><a class="s
 const tgEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- mula / ulang ---------- */
+/* pilihan GAMEDEF: tajam = lukis pada resolusi skrin sebenar; latar = dunia game bergerak di belakang kad Mula (TMG.demo) */
+TMG.buat = () => {
+  const lebar = TMG.$('frame').clientWidth * (window.devicePixelRatio || 1);
+  TMG.RES = GAMEDEF.tajam ? Math.max(1, Math.min(TMG.touch ? 1.5 : 2, lebar / 1280)) : 1;
+  TMG.game = new Phaser.Game({ type: Phaser.AUTO, parent: 'stage', width: Math.round(1280 * TMG.RES), height: Math.round(720 * TMG.RES), backgroundColor: '#0B1220', scale: { mode: Phaser.Scale.NONE }, scene: [GAMEDEF.scene], audio: { noAudio: true }, banner: false, input: { activePointers: 3 } });
+};
 TMG.mula = () => {
-  Object.assign(TMG, { qn: 0, betulN: 0, skor: 0, combo: 0, nyawa: TMG.NYAWA, over: false, recent: [] });
+  Object.assign(TMG, { qn: 0, betulN: 0, skor: 0, combo: 0, nyawa: TMG.NYAWA, over: false, recent: [], demo: false });
   TMG.lukisHud(); TMG.$('hud').hidden = false; TMG.rehat();
-  if (!TMG.game) {
-    TMG.game = new Phaser.Game({ type: Phaser.AUTO, parent: 'stage', width: 1280, height: 720, backgroundColor: '#0B1220', scale: { mode: Phaser.Scale.NONE }, scene: [GAMEDEF.scene], audio: { noAudio: true }, banner: false, input: { activePointers: 3 } });
-  } else TMG.scene.scene.restart();
+  if (!TMG.game) TMG.buat(); else if (TMG.scene) TMG.scene.scene.restart();
 };
 
 /* ---------- muat skrip bab + enjin + game ---------- */
@@ -124,7 +128,7 @@ TMG.pusing = () => {
   try {
     if (TMG.bab.asas) await tgMuat('asas-soalan.js');
     else { await tgMuat('../' + TMG.bab.id + '/bab.js'); await tgMuat('../teras/asas.js'); await tgMuat('../' + TMG.bab.id + '/soalan.js'); }
-    await tgMuat('lib/phaser.min.js'); if (window.tmPatchPhaser) tmPatchPhaser(); await tgMuat(TMG.gid + '.js');
+    await tgMuat('lib/phaser.min.js'); if (window.tmPatchPhaser) tmPatchPhaser(); if (TMG.gid === 'lari') await tgMuat('lari-seni.js'); await tgMuat(TMG.gid + '.js'); if (GAMEDEF.sedia) await GAMEDEF.sedia;
     await Promise.all([document.fonts.load('700 30px "Space Grotesk"'), document.fonts.load('800 20px Inter')]).catch(() => {});
   } catch (e) { TMG.ralat('Gagal memuatkan game. Semak sambungan internet dan cuba lagi.'); return; }
   if (typeof gq !== 'function') { TMG.ralat('Bab ini belum ada soalan untuk game.'); return; }
@@ -134,5 +138,5 @@ TMG.pusing = () => {
   TMG.$('jeda').onclick = TMG.jeda;
   addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') TMG.jeda(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) TMG.jeda(); });
-  TMG.lukisHud(); TMG.mulaKad();
+  TMG.lukisHud(); if (GAMEDEF.latar) { TMG.demo = true; TMG.buat(); TMG.$('lapis').classList.add('nipis'); } TMG.mulaKad();
 })();
