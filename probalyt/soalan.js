@@ -1,64 +1,48 @@
 'use strict';
-/* =================== PROBALYT · SOALAN BAB 13 KEBARANGKALIAN MUDAH (Tingkatan 2) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "pb" / "PB" supaya tidak bertembung dengan teras.
+/* =================== KEBARANGKALIAN MUDAH · SOALAN BAB 13 (Tingkatan 2 KSSM) =================== */
+// Semua nama global berawalan "pb" / "PB". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah harian ditulis penuh satu per satu dalam PBK1 … PBK4 bersama set nombor yang dipilih dengan tangan.
+// Bilangan kesudahan dikira dengan menyenaraikan ruang sampel, bukan ditaip.
 
-/* =================== pembantu nombor, pecahan & set =================== */
 const pbGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-// pecahan termudah: 0 → "0", n/n → "1"
-const pbFr = (n, d) => { if (n === 0) return '0'; const g = pbGcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : `${fr(n, d)}`; };
-// "n/d" diikuti bentuk termudah jika berbeza
-const pbEq = (n, d) => { const s = pbFr(n, d), raw = `${fr(n, d)}`; return s === raw ? raw : `${raw} = ${s}`; };
-const pbNum = x => String(Math.round(x * 1000) / 1000);
-const pbH = h => String(h / 100);                // perseratus → perpuluhan (cth 35 → 0.35)
+const pbFr = (n, d) => { if (n === 0) return '0'; const g = pbGcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : fr(n, d); };      // pecahan termudah
+const pbEq = (n, d) => { const s = pbFr(n, d), m = fr(n, d); return s === m ? m : `${m} = ${s}`; };                                        // n/d = bentuk termudah
+const pbPer = x => String(Math.round(x * 1e4) / 1e4);
+const pbB3 = v => String(Math.round(v * 1000) / 1000), pbTd = v => Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-6 ? '=' : '≈';            // tiga tempat perpuluhan
 const pbSet = a => `{${a.join(', ')}}`;
-const pbDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
-const pbRange = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; };
+const pbDan = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1];
+const pbRange = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const pbPrime = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
-const pbLc = s => s[0].toLowerCase() + s.slice(1);
 const pbSum = a => a.reduce((x, y) => x + y, 0);
-// rawak: pbRG untuk Latihan Kelas / games, pbRW (berbenih) untuk Lembaran Kerja
-const pbRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random() };
-const pbRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR() };
-const pbShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const PBNAMA2 = [['Amir', 'Siti'], ['Mei Ling', 'Ravi'], ['Aisyah', 'Daniel'], ['Hafiz', 'Kavitha'], ['Farah', 'Wei Jie']];
-
-/* =================== data bersama =================== */
+const pbRibu = v => String(v).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+const PBRM = v => 'RM' + pbRibu(v);
+const pbRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const pbRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const pbShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r.i(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pbI = s => `<i>${s}</i>`;
+const PBS = '<i>S</i>', PBA = '<i>A</i>', PBAC = '<i>A</i>′', PBNS = 'n(<i>S</i>)', PBNA = 'n(<i>A</i>)', PBPA = 'P(<i>A</i>)', PBPC = 'P(<i>A</i>′)';
+const PBKES = 'Kebarangkalian eksperimen = kekerapan berlakunya peristiwa ÷ bilangan cubaan';
+const PBNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const pbJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b}</span>`).join('')}</span>`;
+const pbA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const pbTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const PBCOL = { merah: 'rd', biru: 'tr', hijau: 'gr', kuning: 'am', ungu: 'pu', oren: 'pa' };
-const PBCN = Object.keys(PBCOL);
-const PBVOK = 'AEIOU';
-// perkataan dengan huruf berulang (kad huruf)
-const PBWRD = ['MATEMATIK', 'MALAYSIA', 'PUTRAJAYA', 'KELANTAN', 'TERENGGANU', 'PAHANG', 'MERDEKA', 'SARAWAK', 'JOHOR', 'MELAKA', 'SABAH', 'KEBARANGKALIAN'];
-// perkataan tanpa huruf berulang (ruang sampel)
-// (tiada huruf S atau A supaya tidak keliru dengan nama set S dan A)
-const PBWDU = ['BUKIT', 'KOMPUTER', 'PINTU', 'TIMUR', 'PUTIH', 'TELUK', 'BIRU'].filter(w => new Set(w).size === w.length && !/[SA]/.test(w));
-const PBBULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
-const PBHARI = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
+const PBCN = Object.keys(PBCOL), PBVOK = 'AEIOU';
 
-// peristiwa bagi nombor bulat a..b: [nama, syarat, nama pelengkap]
-function pbEvs(r, a, b) {
-  const E = [
-    ['nombor genap', n => n % 2 === 0, 'nombor ganjil'],
-    ['nombor ganjil', n => n % 2 === 1, 'nombor genap'],
-    ['nombor perdana', pbPrime, 'nombor yang bukan nombor perdana'],
-    ['nombor gandaan 3', n => n % 3 === 0, 'nombor yang bukan gandaan 3'],
-    ['nombor gandaan 4', n => n % 4 === 0, 'nombor yang bukan gandaan 4'],
-    ['nombor gandaan 5', n => n % 5 === 0, 'nombor yang bukan gandaan 5'],
-    ['faktor bagi 12', n => 12 % n === 0, 'nombor yang bukan faktor bagi 12'],
-    ['faktor bagi 18', n => 18 % n === 0, 'nombor yang bukan faktor bagi 18'],
-    ['faktor bagi 20', n => 20 % n === 0, 'nombor yang bukan faktor bagi 20'],
-    ['nombor kuasa dua sempurna', n => Math.round(Math.sqrt(n)) ** 2 === n, 'nombor yang bukan kuasa dua sempurna']
-  ];
-  const k1 = r.i(a + 1, b - 2), k2 = r.i(a + 2, b - 1);
-  E.push([`nombor lebih besar daripada ${k1}`, n => n > k1, `nombor yang kurang daripada atau sama dengan ${k1}`]);
-  E.push([`nombor kurang daripada ${k2}`, n => n < k2, `nombor yang lebih besar daripada atau sama dengan ${k2}`]);
-  return E;
-}
-// pilih satu peristiwa dengan lo ≤ n(A) ≤ n(S) − gap
-function pbEvent(r, a, b, lo = 1, gap = 1) {
-  const S = pbRange(a, b);
-  const E = pbEvs(r, a, b).map(([nm, f, cn]) => { const A = S.filter(f); return { nm, cn, A, C: S.filter(x => !f(x)) }; }).filter(e => e.A.length >= lo && e.A.length <= S.length - gap);
-  return Object.assign({ S }, r.p(E));
+// peristiwa bagi satu nombor bulat: [nama, syarat, nama pelengkap]
+const PBEV = [
+  ['nombor genap', n => n % 2 === 0, 'nombor ganjil'], ['nombor ganjil', n => n % 2 === 1, 'nombor genap'],
+  ['nombor perdana', pbPrime, 'nombor yang bukan nombor perdana'], ['gandaan 3', n => n % 3 === 0, 'nombor yang bukan gandaan 3'],
+  ['gandaan 4', n => n % 4 === 0, 'nombor yang bukan gandaan 4'], ['gandaan 5', n => n % 5 === 0, 'nombor yang bukan gandaan 5'],
+  ['faktor bagi 12', n => 12 % n === 0, 'nombor yang bukan faktor bagi 12'], ['faktor bagi 20', n => 20 % n === 0, 'nombor yang bukan faktor bagi 20'],
+  ['nombor kuasa dua sempurna', n => Number.isInteger(Math.sqrt(n)), 'nombor yang bukan kuasa dua sempurna']
+];
+// pilih satu peristiwa daripada senarai nombor S, dengan sekurang-kurangnya lo unsur dalam A dan dalam A′
+function pbEvent(r, S, lo = 1, i) {
+  const k1 = S[r.i(1, S.length - 2)], k2 = S[r.i(1, S.length - 2)];
+  const E = PBEV.concat([[`nombor yang lebih besar daripada ${k1}`, n => n > k1, `nombor yang tidak lebih besar daripada ${k1}`], [`nombor yang kurang daripada ${k2}`, n => n < k2, `nombor yang tidak kurang daripada ${k2}`]]);
+  const L = E.map(([nm, f, cn]) => ({ nm, cn, S, A: S.filter(f), C: S.filter(x => !f(x)) })).filter(e => e.A.length >= lo && e.C.length >= lo);
+  return i == null ? r.p(L) : L[(i * 3 + 1) % L.length];
 }
 
 /* =================== rajah (warna tema var(--…)) =================== */
@@ -69,10 +53,6 @@ function pbDie(x, y, s, v, c = 'tr') {
   let o = `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .18}" style="fill:var(--surf);stroke:var(--${c})" stroke-width="3"/>`;
   (PBPIP[v] || []).forEach(([dx, dy]) => { o += `<circle cx="${+(x + s / 2 + dx * s * .27).toFixed(1)}" cy="${+(y + s / 2 + dy * s * .27).toFixed(1)}" r="${+(s * .09).toFixed(1)}" style="fill:var(--tx)"/>`; });
   return o;
-}
-function pbDiceFig(vals, label) {
-  const s = 46, g = 10, W = vals.length * (s + g) + g;
-  return pbSvg(W, s + 2 * g + 4, vals.map((v, i) => pbDie(g + i * (s + g), g + 2, s, v)).join(''), label || 'Dadu');
 }
 function pbCoinFig() {
   let s = `<circle cx="80" cy="70" r="50" style="fill:var(--am);fill-opacity:.25;stroke:var(--am)" stroke-width="4"/><circle cx="80" cy="70" r="40" style="fill:none;stroke:var(--am)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
@@ -160,680 +140,271 @@ function pbVennFig(S, A, shade) {
   return pbSvg(322, 222, s, 'Gambar rajah Venn bagi S dan A');
 }
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 13.1 Eksperimen Kebarangkalian ---------- */
-  ruangSampel: [
-    ({ desc }) => ({ q: `${desc} Senaraikan ruang sampel, S bagi eksperimen ini.` }),
-    ({ desc }) => ({ q: `${desc} Tulis semua kesudahan yang mungkin dalam tatatanda set.` }),
-    ({ desc, Ss, n }) => ({ q: `${desc} Nyatakan ruang sampel, S dan bilangan kesudahan yang mungkin, n(S).`, ans: `S = ${Ss}, n(S) = ${n}` }),
-    ({ desc }) => { const N = vnama(); return { q: `${N} menjalankan satu eksperimen. ${desc} Apakah ruang sampel bagi eksperimen ${N}?` }; },
-    ({ desc, wrong, miss, ans }) => { const N = vnama(); return Object.assign({ q: `${desc} ${N} menulis ruang sampelnya sebagai S = ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `Kesudahan ${miss} tertinggal. Ruang sampel mesti mengandungi semua kesudahan yang mungkin.`)); }
-  ],
-  kebExp: [
-    ({ c, e, en }) => ({ q: `${c} dan ${e}. Hitung kebarangkalian eksperimen ${en}.` }),
-    ({ c, e, en }) => ({ q: `Dalam satu eksperimen, ${pbLc(c)}. Didapati ${e}. Cari kebarangkalian eksperimen ${en}.` }),
-    ({ c, e, en }) => ({ q: `${c}. Keputusannya, ${e}. Apakah kebarangkalian eksperimen ${en}? Beri jawapan dalam pecahan termudah.` }),
-    ({ c, e, en, f, n, ans }) => { const N = vnama(); return Object.assign({ q: `${c} dan ${e}. ${N} berkata kebarangkalian eksperimen ${en} ialah ${pbFr(f, n - f)}. Adakah ${N} betul?` }, salah(N, ans, `${N} membahagikan dengan bilangan kali peristiwa itu tidak berlaku (${n - f}). Sepatutnya bahagi dengan jumlah cubaan, iaitu ${n}.`)); },
-    ({ f, n }) => ({ q: `Lengkapkan: Kebarangkalian eksperimen = kekerapan peristiwa ÷ bilangan cubaan = ${f} ÷ ${n} = ___` }),
-    ({ c, e, en, f, n }) => ({ q: `${c} dan ${e}. Nyatakan kebarangkalian eksperimen ${en} dalam bentuk peratus.`, ans: `${pbNum(100 * f / n)}%`, work: ['Kebarangkalian eksperimen = kekerapan peristiwa ÷ bilangan cubaan', `= ${fr(f, n)} × 100%`, `= ${pbNum(100 * f / n)}%`] })
-  ],
-  jadual: [
-    ({ x, ev }) => ({ q: `Jadual di bawah menunjukkan keputusan ${x}. Hitung kebarangkalian eksperimen ${ev}.` }),
-    ({ ev }) => ({ q: `Berdasarkan jadual kekerapan di bawah, cari kebarangkalian eksperimen ${ev}.` }),
-    ({ x, ev }) => { const N = vnama(); return { q: `${N} merekodkan keputusan ${x} dalam jadual di bawah. Apakah kebarangkalian eksperimen ${ev}?` }; },
-    ({ x, ev, n, ans }) => ({ q: `Jadual di bawah menunjukkan keputusan ${x}. (a) Berapakah jumlah cubaan? (b) Cari kebarangkalian eksperimen ${ev}.`, ans: `(a) ${n} (b) ${ans}` })
-  ],
-  jangka: [
-    ({ en, p, tr, ask }) => ({ q: `Kebarangkalian eksperimen ${en} ialah ${p}. Jika ${tr}, ${ask}?` }),
-    ({ c, e, tr, ask, f, n, p, N, ans }) => ({ q: `${c} dan ${e}. Jika ${tr}, ${ask}?`, work: [`Kebarangkalian eksperimen = ${pbEq(f, n)}`, 'Kekerapan dijangka = kebarangkalian × bilangan cubaan', `= ${p} × ${N}`, `= ${ans}`] }),
-    ({ en, p, tr, ask }) => ({ q: `Berdasarkan rekod lepas, kebarangkalian ${en} ialah ${p}. Seterusnya, ${tr}. ${vcap(ask)}?` }),
-    ({ en, p, tr, ask, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `Kebarangkalian eksperimen ${en} ialah ${p}. Jika ${tr}, ${ask}? ${N} menjawab ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${N} mengira bilangan kali peristiwa itu tidak berlaku.`)); }
-  ],
-  cubaan: [
-    ({ A, B, n1, f1, n2, f2, x, ev, th, p1, p2 }) => ({ q: `${A} ${x} ${n1} kali dan ${ev} sebanyak ${f1} kali. ${B} ${x} ${n2} kali dan ${ev} sebanyak ${f2} kali. (a) Hitung kebarangkalian eksperimen ${ev} bagi setiap murid. (b) Keputusan siapakah lebih hampir kepada kebarangkalian teori, ${th}? Beri sebab.`, ans: `(a) ${A}: ${p1}, ${B}: ${p2} (b) ${B}, kerana bilangan cubaannya lebih besar` }),
-    ({ A, B, n1, f1, n2, f2, x, ev, th }) => ({ q: `Dua orang murid menjalankan eksperimen ${x}. ${A} membuat ${n1} cubaan dan ${ev} sebanyak ${f1} kali, manakala ${B} membuat ${n2} cubaan dan ${ev} sebanyak ${f2} kali. Kebarangkalian eksperimen siapakah lebih hampir kepada kebarangkalian teori, ${th}? Terangkan.`, ans: `${B}, kerana semakin besar bilangan cubaan, semakin hampir kebarangkalian eksperimen kepada kebarangkalian teori` }),
-    ({ A, B, n1, f1, n2, f2, x, ev, th, p1, p2 }) => ({ q: `${A} ${x} ${n1} kali dan ${ev} sebanyak ${f1} kali, manakala ${B} ${x} ${n2} kali dan ${ev} sebanyak ${f2} kali. ${A} berkata bilangan cubaan tidak mempengaruhi kebarangkalian eksperimen. Adakah ${A} betul? Gunakan keputusan kedua-dua murid untuk menyokong jawapan anda.`, ans: `Tidak betul. Kebarangkalian eksperimen ${B} (${p2}) lebih hampir kepada ${th} berbanding ${A} (${p1}) kerana bilangan cubaannya lebih besar` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  k131: [
-    ({ sp }) => ({ q: `Sebuah pemutar empat warna diputar beberapa kali dan keputusannya direkodkan dalam jadual di bawah. (a) Hitung kebarangkalian eksperimen jarum berhenti pada warna ${sp.c}. (b) Jika pemutar itu diputar ${sp.N} kali lagi, anggarkan bilangan kali jarum berhenti pada warna ${sp.c}.`, ans: `(a) ${sp.p} (b) ${sp.E} kali`, work: [`Jumlah cubaan = ${sp.f.join(' + ')} = ${sp.n}`, `(a) Kebarangkalian eksperimen = ${pbEq(sp.k, sp.n)}`, `(b) Kekerapan dijangka = ${sp.p} × ${sp.N} = ${sp.E}`] }),
-    ({ dd }) => ({ q: `${dd.A} melambung sebiji dadu sebanyak ${dd.n} kali dan merekodkan keputusannya dalam jadual di bawah. (a) Hitung kebarangkalian eksperimen mendapat nombor perdana. (b) Kebarangkalian teori mendapat nombor perdana ialah ${fr(1, 2)}. Apakah yang perlu ${dd.A} lakukan supaya kebarangkalian eksperimennya lebih hampir kepada ${fr(1, 2)}?`, ans: `(a) ${dd.p} (b) Tambahkan bilangan cubaan, iaitu lambung dadu itu lebih banyak kali`, work: [`Nombor perdana: 2, 3 dan 5. Kekerapan = ${dd.f[1]} + ${dd.f[2]} + ${dd.f[4]} = ${dd.k}`, `(a) Kebarangkalian eksperimen = ${pbEq(dd.k, dd.n)}`, '(b) Semakin besar bilangan cubaan, semakin hampir kebarangkalian eksperimen kepada kebarangkalian teori.'] }),
-    ({ mt }) => ({ q: `Sebuah kilang menguji ${mt.s} biji mentol yang dipilih secara rawak dan mendapati ${mt.d} biji rosak. (a) Hitung kebarangkalian eksperimen sebiji mentol rosak. (b) Kilang itu menghasilkan ${mt.B} biji mentol sebulan. Anggarkan bilangan mentol yang tidak rosak.`, ans: `(a) ${mt.p} (b) ${mt.ok} biji`, work: [`(a) Kebarangkalian eksperimen = ${pbEq(mt.d, mt.s)}`, `(b) Anggaran mentol rosak = ${mt.p} × ${mt.B} = ${mt.bad}`, `Mentol tidak rosak = ${mt.B} − ${mt.bad} = ${mt.ok}`] }),
-    ({ ar }) => ({ q: `Berdasarkan latihan lepas, kebarangkalian eksperimen ${ar.A} memanah tepat pada sasaran ialah ${ar.pd}. Dalam satu pertandingan, ${ar.A} memanah sebanyak ${ar.N} kali. (a) Anggarkan bilangan kali panahannya tepat pada sasaran. (b) Anggarkan bilangan kali panahannya tersasar.`, ans: `(a) ${ar.hit} kali (b) ${ar.miss} kali`, work: [`(a) ${ar.pd} × ${ar.N} = ${ar.hit}`, `(b) ${ar.N} − ${ar.hit} = ${ar.miss}`] })
-  ],
+// gambar rajah pokok: kiri = senarai cabang pertama, kanan(kiri) = senarai cabang kedua; T = { tajuk1, tajuk2 }; buka = tunjuk kesudahan
+function pbPokok(kiri, kanan, T, buka) {
+  const G = kiri.map(k => kanan(k)), n = pbSum(G.map(g => g.length)), dy = 40, H = n * dy + 62, akar = kiri.length > 1, x1 = akar ? 110 : 60, x2 = x1 + 110, x3 = x2 + 90; let y = 44, s = pbT(x1, 18, T[0], 'mu', 14) + pbT(x2, 18, T[1], 'mu', 14) + pbT(x3, 18, 'Kesudahan', 'mu', 14); const Y1 = [];
+  G.forEach((g, i) => { const ys = g.map((_, j) => y + dy * j + dy / 2), m = pbSum(ys) / ys.length; Y1.push(m); g.forEach((v, j) => { s += `<line x1="${x1 + 15}" y1="${m}" x2="${x2 - 17}" y2="${ys[j]}" style="stroke:var(--tr)" stroke-width="2.5"/>` + pbT(x2, ys[j], v, 'tx', 18) + pbT(x3, ys[j], buka ? `(${kiri[i]}, ${v})` : '(    ,    )', buka ? 'gr' : 'mu', 17); }); s += pbT(x1, m, kiri[i], 'tx', 18); y += g.length * dy; });
+  if (akar) { const m = (Y1[0] + Y1[Y1.length - 1]) / 2; Y1.forEach(v => { s += `<line x1="26" y1="${m}" x2="${x1 - 16}" y2="${v}" style="stroke:var(--tr)" stroke-width="2.5"/>`; }); s += `<circle cx="26" cy="${m}" r="4" style="fill:var(--tr)"/>`; }
+  return pbSvg(x3 + 66, H - 8, s.replace(/ {4}/g, '\u2003'), 'Gambar rajah pokok');
+}
+// jadual hasil tambah dua biji dadu
+const pbDua = () => pbTabFig([['+', 1, 2, 3, 4, 5, 6], ...pbRange(1, 6).map(a => [a, ...pbRange(1, 6).map(b => a + b)])], 'Jadual hasil tambah dua biji dadu');
 
-  /* ---------- 13.2 Kebarangkalian Teori ---------- */
-  setA: [
-    ({ Ss, ev }) => ({ q: `Satu nombor dipilih secara rawak daripada S = ${Ss}. A ialah peristiwa mendapat ${ev}. Senaraikan semua unsur A dan nyatakan n(A).` }),
-    ({ Ss, ev, As }) => ({ q: `Diberi ruang sampel S = ${Ss}. Tulis peristiwa A, iaitu mendapat ${ev}, dalam tatatanda set.`, ans: `A = ${As}` }),
-    ({ a, b, ev, As }) => ({ q: `Sekeping kad dipilih secara rawak daripada kad bernombor ${a} hingga ${b}. Peristiwa A ialah mendapat ${ev}. Senaraikan unsur A.`, ans: `A = ${As}` }),
-    ({ Ss, ev, wrong, why, As }) => { const N = vnama(); return Object.assign({ q: `S = ${Ss} dan A ialah peristiwa mendapat ${ev}. ${N} menulis A = ${wrong}. Adakah ${N} betul?` }, salah(N, `A = ${As}`, why)); }
-  ],
-  pDadu: [
-    ({ ev }) => ({ q: `Sebiji dadu adil dilambung. Cari kebarangkalian mendapat ${ev}.` }),
-    ({ ev }) => ({ q: `Sebiji dadu dilambung sekali. Hitung P(A), dengan A ialah peristiwa mendapat ${ev}.` }),
-    ({ ev }) => { const N = vnama(); return { q: `${N} melambung sebiji dadu adil. Apakah kebarangkalian dia mendapat ${ev}?` }; },
-    ({ ev, nA, ans }) => { const N = vnama(); return Object.assign({ q: `Sebiji dadu dilambung. ${N} berkata kebarangkalian mendapat ${ev} ialah ${pbFr(nA, 6 - nA)}. Adakah ${N} betul?` }, salah(N, ans, `Penyebut mestilah bilangan semua kesudahan, n(S) = 6, bukan ${6 - nA}.`)); }
-  ],
-  pKad: [
-    ({ L, a, b, ev }) => ({ q: `Sebuah kotak mengandungi ${L} keping kad bernombor ${a} hingga ${b}. Sekeping kad dipilih secara rawak. Cari kebarangkalian kad yang dipilih ialah ${ev}.` }),
-    ({ a, b, ev }) => ({ q: `Kad bernombor ${a}, ${a + 1}, ${a + 2}, …, ${b} dimasukkan ke dalam sebuah kotak. Sekeping kad dicabut secara rawak. Hitung kebarangkalian mendapat ${ev}.` }),
-    ({ Ss, ev }) => ({ q: `Satu nombor dipilih secara rawak daripada S = ${Ss}. Cari P(A) jika A ialah peristiwa mendapat ${ev}.` }),
-    ({ a, b, ev }) => { const N = vnama(); return { q: `${N} memilih satu nombor secara rawak daripada ${a} hingga ${b}. Apakah kebarangkalian nombor yang dipilih ialah ${ev}?` }; }
-  ],
-  pHuruf: [
-    ({ w, ev }) => ({ q: `Setiap huruf daripada perkataan "${w}" ditulis pada sekeping kad. Kad-kad itu dimasukkan ke dalam sebuah kotak dan sekeping kad dipilih secara rawak. Cari kebarangkalian mendapat ${ev}.` }),
-    ({ n, ev }) => ({ q: `Rajah di bawah menunjukkan ${n} keping kad huruf. Sekeping kad dipilih secara rawak. Hitung kebarangkalian kad itu ialah ${ev}.` }),
-    ({ w, ev }) => { const N = vnama(); return { q: `${N} menyusun kad huruf yang membentuk perkataan "${w}". Sekeping kad diambil secara rawak. Apakah kebarangkalian mendapat ${ev}?` }; },
-    ({ w, ev, claim, ans, n }) => { const N = vnama(); return Object.assign({ q: `Kad huruf bagi perkataan "${w}" dimasukkan ke dalam sebuah kotak. Sekeping kad dipilih secara rawak. ${N} berkata kebarangkalian mendapat ${ev} ialah ${claim}. Adakah ${N} betul?` }, salah(N, ans, `Setiap kad dikira, termasuk huruf yang berulang. Maka n(S) = ${n}.`)); }
-  ],
-  julat: [
-    ({ x, ev }) => ({ q: `${x} Nyatakan kebarangkalian ${ev}. Adakah peristiwa itu mustahil, pasti atau mungkin berlaku?` }),
-    ({ x, ev }) => ({ q: `${x} Tentukan sama ada peristiwa ${ev} mustahil, pasti atau mungkin berlaku, dan nyatakan kebarangkaliannya.` }),
-    ({ x, ev, claim, ans }) => { const N = vnama(); return Object.assign({ q: `${x} ${N} berkata kebarangkalian ${ev} ialah ${claim}. Adakah ${N} betul?` }, salah(N, ans, 'Kebarangkalian = n(A) ÷ n(S).')); }
-  ],
-  pPutar: [
-    ({ n, ev }) => ({ q: `Rajah di bawah menunjukkan sebuah pemutar yang dibahagikan kepada ${n} sektor sama besar. Pemutar itu diputar sekali. Cari kebarangkalian jarum berhenti pada ${ev}.` }),
-    ({ ev }) => ({ q: `Pemutar dalam rajah di bawah diputar sekali. Hitung kebarangkalian jarum menunjuk ke ${ev}.` }),
-    ({ ev }) => { const N = vnama(); return { q: `${N} memutar pemutar dalam rajah di bawah sekali. Apakah kebarangkalian jarum berhenti pada ${ev}?` }; }
-  ],
-  ramal: [
-    ({ x, ask }) => ({ q: `${x} Ramalkan ${ask}.` }),
-    ({ x, ask, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${x} ${N} meramalkan ${ask} ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, 'Kekerapan dijangka = P(A) × bilangan cubaan.')); },
-    ({ x, evd }) => ({ q: `${x} Hitung kekerapan dijangka bagi peristiwa ${evd}.` }),
-    ({ p, N }) => ({ q: `Lengkapkan: Kekerapan dijangka = P(A) × bilangan cubaan = ${p} × ${N} = ___`, rev: true })
-  ],
-  k132: [
-    ({ c2 }) => ({ q: `Dua keping syiling dilambung serentak. G mewakili gambar dan A mewakili angka. (a) Senaraikan ruang sampel, S. (b) Cari kebarangkalian mendapat ${c2.ev}.`, ans: `(a) S = {(G, G), (G, A), (A, G), (A, A)} (b) ${c2.p}`, work: ['(a) S = {(G, G), (G, A), (A, G), (A, A)}, n(S) = 4', `(b) Kesudahan yang memenuhi: ${c2.L}, n = ${c2.k}`, `P = ${pbEq(c2.k, 4)}`] }),
-    ({ cd }) => ({ q: `Sekeping syiling dan sebiji dadu dilambung serentak. G mewakili gambar dan A mewakili angka. (a) Nyatakan bilangan kesudahan yang mungkin, n(S). (b) Senaraikan kesudahan bagi peristiwa mendapat ${cd.ev}. (c) Cari kebarangkalian mendapat ${cd.ev}.`, ans: `(a) 12 (b) ${cd.L} (c) ${cd.p}`, work: ['(a) S = {(G, 1), (G, 2), …, (G, 6), (A, 1), …, (A, 6)}, n(S) = 2 × 6 = 12', `(b) ${cd.L}, n = ${cd.k}`, `(c) P = ${pbEq(cd.k, 12)}`] }),
-    ({ kd }) => ({ q: `Sebuah kotak mengandungi ${kd.L} keping kad bernombor ${kd.a} hingga ${kd.b}. Sekeping kad dicabut secara rawak. A ialah peristiwa mendapat ${kd.ev}. (a) Senaraikan unsur A. (b) Cari P(A). (c) Jika cabutan dilakukan sebanyak ${kd.N} kali dan kad dikembalikan setiap kali, ramalkan bilangan kali peristiwa A berlaku.`, ans: `(a) A = ${kd.As} (b) ${kd.p} (c) ${kd.E} kali`, work: [`(a) A = ${kd.As}, n(A) = ${kd.k}`, `(b) P(A) = ${pbEq(kd.k, kd.L)}`, `(c) ${kd.p} × ${kd.N} = ${kd.E}`] }),
-    ({ dd }) => ({ q: `Sebiji dadu adil dilambung. A ialah peristiwa mendapat ${dd.e1} dan B ialah peristiwa mendapat ${dd.e2}. (a) Cari P(A) dan P(B). (b) Peristiwa manakah lebih berkemungkinan berlaku?`, ans: `(a) P(A) = ${dd.p1}, P(B) = ${dd.p2} (b) Peristiwa ${dd.W}`, work: [`A = ${dd.As}, P(A) = ${pbEq(dd.k1, 6)}`, `B = ${dd.Bs}, P(B) = ${pbEq(dd.k2, 6)}`, `Bandingkan: ${fr(dd.k1, 6)} dan ${fr(dd.k2, 6)}. Peristiwa ${dd.W} mempunyai kebarangkalian lebih besar.`] })
-  ],
-
-  /* ---------- 13.3 Peristiwa Pelengkap ---------- */
-  comp: [
-    ({ pa }) => ({ q: `Diberi P(A) = ${pa}. Cari P(A′).` }),
-    ({ pa, ev, evc }) => ({ q: `Kebarangkalian ${ev} ialah ${pa}. Hitung kebarangkalian ${evc}.` }),
-    ({ pa, ev }) => ({ q: `A ialah peristiwa ${ev}, dengan P(A) = ${pa}. Nyatakan P(A′).` }),
-    ({ pa, ans }) => { const N = vnama(); if (VR() < .5) return { q: `Diberi P(A) = ${pa}. ${N} berkata P(A′) = ${ans}. Adakah ${N} betul?`, ans: `Ya, ${N} betul` }; return Object.assign({ q: `Diberi P(A) = ${pa}. ${N} berkata P(A′) juga ${pa} kerana A′ ialah pelengkap A. Adakah ${N} betul?` }, salah(N, `P(A′) = ${ans}`, 'P(A′) = 1 − P(A), bukan sama dengan P(A).')); },
-    ({ pa }) => ({ q: `Lengkapkan: P(A′) = 1 − P(A) = 1 − ${pa} = ___` }),
-    ({ pa, ev, evc }) => ({ q: `Peluang ${ev} ialah ${pa}. Apakah peluang ${evc}?` })
-  ],
-  vennA: [
-    () => ({ q: 'Gambar rajah Venn di bawah menunjukkan ruang sampel S dan peristiwa A. Senaraikan semua unsur bagi peristiwa pelengkap A′.' }),
-    ({ Ss, As }) => ({ q: `Diberi ruang sampel S = ${Ss} dan peristiwa A = ${As}. Tulis A′ dalam tatatanda set.`, rev: true }),
-    ({ Cs, nc }) => ({ q: 'Berdasarkan gambar rajah Venn di bawah, nyatakan A′ dan n(A′).', ans: `A′ = ${Cs}, n(A′) = ${nc}` }),
-    ({ Ss, As, wrong, miss, ans }) => { const N = vnama(); return Object.assign({ q: `Diberi S = ${Ss} dan A = ${As}. ${N} menulis A′ = ${wrong}. Adakah ${N} betul?`, rev: true }, salah(N, ans, `${miss} bukan unsur A, maka ${miss} ialah unsur A′.`)); }
-  ],
-  descComp: [
-    ({ x, ev }) => ({ q: `${x} A ialah peristiwa mendapat ${ev}. Huraikan peristiwa pelengkap, A′ dalam perkataan dan senaraikan unsurnya.` }),
-    ({ x, ev }) => ({ q: `${x} Peristiwa A ialah mendapat ${ev}. Nyatakan peristiwa A′ dalam perkataan dan dalam tatatanda set.` }),
-    ({ x, ev }) => ({ q: `${x} Jika A ialah peristiwa mendapat ${ev}, apakah peristiwa A′?` })
-  ],
-  compCount: [
-    ({ x, pk, en }) => ({ q: `${x} ${pk} Cari kebarangkalian ${en}.` }),
-    ({ x, pk, en }) => ({ q: `${x} ${pk} Dengan menggunakan konsep peristiwa pelengkap, hitung kebarangkalian ${en}.` }),
-    ({ x, pk, ev, pA, ans }) => ({ q: `${x} ${pk} A ialah peristiwa ${ev}. Cari P(A) dan P(A′).`, ans: `P(A) = ${pA}, P(A′) = ${ans}` }),
-    ({ x, pk, ev, en, pA, ans }) => { const N = vnama(); return Object.assign({ q: `${x} ${pk} ${N} berkata kebarangkalian ${en} ialah ${pA}. Adakah ${N} betul?` }, salah(N, ans, `${pA} ialah kebarangkalian ${ev}. Kebarangkalian ${en} = 1 − ${pA}.`)); }
-  ],
-  vennP: [
-    () => ({ q: 'Gambar rajah Venn di bawah menunjukkan ruang sampel S dan peristiwa A. Satu unsur dipilih secara rawak daripada S. Cari P(A′).' }),
-    ({ pA, ans }) => ({ q: 'Berdasarkan gambar rajah Venn di bawah, hitung P(A) dan P(A′). Seterusnya, tunjukkan bahawa P(A) + P(A′) = 1.', ans: `P(A) = ${pA}, P(A′) = ${ans}; ${pA} + ${ans} = 1` }),
-    () => ({ q: 'Kawasan berlorek dalam gambar rajah Venn di bawah mewakili peristiwa A′. Satu unsur dipilih secara rawak daripada S. Cari kebarangkalian unsur itu berada dalam kawasan berlorek.' })
-  ],
-  cariComp: [
-    ({ c, t, pc }) => ({ q: `Dalam ${c.S(t)}, kebarangkalian ${c.not} ialah ${pc}. Hitung ${c.ask}.` }),
-    ({ c, t, pc }) => ({ q: `Kebarangkalian ${c.not} ialah ${pc}. Jika terdapat ${t} ${c.noun} kesemuanya, berapakah ${c.ask}?` }),
-    ({ t, pc, nA }) => ({ q: `Diberi n(S) = ${t} dan P(A′) = ${pc}. Cari n(A).`, ans: `n(A) = ${nA}` }),
-    ({ c, t, pc, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `Dalam ${c.S(t)}, kebarangkalian ${c.not} ialah ${pc}. ${N} berkata ${c.ask} ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${wrong} ialah bilangan yang bukan ${c.yes}.`)); }
-  ],
-  k133: [
-    ({ v }) => ({ q: `Diberi ruang sampel S = ${v.Ss} dan A ialah peristiwa mendapat ${v.ev}. (a) Senaraikan unsur A′. (b) Nyatakan n(A′). (c) Cari P(A′).`, ans: `(a) A′ = ${v.Cs} (b) ${v.nc} (c) ${v.p}`, work: [`A = ${v.As}`, `(a) A′ = ${v.Cs}`, `(b) n(A′) = ${v.nc}`, `(c) P(A′) = ${pbEq(v.nc, v.L)}`] }),
-    ({ pw }) => ({ q: `Kebarangkalian seorang murid yang dipilih secara rawak daripada sebuah sekolah bukan pengawas ialah ${pw.pc}. Sekolah itu mempunyai ${pw.k} orang pengawas. (a) Cari jumlah murid di sekolah itu. (b) Berapakah bilangan murid yang bukan pengawas?`, ans: `(a) ${pw.t} orang (b) ${pw.t - pw.k} orang`, work: [`P(pengawas) = 1 − ${pw.pc} = ${pw.pa}`, `(a) Jumlah murid = ${pw.k} ÷ ${pw.pa} = ${pw.t}`, `(b) ${pw.t} − ${pw.k} = ${pw.t - pw.k}`] }),
-    ({ bg }) => ({ q: `Sebuah beg mengandungi guli merah dan guli biru sahaja. Kebarangkalian mengambil sebiji guli yang bukan merah ialah ${bg.pc}. Jika terdapat ${bg.r} biji guli merah, cari bilangan guli biru.`, ans: `${bg.b} biji`, work: [`P(bukan merah) = P(biru) = ${bg.pc}, maka P(merah) = 1 − ${bg.pc} = ${bg.pa}`, `Jumlah guli = ${bg.r} ÷ ${bg.pa} = ${bg.t}`, `Guli biru = ${bg.t} − ${bg.r} = ${bg.b}`] }),
-    ({ tj }) => ({ q: `Dalam satu tinjauan terhadap ${tj.t} orang, kebarangkalian seorang yang dipilih secara rawak tidak meminati bola sepak ialah ${tj.pd}. (a) Berapakah bilangan orang yang meminati bola sepak? (b) Kemudian, ${tj.add} orang lagi yang meminati bola sepak menyertai tinjauan itu. Cari kebarangkalian baharu seorang yang dipilih secara rawak tidak meminati bola sepak.`, ans: `(a) ${tj.yes} orang (b) ${tj.pn}`, work: [`Tidak meminati = ${tj.pd} × ${tj.t} = ${tj.no}`, `(a) Meminati = ${tj.t} − ${tj.no} = ${tj.yes}`, `(b) Jumlah baharu = ${tj.t} + ${tj.add} = ${tj.t + tj.add}`, `P(tidak meminati) = ${pbEq(tj.no, tj.t + tj.add)}`] })
-  ],
-
-  /* ---------- 13.4 Kebarangkalian Mudah ---------- */
-  guli: [
-    ({ desc, c }) => ({ q: `Sebuah beg mengandungi ${desc}. Sebiji guli diambil secara rawak dari beg itu. Cari kebarangkalian guli itu berwarna ${c}.` }),
-    ({ c }) => ({ q: `Rajah di bawah menunjukkan guli di dalam sebuah balang. Sebiji guli dipilih secara rawak. Hitung kebarangkalian mendapat guli ${c}.` }),
-    ({ desc, c }) => { const N = vnama(); return { q: `${N} mengambil sebiji guli secara rawak daripada sebuah kotak yang mengandungi ${desc}. Apakah kebarangkalian dia mendapat guli ${c}?` }; },
-    ({ desc, c, nc, t, ans }) => { const N = vnama(); return Object.assign({ q: `Sebuah beg mengandungi ${desc}. Sebiji guli diambil secara rawak. ${N} berkata kebarangkalian mendapat guli ${c} ialah ${pbFr(nc, t - nc)}. Adakah ${N} betul?` }, salah(N, ans, `Penyebut mestilah jumlah semua guli, iaitu ${t}.`)); }
-  ],
-  cabutan: [
-    ({ T, k }) => { const N = vnama(); return { q: `Dalam cabutan bertuah Hari Sukan, ${T} keping tiket telah dijual. ${N} membeli ${k} keping tiket. Satu tiket dicabut secara rawak untuk hadiah utama. Cari kebarangkalian ${N} memenangi hadiah utama.` }; },
-    ({ T, k }) => { const N = vnama(); return { q: `Sebanyak ${T} keping tiket cabutan bertuah dijual semasa Hari Kantin. ${N} membeli ${k} keping tiket. Jika satu tiket dicabut, apakah kebarangkalian ${N} menang?` }; },
-    ({ T, k }) => { const N = vnama(); return { q: `Dalam satu cabutan bertuah, ${k} daripada ${T} keping tiket ialah milik ${N}. Hitung kebarangkalian tiket yang dicabut bukan milik ${N}.`, ans: pbFr(T - k, T), work: [`P(milik ${N}) = ${pbEq(k, T)}`, `P(bukan milik ${N}) = 1 − ${pbFr(k, T)} = ${pbFr(T - k, T)}`] }; },
-    ({ T, k }) => ({ q: `Nama ${T} orang peserta kuiz dimasukkan ke dalam sebuah kotak untuk cabutan hadiah. ${k} orang daripadanya ialah murid Tingkatan 2. Satu nama dicabut secara rawak. Cari kebarangkalian nama yang dicabut ialah murid Tingkatan 2.` })
-  ],
-  harian: [
-    ({ x, pk, ev }) => ({ q: [x, pk, `Cari kebarangkalian ${ev}.`].filter(Boolean).join(' ') }),
-    ({ x, pk, ev }) => ({ q: [x, pk, `Apakah kebarangkalian ${ev}? Beri jawapan dalam pecahan termudah.`].filter(Boolean).join(' ') }),
-    ({ x, pk, ev }) => ({ q: [x, pk, `Hitung P(A), dengan A ialah peristiwa ${ev}.`].filter(Boolean).join(' ') })
-  ],
-  cariBil: [
-    ({ r, p, b, t }) => ({ q: `Sebuah beg mengandungi ${r} biji guli merah dan beberapa biji guli biru. Kebarangkalian mengambil sebiji guli merah secara rawak ialah ${p}. Cari bilangan guli biru dalam beg itu.`, ans: `${b} biji`, work: ['P(merah) = bilangan guli merah ÷ jumlah guli', `Jumlah guli = ${r} ÷ ${p} = ${t}`, `Guli biru = ${t} − ${r} = ${b}`] }),
-    ({ r, p, b, t }) => ({ q: `Sebuah kotak mengandungi ${r} batang pen merah dan sejumlah pen biru. Jika kebarangkalian memilih sebatang pen merah secara rawak ialah ${p}, berapakah bilangan pen biru?`, ans: `${b} batang`, work: ['P(merah) = bilangan pen merah ÷ jumlah pen', `Jumlah pen = ${r} ÷ ${p} = ${t}`, `Pen biru = ${t} − ${r} = ${b}`] }),
-    ({ r, p, t }) => ({ q: `Dalam sebuah balang, terdapat ${r} biji gula-gula perisa oren dan selebihnya perisa anggur. Kebarangkalian mengambil sebiji gula-gula perisa oren secara rawak ialah ${p}. Hitung jumlah gula-gula di dalam balang itu.`, ans: `${t} biji`, work: ['Kebarangkalian = bilangan gula-gula oren ÷ jumlah gula-gula', `Jumlah = ${r} ÷ ${p} = ${t}`] }),
-    ({ r, p, b, t }) => { const N = vnama(); return { q: `${N} mempunyai ${r} keping kad hijau dan beberapa keping kad kuning. Kebarangkalian dia mencabut sekeping kad hijau secara rawak ialah ${p}. Berapakah bilangan kad kuning yang dia ada?`, ans: `${b} keping`, work: ['P(hijau) = bilangan kad hijau ÷ jumlah kad', `Jumlah kad = ${r} ÷ ${p} = ${t}`, `Kad kuning = ${t} − ${r} = ${b}`] }; }
-  ],
-  tambah: [
-    ({ r, b, k }) => ({ q: `Sebuah beg mengandungi ${r} biji guli merah dan ${b} biji guli biru. ${k} biji guli merah lagi dimasukkan ke dalam beg itu. Cari kebarangkalian mengambil sebiji guli merah sekarang.`, ans: pbFr(r + k, r + b + k), work: [`Guli merah = ${r} + ${k} = ${r + k}`, `Jumlah guli = ${r} + ${b} + ${k} = ${r + b + k}`, `P(merah) = ${pbEq(r + k, r + b + k)}`] }),
-    ({ r, b, k2 }) => { const N = vnama(); return { q: `Sebuah kotak mengandungi ${r} biji bola merah dan ${b} biji bola biru. ${N} mengeluarkan ${k2} biji bola biru daripada kotak itu. Sebiji bola kemudian dipilih secara rawak. Hitung kebarangkalian bola itu berwarna biru.`, ans: pbFr(b - k2, r + b - k2), work: [`Bola biru = ${b} − ${k2} = ${b - k2}`, `Jumlah bola = ${r} + ${b} − ${k2} = ${r + b - k2}`, `P(biru) = ${pbEq(b - k2, r + b - k2)}`] }; },
-    ({ r, b, a, pt }) => ({ q: `Sebuah beg mengandungi ${r} biji guli merah dan ${b} biji guli biru. Berapakah bilangan guli biru yang perlu ditambah supaya kebarangkalian mengambil sebiji guli merah menjadi ${pt}?`, ans: `${a} biji`, work: [`Jumlah guli baharu = ${r} ÷ ${pt} = ${r + b + a}`, `Guli biru yang perlu ditambah = ${r + b + a} − ${r} − ${b} = ${a}`] })
-  ],
-  jadual2: [
-    ({ K1, g, a1, row1 }) => ({ q: `Jadual di bawah menunjukkan bilangan ahli dua buah kelab. Seorang ahli ${K1} dipilih secara rawak. Cari kebarangkalian ahli itu ialah murid ${g}.`, ans: pbFr(a1, row1), work: [`Jumlah ahli ${K1} = ${row1}`, `Murid ${g} dalam ${K1} = ${a1}`, `P = ${pbEq(a1, row1)}`] }),
-    ({ g, col, tot, colW }) => ({ q: `Berdasarkan jadual di bawah, seorang murid dipilih secara rawak daripada semua ahli kedua-dua kelab. Hitung kebarangkalian murid itu ialah murid ${g}.`, ans: pbFr(col, tot), work: [`Jumlah semua ahli = ${tot}`, `Murid ${g} = ${colW} = ${col}`, `P = ${pbEq(col, tot)}`] }),
-    ({ K2, row2, tot }) => ({ q: `Seorang murid dipilih secara rawak daripada semua ahli dalam jadual di bawah. Apakah kebarangkalian murid itu ialah ahli ${K2}?`, ans: pbFr(row2, tot), work: [`Jumlah semua ahli = ${tot}`, `Ahli ${K2} = ${row2}`, `P = ${pbEq(row2, tot)}`] })
-  ],
-  k134: [
-    ({ kk }) => ({ q: `Sebuah kotak mengandungi ${kk.t} keping kad merah dan kuning sahaja. Kebarangkalian mencabut sekeping kad merah secara rawak ialah ${kk.p}. (a) Cari bilangan kad kuning. (b) ${kk.x} keping kad merah dikeluarkan daripada kotak itu. Cari kebarangkalian mencabut sekeping kad kuning sekarang.`, ans: `(a) ${kk.y} keping (b) ${pbFr(kk.y, kk.t - kk.x)}`, work: [`Kad merah = ${kk.p} × ${kk.t} = ${kk.m}`, `(a) Kad kuning = ${kk.t} − ${kk.m} = ${kk.y}`, `(b) Jumlah kad sekarang = ${kk.t} − ${kk.x} = ${kk.t - kk.x}`, `P(kuning) = ${pbEq(kk.y, kk.t - kk.x)}`] }),
-    ({ t3 }) => ({ q: `Sebuah beg mengandungi guli merah, biru dan hijau. Kebarangkalian mengambil sebiji guli merah ialah ${t3.pr} dan kebarangkalian mengambil sebiji guli biru ialah ${t3.pb}. Jika terdapat ${t3.g} biji guli hijau, cari jumlah guli di dalam beg itu.`, ans: `${t3.t} biji`, work: [`P(hijau) = 1 − ${t3.pr} − ${t3.pb} = ${t3.pg}`, `Jumlah guli = ${t3.g} ÷ ${t3.pg} = ${t3.t}`] }),
-    ({ tb }) => ({ q: `Sebuah balang mengandungi ${tb.r} biji guli merah dan ${tb.b} biji guli biru. Beberapa biji guli merah ditambah ke dalam balang itu supaya kebarangkalian mengambil sebiji guli merah menjadi ${tb.pt}. Berapakah bilangan guli merah yang ditambah?`, ans: `${tb.x} biji`, work: [`Katakan x biji guli merah ditambah: (${tb.r} + x) ÷ (${tb.r + tb.b} + x) = ${tb.pt}`, `${tb.q}(${tb.r} + x) = ${tb.p === 1 ? '' : tb.p}(${tb.r + tb.b} + x)`, `${tb.q * tb.r} + ${tb.q}x = ${tb.p * (tb.r + tb.b)} + ${tb.p === 1 ? '' : tb.p}x`, tb.q - tb.p === 1 ? `x = ${tb.p * (tb.r + tb.b)} − ${tb.q * tb.r} = ${tb.x}` : `${tb.q - tb.p}x = ${tb.p * (tb.r + tb.b) - tb.q * tb.r}, maka x = ${tb.x}`] }),
-    ({ dg }) => ({ q: `Dalam satu permainan, seorang pemain menang jika mendapat ${dg.ev} apabila sebiji dadu adil dilambung. ${dg.A} bermain sebanyak ${dg.N} kali. (a) Cari kebarangkalian ${dg.A} menang dalam satu permainan. (b) Anggarkan bilangan kali ${dg.A} kalah.`, ans: `(a) ${dg.p} (b) ${dg.lose} kali`, work: [`A = ${dg.As}, P(menang) = ${pbEq(dg.k, 6)}`, `P(kalah) = 1 − ${dg.p} = ${dg.pl}`, `(b) Bilangan kali kalah = ${dg.pl} × ${dg.N} = ${dg.lose}`] })
-  ]
-};
-
-/* =================== pembina soalan (r = pbRG atau pbRW) =================== */
+/* =================== QV: satu cara tanya bagi setiap jenis =================== */
+const QV = { pb: [d => ({ q: d.q })] };
+const pbQ = (q, ans, work, fig, figAns) => GEN_LQ('pb', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}));
+const pbCer = (S, r, i) => { const o = S[i == null ? r.i(0, S.length - 1) : i % S.length](r); return pbQ(o.q, o.ans, o.work, o.fig, o.figAns); };
 const PB = {};
-const pbOne = (o, fig) => (fig ? Object.assign(o, { fig }) : o);
 
-/* ---------- 13.1 ---------- */
-const PBEXP = [
-  r => ({ desc: 'Sekeping syiling dilambung sekali.', S: ['Gambar', 'Angka'], fig: pbCoinFig() }),
-  r => ({ desc: 'Sebiji dadu adil dilambung sekali.', S: pbRange(1, 6), fig: pbDiceFig([r.i(1, 6)]), ex: 7 }),
-  r => { const n = r.i(3, 6), L = 'KLMNPQ'.slice(0, n).split(''), cs = ['tr', 'pk', 'am', 'gr', 'pu', 'pa']; return { desc: `Sebuah pemutar dibahagikan kepada ${n} sektor sama besar berlabel ${pbDan(L)}. Pemutar itu diputar sekali.`, S: L, fig: pbSpinFig(L.map((t, i) => ({ t, c: cs[i] }))), ex: 'KLMNPQR'[n] }; },
-  r => { const w = r.p(PBWDU), ex = 'ZXQVYWF'.split('').find(c => !w.includes(c)); return { desc: `Setiap huruf daripada perkataan "${w}" ditulis pada sekeping kad. Sekeping kad dipilih secara rawak.`, S: w.split(''), fig: pbCardsFig(w.split(''), `Kad huruf ${w}`), ex }; },
-  r => { const a = r.i(1, 6), b = a + r.i(4, 7); return { desc: `Sebuah kotak mengandungi kad bernombor ${a} hingga ${b}. Sekeping kad dicabut secara rawak.`, S: pbRange(a, b), fig: pbCardsFig(pbRange(a, b), 'Kad nombor'), ex: b + 1 }; },
-  r => { const cs = pbShuf(r, PBCN).slice(0, r.i(2, 4)), parts = cs.map(c => [c, r.i(1, 4)]); return { desc: `Sebuah beg mengandungi guli berwarna ${pbDan(cs)}. Sebiji guli diambil secara rawak dan warnanya dicatat.`, S: cs, fig: pbBagFig(parts), ex: PBCN.find(c => !cs.includes(c)) }; },
-  r => ({ desc: 'Satu huruf vokal dipilih secara rawak daripada abjad Rumi.', S: ['a', 'e', 'i', 'o', 'u'], ex: 'y' }),
-  r => ({ desc: 'Satu hari dalam seminggu dipilih secara rawak.', S: PBHARI.slice() })
+/* =================== 13.1 KEBARANGKALIAN EKSPERIMEN =================== */
+// [situasi(n, f), peristiwa, set (n, f)]
+const PBEKS = [
+  [(n, f) => `Sebiji dadu dilambung sebanyak ${n} kali. Nombor 6 muncul sebanyak ${f} kali.`, 'mendapat nombor 6', [[30, 6], [40, 8], [50, 9], [60, 12]]],
+  [(n, f) => `Sekeping duit syiling dilambung sebanyak ${n} kali. ‘Gambar’ muncul sebanyak ${f} kali.`, 'mendapat ‘gambar’', [[20, 11], [40, 22], [50, 24], [80, 38]]],
+  [(n, f) => `Semasa latihan bola jaring, Aishah membuat ${n} percubaan dan menjaringkan ${f} gol.`, 'Aishah menjaringkan gol', [[25, 15], [30, 18], [40, 28], [32, 20]]],
+  [(n, f) => `Encik Samad menanam ${n} biji benih cili. Selepas dua minggu, ${f} biji benih telah bercambah.`, 'sebiji benih cili bercambah', [[50, 45], [80, 68], [60, 51], [120, 105]]],
+  [(n, f) => `Sebuah kilang menguji ${n} biji mentol dan mendapati ${f} biji mentol rosak.`, 'sebiji mentol rosak', [[200, 6], [250, 10], [400, 12], [500, 15]]],
+  [(n, f) => `Jarum sebuah roda berwarna diputarkan sebanyak ${n} kali. Jarum itu berhenti pada warna merah sebanyak ${f} kali.`, 'jarum berhenti pada warna merah', [[36, 9], [48, 14], [60, 16], [45, 12]]],
+  [(n, f) => `Dalam tempoh ${n} hari persekolahan, bas sekolah Farid tiba lewat sebanyak ${f} hari.`, 'bas sekolah Farid tiba lewat', [[40, 6], [50, 4], [60, 9], [45, 5]]]
 ];
-PB.ruangSampel = (r, k) => {
-  const e = (k == null ? r.p(PBEXP) : PBEXP[k % PBEXP.length])(r), Ss = pbSet(e.S), n = e.S.length;
-  const mi = r.i(0, n - 1), miss = e.S[mi], wrong = pbSet(e.S.filter((_, i) => i !== mi));
-  return GEN_LQ('ruangSampel', { desc: e.desc, Ss, n, wrong, miss, ans: `S = ${Ss}`, work: ['Ruang sampel ialah set semua kesudahan yang mungkin bagi suatu eksperimen.', `S = ${Ss}`, `n(S) = ${n}`] }, e.fig ? { fig: e.fig } : {});
-};
-// [konteks(n), peristiwa(f), nama peristiwa, cubaan baharu(N), soalan jangkaan, julat nisbah]
-const PBKX = [
-  [n => `Sebiji dadu dilambung ${n} kali`, f => `nombor 6 diperoleh sebanyak ${f} kali`, 'mendapat nombor 6', N => `dadu itu dilambung ${N} kali`, 'berapa kalikah nombor 6 dijangka diperoleh', [.1, .25]],
-  [n => `Sekeping syiling dilambung ${n} kali`, f => `gambar diperoleh sebanyak ${f} kali`, 'mendapat gambar', N => `syiling itu dilambung ${N} kali`, 'berapa kalikah gambar dijangka diperoleh', [.38, .62]],
-  [n => `Seorang pemain bola keranjang membuat ${n} balingan`, f => `${f} balingan masuk ke dalam jaring`, 'balingan masuk ke dalam jaring', N => `pemain itu membuat ${N} balingan`, 'berapa balingan dijangka masuk ke dalam jaring', [.3, .8]],
-  [n => `Sebanyak ${n} biji benih kacang hijau ditanam`, f => `${f} biji benih bercambah`, 'sebiji benih bercambah', N => `${N} biji benih yang sama ditanam`, 'berapa biji benih dijangka bercambah', [.6, .95]],
-  [n => `Sebuah pemutar diputar ${n} kali`, f => `jarumnya berhenti pada sektor merah sebanyak ${f} kali`, 'jarum berhenti pada sektor merah', N => `pemutar itu diputar ${N} kali`, 'berapa kalikah jarum dijangka berhenti pada sektor merah', [.15, .4]],
-  [n => `Sebanyak ${n} biji mentol diuji di sebuah kilang`, f => `${f} biji mentol didapati rosak`, 'sebiji mentol rosak', N => `${N} biji mentol daripada kilang yang sama diuji`, 'berapa biji mentol dijangka rosak', [.02, .12]],
-  [n => `Seorang pemain bola sepak membuat ${n} sepakan penalti`, f => `${f} sepakan menjaringkan gol`, 'sepakan penalti menjaringkan gol', N => `pemain itu membuat ${N} sepakan penalti`, 'berapa sepakan dijangka menjaringkan gol', [.5, .9]],
-  [n => `Sekeping kad dicabut secara rawak daripada sebuah kotak dan dikembalikan semula, sebanyak ${n} kali`, f => `kad bernombor genap tercabut sebanyak ${f} kali`, 'mencabut kad bernombor genap', N => `cabutan itu diulang ${N} kali`, 'berapa kalikah kad bernombor genap dijangka tercabut', [.3, .6]]
+PB.kebExp = (r, i) => { const [c, e, S] = i == null ? r.p(PBEKS) : PBEKS[i % PBEKS.length], [n, f] = r.p(S); return pbQ(`${c(n, f)}<br>Hitung kebarangkalian eksperimen ${e}.`, pbFr(f, n), [PBKES, `= ${pbEq(f, n)}`]); };
+const PBPERATUS = [
+  ['‘angka’ apabila sekeping duit syiling dilambung', [[50, 23], [80, 44], [25, 14], [40, 18]]], ['nombor genap apabila sebiji dadu dilambung', [[50, 27], [40, 22], [80, 36], [25, 11]]], ['guli hijau apabila sebiji guli diambil dari sebuah beg', [[20, 7], [50, 16], [40, 14], [25, 8]]]
 ];
-const PBNX = [20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500];
-function pbKxData(r, k) {
-  const X = k == null ? r.p(PBKX) : PBKX[k % PBKX.length];
-  let n, f, tries = 0;
-  do { n = r.p(PBNX); f = r.i(Math.max(1, Math.ceil(X[5][0] * n)), Math.min(n - 1, Math.floor(X[5][1] * n))); tries++; } while (tries < 30 && (pbGcd(f, n) === 1 && r.f() < .6));
-  return { X, n, f, c: X[0](n), e: X[1](f), en: X[2] };
-}
-PB.kebExp = (r, k) => {
-  const d = pbKxData(r, k), ans = pbFr(d.f, d.n);
-  return GEN_LQ('kebExp', Object.assign(d, { ans, work: ['Kebarangkalian eksperimen = kekerapan peristiwa ÷ bilangan cubaan', `= ${fr(d.f, d.n)}`].concat(pbFr(d.f, d.n) === `${fr(d.f, d.n)}` ? [] : [`= ${ans}`]) }));
-};
+PB.bentuk = (r, i) => { const [e, S] = r.p(PBPERATUS), [n, f] = r.p(S), k = i == null ? r.i(0, 1) : i % 2; return pbQ(`Dalam ${n} cubaan, peristiwa mendapat ${e} berlaku sebanyak ${f} kali.<br>Nyatakan kebarangkalian eksperimen peristiwa itu dalam bentuk ${k ? 'peratus' : 'perpuluhan'}.`, k ? `${pbPer(100 * f / n)}%` : pbPer(f / n), [PBKES, k ? `= ${fr(f, n)} × 100% = ${pbPer(100 * f / n)}%` : `= ${fr(f, n)} = ${pbPer(f / n)}`]); };
+PB.jadualN = (r, i) => { const PJ = [[[20, 50, 100], [9, 27, 49]], [[25, 50, 200], [14, 23, 102]], [[10, 50, 100], [6, 22, 52]], [[20, 40, 200], [12, 18, 97]]], [N, a] = i == null ? r.p(PJ) : PJ[i % 4], s = r.p(['Angka', 'Gambar']), g = v => pbTabFig([['Bilangan lambungan', ...N], [`Kekerapan ‘${s.toLowerCase()}’`, ...a], ['Nisbah', ...v]], 'Jadual lambungan duit syiling'); return pbQ(`Jadual menunjukkan keputusan eksperimen melambung sekeping duit syiling. Lengkapkan baris nisbah dalam bentuk perpuluhan.`, a.map((x, i) => pbPer(x / N[i])).join(', '), ['Nisbah = kekerapan muncul ÷ bilangan lambungan', ...a.map((x, i) => `${x} ÷ ${N[i]} = ${pbPer(x / N[i])}`)], g(['', '', '']), g(a.map((x, i) => pbPer(x / N[i])))); };
 const PBJAD = [
-  r => { const f = pbRange(1, 6).map(() => r.i(4, 18)), E = r.p([['mendapat nombor ' + r.i(1, 6), null], ['mendapat nombor genap', [2, 4, 6]], ['mendapat nombor lebih besar daripada 4', [5, 6]], ['mendapat nombor perdana', [2, 3, 5]]]);
-    const sel = E[1] || [+E[0].slice(-1)];
-    return { x: 'eksperimen melambung sebiji dadu', rows: [['Nombor', 1, 2, 3, 4, 5, 6], ['Kekerapan', ...f]], f, ev: E[0], idx: sel.map(v => v - 1), lab: sel.map(String) }; },
-  r => { const L = ['Merah', 'Biru', 'Hijau', 'Kuning'], f = L.map(() => r.i(5, 25)), i = r.i(0, 3), neg = r.f() < .4;
-    return { x: 'eksperimen memutar sebuah pemutar empat warna', rows: [['Warna', ...L], ['Kekerapan', ...f]], f, ev: neg ? `jarum tidak berhenti pada warna ${L[i].toLowerCase()}` : `jarum berhenti pada warna ${L[i].toLowerCase()}`, idx: neg ? [0, 1, 2, 3].filter(j => j !== i) : [i], lab: (neg ? L.filter((_, j) => j !== i) : [L[i]]) }; },
-  r => { const L = ['Putih', 'Hitam', 'Merah', 'Kelabu'], f = L.map(() => r.i(6, 30)), i = r.i(0, 3);
-    return { x: 'tinjauan warna kereta yang melalui sebuah simpang', rows: [['Warna kereta', ...L], ['Bilangan', ...f]], f, ev: `sebuah kereta yang melalui simpang itu berwarna ${L[i].toLowerCase()}`, idx: [i], lab: [L[i]] }; }
+  r => { const f = r.p([[8, 11, 9, 7, 12, 13], [15, 9, 12, 14, 8, 12], [10, 13, 6, 11, 9, 11], [18, 14, 17, 16, 20, 15]]), [e, I] = r.p([['mendapat nombor 5', [5]], ['mendapat nombor genap', [2, 4, 6]], ['mendapat nombor perdana', [2, 3, 5]], ['mendapat nombor yang lebih besar daripada 4', [5, 6]]]); return ['Sebiji dadu dilambung beberapa kali dan keputusannya dicatatkan dalam jadual.', e, [['Nombor', 1, 2, 3, 4, 5, 6], ['Kekerapan', ...f]], f, I.map(v => v - 1)]; },
+  r => { const f = r.p([[12, 9, 14, 5], [18, 15, 7, 10], [16, 24, 11, 9], [21, 13, 8, 18]]), i = r.i(0, 3), L = ['merah', 'biru', 'hijau', 'kuning']; return ['Jadual menunjukkan keputusan apabila jarum sebuah roda berwarna diputarkan beberapa kali.', `jarum berhenti pada warna ${L[i]}`, [['Warna', 'Merah', 'Biru', 'Hijau', 'Kuning'], ['Kekerapan', ...f]], f, [i]]; },
+  r => { const f = r.p([[14, 22, 9, 5], [18, 27, 12, 3], [11, 16, 8, 5], [24, 30, 15, 11]]), i = r.i(0, 3), L = ['berjalan kaki', 'menaiki bas', 'menaiki kereta', 'menunggang basikal']; return ['Jadual menunjukkan cara sekumpulan murid pergi ke sekolah.', `seorang murid ${L[i]} ke sekolah`, [['Cara', 'Jalan kaki', 'Bas', 'Kereta', 'Basikal'], ['Bilangan', ...f]], f, [i]]; }
 ];
-PB.jadual = (r, k) => {
-  const J = (k == null ? r.p(PBJAD) : PBJAD[k % PBJAD.length])(r), n = pbSum(J.f), kk = pbSum(J.idx.map(i => J.f[i])), ans = pbFr(kk, n);
-  const work = [`Jumlah cubaan = ${J.f.join(' + ')} = ${n}`, J.idx.length > 1 ? `Kekerapan (${J.lab.join(', ')}) = ${J.idx.map(i => J.f[i]).join(' + ')} = ${kk}` : `Kekerapan (${J.lab[0]}) = ${kk}`, `Kebarangkalian eksperimen = ${pbEq(kk, n)}`];
-  return GEN_LQ('jadual', { x: J.x, ev: J.ev, n, ans, work }, { fig: pbTabFig(J.rows, 'Jadual kekerapan') });
-};
-PB.jangka = (r, k) => {
-  const d = pbKxData(r, k), g = pbGcd(d.f, d.n), pn = d.f / g, pd = d.n / g;
-  const m0 = Math.max(2, Math.ceil(30 / pd)), m = r.i(m0, m0 + 10);
-  const N = pd * m, ans = pn * m, wrong = N - ans === ans ? ans * 2 : N - ans, p = pbFr(d.f, d.n);
-  return GEN_LQ('jangka', Object.assign(d, { p, N, tr: d.X[3](N), ask: d.X[4], ans: String(ans), wrong, work: ['Kekerapan dijangka = kebarangkalian × bilangan cubaan', `= ${p} × ${N}`, `= ${ans}`] }));
-};
-PB.cubaan = r => {
-  const [A, B] = r.p(PBNAMA2), coin = r.f() < .5;
-  let n1, f1, n2, f2, th;
-  if (coin) { th = fr(1, 2); n1 = r.p([10, 20]); f1 = n1 / 2 + r.p([-3, -2, 2, 3]) * n1 / 10; n2 = r.p([200, 400, 500, 1000]); f2 = n2 / 2 + r.p([-1, 1]) * r.i(1, n2 / 100); }
-  else { th = fr(1, 6); n1 = r.p([12, 18, 30]); f1 = n1 / 6 + r.p([-1, 2, 3]); n2 = r.p([300, 600, 1200]); f2 = n2 / 6 + r.p([-1, 1]) * r.i(1, n2 / 150); }
-  const x = coin ? 'melambung sekeping syiling' : 'melambung sebiji dadu', ev = coin ? 'mendapat gambar' : 'mendapat nombor 6', p1 = pbFr(f1, n1), p2 = pbFr(f2, n2);
-  const t = coin ? .5 : 1 / 6, d1 = Math.abs(f1 / n1 - t), d2 = Math.abs(f2 / n2 - t);
-  return GEN_LQ('cubaan', { A, B, n1, f1, n2, f2, x, ev, th, p1, p2, work: [`${A}: ${pbEq(f1, n1)} ≈ ${pbNum(f1 / n1)}`, `${B}: ${pbEq(f2, n2)} ≈ ${pbNum(f2 / n2)}`, `Kebarangkalian teori = ${th} ≈ ${pbNum(t)}. Beza: ${A} ≈ ${pbNum(d1)}, ${B} ≈ ${pbNum(d2)}.`, `${B} membuat lebih banyak cubaan, maka kebarangkalian eksperimennya lebih hampir kepada kebarangkalian teori.`] });
-};
+PB.jadual = (r, i) => { const [c, e, R, f, I] = PBJAD[i == null ? r.i(0, 2) : i % 3](r), n = pbSum(f), k = pbSum(I.map(j => f[j])); return pbQ(`${c}<br>Hitung kebarangkalian eksperimen ${e}.`, pbFr(k, n), [`Bilangan cubaan = ${f.join(' + ')} = ${n}`, ...(I.length > 1 ? [`Kekerapan = ${I.map(j => f[j]).join(' + ')} = ${k}`] : []), `Kebarangkalian eksperimen = ${pbEq(k, n)}`], pbTabFig(R, 'Jadual kekerapan')); };
+PB.senarai = (r, i) => { const n = r.p([12, 15, 18, 20]), L = Array.from({ length: n }, () => r.i(1, 6)), e = pbEvent(r, pbRange(1, 6), 2, i), k = L.filter(x => e.A.includes(x)).length; return pbQ(`Sebiji dadu dilambung sebanyak ${n} kali. Keputusannya dicatatkan seperti yang berikut.<br>${L.join(', ')}<br>Hitung kebarangkalian eksperimen mendapat ${e.nm}.`, pbFr(k, n), [`${e.nm[0].toUpperCase() + e.nm.slice(1)} muncul sebanyak ${k} kali.`, `Kebarangkalian eksperimen = ${pbEq(k, n)}`]); };
+// sederhana
+const PBANG = [
+  [(p, N) => `Berdasarkan rekod latihan, kebarangkalian Danish menjaringkan gol daripada satu sepakan penalti ialah ${p}. Dalam satu kejohanan, dia membuat ${N} sepakan penalti.`, 'Berapakah bilangan gol yang dijangka dijaringkan oleh Danish?', 'gol', [[4, 5, 20], [3, 4, 16], [7, 10, 30], [5, 6, 18]]],
+  [(p, N) => `Kebarangkalian eksperimen sebiji benih tomato bercambah ialah ${p}. Puan Rosnah menanam ${N} biji benih yang sama.`, 'Berapakah bilangan benih yang dijangka bercambah?', 'biji benih', [[9, 10, 120], [7, 8, 160], [4, 5, 150], [11, 12, 240]]],
+  [(p, N) => `Dalam satu eksperimen, kebarangkalian jarum roda berhenti pada warna biru ialah ${p}. Jarum itu diputarkan sebanyak ${N} kali lagi.`, 'Berapa kalikah jarum dijangka berhenti pada warna biru?', 'kali', [[3, 8, 160], [2, 5, 75], [1, 6, 90], [4, 9, 180]]],
+  [(p, N) => `Pihak kilang mendapati kebarangkalian eksperimen sebuah kalkulator rosak ialah ${p}. Kilang itu mengeluarkan ${pbRibu(N)} buah kalkulator sehari.`, 'Berapakah bilangan kalkulator yang dijangka rosak dalam sehari?', 'buah kalkulator', [[1, 50, 1500], [3, 100, 2000], [1, 40, 1200], [2, 125, 2500]]]
+];
+PB.anggar = (r, i) => { const [c, t, u, S] = i == null ? r.p(PBANG) : PBANG[i % PBANG.length], [a, b, N] = r.p(S), E = a * N / b; return pbQ(`${c(fr(a, b), N)}<br>${t}`, `${pbRibu(E)} ${u}`, ['Kekerapan yang dijangka = kebarangkalian × bilangan cubaan', `= ${fr(a, b)} × ${pbRibu(N)} = ${pbRibu(E)}`]); };
+PB.hilang = r => { const [f, k, n] = r.p([[[12, 15, 9, 14], 1, 50], [[7, 16, 11, 6], 3, 40], [[20, 13, 18, 9], 0, 60], [[17, 24, 21, 18], 2, 80]]), L = ['Merah', 'Biru', 'Hijau', 'Kuning'], s = r.p([0, 1, 2, 3].filter(j => j !== k)), t = f.filter((_, j) => j !== k); return pbQ(pbJ(`Jarum sebuah roda berwarna diputarkan sebanyak ${n} kali. Jadual menunjukkan keputusannya.`, `Cari nilai ${pbI('x')}.`, `Hitung kebarangkalian eksperimen jarum tidak berhenti pada warna ${L[s].toLowerCase()}.`), pbA(`${pbI('x')} = ${f[k]}`, pbFr(n - f[s], n)), [`${pbI('x')} = ${n} − ${t.join(' − ')} = ${f[k]}`, `Bilangan kali jarum tidak berhenti pada warna ${L[s].toLowerCase()} = ${n} − ${f[s]} = ${n - f[s]}`, `Kebarangkalian eksperimen = ${pbEq(n - f[s], n)}`], pbTabFig([['Warna', ...L], ['Kekerapan', ...f.map((v, j) => j === k ? 'x' : v)]], 'Jadual kekerapan')); };
+const PBBND = [
+  ['Jadual menunjukkan rekod jaringan dua pasukan bola jaring.', ['Pasukan Mawar', 'Pasukan Melur'], 'Percubaan', 'Jaringan', 'Pasukan yang manakah lebih baik dalam menjaringkan gol?', [[[20, 12], [30, 21]], [[24, 18], [40, 26]], [[25, 15], [16, 10]], [[18, 12], [36, 21]]]],
+  ['Jadual menunjukkan keputusan ujian percambahan bagi dua jenis benih.', ['Benih P', 'Benih Q'], 'Ditanam', 'Bercambah', 'Benih yang manakah lebih baik untuk ditanam?', [[[40, 34], [50, 41]], [[60, 48], [80, 68]], [[25, 22], [50, 43]], [[20, 17], [75, 66]]]],
+  ['Jadual menunjukkan rekod dua orang pemanah semasa latihan.', ['Hafiz', 'Jason'], 'Bidikan', 'Tepat', 'Siapakah yang patut dipilih untuk mewakili sekolah?', [[[30, 21], [20, 15]], [[40, 30], [50, 39]], [[24, 20], [35, 28]], [[15, 12], [40, 31]]]]
+];
+PB.banding = (r, i) => { const [c, N, h1, h2, t, S] = i == null ? r.p(PBBND) : PBBND[i % PBBND.length], [a, b] = r.p(S), x = a[1] / a[0], y = b[1] / b[0], B = v => String(Math.round(v * 1000) / 1000), bt = v => Number.isInteger(+(v * 1000).toFixed(6)) ? '=' : '≈', w = x > y ? 0 : 1; return pbQ(`${c}<br>${t} Tunjukkan pengiraan anda.`, `${N[w]}, kerana kebarangkalian eksperimennya lebih besar.`, [`${N[0]}: ${fr(a[1], a[0])} ${bt(x)} ${B(x)}`, `${N[1]}: ${fr(b[1], b[0])} ${bt(y)} ${B(y)}`, `${B(Math.max(x, y))} lebih besar daripada ${B(Math.min(x, y))}.`], pbTbl(['', h1, h2], [[N[0], ...a], [N[1], ...b]])); };
+PB.hampir = r => { const [e, th, D] = r.p([['Sekeping duit syiling adil dilambung. Jadual menunjukkan kekerapan mendapat ‘angka’.', [1, 2], [[10, 7], [100, 54], [1000, 503]]], ['Sekeping duit syiling adil dilambung. Jadual menunjukkan kekerapan mendapat ‘gambar’.', [1, 2], [[20, 7], [200, 93], [2000, 989]]], ['Sebiji dadu adil dilambung. Jadual menunjukkan kekerapan mendapat nombor genap.', [1, 2], [[10, 3], [100, 46], [1000, 494]]], ['Jarum sebuah roda dengan empat sektor yang sama besar diputarkan. Jadual menunjukkan kekerapan jarum berhenti pada sektor merah.', [1, 4], [[20, 8], [200, 58], [2000, 507]]]]); return pbQ(pbJ(e, 'Hitung kebarangkalian eksperimen bagi setiap baris dalam bentuk perpuluhan.', 'Apakah kesimpulan anda apabila bilangan cubaan semakin besar?'), pbA(D.map(d => pbPer(d[1] / d[0])).join(', '), `Kebarangkalian eksperimen semakin menghampiri ${th[0] / th[1]}.`), [...D.map(d => `${d[1]} ÷ ${pbRibu(d[0])} = ${pbPer(d[1] / d[0])}`), `Nilai-nilai itu menuju kepada satu nilai tertentu, iaitu ${th[0] / th[1]}.`], pbTbl(['Bilangan cubaan', 'Kekerapan'], D.map(d => [pbRibu(d[0]), d[1]]))); };
 const PBBS1 = [
-  ['Kesudahan ialah hasil yang mungkin bagi suatu eksperimen.', true, 'Contoh: kesudahan melambung dadu ialah 1, 2, 3, 4, 5 atau 6.'],
-  ['Ruang sampel ialah set yang mengandungi semua kesudahan yang mungkin bagi suatu eksperimen.', true, 'Ruang sampel ditulis sebagai S dalam tatatanda set.'],
-  ['Kebarangkalian eksperimen = bilangan cubaan ÷ kekerapan peristiwa berlaku.', false, 'Kebarangkalian eksperimen = kekerapan peristiwa berlaku ÷ bilangan cubaan.'],
-  ['Semakin besar bilangan cubaan, semakin hampir kebarangkalian eksperimen kepada kebarangkalian teori.', true, 'Bilangan cubaan yang besar memberi anggaran yang lebih tepat.'],
-  ['Ruang sampel bagi melambung sekeping syiling ialah {Gambar}.', false, 'S = {Gambar, Angka}, kerana terdapat dua kesudahan yang mungkin.'],
-  ['Jika eksperimen yang sama diulang, kebarangkalian eksperimen yang diperoleh sentiasa sama.', false, 'Keputusan eksperimen berubah-ubah setiap kali diulang.'],
-  ['Melambung sebiji dadu ialah satu contoh eksperimen.', true, 'Eksperimen ialah proses yang menghasilkan kesudahan, seperti melambung dadu.'],
-  ['Kebarangkalian eksperimen boleh bernilai lebih daripada 1.', false, 'Kekerapan peristiwa tidak boleh melebihi bilangan cubaan, maka nilainya antara 0 dan 1.']
+  ['Saya melambung dadu 6 kali. Nombor 4 mesti muncul sekali.', 0, 'Kesudahan setiap lambungan tidak dapat dipastikan. Nombor 4 mungkin tidak muncul atau muncul lebih daripada sekali.'],
+  ['Saya melambung duit syiling 10 kali dan mendapat 7 ‘gambar’. Kebarangkalian eksperimen mendapat ‘gambar’ ialah 0.7.', 1, 'Kebarangkalian eksperimen = 7 ÷ 10 = 0.7'],
+  ['Kebarangkalian eksperimen bagi suatu peristiwa boleh melebihi 1.', 0, 'Kekerapan berlakunya peristiwa tidak boleh melebihi bilangan cubaan.'],
+  ['Jika kita melakukan eksperimen yang sama sekali lagi, kebarangkalian eksperimennya mesti sama.', 0, 'Keputusan eksperimen boleh berubah setiap kali eksperimen diulang.'],
+  ['Kebarangkalian eksperimen menuju kepada satu nilai tertentu jika bilangan cubaan cukup besar.', 1, 'Semakin banyak cubaan, semakin kecil perubahan pada nilai kebarangkalian eksperimen.']
 ];
-PB.bs = (r, list, k) => { const [s, ok, why] = k == null ? r.p(list) : list[k % list.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-PB.k131 = r => {
-  const L = ['merah', 'biru', 'hijau', 'kuning'];
-  // (1) pemutar
-  let sp; do { const f = L.map(() => r.i(6, 30)), i = r.i(0, 3), n = pbSum(f), g = pbGcd(f[i], n), pd = n / g; sp = { f, c: L[i], k: f[i], n, p: pbFr(f[i], n), N: pd * r.i(1, 6), pn: f[i] / g, pd }; sp.E = sp.pn * sp.N / sp.pd; } while (sp.N < 20 || sp.N > 1000);
-  const spRows = [['Warna', 'Merah', 'Biru', 'Hijau', 'Kuning'], ['Kekerapan', ...sp.f]];
-  // (2) dadu
-  const dn = r.p([30, 40, 50, 60]); let df; do { df = pbRange(1, 5).map(() => r.i(3, 13)); df.push(dn - pbSum(df)); } while (df[5] < 3 || df[5] > 18);
-  const dd = { A: vnama(), n: dn, f: df, k: df[1] + df[2] + df[4] }; dd.p = pbFr(dd.k, dn);
-  // (3) mentol
-  const s = r.p([100, 200, 250, 400, 500]), dfec = r.i(2, Math.max(3, s / 25)), mB = r.p([2000, 5000, 10000, 20000]);
-  const mt = { s, d: dfec, p: pbFr(dfec, s), B: mB, bad: dfec * mB / s }; mt.ok = mB - mt.bad;
-  // (4) memanah
-  const pt = r.i(5, 9), N = 10 * r.i(3, 15);
-  const ar = { A: vnama(), pd: pbH(pt * 10), N, hit: pt * N / 10, miss: N - pt * N / 10 };
-  const v = vq('k131', { sp, dd, mt, ar });
-  const fig = v.q.includes('empat warna') ? pbTabFig(spRows) : v.q.includes('sebiji dadu') ? pbTabFig([['Nombor', 1, 2, 3, 4, 5, 6], ['Kekerapan', ...dd.f]]) : '';
-  return pbOne({ q: v.q, ans: v.ans, work: v.work }, fig);
-};
+const pbBS = (L, r, i) => { const [s, ok, w] = i == null ? r.p(L) : L[i % L.length], N = i == null ? r.p(PBNAMA) : PBNAMA[(3 * i + 2) % 8]; return pbQ(`${N} berkata, “${s}”<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `${ok ? 'Betul' : 'Tidak betul'}. ${w}`, [w]); };
+PB.bs1 = (r, i) => pbBS(PBBS1, r, i);
+// sukar
+const PBK1 = [
+  r => { const [D, N] = r.p([[[[20, 14], [25, 19], [40, 29]], 50], [[[30, 21], [20, 13], [25, 20]], 40], [[[40, 26], [50, 36], [20, 14]], 25], [[[25, 21], [40, 30], [50, 39]], 75]]), v = D.map(d => d[1] / d[0]), w = v.indexOf(Math.max(...v)), L = ['Adam', 'Kumar', 'Zi Hao']; return { q: pbJ('Jadual menunjukkan rekod sepakan penalti tiga orang pemain semasa latihan. Jurulatih ingin memilih seorang pemain untuk mengambil semua sepakan penalti pasukan.', 'Siapakah yang patut dipilih? Tunjukkan pengiraan anda.', `Jika pemain itu membuat ${N} sepakan penalti sepanjang musim, berapakah bilangan gol yang dijangka?`), ans: pbA(L[w], `${v[w] * N} gol`), work: [...D.map((d, i) => `${L[i]}: ${d[1]} ÷ ${d[0]} = ${pbPer(v[i])}`), `${L[w]} mempunyai kebarangkalian eksperimen yang paling besar.`, `${pbPer(v[w])} × ${N} = ${v[w] * N}`], fig: pbTbl(['Pemain', 'Sepakan', 'Gol'], D.map((d, i) => [L[i], ...d])) }; },
+  r => { const [s, d, B, h] = r.p([[200, 5, 12000, 2], [250, 4, 15000, 2], [400, 14, 8000, 3], [500, 12, 20000, 3]]), p = 100 * d / s; return { q: pbJ(`Sebuah kilang memilih ${s} biji bateri secara rawak untuk diuji. Didapati ${d} biji bateri rosak. Kilang itu mengeluarkan ${pbRibu(B)} biji bateri sebulan.`, 'Anggarkan bilangan bateri yang rosak dalam sebulan.', `Mesin perlu dibaiki jika lebih daripada ${h}% bateri rosak. Adakah mesin itu perlu dibaiki? Tunjukkan pengiraan anda.`), ans: pbA(`${pbRibu(d * B / s)} biji`, p > h ? `Ya, kerana ${pbPer(p)}% bateri rosak.` : `Tidak, kerana hanya ${pbPer(p)}% bateri rosak.`), work: [`Kebarangkalian eksperimen sebiji bateri rosak = ${pbEq(d, s)}`, `(a) ${pbFr(d, s)} × ${pbRibu(B)} = ${pbRibu(d * B / s)}`, `(b) ${fr(d, s)} × 100% = ${pbPer(p)}%, iaitu ${p > h ? 'lebih' : 'kurang'} daripada ${h}%.`] }; },
+  r => { const [n, f, ok] = r.p([[600, 187, 0], [600, 103, 1], [1200, 402, 0], [1200, 196, 1]]), N = r.p(PBNAMA), v = f / n; return { q: pbJ(`${N} melambung sebiji dadu sebanyak ${pbRibu(n)} kali. Nombor 6 muncul sebanyak ${f} kali.`, 'Hitung kebarangkalian eksperimen mendapat nombor 6. Berikan jawapan betul kepada dua tempat perpuluhan.', `Jika dadu itu adil, kebarangkalian mendapat nombor 6 ialah ${fr(1, 6)}. Pada pendapat anda, adakah dadu itu adil? Berikan sebab untuk jawapan anda.`), ans: pbA(v.toFixed(2), ok ? 'Ya, dadu itu mungkin adil kerana kebarangkalian eksperimennya hampir dengan 0.17.' : 'Tidak, dadu itu mungkin tidak adil kerana kebarangkalian eksperimennya jauh lebih besar daripada 0.17.'), work: [`${f} ÷ ${pbRibu(n)} ≈ ${v.toFixed(2)}`, `${fr(1, 6)} ≈ 0.17 (betul kepada dua tempat perpuluhan)`, 'Bilangan cubaan cukup besar, jadi kebarangkalian eksperimen sepatutnya menghampiri kebarangkalian teori.'] }; },
+  r => { const [n, f, m, g] = r.p([[20, 9, 30, 21], [25, 12, 15, 8], [30, 16, 20, 14], [40, 22, 20, 14]]), N = r.p(['Farah', 'Li Ying', 'Shanti']); return { q: pbJ(`${N} membuat ${n} percubaan memasukkan bola ke dalam bakul dan berjaya sebanyak ${f} kali. Pada hari berikutnya, dia membuat ${m} percubaan lagi dan berjaya sebanyak ${g} kali.`, `Hitung kebarangkalian eksperimen ${N} berjaya bagi kesemua percubaannya.`, `Adakah prestasi ${N} pada hari kedua lebih baik daripada hari pertama? Tunjukkan pengiraan anda.`), ans: pbA(pbFr(f + g, n + m), `Ya, ${pbB3(g / m)} lebih besar daripada ${pbB3(f / n)}.`), work: [`(a) Jumlah percubaan = ${n} + ${m} = ${n + m}`, `Jumlah kejayaan = ${f} + ${g} = ${f + g}`, `Kebarangkalian eksperimen = ${pbEq(f + g, n + m)}`, `(b) Hari pertama: ${f} ÷ ${n} ${pbTd(f / n)} ${pbB3(f / n)}`, `Hari kedua: ${g} ÷ ${m} ${pbTd(g / m)} ${pbB3(g / m)}`] }; },
+  r => { const [f, n, p, q, x] = r.p([[12, 20, 3, 4, 12], [9, 15, 2, 3, 3], [10, 25, 1, 2, 5], [14, 20, 4, 5, 10]]); return { q: pbJ(`${r.p(['Amira', 'Suresh', 'Kai Wen'])} telah menjaringkan ${f} gol daripada ${n} percubaan.<br>Berapakah bilangan gol yang perlu dijaringkan lagi secara berturut-turut supaya kebarangkalian eksperimennya menjadi ${fr(p, q)}?`), ans: `${x} gol`, work: [`Katakan ${pbI('x')} gol dijaringkan daripada ${pbI('x')} percubaan lagi.`, `${fr(`${f} + <i>x</i>`, `${n} + <i>x</i>`)} = ${fr(p, q)}`, `${q}(${f} + ${pbI('x')}) = ${p === 1 ? '' : p}(${n} + ${pbI('x')})`, `${q * f} + ${q}${pbI('x')} = ${p * n} + ${p === 1 ? '' : p}${pbI('x')}`, `${pbI('x')} = ${p * n} − ${q * f} = ${x}`] }; },
+  r => { const [h, n, M] = r.p([[12, 30, 60], [9, 30, 90], [14, 28, 50], [18, 30, 65]]); return { q: pbJ(`Dalam tempoh ${n} hari, Mei Ling mencatatkan bahawa hujan turun sebanyak ${h} hari di kawasan perumahannya.`, 'Hitung kebarangkalian eksperimen hujan tidak turun pada suatu hari.', `Anggarkan bilangan hari hujan turun dalam tempoh ${M} hari yang berikutnya.`), ans: pbA(pbFr(n - h, n), `${h * M / n} hari`), work: [`(a) Bilangan hari hujan tidak turun = ${n} − ${h} = ${n - h}`, `Kebarangkalian eksperimen = ${pbEq(n - h, n)}`, `(b) Kebarangkalian eksperimen hujan turun = ${pbEq(h, n)}`, `${pbFr(h, n)} × ${M} = ${h * M / n}`] }; }
+];
+PB.k131 = (r, i) => pbCer(PBK1, r, i);
 
-/* ---------- 13.2 ---------- */
-function pbRangeData(r, lo, hi, minA = 2, gap = 2) {
-  const a = r.p([1, 1, 1, 2, 3, 5, 10, 11]), L = r.i(lo, hi), b = a + L - 1, e = pbEvent(r, a, b, minA, gap);
-  return Object.assign(e, { a, b, L, Ss: pbSet(e.S), As: pbSet(e.A), Cs: pbSet(e.C) });
-}
-PB.setA = r => {
-  const e = pbRangeData(r, 8, 14);
-  let wrong, why;
-  if (e.A.length >= 3) { const x = e.A[r.i(0, e.A.length - 1)]; wrong = pbSet(e.A.filter(y => y !== x)); why = `${x} juga ${e.nm}, maka ${x} mesti dimasukkan dalam A.`; }
-  else { const x = r.p(e.C); wrong = pbSet(e.A.concat([x]).sort((p, q) => p - q)); why = `${x} bukan ${e.nm}, maka ${x} bukan unsur A.`; }
-  return GEN_LQ('setA', { Ss: e.Ss, a: e.a, b: e.b, ev: e.nm, As: e.As, wrong, why, ans: `A = ${e.As}, n(A) = ${e.A.length}`, work: [`Pilih unsur S yang merupakan ${e.nm}.`, `A = ${e.As}`, `n(A) = ${e.A.length}`] });
-};
-function pbDiceEvent(r, single) {
-  if (single) { const v = r.i(1, 6); return { nm: `nombor ${v}`, A: [v], C: pbRange(1, 6).filter(x => x !== v), cn: `nombor yang bukan ${v}`, S: pbRange(1, 6) }; }
-  return pbEvent(r, 1, 6, 1, 1);
-}
-PB.pDadu = (r, k) => {
-  const e = pbDiceEvent(r, k == null ? r.f() < .2 : k % 4 === 0), nA = e.A.length, ans = pbFr(nA, 6);
-  return GEN_LQ('pDadu', { ev: e.nm, nA, ans, work: ['S = {1, 2, 3, 4, 5, 6}, n(S) = 6', `A = ${pbSet(e.A)}, n(A) = ${nA}`, `P(A) = ${pbEq(nA, 6)}`] }, { fig: pbDiceFig([1, 2, 3, 4, 5, 6], 'Enam permukaan dadu') });
-};
-PB.pKad = r => {
-  const e = pbRangeData(r, 8, 16), nA = e.A.length, ans = pbFr(nA, e.L);
-  return GEN_LQ('pKad', { L: e.L, a: e.a, b: e.b, Ss: e.Ss, ev: e.nm, ans, work: [`S = ${e.Ss}, n(S) = ${e.L}`, `A = ${e.As}, n(A) = ${nA}`, `P(A) = ${pbEq(nA, e.L)}`] }, e.L <= 12 ? { fig: pbCardsFig(e.S, 'Kad nombor') } : {});
-};
-PB.pHuruf = (r, k) => {
-  const w = r.p(PBWRD), L = w.split(''), n = L.length, cnt = {}; L.forEach(c => { cnt[c] = (cnt[c] || 0) + 1; });
-  const reps = Object.keys(cnt).filter(c => cnt[c] > 1), kind = k == null ? r.p(['h', 'h', 'v', 'k']) : ['h', 'v', 'h', 'k'][k % 4];
-  let ev, nA, dist;
-  const U = Object.keys(cnt);
-  if (kind === 'h') { const c = r.p(reps); ev = `huruf ${c}`; nA = cnt[c]; dist = 1; }
-  else if (kind === 'v') { ev = 'huruf vokal'; nA = L.filter(c => PBVOK.includes(c)).length; dist = U.filter(c => PBVOK.includes(c)).length; }
-  else { ev = 'huruf konsonan'; nA = L.filter(c => !PBVOK.includes(c)).length; dist = U.filter(c => !PBVOK.includes(c)).length; }
-  const ans = pbFr(nA, n); let claim = pbFr(dist, U.length); if (claim === ans) claim = pbFr(nA, U.length);
-  const which = kind === 'h' ? ev : kind === 'v' ? 'huruf vokal (A, E, I, O, U)' : 'huruf konsonan';
-  return GEN_LQ('pHuruf', { w, n, ev, claim, ans, work: [`n(S) = ${n} keping kad`, `Bilangan kad ${which} = ${nA}`, `P = ${pbEq(nA, n)}`] }, { fig: pbCardsFig(L, `Kad huruf ${w}`) });
-};
-const PBJUL = [
-  ['Sebiji dadu dilambung.', 'mendapat nombor 7', 0, 0, 6],
-  ['Sebiji dadu dilambung.', 'mendapat nombor kurang daripada 7', 1, 6, 6],
-  ['Sebiji dadu dilambung.', 'mendapat nombor 0', 0, 0, 6],
-  ['Sebiji dadu dilambung.', 'mendapat nombor genap', 2, 3, 6],
-  ['Sebuah beg mengandungi 6 biji guli merah sahaja. Sebiji guli diambil secara rawak.', 'mendapat guli merah', 1, 6, 6],
-  ['Sebuah beg mengandungi 6 biji guli merah sahaja. Sebiji guli diambil secara rawak.', 'mendapat guli biru', 0, 0, 6],
-  ['Satu nombor dipilih secara rawak daripada S = {2, 4, 6, 8, 10}.', 'mendapat nombor genap', 1, 5, 5],
-  ['Satu nombor dipilih secara rawak daripada S = {2, 4, 6, 8, 10}.', 'mendapat nombor ganjil', 0, 0, 5],
-  ['Sekeping syiling dilambung.', 'mendapat gambar', 2, 1, 2],
-  ['Sekeping kad dipilih secara rawak daripada kad huruf yang membentuk perkataan "BOLA".', 'mendapat huruf Z', 0, 0, 4],
-  ['Sekeping kad dipilih secara rawak daripada kad huruf yang membentuk perkataan "BOLA".', 'mendapat huruf B', 2, 1, 4],
-  ['Satu bulan dipilih secara rawak daripada 12 bulan dalam setahun.', 'mendapat bulan yang mempunyai 32 hari', 0, 0, 12],
-  ['Satu bulan dipilih secara rawak daripada 12 bulan dalam setahun.', 'mendapat bulan yang mempunyai sekurang-kurangnya 28 hari', 1, 12, 12],
-  ['Satu nombor dipilih secara rawak daripada S = {3, 6, 9, 12}.', 'mendapat nombor gandaan 3', 1, 4, 4],
-  ['Satu nombor dipilih secara rawak daripada S = {1, 3, 5, 7, 9}.', 'mendapat nombor perdana', 2, 3, 5],
-  ['Sebiji dadu dilambung.', 'mendapat nombor bulat', 1, 6, 6]
+/* =================== 13.2 KEBARANGKALIAN TEORI =================== */
+const PBSAM = [
+  r => { const w = r.p(['BUKIT', 'KOMPUTER', 'PINTU', 'PUTIH', 'TELUK', 'LEMBUT']); return [`Satu huruf dipilih secara rawak daripada perkataan ${w}.`, w.split(''), pbCardsFig(w.split(''), `Kad huruf ${w}`)]; },
+  r => { const [a, b] = r.p([[10, 30], [30, 50], [1, 20], [40, 60], [20, 45]]), S = pbRange(a, b).filter(pbPrime); return [`Satu nombor dipilih secara rawak daripada nombor perdana antara ${a} hingga ${b}.`, S]; },
+  r => ['Sebiji dadu adil dilambung sekali.', pbRange(1, 6)],
+  r => { const [k, a, b] = r.p([[4, 1, 40], [6, 10, 50], [7, 1, 50], [5, 20, 55]]), S = pbRange(a, b).filter(n => n % k === 0); return [`Satu nombor dipilih secara rawak daripada gandaan ${k} antara ${a} hingga ${b}.`, S]; },
+  r => { const n = r.p([12, 18, 20, 24, 28, 30]), S = pbRange(1, n).filter(x => n % x === 0); return [`Satu nombor dipilih secara rawak daripada semua faktor bagi ${n}.`, S]; },
+  r => { const c = pbShuf(r, PBCN).slice(0, r.i(3, 4)); return [`Sebuah kotak mengandungi sebatang pen ${c.length === 3 ? `${c[0]}, sebatang pen ${c[1]} dan sebatang pen ${c[2]}` : `${c[0]}, sebatang pen ${c[1]}, sebatang pen ${c[2]} dan sebatang pen ${c[3]}`}. Sebatang pen diambil secara rawak.`, c]; }
 ];
-PB.julat = (r, k) => {
-  const [x, ev, t, a, b] = k == null ? r.p(PBJUL) : PBJUL[k % PBJUL.length], P = pbFr(a, b);
-  const ans = t === 0 ? 'P = 0; peristiwa mustahil berlaku' : t === 1 ? 'P = 1; peristiwa pasti berlaku' : `P = ${P}; peristiwa mungkin berlaku`;
-  const claim = t === 0 ? '1' : t === 1 ? '0' : '1';
-  const work = t === 0 ? ['Tiada kesudahan yang memenuhi peristiwa ini, n(A) = 0.', `P = 0 ÷ ${b} = 0, maka peristiwa itu mustahil berlaku.`] : t === 1 ? ['Semua kesudahan memenuhi peristiwa ini, n(A) = n(S).', `P = ${b} ÷ ${b} = 1, maka peristiwa itu pasti berlaku.`] : [`n(A) = ${a}, n(S) = ${b}`, `P = ${pbEq(a, b)}, iaitu antara 0 dan 1, maka peristiwa itu mungkin berlaku.`];
-  return GEN_LQ('julat', { x, ev, claim, ans, work });
+PB.ruangS = (r, i) => { const [c, S, f] = PBSAM[i == null ? r.i(0, PBSAM.length - 1) : i % PBSAM.length](r); return pbQ(`${c}<br>Senaraikan ruang sampel, ${PBS}, dan nyatakan ${PBNS}.`, `${PBS} = ${pbSet(S)}<br>${PBNS} = ${S.length}`, ['Ruang sampel ialah set semua kesudahan yang mungkin.', `${PBS} = ${pbSet(S)}`, `Bilangan unsur, ${PBNS} = ${S.length}`], f); };
+PB.mungkin = r => { const n = r.p([8, 9, 10, 12, 15]), S = pbRange(1, n), Y = [['Nombor perdana.', pbPrime], [`Nombor yang lebih besar daripada ${n - 3}.`, x => x > n - 3], ['Gandaan 4.', x => x % 4 === 0], ['Faktor bagi 15.', x => 15 % x === 0], ['Nombor kuasa dua sempurna.', x => Number.isInteger(Math.sqrt(x))], ['Nombor ganjil.', x => x % 2]], T = [[`Gandaan ${n + 1}.`, x => x % (n + 1) === 0], ['Nombor negatif.', x => x < 0], [`Nombor yang lebih besar daripada ${n}.`, x => x > n], ['Nombor dengan tiga digit.', x => x > 99]]; const E = pbShuf(r, [...pbShuf(r, Y).slice(0, 2), r.p(T)]); return pbQ(pbJ(`Sekeping kad dipilih secara rawak dari sebuah kotak yang mengandungi kad bernombor 1 hingga ${n}. Tentukan sama ada peristiwa berikut mungkin berlaku atau tidak mungkin berlaku.`, ...E.map(e => e[0])), pbA(...E.map(e => S.some(e[1]) ? 'Mungkin berlaku' : 'Tidak mungkin berlaku')), [`${PBS} = ${pbSet(S)}`, ...E.map((e, i) => `(${'abc'[i]}) ${S.some(e[1]) ? `Kesudahannya ialah ${pbDan(S.filter(e[1]))}.` : 'Tiada kesudahan yang memenuhi syarat ini.'}`)]); };
+const PBJUL = [[1, 9], [5, 15], [1, 12], [11, 20], [2, 12], [1, 10], [10, 21]];
+const pbJulat = (r, i) => { const [a, b] = i == null ? r.p(PBJUL) : PBJUL[i % PBJUL.length]; return [a, b, pbRange(a, b)]; };
+PB.peristiwa = (r, i) => { const [a, b, S] = pbJulat(r, i), e = pbEvent(r, S, 2, i); return pbQ(`Sekeping kad dipilih secara rawak daripada kad bernombor ${a} hingga ${b}. ${PBA} ialah peristiwa mendapat ${e.nm}.<br>Senaraikan semua unsur bagi peristiwa ${PBA}.`, `${PBA} = ${pbSet(e.A)}`, [`${PBS} = ${pbSet(S)}`, `Pilih unsur dalam ${PBS} yang merupakan ${e.nm}.`, `${PBA} = ${pbSet(e.A)}`]); };
+PB.kebDadu = (r, i) => { const e = (i == null ? r.i(0, 3) : i % 4) ? pbEvent(r, pbRange(1, 6), 1, i) : (v => ({ nm: `nombor ${v}`, A: [v] }))(r.i(1, 6)), k = e.A.length; return pbQ(`Sebiji dadu adil dilambung sekali.<br>Hitung kebarangkalian mendapat ${e.nm}.`, pbFr(k, 6), [`${PBS} = {1, 2, 3, 4, 5, 6}, ${PBNS} = 6`, `${PBA} = ${pbSet(e.A)}, ${PBNA} = ${k}`, `${PBPA} = ${pbEq(k, 6)}`]); };
+PB.kebKad = (r, i) => { const [a, b, S] = pbJulat(r, i == null ? i : i + 2), e = pbEvent(r, S, 2, i == null ? i : i + 1), k = e.A.length; return pbQ(`Sebuah kotak mengandungi ${S.length} keping kad bernombor ${a} hingga ${b}. Sekeping kad diambil secara rawak.<br>Hitung kebarangkalian mendapat ${e.nm}.`, pbFr(k, S.length), [`${PBNS} = ${S.length}`, `${PBA} = ${pbSet(e.A)}, ${PBNA} = ${k}`, `${PBPA} = ${pbEq(k, S.length)}`]); };
+const PBWRD = ['MATEMATIK', 'MALAYSIA', 'PUTRAJAYA', 'KELANTAN', 'TERENGGANU', 'PAHANG', 'MERDEKA', 'SARAWAK', 'KUANTAN', 'MELAKA', 'SEREMBAN'];
+PB.kebHuruf = (r, i) => { const w = r.p(PBWRD), L = w.split(''), n = L.length, rep = [...new Set(L)].filter(c => L.filter(x => x === c).length > 1), k = i == null ? r.i(0, 2) : i % 3, h = rep.length ? r.p(rep) : L[0], [e, f] = [[`huruf ${h}`, c => c === h], ['huruf vokal', c => PBVOK.includes(c)], ['huruf konsonan', c => !PBVOK.includes(c)]][k], m = L.filter(f).length; return pbQ(`Gambar rajah menunjukkan kad huruf yang membentuk perkataan ${w}. Sekeping kad diambil secara rawak.<br>Hitung kebarangkalian mendapat ${e}.`, pbFr(m, n), [`Bilangan semua kad, ${PBNS} = ${n}`, `Bilangan kad ${e} = ${m}`, `Kebarangkalian = ${pbEq(m, n)}`], pbCardsFig(L, `Kad huruf ${w}`)); };
+const PBBRG = [
+  ['Sebuah kedai elektrik mempunyai {t} buah kipas meja. Pada minggu lalu, {a} buah kipas meja telah dijual.', 'Hitung kebarangkalian sebuah kipas meja dijual pada minggu itu.', [[40, 16], [45, 18], [50, 15], [36, 21]], 0],
+  ['Sebuah raga mengandungi {a} biji limau mandarin dan {b} biji limau sunkist. Sebiji limau diambil secara rawak dari raga itu.', 'Hitung kebarangkalian mendapat limau mandarin.', [[60, 24], [45, 20], [48, 18], [40, 25]], 1],
+  ['Seramai {t} orang murid menyertai lawatan ke Muzium Negara. {a} orang daripada mereka ialah murid perempuan. Seorang murid dipilih secara rawak sebagai ketua kumpulan.', 'Hitung kebarangkalian murid perempuan dipilih.', [[40, 24], [42, 18], [36, 20], [45, 27]], 0],
+  ['Sebuah tin mengandungi {a} keping biskut coklat dan {b} keping biskut mentega. Kavitha mengambil sekeping biskut secara rawak.', 'Hitung kebarangkalian Kavitha mendapat biskut coklat.', [[30, 12], [28, 16], [36, 15], [50, 35]], 1]
+];
+PB.kebBarang = (r, i) => { const [c, t, S, j] = i == null ? r.p(PBBRG) : PBBRG[i % PBBRG.length], [n, a] = r.p(S); return pbQ(`${c.replace('{t}', n).replace('{a}', a).replace('{b}', n - a)}<br>${t}`, pbFr(a, n), [...(j ? [`${PBNS} = ${a} + ${n - a} = ${n}`] : [`${PBNS} = ${n}`]), `${PBNA} = ${a}`, `${PBPA} = ${pbEq(a, n)}`]); };
+// sederhana
+PB.pokok = (r, i) => {
+  const [c, k, K, T, ev] = [
+    r => { const w = r.p([['E', ['E', 'M', 'A', 'S']], ['A', ['P', 'A', 'D', 'U']], ['K', ['K', 'I', 'T', 'A']], ['U', ['B', 'U', 'M', 'I']]]); return [`Balang ${pbI('P')} mengandungi sekeping kad berlabel huruf ${w[0]}. Balang ${pbI('Q')} mengandungi kad berlabel huruf ${pbDan(w[1])}. Sekeping kad diambil secara rawak dari setiap balang.`, w[0], w[1], ['Balang P', 'Balang Q'], [['pasangan huruf yang sama', (a, b) => a === b], ['sekurang-kurangnya satu huruf konsonan', (a, b) => !PBVOK.includes(a) || !PBVOK.includes(b)]]]; },
+    r => { const [a, B] = r.p([[4, [1, 6, 7]], [2, [3, 5, 8]], [3, [4, 6, 7]], [5, [2, 5, 9]]]); return [`Kotak ${pbI('A')} mengandungi sekeping kad bernombor ${a}. Kotak ${pbI('B')} mengandungi tiga keping kad bernombor ${pbDan(B)}. Sekeping kad diambil secara rawak dari setiap kotak.`, a, B, ['Kotak A', 'Kotak B'], [['dua nombor yang hasil tambahnya nombor genap', (x, y) => (x + y) % 2 === 0], ['dua nombor yang hasil tambahnya lebih besar daripada ' + (a + B[0]), (x, y) => x + y > a + B[0]]]]; }
+  ][i == null ? r.i(0, 1) : i % 2](r), S = K.map(v => [k, v]), sb = L => pbSet(L.map(p => `(${p[0]}, ${p[1]})`)), A = S.filter(p => ev[0][1](...p)), B = S.filter(p => ev[1][1](...p)), kos = '{ }';
+  return pbQ(pbJ(c, 'Lengkapkan gambar rajah pokok. Seterusnya, senaraikan ruang sampel.', `Senaraikan kesudahan bagi peristiwa mendapat ${ev[0][0]}.`, `Senaraikan kesudahan bagi peristiwa mendapat ${ev[1][0]}.`), pbA(`${PBS} = ${sb(S)}`, A.length ? sb(A) : kos, B.length ? sb(B) : kos), ['Padankan kesudahan pertama dengan setiap kesudahan kedua.', `(b) Pilih pasangan yang memenuhi syarat: ${A.length ? sb(A) : 'tiada'}`, `(c) Pilih pasangan yang memenuhi syarat: ${B.length ? sb(B) : 'tiada'}`], pbPokok([k], () => K, T, 0), pbPokok([k], () => K, T, 1));
 };
+const PBSUM = [['5', s => s === 5], ['7', s => s === 7], ['9', s => s === 9], ['yang lebih besar daripada 9', s => s > 9], ['yang kurang daripada 5', s => s < 5], ['8', s => s === 8], ['yang merupakan gandaan 4', s => s % 4 === 0]];
+const pbPas = f => pbRange(1, 6).flatMap(a => pbRange(1, 6).filter(b => f(a + b)).map(b => `(${a}, ${b})`));
+PB.duaDadu = r => { const [e, f] = r.p(PBSUM), A = pbPas(f), k = A.length; return pbQ(`Jadual menunjukkan hasil tambah nombor apabila dua biji dadu adil dilambung.<br>Hitung kebarangkalian mendapat hasil tambah ${e}.`, pbFr(k, 36), [`${PBNS} = 6 × 6 = 36`, `${PBA} = ${pbSet(A)}, ${PBNA} = ${k}`, `${PBPA} = ${pbEq(k, 36)}`], pbDua()); };
+PB.roda = r => { const n = r.p([6, 8, 9, 10, 12]), S = pbRange(1, n), E = [0, 0].map(() => pbEvent(r, S, 1)); let g = 0; while (E[0].nm === E[1].nm && g++ < 30) E[1] = pbEvent(r, S, 1); const cs = ['tr', 'pk', 'am', 'gr', 'pu', 'pa']; return pbQ(pbJ(`Gambar rajah menunjukkan sebuah roda nombor dengan ${n} sektor yang sama besar. Jarum roda itu diputarkan dan berhenti secara rawak. Hitung kebarangkalian jarum berhenti pada`, `${E[0].nm}.`, `${E[1].nm}.`), pbA(...E.map(e => pbFr(e.A.length, n))), [`${PBNS} = ${n}`, ...E.map((e, i) => `(${'ab'[i]}) ${pbDan(e.A)}: ${e.A.length} sektor. Kebarangkalian = ${pbEq(e.A.length, n)}`)], pbSpinFig(S.map((t, i) => ({ t, c: cs[i % (n % 6 === 1 ? 5 : 6)] })), `Roda nombor ${n} sektor`)); };
+const PBRAM = [
+  r => { const e = pbEvent(r, pbRange(1, 6), 1), N = r.p([60, 90, 120, 150, 300]); return [`Sebiji dadu adil dilambung sebanyak ${N} kali.`, `Berapa kalikah ${e.nm} dijangka muncul?`, e.A.length, 6, N]; },
+  r => { const N = r.p([50, 80, 120, 250, 400]), s = r.p(['gambar', 'angka']); return [`Sekeping duit syiling adil dilambung sebanyak ${N} kali.`, `Berapa kalikah ‘${s}’ dijangka muncul?`, 1, 2, N]; },
+  r => { const [a, b, c, N] = r.p([[3, 5, 2, 40], [4, 2, 6, 60], [5, 3, 7, 75], [2, 6, 8, 80]]); return [`Sebuah beg mengandungi ${a} biji guli merah, ${b} biji guli biru dan ${c} biji guli hijau. Sebiji guli diambil secara rawak, warnanya dicatat, kemudian guli itu dimasukkan semula. Langkah ini diulang sebanyak ${N} kali.`, 'Berapa kalikah guli merah dijangka diambil?', a, a + b + c, N]; }
+];
+PB.ramal = (r, i) => { const [c, t, k, n, N] = PBRAM[i == null ? r.i(0, 2) : i % 3](r); return pbQ(`${c}<br>${t}`, `${k * N / n} kali`, [`Kebarangkalian teori = ${pbEq(k, n)}`, 'Kekerapan yang dijangka = kebarangkalian × bilangan cubaan', `= ${pbFr(k, n)} × ${N} = ${k * N / n}`]); };
+PB.hari = r => { const [H, w, m, N] = r.p([[['Isnin', 'Rabu'], 4, 3, 'Gurpreet'], [['Selasa', 'Khamis', 'Jumaat'], 3, 5, 'Danial'], [['Sabtu', 'Ahad'], 4, 6, 'Xin Yi'], [['Isnin', 'Rabu', 'Jumaat', 'Ahad'], 3, 4, 'Hana']]), k = H.length * w; return pbQ(`${N} berjoging sejauh ${m} km pada setiap hari ${pbDan(H)} sahaja. Satu hari dipilih secara rawak dalam tempoh ${w} minggu.<br>Hitung kebarangkalian ${N} berjoging pada hari itu.`, pbFr(k, 7 * w), [`Bilangan hari dalam ${w} minggu, ${PBNS} = ${w} × 7 = ${7 * w}`, `Bilangan hari berjoging, ${PBNA} = ${w} × ${H.length} = ${k}`, `${PBPA} = ${pbEq(k, 7 * w)}`]); };
+PB.teoriEks = r => { const [n, f, e, A, m] = r.p([[60, 14, 'nombor 3', 1, 6], [60, 33, 'nombor genap', 3, 6], [90, 27, 'nombor yang lebih besar daripada 4', 2, 6], [120, 66, 'nombor perdana', 3, 6]]); return pbQ(pbJ(`Sebiji dadu adil dilambung sebanyak ${n} kali. Peristiwa mendapat ${e} berlaku sebanyak ${f} kali.`, 'Hitung kebarangkalian eksperimen peristiwa itu.', 'Hitung kebarangkalian teori peristiwa itu.', 'Apakah yang perlu dilakukan supaya kebarangkalian eksperimen menghampiri kebarangkalian teori?'), pbA(pbFr(f, n), pbFr(A, m), 'Tambahkan bilangan lambungan.'), [`(a) Kebarangkalian eksperimen = ${pbEq(f, n)}`, `(b) Kebarangkalian teori = ${pbEq(A, m)}`, '(c) Kebarangkalian eksperimen menghampiri kebarangkalian teori apabila bilangan cubaan cukup besar.']); };
 const PBBS2 = [
-  ['Nilai kebarangkalian sesuatu peristiwa ialah dari 0 hingga 1, termasuk 0 dan 1.', true, '0 ≤ P(A) ≤ 1.'],
-  [('P(A) = ' + fr(5, 4) + ' adalah mungkin bagi suatu peristiwa A.'), false, (fr(5, 4) + ' > 1, sedangkan 0 ≤ P(A) ≤ 1.')],
-  ['Kebarangkalian suatu peristiwa yang pasti berlaku ialah 1.', true, 'n(A) = n(S), maka P(A) = 1.'],
-  ['Kebarangkalian suatu peristiwa yang mustahil berlaku ialah 1.', false, 'Peristiwa yang mustahil berlaku mempunyai kebarangkalian 0.'],
-  ['P(A) = n(A) ÷ n(S), dengan syarat semua kesudahan sama boleh jadi.', true, 'Ini ialah rumus kebarangkalian teori.'],
-  [('Kebarangkalian mendapat gambar apabila sekeping syiling adil dilambung ialah ' + fr(1, 2) + '.'), true, ('S = {Gambar, Angka}, maka P(gambar) = ' + fr(1, 2) + '.')],
-  [('Kebarangkalian mendapat nombor 3 apabila sebiji dadu adil dilambung ialah ' + fr(1, 3) + '.'), false, ('Hanya satu daripada enam kesudahan, maka P = ' + fr(1, 6) + '.')],
-  ['Kebarangkalian sesuatu peristiwa boleh bernilai negatif jika peristiwa itu jarang berlaku.', false, 'Kebarangkalian tidak pernah negatif; nilainya antara 0 dan 1.']
+  ['Kebarangkalian hujan turun esok ialah 1.2.', 0, 'Nilai kebarangkalian ialah dari 0 hingga 1 sahaja.'],
+  ['Kebarangkalian mendapat nombor 7 apabila sebiji dadu dilambung ialah 0.', 1, 'Dadu tidak mempunyai nombor 7, jadi peristiwa itu tidak akan berlaku.'],
+  [`Dalam beg ada 1 biji guli merah dan 3 biji guli biru. Kebarangkalian mendapat guli merah ialah ${'½'} kerana ada dua warna.`, 0, `Setiap guli dikira sebagai satu kesudahan. Kebarangkalian mendapat guli merah = ${fr(1, 4)}`],
+  ['Perkataan BATA mempunyai 4 huruf, jadi kebarangkalian memilih huruf A ialah ' + fr(1, 4) + '.', 0, `Huruf A muncul dua kali. Kebarangkalian = ${fr(2, 4)} = ${fr(1, 2)}`],
+  ['Matahari terbit pada setiap pagi, jadi kebarangkalian matahari terbit esok ialah 1.', 1, 'Kebarangkalian bagi peristiwa yang pasti berlaku ialah 1.']
 ];
-PB.pPutar = (r, k) => {
-  const num = k == null ? r.f() < .5 : k % 2 === 0;
-  if (num) {
-    const n = r.p([5, 6, 8, 10]), e = pbEvent(r, 1, n, 1, 1), cs = ['tr', 'pk', 'am', 'gr', 'pu', 'pa'];
-    return GEN_LQ('pPutar', { n, ev: e.nm, ans: pbFr(e.A.length, n), work: [`S = ${pbSet(e.S)}, n(S) = ${n}`, `A = ${pbSet(e.A)}, n(A) = ${e.A.length}`, `P(A) = ${pbEq(e.A.length, n)}`] }, { fig: pbSpinFig(pbRange(1, n).map((t, i) => ({ t, c: cs[i % (n % 6 === 1 ? 5 : 6)] })), `Pemutar ${n} sektor bernombor`) });
-  }
-  const n = r.p([6, 8, 10]), sp = pbColSpin(r, n), cs = sp.cs, cnt = sp.cnt;
-  const i = r.i(0, 2), two = r.f() < .3, j = (i + 1) % 3;
-  const ev = two ? `sektor ${cs[i]} atau ${cs[j]}` : `sektor ${cs[i]}`, kk = two ? cnt[i] + cnt[j] : cnt[i];
-  return GEN_LQ('pPutar', { n, ev, ans: pbFr(kk, n), work: [`n(S) = ${n} sektor`, `Bilangan ${ev} = ${two ? `${cnt[i]} + ${cnt[j]} = ` : ''}${kk}`, `P = ${pbEq(kk, n)}`] }, { fig: sp.fig });
-};
-// pemutar berwarna dengan petunjuk (untuk ramal / games)
-function pbColSpin(r, n) {
-  const cs = pbShuf(r, ['merah', 'biru', 'hijau', 'kuning']).slice(0, 3);
-  let cnt; do { const a = r.i(1, n - 2), b = r.i(1, n - a - 1); cnt = [a, b, n - a - b]; } while (cnt[2] < 1);
-  const secs = []; cs.forEach((c, m) => { for (let t = 0; t < cnt[m]; t++) secs.push({ t: n <= 8 ? c : c[0].toUpperCase(), c: PBCOL[c] }); });
-  return { cs, cnt, fig: pbSpinFig(pbShuf(r, secs), `Pemutar ${n} sektor: ${cs.map((c, m) => `${cnt[m]} ${c}`).join(', ')}`, n <= 8 ? '' : cs.map(c => `${c[0].toUpperCase()} = ${c}`).join(', ')) };
-}
-PB.ramal = (r, k) => {
-  const kind = k == null ? r.i(0, 3) : k % 4;
-  let x, ask, evd, kk, den, fig = '';
-  if (kind === 0) { const n = r.p([4, 5, 6, 8]), sp = pbColSpin(r, n), i = r.i(0, 2), g = pbGcd(sp.cnt[i], n); kk = sp.cnt[i]; den = n; const N = n / g * r.i(3, 20); x = `Sebuah pemutar dengan ${n} sektor sama besar ditunjukkan dalam rajah di bawah. Pemutar itu diputar ${N} kali.`; ask = `bilangan kali jarum berhenti pada sektor ${sp.cs[i]}`; evd = `jarum berhenti pada sektor ${sp.cs[i]}`; fig = sp.fig; return pbRamalOut(x, ask, evd, kk, den, N, fig); }
-  if (kind === 1) { const e = pbDiceEvent(r, false), g = pbGcd(e.A.length, 6), N = 6 / g * r.i(5, 40); return pbRamalOut(`Sebiji dadu adil dilambung ${N} kali.`, `bilangan kali mendapat ${e.nm}`, `mendapat ${e.nm}`, e.A.length, 6, N, ''); }
-  if (kind === 2) { const cs = pbShuf(r, PBCN).slice(0, 3), parts = cs.map(c => [c, r.i(1, 6)]), t = pbSum(parts.map(p => p[1])), i = r.i(0, 2), g = pbGcd(parts[i][1], t), N = t / g * r.i(5, 20); return pbRamalOut(`Sebuah beg mengandungi ${pbDan(parts.map(([c, m]) => `${m} biji guli ${c}`))}. Sebiji guli diambil secara rawak, warnanya dicatat dan guli itu dimasukkan semula. Proses ini diulang ${N} kali.`, `bilangan kali guli ${cs[i]} diambil`, `mengambil guli ${cs[i]}`, parts[i][1], t, N, pbBagFig(parts)); }
-  const N = 2 * r.i(15, 300), side = r.p(['gambar', 'angka']);
-  return pbRamalOut(`Sekeping syiling adil dilambung ${N} kali.`, `bilangan kali mendapat ${side}`, `mendapat ${side}`, 1, 2, N, pbCoinFig());
-};
-function pbRamalOut(x, ask, evd, kk, den, N, fig) {
-  const p = pbFr(kk, den), ans = kk * N / den, wrong = N - ans === ans ? 2 * ans : N - ans;
-  return GEN_LQ('ramal', { x, ask, evd, p, N, ans: `${ans} kali`, wrong, work: [`P(A) = ${pbEq(kk, den)}`, 'Kekerapan dijangka = P(A) × bilangan cubaan', `= ${p} × ${N} = ${ans}`] }, fig ? { fig } : {});
-}
-PB.k132 = r => {
-  const C2 = r.p([['sekurang-kurangnya satu gambar', ['(G, G)', '(G, A)', '(A, G)']], ['dua angka', ['(A, A)']], ['satu gambar dan satu angka', ['(G, A)', '(A, G)']], ['dua permukaan yang sama', ['(G, G)', '(A, A)']]]);
-  const c2 = { ev: C2[0], L: C2[1].join(', '), k: C2[1].length, p: pbFr(C2[1].length, 4) };
-  const CD = r.p([['gambar dan nombor genap', 'G', [2, 4, 6]], ['angka dan nombor perdana', 'A', [2, 3, 5]], ['gambar dan nombor lebih besar daripada 4', 'G', [5, 6]], ['angka dan nombor 6', 'A', [6]], ['gambar dan nombor gandaan 3', 'G', [3, 6]], ['angka dan nombor ganjil', 'A', [1, 3, 5]]]);
-  const cd = { ev: CD[0], L: CD[2].map(v => `(${CD[1]}, ${v})`).join(', '), k: CD[2].length, p: pbFr(CD[2].length, 12) };
-  const e = pbRangeData(r, 8, 12), g = pbGcd(e.A.length, e.L);
-  const kd = { L: e.L, a: e.a, b: e.b, ev: e.nm, As: e.As, k: e.A.length, p: pbFr(e.A.length, e.L), N: e.L / g * r.i(3, 12) }; kd.E = kd.k * kd.N / e.L;
-  let d1, d2; do { d1 = pbEvent(r, 1, 6, 1, 1); d2 = pbEvent(r, 1, 6, 1, 1); } while (d1.A.length === d2.A.length || d1.nm === d2.nm);
-  const dd = { e1: d1.nm, e2: d2.nm, As: pbSet(d1.A), Bs: pbSet(d2.A), k1: d1.A.length, k2: d2.A.length, p1: pbFr(d1.A.length, 6), p2: pbFr(d2.A.length, 6), W: d1.A.length > d2.A.length ? 'A' : 'B' };
-  const v = vq('k132', { c2, cd, kd, dd });
-  return { q: v.q, ans: v.ans, work: v.work };
-};
+PB.bs2 = (r, i) => pbBS(PBBS2, r, i);
+// sukar
+const pbSS = L => pbSet(L.map(p => `(${p.join(', ')})`));
+const PBK2 = [
+  r => { const [h, d, n, b] = r.p([[20, 40, 5, 300], [30, 25, 6, 240], [10, 50, 7, 210], [25, 60, 5, 350]]), k = b / h, t = d * n; return { q: pbJ(`Sebuah pasar raya mengadakan cabutan bertuah selama ${n} hari. Pelanggan menerima satu kupon bagi setiap pembelian bernilai RM${h}. Secara purata, ${d} keping kupon diberikan setiap hari. Sepanjang tempoh itu, ${r.p(['Puan Zaiton', 'Encik Ravi', 'Puan Chong'])} berbelanja sebanyak RM${b}. Hanya satu kupon akan dicabut.<br>Hitung kebarangkalian ${'dia'} memenangi cabutan bertuah tersebut.`), ans: pbFr(k, t), work: [`Jumlah kupon, ${PBNS} = ${d} × ${n} = ${t}`, `Bilangan kupon yang diterima, ${PBNA} = ${b} ÷ ${h} = ${k}`, `${PBPA} = ${pbEq(k, t)}`] }; },
+  r => { const S = [['G', 'G'], ['G', 'A'], ['A', 'G'], ['A', 'A']], [e, f] = r.p([['sekurang-kurangnya satu ‘gambar’', p => p.includes('G')], ['‘gambar’ dan ‘angka’', p => p[0] !== p[1]], ['‘angka’ pada kedua-dua lambungan', p => p[0] === 'A' && p[1] === 'A'], ['kesudahan yang sama pada kedua-dua lambungan', p => p[0] === p[1]]]), A = S.filter(f), T = ['Pertama', 'Kedua']; return { q: pbJ('Sekeping duit syiling dilambung dua kali berturut-turut. G mewakili ‘gambar’ dan A mewakili ‘angka’.', 'Lengkapkan gambar rajah pokok dan senaraikan ruang sampel.', `Hitung kebarangkalian mendapat ${e}.`), ans: pbA(`${PBS} = ${pbSS(S)}`, pbFr(A.length, 4)), work: [`${PBNS} = 4`, `Kesudahan yang memenuhi syarat: ${pbSS(A)}`, `Kebarangkalian = ${pbEq(A.length, 4)}`], fig: pbPokok(['G', 'A'], () => ['G', 'A'], T, 0), figAns: pbPokok(['G', 'A'], () => ['G', 'A'], T, 1) }; },
+  r => { const V = r.p([['M', 'N', 'P'], ['R', 'S', 'T'], ['D', 'E', 'F']]), S = V.flatMap(a => V.map(b => [a, b])), [e, f] = r.p([['dua huruf yang sama', p => p[0] === p[1]], ['dua huruf yang berlainan', p => p[0] !== p[1]], [`sekurang-kurangnya satu huruf ${V[0]}`, p => p.includes(V[0])]]), A = S.filter(f), T = ['Pertama', 'Kedua']; return { q: pbJ(`Sebuah kotak mengandungi tiga biji bola yang berlabel huruf ${pbDan(V)}. Sebiji bola diambil secara rawak dan hurufnya dicatat. Bola itu dimasukkan semula ke dalam kotak, kemudian bola kedua diambil secara rawak.`, 'Dengan bantuan gambar rajah pokok, senaraikan ruang sampel.', `Hitung kebarangkalian mendapat ${e}.`), ans: pbA(`${PBS} = ${pbSS(S)}`, pbFr(A.length, 9)), work: [`${PBNS} = 3 × 3 = 9`, `Kesudahan yang memenuhi syarat: ${pbSS(A)}`, `Kebarangkalian = ${pbEq(A.length, 9)}`], figAns: pbPokok(V, () => V, T, 1) }; },
+  r => { const [a, b] = r.p([[1, 3], [5, 3], [4, 2], [6, 3]]), L = [PBSUM[a], PBSUM[b]].map(([n, f]) => [n, pbPas(f).length]), N = r.p([['Amir', 'Siti'], ['Ravi', 'Mei Ling'], ['Daniel', 'Aisyah']]), w = L[0][1] === L[1][1] ? -1 : L[0][1] > L[1][1] ? 0 : 1; return { q: pbJ(`${N[0]} dan ${N[1]} bermain dengan dua biji dadu adil. ${N[0]} menang jika hasil tambah dua nombor ialah ${L[0][0].replace(/^yang merupakan /, '')}. ${N[1]} menang jika hasil tambahnya ${/^\d/.test(L[1][0]) ? 'ialah ' + L[1][0] : L[1][0].replace('yang ', '')}.`, 'Hitung kebarangkalian setiap pemain menang.', 'Adakah permainan itu adil? Berikan sebab untuk jawapan anda.'), ans: pbA(`${N[0]}: ${pbFr(L[0][1], 36)}, ${N[1]}: ${pbFr(L[1][1], 36)}`, w < 0 ? 'Adil, kerana kedua-dua pemain mempunyai kebarangkalian menang yang sama.' : `Tidak adil, kerana ${N[w]} mempunyai kebarangkalian menang yang lebih besar.`), work: [`${PBNS} = 6 × 6 = 36`, `${N[0]} menang: ${L[0][1]} kesudahan, kebarangkalian = ${pbEq(L[0][1], 36)}`, `${N[1]} menang: ${L[1][1]} kesudahan, kebarangkalian = ${pbEq(L[1][1], 36)}`], fig: pbDua() }; },
+  r => { const D = r.p([[2, 3, 5], [1, 4, 6], [3, 6, 8], [2, 5, 7]]), S = D.flatMap(a => D.filter(b => b !== a).map(b => 10 * a + b)).sort((x, y) => x - y), [e, f] = r.p([['nombor genap', n => n % 2 === 0], [`nombor yang lebih besar daripada ${S[3]}`, n => n > S[3]], ['gandaan 3', n => n % 3 === 0]].filter(x => S.some(x[1]) && !S.every(x[1]))), A = S.filter(f); return { q: pbJ(`Tiga keping kad bernombor ${pbDan(D)}. Dua keping kad diambil secara rawak satu demi satu tanpa dikembalikan, kemudian disusun mengikut urutan diambil untuk membentuk satu nombor dua digit.`, 'Senaraikan semua nombor yang boleh dibentuk.', `Hitung kebarangkalian nombor yang dibentuk ialah ${e}.`), ans: pbA(`${PBS} = ${pbSet(S)}`, pbFr(A.length, 6)), work: [`${PBNS} = 6`, `${PBA} = ${pbSet(A)}, ${PBNA} = ${A.length}`, `${PBPA} = ${pbEq(A.length, 6)}`] }; },
+  r => { const [a, B] = r.p([[2, [3, 6, 9]], [3, [4, 8, 12]], [5, [2, 4, 7]], [4, [5, 10, 15]]]), S = B.map(b => [a, b]), f1 = p => p.some(x => x % 2 === 0), f2 = p => p.filter(x => x % 2).length === 1, X = S.filter(f1), Y = S.filter(f2), T = ['Kotak A', 'Kotak B']; return { q: pbJ(`Kotak ${pbI('A')} mengandungi sekeping kad bernombor ${a}. Kotak ${pbI('B')} mengandungi tiga keping kad bernombor ${pbDan(B)}. Sekeping kad diambil secara rawak dari setiap kotak. Dengan bantuan gambar rajah pokok, senaraikan ruang sampel dan hitung kebarangkalian mendapat`, 'sekurang-kurangnya satu nombor genap.', 'tepat satu nombor ganjil.'), ans: `${PBS} = ${pbSS(S)}<br>` + pbA(pbFr(X.length, 3), pbFr(Y.length, 3)), work: [`${PBNS} = 3`, `(a) ${pbSS(X)}: ${pbEq(X.length, 3)}`, `(b) ${Y.length ? pbSS(Y) : 'Tiada kesudahan'}: ${pbEq(Y.length, 3)}`], figAns: pbPokok([a], () => B, T, 1) }; },
+  r => { const [m, b, N, f] = r.p([[3, 8, 160, 71], [2, 5, 150, 52], [3, 10, 200, 68], [5, 12, 240, 88]]), E = m * N / b; return { q: pbJ(`Semasa Hari Kantin, sebuah gerai menyediakan roda bertuah dengan ${b} sektor yang sama besar. ${m} sektor bertanda ‘MENANG’. Jarum roda itu diputarkan sebanyak ${N} kali dan pemain menang sebanyak ${f} kali.`, 'Berapa kalikah pemain dijangka menang?', 'Hitung beza antara bilangan kemenangan sebenar dengan bilangan yang dijangka.', 'Adakah beza itu bermakna roda tersebut tidak adil? Berikan pendapat anda.'), ans: pbA(`${E} kali`, `${Math.abs(E - f)} kali`, 'Tidak semestinya. Keputusan eksperimen boleh berbeza sedikit daripada kebarangkalian teori.'), work: [`(a) ${fr(m, b)} × ${N} = ${E}`, `(b) ${Math.max(E, f)} − ${Math.min(E, f)} = ${Math.abs(E - f)}`, '(c) Lebih banyak putaran diperlukan untuk membuat kesimpulan.'] }; }
+];
+PB.k132 = (r, i) => pbCer(PBK2, r, i);
 
-/* ---------- 13.3 ---------- */
-const PBCTX = [
-  ['hujan turun esok', 'hujan tidak turun esok'],
-  ['Amir lulus ujian memandu', 'Amir tidak lulus ujian memandu'],
-  ['pasukan bola jaring sekolah memenangi perlawanan akhir', 'pasukan itu tidak memenangi perlawanan akhir'],
-  ['bas sekolah tiba lewat pada suatu hari', 'bas sekolah tidak tiba lewat pada hari itu'],
-  ['seorang murid yang dipilih secara rawak memakai cermin mata', 'murid itu tidak memakai cermin mata'],
-  ['sebiji telur yang dipilih secara rawak retak', 'telur itu tidak retak'],
-  ['lampu isyarat berwarna merah apabila sebuah kereta tiba di simpang', 'lampu isyarat tidak berwarna merah apabila kereta itu tiba'],
-  ['Siti menjawab soalan kuiz dengan betul', 'Siti tidak menjawab soalan kuiz itu dengan betul']
+/* =================== 13.3 KEBARANGKALIAN PERISTIWA PELENGKAP =================== */
+const PBKTX = [
+  ['hujan turun esok', 'hujan tidak turun esok'], ['Amir lulus ujian memandu', 'Amir tidak lulus ujian memandu'], ['pasukan sekolah memenangi perlawanan akhir', 'pasukan sekolah tidak memenangi perlawanan akhir'], ['bas sekolah tiba lewat', 'bas sekolah tidak tiba lewat'], ['seorang murid memakai cermin mata', 'seorang murid tidak memakai cermin mata'], ['sebiji telur retak', 'sebiji telur tidak retak'], ['Siti menjawab soalan kuiz dengan betul', 'Siti tidak menjawab soalan kuiz dengan betul']
 ];
-PB.comp = (r, kind) => {
-  kind = kind || r.p(['fr', 'fr', 'dec', 'pct']);
-  const [ev, evc] = r.p(PBCTX);
-  let pa, ans, work;
-  if (kind === 'fr') { let p, q; do { q = r.p([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20]); p = r.i(1, q - 1); } while (pbGcd(p, q) !== 1); pa = `${fr(p, q)}`; ans = `${fr(q - p, q)}`; work = ['P(A′) = 1 − P(A)', `= 1 − ${pa}`, `= ${fr(q, q)} − ${fr(p, q)}`, `= ${ans}`]; }
-  else { let h; do h = r.i(5, 95); while (h % 10 === 0 && r.f() < .7); pa = kind === 'dec' ? pbH(h) : `${h}%`; ans = kind === 'dec' ? pbH(100 - h) : `${100 - h}%`; work = ['P(A′) = 1 − P(A)', kind === 'dec' ? `= 1 − ${pa}` : `= 100% − ${pa}`, `= ${ans}`]; }
-  return GEN_LQ('comp', { pa, ans, ev, evc, work });
-};
-function pbVData(r, lo, hi) {
-  if (r.f() < .3) { const w = r.p(PBWDU), S = w.split(''), A = S.filter(c => PBVOK.includes(c)), C = S.filter(c => !PBVOK.includes(c)); if (A.length >= 1 && C.length >= 2) return { S, A, C, Ss: pbSet(S), As: pbSet(A), Cs: pbSet(C), L: S.length, nm: 'huruf vokal', cn: 'huruf konsonan', desc: `huruf daripada perkataan "${w}"` }; }
-  return pbRangeData(r, lo, hi);
-}
-PB.vennA = r => {
-  const e = pbVData(r, 7, 12), mi = r.i(0, e.C.length - 1), miss = e.C[mi], wrong = pbSet(e.C.filter((_, i) => i !== mi));
-  return GEN_LQ('vennA', { Ss: e.Ss, As: e.As, Cs: e.Cs, nc: e.C.length, wrong, miss, ans: `A′ = ${e.Cs}`, work: ['A′ ialah set semua unsur S yang bukan unsur A.', `A′ = ${e.Cs}`] }, { fig: pbVennFig(e.S, e.A) });
-};
-PB.descComp = (r, k) => {
-  const dice = k == null ? r.f() < .5 : k % 2 === 0, e = dice ? pbDiceEvent(r, false) : pbRangeData(r, 8, 12);
-  const Cs = pbSet(e.C), ans = `A′ ialah peristiwa mendapat ${e.cn}; A′ = ${Cs}`;
-  const Ss = pbSet(e.S);
-  const x = dice ? 'Sebiji dadu dilambung.' : `Satu nombor dipilih secara rawak daripada S = ${Ss}.`;
-  return GEN_LQ('descComp', { x, ev: e.nm, ans, work: [`A = ${pbSet(e.A)}`, `A′ = unsur S yang bukan unsur A = ${Cs}`, `Dalam perkataan: A′ ialah peristiwa mendapat ${e.cn}.`] }, dice ? { fig: pbDiceFig([1, 2, 3, 4, 5, 6], 'Enam permukaan dadu') } : {});
-};
-const PBBS3 = [
-  ['P(A) + P(A′) = 1', true, 'A dan A′ bersama-sama merangkumi semua kesudahan dalam S.'],
-  ['Jika P(A) = 0.3, maka P(A′) = 0.3.', false, 'P(A′) = 1 − 0.3 = 0.7.'],
-  ['A′ mengandungi semua unsur dalam S yang bukan unsur A.', true, 'Itulah takrif peristiwa pelengkap.'],
-  ['Jika A ialah peristiwa mendapat nombor genap apabila sebiji dadu dilambung, maka A′ ialah peristiwa mendapat nombor ganjil.', true, 'A = {2, 4, 6}, maka A′ = {1, 3, 5}, iaitu nombor ganjil.'],
-  ['n(A) + n(A′) = n(S)', true, 'Setiap unsur S berada sama ada dalam A atau dalam A′.'],
-  ['Peristiwa pelengkap bagi ‘hujan turun’ ialah ‘cuaca panas’.', false, 'Pelengkap bagi ‘hujan turun’ ialah ‘hujan tidak turun’.'],
-  ['P(A′) boleh bernilai lebih daripada 1.', false, 'P(A′) = 1 − P(A) dan 0 ≤ P(A) ≤ 1, maka 0 ≤ P(A′) ≤ 1.'],
-  ['Jika P(A) = 1, maka P(A′) = 0.', true, 'P(A′) = 1 − 1 = 0.']
+PB.nyataC = (r, i) => { const L = [['Peristiwa mendapat ‘angka’ apabila sekeping duit syiling dilambung.', 'Peristiwa mendapat ‘gambar’'], ['Peristiwa mendapat nombor ganjil apabila sebiji dadu dilambung.', 'Peristiwa mendapat nombor genap'], ['Peristiwa memilih huruf vokal daripada perkataan KELANTAN.', 'Peristiwa memilih huruf konsonan'], ['Peristiwa memilih Isnin atau Khamis daripada hari dalam seminggu.', 'Peristiwa memilih Selasa, Rabu, Jumaat, Sabtu atau Ahad'], ['Peristiwa pasukan bola sepak sekolah menang.', 'Peristiwa pasukan bola sepak sekolah tidak menang, iaitu seri atau kalah'], ['Peristiwa mendapat nombor yang lebih besar daripada 4 apabila sebiji dadu dilambung.', 'Peristiwa mendapat nombor 1, 2, 3 atau 4']], [q, a] = i == null ? r.p(L) : L[i % L.length]; return pbQ(`Nyatakan peristiwa pelengkap bagi peristiwa yang berikut.<br>${q}`, a, ['Peristiwa pelengkap terdiri daripada semua kesudahan yang bukan kesudahan peristiwa itu.', `${a}.`]); };
+PB.perihalC = (r, i) => { const [a, b, S] = pbJulat(r, i), e = pbEvent(r, S, 2, i == null ? i : i + 2); return pbQ(pbJ(`Satu nombor dipilih secara rawak daripada ${PBS} = ${pbSet(S)}. ${PBA} ialah peristiwa memilih ${e.nm}. Perihalkan peristiwa pelengkap, ${PBAC}, dalam`, 'perkataan.', 'tatatanda set.'), pbA(`${PBAC} ialah peristiwa memilih ${e.cn}.`, `${PBAC} = ${pbSet(e.C)}`), [`${PBA} = ${pbSet(e.A)}`, `${PBAC} terdiri daripada semua unsur dalam ${PBS} yang bukan unsur ${PBA}.`, `${PBAC} = ${pbSet(e.C)}`]); };
+const pbVData = r => { if (r.i(0, 2) === 0) { const w = r.p(['BUKIT', 'KOMPUTER', 'PINTU', 'LEMBUT', 'TELUK']), S = w.split(''); return { S, A: S.filter(c => PBVOK.includes(c)), C: S.filter(c => !PBVOK.includes(c)) }; } const [, , S] = pbJulat(r); return pbEvent(r, S, 2); };
+PB.vennA = r => { const e = pbVData(r); return pbQ(`Gambar rajah Venn menunjukkan ruang sampel ${PBS} dan peristiwa ${PBA}.<br>Senaraikan semua unsur bagi peristiwa pelengkap ${PBAC}.`, `${PBAC} = ${pbSet(e.C)}`, [`Unsur ${PBAC} ialah unsur dalam ${PBS} yang berada di luar bulatan ${PBA}.`, `${PBAC} = ${pbSet(e.C)}`], pbVennFig(e.S, e.A)); };
+PB.nilaiC = (r, i) => { const k = i == null ? r.i(0, 2) : i % 3; let a, c, s; if (k === 0) { const [p, q] = r.p([[3, 5], [2, 7], [5, 8], [4, 9], [7, 10], [5, 12], [8, 15], [1, 6], [3, 11]]); a = fr(p, q); c = fr(q - p, q); s = '1'; } else { const h = r.p([15, 24, 35, 42, 58, 65, 72, 85, 8, 95]); a = k === 1 ? pbPer(h / 100) : `${h}%`; c = k === 1 ? pbPer((100 - h) / 100) : `${100 - h}%`; s = k === 1 ? '1' : '100%'; } const [e, n] = i == null ? r.p(PBKTX) : PBKTX[i % 7]; return (i == null ? r.i(0, 1) : i % 4 === 3) ? pbQ(`Diberi ${PBPA} = ${a}. Cari nilai ${PBPC}.`, `${PBPC} = ${c}`, [`${PBPC} = 1 − ${PBPA}`, `= ${s} − ${a} = ${c}`]) : pbQ(`Kebarangkalian ${e} ialah ${a}.<br>Hitung kebarangkalian ${n}.`, c, [`${PBPC} = 1 − ${PBPA}`, `= ${s} − ${a} = ${c}`]); };
+PB.kadC = (r, i) => { const [n, S] = (v => [v, pbRange(1, v)])(r.p([10, 12, 15, 16, 18, 20])), e = pbEvent(r, S, 3, i), k = e.A.length; return pbQ(`Satu nombor dipilih secara rawak daripada integer 1 hingga ${n}. ${PBA} ialah peristiwa memilih ${e.nm}.<br>Hitung kebarangkalian peristiwa pelengkap bagi peristiwa ${PBA}.`, `${PBPC} = ${pbFr(n - k, n)}`, [`${PBA} = ${pbSet(e.A)}, ${PBNA} = ${k}`, `${PBPA} = ${pbEq(k, n)}`, `${PBPC} = 1 − ${pbFr(k, n)} = ${pbFr(n - k, n)}`]); };
+// sederhana
+PB.vennP = r => { const e = pbVData(r), n = e.S.length, c = e.C.length; return pbQ(`Gambar rajah Venn menunjukkan unsur dalam ruang sampel ${PBS}. Satu unsur dipilih secara rawak.<br>Hitung ${PBPA} dan ${PBPC}. Seterusnya, tunjukkan bahawa <span style="white-space:nowrap">${PBPA} + ${PBPC} = 1</span>.`, `${PBPA} = ${pbFr(n - c, n)}, ${PBPC} = ${pbFr(c, n)}`, [`${PBNS} = ${n}, ${PBNA} = ${n - c}, n(${PBAC}) = ${c}`, `${PBPA} = ${pbEq(n - c, n)}`, `${PBPC} = ${pbEq(c, n)}`, `${PBPA} + ${PBPC} = ${fr(n - c, n)} + ${fr(c, n)} = ${fr(n, n)} = 1`], pbVennFig(e.S, e.A)); };
+const PBSEL = [
+  ['Dalam masa dua minggu, sebuah kedai cenderamata menjual {a} helai baju-T, {b} keping magnet peti sejuk dan {c} buah topi. Satu cenderamata yang dijual dipilih secara rawak.', ['baju-T', 'magnet peti sejuk', 'topi'], [[20, 35, 25], [18, 24, 30], [15, 25, 20], [32, 28, 40]]],
+  ['Sebuah bekas mengandungi {a} keping roti sardin, {b} keping roti telur dan {c} keping roti keju. Sekeping roti diambil secara rawak.', ['roti sardin', 'roti telur', 'roti keju'], [[6, 9, 5], [8, 4, 6], [7, 10, 7], [5, 12, 8]]],
+  ['Sebuah pusat kitar semula menerima {a} buah tin aluminium, {b} buah botol kaca dan {c} buah botol plastik. Satu bahan dipilih secara rawak.', ['tin aluminium', 'botol kaca', 'botol plastik'], [[36, 24, 60], [45, 15, 40], [28, 12, 44], [50, 30, 70]]]
 ];
-const PBCC1 = [
-  r => { const cs = pbShuf(r, PBCN).slice(0, r.i(2, 4)), parts = cs.map(c => [c, r.i(2, 7)]), i = r.i(0, cs.length - 1); return { x: `Sebuah beg mengandungi ${pbDan(parts.map(([c, m]) => `${m} biji guli ${c}`))}.`, pk: 'Sebiji guli dipilih secara rawak.', ev: `guli yang dipilih berwarna ${cs[i]}`, en: `guli yang dipilih bukan berwarna ${cs[i]}`, nA: parts[i][1], t: pbSum(parts.map(p => p[1])), fig: pbBagFig(parts) }; },
-  r => { const t = r.i(28, 42), b = r.i(5, 16); return { x: `Sebuah kelas mempunyai ${t} orang murid. ${b} orang daripadanya memakai cermin mata.`, pk: 'Seorang murid dipilih secara rawak.', ev: 'murid itu memakai cermin mata', en: 'murid itu tidak memakai cermin mata', nA: b, t }; },
-  r => { const a = r.i(3, 12), b = r.i(3, 12), c = r.i(2, 9); return { x: `Sebuah kotak pensel mengandungi ${a} batang pen biru, ${b} batang pen hitam dan ${c} batang pen merah.`, pk: 'Sebatang pen diambil secara rawak.', ev: 'pen itu berwarna hitam', en: 'pen itu bukan berwarna hitam', nA: b, t: a + b + c }; },
-  r => { const a = r.i(4, 15), b = r.i(4, 15), c = r.i(3, 10); return { x: `Sebuah bakul mengandungi ${a} biji epal, ${b} biji oren dan ${c} biji pear.`, pk: 'Sebiji buah diambil secara rawak.', ev: 'buah itu ialah oren', en: 'buah itu bukan oren', nA: b, t: a + b + c }; },
-  r => { const t = r.p([24, 30, 36, 48, 60]), k = r.i(2, 9); return { x: `Sebuah dulang mengandungi ${t} biji telur. ${k} biji daripadanya retak.`, pk: 'Sebiji telur dipilih secara rawak.', ev: 'telur itu retak', en: 'telur itu tidak retak', nA: k, t }; }
+PB.selain = (r, i) => { const [c, L, D] = i == null ? r.p(PBSEL) : PBSEL[i % PBSEL.length], d = r.p(D), n = pbSum(d), k = r.i(0, 2); return pbQ(`${c.replace('{a}', d[0]).replace('{b}', d[1]).replace('{c}', d[2])}<br>Hitung kebarangkalian mendapat selain ${L[k]}.`, pbFr(n - d[k], n), [`${PBNS} = ${d.join(' + ')} = ${n}`, `Kebarangkalian mendapat ${L[k]} = ${pbEq(d[k], n)}`, `Kebarangkalian mendapat selain ${L[k]} = 1 − ${pbFr(d[k], n)} = ${pbFr(n - d[k], n)}`]); };
+PB.duaWarna = (r, i) => { const PJ = [[3, 5, 40], [2, 7, 35], [5, 8, 48], [4, 9, 36], [7, 12, 60]], [p, q, t] = i == null ? r.p(PJ) : PJ[(2 * i) % 5], [x, a, b, u, m] = r.p([['Sebuah bekas mengandungi {t} batang pen biru dan pen merah.', 'pen biru', 'pen merah', 'batang', 'sebatang'], ['Sebuah kotak mengandungi {t} keping kad hijau dan kad kuning.', 'kad hijau', 'kad kuning', 'keping', 'sekeping'], ['Sebuah balang mengandungi {t} biji gula-gula oren dan gula-gula anggur.', 'gula-gula oren', 'gula-gula anggur', 'biji', 'sebiji']]); return pbQ(pbJ(`${x.replace('{t}', t)} Kebarangkalian memilih ${m} ${a} secara rawak ialah ${fr(p, q)}. Hitung`, `kebarangkalian memilih ${m} ${b}.`, `bilangan ${b} di dalam ${x.split(' ')[1]} itu.`), pbA(fr(q - p, q), `${(q - p) * t / q} ${u}`), [`(a) 1 − ${fr(p, q)} = ${fr(q - p, q)}`, `(b) ${fr(q - p, q)} × ${t} = ${(q - p) * t / q}`]); };
+PB.silapC = (r, i) => { const k = i == null ? r.i(0, 2) : i % 3, N = r.p(PBNAMA); if (k === 0) { const [p, q] = r.p([[3, 8], [2, 9], [5, 12], [4, 11]]); return pbQ(`Diberi ${PBPA} = ${fr(p, q)}. ${N} menulis ${PBPC} = ${fr(q, p)}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Nilai kebarangkalian tidak boleh melebihi 1.<br>${PBPC} = ${fr(q - p, q)}`, [`${PBPC} = 1 − ${PBPA} = 1 − ${fr(p, q)} = ${fr(q - p, q)}`]); } if (k === 1) { const n = r.p([10, 12, 15]), S = pbRange(1, n), A = S.filter(x => x % 3 === 0), C = S.filter(x => x % 3), h = r.p(C.slice(1, -1)); return pbQ(`Diberi ${PBS} = ${pbSet(S)} dan ${PBA} = ${pbSet(A)}. ${N} menulis ${PBAC} = ${pbSet(C.filter(x => x !== h))}.<br>Apakah kesilapan ${N}?`, `${N} tertinggal unsur ${h}.<br>${PBAC} = ${pbSet(C)}`, [`n(${PBAC}) = ${PBNS} − ${PBNA} = ${n} − ${A.length} = ${C.length}`, `${N} hanya menyenaraikan ${C.length - 1} unsur.`]); } const h = r.p([[0.35, .65], [0.4, .6], [0.28, .72], [0.15, .85]]); return pbQ(`Kebarangkalian hujan turun pada hari Sabtu ialah ${h[0]}. ${N} berkata, “Kebarangkalian hujan tidak turun pada hari itu juga ${h[0]}.”<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Hasil tambah kedua-dua kebarangkalian itu mesti 1.<br>Kebarangkalian hujan tidak turun ialah ${h[1]}.`, [`1 − ${h[0]} = ${h[1]}`]); };
+PB.bilC = (r, i) => { const L = [['Sebuah kelas mempunyai {t} orang murid. Kebarangkalian seorang murid yang dipilih secara rawak bukan ahli Kelab Robotik ialah {p}.', 'Berapakah bilangan murid yang menjadi ahli Kelab Robotik?', 'orang murid'], ['Sebuah rak mempunyai {t} buah buku. Kebarangkalian sebuah buku yang dipilih secara rawak bukan novel ialah {p}.', 'Berapakah bilangan novel di atas rak itu?', 'buah novel'], ['Seramai {t} orang penduduk menghadiri gotong-royong. Kebarangkalian seorang penduduk yang dipilih secara rawak tidak memakai topi ialah {p}.', 'Berapakah bilangan penduduk yang memakai topi?', 'orang penduduk']], [c, t, u] = i == null ? r.p(L) : L[i % 3], PJ = [[3, 4, 36], [5, 8, 40], [7, 9, 45], [2, 3, 42], [4, 7, 35]], [p, q, n] = i == null ? r.p(PJ) : PJ[(2 * i + 1) % 5], m = (q - p) * n / q; return pbQ(`${c.replace('{t}', n).replace('{p}', fr(p, q))}<br>${t}`, `${m} ${u}`, [`Kebarangkalian peristiwa pelengkap = 1 − ${fr(p, q)} = ${fr(q - p, q)}`, `Bilangan = ${fr(q - p, q)} × ${n} = ${m}`]); };
+// sukar
+const PBK3 = [
+  r => { const [w, D] = r.p([[60, [[45, 3], [55, 4], [70, 5], [85, 3]]], [80, [[50, 2], [65, 6], [90, 4], [110, 4]]], [50, [[30, 4], [48, 2], [65, 6], [75, 3]]], [100, [[79, 5], [95, 4], [120, 6], [150, 3]]]]), n = pbSum(D.map(d => d[1])), k = pbSum(D.filter(d => d[0] <= w).map(d => d[1])), N = r.p(['Nurin', 'Wei Jie', 'Arvind']); return { q: pbJ(`Jadual menunjukkan harga dan bilangan beg sekolah di sebuah kedai. ${N} mempunyai wang sebanyak RM${w}. Sebuah beg dipilih secara rawak. ${pbI('B')} ialah peristiwa memilih beg yang mampu dibeli oleh ${N}.`, `Perihalkan peristiwa pelengkap bagi ${pbI('B')} dalam perkataan.`, 'Hitung kebarangkalian peristiwa pelengkap itu.'), ans: pbA(`Peristiwa memilih beg yang berharga lebih daripada RM${w}`, pbFr(n - k, n)), work: [`Jumlah beg = ${D.map(d => d[1]).join(' + ')} = ${n}`, `Beg yang berharga lebih daripada RM${w} = ${D.filter(d => d[0] > w).map(d => d[1]).join(' + ')} = ${n - k}`, `P(${pbI('B')}′) = ${pbEq(n - k, n)}`], fig: pbTbl(['Harga sebuah', 'Bilangan'], D.map(d => [`RM${d[0]}`, d[1]])) }; },
+  r => { const [k, b, p] = r.p([[3, 40, 15], [4, 50, 8], [5, 60, 10], [2, 80, 5]]), t = k * b, x = t * p / 100; return { q: pbJ(`Encik Wong menerima ${k} bakul mangga. Setiap bakul mengandungi ${b} biji mangga. Dia mendapati ${p}% daripada semua mangga itu telah busuk.`, 'Hitung bilangan mangga yang tidak busuk.', 'Sebiji mangga diambil secara rawak. Hitung kebarangkalian mangga itu tidak busuk.'), ans: pbA(`${t - x} biji`, pbFr(100 - p, 100)), work: [`Jumlah mangga = ${k} × ${b} = ${t}`, `Mangga busuk = ${p}% × ${t} = ${x}`, `(a) ${t} − ${x} = ${t - x}`, `(b) ${pbEq(t - x, t)}`] }; },
+  r => { const [p, s, j] = r.p([[95, 20, 1], [98, 25, 2], [96, 15, 1], [99, 30, 2]]), T = s * 60 * j, x = T * (100 - p) / 100; return { q: pbJ(`Kebarangkalian sebuah mesin melabel botol dengan betul ialah ${p}%. Mesin itu melabel ${s} buah botol dalam masa satu minit.<br>Hitung bilangan botol yang dijangka tidak dilabel dengan betul dalam masa ${j} jam.`), ans: `${x} buah botol`, work: [`Kebarangkalian tidak dilabel dengan betul = 100% − ${p}% = ${100 - p}%`, `Jumlah botol = ${s} × 60${j > 1 ? ` × ${j}` : ''} = ${pbRibu(T)}`, `Botol yang tidak dilabel dengan betul = ${100 - p}% × ${pbRibu(T)} = ${x}`] }; },
+  r => { const [k, e, n] = r.p([[3, 'pasukan Harimau menang', 'pasukan Harimau tidak menang'], [4, 'bas tiba tepat pada masanya', 'bas tidak tiba tepat pada masanya'], [2, 'hujan turun pada petang ini', 'hujan tidak turun pada petang ini'], [5, 'sebutir benih bercambah', 'sebutir benih tidak bercambah']]); return { q: pbJ(`Kebarangkalian ${e} ialah ${k} kali kebarangkalian ${n}.<br>Hitung kebarangkalian ${e}.`), ans: fr(k, k + 1), work: [`Katakan kebarangkalian ${n} ialah ${pbI('x')}.`, `${k}${pbI('x')} + ${pbI('x')} = 1`, `${k + 1}${pbI('x')} = 1, maka ${pbI('x')} = ${fr(1, k + 1)}`, `Kebarangkalian ${e} = ${k} × ${fr(1, k + 1)} = ${fr(k, k + 1)}`] }; },
+  r => { const [p, q, k, b] = r.p([[7, 8, 5, 40], [8, 9, 4, 36], [11, 12, 4, 48], [4, 5, 9, 45]]), g = r.p([3, 5]); return { q: pbJ(`Kebarangkalian seorang murid yang dipilih secara rawak daripada kelas 2 Amanah bukan pengawas ialah ${fr(p, q)}. Terdapat ${k} orang pengawas di dalam kelas itu.`, 'Cari jumlah murid di dalam kelas itu.', `Kemudian, ${g} orang lagi murid kelas itu dilantik sebagai pengawas. Hitung kebarangkalian baharu memilih murid yang bukan pengawas.`), ans: pbA(`${b} orang murid`, pbFr(b - k - g, b)), work: [`Kebarangkalian memilih pengawas = 1 − ${fr(p, q)} = ${fr(1, q)}`, `(a) Jumlah murid = ${k} × ${q} = ${b}`, `(b) Bilangan pengawas = ${k} + ${g} = ${k + g}`, `Bukan pengawas = ${b} − ${k + g} = ${b - k - g}`, `Kebarangkalian = ${pbEq(b - k - g, b)}`] }; },
+  r => { const [x, m, c, t] = r.p([[8, 2, 6, 30], [7, 3, 2, 30], [9, 2, 3, 30], [6, 3, 4, 28]]); return { q: pbJ(`Suatu ruang sampel ${PBS} mempunyai ${t} unsur. Diberi ${PBNA} = ${m}${pbI('x')} dan n(${PBAC}) = ${pbI('x')} + ${c}.`, `Cari nilai ${pbI('x')}.`, `Seterusnya, hitung ${PBPC}.`), ans: pbA(`${pbI('x')} = ${x}`, pbFr(x + c, t)), work: [`${PBNA} + n(${PBAC}) = ${PBNS}`, `${m}${pbI('x')} + ${pbI('x')} + ${c} = ${t}`, `${m + 1}${pbI('x')} = ${t - c}, maka ${pbI('x')} = ${x}`, `n(${PBAC}) = ${x} + ${c} = ${x + c}`, `${PBPC} = ${pbEq(x + c, t)}`] }; }
 ];
-PB.compCount = (r, k) => {
-  let c; do c = (k == null ? r.p(PBCC1) : PBCC1[k % PBCC1.length])(r); while (2 * c.nA === c.t);
-  const pA = pbFr(c.nA, c.t), ans = pbFr(c.t - c.nA, c.t);
-  return GEN_LQ('compCount', Object.assign(c, { pA, ans, work: [`A ialah peristiwa ${c.ev}.`, `P(A) = ${pbEq(c.nA, c.t)}`, `P(A′) = 1 − P(A) = 1 − ${pA} = ${ans}`] }), c.fig ? { fig: c.fig } : {});
-};
-PB.vennP = r => {
-  const e = pbVData(r, 8, 15), nc = e.C.length, ans = pbFr(nc, e.L), pA = pbFr(e.A.length, e.L);
-  const o = GEN_LQ('vennP', { pA, ans, work: [`n(S) = ${e.L}, n(A) = ${e.A.length}, n(A′) = ${nc}`, `P(A′) = ${pbEq(nc, e.L)}`] });
-  o.fig = pbVennFig(e.S, e.A, o.q.includes('berlorek') ? 'comp' : '');
-  if (o.q.includes('tunjukkan')) o.work = [`n(S) = ${e.L}, n(A) = ${e.A.length}, n(A′) = ${nc}`, `P(A) = ${pbEq(e.A.length, e.L)}`, `P(A′) = ${pbEq(nc, e.L)}`, `P(A) + P(A′) = ${fr(e.A.length, e.L)} + ${fr(nc, e.L)} = ${fr(e.L, e.L)} = 1`];
-  return o;
-};
-const PBCC = [
-  { S: t => `sebuah kelas yang mempunyai ${t} orang murid`, not: 'seorang murid yang dipilih secara rawak bukan ahli Kelab Pengakap', ask: 'bilangan ahli Kelab Pengakap dalam kelas itu', noun: 'orang murid', yes: 'ahli Kelab Pengakap', u: 'orang' },
-  { S: t => `sebuah dulang yang mengandungi ${t} biji telur`, not: 'sebiji telur yang dipilih secara rawak tidak retak', ask: 'bilangan telur yang retak', noun: 'biji telur', yes: 'telur yang retak', u: 'biji' },
-  { S: t => `sebuah tin yang mengandungi ${t} keping biskut`, not: 'sekeping biskut yang dipilih secara rawak bukan berperisa coklat', ask: 'bilangan biskut berperisa coklat', noun: 'keping biskut', yes: 'biskut berperisa coklat', u: 'keping' },
-  { S: t => `sebuah sudut bacaan yang mempunyai ${t} buah buku`, not: 'sebuah buku yang dipilih secara rawak bukan buku cerita', ask: 'bilangan buku cerita', noun: 'buah buku', yes: 'buku cerita', u: 'buah' }
-];
-PB.cariComp = (r, k) => {
-  const c = k == null ? r.p(PBCC) : PBCC[k % PBCC.length];
-  let q, p, m; do { q = r.p([3, 4, 5, 6, 8, 10]); p = r.i(1, q - 1); m = r.i(3, 10); } while (pbGcd(p, q) !== 1 || q * m > 60 || 2 * p >= q);
-  const t = q * m, nA = p * m, pc = `${fr(q - p, q)}`, pa = `${fr(p, q)}`, wrong = t - nA;
-  return GEN_LQ('cariComp', { c, t, pc, nA, wrong, ans: `${nA} ${c.u}`, work: [`P(A) = 1 − P(A′) = 1 − ${pc} = ${pa}`, `n(A) = P(A) × n(S) = ${pa} × ${t} = ${nA}`] });
-};
-PB.k133 = r => {
-  const v = pbRangeData(r, 10, 15); v.ev = v.nm; v.nc = v.C.length; v.p = pbFr(v.nc, v.L);
-  let pw; do { const q = r.p([5, 6, 8, 9, 10, 12]), p = r.i(1, Math.min(3, q - 1)), m = r.i(4, 15); pw = { q, p, m, pc: `${fr(q - p, q)}`, pa: `${fr(p, q)}`, k: p * m, t: q * m, ok: pbGcd(p, q) === 1 }; } while (!pw.ok);
-  let bg; do { const q = r.p([5, 7, 8, 9, 11, 12]), p = r.i(1, q - 1), m = r.i(2, 6); bg = { pc: `${fr(q - p, q)}`, pa: `${fr(p, q)}`, r: p * m, t: q * m, b: (q - p) * m, ok: pbGcd(p, q) === 1 }; } while (!bg.ok);
-  let tj; do { const t = r.p([100, 120, 150, 200, 240, 300]), h = r.p([15, 20, 25, 30, 35, 40, 45]), no = t * h / 100, add = r.p([10, 20, 25, 30, 40, 50]); tj = { t, pd: pbH(h), no, yes: t - no, add, pn: pbFr(no, t + add), ok: Number.isInteger(no) }; } while (!tj.ok);
-  const o = vq('k133', { v, pw, bg, tj });
-  return { q: o.q, ans: o.ans, work: o.work };
-};
+PB.k133 = (r, i) => pbCer(PBK3, r, i);
 
-/* ---------- 13.4 ---------- */
-function pbBag(r, maxT = 24) {
-  let parts, t; do { const cs = pbShuf(r, PBCN).slice(0, r.i(2, 4)); parts = cs.map(c => [c, r.i(1, 9)]); t = pbSum(parts.map(p => p[1])); } while (t > maxT || t < 6);
-  return { parts, t, desc: pbDan(parts.map(([c, m]) => `${m} biji guli ${c}`)) };
-}
-PB.guli = r => {
-  const B = pbBag(r), two = B.parts.length >= 3 && r.f() < .3, i = r.i(0, B.parts.length - 1), j = (i + 1) % B.parts.length;
-  const c = two ? `${B.parts[i][0]} atau ${B.parts[j][0]}` : B.parts[i][0], nc = two ? B.parts[i][1] + B.parts[j][1] : B.parts[i][1], ans = pbFr(nc, B.t);
-  return GEN_LQ('guli', { desc: B.desc, c, nc, t: B.t, ans, work: [`Jumlah guli, n(S) = ${B.parts.map(p => p[1]).join(' + ')} = ${B.t}`, `Bilangan guli ${c} = ${two ? `${B.parts[i][1]} + ${B.parts[j][1]} = ` : ''}${nc}`, `P = ${pbEq(nc, B.t)}`] }, { fig: pbBagFig(B.parts) });
-};
-PB.cabutan = r => {
-  let T, k; do { T = r.p([40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500]); k = r.i(1, 12); } while (k >= T / 4 || (pbGcd(k, T) === 1 && r.f() < .5));
-  return GEN_LQ('cabutan', { T, k, ans: pbFr(k, T), work: [`n(S) = ${T}, n(A) = ${k}`, `P(A) = ${pbEq(k, T)}`] });
-};
-const PBHAR = [
-  r => { const t = r.i(28, 40), b = r.i(10, t - 10); return { x: `Sebuah kelas mempunyai ${t} orang murid. ${b} orang daripadanya ialah murid lelaki.`, pk: 'Seorang murid dipilih secara rawak untuk menjadi ketua kelas.', ev: 'murid perempuan dipilih', nA: t - b, t, w0: `Murid perempuan = ${t} − ${b} = ${t - b}` }; },
-  r => { const E = r.p([['mendapat bulan yang mempunyai 31 hari', ['Januari', 'Mac', 'Mei', 'Julai', 'Ogos', 'Oktober', 'Disember']], ['mendapat bulan yang bermula dengan huruf J', ['Januari', 'Jun', 'Julai']], ['mendapat bulan yang bermula dengan huruf M', ['Mac', 'Mei']], ['mendapat bulan yang namanya berakhir dengan huruf "i"', ['Januari', 'Februari', 'Mei', 'Julai']], ['mendapat bulan yang bermula dengan huruf O', ['Ogos', 'Oktober']]]); return { x: 'Satu bulan dipilih secara rawak daripada 12 bulan dalam setahun.', pk: '', ev: E[0], nA: E[1].length, t: 12, w0: `A = ${pbSet(E[1])}` }; },
-  r => { const E = r.p([['mendapat hari yang bermula dengan huruf S', ['Selasa', 'Sabtu']], ['mendapat hari yang namanya mempunyai empat huruf', ['Rabu', 'Ahad']], ['mendapat hari yang namanya mempunyai enam huruf', ['Selasa', 'Khamis', 'Jumaat']], ['mendapat hari yang bermula dengan huruf J', ['Jumaat']]]); return { x: 'Satu hari dalam seminggu dipilih secara rawak.', pk: '', ev: E[0], nA: E[1].length, t: 7, w0: `A = ${pbSet(E[1])}` }; },
-  r => { const a = r.i(2, 9), b = r.i(2, 9), c = r.i(2, 9), big = r.f() < .4; return { x: `Sebuah dompet mengandungi ${a} keping syiling 10 sen, ${b} keping syiling 20 sen dan ${c} keping syiling 50 sen.`, pk: 'Sekeping syiling dikeluarkan secara rawak.', ev: big ? 'mendapat syiling yang bernilai lebih daripada 10 sen' : 'mendapat syiling 20 sen', nA: big ? b + c : b, t: a + b + c, w0: big ? `Syiling 20 sen dan 50 sen = ${b} + ${c} = ${b + c}` : `Syiling 20 sen = ${b}` }; },
-  r => { const a = r.i(3, 12), b = r.i(3, 12), c = r.i(3, 12); return { x: `Dalam sebuah peti sejuk terdapat ${a} tin minuman oren, ${b} tin minuman soda dan ${c} kotak susu.`, pk: 'Satu bekas minuman diambil secara rawak.', ev: 'mendapat minuman dalam tin', nA: a + b, t: a + b + c, w0: `Minuman dalam tin = ${a} + ${b} = ${a + b}` }; },
-  r => { const t = r.p([30, 32, 35, 36, 40]), k = r.i(8, 20); return { x: `Dalam sebuah bas sekolah terdapat ${t} orang murid. ${k} orang daripadanya ialah murid Tingkatan 2.`, pk: 'Seorang murid dipilih secara rawak.', ev: 'murid yang dipilih bukan murid Tingkatan 2', nA: t - k, t, w0: `Bukan murid Tingkatan 2 = ${t} − ${k} = ${t - k}` }; }
+/* =================== 13.4 KEBARANGKALIAN MUDAH (PENYELESAIAN MASALAH) =================== */
+function pbBeg(r) { const cs = pbShuf(r, PBCN).slice(0, 3), d = r.p([[4, 6, 2], [5, 3, 7], [8, 6, 4], [3, 9, 6], [2, 5, 3], [7, 8, 5], [6, 4, 10]]); return cs.map((c, i) => [c, d[i]]); }
+PB.guli = r => { const B = pbBeg(r), n = pbSum(B.map(x => x[1])), k = r.i(0, 2), j = (k + 1) % 3, dua = r.i(0, 2) === 0, m = dua ? B[k][1] + B[j][1] : B[k][1], nm = dua ? `${B[k][0]} atau guli ${B[j][0]}` : B[k][0]; return pbQ(`Gambar rajah menunjukkan sebuah balang yang berisi guli. Sebiji guli diambil secara rawak.<br>Hitung kebarangkalian mendapat guli ${nm}.`, pbFr(m, n), [`Jumlah guli = ${B.map(x => x[1]).join(' + ')} = ${n}`, ...(dua ? [`Bilangan guli ${nm} = ${B[k][1]} + ${B[j][1]} = ${m}`] : []), `Kebarangkalian = ${pbEq(m, n)}`], pbBagFig(B)); };
+const PBMDH = [
+  ['Sebanyak {n} keping tiket cabutan bertuah dijual semasa Hari Sukan. {N} membeli {k} keping tiket. Satu tiket dicabut secara rawak untuk hadiah utama.', 'Hitung kebarangkalian {N} memenangi hadiah utama.', [[200, 4], [250, 5], [300, 12], [400, 6]]],
+  ['Sebuah tempat letak kereta mempunyai {n} buah kereta. {k} buah daripadanya ialah kereta elektrik. Sebuah kereta keluar secara rawak.', 'Hitung kebarangkalian kereta itu ialah kereta elektrik.', [[80, 6], [120, 15], [90, 12], [150, 9]]],
+  ['Seramai {n} orang murid Tingkatan 2 mengambil ujian Matematik. {k} orang murid mendapat gred A. Seorang murid dipilih secara rawak.', 'Hitung kebarangkalian murid itu mendapat gred A.', [[160, 36], [180, 45], [150, 40], [140, 35]]],
+  ['Senarai main {N} mengandungi {n} buah lagu. {k} buah daripadanya ialah lagu Melayu. Aplikasi memainkan sebuah lagu secara rawak.', 'Hitung kebarangkalian lagu Melayu dimainkan.', [[50, 18], [60, 25], [48, 20], [75, 45]]]
 ];
-PB.harian = (r, k) => {
-  const c = (k == null ? r.p(PBHAR) : PBHAR[k % PBHAR.length])(r), ans = pbFr(c.nA, c.t);
-  return GEN_LQ('harian', { x: c.x, pk: c.pk, ev: c.ev, ans, work: [`n(S) = ${c.t}`, c.w0, `P(A) = ${pbEq(c.nA, c.t)}`] });
-};
-PB.cariBil = r => {
-  let p, q, m; do { q = r.i(3, 10); p = r.i(1, q - 1); m = r.i(2, 6); } while (pbGcd(p, q) !== 1);
-  const rr = p * m, t = q * m, b = t - rr, pf = `${fr(p, q)}`;
-  return GEN_LQ('cariBil', { r: rr, p: pf, b, t });
-};
-PB.tambah = r => {
-  let rr, b, a, k, k2; do { rr = r.i(2, 9); b = r.i(3, 10); k = r.i(1, 6); k2 = r.i(1, b - 1); a = r.i(1, 12); } while (pbFr(rr, rr + b + a) === `${fr(rr, rr + b + a)}` && r.f() < .8);
-  return GEN_LQ('tambah', { r: rr, b, k, k2, a, pt: pbFr(rr, rr + b + a) });
-};
-PB.jadual2 = r => {
-  const [K1, K2] = r.p([['Kelab Sains', 'Kelab Matematik'], ['Kelab Catur', 'Kelab Robotik'], ['Kelab Seni', 'Kelab Muzik'], ['Kelab Bahasa', 'Kelab Komputer']]);
-  const v = [[r.i(5, 20), r.i(5, 20)], [r.i(5, 20), r.i(5, 20)]], gi = r.i(0, 1), g = ['lelaki', 'perempuan'][gi];
-  const row1 = v[0][0] + v[0][1], row2 = v[1][0] + v[1][1], tot = row1 + row2, col = v[0][gi] + v[1][gi];
-  const o = GEN_LQ('jadual2', { K1, K2, g, a1: v[0][gi], row1, row2, tot, col, colW: `${v[0][gi]} + ${v[1][gi]}` });
-  o.fig = pbTabFig([['', 'Lelaki', 'Perempuan'], [K1, v[0][0], v[0][1]], [K2, v[1][0], v[1][1]]], 'Jadual bilangan ahli kelab');
-  return o;
-};
-PB.k134 = r => {
-  let kk; do { const q = r.p([3, 4, 5, 6, 8]), p = r.i(1, q - 1), m = r.i(3, 8); kk = { t: q * m, p: `${fr(p, q)}`, m: p * m, y: (q - p) * m, x: r.i(1, p * m - 1), ok: pbGcd(p, q) === 1 && p * m >= 2 }; } while (!kk.ok);
-  let t3; do { const D = r.p([12, 20, 24, 30, 15]), dv = pbRange(2, D - 1).filter(d => D % d === 0), d1 = r.p(dv), d2 = r.p(dv); const gr = D - D / d1 - D / d2; t3 = { pr: `${fr(1, d1)}`, pb: `${fr(1, d2)}`, D, gr, ok: d1 !== d2 && gr > 0 }; if (t3.ok) { t3.pg = pbFr(gr, D); const g = pbGcd(gr, D), m = r.i(1, 4); t3.g = gr / g * m; t3.t = D / g * m; } } while (!t3.ok);
-  let tb; do { const rr = r.i(2, 8), b = r.i(4, 12), q = r.p([2, 3, 4, 5]), p = r.i(1, q - 1); const num = p * (rr + b) - q * rr, den = q - p; tb = { r: rr, b, p, q, pt: `${fr(p, q)}`, x: num / den, ok: pbGcd(p, q) === 1 && num > 0 && num % den === 0 && num / den <= 30 }; } while (!tb.ok);
-  const E = r.p([['nombor gandaan 3', [3, 6]], ['nombor perdana', [2, 3, 5]], ['nombor lebih besar daripada 4', [5, 6]], ['nombor 6', [6]], ['faktor bagi 6', [1, 2, 3, 6]]]), k = E[1].length, N = 6 / pbGcd(k, 6) * r.i(4, 20);
-  const dg = { A: vnama(), ev: E[0], As: pbSet(E[1]), k, p: pbFr(k, 6), pl: pbFr(6 - k, 6), N, lose: (6 - k) * N / 6 };
-  const v = vq('k134', { kk, t3, tb, dg });
-  return { q: v.q, ans: v.ans, work: v.work };
-};
+PB.mudah = (r, i) => { const [c, t, S] = i == null ? r.p(PBMDH) : PBMDH[i % PBMDH.length], [n, k] = r.p(S), N = r.p(PBNAMA), g = s => s.replace(/\{n\}/g, n).replace(/\{k\}/g, k).replace(/\{N\}/g, N); return pbQ(`${g(c)}<br>${g(t)}`, pbFr(k, n), [`${PBNS} = ${n}`, `${PBNA} = ${k}`, `${PBPA} = ${pbEq(k, n)}`]); };
+PB.set = (r, i) => { const w = r.p(['PERMAINAN', 'PERPUSTAKAAN', 'KEJOHANAN', 'KEMERDEKAAN', 'PENDIDIKAN', 'KEBUDAYAAN']), L = w.split(''), n = L.length, v = L.filter(c => PBVOK.includes(c)).length; return pbQ(pbJ(`Satu set kad huruf yang membentuk perkataan ${w} dimasukkan ke dalam sebuah kotak. Sekeping kad diambil secara rawak. Hitung kebarangkalian`, 'mendapat huruf vokal.', 'peristiwa pelengkap bagi (a).'), pbA(pbFr(v, n), pbFr(n - v, n)), [`Bilangan kad = ${n}, bilangan huruf vokal = ${v}`, `(a) ${pbEq(v, n)}`, `(b) 1 − ${pbFr(v, n)} = ${pbFr(n - v, n)}`]); };
+const PBJ2 = [
+  ['Jadual menunjukkan bilangan ahli dua buah kelab.', ['Lelaki', 'Perempuan'], ['Kelab Catur', 'Kelab Seni'], ['murid lelaki', 'murid perempuan'], ['ahli Kelab Catur', 'ahli Kelab Seni'], 'Seorang ahli dipilih secara rawak.', [[[14, 6], [8, 12]], [[18, 12], [9, 21]], [[10, 15], [16, 9]], [[13, 7], [11, 19]]]],
+  ['Jadual menunjukkan peranti yang digunakan oleh sekumpulan pelajar.', ['Komputer riba', 'Tablet'], ['Lelaki', 'Perempuan'], ['pengguna komputer riba', 'pengguna tablet'], ['pelajar lelaki', 'pelajar perempuan'], 'Seorang pelajar dipilih secara rawak.', [[[24, 16], [30, 10]], [[21, 9], [15, 15]], [[32, 18], [28, 22]], [[27, 13], [18, 32]]]],
+  ['Jadual menunjukkan minuman yang dijual di kantin sekolah pada suatu hari.', ['Panas', 'Sejuk'], ['Teh', 'Milo'], ['minuman panas', 'minuman sejuk'], ['teh', 'milo'], 'Satu minuman yang dijual dipilih secara rawak.', [[[12, 28], [18, 22]], [[9, 21], [15, 15]], [[16, 24], [14, 26]], [[20, 35], [10, 25]]]]
+];
+PB.jadual1 = (r, i) => { const [c, K, B, nK, nB, t, S] = i == null ? r.p(PBJ2) : PBJ2[i % 3], d = r.p(S), n = pbSum(d.flat()), kol = r.i(0, 1), j = r.i(0, 1), m = kol ? d[0][j] + d[1][j] : d[j][0] + d[j][1], x = kol ? [d[0][j], d[1][j]] : d[j]; return pbQ(`${c} ${t}<br>Hitung kebarangkalian ${kol ? nK[j] : nB[j]} dipilih.`, pbFr(m, n), [`Jumlah = ${d.flat().join(' + ')} = ${n}`, `Bilangan ${kol ? nK[j] : nB[j]} = ${x.join(' + ')} = ${m}`, `Kebarangkalian = ${pbEq(m, n)}`], pbTbl(['', ...K], B.map((b, k) => [b, ...d[k]]))); };
+const PBBLN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+const PBBLE = [['bulan yang bermula dengan huruf J', b => b[0] === 'J'], ['bulan yang mempunyai 31 hari', b => ['Januari', 'Mac', 'Mei', 'Julai', 'Ogos', 'Oktober', 'Disember'].includes(b)], ['bulan yang bermula dengan huruf M', b => b[0] === 'M'], ['bulan yang mempunyai 30 hari', b => ['April', 'Jun', 'September', 'November'].includes(b)], ['bulan yang berakhir dengan ‘ber’', b => b.endsWith('ber')], ['bulan yang namanya terdiri daripada tiga huruf', b => b.length === 3]];
+PB.bulan = (r, i) => { const [e, f] = i == null ? r.p(PBBLE) : PBBLE[i % 6], A = PBBLN.filter(f); return pbQ(`Satu bulan dipilih secara rawak daripada semua bulan dalam setahun.<br>Hitung kebarangkalian memilih ${e}.`, pbFr(A.length, 12), [`${PBNS} = 12`, `${PBA} = ${pbSet(A)}, ${PBNA} = ${A.length}`, `${PBPA} = ${pbEq(A.length, 12)}`]); };
+// sederhana
+PB.jumlah = (r, i) => { const L = [['Syarikat Maju membeli {k} keping tiket dalam satu cabutan amal. Kebarangkalian syarikat itu memenangi hadiah utama ialah {p}.', 'Berapakah jumlah tiket yang dijual dalam cabutan itu?', 'keping tiket'], ['Sebuah akuarium mempunyai {k} ekor ikan guppy dan beberapa ekor ikan emas. Kebarangkalian menangkap seekor ikan guppy secara rawak ialah {p}.', 'Berapakah jumlah ikan di dalam akuarium itu?', 'ekor ikan'], ['Terdapat {k} buah kerusi merah di dalam sebuah dewan. Kebarangkalian memilih sebuah kerusi merah secara rawak ialah {p}.', 'Berapakah jumlah kerusi di dalam dewan itu?', 'buah kerusi']], [c, t, u] = i == null ? r.p(L) : L[i % 3], PJ = [[12, 3, 20], [18, 2, 15], [24, 4, 15], [10, 2, 25], [16, 4, 9], [21, 3, 11]], [k, p, q] = i == null ? r.p(PJ) : PJ[(2 * i + 1) % 6], n = k * q / p; return pbQ(`${c.replace('{k}', k).replace('{p}', fr(p, q))}<br>${t}`, `${n} ${u}`, [`Katakan jumlahnya ialah ${pbI('x')}.`, `${fr(k, '<i>x</i>')} = ${fr(p, q)}`, `${pbI('x')} = ${k} × ${q} ÷ ${p} = ${n}`]); };
+PB.ubah = (r, i) => { const L = [
+  () => { const [a, b, k] = r.p([[6, 9, 5], [8, 10, 6], [5, 12, 3], [7, 8, 9]]); return [`Sebuah beg mengandungi ${a} biji guli merah dan ${b} biji guli biru. ${k} biji guli merah lagi dimasukkan ke dalam beg itu. Kemudian, sebiji guli diambil secara rawak.`, 'mendapat guli merah', a + k, a + b + k, [`Guli merah = ${a} + ${k} = ${a + k}`, `Jumlah guli = ${a} + ${b} + ${k} = ${a + b + k}`]]; },
+  () => { const [a, b, k] = r.p([[12, 8, 4], [15, 10, 5], [14, 9, 3], [16, 12, 6]]); return [`Sebuah pinggan mengandungi ${a} biji karipap daging dan ${b} biji karipap sardin. ${k} biji karipap daging telah dimakan. Kemudian, sebiji karipap diambil secara rawak.`, 'mendapat karipap sardin', b, a + b - k, [`Karipap yang tinggal = ${a} + ${b} − ${k} = ${a + b - k}`, `Karipap sardin = ${b}`]]; },
+  () => { const n = r.p([20, 25, 30]), S = pbRange(1, n).filter(x => x % 5), A = S.filter(x => x % 2 === 0); return [`Kad bernombor 1 hingga ${n} dimasukkan ke dalam sebuah kotak. Semua kad yang bernombor gandaan 5 dikeluarkan. Kemudian, sekeping kad diambil secara rawak.`, 'mendapat nombor genap', A.length, S.length, [`Kad yang tinggal = ${n} − ${n / 5} = ${S.length}`, `Nombor genap yang tinggal: ${pbDan(A)}, iaitu ${A.length} keping kad`]]; }], [c, e, k, n, w] = L[i == null ? r.i(0, 2) : i % 3](); return pbQ(`${c}<br>Hitung kebarangkalian ${e}.`, pbFr(k, n), [...w, `Kebarangkalian = ${pbEq(k, n)}`]); };
+PB.jadual2 = (r, i) => { const [c, K, B, nK, nB, , S] = i == null ? r.p(PBJ2) : PBJ2[(i + 1) % 3], d = r.p(S), a = r.i(0, 1), b = r.i(0, 1), t = d[b][0] + d[b][1], n = pbSum(d.flat()), p = r.i(0, 1); return pbQ(pbJ(`${c} Hitung kebarangkalian`, `${nK[a]} dipilih jika pilihan dibuat daripada ${nB[b]} sahaja.`, `${nB[p]} dipilih jika pilihan dibuat daripada semua yang disenaraikan.`), pbA(pbFr(d[b][a], t), pbFr(d[p][0] + d[p][1], n)), [`(a) Bilangan ${nB[b]} = ${d[b][0]} + ${d[b][1]} = ${t}`, `Kebarangkalian = ${pbEq(d[b][a], t)}`, `(b) Jumlah = ${n}, bilangan ${nB[p]} = ${d[p][0] + d[p][1]}`, `Kebarangkalian = ${pbEq(d[p][0] + d[p][1], n)}`], pbTbl(['', ...K], B.map((x, k) => [x, ...d[k]]))); };
+PB.rodaW = r => { const [n, a, b] = r.p([[8, 3, 2], [10, 4, 3], [12, 5, 3], [6, 1, 2]]), c = pbShuf(r, ['merah', 'biru', 'hijau', 'kuning']).slice(0, 3), m = [a, b, n - a - b], s = []; m.forEach((k, i) => { for (let t = 0; t < k; t++) s.push({ t: c[i][0].toUpperCase(), c: PBCOL[c[i]] }); }); const N = n * r.p([5, 10, 15, 20]); return pbQ(pbJ(`Gambar rajah menunjukkan sebuah roda dengan ${n} sektor yang sama besar. Jarum roda itu diputarkan dan berhenti secara rawak.`, `Hitung kebarangkalian jarum tidak berhenti pada warna ${c[0]}.`, `Jika jarum itu diputarkan sebanyak ${N} kali, berapa kalikah jarum dijangka berhenti pada warna ${c[1]}?`), pbA(pbFr(n - a, n), `${b * N / n} kali`), [`(a) Kebarangkalian berhenti pada warna ${c[0]} = ${pbEq(a, n)}`, `1 − ${pbFr(a, n)} = ${pbFr(n - a, n)}`, `(b) ${pbEq(b, n)}`, `${pbFr(b, n)} × ${N} = ${b * N / n}`], pbSpinFig(pbShuf(r, s), `Roda ${n} sektor`, c.map(x => `${x[0].toUpperCase()} = ${x}`).join(', '))); };
+PB.gred = r => { const f = r.p([[6, 14, 11, 9], [8, 12, 15, 5], [10, 9, 18, 13], [5, 17, 16, 12]]), n = pbSum(f); return pbQ(pbJ('Carta palang menunjukkan bilangan buku yang dibaca oleh sekumpulan murid dalam sebulan. Seorang murid dipilih secara rawak. Hitung kebarangkalian murid itu', 'membaca tepat 2 buah buku.', 'membaca sekurang-kurangnya 3 buah buku.'), pbA(pbFr(f[1], n), pbFr(f[2] + f[3], n)), [`Jumlah murid = ${f.join(' + ')} = ${n}`, `(a) ${pbEq(f[1], n)}`, `(b) ${f[2]} + ${f[3]} = ${f[2] + f[3]}`, `Kebarangkalian = ${pbEq(f[2] + f[3], n)}`], pbPalang(['1', '2', '3', '4'], f, 'Bilangan buku', 'Bilangan murid')); };
+function pbPalang(L, f, tx, ty) { const x0 = 58, y0 = 250, h = 11, mx = 20; let s = ''; for (let v = 0; v <= mx; v += 5) s += `<line x1="${x0}" y1="${y0 - v * h}" x2="350" y2="${y0 - v * h}" style="stroke:var(--grid)" stroke-width="1.5"/>` + pbT(x0 - 10, y0 - v * h, v, 'mu', 14, 'end', 600); L.forEach((l, i) => { const x = x0 + 22 + i * 70; s += `<rect x="${x}" y="${y0 - f[i] * h}" width="44" height="${f[i] * h}" style="fill:var(--tr);fill-opacity:.45;stroke:var(--tr)" stroke-width="2.5"/>` + pbT(x + 22, y0 - f[i] * h - 13, f[i], 'tx', 15) + pbT(x + 22, y0 + 17, l, 'tx', 15); }); s += `<path d="M${x0} 18V${y0}H352" fill="none" style="stroke:var(--mu)" stroke-width="2.5"/>` + pbT(205, y0 + 40, tx, 'mu', 14) + `<g transform="translate(18 140) rotate(-90)">${pbT(0, 0, ty, 'mu', 14)}</g>`; return pbSvg(366, 304, s, 'Carta palang'); }
+// sukar
+const PBK4 = [
+  r => { const [m, w, u] = r.p([[120, 25, 175], [90, 18, 126], [150, 30, 240], [80, 15, 90]]), j = 4 * w; return { q: pbJ(`Puan Hasnah menghasilkan ${m} helai tudung sulam dalam masa sebulan. Dia menjual ${w} helai tudung dalam masa seminggu dan memperoleh keuntungan sebanyak RM${u}. Anggap sebulan mempunyai 4 minggu. Hitung`, 'kebarangkalian sehelai tudung terjual dalam masa sebulan.', 'kebarangkalian sehelai tudung tidak terjual dalam masa sebulan.', 'keuntungan yang diperoleh dalam masa dua bulan.'), ans: pbA(pbFr(j, m), pbFr(m - j, m), PBRM(8 * u)), work: [`Tudung terjual dalam sebulan = 4 × ${w} = ${j}`, `(a) ${pbEq(j, m)}`, `(b) 1 − ${pbFr(j, m)} = ${pbFr(m - j, m)}`, `(c) Dua bulan = 8 minggu. 8 × RM${u} = ${PBRM(8 * u)}`] }; },
+  r => { const [n, p, q] = r.p([[80, 3, 5], [90, 2, 3], [60, 1, 2], [100, 7, 10]]), a = n * p / q, b = (n - a) / 2; return { q: pbJ(`${r.p(['Hazrin', 'Xin Yi', 'Devi'])} mempunyai ${n} buah buku yang terdiri daripada novel, komik, kamus, buku sains dan buku sejarah. Kebarangkalian memilih novel atau komik secara rawak ialah ${fr(p, q)}. Jumlah kamus dan buku sains sama dengan bilangan buku sejarah.<br>Hitung kebarangkalian memilih buku sejarah.`), ans: pbFr(b, n), work: [`Novel dan komik = ${fr(p, q)} × ${n} = ${a}`, `Buku yang lain = ${n} − ${a} = ${n - a}`, `Buku sejarah = ${n - a} ÷ 2 = ${b}`, `Kebarangkalian = ${pbEq(b, n)}`] }; },
+  r => { const [m, p, q, k] = r.p([[21, 7, 12, 4], [24, 3, 5, 10], [18, 3, 8, 6], [30, 5, 9, 6]]), t = m * q / p, b = t - m; return { q: pbJ(`Sebuah bekas mengandungi ${m} biji manik merah dan beberapa biji manik biru. Kebarangkalian mengambil sebiji manik merah secara rawak ialah ${fr(p, q)}. Hitung`, 'kebarangkalian mengambil sebiji manik biru.', 'bilangan manik biru.', `kebarangkalian mengambil sebiji manik biru jika ${k} biji manik merah ditambah ke dalam bekas itu.`), ans: pbA(pbFr(q - p, q), `${b} biji`, pbFr(b, t + k)), work: [`(a) 1 − ${fr(p, q)} = ${fr(q - p, q)}`, `(b) Jumlah manik = ${m} × ${q} ÷ ${p} = ${t}`, `Manik biru = ${t} − ${m} = ${b}`, `(c) Jumlah baharu = ${t} + ${k} = ${t + k}`, `Kebarangkalian = ${pbEq(b, t + k)}`] }; },
+  r => { const [a, b, p, q] = r.p([[8, 12, 1, 5], [9, 6, 3, 8], [5, 14, 1, 6], [12, 10, 2, 5]]), t = a * q / p; return { q: pbJ(`Sebuah bekas mengandungi ${a} biji pin peta biru, ${b} biji pin peta kuning dan beberapa biji pin peta hijau. Kebarangkalian mengambil sebiji pin peta biru secara rawak ialah ${fr(p, q)}. Hitung`, 'jumlah pin peta di dalam bekas itu.', 'kebarangkalian mengambil pin peta yang bukan berwarna kuning.', 'kebarangkalian mengambil sebiji pin peta hijau.'), ans: pbA(`${t} biji pin peta`, pbFr(t - b, t), pbFr(t - a - b, t)), work: [`(a) ${a} × ${q}${p > 1 ? ` ÷ ${p}` : ''} = ${t}`, `(b) 1 − ${fr(b, t)} = ${pbEq(t - b, t)}`, `(c) Pin peta hijau = ${t} − ${a} − ${b} = ${t - a - b}`, `Kebarangkalian = ${pbEq(t - a - b, t)}`] }; },
+  r => { const [m, b, p, q, x] = r.p([[4, 8, 1, 2, 4], [5, 7, 1, 2, 2], [6, 6, 2, 3, 6], [3, 5, 1, 2, 2]]); return { q: pbJ(`Sebuah kotak mengandungi ${m} batang pen merah dan ${b} batang pen biru. Beberapa batang pen merah ditambah ke dalam kotak itu supaya kebarangkalian mengambil sebatang pen merah menjadi ${fr(p, q)}.<br>Berapakah bilangan pen merah yang ditambah?`), ans: `${x} batang pen merah`, work: [`Katakan ${pbI('x')} batang pen merah ditambah.`, `${fr(`${m} + <i>x</i>`, `${m + b} + <i>x</i>`)} = ${fr(p, q)}`, `${q}(${m} + ${pbI('x')}) = ${p === 1 ? '' : p}(${m + b} + ${pbI('x')})`, `${pbI('x')} = ${p * (m + b)} − ${q * m} = ${x}`, `Semak: ${fr(m + x, m + b + x)} = ${fr(p, q)}`] }; },
+  r => { const [L, P, K, t] = r.p([[18, 24, 12, 60], [20, 25, 15, 75], [16, 28, 14, 70], [22, 18, 10, 60]]), z = t - L - P - K; return { q: pbJ(`Dalam satu tinjauan, ${t} orang murid memilih sukan yang paling diminati. ${L} orang memilih bola sepak, ${P} orang memilih badminton, ${K} orang memilih bola jaring dan yang lain memilih olahraga.`, 'Seorang murid dipilih secara rawak. Hitung kebarangkalian murid itu meminati olahraga.', 'Sekolah itu mempunyai 900 orang murid. Anggarkan bilangan murid yang meminati badminton.'), ans: pbA(pbFr(z, t), `${900 * P / t} orang murid`), work: [`Murid yang memilih olahraga = ${t} − ${L} − ${P} − ${K} = ${z}`, `(a) ${pbEq(z, t)}`, `(b) ${pbEq(P, t)}`, `${pbFr(P, t)} × 900 = ${900 * P / t}`] }; },
+  r => { const [a, b, c, h] = r.p([[2, 3, 5, 120], [1, 4, 7, 180], [2, 5, 8, 150], [3, 4, 5, 240]]), t = a + b + c; return { q: pbJ(`Sebuah gerai permainan menyediakan kotak yang mengandungi ${a} biji bola emas, ${b} biji bola perak dan ${c} biji bola putih. Pemain mengambil sebiji bola secara rawak, kemudian memasukkannya semula. Pemain yang mendapat bola emas menerima hadiah RM10, bola perak RM2 dan bola putih tiada hadiah. Seramai ${h} orang bermain pada hari itu.`, 'Hitung kebarangkalian seorang pemain tidak menerima hadiah.', 'Anggarkan jumlah wang hadiah yang perlu disediakan.'), ans: pbA(pbFr(c, t), PBRM(h * a / t * 10 + h * b / t * 2)), work: [`Jumlah bola = ${a} + ${b} + ${c} = ${t}`, `(a) ${pbEq(c, t)}`, `(b) Bola emas: ${pbFr(a, t)} × ${h} = ${h * a / t} orang, ${h * a / t} × RM10 = ${PBRM(h * a / t * 10)}`, `Bola perak: ${pbFr(b, t)} × ${h} = ${h * b / t} orang, ${h * b / t} × RM2 = ${PBRM(h * b / t * 2)}`, `Jumlah = ${PBRM(h * a / t * 10 + h * b / t * 2)}`] }; }
+];
+PB.k134 = (r, i) => pbCer(PBK4, r, i);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== GEN / WG / WSPLAN =================== */
+const pbGen = (...k) => k.map(n => () => PB[n](pbRG));
 const GEN = {
-  '13.1': {
-    m: [() => PB.ruangSampel(pbRG), () => PB.kebExp(pbRG), () => PB.kebExp(pbRG), () => PB.bs(pbRG, PBBS1)],
-    s: [() => PB.jadual(pbRG), () => PB.jangka(pbRG), () => PB.cubaan(pbRG)],
-    k: [() => PB.k131(pbRG)]
-  },
-  '13.2': {
-    m: [() => PB.setA(pbRG), () => PB.pDadu(pbRG), () => PB.pHuruf(pbRG), () => PB.julat(pbRG), () => PB.bs(pbRG, PBBS2)],
-    s: [() => PB.pKad(pbRG), () => PB.pPutar(pbRG), () => PB.ramal(pbRG)],
-    k: [() => PB.k132(pbRG)]
-  },
-  '13.3': {
-    m: [() => PB.comp(pbRG), () => PB.comp(pbRG), () => PB.vennA(pbRG), () => PB.descComp(pbRG), () => PB.bs(pbRG, PBBS3)],
-    s: [() => PB.compCount(pbRG), () => PB.vennP(pbRG), () => PB.cariComp(pbRG)],
-    k: [() => PB.k133(pbRG)]
-  },
-  '13.4': {
-    m: [() => PB.guli(pbRG), () => PB.cabutan(pbRG), () => PB.harian(pbRG)],
-    s: [() => PB.cariBil(pbRG), () => PB.tambah(pbRG), () => PB.jadual2(pbRG)],
-    k: [() => PB.k134(pbRG)]
-  }
+  '13.1': { m: pbGen('kebExp', 'senarai', 'bentuk', 'jadual', 'jadualN'), s: pbGen('anggar', 'hilang', 'banding', 'hampir', 'bs1'), k: pbGen('k131') },
+  '13.2': { m: pbGen('ruangS', 'mungkin', 'peristiwa', 'kebDadu', 'kebKad', 'kebHuruf', 'kebBarang'), s: pbGen('pokok', 'duaDadu', 'roda', 'ramal', 'hari', 'teoriEks', 'bs2'), k: pbGen('k132') },
+  '13.3': { m: pbGen('nyataC', 'perihalC', 'vennA', 'nilaiC', 'kadC'), s: pbGen('vennP', 'selain', 'duaWarna', 'silapC', 'bilC'), k: pbGen('k133') },
+  '13.4': { m: pbGen('guli', 'mudah', 'set', 'jadual1', 'bulan'), s: pbGen('jumlah', 'ubah', 'jadual2', 'rodaW', 'gred'), k: pbGen('k134') }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 13.1
-WG.ruangSampel = i => PB.ruangSampel(pbRW, i * 5 + 3);
-WG.kebExp = i => PB.kebExp(pbRW, i);
-WG.bs1 = i => PB.bs(pbRW, PBBS1, [0, 2, 3, 5][i % 4] + wri(0, 1) * [6, 2, 4, 2][i % 4]);
-WG.jadual = i => PB.jadual(pbRW, i);
-WG.jangka = i => PB.jangka(pbRW, i * 3 + 1);
-WG.cubaan = () => PB.cubaan(pbRW);
-WG.k131 = () => PB.k131(pbRW);
-// 13.2
-WG.setA = () => PB.setA(pbRW);
-WG.pDadu = i => PB.pDadu(pbRW, i);
-WG.pHuruf = i => PB.pHuruf(pbRW, i);
-WG.julat = i => PB.julat(pbRW, i * 5 + wri(0, 4));
-WG.bs2 = i => PB.bs(pbRW, PBBS2, [1, 4][i % 2] + wri(0, 1) * 2);
-WG.pKad = () => PB.pKad(pbRW);
-WG.pPutar = i => PB.pPutar(pbRW, i);
-WG.ramal = i => PB.ramal(pbRW, i);
-WG.k132 = () => PB.k132(pbRW);
-// 13.3
-WG.compFr = () => PB.comp(pbRW, 'fr');
-WG.compDec = () => PB.comp(pbRW, 'dec');
-WG.compPct = () => PB.comp(pbRW, 'pct');
-WG.vennA = () => PB.vennA(pbRW);
-WG.descComp = i => PB.descComp(pbRW, i);
-WG.bs3 = i => PB.bs(pbRW, PBBS3, [1, 6][i % 2] + wri(0, 1) * [4, 1][i % 2]);
-WG.compCount = i => PB.compCount(pbRW, i * 2);
-WG.vennP = () => PB.vennP(pbRW);
-WG.cariComp = i => PB.cariComp(pbRW, i);
-WG.k133 = () => PB.k133(pbRW);
-// 13.4
-WG.guli = () => PB.guli(pbRW);
-WG.cabutan = () => PB.cabutan(pbRW);
-WG.harian = i => PB.harian(pbRW, i);
-WG.cariBil = () => PB.cariBil(pbRW);
-WG.tambah = () => PB.tambah(pbRW);
-WG.jadual2 = () => PB.jadual2(pbRW);
-WG.k134 = () => PB.k134(pbRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(PB).forEach(n => { WG[n] = i => PB[n](pbRW, i); });
 const WSPLAN = {
-  '13.1': [['m', 'ruangSampel', 7], ['m', 'kebExp', 7], ['m', 'bs1', 4], ['s', 'jadual', 4], ['s', 'jangka', 3], ['s', 'cubaan', 2], ['k', 'k131', 3]],
-  '13.2': [['m', 'setA', 5], ['m', 'pDadu', 4], ['m', 'pHuruf', 4], ['m', 'julat', 3], ['m', 'bs2', 2], ['s', 'pKad', 3], ['s', 'pPutar', 3], ['s', 'ramal', 3], ['k', 'k132', 3]],
-  '13.3': [['m', 'compFr', 4], ['m', 'compDec', 2], ['m', 'compPct', 2], ['m', 'vennA', 4], ['m', 'descComp', 4], ['m', 'bs3', 2], ['s', 'compCount', 3], ['s', 'vennP', 3], ['s', 'cariComp', 3], ['k', 'k133', 3]],
-  '13.4': [['m', 'guli', 7], ['m', 'cabutan', 5], ['m', 'harian', 6], ['s', 'cariBil', 4], ['s', 'tambah', 3], ['s', 'jadual2', 2], ['k', 'k134', 3]]
+  '13.1': [['m', 'kebExp', 7], ['m', 'senarai', 3], ['m', 'bentuk', 3], ['m', 'jadual', 4], ['m', 'jadualN', 2], ['s', 'anggar', 4], ['s', 'hilang', 2], ['s', 'banding', 3], ['s', 'hampir', 2], ['s', 'bs1', 3], ['k', 'k131', 6]],
+  '13.2': [['m', 'ruangS', 5], ['m', 'mungkin', 2], ['m', 'peristiwa', 3], ['m', 'kebDadu', 3], ['m', 'kebKad', 3], ['m', 'kebHuruf', 3], ['m', 'kebBarang', 4], ['s', 'pokok', 3], ['s', 'duaDadu', 2], ['s', 'roda', 2], ['s', 'ramal', 3], ['s', 'hari', 2], ['s', 'teoriEks', 1], ['s', 'bs2', 4], ['k', 'k132', 7]],
+  '13.3': [['m', 'nyataC', 4], ['m', 'perihalC', 4], ['m', 'vennA', 3], ['m', 'nilaiC', 6], ['m', 'kadC', 3], ['s', 'vennP', 3], ['s', 'selain', 3], ['s', 'duaWarna', 2], ['s', 'silapC', 3], ['s', 'bilC', 3], ['k', 'k133', 6]],
+  '13.4': [['m', 'guli', 5], ['m', 'mudah', 4], ['m', 'set', 4], ['m', 'jadual1', 4], ['m', 'bulan', 3], ['s', 'jumlah', 3], ['s', 'ubah', 3], ['s', 'jadual2', 3], ['s', 'rodaW', 2], ['s', 'gred', 2], ['k', 'k134', 7]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-function pbOptsFr(n, d, cands) {
-  const A = pbFr(n, d), seen = new Set([A]), w = [];
-  for (const [cn, cd] of shuffle(cands)) { if (!cd || cn < 0) continue; const s = pbFr(cn, cd); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  const g = pbGcd(n, d) || 1, nn = n / g, dd = d / g;
-  for (let k = 1; w.length < 3 && k < 60; k++) { const v = nn + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (v < 1) continue; const s = pbFr(v, dd); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
+/* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim murid: penyebut salah, pelengkap, terbalik; tambahan dijana hanya jika kurang daripada tiga
+function pbMcq(q, ans, sl, fig, lebih) {
+  const A = String(ans), seen = new Set([A]), w = [];
+  for (const c of sl.map(String)) { if (c !== '0' && !seen.has(c)) { seen.add(c); w.push(c); } if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const c = String(lebih(k)); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(A) };
 }
-function pbOptsN(ans, cands, f) {
-  const A = f(ans), seen = new Set([A]), w = [];
-  for (const c of shuffle(cands)) { if (!Number.isInteger(c) || c < 0) continue; const s = f(c); if (!seen.has(s)) { seen.add(s); w.push(s); } if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 60; k++) { const v = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.max(1, Math.round(ans / 10)); if (v < 0) continue; const s = f(v); if (!seen.has(s)) { seen.add(s); w.push(s); } }
-  const opts = shuffle([A, ...w]);
-  return { opts, c: opts.indexOf(A) };
-}
-function pbOptsT(ans, cands) {
-  const w = shuffle(cands.filter(c => c !== ans)).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3), opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
-}
-const pbMcq = (q, fig, o) => ({ type: 'mcq', q, fig: fig || '', opts: o.opts, c: o.c });
-const pbKali = v => `${v} kali`;
+const pbMf = (q, k, n, tambah, fig) => pbMcq(q, pbFr(k, n), [...(k < n - k ? [pbFr(k, n - k)] : []), pbFr(n - k, n), ...(tambah || []), pbFr(1, n), pbFr(1, k)], fig, j => pbFr(j, n + j));
 const CQGEN = {
-  eksperimen: [
-    () => { const d = pbKxData(pbRG); return pbMcq(`${d.c} dan ${d.e}. Berapakah kebarangkalian eksperimen ${d.en}?`, '', pbOptsFr(d.f, d.n, [[d.f, d.n - d.f], [d.n - d.f, d.n], [1, d.f], [d.f, 2 * d.n]])); },
-    () => {
-      const e = pick([1, 2, 3, 4, 5, 6].map(i => PBEXP[i]))(pbRG), S = e.S, n = S.length, i1 = ri(0, n - 1); let i2; do i2 = ri(0, n - 1); while (i2 === i1);
-      const ans = pbSet(S), c = [pbSet(S.filter((_, i) => i !== i1)), pbSet(S.filter((_, i) => i !== i2)), pbSet(S.concat([e.ex]))];
-      return pbMcq(`${e.desc} Apakah ruang sampel, S?`, e.fig, pbOptsT(ans, c));
-    },
-    () => { const d = pbKxData(pbRG), g = pbGcd(d.f, d.n), pd = d.n / g, pn = d.f / g; let m; do m = ri(2, 10); while (pd * m > 2000); const N = pd * m, ans = pn * m; return pbMcq(`Kebarangkalian eksperimen ${d.en} ialah ${pbFr(d.f, d.n)}. Jika ${d.X[3](N)}, ${d.X[4]}?`, '', pbOptsN(ans, [N - ans, d.f, Math.round(N / 2), ans + pn, ans * 2], pbKali)); }
-  ],
-  teori: [
-    () => { const e = pbDiceEvent(pbRG, Math.random() < .25), k = e.A.length; return pbMcq(`Sebiji dadu adil dilambung. Berapakah kebarangkalian mendapat ${e.nm}?`, pbDiceFig([1, 2, 3, 4, 5, 6]), pbOptsFr(k, 6, [[k, 6 - k], [6 - k, 6], [1, k], [k + 1, 6], [k, 12]])); },
-    () => { const n = pick([4, 5, 6, 8]), sp = pbColSpin(pbRG, n), i = ri(0, 2), k = sp.cnt[i]; return pbMcq(`Pemutar dengan ${n} sektor sama besar diputar sekali. Berapakah kebarangkalian jarum berhenti pada sektor ${sp.cs[i]}?`, sp.fig, pbOptsFr(k, n, [[k, n - k], [n - k, n], [1, 3], [1, n], [k + 1, n]])); },
-    () => {
-      if (Math.random() < .5) { const ok = shuffle(['0', '1', fr(1, 2), fr(3, 4), '0.6', fr(2, 5), '0.25', '45%']).slice(0, 3), bad = pick([fr(5, 4), '1.2', fr(3, 2), '120%', fr(7, 5), '1.05']), opts = shuffle([bad, ...ok]); return { type: 'mcq', q: 'Antara berikut, yang manakah <b>BUKAN</b> nilai kebarangkalian?', fig: '', opts, c: opts.indexOf(bad) }; }
-      const [x, ev, t, a, b] = pick(PBJUL), ans = t === 0 ? '0' : t === 1 ? '1' : pbFr(a, b), base = ['0', '1', fr(1, 2), t === 2 ? pbFr(a + 1, b + 1) : pbFr(1, b)];
-      return pbMcq(`${x} Berapakah kebarangkalian ${ev}?`, '', pbOptsT(ans, base));
-    }
-  ],
-  pelengkap: [
-    () => { let p, q; do { q = pick([4, 5, 6, 7, 8, 9, 10, 12]); p = ri(1, q - 1); } while (pbGcd(p, q) !== 1 || 2 * p === q); return pbMcq(`Diberi P(A) = ${fr(p, q)}. Berapakah P(A′)?`, '', pbOptsFr(q - p, q, [[p, q], [q, p], [q - p, p], [1, q], [q - 1, q]])); },
-    () => {
-      let h; do h = ri(5, 95); while (h === 50); const pct = Math.random() < .5, f = v => (pct ? `${v}%` : pbH(v)), ans = f(100 - h);
-      const c = [h, 110 - h, 90 - h, 105 - h, 95 - h, h + 10].filter(v => v >= 1 && v <= 99 && v !== 100 - h).map(f);
-      const [ev, evc] = pick(PBCTX);
-      return pbMcq(`Kebarangkalian ${ev} ialah ${f(h)}. Berapakah kebarangkalian ${evc}?`, '', pbOptsT(ans, c));
-    },
-    () => { const e = pbVData(pbRG, 7, 10), C = e.C; return pbMcq('Berdasarkan gambar rajah Venn, apakah A′?', pbVennFig(e.S, e.A), pbOptsT(e.Cs, [e.As, e.Ss, pbSet(C.slice(1)), pbSet(C.slice(0, -1))])); }
-  ],
-  masalah: [
-    () => { const B = pbBag(pbRG), i = ri(0, B.parts.length - 1), k = B.parts[i][1]; return pbMcq(`Sebiji guli diambil secara rawak dari balang ini. Berapakah kebarangkalian mendapat guli ${B.parts[i][0]}?`, pbBagFig(B.parts), pbOptsFr(k, B.t, [[k, B.t - k], [B.t - k, B.t], [1, B.parts.length], [1, k], [k, B.t + 1]])); },
-    () => { let T, k; do { T = pick([50, 80, 100, 120, 200, 250, 400, 500]); k = ri(2, 10); } while (k >= T / 4); const N = vnama(); return pbMcq(`${T} keping tiket cabutan bertuah dijual. ${N} membeli ${k} keping. Berapakah kebarangkalian ${N} memenangi hadiah utama?`, '', pbOptsFr(k, T, [[1, T], [k, T - k], [T - k, T], [1, k], [k, 100]])); },
-    () => { let p, q, m; do { q = ri(3, 8); p = ri(1, q - 1); m = ri(2, 6); } while (pbGcd(p, q) !== 1); const r0 = p * m, t = q * m, b = t - r0; return pbMcq(`Sebuah beg mengandungi ${r0} biji guli merah dan beberapa biji guli biru. P(merah) = ${fr(p, q)}. Berapakah bilangan guli biru?`, pbBagFig([['merah', r0], ['biru', '?']]), pbOptsN(b, [t, q - p, r0, b + p, q], v => `${v} biji`)); }
-  ]
+  eksperimen: L => {
+    if (L === 0) { const [c, e, S] = pick(PBEKS), [n, f] = pick(S); return pbMf(`${c(n, f)} Berapakah kebarangkalian eksperimen ${e}?`, f, n); }
+    if (L === 1) { const [c, e, R, f, I] = PBJAD[ri(0, 2)](pbRG), n = pbSum(f), k = pbSum(I.map(j => f[j])); return pbMf(`Berdasarkan jadual, berapakah kebarangkalian eksperimen ${e}?`, k, n, [pbFr(1, f.length)], pbTabFig(R, 'Jadual kekerapan')); }
+    const [c, t, u, S] = pick(PBANG), [a, b, N] = pick(S), E = a * N / b; return pbMcq(`${c(fr(a, b), N)} ${t}`, pbRibu(E), [N - E, N / b, 2 * E].map(pbRibu), '', k => pbRibu(E + 5 * k));
+  },
+  teori: L => {
+    if (L === 0) { const e = Math.random() < .25 ? (v => ({ nm: `nombor ${v}`, A: [v] }))(ri(1, 6)) : pbEvent(pbRG, pbRange(1, 6), 1); return pbMf(`Sebiji dadu adil dilambung. Berapakah kebarangkalian mendapat ${e.nm}?`, e.A.length, 6, [pbFr(e.A.length + 1, 6)]); }
+    if (L === 1) { const w = pick(PBWRD), l = w.split(''), n = l.length, v = Math.random() < .5, k = l.filter(c => PBVOK.includes(c) === v).length, u = new Set(l.filter(c => PBVOK.includes(c) === v)).size; return pbMf(`Satu huruf dipilih secara rawak daripada perkataan ${w}. Berapakah kebarangkalian mendapat huruf ${v ? 'vokal' : 'konsonan'}?`, k, n, [pbFr(u, new Set(l).size)]); }
+    const [e, f] = pick(PBSUM), k = pbPas(f).length; return pbMf(`Dua biji dadu adil dilambung. Berapakah kebarangkalian mendapat hasil tambah ${e}?`, k, 36, [pbFr(k, 12), pbFr(k + 1, 36), pbFr(k, 11)]);
+  },
+  pelengkap: L => {
+    if (L === 0) { const [p, q] = pick([[3, 5], [2, 7], [5, 8], [4, 9], [3, 10], [5, 12], [7, 15], [1, 6]]); return pbMcq(`Diberi ${PBPA} = ${fr(p, q)}. Berapakah ${PBPC}?`, fr(q - p, q), [fr(p, q), fr(q, p), fr(q - p, p), fr(1, q)], '', k => pbFr(k, q + k)); }
+    if (L === 1) { const h = pick([15, 24, 35, 42, 58, 65, 72, 85]), pc = Math.random() < .5, f = v => pc ? `${v}%` : pbPer(v / 100), [e, n] = pick(PBKTX); return pbMcq(`Kebarangkalian ${e} ialah ${f(h)}. Berapakah kebarangkalian ${n}?`, f(100 - h), [f(h), f(110 - h), f(90 - h)], '', k => f(k)); }
+    const n = pick([10, 12, 15, 16, 20]), e = pbEvent(pbRG, pbRange(1, n), 3), k = e.C.length; return pbMf(`Satu nombor dipilih secara rawak daripada 1 hingga ${n}. ${PBA} ialah peristiwa memilih ${e.nm}. Berapakah ${PBPC}?`, k, n, [pbFr(k - 1, n), pbFr(k + 1, n)]);
+  },
+  masalah: L => {
+    if (L === 0) { const B = pbBeg(pbRG), n = pbSum(B.map(x => x[1])), i = ri(0, 2); return pbMf(`Sebiji guli diambil secara rawak dari balang ini. Berapakah kebarangkalian mendapat guli ${B[i][0]}?`, B[i][1], n, [pbFr(1, 3)], pbBagFig(B)); }
+    if (L === 1) { const [k, p, q] = pick([[12, 3, 20], [18, 2, 15], [24, 4, 15], [10, 2, 25], [16, 4, 9], [21, 3, 11]]), n = k * q / p; return pbMcq(`Sebuah kotak mengandungi ${k} keping kad merah. Kebarangkalian mengambil sekeping kad merah secara rawak ialah ${fr(p, q)}. Berapakah jumlah kad di dalam kotak itu?`, n, [n - k, k * q, k + q, k * p], '', j => n + 5 * j); }
+    const [m, p, q] = pick([[21, 7, 12], [24, 3, 5], [18, 3, 8], [30, 5, 9], [16, 4, 7]]), t = m * q / p; return pbMcq(`Sebuah beg mengandungi ${m} biji guli merah dan beberapa biji guli biru. Kebarangkalian mengambil guli merah ialah ${fr(p, q)}. Berapakah bilangan guli biru di dalam beg itu?`, t - m, [t, m * (q - p), q - p, t + m], '', j => t - m + j);
+  }
 };
 const CQT = { eksperimen: 'Kebarangkalian eksperimen', teori: 'Kebarangkalian teori', pelengkap: 'Peristiwa pelengkap', masalah: 'Penyelesaian masalah' };
-function pbCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.teori;
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['eksperimen', 'teori', 'teori', 'pelengkap', 'masalah'] : Object.keys(CQT);
-  return pbCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return pbCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const pbLv = L => Math.max(0, Math.min(2, L | 0));
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](pbLv(level)); }
+function cq(level, types) { const p = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(p.length ? p : Object.keys(CQT))](pbLv(level)); }

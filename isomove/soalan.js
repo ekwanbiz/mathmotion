@@ -1,749 +1,555 @@
 'use strict';
-/* =================== ISOMOVE · SOALAN BAB =================== */
-// Semua soalan bab ini datang daripada BANK (50 soalan / subtopik, gaya buku teks T2 KSSM).
-// Satu bank dipakai oleh Latihan (GEN), Lembaran Kerja (WSPLAN/WG), Cabaran 60 Saat (gq),
-// Kuiz Online & game kelas (CQT/cq). Dimuat selepas teras/asas.js.
-/* =================== BANK SOALAN GAYA BUKU TEKS (50 soalan / subtopik) ===================
-   Setiap item: { l:'m'|'s'|'k', q, fig?, a (jawapan betul ringkas), x:[3 pengganggu], ans? (jawapan penuh), work[] }
-   Satu bank dipakai oleh Latihan (GEN), Lembaran Kerja (WSPLAN/WG), Kuiz Online & game kelas (cq), Cabaran 60 Saat (gq). */
-const BK = (() => {
-  const nrm = P => { const mx = Math.min(...P.map(p => p[0])), my = Math.min(...P.map(p => p[1])); return P.map(([x, y]) => [x - mx, y - my]); };
-  const at = (P, ox, oy) => nrm(P).map(([x, y]) => [x + ox, y + oy]);
-  const op = {
-    tr: P => P,
-    ref: P => P.map(([x, y]) => [-x, y]),
-    refx: P => P.map(([x, y]) => [x, -y]),
-    r90: P => P.map(([x, y]) => [-y, x]),
-    r180: P => P.map(([x, y]) => [-x, -y]),
-    r270: P => P.map(([x, y]) => [y, -x]),
-    sh: P => P.map(([x, y]) => [x + y, y]),            // ricih: rupa bentuk berubah
-    st: P => P.map(([x, y]) => [x * 2, y]),            // regang: rupa bentuk berubah
-    sc: P => P.map(([x, y]) => [x * 2, y * 2]),        // saiz berubah
-    sc15: P => P.map(([x, y]) => [x * 1.5, y * 1.5])
-  };
-  const SH = {
-    L: [[0, 0], [3, 0], [3, 1], [1, 1], [1, 4], [0, 4]],
-    trap: [[0, 0], [4, 0], [3, 2], [0, 2]],
-    seg3: [[0, 0], [4, 0], [1, 3]],
-    sisi4: [[0, 0], [3, 0], [4, 3], [1, 2]],
-    pent: [[0, 0], [3, 0], [3, 2], [1, 3], [0, 2]],
-    kecil: [[0, 0], [2, 0], [2, 1], [1, 2], [0, 1]]
-  };
-  const W = P => Math.max(...P.map(p => p[0])), H = P => Math.max(...P.map(p => p[1]));
-  // dua bentuk sebelah-menyebelah
-  function pair(sh, f, o) {
-    o = o || {};
-    const A = at(SH[sh], 0, 0), B0 = nrm(op[f](SH[sh])), gap = 2;
-    const hh = Math.max(H(A), H(B0));
-    const A2 = at(A, 0, Math.round((hh - H(A)) / 2)), B = at(B0, W(A) + gap, Math.round((hh - H(B0)) / 2));
-    return { A: A2, B, w: W(B), h: hh };
+/* =================== TRANSFORMASI ISOMETRI · SOALAN BAB 11 (Tingkatan 2 KSSM) =================== */
+// Semua nama global berawalan "im" / "IM". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Setiap rajah dikira daripada transformasi sebenar (imT / imInv), jadi objek dan imej sentiasa tepat pada grid.
+// Masalah harian ditulis penuh satu per satu dalam IMK11 … IMK16 bersama set nombor yang dipilih dengan tangan.
+
+const imRG = { i: (a, b) => ri(a, b), p: a => pick(a) };
+const imRW = { i: (a, b) => wri(a, b), p: a => wpick(a) };
+const IMNAMA = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const imI = s => `<i>${s}</i>`;
+const IMX = 'paksi-&#8288;<i>x</i>', IMY = 'paksi-&#8288;<i>y</i>'; // &#8288;: elak x atau y terpisah ke baris baharu
+const imPt = (n, p) => `${imI(n)}${P(p[0], p[1])}`;
+const imList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : '' + a[0];
+const imJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcd'[i]})</b> ${b.replace(/class="vec"/g, 'class="vec" style="text-indent:0"')}</span>`).join('')}</span>`;
+const imA = (...a) => a.map((x, i) => `(${'abcd'[i]}) ${x}`).join('<br>');
+const imTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${String(c).replace(/^(\(\S+,) /, '$1&nbsp;')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const imSh = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r.i(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const imNz = (r, a, b) => { let v; do v = r.i(a, b); while (!v); return v; };
+const imSama = (p, q) => p[0] === q[0] && p[1] === q[1];
+const imRibu = v => String(v).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+
+/* =================== transformasi ===================
+   { k:'t', a, b } translasi · { k:'p', ax:'x'|'y'|'v'|'h'|'d'|'e', c } pantulan (v: x = c, h: y = c, d: y = x, e: y = −x)
+   { k:'r', c:[x, y], th: 90 | 180 | 270 } putaran lawan arah jam */
+const imT = (T, [x, y]) => {
+  if (T.k === 't') return [x + T.a, y + T.b];
+  if (T.k === 'p') return { x: [x, -y], y: [-x, y], v: [2 * T.c - x, y], h: [x, 2 * T.c - y], d: [y, x], e: [-y, -x] }[T.ax].map(v => v || 0);
+  const [cx, cy] = T.c, dx = x - cx, dy = y - cy;
+  return (T.th === 90 ? [cx - dy, cy + dx] : T.th === 180 ? [cx - dx, cy - dy] : [cx + dy, cy - dx]).map(v => v || 0);
+};
+const imTs = (T, P) => P.map(p => imT(T, p));
+const IMGL = T => ({ x: IMX, y: IMY, v: `garis <i>x</i> = ${fmt(T.c)}`, h: `garis <i>y</i> = ${fmt(T.c)}` }[T.ax]);
+const IMSD = { 90: '90° lawan arah jam', 180: '180°', 270: '90° ikut arah jam' };
+const imPus = c => c[0] || c[1] ? `titik ${P(c[0], c[1])}` : 'asalan';
+const imTx = T => T.k === 't' ? `translasi ${vec(T.a, T.b)}` : T.k === 'p' ? `pantulan pada ${IMGL(T)}` : `putaran ${IMSD[T.th]} pada ${imPus(T.c)}`;
+const imGerak = (a, b) => [a ? arahX(a) : '', b ? arahY(b) : ''].filter(Boolean).join(' dan ');
+
+/* =================== bentuk (semua tiada simetri, supaya jenis transformasi tidak kabur) =================== */
+const IMSHP = {
+  L: [[0, 0], [2, 0], [2, 1], [1, 1], [1, 3], [0, 3]],
+  tiga: [[0, 0], [3, 0], [0, 2]],
+  trap: [[0, 0], [3, 0], [2, 2], [0, 2]],
+  empat: [[0, 0], [3, 1], [2, 3], [0, 2]],
+  lima: [[0, 0], [3, 0], [3, 1], [1, 3], [0, 2]],
+  bendera: [[0, 0], [1, 0], [1, 2], [3, 3], [0, 3]]
+};
+const IMKEYS = Object.keys(IMSHP);
+const imNrm = P => { const a = Math.min(...P.map(p => p[0])), b = Math.min(...P.map(p => p[1])); return P.map(p => [p[0] - a, p[1] - b]); };
+const IMOP = { sama: P => P, r90: P => P.map(([x, y]) => [-y, x]), r180: P => P.map(([x, y]) => [-x, -y]), r270: P => P.map(([x, y]) => [y, -x]), pv: P => P.map(([x, y]) => [-x, y]), ph: P => P.map(([x, y]) => [x, -y]), besar: P => P.map(([x, y]) => [2 * x, 2 * y]), ricih: P => P.map(([x, y]) => [x + y, y]), regang: P => P.map(([x, y]) => [2 * x, y]) };
+const imW = P => Math.max(...P.map(p => p[0])), imH = P => Math.max(...P.map(p => p[1]));
+const imBB = P => [Math.min(...P.map(p => p[0])), Math.max(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[1]))];
+const imPisah = (A, B, g = 1) => { const a = imBB(A), b = imBB(B); return b[0] - a[1] >= g || a[0] - b[1] >= g || b[2] - a[3] >= g || a[2] - b[3] >= g; };
+const imRupa = (r, K) => imNrm(IMOP[r.p(['sama', 'r90', 'r180', 'r270', 'pv', 'ph'])](IMSHP[r.p(K || IMKEYS)]));
+// letak bentuk rawak supaya objek dan imej muat dalam had dan tidak bertindih
+function imLetak(r, buat, o = {}) {
+  const L = o.had || 6;
+  for (let n = 0; n < 3000; n++) {
+    const S = imRupa(r, o.kunci), ox = r.i(-L, L), oy = r.i(-L, L), O = S.map(p => [p[0] + ox, p[1] + oy]), T = buat(r), I = imTs(T, O);
+    if (O.concat(I).some(p => Math.abs(p[0]) > L || Math.abs(p[1]) > L)) continue;
+    if (!imPisah(O, I, o.jarak == null ? 1 : o.jarak)) continue;
+    if (o.syarat && !o.syarat(O, I, T)) continue;
+    return { O, I, T };
   }
-  const itemsOf = (A, B, cA, cB) => [{ t: 'poly', pts: A, c: cA || 'tr' }, { t: 'poly', pts: B, c: cB || 'pa' }];
-  function fig2(sh, f, lab) {
-    const p = pair(sh, f);
-    const it = itemsOf(p.A, p.B);
-    if (lab !== false) {
-      it.push({ t: 'text', x: W(p.A) / 2, y: -0.75, s: 'Objek', c: 'tr' });
-      it.push({ t: 'text', x: (Math.min(...p.B.map(q => q[0])) + p.w) / 2, y: -0.75, s: 'Imej', c: 'pa' });
-    }
-    return plot({ x0: -1, x1: p.w + 1, y0: -1.5, y1: p.h + 1, axes: false, items: it, label: 'Objek dan imej', u: 34 });
-  }
-  // 4 panel (a)–(d)
-  function fig4(list) {
-    const parts = list.map(([sh, f]) => {
-      const p = pair(sh, f);
-      return plot({ x0: -1, x1: Math.max(p.w + 1, 9), y0: -1, y1: Math.max(p.h + 1, 5), axes: false, items: itemsOf(p.A, p.B), label: 'Pasangan bentuk', u: 26 });
-    });
-    const vb = s => s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
-    const inner = s => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-    const cw = Math.max(...parts.map(s => vb(s)[0])), ch = Math.max(...parts.map(s => vb(s)[1]));
-    let out = '';
-    parts.forEach((s, i) => {
-      const [w, h] = vb(s), x = (i % 2) * (cw + 20), y = Math.floor(i / 2) * (ch + 34);
-      out += `<text x="${x + 4}" y="${y + 22}" style="fill:var(--tx)" font-size="20" font-weight="800">(${'abcd'[i]})</text>`;
-      out += `<svg x="${x}" y="${y + 26}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner(s)}</svg>`;
-    });
-    return `<svg viewBox="0 0 ${2 * cw + 20} ${2 * ch + 60}" role="img" aria-label="Empat pasangan bentuk (a) hingga (d)" font-family="Inter, sans-serif">${out}</svg>`;
-  }
-  // label bucu & sisi di luar poligon
-  const cen = P => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
-  function vlab(P, letters, c) {
-    const n = P.length, area = P.reduce((s, [x, y], i) => s + x * P[(i + 1) % n][1] - P[(i + 1) % n][0] * y, 0), sg = Math.sign(area) || 1;
-    return P.map(([x, y], i) => {
-      const [ax, ay] = P[(i + n - 1) % n], [bx, by] = P[(i + 1) % n];
-      const u1 = [x - ax, y - ay], u2 = [x - bx, y - by], l1 = Math.hypot(...u1), l2 = Math.hypot(...u2);
-      let dx = u1[0] / l1 + u2[0] / l2, dy = u1[1] / l1 + u2[1] / l2;
-      const cross = (x - ax) * (by - y) - (y - ay) * (bx - x);
-      if (cross * sg < 0) { dx = -dx; dy = -dy; }          // bucu cekung: label ke luar
-      const d = Math.hypot(dx, dy) || 1;
-      return { t: 'text', x: x + dx / d * .55, y: y + dy / d * .55 - .2, s: letters[i], c, size: 18 };
-    });
-  }
-  function slab(P, vals, c) {
-    const [cx, cy] = cen(P);
-    return P.map(([x, y], i) => {
-      if (vals[i] == null) return null;
-      const [x2, y2] = P[(i + 1) % P.length], mx = (x + x2) / 2, my = (y + y2) / 2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1;
-      return { t: 'text', x: mx + dx / d * .55, y: my + dy / d * .55 - .2, s: vals[i], c: c || 'mu', size: 14 };
-    }).filter(Boolean);
-  }
-  // objek berlabel + imej berlabel (imej[i] sepadan objek[i])
-  function figMap(O, f, ol, il, o) {
-    o = o || {};
-    const A = at(O, 0, 0), B0 = nrm(op[f](O)), hh = Math.max(H(A), H(B0));
-    const A2 = at(A, 0, (hh - H(A)) / 2), B = at(B0, W(A) + 3, (hh - H(B0)) / 2);
-    const it = itemsOf(A2, B).concat(vlab(A2, ol, 'tr'), vlab(B, il, 'pa'));
-    if (o.sa) it.push(...slab(A2, o.sa)); if (o.sb) it.push(...slab(B, o.sb));
-    return plot({ x0: -1, x1: W(B) + 1, y0: -1, y1: hh + 1, axes: false, items: it, label: 'Objek dan imej berlabel', u: 40 });
-  }
-  return { fig2, fig4, figMap, SH, op };
-})();
-
-const BANK = {};
-BANK['11.1'] = (() => {
-  const Q = [];
-  const add = (l, q, a, x, work, ex) => Q.push(Object.assign({ l, q, a, x, work: work || [] }, ex || {}));
-
-  /* ---- Mudah: konsep (6) ---- */
-  add('m', 'Dalam suatu transformasi, bentuk asal sebelum transformasi dinamakan ____.', 'Objek', ['Imej', 'Paksi', 'Vektor'],
-    ['Sebelum transformasi berlaku, bentuk asal dinamakan <b>objek</b>.', 'Selepas transformasi, bentuk itu dinamakan imej.']);
-  add('m', 'Bentuk yang terhasil selepas suatu transformasi dinamakan ____.', 'Imej', ['Objek', 'Pusat', 'Sudut'],
-    ['Bentuk asal ialah objek.', 'Bentuk yang terhasil selepas transformasi dinamakan <b>imej</b>.']);
-  add('m', 'Dua objek adalah kongruen jika kedua-duanya mempunyai ____.', 'bentuk dan saiz yang sama', ['bentuk sama, saiz berbeza', 'saiz sama, bentuk berbeza', 'orientasi yang sama sahaja'],
-    ['Kongruen ialah perihal <b>sama bentuk dan sama saiz</b>.', 'Orientasi tidak diambil kira.']);
-  add('m', 'Apakah yang dimaksudkan dengan orientasi?', 'Hala sesuatu objek', ['Saiz sesuatu objek', 'Luas sesuatu objek', 'Bilangan bucu objek'],
-    ['Orientasi ialah <b>hala</b> sesuatu.', 'Contohnya arah jam, lawan arah jam, sebelah kiri dan sebelah kanan.'],
-    { ans: 'Hala sesuatu objek, contohnya arah jam, lawan arah jam, kiri atau kanan' });
-  add('m', 'Transformasi melibatkan ____ titik pada suatu satah.', 'pemindahan', ['pembesaran', 'pemotongan', 'penambahan'],
-    ['Transformasi melibatkan <b>pemindahan</b> titik pada suatu satah.', 'Setiap titik objek mengikut corak pergerakan yang sama.']);
-  add('m', 'Setiap titik pada objek dipetakan kepada tepat satu titik pada imej. Apakah nama padanan ini?', 'Padanan satu-dengan-satu', ['Padanan satu-dengan-banyak', 'Padanan banyak-dengan-satu', 'Padanan banyak-dengan-banyak'],
-    ['Satu titik objek sepadan dengan <b>satu</b> titik imej sahaja.', 'Maka padanan itu ialah padanan satu-dengan-satu.']);
-
-  /* ---- Mudah: situasi harian (4) ---- */
-  add('m', 'Duit syiling 10 sen dan duit syiling 20 sen kedua-duanya berbentuk bulat. Adakah kedua-dua syiling itu kongruen?', 'Tidak, saiznya berbeza', ['Ya, bentuknya sama', 'Ya, kedua-duanya bulat', 'Tidak, bentuknya berbeza'],
-    ['Kedua-dua syiling bulat, jadi bentuknya sama.', 'Tetapi saiz syiling 20 sen lebih besar.', 'Bentuk sama tetapi saiz berbeza → <b>tidak kongruen</b> (hanya serupa).']);
-  add('m', 'Dua keping duit syiling 10 sen diletakkan di atas meja. Adakah kedua-dua syiling itu kongruen?', 'Ya, bentuk dan saiznya sama', ['Tidak, kedudukannya berbeza', 'Tidak, orientasinya berbeza', 'Ya, kerana warnanya sama'],
-    ['Semua syiling 10 sen mempunyai bentuk dan saiz yang sama.', 'Kedudukan tidak diambil kira.', 'Maka kedua-duanya <b>kongruen</b>.']);
-  add('m', 'Akmal berjalan dari rumahnya ke perhentian bas. Apakah yang berubah pada Akmal?', 'Kedudukannya', ['Saiznya', 'Rupa bentuknya', 'Saiz dan rupa bentuknya'],
-    ['Akmal berpindah dari satu tempat ke tempat lain.', 'Rupa bentuk dan saiznya tidak berubah.', 'Hanya <b>kedudukannya</b> yang berubah.']);
-  add('m', 'Bilah kipas siling berpusing. Adakah rupa bentuk dan saiz bilah kipas itu berubah?', 'Tidak berubah', ['Rupa bentuk berubah', 'Saiz berubah', 'Rupa bentuk dan saiz berubah'],
-    ['Bilah kipas hanya berpusing pada satu titik.', 'Kedudukan dan orientasinya berubah.', 'Rupa bentuk dan saiznya <b>tidak berubah</b>.'],
-    { ans: 'Tidak berubah; hanya kedudukan dan orientasi berubah' });
-
-  /* ---- Mudah: transformasi atau bukan (7) ---- */
-  const TY = 'Transformasi, rupa bentuk tidak berubah', TN = 'Bukan transformasi, rupa bentuk berubah';
-  const tfX = ok => ok ? [TN, 'Transformasi, rupa bentuk berubah', 'Bukan transformasi, kedudukan berubah'] : [TY, 'Transformasi, rupa bentuk berubah', 'Bukan transformasi, kedudukan berubah'];
-  const tfW = ok => ok ? ['Bandingkan rupa bentuk objek dan imej.', 'Rupa bentuk imej <b>sama</b> dengan objek; hanya kedudukan atau orientasi berubah.', 'Maka ini ialah transformasi.'] : ['Bandingkan rupa bentuk objek dan imej.', 'Rupa bentuk imej <b>berubah</b> (sudut dan sisi tidak sama).', 'Maka ini bukan transformasi.'];
-  [['L', 'tr', 1, 'Adakah rajah di bawah menunjukkan suatu transformasi? Berikan sebab.'],
-   ['trap', 'sh', 0, 'Objek (biru) dipetakan kepada imej (oren). Adakah ini suatu transformasi? Mengapa?'],
-   ['seg3', 'r90', 1, 'Rajah di bawah menunjukkan objek dan imej. Adakah ini suatu transformasi? Berikan sebab.'],
-   ['pent', 'ref', 1, 'Adakah imej (oren) terhasil daripada suatu transformasi ke atas objek (biru)? Terangkan.'],
-   ['sisi4', 'st', 0, 'Adakah rajah di bawah menunjukkan suatu transformasi? Berikan sebab.'],
-   ['L', 'sh', 0, 'Objek (biru) dan imej (oren) ditunjukkan di bawah. Adakah ini suatu transformasi? Mengapa?'],
-   ['trap', 'ref', 1, 'Rajah di bawah menunjukkan objek dan imej. Adakah ini suatu transformasi? Berikan sebab.']
-  ].forEach(([sh, f, ok, q]) => add('m', q, ok ? TY : TN, tfX(ok), tfW(ok), { fig: BK.fig2(sh, f) }));
-
-  /* ---- Mudah: kongruen atau tidak (8) ---- */
-  const KY = 'Kongruen, bentuk dan saiz sama', KS = 'Tidak kongruen, saiz tidak sama', KB = 'Tidak kongruen, bentuk tidak sama', KO = 'Tidak kongruen, orientasi berbeza';
-  const kgW = { Y: ['Bandingkan bentuk dan saiz kedua-dua rajah.', 'Bentuk dan saiznya <b>sama</b>; hanya kedudukan atau orientasi berbeza.', 'Maka kedua-duanya kongruen.'],
-    S: ['Bentuk kedua-dua rajah sama.', 'Tetapi saiznya <b>tidak sama</b>.', 'Maka kedua-duanya tidak kongruen.'],
-    B: ['Bandingkan sudut dan sisi kedua-dua rajah.', 'Bentuknya <b>tidak sama</b>.', 'Maka kedua-duanya tidak kongruen.'] };
-  const kgA = { Y: KY, S: KS, B: KB }, kgX = { Y: [KS, KB, KO], S: [KY, KB, KO], B: [KY, KS, KO] };
-  [['seg3', 'r90', 'Y', 'Adakah kedua-dua rajah di bawah kongruen? Nyatakan sebabnya.'],
-   ['L', 'sc', 'S', 'Kenal pasti sama ada pasangan rajah di bawah kongruen dan nyatakan sebabnya.'],
-   ['trap', 'ref', 'Y', 'Adakah pasangan rajah di bawah kongruen? Nyatakan sebabnya.'],
-   ['sisi4', 'tr', 'Y', 'Kenal pasti sama ada pasangan rajah di bawah kongruen dan nyatakan sebabnya.'],
-   ['kecil', 'sc', 'S', 'Adakah kedua-dua rajah di bawah kongruen? Nyatakan sebabnya.'],
-   ['L', 'r180', 'Y', 'Adakah pasangan rajah di bawah kongruen? Nyatakan sebabnya.'],
-   ['seg3', 'sc', 'S', 'Kenal pasti sama ada pasangan rajah di bawah kongruen dan nyatakan sebabnya.'],
-   ['sisi4', 'sh', 'B', 'Adakah kedua-dua rajah di bawah kongruen? Nyatakan sebabnya.']
-  ].forEach(([sh, f, k, q]) => add('m', q, kgA[k], kgX[k], kgW[k], { fig: BK.fig2(sh, f, false) }));
-
-  /* ---- Sederhana: pilih satu daripada (a)–(d) (4) ---- */
-  const AD = ['(a)', '(b)', '(c)', '(d)'], adX = c => AD.filter(v => v !== c);
-  add('s', 'Antara rajah berikut, yang manakah menunjukkan <b>bukan</b> suatu transformasi?', '(c)', adX('(c)'),
-    ['Semak rupa bentuk objek dan imej bagi setiap rajah.', '(a), (b) dan (d): rupa bentuk tidak berubah.', '(c): rupa bentuk berubah, maka <b>bukan transformasi</b>.'],
-    { fig: BK.fig4([['L', 'tr'], ['seg3', 'r90'], ['trap', 'sh'], ['pent', 'ref']]) });
-  add('s', 'Antara rajah berikut, yang manakah menunjukkan <b>bukan</b> suatu transformasi?', '(a)', adX('(a)'),
-    ['Semak rupa bentuk objek dan imej bagi setiap rajah.', '(a): rupa bentuk berubah, maka <b>bukan transformasi</b>.', '(b), (c) dan (d): rupa bentuk tidak berubah.'],
-    { fig: BK.fig4([['sisi4', 'st'], ['L', 'r180'], ['trap', 'tr'], ['seg3', 'ref']]) });
-  add('s', 'Antara pasangan rajah berikut, yang manakah kongruen?', '(d)', adX('(d)'),
-    ['Kongruen bermaksud sama bentuk dan sama saiz.', '(a) dan (c): saiz tidak sama. (b): bentuk tidak sama.', '(d): bentuk dan saiz sama, maka <b>kongruen</b>.'],
-    { fig: BK.fig4([['seg3', 'sc'], ['L', 'sh'], ['kecil', 'sc'], ['trap', 'r180']]) });
-  add('s', 'Antara pasangan rajah berikut, yang manakah kongruen?', '(b)', adX('(b)'),
-    ['Kongruen bermaksud sama bentuk dan sama saiz.', '(b): bentuk dan saiz sama walaupun orientasi berbeza, maka <b>kongruen</b>.', '(a) dan (d): saiz tidak sama. (c): bentuk tidak sama.'],
-    { fig: BK.fig4([['L', 'sc'], ['pent', 'ref'], ['trap', 'st'], ['kecil', 'sc']]) });
-
-  /* ---- Sederhana: padanan titik, sisi, sudut (10) ---- */
-  const mapQs = (O, f, ol, il, list) => {
-    const fig = BK.figMap(O, f, ol, il), n = ol.length, I = c => il[ol.indexOf(c)];
-    list.forEach(([kind, s, q]) => {
-      let a, x, w;
-      if (kind === 'pt') { a = I(s); x = il.split('').filter(c => c !== a).slice(0, 3); w = [`Cari bucu imej yang berada pada kedudukan yang sama dengan bucu ${s} pada objek.`, `Imej bagi titik ${s} ialah <b>${a}</b>.`]; }
-      if (kind === 'obj') { a = ol[il.indexOf(s)]; x = ol.split('').filter(c => c !== a).slice(0, 3); w = [`Titik ${s} pada imej sepadan dengan satu bucu objek.`, `Objek bagi titik ${s} ialah <b>${a}</b>.`]; }
-      if (kind === 'sisi') {
-        a = I(s[0]) + I(s[1]);
-        const i0 = ol.indexOf(s[0]), cand = [];
-        for (let k = 0; k < n; k++) { const e = il[k] + il[(k + 1) % n]; if (e !== a && e.split('').reverse().join('') !== a) cand.push(e); }
-        x = cand.slice(0, 3); w = [`Imej bagi ${s[0]} ialah ${I(s[0])} dan imej bagi ${s[1]} ialah ${I(s[1])}.`, `Maka imej bagi sisi ${s} ialah <b>${a}</b>.`];
-      }
-      if (kind === 'sud') {
-        a = '∠' + I(s[0]) + I(s[1]) + I(s[2]);
-        const cand = [];
-        for (let k = 0; k < n; k++) { const v = '∠' + il[(k + n - 1) % n] + il[k] + il[(k + 1) % n]; if (il[k] !== I(s[1])) cand.push(v); }
-        x = cand.slice(0, 3); w = [`Padankan setiap bucu: ${s[0]} → ${I(s[0])}, ${s[1]} → ${I(s[1])}, ${s[2]} → ${I(s[2])}.`, `Maka imej bagi ∠${s} ialah <b>${a}</b>.`];
-      }
-      add('s', q, a, x, w, { fig });
-    });
-  };
-  mapQs(BK.SH.pent, 'r90', 'ABCDE', 'RSTPQ', [
-    ['pt', 'C', 'Pentagon ABCDE (biru) dipetakan kepada pentagon (oren) di bawah suatu transformasi. Nyatakan imej bagi titik C.'],
-    ['sisi', 'AB', 'Pentagon ABCDE dipetakan kepada pentagon oren di bawah suatu transformasi. Nyatakan imej bagi sisi AB.'],
-    ['sud', 'BCD', 'Pentagon ABCDE dipetakan kepada pentagon oren di bawah suatu transformasi. Nyatakan imej bagi ∠BCD.'],
-    ['obj', 'Q', 'Pentagon oren ialah imej bagi pentagon ABCDE. Nyatakan objek bagi titik Q.']]);
-  mapQs(BK.SH.L, 'ref', 'ABCDEF', 'NMLKQP', [
-    ['pt', 'D', 'Rajah di bawah menunjukkan ABCDEF ialah objek dan bentuk oren ialah imej. Nyatakan imej bagi titik D.'],
-    ['sisi', 'EF', 'ABCDEF ialah objek dan bentuk oren ialah imej. Nyatakan imej bagi garisan EF.'],
-    ['obj', 'L', 'ABCDEF ialah objek dan bentuk oren ialah imej. Nyatakan objek bagi titik L.']]);
-  mapQs(BK.SH.sisi4, 'r180', 'ABCD', 'YZWX', [
-    ['pt', 'B', 'Sisi empat ABCD dipetakan kepada sisi empat oren di bawah suatu transformasi. Kenal pasti imej bagi bucu B.'],
-    ['sud', 'DAB', 'Sisi empat ABCD dipetakan kepada sisi empat oren. Kenal pasti imej bagi ∠DAB.'],
-    ['sisi', 'CD', 'Sisi empat ABCD dipetakan kepada sisi empat oren. Kenal pasti imej bagi panjang CD.']]);
-
-  /* ---- Sederhana & Sukar: dua segi tiga kongruen (6) ---- */
-  const T1 = [[0, 0], [4, 0], [0, 3]];            // PQR: PQ = 4, QR = 5, RP = 3
-  const f1 = BK.figMap(T1, 'r90', 'PQR', 'BCA', { sa: ['4 cm', '5 cm', '3 cm'], sb: ['4 cm', '5 cm', '3 cm'] });
-  add('s', 'Segi tiga PQR dan segi tiga ABC di bawah adalah kongruen. Sisi manakah pada segi tiga ABC yang sepadan dengan sisi PQ?', 'BC', ['AB', 'CA', 'PQ'],
-    ['PQ = 4 cm.', 'Sisi segi tiga ABC yang panjangnya 4 cm ialah <b>BC</b>.'], { fig: f1 });
-  add('s', 'Segi tiga PQR dan segi tiga ABC di bawah adalah kongruen. Sudut manakah yang sepadan dengan ∠PQR?', '∠BCA', ['∠CAB', '∠ABC', '∠PRQ'],
-    ['P sepadan dengan B, Q sepadan dengan C, R sepadan dengan A.', 'Maka ∠PQR sepadan dengan <b>∠BCA</b>.'], { fig: f1 });
-  add('s', 'Segi tiga PQR dan segi tiga ABC di bawah adalah kongruen. Sisi manakah pada segi tiga PQR yang sepadan dengan sisi AB?', 'RP', ['PQ', 'QR', 'BC'],
-    ['AB = 3 cm.', 'Sisi segi tiga PQR yang panjangnya 3 cm ialah <b>RP</b>.'], { fig: f1 });
-  const T2 = [[0, 0], [5, 0], [1.5, 2.5]];        // KLM: KL = 11, LM = 8, MK = 5 (tidak ikut skala)
-  const f2 = BK.figMap(T2, 'ref', 'KLM', 'XZY', { sa: ['11 cm', '8 cm', '5 cm'], sb: ['11 cm', '8 cm', '5 cm'] });
-  add('k', 'Segi tiga KLM dan segi tiga XYZ adalah kongruen (rajah tidak dilukis mengikut skala). Lengkapkan: sisi yang sepadan dengan LM ialah ____ dan sudut yang sepadan dengan ∠KLM ialah ____.', 'ZY; ∠XZY', ['XY; ∠XYZ', 'ZY; ∠XYZ', 'XZ; ∠ZXY'],
-    ['LM = 8 cm, maka sisi sepadan ialah ZY (8 cm).', 'K → X, L → Z, M → Y.', 'Maka ∠KLM sepadan dengan <b>∠XZY</b>.'], { fig: f2, ans: 'LM ↔ ZY; ∠KLM ↔ ∠XZY' });
-  add('k', 'Segi tiga KLM dan segi tiga XYZ adalah kongruen (rajah tidak dilukis mengikut skala). Diberi ∠LKM = 38°. Sudut manakah pada segi tiga XYZ yang bernilai 38°?', '∠ZXY', ['∠XYZ', '∠XZY', '∠KLM'],
-    ['K sepadan dengan X kerana sisi 11 cm dan 5 cm bertemu di K dan di X.', 'Sudut sepadan adalah sama besar.', 'Maka <b>∠ZXY</b> = 38°.'], { fig: f2 });
-  add('k', 'Segi tiga KLM dan segi tiga XYZ adalah kongruen (rajah tidak dilukis mengikut skala). Hitung perimeter segi tiga XYZ.', '24 cm', ['19 cm', '16 cm', '48 cm'],
-    ['Segi tiga kongruen mempunyai sisi yang sama panjang.', 'Perimeter XYZ = 11 + 8 + 5 = <b>24 cm</b>.'], { fig: f2 });
-
-  /* ---- Sukar: penyelesaian masalah kekongruenan (5) ---- */
-  add('k', 'Segi tiga ABC kongruen dengan segi tiga PQR, dengan A sepadan dengan P, B sepadan dengan Q dan C sepadan dengan R. Diberi ∠A = 48° dan ∠B = 75°. Hitung ∠R.', '57°', ['48°', '75°', '123°'],
-    ['∠C = 180° − 48° − 75° = 57°.', 'C sepadan dengan R, maka ∠R = ∠C = <b>57°</b>.']);
-  add('k', 'Sisi empat ABCD kongruen dengan sisi empat PQRS. Diberi AB = 7 cm, BC = 5 cm, CD = 6 cm dan DA = 4 cm. Hitung perimeter sisi empat PQRS.', '22 cm', ['18 cm', '11 cm', '44 cm'],
-    ['Bentuk kongruen mempunyai sisi sepadan yang sama panjang.', 'Perimeter PQRS = perimeter ABCD = 7 + 5 + 6 + 4 = <b>22 cm</b>.']);
-  add('k', 'Segi tiga KLM kongruen dengan segi tiga XYZ, dengan K ↔ X, L ↔ Y dan M ↔ Z. Diberi KL = 9 cm, LM = 12 cm dan ∠KLM = 90°. Hitung luas segi tiga XYZ.', '54 cm²', ['108 cm²', '21 cm²', '42 cm²'],
-    ['XY = KL = 9 cm, YZ = LM = 12 cm dan ∠XYZ = 90°.', 'Luas = ' + fr(1, 2) + ' × 9 × 12 = <b>54 cm²</b>.']);
-  add('k', 'Dua segi empat tepat adalah kongruen. Satu daripadanya berukuran 8 cm × 5 cm. Hitung luas segi empat tepat yang satu lagi.', '40 cm²', ['13 cm²', '26 cm²', '80 cm²'],
-    ['Bentuk kongruen mempunyai saiz yang sama.', 'Maka ukurannya juga 8 cm × 5 cm.', 'Luas = 8 × 5 = <b>40 cm²</b>.']);
-  add('k', 'Segi tiga DEF kongruen dengan segi tiga RST, dengan D ↔ R, E ↔ S dan F ↔ T. Diberi ∠D = 2x°, ∠S = 70° dan ∠T = 50°. Cari nilai x.', 'x = 30', ['x = 60', 'x = 35', 'x = 25'],
-    ['∠R = 180° − 70° − 50° = 60°.', 'D sepadan dengan R, maka 2x = 60.', '<b>x = 30</b>.']);
-  return Q;
-})();
-
-
-/* ---------- pembantu rajah satah Cartes & pengganggu ---------- */
-const BK2 = (() => {
-  const bnd = (all, pad) => { const xs = all.map(p => p[0]).concat(0), ys = all.map(p => p[1]).concat(0); return { x0: Math.floor(Math.min(...xs)) - pad, x1: Math.ceil(Math.max(...xs)) + pad, y0: Math.floor(Math.min(...ys)) - pad, y1: Math.ceil(Math.max(...ys)) + pad }; };
-  // o = { pts:[[x,y,label,col]], polys:[[pts,col,dash]], lines:[[a,b,col,dash,label]], axes, pad, extra:[[x,y]] }
-  function cart(o) {
-    const all = [];
-    (o.pts || []).forEach(p => all.push([p[0], p[1]]));
-    (o.polys || []).forEach(p => all.push(...p[0]));
-    (o.extra || []).forEach(p => all.push(p));
-    const b = bnd(all, o.pad == null ? 1 : o.pad), it = [];
-    (o.lines || []).forEach(([a, c2, col, dash, lab]) => {
-      it.push({ t: 'line', a, b: c2, c: col || 'pa', dash: dash !== false, w: 3 });
-      if (lab) it.push({ t: 'text', x: c2[0] + .2, y: c2[1] + .3, s: lab, c: col || 'pa', anchor: 'start', size: 15 });
-    });
-    (o.polys || []).forEach(([pts, c, dash]) => it.push({ t: 'poly', pts, c, dash }));
-    (o.pts || []).forEach(([x, y, l, c, dx, dy]) => it.push({ t: 'pt', x, y, l, c: c || 'tr', dx, dy }));
-    if (o.axes === false) { b.x0 = Math.min(b.x0, ...all.map(p => p[0])); }
-    return plot(Object.assign(b, { axes: o.axes !== false, items: it, label: o.label || 'Rajah pada grid', u: o.u || 34 }));
-  }
-  // pengganggu titik: buang yang sama dengan jawapan / berulang
-  function dPts(ans, cands) {
-    const k = p => p[0] + ',' + p[1], seen = new Set([k(ans)]), out = [];
-    cands = cands.concat([[ans[0] + 1, ans[1]], [ans[0], ans[1] - 1], [ans[0] - 1, ans[1] + 1], [ans[1], ans[0]]]);
-    for (const c of cands) { if (!seen.has(k(c))) { seen.add(k(c)); out.push(c); } if (out.length === 3) break; }
-    return out;
-  }
-  const dNum = (ans, cands) => { const seen = new Set([String(ans)]), out = []; for (const c of cands) { if (!seen.has(String(c))) { seen.add(String(c)); out.push(c); } if (out.length === 3) break; } return out; };
-  const rot = (x, y, cx, cy, t) => { const dx = x - cx, dy = y - cy; return t === 90 ? [cx - dy, cy + dx] : t === 180 ? [cx - dx, cy - dy] : [cx + dy, cy - dx]; }; // t: 90 lawan, 180, 270 lawan (=90 ikut)
-  return { cart, dPts, dNum, rot };
-})();
-
-/* ======================= 11.2 TRANSLASI ======================= */
-BANK['11.2'] = (() => {
-  const Q = [], add = (l, q, a, x, work, ex) => Q.push(Object.assign({ l, q, a, x, work: work || [] }, ex || {}));
-  const V = (a, b) => vec(a, b), PP = p => P(p[0], p[1]);
-  const vX = (a, b) => [V(b, a), V(-a, -b), V(a, -b), V(-a, b), V(a + 1, b), V(a, b - 1)].filter(s => s !== V(a, b)).filter((s, i, A) => A.indexOf(s) === i).slice(0, 3);
-  const arahW = (a, b) => [`${a > 0 ? 'Ke kanan → positif' : a < 0 ? 'Ke kiri → negatif' : 'Tiada gerakan mengufuk → 0'}: a = ${fmt(a)}.`, `${b > 0 ? 'Ke atas → positif' : b < 0 ? 'Ke bawah → negatif' : 'Tiada gerakan mencancang → 0'}: b = ${fmt(b)}.`, `Vektor translasi = ${V(a, b)}.`];
-
-  /* Mudah: konsep (4) */
-  add('m', 'Translasi ialah pemindahan semua titik pada suatu satah mengikut ____ yang sama dan melalui jarak yang sama.', 'arah', ['saiz', 'sudut', 'paksi'],
-    ['Dalam translasi, semua titik bergerak mengikut <b>arah</b> yang sama dan melalui jarak yang sama.']);
-  add('m', 'Di bawah suatu translasi, objek dan imej mempunyai bentuk, saiz dan ____ yang sama.', 'orientasi', ['kedudukan', 'koordinat', 'paksi simetri'],
-    ['Translasi hanya mengubah kedudukan.', 'Bentuk, saiz dan <b>orientasi</b> imej sama dengan objek.']);
-  add('m', `Dalam vektor translasi ${V('a', 'b')}, nilai a yang positif bermaksud objek bergerak ke ____.`, 'kanan', ['kiri', 'atas', 'bawah'],
-    ['a mewakili gerakan selari dengan paksi-x.', 'a positif → bergerak ke <b>kanan</b>; a negatif → ke kiri.']);
-  add('m', `Dalam vektor translasi ${V('a', 'b')}, nilai b yang negatif bermaksud objek bergerak ke ____.`, 'bawah', ['atas', 'kanan', 'kiri'],
-    ['b mewakili gerakan selari dengan paksi-y.', 'b positif → ke atas; b negatif → ke <b>bawah</b>.']);
-
-  /* Mudah: kenal translasi (4) */
-  const TY = 'Translasi, orientasi sama', TN = 'Bukan translasi, orientasi berubah';
-  [['L', 'tr', 1], ['L', 'ref', 0], ['trap', 'tr', 1], ['seg3', 'r90', 0]].forEach(([sh, f, ok]) =>
-    add('m', 'Adakah rajah di bawah menunjukkan suatu translasi? Berikan justifikasi.', ok ? TY : TN, ok ? [TN, 'Bukan translasi, saiz berubah', 'Translasi, orientasi berubah'] : [TY, 'Bukan translasi, saiz berubah', 'Translasi, orientasi berubah'],
-      ok ? ['Bandingkan bentuk, saiz dan orientasi objek dan imej.', 'Ketiga-tiganya <b>sama</b>; hanya kedudukan berubah.', 'Maka ini ialah translasi.'] : ['Bandingkan orientasi objek dan imej.', 'Orientasi imej <b>berubah</b> (terbalik atau berpusing).', 'Maka ini bukan translasi.'],
-      { fig: BK.fig2(sh, f) }));
-
-  /* Mudah: huraian kata → vektor (5) */
-  [[3, -2], [-4, 1], [5, 0], [0, 4], [-2, -5]].forEach(([a, b]) => {
-    const t = [a ? `${Math.abs(a)} unit ke ${a > 0 ? 'kanan' : 'kiri'}` : '', b ? `${Math.abs(b)} unit ke ${b > 0 ? 'atas' : 'bawah'}` : ''].filter(Boolean).join(' dan ');
-    add('m', `Suatu objek bergerak ${t}. Tulis translasi itu dalam bentuk vektor.`, V(a, b), vX(a, b), arahW(a, b));
-  });
-
-  /* Mudah: vektor daripada rajah titik (5) */
-  [[[-3, -2], [0, 2]], [[2, 3], [-1, 1]], [[-2, 1], [3, -2]], [[1, -3], [1, 2]], [[3, 2], [-2, 2]]].forEach(([p, q]) => {
-    const a = q[0] - p[0], b = q[1] - p[1];
-    add('m', 'Rajah di bawah menunjukkan titik P dan imejnya P′ di bawah suatu translasi. Tentukan vektor translasi itu.', V(a, b), vX(a, b), arahW(a, b),
-      { fig: BK2.cart({ pts: [[p[0], p[1], 'P', 'tr'], [q[0], q[1], 'P′', 'pa']], lines: [[p, q, 'gr', true]] }) });
-  });
-
-  /* Mudah: koordinat imej (7) */
-  [[[5, -3], [2, 2]], [[5, -3], [4, 6]], [[5, -3], [-3, -1]], [[5, -3], [-2, -5]], [[2, 4], [-3, 1]], [[-1, -2], [4, 3]], [[0, 5], [-2, -6]]].forEach(([[x, y], [a, b]], i) => {
-    const X = x + a, Y = y + b;
-    add('m', i < 4 ? `Tentukan koordinat imej bagi objek ${P(x, y)} di bawah translasi ${V(a, b)}.` : `Titik Q${P(x, y)} ditranslasikan oleh ${V(a, b)}. Cari koordinat imej Q′.`,
-      P(X, Y), BK2.dPts([X, Y], [[x - a, y - b], [x + b, y + a], [X, y - b], [x + a, y - b], [X + 1, Y]]).map(PP),
-      [`Imej = ${V(x, y)} + ${V(a, b)}.`, `x′ = ${fmt(x)} + ${par(a)} = ${fmt(X)}, y′ = ${fmt(y)} + ${par(b)} = ${fmt(Y)}.`, `Koordinat imej = <b>${P(X, Y)}</b>.`]);
-  });
-
-  /* Sederhana: koordinat objek (6) */
-  [[[-2, 3], [1, 4]], [[-2, 3], [-3, 5]], [[-2, 3], [6, 0]], [[-2, 3], [4, -2]], [[-5, 2], [3, -1]], [[8, 1], [-2, -4]]].forEach(([[X, Y], [a, b]], i) => {
-    const x = X - a, y = Y - b;
-    add('s', i < 4 ? `Tentukan koordinat objek bagi imej ${P(X, Y)} di bawah translasi ${V(a, b)}.` : `A′${P(X, Y)} ialah imej bagi titik A di bawah translasi ${V(a, b)}. Cari koordinat A.`,
-      P(x, y), BK2.dPts([x, y], [[X + a, Y + b], [X - a, Y + b], [X + a, Y - b], [X - b, Y - a]]).map(PP),
-      ['Untuk mencari objek, tolak vektor translasi daripada imej.', `x = ${fmt(X)} − ${par(a)} = ${fmt(x)}, y = ${fmt(Y)} − ${par(b)} = ${fmt(y)}.`, `Koordinat objek = <b>${P(x, y)}</b>.`]);
-  });
-
-  /* Sederhana: vektor daripada koordinat (5) */
-  [[[2, 1], [5, 4], 'A'], [[6, 3], [-1, 1], 'B'], [[-3, 4], [2, -2], 'C'], [[0, -5], [-4, 0], 'D'], [[7, -2], [7, 3], 'E']].forEach(([[x, y], [X, Y], L]) => {
-    const a = X - x, b = Y - y;
-    add('s', `Nyatakan vektor translasi yang memetakan ${L}${P(x, y)} kepada ${L}′${P(X, Y)}.`, V(a, b), vX(a, b),
-      [`Vektor translasi = ${V("x′ − x", "y′ − y")}.`, `= ${V(`${fmt(X)} − ${par(x)}`, `${fmt(Y)} − ${par(y)}`)} = <b>${V(a, b)}</b>.`]);
-  });
-
-  /* Sederhana: vektor daripada rajah bentuk (3) */
-  [[BK.SH.seg3, [-4, -3], [5, 2]], [BK.SH.L, [1, 2], [-5, -4]], [BK.SH.trap, [-5, 2], [6, -3]]].forEach(([S, [ox, oy], [a, b]]) => {
-    const A = S.map(([x, y]) => [x + ox, y + oy]), B = A.map(([x, y]) => [x + a, y + b]);
-    add('s', 'Rajah di bawah menunjukkan objek (biru) dan imejnya (oren) di bawah suatu translasi. Tentukan vektor translasi itu.', V(a, b), vX(a, b),
-      ['Pilih satu bucu objek dan bucu sepadan pada imej.', `Gerakan mengufuk = ${fmt(a)}, gerakan mencancang = ${fmt(b)}.`, `Vektor translasi = <b>${V(a, b)}</b>.`],
-      { fig: BK2.cart({ polys: [[A, 'tr'], [B, 'pa']] }) });
-  });
-
-  /* Sederhana: bucu imej segi tiga (3) */
-  [[[[1, 1], [4, 1], [1, 3]], [-2, 3], 1, 'B'], [[[-3, 0], [0, 2], [-2, 4]], [4, -3], 2, 'C'], [[[2, -1], [5, -1], [5, 2]], [-6, 2], 0, 'A']].forEach(([T, [a, b], k, L]) => {
-    const [x, y] = T[k], X = x + a, Y = y + b;
-    add('s', `Segi tiga ABC dengan A${P(...T[0])}, B${P(...T[1])} dan C${P(...T[2])} ditranslasikan oleh ${V(a, b)}. Nyatakan koordinat ${L}′.`,
-      P(X, Y), BK2.dPts([X, Y], [[x - a, y - b], [x + b, y + a], [X, y], [x, Y]]).map(PP),
-      [`${L}${P(x, y)} + ${V(a, b)}.`, `${L}′ = (${fmt(x)} + ${par(a)}, ${fmt(y)} + ${par(b)}) = <b>${P(X, Y)}</b>.`],
-      { fig: BK2.cart({ polys: [[T, 'tr']], pts: T.map((p, i) => [p[0], p[1], 'ABC'[i], 'tr']) }) });
-  });
-
-  /* Sukar: translasi yang sama (3) */
-  const tk = [-3, 2];
-  add('k', `Titik K${P(2, 3)} dipetakan kepada K′${P(-1, 5)} di bawah suatu translasi. Cari imej bagi titik A${P(4, -1)} di bawah translasi yang sama.`, P(1, 1), [P(7, -3), P(1, -1), P(6, -4)].slice(0, 3),
-    [`Vektor translasi = ${V('−1 − 2', '5 − 3')} = ${V(-3, 2)}.`, `A′ = (4 + (−3), −1 + 2) = <b>${P(1, 1)}</b>.`]);
-  add('k', `Titik K${P(2, 3)} dipetakan kepada K′${P(-1, 5)} di bawah suatu translasi. Cari objek bagi titik S′${P(0, 2)} di bawah translasi yang sama.`, P(3, 0), [P(-3, 4), P(3, 4), P(-3, 0)],
-    [`Vektor translasi = ${V(-3, 2)}.`, `Objek = imej − vektor = (0 − (−3), 2 − 2) = <b>${P(3, 0)}</b>.`]);
-  add('k', `Di bawah suatu translasi, M${P(-4, 1)} dipetakan kepada M′${P(1, -2)}. Titik J${P(-3, -2)} dan imejnya J′ ditranslasikan dengan translasi yang sama. Cari koordinat J′.`, P(2, -5), [P(-8, 1), P(2, 1), P(-2, -5)],
-    [`Vektor translasi = ${V('1 − (−4)', '−2 − 1')} = ${V(5, -3)}.`, `J′ = (−3 + 5, −2 + (−3)) = <b>${P(2, -5)}</b>.`]);
-
-  /* Sukar: papan catur (3) */
-  const board = (() => {
-    const it = [];
-    const pcs = [[1, 4, 'A'], [5, 2, 'B'], [2, 0, 'C']];
-    pcs.forEach(([x, y, l]) => it.push([x + .5, y + .5, l, l === 'A' ? 'tr' : l === 'B' ? 'pa' : 'gr', -6, -12]));
-    return BK2.cart({ pts: it, axes: false, extra: [[0, 0], [7, 6]], pad: 0, label: 'Kedudukan buah dam A, B dan C' });
-  })();
-  add('k', 'Rajah menunjukkan kedudukan buah dam A, B dan C pada papan. Buah dam digerakkan dari A ke B. Nyatakan gerakan itu dalam bentuk vektor translasi.', V(4, -2), [V(-4, 2), V(-2, 4), V(4, 2)],
-    ['Dari A ke B: 4 petak ke kanan dan 2 petak ke bawah.', `Vektor translasi = <b>${V(4, -2)}</b>.`], { fig: board });
-  add('k', 'Rajah menunjukkan kedudukan buah dam A, B dan C pada papan. Buah dam kemudian digerakkan dari B ke C. Nyatakan gerakan itu dalam bentuk vektor translasi.', V(-3, -2), [V(3, 2), V(-2, -3), V(3, -2)],
-    ['Dari B ke C: 3 petak ke kiri dan 2 petak ke bawah.', `Vektor translasi = <b>${V(-3, -2)}</b>.`], { fig: board });
-  add('k', `Titik P${P(1, 1)} ditranslasikan oleh ${V(2, -1)}, kemudian imejnya ditranslasikan pula oleh ${V(-5, 3)}. Nyatakan koordinat imej akhir.`, P(-2, 3), [P(3, 0), P(-4, 4), P(4, -1)],
-    [`Imej pertama = (1 + 2, 1 + (−1)) = ${P(3, 0)}.`, `Imej akhir = (3 + (−5), 0 + 3) = <b>${P(-2, 3)}</b>.`]);
-  add('k', `Sebuah kereta mainan bergerak dari ${P(-2, 1)} ke ${P(3, -2)}. Kereta itu kemudian bergerak sekali lagi dengan translasi yang sama. Nyatakan kedudukan akhir kereta itu.`, P(8, -5), [P(5, -3), P(1, 4), P(8, 1)],
-    [`Vektor translasi = ${V('3 − (−2)', '−2 − 1')} = ${V(5, -3)}.`, `Kedudukan akhir = (3 + 5, −2 + (−3)) = <b>${P(8, -5)}</b>.`]);
-  add('k', `Suatu objek ditranslasikan oleh ${V(2, -1)} dan kemudian oleh ${V(-5, 3)}. Nyatakan satu translasi tunggal yang memberi kesan yang sama.`, V(-3, 2), [V(7, -4), V(-7, 4), V(3, -2)],
-    ['Tambah kedua-dua vektor.', `${V(2, -1)} + ${V(-5, 3)} = <b>${V(-3, 2)}</b>.`]);
-  return Q;
-})();
-
-/* ======================= 11.3 PANTULAN ======================= */
-BANK['11.3'] = (() => {
-  const Q = [], add = (l, q, a, x, work, ex) => Q.push(Object.assign({ l, q, a, x, work: work || [] }, ex || {}));
-  const PP = p => P(p[0], p[1]);
-  /* Mudah: sifat (5) */
-  add('m', 'Di bawah suatu pantulan, objek dan imej berada pada sebelah yang ____ dengan paksi pantulan.', 'bertentangan', ['sama', 'selari', 'bertindih'],
-    ['Objek dan imej berada pada sebelah yang <b>bertentangan</b> dengan paksi pantulan.']);
-  add('m', 'Di bawah suatu pantulan, jarak serenjang objek dari paksi pantulan adalah ____ jarak serenjang imej dari paksi itu.', 'sama dengan', ['dua kali', 'separuh', 'lebih besar daripada'],
-    ['Objek dan imej mempunyai jarak serenjang yang <b>sama</b> dari paksi pantulan.']);
-  add('m', 'Di bawah suatu pantulan, bentuk dan saiz imej adalah sama dengan objek tetapi orientasinya ____.', 'songsang', ['sama', 'lebih besar', 'tidak berubah'],
-    ['Bentuk dan saiz tidak berubah.', 'Orientasi imej <b>songsang</b>, seperti imej dalam cermin.']);
-  add('m', 'Imej bagi suatu titik yang terletak pada paksi pantulan ialah ____.', 'titik itu sendiri', ['titik asalan', 'tiada imej', 'titik pada paksi-y'],
-    ['Titik pada paksi pantulan tidak berubah kedudukan.', 'Imejnya ialah <b>titik itu sendiri</b>.']);
-  add('m', 'Apakah nama garis yang menjadi pembahagi dua sama serenjang bagi garis yang menyambungkan objek dan imejnya dalam suatu pantulan?', 'Paksi pantulan', ['Paksi-x', 'Garis translasi', 'Pusat putaran'],
-    ['Garis itu membahagikan objek dan imej kepada dua bahagian yang kongruen.', 'Garis itu ialah <b>paksi pantulan</b>.']);
-
-  /* Mudah: kenal pantulan (5) */
-  const fRef = (sh, f) => { // pasangan + paksi
-    const A = BK.SH[sh].map(p => p.slice()), w = Math.max(...A.map(p => p[0])), h = Math.max(...A.map(p => p[1]));
-    let B, ax = null;
-    if (f === 'ref') { const m = w + 1; B = A.map(([x, y]) => [2 * m - x, y]); ax = [[m, -1], [m, h + 1]]; }
-    else if (f === 'tr') B = A.map(([x, y]) => [x + w + 2, y]);
-    else { B = A.map(([x, y]) => [h - y + w + 2, x]); }
-    return BK2.cart({ polys: [[A, 'tr'], [B, 'pa']], lines: ax ? [[ax[0], ax[1], 'gr', true]] : [], axes: false, pad: 1, label: 'Objek dan imej' });
-  };
-  const RY = 'Pantulan, orientasi songsang', RN1 = 'Bukan pantulan, orientasi sama', RN2 = 'Bukan pantulan, imej berpusing';
-  [['L', 'ref', RY], ['seg3', 'tr', RN1], ['pent', 'ref', RY], ['L', 'r90', RN2], ['trap', 'ref', RY]].forEach(([sh, f, a]) =>
-    add('m', 'Adakah rajah di bawah menunjukkan suatu pantulan? Berikan sebab.', a, [RY, RN1, RN2, 'Pantulan, saiz berubah'].filter(s => s !== a).slice(0, 3),
-      a === RY ? ['Imej ialah seperti imej cermin bagi objek.', 'Orientasinya <b>songsang</b>, bentuk dan saiz sama.', 'Maka ini ialah pantulan.'] : a === RN1 ? ['Orientasi imej sama dengan objek.', 'Imej hanya beralih kedudukan (translasi).', 'Maka ini <b>bukan pantulan</b>.'] : ['Imej berpusing berbanding objek.', 'Ini ialah putaran, bukan imej cermin.', 'Maka ini <b>bukan pantulan</b>.'],
-      { fig: fRef(sh, f) }));
-
-  /* Mudah: pantulan pada paksi-x (5) & paksi-y (5) */
-  [[3, 4], [-3, -5], [2, -1], [-4, 6], [5, 0]].forEach(([x, y]) => add('m', `Nyatakan koordinat imej bagi titik ${P(x, y)} di bawah pantulan pada paksi-x.`, P(x, -y),
-    BK2.dPts([x, -y], [[-x, y], [-x, -y], [y, x], [x, y + 1]]).map(PP), ['Pantulan pada paksi-x: (x, y) → (x, −y).', `Koordinat-x kekal, koordinat-y bertukar tanda.`, `Imej = <b>${P(x, -y)}</b>.`]));
-  [[3, 4], [-3, -5], [-2, 7], [6, -1], [0, 3]].forEach(([x, y]) => add('m', `Nyatakan koordinat imej bagi titik ${P(x, y)} di bawah pantulan pada paksi-y.`, P(-x, y),
-    BK2.dPts([-x, y], [[x, -y], [-x, -y], [y, x], [x - 1, y]]).map(PP), ['Pantulan pada paksi-y: (x, y) → (−x, y).', `Koordinat-y kekal, koordinat-x bertukar tanda.`, `Imej = <b>${P(-x, y)}</b>.`]));
-
-  /* Mudah: huraikan pantulan daripada rajah (5) */
-  const AXN = { x: 'Pantulan pada paksi-x', y: 'Pantulan pada paksi-y' };
-  [['x', [[-4, 1], [1, 1], [-4, 3]]], ['y', [[-4, -3], [-1, -3], [-1, 1]]], ['x', [[1, 1], [4, 1], [4, 3], [2, 3]]], ['y', [[1, 1], [3, 1], [3, 4], [1, 2]]], ['h', [[-3, 0], [-1, 0], [-1, 3]]]].forEach(([k, T]) => {
-    let B, a, lines = [];
-    if (k === 'x') { B = T.map(([x, y]) => [x, -y]); a = AXN.x; }
-    else if (k === 'y') { B = T.map(([x, y]) => [-x, y]); a = AXN.y; }
-    else { B = T.map(([x, y]) => [2 - x, y]); a = 'Pantulan pada garis x = 1'; lines = [[[1, -1], [1, 4], 'gr', true, 'x = 1']]; }
-    add('m', 'Dalam rajah di bawah, M′ (oren) ialah imej bagi M (biru) di bawah suatu pantulan. Huraikan pantulan itu.', a,
-      [AXN.x, AXN.y, 'Pantulan pada garis x = 1', 'Pantulan pada garis y = 1'].filter(s => s !== a).slice(0, 3),
-      ['Cari garis yang berada di tengah-tengah antara objek dan imej.', 'Jarak setiap bucu objek dan bucu imej dari garis itu sama.', `Maka ini ialah <b>${a.toLowerCase()}</b>.`],
-      { fig: BK2.cart({ polys: [[T, 'tr'], [B, 'pa']], lines }) });
-  });
-
-  /* Sederhana: pantulan pada x = h (5) dan y = k (5) */
-  [[[4, 3], 1], [[-2, 5], 2], [[6, -1], 3], [[0, 4], -2], [[-5, -3], -1]].forEach(([[x, y], h]) => {
-    const X = 2 * h - x;
-    add('s', `Tentukan koordinat imej bagi titik ${P(x, y)} di bawah pantulan pada garis x = ${fmt(h)}.`, P(X, y),
-      BK2.dPts([X, y], [[-x, y], [x, 2 * h - y], [X + 1, y], [h, y]]).map(PP),
-      [`Jarak mengufuk titik dari garis x = ${fmt(h)} ialah ${Math.abs(x - h)} unit.`, `Imej berada ${Math.abs(x - h)} unit di sebelah bertentangan: x′ = ${fmt(X)}.`, `Imej = <b>${P(X, y)}</b>.`]);
-  });
-  [[[2, 5], 1], [[-3, 0], 2], [[4, -2], -1], [[-1, 6], 3], [[5, 1], -3]].forEach(([[x, y], k]) => {
-    const Y = 2 * k - y;
-    add('s', `Tentukan koordinat imej bagi titik ${P(x, y)} di bawah pantulan pada garis y = ${fmt(k)}.`, P(x, Y),
-      BK2.dPts([x, Y], [[x, -y], [2 * k - x, y], [x, Y - 1], [x, k]]).map(PP),
-      [`Jarak mencancang titik dari garis y = ${fmt(k)} ialah ${Math.abs(y - k)} unit.`, `Imej berada ${Math.abs(y - k)} unit di sebelah bertentangan: y′ = ${fmt(Y)}.`, `Imej = <b>${P(x, Y)}</b>.`]);
-  });
-
-  /* Sederhana: kenal pasti paksi daripada pasangan titik (5) */
-  const AX4 = ['paksi-x', 'paksi-y'];
-  [[[3, 2], [-3, 2], 'paksi-y'], [[-4, 5], [-4, -5], 'paksi-x'], [[2, 5], [6, 5], 'garis x = 4'], [[1, -3], [1, 7], 'garis y = 2'], [[-5, 1], [1, 1], 'garis x = −2']].forEach(([p, q, a]) => {
-    const x = a === 'paksi-y' ? ['paksi-x', 'garis y = 2', 'garis x = 3'] : a === 'paksi-x' ? ['paksi-y', 'garis y = 5', 'garis x = −4'] : a.startsWith('garis x') ? ['paksi-y', `garis y = ${fmt(p[1])}`, `garis x = ${fmt((p[0] + q[0]) / 2 + 1)}`] : ['paksi-x', `garis x = ${fmt(p[0])}`, `garis y = ${fmt((p[1] + q[1]) / 2 + 1)}`];
-    add('s', `Titik A${PP(p)} dipetakan kepada A′${PP(q)} di bawah suatu pantulan. Kenal pasti paksi pantulan.`, vcap(a), x.map(vcap),
-      [p[0] === q[0] ? 'Koordinat-x sama, maka paksi pantulan ialah garis mengufuk.' : 'Koordinat-y sama, maka paksi pantulan ialah garis mencancang.', p[0] === q[0] ? `Titik tengah: y = (${fmt(p[1])} + ${par(q[1])}) ÷ 2 = ${fmt((p[1] + q[1]) / 2)}.` : `Titik tengah: x = (${fmt(p[0])} + ${par(q[0])}) ÷ 2 = ${fmt((p[0] + q[0]) / 2)}.`, `Paksi pantulan: <b>${a}</b>.`]);
-  });
-
-  /* Sederhana: pantulan pada garis y = x (2) */
-  [[4, 1], [-2, 5]].forEach(([x, y]) => add('s', `Titik ${P(x, y)} dipantulkan pada garis y = x. Nyatakan koordinat imejnya.`, P(y, x),
-    BK2.dPts([y, x], [[-x, y], [x, -y], [-y, -x], [y, -x]]).map(PP), ['Garis y = x condong 45°.', 'Pantulan pada garis y = x menukar kedudukan koordinat-x dan koordinat-y.', `Imej = <b>${P(y, x)}</b>.`],
-    { fig: BK2.cart({ pts: [[x, y, `${P(x, y)}`, 'tr']], lines: [[[-3, -3], [5, 5], 'gr', true, 'y = x']], extra: [[y, x]] }) }));
-
-  /* Sukar (8) */
-  add('k', `Titik L${P(2, -1)} dipetakan kepada L′${P(2, 5)} di bawah suatu pantulan. Nyatakan paksi pantulan.`, 'Garis y = 2', ['Garis x = 2', 'Paksi-x', 'Garis y = 3'],
-    ['Koordinat-x sama, maka paksi ialah garis mengufuk.', 'Titik tengah: y = (−1 + 5) ÷ 2 = 2.', 'Paksi pantulan: <b>y = 2</b>.']);
-  add('k', `Titik L${P(2, -1)} dipetakan kepada L′${P(2, 5)} di bawah suatu pantulan. Cari koordinat imej bagi titik ${P(-4, 0)} di bawah pantulan yang sama.`, P(-4, 4), [P(4, 0), P(-4, 5), P(-4, -4)],
-    ['Paksi pantulan ialah y = 2.', 'Titik (−4, 0) berada 2 unit di bawah paksi, maka imej 2 unit di atas paksi.', `Imej = <b>${P(-4, 4)}</b>.`]);
-  add('k', `Titik L${P(2, -1)} dipetakan kepada L′${P(2, 5)} di bawah suatu pantulan. Cari koordinat objek bagi imej ${P(6, -3)} di bawah pantulan yang sama.`, P(6, 7), [P(6, 3), P(-6, -3), P(6, 5)],
-    ['Paksi pantulan ialah y = 2.', 'Imej (6, −3) berada 5 unit di bawah paksi, maka objek 5 unit di atas paksi.', `Objek = <b>${P(6, 7)}</b>.`]);
-  const Mk = [[1, 2], [4, 2], [4, 4], [2, 4]], Mi = Mk.map(([x, y]) => [-2 - x, y]);
-  add('k', 'Dalam rajah, M′ ialah imej bagi M di bawah suatu pantulan. Tentukan koordinat imej bagi titik P di bawah pantulan yang sama.', P(-5, -2), [P(1, 2), P(3, -2), P(-3, 2)],
-    ['Paksi pantulan berada di tengah-tengah M dan M′, iaitu garis x = −1.', 'P(3, −2) berada 4 unit di kanan garis x = −1.', `Imej = (−1 − 4, −2) = <b>${P(-5, -2)}</b>.`],
-    { fig: BK2.cart({ polys: [[Mk, 'tr'], [Mi, 'pa']], pts: [[3, -2, 'P', 'gr']], extra: [[-6, -3]] }), ans: 'P′(−5, −2); paksi pantulan x = −1' });
-  add('k', 'Titik P berada 3 unit dari paksi pantulan. Berapakah jarak antara P dan imejnya, P′?', '6 unit', ['3 unit', '9 unit', '1.5 unit'],
-    ['Jarak P′ dari paksi juga 3 unit, di sebelah bertentangan.', 'Jarak PP′ = 3 + 3 = <b>6 unit</b>.']);
-  add('k', `Titik A${P(5, 2)} dipantulkan pada garis x = h dan menghasilkan imej A′${P(-1, 2)}. Cari nilai h.`, 'h = 2', ['h = 3', 'h = 4', 'h = −2'],
-    ['Paksi pantulan ialah titik tengah koordinat-x.', 'h = (5 + (−1)) ÷ 2 = <b>2</b>.']);
-  add('k', `Titik B${P(-3, 4)} dipantulkan pada paksi-x dan kemudian imejnya dipantulkan pada paksi-y. Nyatakan koordinat imej akhir.`, P(3, -4), [P(-3, -4), P(3, 4), P(4, -3)],
-    ['Pantulan pada paksi-x: (−3, 4) → (−3, −4).', 'Pantulan pada paksi-y: (−3, −4) → <b>(3, −4)</b>.']);
-  add('k', `Titik C${P(1, 3)} dipetakan kepada C′${P(5, 3)} di bawah suatu pantulan. Titik D${P(-2, 6)} juga dipantulkan pada paksi yang sama. Cari koordinat D′.`, P(8, 6), [P(2, 6), P(-2, 0), P(6, 6)],
-    ['Paksi pantulan: x = (1 + 5) ÷ 2 = 3.', 'D berada 5 unit di kiri garis x = 3, maka D′ 5 unit di kanan.', `D′ = <b>${P(8, 6)}</b>.`]);
-  return Q;
-})();
-
-/* ======================= 11.4 PUTARAN ======================= */
-BANK['11.4'] = (() => {
-  const Q = [], add = (l, q, a, x, work, ex) => Q.push(Object.assign({ l, q, a, x, work: work || [] }, ex || {}));
-  const PP = p => P(p[0], p[1]), R = BK2.rot;
-  /* Mudah: konsep (5) */
-  add('m', 'Apabila memerihalkan suatu putaran, kita perlu menyatakan pusat, sudut dan ____ putaran.', 'arah', ['saiz', 'paksi', 'vektor'],
-    ['Putaran diperihalkan dengan <b>pusat</b>, <b>sudut</b> dan <b>arah</b> putaran.']);
-  add('m', 'Di bawah suatu putaran, titik manakah yang tidak berubah kedudukannya?', 'Pusat putaran', ['Semua bucu objek', 'Titik asalan sahaja', 'Titik pada paksi-x'],
-    ['Pusat putaran ialah satu titik pegun.', 'Kedudukannya tidak berubah.']);
-  add('m', 'Di bawah suatu putaran, jarak setiap titik imej ke pusat putaran adalah ____ jarak titik objek ke pusat putaran.', 'sama dengan', ['dua kali', 'separuh', 'lebih kecil daripada'],
-    ['Jarak semua titik imej ke pusat putaran adalah <b>sama</b> dengan jarak titik objek ke pusat putaran.']);
-  add('m', 'Imej yang dihasilkan melalui putaran 180° ikut arah jam adalah sama dengan imej yang dihasilkan melalui putaran ____.', '180° lawan arah jam', ['90° lawan arah jam', '90° ikut arah jam', '360° ikut arah jam'],
-    ['Putaran 180° ialah separuh pusingan.', 'Arah ikut atau lawan jam memberi imej yang sama.']);
-  add('m', 'Putaran 90° ikut arah jam memberi imej yang sama dengan putaran ____.', '270° lawan arah jam', ['90° lawan arah jam', '180° lawan arah jam', '270° ikut arah jam'],
-    ['90° ikut arah jam + 270° lawan arah jam = satu pusingan penuh dari arah bertentangan.', 'Maka kedua-duanya memberi imej yang sama.']);
-
-  /* Mudah: kenal putaran (4) */
-  const UY = 'Putaran, bentuk berpusing pada satu titik', UN = 'Bukan putaran';
-  [['L', 'r90', 1], ['L', 'tr', 0], ['trap', 'r180', 1], ['seg3', 'ref', 0]].forEach(([sh, f, ok]) =>
-    add('m', 'Adakah imej (oren) terhasil daripada suatu putaran ke atas objek (biru)?', ok ? UY : (f === 'tr' ? 'Bukan putaran, ini translasi' : 'Bukan putaran, ini pantulan'),
-      ok ? ['Bukan putaran, ini translasi', 'Bukan putaran, ini pantulan', 'Bukan putaran, saiz berubah'] : [UY, f === 'tr' ? 'Bukan putaran, ini pantulan' : 'Bukan putaran, ini translasi', 'Bukan putaran, saiz berubah'],
-      ok ? ['Imej berpusing berbanding objek tetapi tidak terbalik.', 'Bentuk dan saiz sama.', 'Maka ini ialah putaran.'] : f === 'tr' ? ['Orientasi imej sama dengan objek.', 'Imej hanya beralih kedudukan.', 'Maka ini translasi, <b>bukan putaran</b>.'] : ['Imej terbalik seperti imej cermin.', 'Maka ini pantulan, <b>bukan putaran</b>.'],
-      { fig: BK.fig2(sh, f) }));
-
-  /* Mudah: jam (4) */
-  [['12', '3', '90° ikut arah jam', ['90° lawan arah jam', '180°', '30° ikut arah jam']], ['12', '6', '180°', ['90° ikut arah jam', '60° ikut arah jam', '360°']],
-   ['2', '6', '120° ikut arah jam', ['120° lawan arah jam', '90° ikut arah jam', '150° ikut arah jam']], ['12', '9', '270° ikut arah jam', ['90° ikut arah jam', '180°', '270° lawan arah jam']]].forEach(([a, b, ans, x]) =>
-    add('m', `Jarum minit sebuah jam berputar pada pusat jam dari angka ${a} ke angka ${b} mengikut arah pergerakan jarum jam. Nyatakan sudut dan arah putaran itu.`, ans, x,
-      ['Satu pusingan penuh = 360°, setiap 3 angka = 90°.', `Dari ${a} ke ${b} mengikut arah jarum jam → <b>${ans}</b>.`]));
-
-  /* Mudah: 180° pada asalan (6) & 90° ikut arah jam pada asalan (6) */
-  [[3, 1], [-2, 4], [5, -3], [-1, -6], [0, 4], [4, 2]].forEach(([x, y]) => add('m', `Tentukan koordinat imej bagi titik ${P(x, y)} di bawah putaran 180° pada asalan O.`, P(-x, -y),
-    BK2.dPts([-x, -y], [[-x, y], [x, -y], [y, -x], [-y, x]]).map(PP), ['Putaran 180° pada asalan: (x, y) → (−x, −y).', `Imej = <b>${P(-x, -y)}</b>.`]));
-  [[-3, 2], [2, 5], [4, -1], [-2, -3], [5, 0], [1, 3]].forEach(([x, y]) => add('m', `Tentukan koordinat imej bagi titik ${P(x, y)} di bawah putaran 90° ikut arah jam pada asalan O.`, P(y, -x),
-    BK2.dPts([y, -x], [[-y, x], [-x, -y], [y, x], [-x, y]]).map(PP), ['Putaran 90° ikut arah jam pada asalan: (x, y) → (y, −x).', `Imej = <b>${P(y, -x)}</b>.`],
-    { fig: BK2.cart({ pts: [[x, y, 'A', 'tr'], [0, 0, 'O', 'mu', 8, 18]], extra: [[y, -x]] }) }));
-
-  /* Sederhana: 90° lawan arah jam pada asalan (5) */
-  [[3, 1], [-2, 4], [5, -2], [-4, -1], [0, -3]].forEach(([x, y]) => add('s', `Tentukan koordinat imej bagi titik ${P(x, y)} di bawah putaran 90° lawan arah jam pada asalan O.`, P(-y, x),
-    BK2.dPts([-y, x], [[y, -x], [-x, -y], [y, x], [-y, -x]]).map(PP), ['Putaran 90° lawan arah jam pada asalan: (x, y) → (−y, x).', `Imej = <b>${P(-y, x)}</b>.`]));
-
-  /* Sederhana: pusat bukan asalan (6) */
-  const TN = { 90: '90° lawan arah jam', 180: '180°', 270: '90° ikut arah jam' };
-  [[[4, 3], [1, 2], 180], [[3, 1], [1, 1], 270], [[-1, 4], [1, 2], 90], [[5, -1], [2, 0], 180], [[2, 4], [0, 1], 270], [[-3, 1], [-1, -1], 90]].forEach(([[x, y], [cx, cy], t]) => {
-    const [X, Y] = R(x, y, cx, cy, t), o = [90, 180, 270].filter(u => u !== t);
-    add('s', `Titik A${P(x, y)} diputarkan ${TN[t]} pada pusat ${P(cx, cy)}. Cari koordinat imej A′.`, P(X, Y),
-      BK2.dPts([X, Y], [R(x, y, cx, cy, o[0]), R(x, y, cx, cy, o[1]), R(x, y, 0, 0, t), [X + 1, Y]]).map(PP),
-      [`Lukis garis dari pusat ${P(cx, cy)} ke A.`, `Putar garis itu ${TN[t]} dengan panjang yang sama.`, `Imej A′ = <b>${P(X, Y)}</b>.`],
-      { fig: BK2.cart({ pts: [[x, y, 'A', 'tr'], [cx, cy, 'C', 'pu']], extra: [[X, Y]], lines: [[[cx, cy], [x, y], 'tr', true]] }) });
-  });
-
-  /* Sederhana: huraikan putaran daripada rajah (6) */
-  const S = [[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2]];
-  [[[0, 0], 270, [1, 1]], [[1, -1], 180, [2, 0]], [[0, 0], 90, [1, 1]], [[-1, 2], 270, [0, 3]], [[2, 0], 180, [3, 1]], [[0, 1], 90, [1, 2]]].forEach(([[cx, cy], t, [ox, oy]]) => {
-    const A = S.map(([x, y]) => [x + ox, y + oy]), B = A.map(([x, y]) => R(x, y, cx, cy, t)), a = TN[t] + ' pada pusat C';
-    add('s', 'Dalam rajah, imej (oren) ialah hasil putaran ke atas objek (biru). Titik C ialah pusat putaran. Huraikan putaran itu.', vcap(a),
-      Object.values(TN).filter(s => s !== TN[t]).map(s => vcap(s + ' pada pusat C')).concat(['Pantulan pada garis melalui C']),
-      ['Sambungkan satu bucu objek dan bucu sepadan imej ke pusat C.', `Sudut antara kedua-dua garis ialah ${t === 180 ? 180 : 90}°${t === 180 ? '' : t === 90 ? ', lawan arah jam' : ', ikut arah jam'}.`, `Maka putaran itu ialah <b>${a}</b>.`],
-      { fig: BK2.cart({ polys: [[A, 'tr'], [B, 'pa']], pts: [[cx, cy, 'C', 'pu']] }) });
-  });
-
-  /* Sukar (8) */
-  [[[-1, 3], [0, 0], 270, 'P'], [[3, 2], [1, 1], 90, 'Q'], [[4, -1], [0, -1], 90, 'R'], [[2, 5], [0, 3], 270, 'S']].forEach(([[X, Y], [cx, cy], t, L]) => {
-    const inv = t === 90 ? 270 : t === 270 ? 90 : 180, [x, y] = R(X, Y, cx, cy, inv);
-    add('k', `${L}′${P(X, Y)} ialah imej bagi titik ${L} di bawah putaran ${TN[t]} pada pusat ${P(cx, cy)}. Tentukan koordinat ${L}.`, P(x, y),
-      BK2.dPts([x, y], [R(X, Y, cx, cy, t), R(X, Y, cx, cy, 180), [x, y + 1], [-x, y]]).map(PP),
-      ['Untuk mencari objek, putar imej dalam arah yang <b>bertentangan</b>.', `Putar ${L}′ ${TN[inv]} pada ${P(cx, cy)}.`, `${L} = <b>${P(x, y)}</b>.`]);
-  });
-  add('k', `Titik A${P(2, 1)} dipetakan kepada A′${P(4, 5)} di bawah suatu putaran 180°. Tentukan koordinat pusat putaran.`, P(3, 3), [P(1, 2), P(6, 6), P(2, 4)],
-    ['Di bawah putaran 180°, pusat putaran ialah titik tengah AA′.', `Pusat = ((2 + 4) ÷ 2, (1 + 5) ÷ 2) = <b>${P(3, 3)}</b>.`]);
-  add('k', `Titik B${P(-4, 2)} dipetakan kepada B′${P(0, -6)} di bawah suatu putaran 180°. Tentukan koordinat pusat putaran.`, P(-2, -2), [P(-4, -4), P(2, -4), P(-2, 2)],
-    ['Pusat putaran 180° ialah titik tengah BB′.', `Pusat = ((−4 + 0) ÷ 2, (2 + (−6)) ÷ 2) = <b>${P(-2, -2)}</b>.`]);
-  add('k', `Titik ${P(5, 2)} diputarkan 90° ikut arah jam pada asalan, kemudian imejnya diputarkan 180° pada asalan. Nyatakan koordinat imej akhir.`, P(-2, 5), [P(2, -5), P(-5, -2), P(5, -2)],
-    ['90° ikut arah jam: (5, 2) → (2, −5).', '180°: (2, −5) → <b>(−2, 5)</b>.', 'Ini sama dengan satu putaran 90° lawan arah jam.']);
-  add('k', `Titik ${P(-3, 4)} diputarkan 90° lawan arah jam pada titik ${P(2, 1)}. Nyatakan koordinat imejnya.`, P(-1, -4), [P(5, 6), P(7, -2), P(-4, -3)],
-    ['Dari pusat (2, 1) ke titik: 5 unit ke kiri, 3 unit ke atas.', 'Putar 90° lawan arah jam: menjadi 3 unit ke kiri, 5 unit ke bawah.', `Imej = (2 − 3, 1 − 5) = <b>${P(-1, -4)}</b>.`]);
-  return Q;
-})();
-
-/* ======================= 11.5 ISOMETRI ======================= */
-BANK['11.5'] = (() => {
-  const Q = [], add = (l, q, a, x, work, ex) => Q.push(Object.assign({ l, q, a, x, work: work || [] }, ex || {}));
-  /* Mudah: konsep (6) */
-  add('m', 'Isometri ialah suatu transformasi yang mengekalkan ____ di antara sebarang dua titik pada objek.', 'jarak', ['orientasi', 'kedudukan', 'koordinat'],
-    ['Isometri mengekalkan <b>jarak</b> di antara sebarang dua titik.', 'Maka bentuk dan saiz objek dikekalkan.']);
-  add('m', 'Di bawah suatu isometri, objek dan imej adalah ____.', 'kongruen', ['serupa tetapi berbeza saiz', 'berbeza bentuk', 'selari'],
-    ['Isometri mengekalkan bentuk dan saiz.', 'Maka objek dan imej adalah <b>kongruen</b>.']);
-  add('m', 'Antara berikut, yang manakah <b>bukan</b> suatu isometri?', 'Transformasi yang menggandakan saiz', ['Translasi', 'Pantulan', 'Putaran'],
-    ['Translasi, pantulan dan putaran mengekalkan bentuk dan saiz → isometri.', 'Transformasi yang mengubah saiz <b>bukan</b> isometri.']);
-  add('m', 'Antara berikut, yang manakah merupakan isometri?', 'Translasi, pantulan dan putaran', ['Translasi sahaja', 'Pantulan sahaja', 'Putaran sahaja'],
-    ['Ketiga-tiga transformasi mengekalkan bentuk dan saiz.', 'Maka <b>translasi, pantulan dan putaran</b> ialah isometri.']);
-  add('m', 'Isometri ialah transformasi yang imejnya ____ dengan objek.', 'kongruen', ['tidak kongruen', 'berbeza saiz', 'berbeza bentuk'],
-    ['Isometri ialah transformasi yang imejnya <b>kongruen</b> dengan objek.']);
-  add('m', 'Jika objek dipetakan kepada imej yang lebih besar, transformasi itu ialah ____.', 'bukan isometri', ['isometri', 'translasi', 'pantulan'],
-    ['Saiz imej berubah, maka jarak di antara titik tidak dikekalkan.', 'Transformasi itu <b>bukan isometri</b>.']);
-
-  /* Mudah: isometri atau bukan daripada rajah (8) */
-  const IY = 'Isometri, bentuk dan saiz sama', IS = 'Bukan isometri, saiz berubah', IB = 'Bukan isometri, bentuk berubah';
-  [['seg3', 'tr', IY], ['L', 'sc', IS], ['trap', 'ref', IY], ['sisi4', 'sh', IB], ['pent', 'r90', IY], ['kecil', 'sc', IS], ['L', 'r180', IY], ['trap', 'st', IB]].forEach(([sh, f, a]) =>
-    add('m', 'Tentukan sama ada transformasi yang memetakan objek (biru) kepada imej (oren) ialah suatu isometri.', a, [IY, IS, IB, 'Isometri, orientasi sama'].filter(s => s !== a).slice(0, 3),
-      a === IY ? ['Bandingkan bentuk dan saiz.', 'Bentuk dan saiz <b>sama</b>.', 'Maka transformasi itu isometri.'] : a === IS ? ['Bentuk sama tetapi saiz <b>berubah</b>.', 'Maka bukan isometri.'] : ['Bentuk <b>berubah</b>.', 'Maka bukan isometri.'],
-      { fig: BK.fig2(sh, f) }));
-
-  /* Mudah: ukuran dikekalkan (6) */
-  [['translasi', 'AB = 5 cm', 'A′B′', '5 cm', ['10 cm', '2.5 cm', '0 cm']], ['pantulan', '∠PQR = 64°', '∠P′Q′R′', '64°', ['116°', '26°', '128°']], ['putaran 90°', 'KL = 7.5 cm', 'K′L′', '7.5 cm', ['15 cm', '3.75 cm', '9.5 cm']],
-   ['putaran 180°', '∠ABC = 110°', '∠A′B′C′', '110°', ['70°', '290°', '220°']], ['pantulan', 'perimeter segi empat tepat = 26 cm', 'perimeter imej', '26 cm', ['52 cm', '13 cm', '20 cm']], ['translasi', 'luas segi tiga = 18 cm²', 'luas imej', '18 cm²', ['36 cm²', '9 cm²', '24 cm²']]].forEach(([tf, g, ask, a, x]) =>
-    add('m', `Suatu objek dipetakan kepada imejnya di bawah suatu ${tf}. Diberi ${g}. Nyatakan ${ask}.`, a, x,
-      [`${vcap(tf)} ialah isometri.`, 'Isometri mengekalkan panjang sisi, saiz sudut, perimeter dan luas.', `Maka ${ask} = <b>${a}</b>.`]));
-
-  /* Mudah: pernyataan (5) */
-  [['Suatu pantulan diikuti suatu pantulan.', 'Isometri'], ['Suatu translasi.', 'Isometri'], ['Suatu putaran secara berturut-turut.', 'Isometri'], ['Transformasi yang menggandakan panjang setiap sisi.', 'Bukan isometri'], ['Suatu putaran diikuti suatu translasi.', 'Isometri']].forEach(([s, a]) =>
-    add('m', `Tentukan sama ada transformasi berikut merupakan suatu isometri: ${s}`, a, a === 'Isometri' ? ['Bukan isometri', 'Isometri jika objek segi tiga sahaja', 'Tidak dapat ditentukan'] : ['Isometri', 'Isometri jika objek segi tiga sahaja', 'Tidak dapat ditentukan'],
-      a === 'Isometri' ? ['Setiap translasi, pantulan dan putaran mengekalkan bentuk dan saiz.', 'Gabungannya juga mengekalkan bentuk dan saiz.', 'Maka <b>isometri</b>.'] : ['Panjang sisi berubah.', 'Saiz tidak dikekalkan, maka <b>bukan isometri</b>.']));
-
-  /* Sederhana: jenis isometri daripada rajah (8) */
-  const TT = { tr: 'Translasi', ref: 'Pantulan', r90: 'Putaran', r180: 'Putaran' };
-  [['L', 'tr'], ['L', 'ref'], ['L', 'r90'], ['trap', 'r180'], ['seg3', 'ref'], ['pent', 'tr'], ['sisi4', 'r90'], ['sisi4', 'ref']].forEach(([sh, f]) => {
-    const a = TT[f];
-    add('s', 'Objek (biru) dipetakan kepada imej (oren) di bawah suatu isometri. Nyatakan jenis isometri itu.', a, ['Translasi', 'Pantulan', 'Putaran', 'Bukan isometri'].filter(s => s !== a).slice(0, 3),
-      a === 'Translasi' ? ['Orientasi imej sama dengan objek.', 'Semua titik bergerak dalam arah yang sama.', 'Maka isometri itu ialah <b>translasi</b>.'] : a === 'Pantulan' ? ['Imej terbalik seperti imej cermin.', 'Orientasi songsang.', 'Maka isometri itu ialah <b>pantulan</b>.'] : ['Imej berpusing berbanding objek tetapi tidak terbalik.', 'Maka isometri itu ialah <b>putaran</b>.'],
-      { fig: BK.fig2(sh, f) });
-  });
-
-  /* Sederhana: pasangan kongruen (3) */
-  const AD = ['(a)', '(b)', '(c)', '(d)'];
-  [[[['L', 'sc'], ['pent', 'r90'], ['trap', 'sh'], ['kecil', 'sc']], '(b)'], [[['seg3', 'sc'], ['sisi4', 'st'], ['L', 'ref'], ['trap', 'sh']], '(c)'], [[['trap', 'tr'], ['L', 'sh'], ['kecil', 'sc'], ['seg3', 'st']], '(a)']].forEach(([L4, a]) =>
-    add('s', 'Antara pasangan rajah berikut, yang manakah menunjukkan imej isometri bagi objek?', a, AD.filter(v => v !== a),
-      ['Imej isometri mesti kongruen dengan objek.', `Hanya ${a} mempunyai bentuk dan saiz yang sama.`], { fig: BK.fig4(L4) }));
-
-  /* Sederhana: penamaan poligon kongruen (3) */
-  add('s', 'Sisi empat ABCD dan sisi empat SRQP adalah kongruen (huruf ditulis mengikut bucu sepadan). Sisi manakah yang sepadan dengan BC?', 'RQ', ['QP', 'SR', 'PS'],
-    ['A ↔ S, B ↔ R, C ↔ Q, D ↔ P.', 'Maka BC sepadan dengan <b>RQ</b>.']);
-  add('s', 'Segi tiga KLM dan segi tiga ZYX adalah kongruen (huruf ditulis mengikut bucu sepadan). Sudut manakah yang sepadan dengan ∠KLM?', '∠ZYX', ['∠YXZ', '∠XZY', '∠KML'],
-    ['K ↔ Z, L ↔ Y, M ↔ X.', 'Maka ∠KLM sepadan dengan <b>∠ZYX</b>.']);
-  add('s', 'Pentagon ABCDE kongruen dengan pentagon VWXYZ (huruf ditulis mengikut bucu sepadan). Diberi DE = 6 cm. Nyatakan sisi yang sama panjang dengan DE.', 'YZ', ['XY', 'ZV', 'WX'],
-    ['D ↔ Y dan E ↔ Z.', 'Maka DE = <b>YZ</b> = 6 cm.']);
-  add('s', `Jarak di antara titik A dan B ialah 7 unit. Selepas suatu putaran, A dan B dipetakan kepada A′ dan B′. Berapakah jarak A′B′?`, '7 unit', ['14 unit', '3.5 unit', '0 unit'],
-    ['Putaran ialah isometri.', 'Isometri mengekalkan jarak di antara dua titik.', 'A′B′ = <b>7 unit</b>.']);
-  add('s', `Titik A${P(1, 2)} dan B${P(4, 6)} ditranslasikan oleh ${vec(-3, 2)}. Hitung jarak A′B′.`, '5 unit', ['3 unit', '4 unit', '7 unit'],
-    ['Translasi ialah isometri, maka A′B′ = AB.', `AB = ` + rt('3² + 4²') + ' = ' + rt(25) + ' = <b>5 unit</b>.']);
-
-  /* Sukar (8) */
-  add('k', 'Segi tiga ABC ialah imej bagi segi tiga DEF di bawah suatu isometri, dengan A ↔ D, B ↔ E dan C ↔ F. Diberi ∠D = 40° dan ∠E = 65°. Hitung ∠C.', '75°', ['40°', '65°', '105°'],
-    ['∠A = ∠D = 40°, ∠B = ∠E = 65°.', '∠C = 180° − 40° − 65° = <b>75°</b>.']);
-  add('k', 'Segi tiga sama kaki PQR mempunyai PQ = PR dan ∠QPR = 50°. Segi tiga XYZ ialah imej bagi segi tiga PQR di bawah suatu pantulan (P ↔ X, Q ↔ Y, R ↔ Z). Hitung ∠XYZ.', '65°', ['50°', '130°', '75°'],
-    ['∠PQR = (180° − 50°) ÷ 2 = 65°.', 'Pantulan ialah isometri, maka ∠XYZ = ∠PQR = <b>65°</b>.']);
-  add('k', 'ABCD ialah imej bagi PQRS di bawah suatu isometri, dengan A ↔ P, B ↔ Q, C ↔ R dan D ↔ S. Diberi ∠P = 90°, ∠Q = 90° dan ∠R = 65°. Hitung ∠D.', '115°', ['65°', '90°', '125°'],
-    ['∠A = 90°, ∠B = 90°, ∠C = 65°.', 'Hasil tambah sudut sisi empat = 360°.', '∠D = 360° − 90° − 90° − 65° = <b>115°</b>.']);
-  add('k', 'Trapezium ABCD ialah imej bagi trapezium PQRS di bawah suatu isometri. Diberi PQ = 9 cm, QR = 5 cm, RS = 4 cm dan SP = 5 cm. Hitung perimeter ABCD.', '23 cm', ['18 cm', '46 cm', '14 cm'],
-    ['Isometri mengekalkan panjang sisi.', 'Perimeter ABCD = 9 + 5 + 4 + 5 = <b>23 cm</b>.']);
-  add('k', 'Segi empat tepat EFGH ialah imej bagi segi empat tepat JKLM di bawah suatu putaran. Diberi JK = 12 cm dan KL = 5 cm. Hitung luas EFGH.', '60 cm²', ['34 cm²', '17 cm²', '120 cm²'],
-    ['Putaran ialah isometri, maka EFGH kongruen dengan JKLM.', 'Luas = 12 × 5 = <b>60 cm²</b>.']);
-  add('k', 'Segi tiga KLM ialah imej bagi segi tiga RST di bawah suatu isometri (R ↔ K, S ↔ L, T ↔ M). Diberi ∠R = 3y°, ∠S = 2y° dan ∠M = 80°. Cari nilai y.', 'y = 20', ['y = 16', 'y = 25', 'y = 30'],
-    ['∠T = ∠M = 80°.', '3y + 2y + 80 = 180 → 5y = 100.', '<b>y = 20</b>.']);
-  add('k', `Titik P${P(-2, 1)} dan Q${P(4, 9)} dipantulkan pada paksi-y. Hitung jarak P′Q′.`, '10 unit', ['6 unit', '8 unit', '14 unit'],
-    ['Pantulan ialah isometri, maka P′Q′ = PQ.', 'PQ = ' + rt('6² + 8²') + ' = ' + rt(100) + ' = <b>10 unit</b>.']);
-  add('s', 'Dua segi tiga kongruen dicantumkan untuk membentuk sebuah segi empat selari. Setiap segi tiga mempunyai luas 21 cm². Hitung luas segi empat selari itu.', '42 cm²', ['21 cm²', '10.5 cm²', '63 cm²'],
-    ['Segi tiga kongruen mempunyai luas yang sama.', 'Luas = 21 + 21 = <b>42 cm²</b>.']);
-  add('k', `Titik A${P(0, 0)} dan B${P(5, 12)} diputarkan 90° ikut arah jam pada asalan. Hitung panjang A′B′.`, '13 unit', ['17 unit', '12 unit', '7 unit'],
-    ['Putaran ialah isometri, maka A′B′ = AB.', 'AB = ' + rt('5² + 12²') + ' = ' + rt(169) + ' = <b>13 unit</b>.']);
-  return Q;
-})();
-
-/* ======================= 11.6 SIMETRI PUTARAN ======================= */
-BANK['11.6'] = (() => {
-  const Q = [], add = (l, q, a, x, work, ex) => Q.push(Object.assign({ l, q, a, x, work: work || [] }, ex || {}));
-  const c = 'var(--pk)', wrap = s => `<svg viewBox="0 0 300 300" role="img" aria-label="Bentuk" font-family="Inter, sans-serif">${s}</svg>`;
-  const poly = pts => `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" style="fill:${c};fill-opacity:.2;stroke:${c}" stroke-width="5" stroke-linejoin="round"/>`;
-  const reg = (n, r, a0) => Array.from({ length: n }, (_, i) => { const a = (a0 ?? -Math.PI / 2) + i * 2 * Math.PI / n; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; });
-  const star = n => { const o = reg(n, 115), I = reg(n, 50, -Math.PI / 2 + Math.PI / n); return o.flatMap((p, i) => [p, I[i]]); };
-  const SV = {
-    poly: n => wrap(poly(reg(n, 110))), star: n => wrap(poly(star(n))),
-    plus: () => wrap(poly([[115, 40], [185, 40], [185, 115], [260, 115], [260, 185], [185, 185], [185, 260], [115, 260], [115, 185], [40, 185], [40, 115], [115, 115]])),
-    kincir: n => wrap(Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n, p = [[0, 0], [110, 0], [70, 45]].map(([x, y]) => [150 + x * Math.cos(a) - y * Math.sin(a), 150 + x * Math.sin(a) + y * Math.cos(a)]); return poly(p); }).join('')),
-    arrow: () => wrap(poly([[40, 120], [170, 120], [170, 70], [260, 150], [170, 230], [170, 180], [40, 180]])),
-    rect: () => shapeSVG('rect'), letter: s => shapeSVG('letter', s),
-    flag: () => wrap(poly([[70, 40], [90, 40], [90, 60], [230, 100], [90, 140], [90, 260], [70, 260]]))
-  };
-  const ORD = ['Peringkat 1', 'Peringkat 2', 'Peringkat 3', 'Peringkat 4', 'Peringkat 5', 'Peringkat 6', 'Peringkat 8'];
-  const oX = n => { const base = ['Peringkat ' + (n + 1), 'Peringkat ' + Math.max(1, n - 1), 'Peringkat ' + (n * 2), 'Peringkat 1', 'Peringkat 3', 'Peringkat ' + (n + 2), 'Peringkat 4']; const out = []; for (const s of base) if (s !== 'Peringkat ' + n && !out.includes(s)) out.push(s); return out.slice(0, 3); };
-  /* Mudah: konsep (5) */
-  add('m', 'Suatu bentuk mempunyai simetri putaran jika bentuk itu tidak berubah selepas diputarkan ____ daripada satu putaran lengkap.', 'kurang', ['lebih', 'tepat', 'dua kali'],
-    ['Bentuk mempunyai simetri putaran jika ia kelihatan sama selepas putaran <b>kurang</b> daripada 360°.']);
-  add('m', 'Peringkat simetri putaran ialah bilangan kali suatu bentuk ____ dirinya sendiri dalam satu putaran lengkap.', 'menepati', ['melebihi', 'memantulkan', 'menggandakan'],
-    ['Peringkat simetri putaran = bilangan kali bentuk <b>menepati</b> dirinya dalam satu putaran 360°.']);
-  add('m', 'Suatu bentuk yang hanya menepati dirinya selepas putaran lengkap 360° mempunyai simetri putaran peringkat ____.', '1', ['0', '2', '360'],
-    ['Bentuk itu menepati dirinya sekali sahaja dalam satu putaran lengkap.', 'Peringkatnya ialah <b>1</b>, iaitu tiada simetri putaran.']);
-  add('m', 'Satu putaran lengkap bersamaan dengan ____.', '360°', ['180°', '90°', '270°'], ['Satu putaran lengkap = <b>360°</b>.']);
-  add('m', 'Titik tetap yang menjadi pusat bagi simetri putaran sesuatu bentuk dinamakan ____.', 'pusat putaran', ['paksi pantulan', 'titik asalan', 'bucu'], ['Bentuk diputarkan pada satu titik tetap, iaitu <b>pusat putaran</b>.']);
-
-  /* Mudah: ada simetri putaran? (8) */
-  const HY = 'Ya, mempunyai simetri putaran', HN = 'Tidak, tiada simetri putaran';
-  [[SV.star(5), 1], [SV.arrow(), 0], [SV.letter('S'), 1], [SV.letter('L'), 0], [SV.kincir(3), 1], [SV.flag(), 0], [SV.letter('Z'), 1], [SV.letter('F'), 0]].forEach(([fig, ok]) =>
-    add('m', 'Adakah bentuk di bawah mempunyai simetri putaran?', ok ? HY : HN, ok ? [HN, 'Ya, tetapi hanya selepas 360°', 'Tidak dapat ditentukan'] : [HY, 'Ya, selepas putaran 180°', 'Tidak dapat ditentukan'],
-      ok ? ['Putarkan bentuk itu pada pusatnya.', 'Bentuk itu kelihatan sama sebelum lengkap satu pusingan.', 'Maka bentuk itu <b>mempunyai simetri putaran</b>.'] : ['Putarkan bentuk itu pada pusatnya.', 'Bentuk itu hanya kelihatan sama selepas lengkap 360°.', 'Maka <b>tiada simetri putaran</b> (peringkat 1).'],
-      { fig }));
-
-  /* Mudah: peringkat (12) */
-  [[SV.poly(3), 3, 'segi tiga sama sisi'], [SV.poly(4), 4, 'segi empat sama'], [SV.poly(5), 5, 'pentagon sekata'], [SV.poly(6), 6, 'heksagon sekata'], [SV.poly(8), 8, 'oktagon sekata'], [SV.rect(), 2, 'segi empat tepat'],
-   [SV.letter('H'), 2, 'huruf H'], [SV.letter('N'), 2, 'huruf N'], [SV.plus(), 4, 'tanda tambah'], [SV.star(6), 6, 'bintang enam bucu'], [SV.letter('E'), 1, 'huruf E'], [SV.kincir(4), 4, 'kincir angin']].forEach(([fig, n, nm]) =>
-    add('m', `Tentukan peringkat simetri putaran bagi ${nm} di bawah.`, 'Peringkat ' + n, oX(n),
-      [`Putarkan ${nm} satu putaran lengkap pada pusatnya.`, `Kira bilangan kali bentuk itu menepati dirinya: ${n} kali.`, `Peringkat simetri putaran = <b>${n}</b>.`], { fig }));
-
-  /* Sederhana: sudut putaran terkecil (5) & peringkat daripada sudut (4) */
-  [3, 4, 5, 6, 8].forEach(n => add('s', `Suatu bentuk mempunyai simetri putaran peringkat ${n}. Berapakah sudut putaran terkecil supaya bentuk itu menepati dirinya?`, (360 / n) + '°',
-    BK2.dNum((360 / n) + '°', [(180 / n) + '°', (360 / (n + 1)).toFixed(0) + '°', (360 * n) + '°', n * 10 + '°', '90°']),
-    [`Sudut terkecil = 360° ÷ peringkat.`, `= 360° ÷ ${n} = <b>${360 / n}°</b>.`]));
-  [[120, 3], [72, 5], [45, 8], [180, 2]].forEach(([d, n]) => add('s', `Suatu bentuk menepati dirinya buat kali pertama selepas diputarkan ${d}°. Tentukan peringkat simetri putaran bentuk itu.`, 'Peringkat ' + n, oX(n),
-    ['Peringkat = 360° ÷ sudut terkecil.', `= 360° ÷ ${d}° = <b>${n}</b>.`]));
-
-  /* Sederhana: bentuk (5) + pilih (a)–(d) (3) */
-  [[SV.star(4), 4, 'bintang empat bucu'], [SV.kincir(5), 5, 'kipas lima bilah'], [SV.letter('Z'), 2, 'huruf Z'], [SV.star(8), 8, 'bintang lapan bucu'], [SV.kincir(6), 6, 'kincir enam bilah']].forEach(([fig, n, nm]) =>
-    add('s', `Nyatakan peringkat simetri putaran bagi ${nm} di bawah.`, 'Peringkat ' + n, oX(n),
-      ['Tandakan satu bucu dan putarkan bentuk pada pusatnya.', `Bentuk itu menepati dirinya ${n} kali dalam satu putaran lengkap.`, `Peringkat = <b>${n}</b>.`], { fig }));
-  const four = (L, lbl) => {
-    const vb = 300, g = 20;
-    return `<svg viewBox="0 0 ${4 * vb + 3 * g} ${vb + 50}" role="img" aria-label="Empat bentuk" font-family="Inter, sans-serif">` + L.map((s, i) =>
-      `<text x="${i * (vb + g) + 10}" y="34" style="fill:var(--tx)" font-size="34" font-weight="800">(${'abcd'[i]})</text><svg x="${i * (vb + g)}" y="50" width="${vb}" height="${vb}" viewBox="0 0 300 300">${s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>`).join('') + '</svg>';
-  };
-  add('s', 'Antara bentuk berikut, yang manakah mempunyai simetri putaran?', '(c)', ['(a)', '(b)', '(d)'],
-    ['(a), (b) dan (d) hanya menepati dirinya selepas 360°.', '(c) menepati dirinya selepas 180°, maka <b>mempunyai simetri putaran</b>.'], { fig: four([SV.arrow(), SV.letter('L'), SV.letter('S'), SV.flag()]) });
-  add('s', 'Antara bentuk berikut, yang manakah <b>tidak</b> mempunyai simetri putaran?', '(b)', ['(a)', '(c)', '(d)'],
-    ['(a), (c) dan (d) menepati dirinya sebelum 360°.', '(b) hanya menepati dirinya selepas 360°, maka <b>tiada simetri putaran</b>.'], { fig: four([SV.poly(5), SV.letter('F'), SV.plus(), SV.letter('N')]) });
-  add('s', 'Antara bentuk berikut, yang manakah mempunyai simetri putaran peringkat tertinggi?', '(d)', ['(a)', '(b)', '(c)'],
-    ['(a) peringkat 2, (b) peringkat 3, (c) peringkat 4.', '(d) peringkat 6, maka <b>(d)</b> paling tinggi.'], { fig: four([SV.letter('H'), SV.poly(3), SV.plus(), SV.poly(6)]) });
-
-  /* Sukar (8) */
-  const pentL = (() => { const pts = reg(5, 100); return wrap(poly(pts) + pts.map(([x, y], i) => { const dx = x - 150, dy = y - 150, d = Math.hypot(dx, dy); return `<text x="${x + dx / d * 26}" y="${y + dy / d * 26 + 9}" text-anchor="middle" style="fill:var(--tx)" font-size="28" font-weight="800">${'ABCDE'[i]}</text>`; }).join('')); })();
-  add('k', 'Pentagon sekata ABCDE diputarkan ikut arah jam pada pusatnya. Tentukan peringkat simetri putaran apabila kedudukan A berada di kedudukan D.', 'Peringkat ketiga', ['Peringkat kedua', 'Peringkat keempat', 'Peringkat kelima'],
-    ['A → B → C → D.', 'A melalui 3 kedudukan.', 'Maka <b>peringkat ketiga</b>.'], { fig: pentL });
-  add('k', 'Pentagon sekata ABCDE diputarkan ikut arah jam pada pusatnya. Berapakah sudut putaran apabila kedudukan A berada di kedudukan C?', '144°', ['72°', '216°', '120°'],
-    ['Setiap langkah = 360° ÷ 5 = 72°.', 'A → B → C ialah 2 langkah.', 'Sudut = 2 × 72° = <b>144°</b>.'], { fig: pentL });
-  add('k', 'Sebuah heksagon sekata diputarkan pada pusatnya sebanyak 240°. Berapa kalikah heksagon itu telah menepati dirinya sepanjang putaran itu?', '4 kali', ['2 kali', '3 kali', '6 kali'],
-    ['Sudut terkecil = 360° ÷ 6 = 60°.', '240° ÷ 60° = <b>4 kali</b>.']);
-  add('k', `Sebuah segi empat sama berpusat pada titik ${P(3, 3)}. Bucu A berada pada ${P(5, 5)}. Segi empat sama itu diputarkan 90° lawan arah jam pada pusatnya. Nyatakan kedudukan baharu A.`, P(1, 5), [P(5, 1), P(1, 1), P(3, 5)],
-    ['Dari pusat (3, 3) ke A: 2 unit ke kanan, 2 unit ke atas.', 'Putaran 90° lawan arah jam: 2 unit ke kiri, 2 unit ke atas.', `Kedudukan baharu = <b>${P(1, 5)}</b>, iaitu kedudukan satu bucu lain.`]);
-  add('k', 'Sebuah kompas mempunyai lapan arah (Utara, Timur Laut, Timur, Tenggara, Selatan, Barat Daya, Barat, Barat Laut) yang sama jarak. Berapakah peringkat simetri putaran kompas itu?', 'Peringkat 8', ['Peringkat 4', 'Peringkat 2', 'Peringkat 16'],
-    ['Lapan arah yang sama jarak.', 'Kompas menepati dirinya setiap 360° ÷ 8 = 45°.', 'Peringkat = <b>8</b>.']);
-  add('k', 'Pada kompas lapan arah yang sama jarak, jarum diputarkan ikut arah jam dari Tenggara ke Barat Daya, kemudian ke Barat Laut. Berapakah jumlah sudut putaran?', '180°', ['90°', '135°', '225°'],
-    ['Setiap arah bersebelahan = 45°.', 'Tenggara → Selatan → Barat Daya → Barat → Barat Laut = 4 langkah.', '4 × 45° = <b>180°</b>.']);
-  add('k', 'Suatu logo mempunyai simetri putaran peringkat 3. Logo itu diputarkan 600° pada pusatnya. Berapa kalikah logo itu menepati dirinya?', '5 kali', ['3 kali', '6 kali', '4 kali'],
-    ['Sudut terkecil = 360° ÷ 3 = 120°.', '600° ÷ 120° = <b>5 kali</b>.']);
-  add('k', 'Sebuah bintang mempunyai simetri putaran peringkat 5. Bintang itu diputarkan 72° ikut arah jam, kemudian 144° lagi ikut arah jam. Adakah bintang itu kelihatan sama seperti asal? Berapakah jumlah sudut putaran?', 'Ya, 216°', ['Tidak, 216°', 'Ya, 180°', 'Tidak, 144°'],
-    ['Sudut terkecil = 360° ÷ 5 = 72°.', 'Jumlah = 72° + 144° = 216° = 3 × 72°.', 'Gandaan 72°, maka <b>ya, bintang kelihatan sama</b>.']);
-  return Q;
-})();
-/* ---------- sambungkan bank kepada Latihan, Lembaran, kuiz & game ---------- */
-const bankQ = it => ({ q: it.q, fig: it.fig || '', ans: it.ans || it.a, work: it.work || [] });
-const bankMcq = it => { const o = shuffle([it.a, ...it.x]); return { type: 'mcq', q: it.q, fig: it.fig || '', opts: o, c: o.indexOf(it.a), work: it.work || [] }; };
-const bankLv = (sub, L) => { const B = BANK[sub], want = ['m', 's', 'k'][L] || 'm', p = B.filter(it => it.l === want); return p.length ? p : B; };
-const GEN = {}, WG = {}, WSPLAN = {}, CQT = {};
-Object.keys(BANK).forEach(sub => {
-  const B = BANK[sub], by = l => B.filter(it => it.l === l);
-  GEN[sub] = { m: by('m').map(it => () => bankQ(it)), s: by('s').map(it => () => bankQ(it)), k: by('k').map(it => () => bankQ(it)) };
-  WSPLAN[sub] = ['m', 's', 'k'].map(l => { WG['bk' + sub + l] = i => bankQ(by(l)[i]); return [l, 'bk' + sub + l, by(l).length]; }).filter(r => r[2]);
-  CQT[sub] = SHORT[sub] + ' (' + sub + ')';
-});
-function cq(level, types) {
-  const pool = (types || []).filter(t => BANK[t]), ty = pick(pool.length ? pool : Object.keys(BANK));
-  return bankMcq(pick(bankLv(ty, level)));
+  throw new Error('imLetak gagal');
 }
-function gq(level) {   // Cabaran 60 Saat & game: pilihan jawapan pendek sahaja
-  for (let k = 0; k < 40; k++) {
-    const p = bankLv(pick(Object.keys(BANK)), level).filter(it => [it.a, ...it.x].every(s => !/class="vec"/.test(s) && mathPlain(s).replace(/<[^>]+>/g, '').length <= 24));
-    if (p.length) return bankMcq(pick(p));
+
+/* =================== rajah pada grid =================== */
+const imDlm = (p, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > p[1]) !== (P[j][1] > p[1]) && p[0] < (P[j][0] - P[i][0]) * (p[1] - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+const imTepi = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+// titik paling dalam poligon (tempat label)
+function imTengah(P, paksi) { // paksi: elakkan nombor pada paksi-x dan paksi-y
+  const [a, b, c, d] = imBB(P); let best = [a, c], m = -1;
+  for (let x = a; x <= b; x += .25) for (let y = c; y <= d; y += .25) if (imDlm([x, y], P)) { const s = Math.min(...P.map((q, i) => imTepi([x, y], q, P[(i + 1) % P.length]))) * (paksi && (y > -.95 && y < .3 || x > -.95 && x < .3) ? .3 : 1); if (s > m + 1e-9) { m = s; best = [x, y]; } }
+  return best;
+}
+// label bucu di luar poligon
+function imBucu(P, huruf, c) {
+  const n = P.length, luas = P.reduce((s, [x, y], i) => s + x * P[(i + 1) % n][1] - P[(i + 1) % n][0] * y, 0);
+  return P.map(([x, y], i) => {
+    const [ax, ay] = P[(i + n - 1) % n], [bx, by] = P[(i + 1) % n], a = [x - ax, y - ay], b = [x - bx, y - by], la = Math.hypot(...a), lb = Math.hypot(...b);
+    let dx = a[0] / la + b[0] / lb, dy = a[1] / la + b[1] / lb; if ((a[0] * (by - y) - a[1] * (bx - x)) * luas < 0) { dx = -dx; dy = -dy; }
+    const d = Math.hypot(dx, dy) || 1; return { t: 'text', x: x + dx / d * .55, y: y + dy / d * .55, s: huruf[i], c: c || 'tx' };
+  });
+}
+const imS = (x, y, s, c = 'tx', sz = 17, anchor = 'middle', it = 1) => `<text x="${+(+x).toFixed(1)}" y="${+(+y + sz * .35).toFixed(1)}" text-anchor="${anchor}" font-size="${sz}" font-weight="700"${it ? ' font-style="italic"' : ''} style="fill:var(--${c});stroke:var(--diag);stroke-width:4;paint-order:stroke;stroke-linejoin:round">${s}</text>`;
+// o = { items, axes, extra: titik yang mesti muat, tepi, u }
+function imGrid(o) {
+  const all = (o.extra || []).slice(), it = o.items;
+  it.forEach(i => { if (i.pts) all.push(...i.pts); if (i.t === 'pt' || i.t === 'text') all.push([i.x, i.y]); if (i.t === 'line') all.push(i.a, i.b); });
+  if (o.axes) all.push([0, 0]);
+  const mg = o.tepi == null ? 1 : o.tepi, xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  let x0 = Math.floor(Math.min(...xs)) - mg, x1 = Math.ceil(Math.max(...xs)) + mg, y0 = Math.floor(Math.min(...ys)) - mg, y1 = Math.ceil(Math.max(...ys)) + mg;
+  while (x1 - x0 < 8) { x1++; if (x1 - x0 < 8) x0--; } while (y1 - y0 < 6) { y1++; if (y1 - y0 < 6) y0--; }
+  const u = o.u || 32, pad = o.axes ? 24 : 10, W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad, X = x => +(pad + (x - x0) * u).toFixed(1), Y = y => +(pad + (y1 - y) * u).toFixed(1);
+  let s = '', L = '', F = '';
+  for (let x = x0; x <= x1; x++) s += `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" style="stroke:var(--grid)" stroke-width="1.5"/>`;
+  for (let y = y0; y <= y1; y++) s += `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" style="stroke:var(--grid)" stroke-width="1.5"/>`;
+  if (o.axes) {
+    s += `<path d="M${X(x0)} ${Y(0)}H${X(x1) + 8}m-8 -5l9 5l-9 5M${X(0)} ${Y(y0)}V${Y(y1) - 8}m-5 8l5 -9l5 9" fill="none" style="stroke:var(--mu)" stroke-width="2.2"/>`;
+    const st = Math.max(x1 - x0, y1 - y0) > 13 ? 2 : 1;
+    for (let x = x0; x <= x1; x++) if (x && x % st === 0) L += imS(X(x), Y(0) + 13, fmt(x), 'mu', 12, 'middle', 0);
+    for (let y = y0; y <= y1; y++) if (y && y % st === 0) L += imS(X(0) - 6, Y(y), fmt(y), 'mu', 12, 'end', 0);
+    L += imS(X(0) - 7, Y(0) + 12, 'O', 'mu', 13, 'end') + imS(X(x1) + 15, Y(0) + 13, 'x', 'mu', 15) + imS(X(0) + 13, Y(y1) - 12, 'y', 'mu', 15);
   }
-  return cq(level);
+  it.forEach(i => {
+    const c = `var(--${i.c || 'tr'})`, ps = i.pts && i.pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+    if (i.t === 'poly') { s += `<polygon${i.n ? ` data-n="${i.n}"` : ''} points="${ps}" style="fill:${c};fill-opacity:.22;stroke:${c}" stroke-width="3" stroke-linejoin="round"${i.dash ? ' stroke-dasharray="8 5"' : ''}/>`; if (i.l) { const m = imTengah(i.pts, o.axes); F += imS(X(m[0]), Y(m[1]), i.l, 'tx', 17); } }
+    if (i.t === 'garis') s += `<polyline points="${ps}" fill="none" style="stroke:${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (i.t === 'line') {
+      s += `<line x1="${X(i.a[0])}" y1="${Y(i.a[1])}" x2="${X(i.b[0])}" y2="${Y(i.b[1])}" style="stroke:${c}" stroke-width="${i.w || 2.6}"${i.dash ? ' stroke-dasharray="7 5"' : ''}/>`;
+      if (i.arrow) { const an = Math.atan2(Y(i.b[1]) - Y(i.a[1]), X(i.b[0]) - X(i.a[0])), q = k => `${(X(i.b[0]) - 14 * Math.cos(an + k)).toFixed(1)} ${(Y(i.b[1]) - 14 * Math.sin(an + k)).toFixed(1)}`; s += `<path d="M${q(.45)}L${X(i.b[0])} ${Y(i.b[1])}L${q(-.45)}" fill="none" style="stroke:${c}" stroke-width="2.6"/>`; }
+    }
+    if (i.t === 'pt') { F += `<circle data-n="${i.l || ''}" cx="${X(i.x)}" cy="${Y(i.y)}" r="5.5" style="fill:${c}"/>`; if (i.l) F += imS(X(i.x) + (i.dx == null ? 14 : i.dx), Y(i.y) + (i.dy == null ? -13 : i.dy), i.l, 'tx', 17); }
+    if (i.t === 'text') F += imS(X(i.x), Y(i.y), i.s, i.c || 'tx', i.sz || 17, 'middle', i.it == null ? 1 : i.it);
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" data-g="${x0},${y1},${u},${pad}" role="img" aria-label="${esc(o.label || 'Rajah pada grid segi empat sama')}" font-family="Inter, sans-serif">${s}${L}${F}</svg>`;
+}
+const imPoly = (pts, c, l, dash) => ({ t: 'poly', pts, c, l, dash, n: l }), imTk = (p, l, c, dx, dy) => ({ t: 'pt', x: p[0], y: p[1], l, c: c || 'pk', dx, dy }), imLn = (a, b, c, dash, w) => ({ t: 'line', a, b, c, dash, w });
+// garis pantulan melintasi rajah, dari lo ke hi
+function imPaksi(T, lo, hi) { const c = T.c || 0; return T.ax === 'v' || T.ax === 'y' ? [[c, lo], [c, hi]] : T.ax === 'h' || T.ax === 'x' ? [[lo, c], [hi, c]] : T.ax === 'd' ? [[lo, lo], [hi, hi]] : [[lo, -lo], [hi, -hi]]; }
+// dua bentuk sebelah-menyebelah (tanpa paksi)
+function imPasang(sh, op, lab) {
+  const A = IMSHP[sh], B0 = imNrm(IMOP[op](A)), h = Math.max(imH(A), imH(B0)), a = A.map(p => [p[0], p[1] + Math.floor((h - imH(A)) / 2)]), b = B0.map(p => [p[0] + imW(A) + 2, p[1] + Math.floor((h - imH(B0)) / 2)]);
+  const it = [Object.assign(imPoly(a, 'tr'), { n: 'O' }), Object.assign(imPoly(b, 'pa'), { n: 'I' })];
+  if (lab) it.push({ t: 'text', x: imW(A) / 2, y: h + .5, s: 'Objek', c: 'tr', sz: 15, it: 0 }, { t: 'text', x: imW(A) + 2 + imW(B0) / 2, y: h + .5, s: 'Imej', c: 'pa', sz: 15, it: 0 });
+  return imGrid({ items: it, label: 'Dua bentuk pada grid segi empat sama' });
+}
+// panel (a), (b), (c), (d)
+function imPanel(figs, kol = 2) {
+  const vb = s => s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number), cw = Math.max(...figs.map(s => vb(s)[0])), ch = Math.max(...figs.map(s => vb(s)[1])), W = kol * cw + (kol - 1) * 22, H = Math.ceil(figs.length / kol) * (ch + 40);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rajah (a) hingga (${'abcdef'[figs.length - 1]})" font-family="Inter, sans-serif">${figs.map((f, i) => { const [w, h] = vb(f), x = (i % kol) * (cw + 22), y = Math.floor(i / kol) * (ch + 40); return `<text x="${x + 12}" y="${y + 30}" style="fill:var(--tx)" font-size="24" font-weight="700">(${'abcdef'[i]})</text><svg x="${x + (cw - w) / 2}" y="${y + 34}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${f.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>`; }).join('')}</svg>`;
+}
+/* rajah tanpa grid (koordinat piksel) */
+const imSvg = (W, H, s, l) => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(l)}" font-family="Inter, sans-serif">${s}</svg>`;
+const imPg = (pts, c = 'tr', o = .22) => `<polygon points="${pts.map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ')}" style="fill:var(--${c});fill-opacity:${o};stroke:var(--${c})" stroke-width="3" stroke-linejoin="round"/>`;
+const imArah = (p, a, s) => { const d = Math.hypot(a[0] - p[0], a[1] - p[1]); return [(a[0] - p[0]) / d * s, (a[1] - p[1]) / d * s]; };
+const imSiku = (p, a, b, s = 14) => { const u = imArah(p, a, s), v = imArah(p, b, s); return `<path d="M${(p[0] + u[0]).toFixed(1)} ${(p[1] + u[1]).toFixed(1)}L${(p[0] + u[0] + v[0]).toFixed(1)} ${(p[1] + u[1] + v[1]).toFixed(1)}L${(p[0] + v[0]).toFixed(1)} ${(p[1] + v[1]).toFixed(1)}" fill="none" style="stroke:var(--tx)" stroke-width="2"/>`; };
+const imLengkok = (p, a, b, s) => { const u = imArah(p, a, s), v = imArah(p, b, s), k = u[0] * v[1] - u[1] * v[0] > 0 ? 1 : 0; return `<path d="M${(p[0] + u[0]).toFixed(1)} ${(p[1] + u[1]).toFixed(1)}A${s} ${s} 0 0 ${k} ${(p[0] + v[0]).toFixed(1)} ${(p[1] + v[1]).toFixed(1)}" fill="none" style="stroke:var(--am)" stroke-width="2.5"/>`; };
+const imSkala = (x, y) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="13" style="fill:var(--mu)">Rajah tidak mengikut skala</text>`;
+
+/* =================== QV: satu cara tanya bagi setiap jenis =================== */
+const QV = { im: [d => ({ q: d.q })] };
+const imQ = (q, ans, work, fig, figAns, lukis) => GEN_LQ('im', { q, ans, work }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, lukis ? { kind: 'lukis' } : {}));
+const imCer = (S, r, i) => { const o = S[i == null ? r.i(0, S.length - 1) : i % S.length](r); return imQ(o.q, o.ans, o.work, o.fig, o.figAns); };
+const IM = {};
+
+/* =================== 11.1 TRANSFORMASI =================== */
+const IMIST = [
+  ['Bentuk asal sebelum transformasi berlaku dinamakan ____, manakala bentuk selepas transformasi dinamakan ____.', 'Objek; imej', 'Transformasi memetakan objek kepada imej.'],
+  ['Dua objek adalah ____ jika kedua-duanya mempunyai bentuk dan saiz yang sama.', 'Kongruen', 'Kongruen ialah perihal sama bentuk dan sama saiz.'],
+  ['____ ialah hala sesuatu objek, contohnya arah jam, lawan arah jam, sebelah kiri dan sebelah kanan.', 'Orientasi', 'Orientasi menunjukkan hala sesuatu objek.'],
+  ['Dalam suatu transformasi, setiap titik pada objek berpadanan dengan ____ titik sahaja pada imej.', 'Satu', 'Transformasi ialah padanan satu-dengan-satu antara titik pada objek dengan titik pada imej.'],
+  ['Duit syiling 5 sen dan duit syiling 50 sen berbentuk bulat tetapi berlainan saiz. Kedua-duanya adalah ____ tetapi bukan kongruen.', 'Serupa', 'Bentuknya sama tetapi saiznya tidak sama.']
+];
+IM.istilah = (r, i) => { const [q, a, w] = i == null ? r.p(IMIST) : IMIST[i % IMIST.length]; return imQ(`Lengkapkan ayat yang berikut.<br>${q}`, a, [w]); };
+const IMHAR = [
+  ['Sebuah lif bergerak dari tingkat 2 ke tingkat 7.', 'lif itu', 'Kedudukan', 'Lif itu berpindah tempat. Bentuk, saiz dan orientasinya tidak berubah.'],
+  ['Jarum minit sebuah jam bergerak dari angka 12 ke angka 3.', 'jarum minit itu', 'Kedudukan dan orientasi', 'Jarum minit itu berpusing pada pusat jam. Bentuk dan saiznya tidak berubah.'],
+  ['Puan Rohana menolak sebuah almari sejauh 2 m ke kanan tanpa memusingkannya.', 'almari itu', 'Kedudukan', 'Almari itu dialihkan mengikut satu arah sahaja. Bentuk, saiz dan orientasinya tidak berubah.'],
+  ['Gambar sebuah kereta dikecilkan pada skrin telefon tanpa mengubah rupa bentuknya.', 'gambar itu', 'Saiz', 'Rupa bentuk gambar itu kekal, tetapi ukurannya menjadi lebih kecil.'],
+  ['Devi menggolek seketul plastisin berbentuk kubus sehingga menjadi silinder.', 'plastisin itu', 'Bentuk', 'Kubus telah bertukar menjadi silinder.'],
+  ['Jia Hao membalikkan sekeping kad berbentuk huruf L dari sebelah kiri ke sebelah kanan mejanya, seperti menyelak halaman buku.', 'kad itu', 'Kedudukan dan orientasi', 'Kad itu dibalikkan dan berpindah tempat. Bentuk dan saiznya tidak berubah.'],
+  ['Lampu suluh digerakkan mendekati tangan sehingga bayang-bayang tangan di dinding menjadi lebih besar.', 'bayang-bayang itu', 'Saiz', 'Bayang-bayang itu membesar tetapi rupa bentuknya kekal.']
+];
+IM.harian = (r, i) => { const [s, b, a, w] = i == null ? r.p(IMHAR) : IMHAR[i % IMHAR.length]; return imQ(`${s}<br>Antara bentuk, saiz, kedudukan dan orientasi, yang manakah berubah pada ${b}?`, a, [w]); };
+IM.transf = (r, i) => {
+  const ok = i == null ? r.i(0, 1) : i % 2 === 0, sh = r.p(ok ? IMKEYS : ['L', 'trap', 'empat', 'lima', 'bendera']), op = r.p(ok ? ['r90', 'r180', 'pv', 'sama', 'ph', 'r270'] : ['ricih', 'regang']);
+  return imQ('Adakah gambar rajah ini menunjukkan suatu transformasi? Berikan sebab untuk jawapan anda.', ok ? 'Ya, kerana rupa bentuk objek tidak berubah.' : 'Bukan, kerana rupa bentuk objek telah berubah.', ['Bandingkan panjang sisi dan sudut objek dengan imej.', ...(ok ? ['Semua sisi dan sudut yang sepadan adalah sama.', op === 'sama' ? 'Hanya kedudukannya berubah.' : 'Hanya kedudukan dan orientasinya berubah.'] : ['Panjang sisi yang sepadan tidak sama.', 'Maka, rupa bentuk objek telah berubah.'])], imPasang(sh, op, 1));
+};
+const imKJ = op => op === 'besar' ? 'S' : op === 'ricih' || op === 'regang' ? 'B' : 'Y';
+const IMKB = { Y: ['Kongruen, kerana bentuk dan saiznya sama.', 'Bentuk dan saiz kedua-dua bentuk adalah sama.'], S: ['Tidak kongruen, kerana saiznya tidak sama.', 'Bentuknya sama, tetapi panjang sisi yang sepadan tidak sama.'], B: ['Tidak kongruen, kerana bentuknya tidak sama.', 'Sudut dan sisi kedua-dua bentuk tidak sepadan.'] };
+const IMLIMA = ['L', 'trap', 'empat', 'lima', 'bendera'];
+IM.kong = (r, i) => { const op = i == null ? r.p(['r90', 'pv', 'r180', 'besar', 'besar', 'ricih']) : ['r90', 'besar', 'pv', 'ricih', 'r180'][i % 5], k = imKJ(op), [a, w] = IMKB[k]; return imQ('Adakah pasangan bentuk ini kongruen? Nyatakan sebabnya.', a, ['Kongruen bermaksud sama bentuk dan sama saiz.', w, k === 'Y' ? 'Orientasi yang berlainan tidak diambil kira.' : 'Maka, pasangan bentuk itu tidak kongruen.'], imPasang(r.p(IMLIMA), op)); };
+const IMHF = [['ABCDEF', 'PQRSTU'], ['KLMNPQ', 'RSTUVW'], ['EFGHJK', 'UVWXYZ']];
+// objek dan imej berlabel bucu; huruf imej dimulakan di bucu yang lain supaya padanan mesti dicari daripada bentuk
+function imPadan(r) {
+  const S = IMSHP[r.p(IMLIMA)].map(p => [p[0] * 2, p[1] * 2]), n = S.length, [h1, h2] = r.p(IMHF), a = h1.slice(0, n).split(''), k = r.i(1, n - 1), h = h2.slice(0, n).split(''), b = a.map((_, i) => h[(i + k) % n]);
+  const B0 = imNrm(IMOP[r.p(['r90', 'r180', 'pv', 'r270'])](S)), H = Math.max(imH(S), imH(B0)), A = S.map(p => [p[0], p[1] + Math.floor((H - imH(S)) / 2)]), B = B0.map(p => [p[0] + imW(S) + 3, p[1] + Math.floor((H - imH(B0)) / 2)]);
+  return { n, a, b, nmA: a.join(''), nmB: h.join(''), I: c => b[a.indexOf(c)], fig: imGrid({ items: [Object.assign(imPoly(A, 'tr'), { n: a.join('') }), Object.assign(imPoly(B, 'pa'), { n: b.join('') }), ...imBucu(A, a), ...imBucu(B, b)], u: 26, label: 'Objek dan imej dengan label bucu' }) };
+}
+IM.imejTitik = r => { const d = imPadan(r), k = r.i(0, d.n - 1), s = r.i(0, 3) === 0; return imQ(`Gambar rajah menunjukkan ${imI(d.nmA)} ialah objek, manakala ${imI(d.nmB)} ialah imej.<br>Nyatakan ${s ? `objek bagi titik ${imI(d.b[k])}` : `imej bagi titik ${imI(d.a[k])}`}.`, `Titik ${imI(s ? d.a[k] : d.b[k])}`, ['Padankan bucu objek dengan bucu imej yang berada pada tempat yang sama dalam bentuk itu.', d.a.map((c, i) => `${imI(c)} → ${imI(d.b[i])}`).join(', ')], d.fig); };
+IM.imejABC = r => {
+  const d = imPadan(r), n = d.n, i = r.i(0, n - 1), j = r.i(0, n - 1), k = r.i(0, n - 1), at = x => d.a[(x + n) % n], S = [at(j), at(j + 1)], U = [at(k - 1), at(k), at(k + 1)];
+  return imQ(imJ(`Gambar rajah menunjukkan ${imI(d.nmA)} ialah objek, manakala ${imI(d.nmB)} ialah imej. Nyatakan imej bagi`, `titik ${imI(d.a[i])}.`, `garisan ${imI(S.join(''))}.`, `∠${imI(U.join(''))}.`), imA(`Titik ${imI(d.b[i])}`, `Garisan ${imI(S.map(d.I).join(''))}`, `∠${imI(U.map(d.I).join(''))}`), ['Padankan setiap bucu objek dengan bucu imej.', d.a.map((c, m) => `${imI(c)} → ${imI(d.b[m])}`).join(', '), 'Tulis huruf imej mengikut tertib huruf objek.'], d.fig);
+};
+IM.pilihBukan = r => {
+  const c = r.i(0, 3), ops = imSh(r, ['r90', 'pv', 'sama', 'r180', 'ph']), sh = imSh(r, IMLIMA);
+  return imQ('Antara gambar rajah berikut, yang manakah menunjukkan <b>bukan</b> suatu transformasi?', `Rajah (${'abcd'[c]}), kerana rupa bentuk objek telah berubah.`, [`Dalam gambar rajah ${imList([0, 1, 2, 3].filter(i => i !== c).map(i => `(${'abcd'[i]})`))}, rupa bentuk objek tidak berubah.`, `Dalam gambar rajah (${'abcd'[c]}), panjang sisi yang sepadan tidak sama.`], imPanel([0, 1, 2, 3].map(i => imPasang(sh[i], i === c ? r.p(['ricih', 'regang']) : ops[i], 1))));
+};
+IM.kong4 = r => {
+  const T = imSh(r, ['Y', 'Y', 'S', 'B']), sh = imSh(r, ['L', 'trap', 'empat', 'bendera']), op = { Y: ['r90', 'pv', 'r180'], S: ['besar'], B: ['ricih', 'regang'] }, y = [0, 1, 2, 3].filter(i => T[i] === 'Y').map(i => `(${'abcd'[i]})`);
+  return imQ('Kenal pasti pasangan yang kongruen dan nyatakan sebabnya.', `Pasangan ${y.join(' dan ')}, kerana bentuk dan saiznya sama.`, T.map((t, i) => `(${'abcd'[i]}) ${IMKB[t][0]}`), imPanel(sh.map((s, i) => imPasang(s, r.p(op[T[i]])))));
+};
+IM.jadualSeg = r => {
+  const [a, b] = r.p([['PQR', 'CBA'], ['KLM', 'ZYX'], ['DEF', 'TSR'], ['ABC', 'HGF']]), S = [[0, 4], [0, 0], [6, 0]], B = [[14, 0], [14, 4], [8, 4]], [s1, s2] = imSh(r, [[1, 0], [1, 2], [0, 2]]).slice(0, 2), [u1, u2] = imSh(r, [[0, 1, 2], [1, 2, 0], [2, 0, 1]]).slice(0, 2), t = (h, x) => imI(x.map(i => h[i]).join('')), k = '&nbsp;';
+  const tb = v => imTbl(['Segi tiga', 'Sisi', 'Sisi', 'Sudut', 'Sudut'], [[imI(a), ...v[0]], [imI(b), ...v[1]]]);
+  const g = imGrid({ items: [imPoly(S, 'tr'), imPoly(B, 'pa'), ...imBucu(S, a.split('')), ...imBucu(B, b.split(''))], u: 26, label: 'Dua segi tiga yang kongruen' });
+  return imQ('Gambar rajah menunjukkan dua segi tiga yang kongruen. Lengkapkan jadual dengan sisi dan sudut yang sepadan.', `Sisi: ${t(b, s1)} dan ${t(a, s2)}<br>Sudut: ∠${t(b, u1)} dan ∠${t(a, u2)}`, [`Padankan bucu: ${[0, 1, 2].map(i => `${imI(a[i])} dan ${imI(b[i])}`).join(', ')}.`, 'Sisi yang sepadan adalah sama panjang dan sudut yang sepadan adalah sama besar.'], g + tb([[t(a, s1), k, '∠' + t(a, u1), k], [k, t(b, s2), k, '∠' + t(b, u2)]]), g + tb([[t(a, s1), t(a, s2), '∠' + t(a, u1), '∠' + t(a, u2)], [t(b, s1), t(b, s2), '∠' + t(b, u1), '∠' + t(b, u2)]]));
+};
+const IMBS1 = [
+  ['Semua segi empat sama adalah kongruen.', 0, 'Bentuknya sama, tetapi panjang sisinya boleh berbeza. Contohnya, segi empat sama bersisi 3 cm dan bersisi 5 cm tidak kongruen.'],
+  ['Dua segi tiga yang sama luas pasti kongruen.', 0, 'Contohnya, segi tiga dengan tapak 6 cm dan tinggi 2 cm sama luas dengan segi tiga bertapak 4 cm dan tinggi 3 cm, tetapi bentuknya berbeza.'],
+  ['Dua bentuk yang kongruen pasti mempunyai perimeter yang sama.', 1, 'Semua sisi yang sepadan adalah sama panjang.'],
+  ['Dua bulatan yang mempunyai diameter yang sama adalah kongruen.', 1, 'Bentuk dan saiz kedua-dua bulatan itu sama.'],
+  ['Dua bentuk tidak lagi kongruen apabila salah satu daripadanya diterbalikkan.', 0, 'Orientasi tidak diambil kira. Bentuk dan saiznya masih sama.'],
+  ['Dua segi tiga yang mempunyai sudut-sudut yang sama pasti kongruen.', 0, 'Kedua-dua segi tiga itu serupa, tetapi saiznya boleh berbeza.']
+];
+IM.bs1 = (r, i) => { const [s, ok, w] = i == null ? r.p(IMBS1) : IMBS1[i % IMBS1.length], N = i == null ? r.p(IMNAMA) : IMNAMA[(3 * i + 1) % 8]; return imQ(`${N} berkata, “${s}”<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `${ok ? 'Betul' : 'Tidak betul'}. ${w}`, ['Kongruen bermaksud sama bentuk dan sama saiz.', w]); };
+const IMK11 = [
+  r => { const [a, x, m] = r.p([[48, 32, 2], [35, 25, 3], [62, 27, 2], [40, 20, 4]]), c = 180 - a - m * x; return { q: imJ(`Segi tiga ${imI('ABC')} dan segi tiga ${imI('PQR')} adalah kongruen. Bucu ${imI('A')}, ${imI('B')} dan ${imI('C')} masing-masing sepadan dengan bucu ${imI('P')}, ${imI('Q')} dan ${imI('R')}.<br>Diberi ∠${imI('BAC')} = ${a}°, ∠${imI('ABC')} = ${m}${imI('x')} dan ∠${imI('PRQ')} = ${c}°. Cari nilai ${imI('x')}.`), ans: `${imI('x')} = ${x}°`, work: [`∠${imI('ACB')} = ∠${imI('PRQ')} = ${c}°`, `${m}${imI('x')} = 180° − ${a}° − ${c}° = ${m * x}°`, `${imI('x')} = ${m * x}° ÷ ${m} = ${x}°`] }; },
+  r => { const [a, b, n] = r.p([[15, 10, 3], [20, 8, 4], [18, 12, 3], [25, 12, 4]]), p = n * b; return { q: imJ(`${r.p(['Farhana', 'Mei Ling', 'Shanti'])} mempunyai ${n} keping kad yang kongruen. Setiap kad berbentuk segi empat tepat dengan ukuran ${a} cm × ${b} cm. Semua kad itu dicantumkan pada sisi ${a} cm untuk membentuk sebuah segi empat tepat yang lebih besar.`, 'Cari panjang dan lebar segi empat tepat yang besar itu.', 'Hitung perimeternya.'), ans: imA(`${Math.max(a, p)} cm dan ${Math.min(a, p)} cm`, `${2 * (a + p)} cm`), work: [`Satu sisi kekal ${a} cm. Sisi yang satu lagi = ${n} × ${b} = ${p} cm`, `Perimeter = 2 × (${Math.max(a, p)} + ${Math.min(a, p)}) = ${2 * (a + p)} cm`] }; },
+  r => { const [p, l] = r.p([[12, 8], [16, 10], [14, 6], [20, 12]]), N = r.p(['Kamal', 'Suresh', 'Li Wei']); return { q: imJ(`Gambar rajah menunjukkan segi empat tepat ${imI('ABCD')}. Dua pepenjurunya bersilang di ${imI('O')} dan membentuk empat segi tiga.`, `Nyatakan segi tiga yang kongruen dengan segi tiga ${imI('OAB')}.`, `${N} berkata keempat-empat segi tiga itu kongruen kerana luasnya sama. Adakah ${N} betul? Berikan sebab untuk jawapan anda.`), ans: imA(`Segi tiga ${imI('OCD')}`, `Tidak betul. Keempat-empat segi tiga itu sama luas, tetapi bentuk segi tiga ${imI('OAB')} dan segi tiga ${imI('OBC')} tidak sama.`), work: [`${imI('AB')} = ${imI('CD')} = ${p} cm dan ${imI('OA')} = ${imI('OB')} = ${imI('OC')} = ${imI('OD')}. Maka, segi tiga ${imI('OAB')} dan ${imI('OCD')} adalah kongruen.`, `Luas ${imI('OAB')} = ${fr(1, 2)} × ${p} × ${l / 2} = ${p * l / 4} cm²`, `Luas ${imI('OBC')} = ${fr(1, 2)} × ${l} × ${p / 2} = ${p * l / 4} cm²`, `Tapak ${imI('OAB')} ialah ${p} cm, tetapi tapak ${imI('OBC')} ialah ${l} cm. Maka, kedua-duanya tidak kongruen.`], fig: imSvg(400, 262, imPg([[40, 40], [340, 40], [340, 200], [40, 200]]) + '<path d="M40 40L340 200M340 40L40 200" style="stroke:var(--tr)" stroke-width="2.5"/>' + imS(26, 28, 'A') + imS(352, 28, 'B') + imS(352, 212, 'C') + imS(26, 212, 'D') + imS(190, 96, 'O') + imS(190, 24, `${p} cm`, 'mu', 15, 'middle', 0) + imS(348, 120, `${l} cm`, 'mu', 15, 'start', 0) + imSkala(200, 252), 'Segi empat tepat ABCD dengan dua pepenjuru') }; },
+  r => { const [p, q, h] = r.p([[90, 60, 80], [110, 70, 60], [130, 80, 100], [100, 50, 120]]), W = p + q, x1 = 40 + p * 300 / W, x2 = 40 + q * 300 / W; return { q: imJ(`Encik Azman mencantumkan dua keping papan yang kongruen untuk membuat sebuah papan tanda berbentuk segi empat tepat seperti dalam gambar rajah. Setiap papan berbentuk trapezium.`, 'Hitung panjang papan tanda itu.', 'Hitung luas, dalam cm², setiap keping papan.'), ans: imA(`${W} cm`, `${imRibu(W * h / 2)} cm²`), work: ['Kedua-dua trapezium adalah kongruen, jadi sisi yang sepadan adalah sama panjang.', `Panjang papan tanda = ${p} + ${q} = ${W} cm`, `Luas papan tanda = ${W} × ${h} = ${imRibu(W * h)} cm²`, `Luas setiap keping papan = ${imRibu(W * h)} ÷ 2 = ${imRibu(W * h / 2)} cm²`], fig: imSvg(400, 244, imPg([[40, 50], [x1, 50], [x2, 180], [40, 180]]) + imPg([[x1, 50], [340, 50], [340, 180], [x2, 180]], 'pa') + imS((40 + x1) / 2, 32, `${p} cm`, 'mu', 15, 'middle', 0) + imS((40 + x2) / 2, 198, `${q} cm`, 'mu', 15, 'middle', 0) + imS(348, 115, `${h} cm`, 'mu', 14, 'start', 0) + imSiku([40, 50], [x1, 50], [40, 180]) + imSiku([40, 180], [x2, 180], [40, 50]) + imSiku([340, 50], [x1, 50], [340, 180]) + imSiku([340, 180], [x2, 180], [340, 50]) + imSkala(200, 232), 'Dua trapezium yang kongruen dicantumkan menjadi segi empat tepat') }; },
+  r => { const [x, y, c] = r.p([[4, 10, 6], [5, 13, 8], [3, 12, 9], [6, 14, 7]]), AB = 2 * x + 1, BC = y - 3; return { q: imJ(`Segi tiga ${imI('ABC')} dan segi tiga ${imI('KLM')} adalah kongruen. ${imI('A')}, ${imI('B')} dan ${imI('C')} masing-masing sepadan dengan ${imI('K')}, ${imI('L')} dan ${imI('M')}.<br>Diberi ${imI('AB')} = (2${imI('x')} + 1) cm, ${imI('BC')} = ${BC} cm, ${imI('AC')} = ${c} cm, ${imI('KL')} = ${AB} cm dan ${imI('LM')} = (${imI('y')} − 3) cm.`, `Cari nilai ${imI('x')} dan nilai ${imI('y')}.`, `Hitung perimeter segi tiga ${imI('KLM')}.`), ans: imA(`${imI('x')} = ${x}, ${imI('y')} = ${y}`, `${AB + BC + c} cm`), work: [`${imI('AB')} = ${imI('KL')}: 2${imI('x')} + 1 = ${AB}, maka ${imI('x')} = ${x}`, `${imI('LM')} = ${imI('BC')}: ${imI('y')} − 3 = ${BC}, maka ${imI('y')} = ${y}`, `Perimeter = ${AB} + ${BC} + ${c} = ${AB + BC + c} cm`] }; },
+  r => { const [a, b, k, d] = r.p([[10, 15, 2, 5], [9, 12, 3, 4], [8, 10, 2, 3], [6, 9, 2, 4]]); return { q: imJ(`Sekeping gambar asal berukuran ${a} cm × ${b} cm dicetak semula sebanyak tiga kali. Jadual menunjukkan ukuran ketiga-tiga cetakan itu.`, 'Cetakan yang manakah kongruen dengan gambar asal?', 'Cetakan yang manakah serupa dengan gambar asal tetapi tidak kongruen? Berikan sebab untuk jawapan anda.'), ans: imA(`Cetakan ${imI('Q')}`, `Cetakan ${imI('P')}, kerana kedua-dua sisinya ${k} kali panjang sisi gambar asal.`), work: [`Cetakan ${imI('P')}: ${k * a} ÷ ${a} = ${k} dan ${k * b} ÷ ${b} = ${k}. Bentuknya sama, tetapi saiznya berbeza.`, `Cetakan ${imI('Q')}: ukurannya sama dengan gambar asal, cuma orientasinya berbeza.`, `Cetakan ${imI('R')}: ${a + d} ÷ ${a} tidak sama dengan ${b + d} ÷ ${b}, jadi bentuknya tidak sama.`], fig: imTbl(['Cetakan', 'Ukuran'], [[imI('P'), `${k * a} cm × ${k * b} cm`], [imI('Q'), `${b} cm × ${a} cm`], [imI('R'), `${a + d} cm × ${b + d} cm`]]) }; }
+];
+IM.k11 = (r, i) => imCer(IMK11, r, i);
+// bahagikan bentuk kepada bahagian yang kongruen (melukis)
+const IMBHG = [
+  ['sebuah bentuk L', [[0, 0], [4, 0], [4, 2], [2, 2], [2, 4], [0, 4]], 'empat', [[[2, 0], [2, 1]], [[1, 1], [3, 1]], [[3, 1], [3, 2]], [[1, 1], [1, 3]], [[0, 2], [1, 2]], [[1, 3], [2, 3]]], 'empat bentuk L yang kecil, setiap satu meliputi 3 petak'],
+  ['sebuah heksagon', [[0, 2], [2, 0], [6, 0], [8, 2], [6, 4], [2, 4]], 'dua', [[[0, 2], [8, 2]]], 'dua trapezium'],
+  ['sebuah segi empat tepat', [[0, 0], [6, 0], [6, 4], [0, 4]], 'empat', [[[3, 0], [3, 4]], [[0, 2], [6, 2]]], 'empat segi empat tepat berukuran 3 unit × 2 unit'],
+  ['sebuah segi empat sama', [[0, 0], [4, 0], [4, 4], [0, 4]], 'empat', [[[0, 0], [4, 4]], [[0, 4], [4, 0]]], 'empat segi tiga sama kaki'],
+  ['sebuah segi empat selari', [[0, 0], [6, 0], [8, 4], [2, 4]], 'dua', [[[0, 0], [8, 4]]], 'dua segi tiga']
+];
+IM.bahagi = (r, i) => { const [nm, S, n, L, a] = i == null ? r.p(IMBHG) : IMBHG[i % IMBHG.length], b = [imPoly(S, 'tr')]; return imQ(`Gambar rajah menunjukkan ${nm} pada grid segi empat sama.<br>Lukis garis untuk membahagikan bentuk itu kepada ${n} bahagian yang kongruen.`, `Rujuk rajah jawapan. Salah satu cara ialah ${a}.`, ['Setiap bahagian mesti mempunyai bentuk dan saiz yang sama.', 'Kira petak untuk memastikan setiap bahagian sama luas, kemudian bandingkan bentuknya.', 'Cara lain juga diterima jika semua bahagian adalah kongruen.'], imGrid({ items: b }), imGrid({ items: b.concat(L.map(([p, q]) => imLn(p, q, 'pk', 0, 3.4))) }), 1); };
+
+/* =================== 11.2 TRANSLASI =================== */
+IM.kenalT = (r, i) => {
+  const ok = i == null ? r.i(0, 1) : i % 2 === 0, op = ok ? 'sama' : r.p(['pv', 'r90', 'r180']);
+  return imQ('Adakah gambar rajah ini menunjukkan suatu translasi? Berikan sebab untuk jawapan anda.', ok ? 'Ya, kerana bentuk, saiz dan orientasi objek dan imej adalah sama.' : 'Bukan, kerana orientasi objek dan imej tidak sama.', ['Di bawah suatu translasi, objek dan imej mempunyai bentuk, saiz dan orientasi yang sama.', ok ? 'Imej menghadap arah yang sama dengan objek.' : op === 'pv' ? 'Imej telah dibalikkan seperti imej dalam cermin.' : 'Imej telah berpusing.'], imPasang(r.p(IMKEYS), op, 1));
+};
+const imAB = (r, m = 7) => { let a, b; do { a = r.i(-m, m); b = r.i(-m, m); } while (!a && !b || (!a || !b) && r.i(0, 2)); return [a, b]; };
+const imVW = (a, b) => [a ? `${vcap(arahX(a))}: nombor di atas ialah ${fmt(a)}.` : 'Tiada pergerakan ke kiri atau ke kanan: nombor di atas ialah 0.', b ? `${vcap(arahY(b))}: nombor di bawah ialah ${fmt(b)}.` : 'Tiada pergerakan ke atas atau ke bawah: nombor di bawah ialah 0.', `Vektor translasi = ${vec(a, b)}`];
+IM.kataV = r => { const [a, b] = imAB(r, 9), T = r.p('PQRKTW'.split('')); return imQ(`Titik ${imI(T)} bergerak ${imGerak(a, b)}.<br>Tulis pergerakan itu dalam bentuk vektor translasi.`, vec(a, b), imVW(a, b)); };
+IM.vKata = r => { const [a, b] = imAB(r, 9); return imQ(`Huraikan pergerakan suatu titik di bawah translasi ${vec(a, b)}.`, `Titik itu bergerak ${imGerak(a, b)}.`, ['Nombor di atas menunjukkan pergerakan ke kanan (positif) atau ke kiri (negatif).', 'Nombor di bawah menunjukkan pergerakan ke atas (positif) atau ke bawah (negatif).']); };
+IM.vTitik = r => {
+  let p, a, b; do { p = [r.i(-4, 4), r.i(-3, 3)]; [a, b] = imAB(r, 6); } while (Math.abs(p[0] + a) > 5 || Math.abs(p[1] + b) > 4 || Math.hypot(a, b) < 2);
+  const q = [p[0] + a, p[1] + b], n = r.p(['P', 'Q', 'R', 'T']), t = [imTk(p, n, 'tr'), imTk(q, n + '′', 'pa')];
+  return imQ(`Dalam gambar rajah, ${imI(n + '′')} ialah imej bagi titik ${imI(n)} di bawah suatu translasi.<br>Tentukan vektor translasi itu.`, vec(a, b), imVW(a, b), imGrid({ items: t }), imGrid({ items: [...(a && b ? [imLn(p, [q[0], p[1]], 'gr', 1), imLn([q[0], p[1]], q, 'gr', 1)] : []), Object.assign(imLn(p, q, 'pk'), { arrow: 1 }), ...t] }));
+};
+const imKT = r => { let p, a, b; do { p = [r.i(-7, 7), r.i(-7, 7)]; [a, b] = imAB(r); } while (Math.abs(p[0] + a) > 10 || Math.abs(p[1] + b) > 10 || !p[0] && !p[1]); return { p, a, b, q: [p[0] + a, p[1] + b] }; };
+const imTam = (n, p, a, b) => `${n ? imI(n) + ' = ' : ''}(${fmt(p[0])} + ${par(a)}, ${fmt(p[1])} + ${par(b)}) = ${P(p[0] + a, p[1] + b)}`, imTol = (n, p, a, b) => `${n ? imI(n) + ' = ' : ''}(${fmt(p[0])} − ${par(a)}, ${fmt(p[1])} − ${par(b)}) = ${P(p[0] - a, p[1] - b)}`;
+const imVK = (p, q) => `Vektor translasi = ${vec(`${fmt(q[0])} − ${par(p[0])}`, `${fmt(q[1])} − ${par(p[1])}`)} = ${vec(q[0] - p[0], q[1] - p[1])}`;
+IM.imejT = r => { const { p, a, b, q } = imKT(r), n = r.p('ABKPQT'.split('')); return imQ(`Tentukan koordinat imej bagi titik ${imPt(n, p)} di bawah translasi ${vec(a, b)}.`, imPt(n + '′', q), ['Koordinat imej = koordinat objek + vektor translasi', imTam(n + '′', p, a, b)]); };
+IM.objekT = r => { const { p, a, b, q } = imKT(r), n = r.p('ABKPQT'.split('')); return imQ(`${imPt(n + '′', q)} ialah imej bagi titik ${imI(n)} di bawah translasi ${vec(a, b)}.<br>Tentukan koordinat titik ${imI(n)}.`, imPt(n, p), ['Koordinat objek = koordinat imej − vektor translasi', imTol(n, q, a, b)]); };
+IM.vekKoord = r => { const { p, a, b, q } = imKT(r), n = r.p('ABCDEG'.split('')); return imQ(`Titik ${imPt(n, p)} dipetakan kepada ${imPt(n + '′', q)} di bawah suatu translasi.<br>Nyatakan vektor translasi itu.`, vec(a, b), ['Vektor translasi = koordinat imej − koordinat objek', imVK(p, q)]); };
+const imTran = r => { const [a, b] = imAB(r, 8); return { k: 't', a, b }; };
+IM.vekBentuk = r => { const d = imLetak(r, imTran, { had: 5 }), n = r.p(['A', 'P', 'M']); return imQ(`Dalam gambar rajah, ${imI(n + '′')} ialah imej bagi ${imI(n)} di bawah suatu translasi.<br>Tentukan vektor translasi itu.`, vec(d.T.a, d.T.b), [`Pilih satu bucu pada ${imI(n)} dan bucu yang sepadan pada ${imI(n + '′')}.`, ...imVW(d.T.a, d.T.b)], imGrid({ items: [imPoly(d.O, 'tr', n), imPoly(d.I, 'pa', n + '′')] })); };
+IM.lukisT = r => { const d = imLetak(r, imTran, { had: 5 }), g = it => imGrid({ items: it, extra: d.O.concat(d.I) }), A = imPoly(d.O, 'tr', 'A'); return imQ(`Lukis imej bagi objek ${imI('A')} di bawah translasi ${vec(d.T.a, d.T.b)}.`, 'Rujuk rajah jawapan.', [`Gerakkan setiap bucu ${imI('A')} ${imGerak(d.T.a, d.T.b)}.`, `Sambungkan semua bucu itu dan labelkan imej sebagai ${imI('A′')}.`], g([A]), g([A, imPoly(d.I, 'pa', 'A′')]), 1); };
+const IMABC = i => `(${'abc'[i]})`;
+IM.jadualT = r => { const D = [imKT(r), imKT(r), imKT(r)], s = imSh(r, ['o', 't', 'i']), J = { o: d => P(...d.p), t: d => vec(d.a, d.b), i: d => P(...d.q) }; return imQ('Lengkapkan jadual yang berikut.', imA(...D.map((d, i) => J[s[i]](d))), D.map((d, i) => `${IMABC(i)} ` + (s[i] === 'i' ? imTam('', d.p, d.a, d.b) : s[i] === 'o' ? imTol('', d.q, d.a, d.b) : imVK(d.p, d.q))), imTbl(['', 'Objek', 'Translasi', 'Imej'], D.map((d, i) => [IMABC(i), ...['o', 't', 'i'].map(k => k === s[i] ? '&nbsp;' : J[k](d))]))); };
+IM.silapT = (r, i) => {
+  let d; do d = imKT(r); while (!d.a || !d.b || d.a === d.b || !d.p[0] || !d.p[1]); const N = r.p(IMNAMA), { p, a, b, q } = d, k = i == null ? r.i(0, 2) : i % 3;
+  if (k === 0) return imQ(`${imPt('P′', q)} ialah imej bagi titik ${imI('P')} di bawah translasi ${vec(a, b)}. ${N} mendapat ${imPt('P', [q[0] + a, q[1] + b])}.<br>Apakah kesilapan ${N}? Seterusnya, cari koordinat titik ${imI('P')} yang betul.`, `${N} menambah vektor translasi kepada koordinat imej. Untuk mencari objek, vektor translasi perlu ditolak.<br>${imPt('P', p)}`, [imTol('P', q, a, b)]);
+  if (k === 1) return imQ(`Titik ${imPt('A', p)} dipetakan kepada ${imPt('A′', q)} di bawah suatu translasi. ${N} menulis vektor translasi itu sebagai ${vec(-a, -b)}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. ${N} mengira pergerakan dari ${imI('A′')} ke ${imI('A')}.<br>Vektor translasi = ${vec(a, b)}`, ['Vektor translasi = koordinat imej − koordinat objek', imVK(p, q)]);
+  return imQ(`Titik ${imI('Q')} bergerak ${imGerak(a, b)}. ${N} menulis vektor translasinya sebagai ${vec(b, a)}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. ${N} telah menukar tempat kedua-dua nombor itu.<br>Vektor translasi = ${vec(a, b)}`, ['Pergerakan ke kiri atau ke kanan ditulis di atas.', 'Pergerakan ke atas atau ke bawah ditulis di bawah.']);
+};
+IM.samaT = r => { let d, s, t; do { d = imKT(r); s = [r.i(-6, 6), r.i(-6, 6)]; t = [r.i(-6, 6), r.i(-6, 6)]; } while (imSama(s, d.p) || imSama(s, t)); const { p, a, b, q } = d; return imQ(imJ(`Titik ${imPt('L', p)} dipetakan kepada ${imPt('L′', q)} di bawah suatu translasi. Di bawah translasi yang sama, tentukan`, `koordinat imej bagi titik ${imPt('A', s)}.`, `koordinat objek bagi titik ${imPt('B′', t)}.`), imA(imPt('A′', [s[0] + a, s[1] + b]), imPt('B', [t[0] - a, t[1] - b])), [imVK(p, q), `(a) ${imTam('A′', s, a, b)}`, `(b) ${imTol('B', t, a, b)}`]); };
+// papan dam: [lajur, baris] 1–8, tengah petak
+function imDam(L) {
+  const u = 40; let s = ''; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) s += `<rect x="${10 + i * u}" y="${10 + j * u}" width="${u}" height="${u}" style="fill:var(--${(i + j) % 2 ? 'mu' : 'diag'});fill-opacity:${(i + j) % 2 ? .28 : 1};stroke:var(--mu)" stroke-width="1"/>`;
+  L.forEach(([p, l], i) => { const x = 10 + (p[0] - .5) * u, y = 10 + (8 - p[1] + .5) * u, c = ['tr', 'pa', 'gr'][i]; s += `<circle data-n="${l}" cx="${x}" cy="${y}" r="15" style="fill:var(--${c});fill-opacity:.35;stroke:var(--${c})" stroke-width="3"/>` + imS(x, y, l); });
+  return imSvg(340, 340, s, 'Papan dam dengan kedudukan A, B dan C');
+}
+const IMK12 = [
+  r => { const [A, B, C] = r.p([[[6, 6], [3, 4], [5, 1]], [[1, 5], [4, 6], [6, 2]], [[7, 2], [3, 5], [1, 1]], [[2, 1], [5, 3], [1, 6]]]), g = (p, q) => [q[0] - p[0], q[1] - p[1]]; return { q: imJ(`${r.p(['Agnes', 'Haziq', 'Priya'])} menggerakkan sebiji buah dam dari petak ${imI('A')} ke petak ${imI('B')}, kemudian ke petak ${imI('C')} seperti dalam gambar rajah. Nyatakan vektor translasi bagi pergerakan`, `dari ${imI('A')} ke ${imI('B')}.`, `dari ${imI('B')} ke ${imI('C')}.`, `terus dari ${imI('A')} ke ${imI('C')}.`), ans: imA(vec(...g(A, B)), vec(...g(B, C)), vec(...g(A, C))), work: [[A, B], [B, C], [A, C]].map((x, i) => `${IMABC(i)} ${vcap(imGerak(...g(...x)))}`), fig: imDam([[A, 'A'], [B, 'B'], [C, 'C']]) }; },
+  r => { const [R, u, w] = r.p([[[-3, 2], [5, 1], [-1, -6]], [[2, -4], [-6, 3], [2, 5]], [[-1, -3], [4, 6], [-5, -2]], [[3, 4], [-7, -2], [3, -5]]]), p = [R[0] + u[0], R[1] + u[1]], q = [p[0] + w[0], p[1] + w[1]], N = r.p(['Encik Hafiz', 'Encik Kumar', 'Encik Tan']); return { q: imJ(`${N} menghantar makanan dengan motosikal. Pada peta grid, restoran terletak di titik ${imPt('R', R)}. Dari restoran, dia bergerak ke rumah ${imI('P')} mengikut translasi ${vec(...u)}, kemudian ke rumah ${imI('Q')} mengikut translasi ${vec(...w)}.`, `Tentukan koordinat rumah ${imI('P')} dan rumah ${imI('Q')}.`, `Nyatakan vektor translasi yang membawa ${N} terus dari rumah ${imI('Q')} ke restoran.`), ans: imA(`${imPt('P', p)}, ${imPt('Q', q)}`, vec(R[0] - q[0], R[1] - q[1])), work: [imTam('P', R, ...u), imTam('Q', p, ...w), imVK(q, R)] }; },
+  r => { const [M, v, n, m] = r.p([[[-7, 2], [3, 1], 5, 9], [[-4, 6], [4, -2], 4, 8], [[1, -5], [2, 3], 6, 10], [[8, 3], [-3, 2], 5, 7]]), k = t => [M[0] + (t - 1) * v[0], M[1] + (t - 1) * v[1]]; return { q: imJ(`Seorang pereka batik melukis motif bunga yang berulang pada satah Cartes. Titik ${imI('M')} pada motif pertama berada di ${P(...M)}. Setiap motif seterusnya ialah imej bagi motif sebelumnya di bawah translasi ${vec(...v)}.`, `Tentukan koordinat titik ${imI('M')} pada motif ke-${n}.`, `Motif yang keberapakah mempunyai titik ${imI('M')} di ${P(...k(m))}?`), ans: imA(P(...k(n)), `Motif ke-${m}`), work: [`Dari motif pertama ke motif ke-${n}, translasi dilakukan ${n - 1} kali.`, `(a) (${fmt(M[0])} + ${n - 1} × ${par(v[0])}, ${fmt(M[1])} + ${n - 1} × ${par(v[1])}) = ${P(...k(n))}`, `(b) Beza koordinat-${imI('x')} = ${fmt(k(m)[0])} − ${par(M[0])} = ${fmt(k(m)[0] - M[0])}`, `${fmt(k(m)[0] - M[0])} ÷ ${par(v[0])} = ${m - 1} kali translasi, maka motif ke-${m}.`] }; },
+  r => { const [h, a, y, b, X] = r.p([[3, 4, 5, -7, 7], [-2, 6, 1, 3, 4], [5, -8, -4, 2, -3], [-6, 2, 7, -5, -4]]), k = y + b; return { q: imJ(`Titik ${imI('P')}(${imI('h')}, ${fmt(y)}) dipetakan kepada ${imI('P′')}(${fmt(X)}, ${imI('k')}) di bawah translasi ${vec(a, b)}.`, `Cari nilai ${imI('h')} dan nilai ${imI('k')}.`, `Nyatakan vektor translasi yang memetakan ${imI('P′')} semula kepada ${imI('P')}.`), ans: imA(`${imI('h')} = ${fmt(h)}, ${imI('k')} = ${fmt(k)}`, vec(-a, -b)), work: [`${imI('h')} + ${par(a)} = ${fmt(X)}, maka ${imI('h')} = ${fmt(X)} − ${par(a)} = ${fmt(h)}`, `${imI('k')} = ${fmt(y)} + ${par(b)} = ${fmt(k)}`, '(b) Jaraknya sama tetapi arahnya bertentangan.'] }; },
+  r => { const [A, B, C] = r.p([[[-3, -2], [2, -1], [4, 3]], [[1, 5], [6, 4], [4, 0]], [[-5, 1], [-1, 3], [2, -2]], [[0, -4], [5, -3], [3, 2]]]), a = C[0] - B[0], b = C[1] - B[1]; return { q: imJ(`${imI('ABCD')} ialah sebuah segi empat selari dengan bucu ${imPt('A', A)}, ${imPt('B', B)} dan ${imPt('C', C)}. Translasi yang memetakan ${imI('B')} kepada ${imI('C')} juga memetakan ${imI('A')} kepada ${imI('D')}.`, 'Nyatakan vektor translasi itu.', `Seterusnya, tentukan koordinat bucu ${imI('D')}.`), ans: imA(vec(a, b), imPt('D', [A[0] + a, A[1] + b])), work: [imVK(B, C), imTam('D', A, a, b)] }; },
+  r => { const [A, u, C] = r.p([[[-4, 1], [6, 3], [5, -2]], [[2, 6], [-5, -4], [1, -3]], [[-1, -5], [-3, 7], [4, 4]], [[5, 0], [-8, 2], [-1, 6]]]), B = [A[0] + u[0], A[1] + u[1]]; return { q: imJ(`Sebuah robot vakum berada di titik ${imPt('A', A)}. Robot itu bergerak ke titik ${imI('B')} mengikut translasi ${vec(...u)}, kemudian bergerak sekali lagi dan berhenti di titik ${imPt('C', C)}.`, `Cari vektor translasi dari ${imI('B')} ke ${imI('C')}.`, `Huraikan pergerakan robot itu jika robot tersebut bergerak terus dari ${imI('A')} ke ${imI('C')}.`), ans: imA(vec(C[0] - B[0], C[1] - B[1]), vcap(imGerak(C[0] - A[0], C[1] - A[1]))), work: [imTam('B', A, ...u), `(a) ${imVK(B, C)}`, `(b) ${imVK(A, C)}`] }; }
+];
+IM.k12 = (r, i) => imCer(IMK12, r, i);
+
+/* =================== 11.3 PANTULAN =================== */
+IM.kenalP = (r, i) => { const ok = i == null ? r.i(0, 1) : i % 2 === 0, op = ok ? 'pv' : r.p(['sama', 'r180', 'r90']); return imQ('Adakah gambar rajah ini menunjukkan suatu pantulan? Berikan sebab untuk jawapan anda.', ok ? 'Ya, kerana imej ialah imej cermin bagi objek.' : 'Bukan, kerana imej bukan imej cermin bagi objek.', ['Di bawah suatu pantulan, bentuk dan saiz imej sama dengan objek, tetapi orientasinya songsang.', ok ? 'Sebelah kiri objek menjadi sebelah kanan imej.' : op === 'sama' ? 'Orientasi imej sama dengan objek, maka gambar rajah ini menunjukkan translasi.' : 'Imej telah berpusing, maka gambar rajah ini menunjukkan putaran.'], imPasang(r.p(IMKEYS), op, 1)); };
+IM.pantulXY = (r, i) => { const T = { k: 'p', ax: i == null ? r.p(['x', 'y']) : 'xy'[i % 2] }, p = [imNz(r, -9, 9), imNz(r, -9, 9)], n = r.p('ABKPQT'.split('')), q = imT(T, p); return imQ(`Tentukan koordinat imej bagi titik ${imPt(n, p)} di bawah pantulan pada ${IMGL(T)}.`, imPt(n + '′', q), [T.ax === 'x' ? `Pantulan pada ${IMX}: (${imI('x')}, ${imI('y')}) → (${imI('x')}, −${imI('y')})` : `Pantulan pada ${IMY}: (${imI('x')}, ${imI('y')}) → (−${imI('x')}, ${imI('y')})`, `${P(...p)} → ${P(...q)}`]); };
+const IMKP = ['tiga', 'L', 'trap', 'bendera'];
+IM.huraiP = (r, i) => { const d = imLetak(r, rr => ({ k: 'p', ax: i == null ? rr.p(['x', 'y']) : 'xy'[i % 2] }), { had: 5, jarak: 2, kunci: IMKP }); return imQ(`Dalam gambar rajah, ${imI('M′')} ialah imej bagi ${imI('M')} di bawah suatu pantulan. Huraikan pantulan tersebut.`, `Pantulan pada ${IMGL(d.T)}`, [`Pilih satu bucu pada ${imI('M')} dan bucu yang sepadan pada ${imI('M′')}.`, `Kedua-dua bucu itu mempunyai jarak yang sama dari ${IMGL(d.T)}.`, `Maka, objek ${imI('M')} dipantulkan pada ${IMGL(d.T)}.`], imGrid({ axes: 1, items: [imPoly(d.O, 'tr', 'M'), imPoly(d.I, 'pa', 'M′')] })); };
+IM.jarakP = (r, i) => {
+  const d = r.p([2, 3, 4, 5, 6, 7, 8, 9, 1.5, 2.5, 3.5, 4.5]), k = i == null ? r.i(0, 2) : i % 3, n = r.p('ABKPQ'.split(''));
+  if (k === 0) return imQ(`Titik ${imI(n)} berada ${d} cm dari paksi pantulan. Cari jarak antara titik ${imI(n)} dengan imejnya, ${imI(n + '′')}.`, `${2 * d} cm`, ['Objek dan imej mempunyai jarak serenjang yang sama dari paksi pantulan.', `${d} + ${d} = ${2 * d} cm`]);
+  if (k === 1) return imQ(`${imI(n + '′')} ialah imej bagi titik ${imI(n)} di bawah suatu pantulan. Diberi ${imI(n + n + '′')} = ${2 * d} cm. Berapakah jarak titik ${imI(n)} dari paksi pantulan?`, `${d} cm`, ['Paksi pantulan berada di tengah-tengah antara objek dengan imej.', `${2 * d} ÷ 2 = ${d} cm`]);
+  const s = r.p([['kiri', 'kanan', 'mencancang'], ['kanan', 'kiri', 'mencancang'], ['atas', 'bawah', 'mengufuk'], ['bawah', 'atas', 'mengufuk']]); const ar = x => x === 'kiri' || x === 'kanan' ? `di sebelah ${x}` : `di ${x}`;
+  return imQ(`Suatu paksi pantulan adalah ${s[2]}. Titik ${imI(n)} berada ${d} cm ${ar(s[0])} paksi itu.<br>Nyatakan kedudukan imej bagi titik ${imI(n)}.`, `${d} cm ${ar(s[1])} paksi pantulan`, ['Objek dan imej berada pada sebelah yang bertentangan dengan paksi pantulan.', 'Jaraknya dari paksi pantulan adalah sama.']);
+};
+function imLukisP(r, axs) {
+  const h = 5, LB = { v: [[-.45, -4.6], [-.45, 4.6]], h: [[-4.6, .5], [4.6, .5]], d: [[-4.8, -4], [4, 4.7]], e: [[-4, 4.7], [4.7, -4]] };
+  const d = imLetak(r, rr => ({ k: 'p', ax: rr.p(axs), c: 0 }), { had: h, jarak: 0, syarat: (O, I, T) => [O, I].every(S => LB[T.ax].every(q => imPisah(S, [q], .4))) }), [a, b] = imPaksi(d.T, -h, h), lb = LB[d.T.ax];
+  return { d, g: it => imGrid({ items: [imLn(a, b, 'pk', 1), ...it, { t: 'text', x: lb[0][0], y: lb[0][1], s: 'M' }, { t: 'text', x: lb[1][0], y: lb[1][1], s: 'N' }], extra: [[-h, -h], [h, h]], tepi: 0 }) };
+}
+const imSoalLukisP = (r, axs, w) => { const { d, g } = imLukisP(r, axs), O = imPoly(d.O, 'tr', 'P'); return imQ(`Lukis imej ${imI('P′')} bagi objek ${imI('P')} di bawah pantulan pada garis ${imI('MN')}.`, 'Rujuk rajah jawapan.', w, g([O]), g([O, imPoly(d.I, 'pa', 'P′')]), 1); };
+IM.lukisP = r => imSoalLukisP(r, ['v', 'h'], [`Kira jarak setiap bucu ${imI('P')} dari garis ${imI('MN')}.`, `Tandakan bucu imej pada jarak yang sama di sebelah yang bertentangan.`, 'Sambungkan semua bucu imej itu.']);
+IM.lukisD = r => imSoalLukisP(r, ['d', 'e'], [`Garis ${imI('MN')} mengikut pepenjuru petak. Garis yang berserenjang dengannya juga mengikut pepenjuru petak.`, `Kira bilangan pepenjuru petak dari setiap bucu ${imI('P')} ke garis ${imI('MN')}, kemudian tandakan jarak yang sama di sebelah yang bertentangan.`, 'Sambungkan semua bucu imej itu.']);
+// lengkapkan lukisan
+const IMSEP = [[[0, 4], [-2, 4], [-2, 2], [-4, 2], [-4, -2], [-1, -2], [-1, -3], [0, -3]], [[0, 4], [-3, 1], [-2, 1], [-2, -3], [0, -3]], [[0, 3], [-1, 3], [-1, 1], [-4, 1], [-4, -1], [-2, -1], [-3, -3], [0, -3]], [[0, 2], [-2, 4], [-4, 2], [-3, -1], [0, -4]], [[0, 4], [-1, 1], [-4, 1], [-2, -1], [-3, -4], [0, -2]]];
+const IMSEPD = [[[-4, -4], [-4, 2], [-2, 2], [-2, 0], [0, 0]], [[-3, -3], [-3, 3], [0, 3], [-1, 1], [2, 2]], [[-4, -4], [-4, 0], [-3, 0], [-1, 3], [3, 3]], [[-4, -4], [-2, -1], [-4, 1], [-1, 2], [1, 1]]];
+IM.simetri = (r, i) => { const mir = i == null ? r.i(0, 2) < 1 : i % 3 === 2, S0 = r.p(mir ? IMSEPD : IMSEP), blk = r.i(0, 1), S = S0.map(([x, y]) => mir ? (blk ? [y, x] : [x, y]) : blk ? [-x, y] : [x, y]), I = imTs({ k: 'p', ax: mir ? 'd' : 'y' }, S), g = it => imGrid({ items: [imLn(...(mir ? [[-5, -5], [5, 5]] : [[0, -5], [0, 5]]), 'pk', 1), ...it], extra: [[-5, -5], [5, 5]], tepi: 0 }), a = { t: 'garis', pts: S, c: 'tr' }; return imQ('Garis putus-putus ialah paksi pantulan. Lengkapkan lukisan itu.', 'Rujuk rajah jawapan.', ['Tentukan jarak setiap bucu dari paksi pantulan.', 'Tandakan titik pada jarak yang sama di sebelah yang bertentangan.', 'Sambungkan semua titik itu.'], g([a]), g([a, { t: 'garis', pts: I, c: 'pa' }]), 1); };
+const imGp = r => { let T, p, q; do { T = { k: 'p', ax: r.p(['v', 'h']), c: imNz(r, -4, 5) }; p = [r.i(-7, 8), r.i(-7, 8)]; q = imT(T, p); } while (imSama(p, q) || q.some(v => Math.abs(v) > 12)); return { T, p, q }; };
+const imWGp = (T, p, q, nm = 'Imejnya') => { const i = T.ax === 'v' ? 0 : 1, d = Math.abs(p[i] - T.c), a = p[i] > T.c, ar = i ? ['di atas', 'di bawah'] : ['di sebelah kanan', 'di sebelah kiri']; return [`Titik ${P(...p)} berada ${d} unit ${ar[a ? 0 : 1]} ${IMGL(T)}.`, `${nm} berada ${d} unit ${ar[a ? 1 : 0]} ${IMGL(T)}.`, `Koordinat-${i ? '<i>y</i>' : '<i>x</i>'} = ${fmt(T.c)} ${q[i] > T.c ? '+' : '−'} ${d} = ${fmt(q[i])}`]; };
+IM.garisP = r => { const d = imGp(r), n = r.p('ABKPQ'.split('')); return r.i(0, 2) === 0 ? imQ(`${imPt(n + '′', d.q)} ialah imej bagi titik ${imI(n)} di bawah pantulan pada ${IMGL(d.T)}.<br>Tentukan koordinat titik ${imI(n)}.`, imPt(n, d.p), imWGp(d.T, d.q, d.p, 'Objeknya')) : imQ(`Tentukan koordinat imej bagi titik ${imPt(n, d.p)} di bawah pantulan pada ${IMGL(d.T)}.`, imPt(n + '′', d.q), imWGp(d.T, d.p, d.q)); };
+const imKk = T => T.ax === 'v' || T.ax === 'y' ? 0 : 1, imXY = i => i ? '<i>y</i>' : '<i>x</i>';
+const imTgh = (i, a, b) => `(${fmt(a)} + ${par(b)}) ÷ 2 = ${fmt((a + b) / 2)}`;
+const imWPk = (T, p, q) => { const i = imKk(T); return [`Koordinat-${imXY(1 - i)} tidak berubah, jadi paksi pantulan ialah garis ${i ? 'mengufuk' : 'mencancang'}.`, `Titik tengah: ${imXY(i)} = ${imTgh(i, p[i], q[i])}`]; };
+IM.paksiTitik = r => { let d; if (r.i(0, 2) === 0) { const T = { k: 'p', ax: r.p(['x', 'y']) }, p = [imNz(r, -7, 7), imNz(r, -7, 7)]; d = { T, p, q: imT(T, p) }; } else d = imGp(r); const n = r.p('ABCDK'.split('')); return imQ(`Titik ${imPt(n, d.p)} dipetakan kepada ${imPt(n + '′', d.q)} di bawah suatu pantulan.<br>Kenal pasti paksi pantulan itu.`, vcap(IMGL(d.T)), [...imWPk(d.T, d.p, d.q), `Maka, paksi pantulan ialah ${IMGL(d.T)}.`]); };
+IM.jadualP = r => { const D = imSh(r, ['x', 'y', r.p(['v', 'h'])]).map(ax => { let T, p, q; do { T = { k: 'p', ax, c: imNz(r, -3, 4) }; p = [imNz(r, -7, 7), imNz(r, -7, 7)]; q = imT(T, p); } while (imSama(p, q)); return { T, p, q }; }), s = imSh(r, ['o', 't', 'i']), v = { o: d => P(...d.p), t: d => vcap(IMGL(d.T)), i: d => P(...d.q) }; return imQ('Lengkapkan jadual yang berikut.', imA(...D.map((d, i) => v[s[i]](d))), D.map((d, i) => `${IMABC(i)} ` + (s[i] === 't' ? `Titik tengah antara ${P(...d.p)} dengan ${P(...d.q)} terletak pada ${IMGL(d.T)}.` : `Objek dan imej mempunyai jarak yang sama dari ${IMGL(d.T)}.`)), imTbl(['', 'Objek', 'Paksi pantulan', 'Imej'], D.map((d, i) => [IMABC(i), ...['o', 't', 'i'].map(k => k === s[i] ? '&nbsp;' : v[k](d))]))); };
+IM.lukisPaksi = r => { const d = imLetak(r, rr => { const ax = rr.p(['v', 'h', 'v', 'h', 'd', 'e']); return { k: 'p', ax, c: ax === 'd' || ax === 'e' ? 0 : rr.i(-2, 2) }; }, { had: 5 }), O = [imPoly(d.O, 'tr', 'A'), imPoly(d.I, 'pa', 'A′')], g = it => imGrid({ items: it, extra: [[-5, -5], [5, 5]], tepi: 0 }); return imQ(`${imI('A′')} ialah imej bagi ${imI('A')} di bawah suatu pantulan. Lukis paksi pantulan itu pada gambar rajah.`, 'Rujuk rajah jawapan (garis putus-putus).', ['Sambungkan satu bucu objek dengan bucu imej yang sepadan.', 'Paksi pantulan melalui titik tengah garis itu dan berserenjang dengannya.', 'Ulang dengan satu lagi pasangan bucu untuk menyemak jawapan.'], g(O), g(O.concat([imLn(...imPaksi(d.T, -5, 5), 'pk', 1, 3)])), 1); };
+IM.banyakP = r => {
+  for (let n = 0; n < 5000; n++) {
+    const S = imRupa(r, ['tiga', 'trap', 'L']), ox = r.i(-7, 5), oy = r.i(-6, 4), O = S.map(p => [p[0] + ox, p[1] + oy]), U = imSh(r, [{ k: 'p', ax: 'y' }, { k: 'p', ax: 'x' }, { k: 'p', ax: 'h', c: imNz(r, -3, 3) }, { k: 'p', ax: 'v', c: imNz(r, -3, 3) }]).slice(0, 3), I = U.map(T => imTs(T, O)), A = [O, ...I];
+    if (A.flat().some(p => Math.abs(p[0]) > 7 || Math.abs(p[1]) > 6) || A.some((a, i) => A.some((b, j) => j < i && !imPisah(a, b, 1)))) continue;
+    return imQ(imJ(`Berdasarkan gambar rajah, huraikan pantulan yang memetakan ${imI('A')} kepada`, `${imI('K')}.`, `${imI('L')}.`, `${imI('M')}.`), imA(...U.map(T => `Pantulan pada ${IMGL(T)}`)), U.map((T, i) => { const j = imKk(T), p = O[0], q = I[i][0]; return `${IMABC(i)} ${P(...p)} → ${P(...q)}. Titik tengah: ${imXY(j)} = ${imTgh(j, p[j], q[j])}`; }), imGrid({ axes: 1, items: [imPoly(O, 'tr', 'A'), ...I.map((p, i) => imPoly(p, 'pa', 'KLM'[i]))], u: 28 }));
+  }
+  throw new Error('banyakP');
+};
+IM.silapP = (r, i) => {
+  const N = r.p(IMNAMA);
+  if (i == null ? r.i(0, 1) : i % 2 === 0) { const T = { k: 'p', ax: r.p(['x', 'y']) }, p = [imNz(r, -8, 8), imNz(r, -8, 8)], q = imT(T, p), l = T.ax === 'x' ? 'y' : 'x', s = imT({ k: 'p', ax: l }, p); return imQ(`Titik ${imPt('K', p)} dipantulkan pada ${IMGL(T)}. ${N} menulis koordinat imejnya sebagai ${P(...s)}.<br>Adakah jawapan ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. ${N} memantulkan titik ${imI('K')} pada ${l === 'x' ? IMX : IMY}.<br>${imPt('K′', q)}`, [`Pantulan pada ${IMGL(T)} hanya menukar tanda bagi koordinat-${imI(l)}.`, `${P(...p)} → ${P(...q)}`]); }
+  let d; do d = imGp(r); while (!d.p[0] || !d.p[1]); const v = d.T.ax === 'v', s = v ? [-d.p[0], d.p[1]] : [d.p[0], -d.p[1]];
+  return imQ(`Titik ${imPt('R', d.p)} dipantulkan pada ${IMGL(d.T)}. ${N} menulis koordinat imejnya sebagai ${P(...s)}.<br>Apakah kesilapan ${N}? Seterusnya, cari koordinat ${imI('R′')} yang betul.`, `${N} memantulkan titik ${imI('R')} pada ${v ? IMY : IMX}, bukan pada ${IMGL(d.T)}.<br>${imPt('R′', d.q)}`, imWGp(d.T, d.p, d.q));
+};
+IM.rajahP = r => {
+  const d = imLetak(r, rr => ({ k: 'p', ax: rr.p(['v', 'h']), c: imNz(rr, -2, 3) }), { had: 6, kunci: IMKP }); let p, q;
+  do { p = [r.i(-6, 6), r.i(-6, 6)]; q = imT(d.T, p); } while (imSama(p, q) || !p[0] || !p[1] || q.some(v => Math.abs(v) > 7) || [d.O, d.I].some(S => !imPisah(S, [p], 1) || !imPisah(S, [q], 1)));
+  const j = imKk(d.T), a = d.O[0], b = d.I[0], it = [imPoly(d.O, 'tr', 'M'), imPoly(d.I, 'pa', 'M′'), imTk(p, 'P')], g = x => imGrid({ axes: 1, items: x, extra: [q, [-6, -6], [6, 6]], u: 28 });
+  return imQ(imJ(`Dalam gambar rajah, ${imI('M′')} ialah imej bagi ${imI('M')} di bawah suatu pantulan.`, 'Tentukan paksi pantulan itu.', `Seterusnya, tentukan koordinat imej bagi titik ${imI('P')} di bawah pantulan yang sama.`), imA(vcap(IMGL(d.T)), imPt('P′', q)), [`Bucu ${P(...a)} dipetakan kepada ${P(...b)}.`, `Titik tengah: ${imXY(j)} = ${imTgh(j, a[j], b[j])}`, ...imWGp(d.T, p, q)], g(it), g([...it, imLn(...imPaksi(d.T, -7, 7), 'pk', 1), imTk(q, 'P′')]));
+};
+IM.samaP = r => { let d, s, t; do { d = imGp(r); s = [r.i(-6, 7), r.i(-6, 7)]; t = [r.i(-6, 7), r.i(-6, 7)]; } while ([s, t].some(p => imSama(p, imT(d.T, p))) || imSama(s, d.p) || imSama(s, t)); const s1 = imT(d.T, s), t1 = imT(d.T, t); return imQ(imJ(`Titik ${imPt('L', d.p)} dipetakan kepada ${imPt('L′', d.q)} di bawah suatu pantulan. Di bawah pantulan yang sama, tentukan`, `koordinat imej bagi titik ${imPt('A', s)}.`, `koordinat objek bagi titik ${imPt('B′', t)}.`), imA(imPt('A′', s1), imPt('B', t1)), [...imWPk(d.T, d.p, d.q), `Paksi pantulan ialah ${IMGL(d.T)}.`, `(a) Imej bagi ${P(...s)} ialah ${P(...s1)}.`, `(b) Objek bagi ${P(...t)} ialah ${P(...t1)}.`]); };
+const IMK13 = [
+  r => { const [a, b, A, B] = r.p([[1.5, .5, 3, 2], [2, .8, 4, 2.4], [1.2, .4, 2.4, 1.6], [2.5, 1, 5, 3]]), N = r.p(['Preveena', 'Nurin', 'Mei Xin']); return { q: imJ(`${N} berdiri ${a} m di hadapan sebuah cermin.`, `Hitung jarak antara ${N} dengan imejnya di dalam cermin.`, `${N} kemudian melangkah ${b} m ke arah cermin. Berapakah jarak antara dia dengan imejnya sekarang?`), ans: imA(`${A} m`, `${B} m`), work: ['Cermin ialah paksi pantulan. Objek dan imej mempunyai jarak yang sama dari cermin.', `(a) ${a} + ${a} = ${A} m`, `(b) Jarak ${N} dari cermin = ${a} − ${b} = ${B / 2} m`, `${B / 2} + ${B / 2} = ${B} m`] }; },
+  r => { const [p, a, b] = r.p([[[-2, 3], 1, 4], [[1, 5], 2, 5], [[-4, -1], -1, 3], [[3, 2], 1, -2]]), q = [2 * a - p[0], p[1]], s = [2 * b - q[0], p[1]]; return { q: imJ(`Titik ${imPt('P', p)} dipantulkan pada garis ${imI('x')} = ${fmt(a)} untuk mendapat ${imI('P′')}. Titik ${imI('P′')} pula dipantulkan pada garis ${imI('x')} = ${fmt(b)} untuk mendapat ${imI('P″')}.`, `Tentukan koordinat ${imI('P′')} dan ${imI('P″')}.`, `Nyatakan satu translasi yang memetakan ${imI('P')} terus kepada ${imI('P″')}.`), ans: imA(`${imPt('P′', q)}, ${imPt('P″', s)}`, `Translasi ${vec(s[0] - p[0], 0)}`), work: [...imWGp({ ax: 'v', c: a }, p, q), ...imWGp({ ax: 'v', c: b }, q, s), imVK(p, s)] }; },
+  r => { const [A, B, c] = r.p([[[0, 2], [9, 4], 3], [[-4, 3], [6, 2], 2], [[1, 1], [9, 3], 3], [[-5, 4], [7, 2], 3]]), A1 = [A[0], -A[1]], it = [imTk(A, 'A', 'tr'), imTk(B, 'B', 'gr')]; return { q: imJ(`Dalam gambar rajah, ${IMX} mewakili tebing sungai. ${imI('A')} dan ${imI('B')} ialah dua buah kampung. Sebuah jeti akan dibina di titik ${imI('C')} pada tebing sungai supaya jumlah jarak ${imI('AC')} + ${imI('CB')} adalah paling pendek.`, `Tentukan koordinat ${imI('A′')}, iaitu imej bagi titik ${imI('A')} di bawah pantulan pada ${IMX}.`, `Titik ${imI('C')} terletak pada garis lurus ${imI('A′B')}. Lukis garis itu dan nyatakan koordinat ${imI('C')}.`), ans: imA(imPt('A′', A1), imPt('C', [c, 0])), work: [`${P(...A)} → ${P(...A1)}`, `${imI('AC')} = ${imI('A′C')}. Jumlah jarak paling pendek apabila ${imI('A′')}, ${imI('C')} dan ${imI('B')} terletak pada satu garis lurus.`, `Garis lurus ${imI('A′B')} memotong ${IMX} di ${P(c, 0)}.`], fig: imGrid({ axes: 1, items: it, extra: [A1], u: 30 }), figAns: imGrid({ axes: 1, items: [imLn(A1, B, 'pk'), imLn(A, [c, 0], 'pk', 1), ...it, imTk(A1, 'A′', 'pa', 18, 8), imTk([c, 0], 'C', 'pk', 2, -17)], u: 30 }) }; },
+  r => { const [A, B, C] = r.p([[[3, 5], [-1, 1], [5, 1]], [[2, 4], [-2, -1], [6, -1]], [[-1, 6], [-3, 2], [4, 2]], [[1, 2], [-4, -2], [5, -2]]]), k = B[1], h = A[1] - k, A1 = [A[0], k - h], bc = C[0] - B[0]; return { q: imJ(`Segi tiga ${imI('ABC')} mempunyai bucu ${imPt('A', A)}, ${imPt('B', B)} dan ${imPt('C', C)}. ${imI('A′')} ialah imej bagi titik ${imI('A')} di bawah pantulan pada garis ${imI('BC')}.`, `Tentukan koordinat ${imI('A′')}.`, `Hitung luas, dalam unit², sisi empat ${imI('ABA′C')}.`), ans: imA(imPt('A′', A1), `${bc * h} unit²`), work: [`Garis ${imI('BC')} ialah garis ${imI('y')} = ${fmt(k)}. Titik ${imI('A')} berada ${h} unit di atas garis itu.`, `Koordinat-${imI('y')} bagi ${imI('A′')} = ${fmt(k)} − ${h} = ${fmt(k - h)}`, `Luas segi tiga ${imI('ABC')} = ${fr(1, 2)} × ${bc} × ${h} = ${bc * h / 2} unit²`, `Luas ${imI('ABA′C')} = 2 × ${bc * h / 2} = ${bc * h} unit²`] }; },
+  r => { const [y, X, c] = r.p([[3, -3, 2], [5, 4, -1], [-2, 2, 5], [-4, 9, 4]]), h = 2 * c - X, d = Math.abs(X - c); return { q: imJ(`Titik ${imI('P')}(${imI('h')}, ${fmt(y)}) dipetakan kepada ${imI('P′')}(${fmt(X)}, ${imI('k')}) di bawah pantulan pada garis ${imI('x')} = ${fmt(c)}.<br>Cari nilai ${imI('h')} dan nilai ${imI('k')}.`), ans: `${imI('h')} = ${fmt(h)}, ${imI('k')} = ${fmt(y)}`, work: ['Paksi pantulan ialah garis mencancang, jadi koordinat-<i>y</i> tidak berubah.', `${imI('k')} = ${fmt(y)}`, `${imI('P′')} berada ${d} unit dari garis ${imI('x')} = ${fmt(c)}, jadi ${imI('P')} juga berada ${d} unit dari garis itu di sebelah yang bertentangan.`, `${imI('h')} = ${fmt(c)} ${h > c ? '+' : '−'} ${d} = ${fmt(h)}`] }; },
+  r => { const [p, l] = r.p([[14, 6], [18, 8], [16, 5], [20, 7]]); return { q: imJ(`${r.p(['Hui Min', 'Farhana', 'Kavitha'])} melipat sehelai kertas, kemudian menggunting separuh daripada bentuk hati pada garis lipatan. Panjang bahagian yang digunting ialah ${p} cm, manakala panjang bentuk itu pada garis lipatan ialah ${l} cm. Kertas itu kemudian dibuka.`, 'Apakah yang diwakili oleh garis lipatan itu dalam suatu pantulan?', 'Hitung perimeter bentuk hati itu.'), ans: imA('Paksi pantulan', `${2 * p} cm`), work: ['Kedua-dua bahagian bentuk hati itu ialah objek dan imejnya.', `Garis lipatan berada di dalam bentuk hati, jadi ${l} cm tidak dikira dalam perimeter.`, `Perimeter = 2 × ${p} = ${2 * p} cm`] }; }
+];
+IM.k13 = (r, i) => imCer(IMK13, r, i);
+
+/* =================== 11.4 PUTARAN =================== */
+IM.kenalR = (r, i) => { const ok = i == null ? r.i(0, 1) : i % 2 === 0, op = ok ? r.p(['r90', 'r180', 'r270']) : r.p(['pv', 'sama']); return imQ('Adakah gambar rajah ini menunjukkan suatu putaran? Berikan sebab untuk jawapan anda.', ok ? 'Ya, kerana imej diperoleh dengan memusingkan objek.' : op === 'sama' ? 'Bukan, kerana objek dialihkan tanpa berpusing.' : 'Bukan, kerana imej ialah imej cermin bagi objek.', ['Di bawah suatu putaran, objek berpusing pada satu titik tetap. Bentuk dan saiznya tidak berubah.', ok ? 'Objek bertindih tepat dengan imej selepas dipusingkan, tanpa dibalikkan.' : `Maka, gambar rajah ini menunjukkan ${op === 'sama' ? 'translasi' : 'pantulan'}.`], imPasang(r.p(IMKEYS), op, 1)); };
+IM.jam = r => { const a = r.i(1, 12), k = r.i(1, 11), b = (a + k - 1) % 12 + 1; return imQ(`Jarum minit sebuah jam bergerak dari angka ${a} ke angka ${b} buat kali pertama.<br>Nyatakan sudut dan arah putaran jarum minit itu.`, `${30 * k}° ikut arah jam`, ['Sudut antara dua angka yang bersebelahan = 360° ÷ 12 = 30°', `Dari angka ${a} ke angka ${b}, terdapat ${k} bahagian.`, `Sudut putaran = ${k} × 30° = ${30 * k}°`]); };
+const IMRM = { 90: `(${imI('x')}, ${imI('y')}) → (−${imI('y')}, ${imI('x')})`, 180: `(${imI('x')}, ${imI('y')}) → (−${imI('x')}, −${imI('y')})`, 270: `(${imI('x')}, ${imI('y')}) → (${imI('y')}, −${imI('x')})` };
+const imO = th => ({ k: 'r', c: [0, 0], th });
+IM.asalan = (r, i) => { const th = i == null ? r.p([90, 180, 270]) : [180, 270, 90][i % 3]; let p; do p = [r.i(-7, 7), r.i(-7, 7)]; while (Math.abs(p[0]) === Math.abs(p[1])); const n = r.p('ABKPQT'.split('')), q = imT(imO(th), p); return imQ(`Tentukan koordinat imej bagi titik ${imPt(n, p)} di bawah putaran ${IMSD[th]} pada asalan.`, imPt(n + '′', q), [`Putaran ${IMSD[th]} pada asalan: ${IMRM[th]}`, `${P(...p)} → ${P(...q)}`]); };
+// pusat putaran di luar kedua-dua bentuk, dan labelnya tidak bertindih
+const imLega = (O, I, T) => [O, I].every(S => imPisah(S, [T.c], 1));
+const imTR = r => ({ k: 'r', c: [r.i(-3, 3), r.i(-3, 3)], th: r.p([90, 180, 270]) });
+IM.huraiR = (r, i) => { const d = imLetak(r, rr => { const T = imTR(rr); if (i != null) T.th = [270, 180, 90, 90][i % 4]; return T; }, { had: 5, syarat: imLega }), th = d.T.th, it = [imPoly(d.O, 'tr', 'A'), imPoly(d.I, 'pa', 'B')], c = imTk(d.T.c, 'P'); return imQ(`Dalam gambar rajah, ${imI('A')} ialah objek dan ${imI('B')} ialah imej di bawah suatu putaran yang berpusat di ${imI('P')}. Perihalkan putaran itu.`, `Putaran ${IMSD[th]} pada titik ${imI('P')}`, [`Sambungkan satu bucu pada ${imI('A')} dan bucu yang sepadan pada ${imI('B')} ke titik ${imI('P')}.`, `Sudut antara dua garis itu ialah ${th === 180 ? '180°' : '90°'}.`, th === 180 ? 'Putaran 180° ikut arah jam dan lawan arah jam memberikan imej yang sama.' : `Objek berpusing ${th === 90 ? 'lawan arah jam' : 'ikut arah jam'}.`], imGrid({ items: [...it, c] }), imGrid({ items: [...it, imLn(d.T.c, d.O[0], 'tr', 1), imLn(d.T.c, d.I[0], 'pa', 1), c] })); };
+IM.setara = r => { const th = r.p([30, 45, 60, 80, 90, 100, 120, 135, 150, 200, 210, 240, 270, 300, 315]), a = r.i(0, 1); return imQ(`Lengkapkan ayat yang berikut.<br>Imej bagi putaran ${th}° ${ARAH(a)} adalah sama dengan imej bagi putaran ____° ${ARAH(!a)} pada pusat yang sama.`, `${360 - th}°`, ['Satu putaran lengkap = 360°', `360° − ${th}° = ${360 - th}°`]); };
+IM.sifatR = (r, i) => { const d = r.i(3, 12), n = r.p('ABKQT'.split('')), th = r.p([60, 90, 120, 150]); return (i == null ? r.i(0, 1) : i % 2 === 0) ? imQ(`Titik ${imI(n)} diputarkan ${th}° ikut arah jam pada pusat ${imI('O')}. Diberi ${imI('O' + n)} = ${d} cm.<br>Nyatakan panjang ${imI('O' + n + '′')} dan saiz ∠${imI(n + 'O' + n + '′')}.`, `${imI('O' + n + '′')} = ${d} cm, ∠${imI(n + 'O' + n + '′')} = ${th}°`, ['Jarak objek dan jarak imej dari pusat putaran adalah sama.', `∠${imI(n + 'O' + n + '′')} ialah sudut putaran.`]) : imQ(`Segi tiga ${imI('OAB')} diputarkan ${th}° lawan arah jam pada titik ${imI('O')}. Diberi ${imI('AB')} = ${d} cm.<br>Nyatakan panjang ${imI('A′B′')}. Adakah kedudukan titik ${imI('O')} berubah?`, `${imI('A′B′')} = ${d} cm. Kedudukan titik ${imI('O')} tidak berubah.`, ['Panjang sisi tidak berubah di bawah suatu putaran.', 'Pusat putaran ialah titik pegun.']); };
+const imKR = (r, had = 6) => { let T, p, q; do { T = imTR(r); p = [r.i(-had, had), r.i(-had, had)]; q = imT(T, p); } while (!T.c[0] && !T.c[1] || q.some(v => Math.abs(v) > 7) || Math.abs(p[0] - T.c[0]) === Math.abs(p[1] - T.c[1])); return { T, p, q }; };
+const imWR = (T, p, q, nm) => { const e = [q[0] - T.c[0], q[1] - T.c[1]]; return [`Titik ${P(...p)} berada ${imGerak(p[0] - T.c[0], p[1] - T.c[1])} dari pusat ${P(...T.c)}.`, `Selepas putaran ${IMSD[T.th]}, titik itu berada ${imGerak(...e)} dari pusat.`, `Koordinat ${nm} = (${fmt(T.c[0])} + ${par(e[0])}, ${fmt(T.c[1])} + ${par(e[1])}) = ${P(...q)}`]; };
+IM.pusatR = r => { const { T, p, q } = imKR(r), n = r.p('ABKPQ'.split('')), g = it => imGrid({ axes: 1, items: it, extra: [q, p], u: 30 }), a = imTk(p, n, 'tr'), c = imTk(T.c, 'C', 'pk', 13, 14); return imQ(`Tentukan koordinat imej bagi titik ${imPt(n, p)} di bawah putaran ${IMSD[T.th]} pada titik ${imPt('C', T.c)}.`, imPt(n + '′', q), imWR(T, p, q, 'imej'), g([a, c]), g([imLn(T.c, p, 'tr', 1), imLn(T.c, q, 'pa', 1), a, imTk(q, n + '′', 'pa'), c])); };
+IM.objekR = r => { const d = imKR(r), n = r.p('KLMPQ'.split('')); let { T, p, q } = d; if (r.i(0, 1) && Math.abs(p[0]) !== Math.abs(p[1])) { T = imO(T.th); q = imT(T, p); } return imQ(`${imPt(n + '′', q)} ialah imej bagi titik ${imI(n)} di bawah putaran ${IMSD[T.th]} pada ${imPus(T.c)}.<br>Tentukan koordinat titik ${imI(n)}.`, imPt(n, p), ['Terbalikkan arah putaran untuk mencari objek.', ...imWR({ k: 'r', c: T.c, th: 360 - T.th }, q, p, 'objek')]); };
+IM.lukisR = r => { const d = imLetak(r, imTR, { had: 5, syarat: imLega }), g = it => imGrid({ items: it, extra: d.O.concat(d.I) }), b = imPoly(d.O, 'tr', 'R'), c = imTk(d.T.c, 'O'); return imQ(`Lukis imej bagi ${imI('R')} di bawah putaran ${IMSD[d.T.th]} pada pusat ${imI('O')}.`, 'Rujuk rajah jawapan.', [`Sambungkan setiap bucu ${imI('R')} ke titik ${imI('O')}.`, `Putarkan setiap garis itu ${IMSD[d.T.th]} dengan panjang yang sama.`, `Sambungkan semua bucu imej dan labelkan imej sebagai ${imI('R′')}.`], g([b, c]), g([b, imPoly(d.I, 'pa', 'R′'), imLn(d.T.c, d.O[0], 'tr', 1), imLn(d.T.c, d.I[0], 'pa', 1), c]), 1); };
+IM.jadualR = r => { const z = r.i(0, 2), D = [0, 1, 2].map(k => { let d; do d = imKR(r, 5); while (k === z && Math.abs(d.p[0]) === Math.abs(d.p[1])); if (k === z) { d.T = imO(d.T.th); d.q = imT(d.T, d.p); } return d; }), s = imSh(r, ['o', 'i', r.p(['o', 'i'])]); return imQ('Lengkapkan jadual yang berikut.', imA(...D.map((d, i) => P(...(s[i] === 'o' ? d.p : d.q)))), D.map((d, i) => s[i] === 'i' ? `${IMABC(i)} Putarkan ${P(...d.p)} sebanyak ${IMSD[d.T.th]} pada ${imPus(d.T.c)}.` : `${IMABC(i)} Terbalikkan arah putaran. Putarkan ${P(...d.q)} sebanyak ${IMSD[360 - d.T.th]} pada ${imPus(d.T.c)}.`), imTbl(['', 'Objek', 'Putaran', 'Imej'], D.map((d, i) => [IMABC(i), s[i] === 'o' ? '&nbsp;' : P(...d.p), `${IMSD[d.T.th]} pada ${imPus(d.T.c)}`, s[i] === 'i' ? '&nbsp;' : P(...d.q)]))); };
+IM.silapR = (r, i) => {
+  const N = r.p(IMNAMA), N2 = r.p(IMNAMA.filter(x => x !== N)); let p; do p = [imNz(r, -7, 7), imNz(r, -7, 7)]; while (Math.abs(p[0]) === Math.abs(p[1])); const th = r.p([90, 270]), q = imT(imO(th), p), s = imT(imO(360 - th), p);
+  return (i == null ? r.i(0, 1) : i % 2 === 0) ? imQ(`Titik ${imPt('T', p)} diputarkan ${IMSD[th]} pada asalan. ${N} mendapat koordinat imej ${P(...s)}.<br>Apakah kesilapan ${N}? Seterusnya, cari koordinat ${imI('T′')} yang betul.`, `${N} memutarkan titik ${imI('T')} ${th === 90 ? 'ikut arah jam' : 'lawan arah jam'}.<br>${imPt('T′', q)}`, [`Putaran ${IMSD[th]} pada asalan: ${IMRM[th]}`, `${P(...p)} → ${P(...q)}`]) : imQ(`Titik ${imPt('A', p)} dipetakan kepada ${imPt('A′', [-p[0], -p[1]])}. ${N} berkata, “Ini ialah putaran 180° ikut arah jam pada asalan.” ${N2} pula berkata, “Ini ialah putaran 180° lawan arah jam pada asalan.”<br>Siapakah yang betul? Berikan sebab untuk jawapan anda.`, 'Kedua-duanya betul, kerana putaran 180° ikut arah jam dan lawan arah jam memberikan imej yang sama.', ['Putaran 180° ialah separuh daripada satu putaran lengkap.', `${P(...p)} → ${P(-p[0], -p[1])}`]);
+};
+IM.cariPusat = r => { const d = imLetak(r, rr => ({ k: 'r', c: [rr.i(-3, 3), rr.i(-3, 3)], th: rr.p([90, 270, 90, 270, 180]) }), { had: 6, kunci: IMKP, syarat: imLega }), it = [imPoly(d.O, 'tr', 'P'), imPoly(d.I, 'pa', 'P′')], g = x => imGrid({ axes: 1, items: x, extra: [d.T.c], u: 28 }), th = d.T.th; return imQ(`Diberi ${imI('P′')} ialah imej bagi ${imI('P')} di bawah suatu putaran. Huraikan putaran itu selengkapnya.`, `Putaran ${IMSD[th]} pada ${imPus(d.T.c)}`, [`Sambungkan bucu ${P(...d.O[0])} dengan ${P(...d.I[0])}, kemudian bina pembahagi dua sama serenjang bagi garis itu.`, `Ulang langkah yang sama bagi bucu ${P(...d.O[1])} dan ${P(...d.I[1])}.`, th === 180 ? `Kedua-dua garis itu bersilang di titik tengahnya, iaitu pusat putaran ${P(...d.T.c)}.` : `Kedua-dua pembahagi dua sama serenjang itu bersilang di pusat putaran, iaitu ${P(...d.T.c)}.`, `Ukur sudut putaran pada pusat itu: ${IMSD[th]}`], g(it), g([...it, imLn(d.T.c, d.O[0], 'tr', 1), imLn(d.T.c, d.I[0], 'pa', 1), imTk(d.T.c, '')])); };
+const imSek = (n, R = 115, a0 = -Math.PI / 2) => Array.from({ length: n }, (_, i) => [150 + R * Math.cos(a0 + i * 2 * Math.PI / n), 150 + R * Math.sin(a0 + i * 2 * Math.PI / n)]);
+// segi empat sama atau heksagon sekata berpusat di O
+IM.bulatan = r => {
+  const n = r.p([4, 6]), H = 'ABCDEF'.slice(0, n).split(''), pt = imSek(n), s = r.i(0, n - 1), at = i => H[(i % n + n) % n], L = 360 / n, IK = 'ikut arah jam', LW = 'lawan arah jam', ks = imSh(r, n === 4 ? [[1, IK], [2, ''], [1, LW], [3, LW]] : [[1, IK], [2, IK], [3, ''], [2, LW], [1, LW]]).slice(0, 3), im = ([k, a]) => { const d = a === LW ? -k : k; return `Segi tiga ${imI('O' + at(s + d) + at(s + 1 + d))}`; };
+  const fig = imSvg(300, 300, '<circle cx="150" cy="150" r="115" fill="none" style="stroke:var(--mu)" stroke-width="2"/>' + imPg(pt, 'tr', .1) + imPg([[150, 150], pt[s], pt[(s + 1) % n]], 'pk', .3) + pt.map(p => `<line x1="150" y1="150" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" style="stroke:var(--tr)" stroke-width="2"/>`).join('') + imSek(n, 133).map((p, i) => imS(...p, H[i], 'tx', 18)).join('') + (n === 4 ? imS(165, 135, 'O') : imS(172, 150, 'O')), 'Poligon sekata berpusat di O');
+  return imQ(imJ(`Dalam gambar rajah, ${imI(H.join(''))} ialah sebuah ${n === 4 ? 'segi empat sama' : 'heksagon sekata'} yang berpusat di ${imI('O')}. Nyatakan imej bagi segi tiga ${imI('O' + at(s) + at(s + 1))} di bawah putaran`, ...ks.map(([k, a]) => `${k * L}°${a ? ' ' + a : ''} pada titik ${imI('O')}.`)), imA(...ks.map(im)), [`Sudut di ${imI('O')} bagi setiap segi tiga = 360° ÷ ${n} = ${L}°`, ...ks.map(([k, a], i) => `${IMABC(i)} ${k * L}° ÷ ${L}° = ${k}, maka segi tiga itu berpindah ${k} tempat${a ? ' ' + a : ''}.`)], fig);
+};
+const IMARAH = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+const IMK14 = [
+  r => { const [t, n, g, w] = r.p([[12, 12, 90, 3], [8, 16, 135, 3], [10, 20, 180, 5], [18, 12, 120, 6]]), k = g / (360 / n); return { q: imJ(`Sebuah roda Ferris mempunyai ${n} buah gondola yang sama jarak antara satu sama lain. Roda itu mengambil masa ${t} minit untuk membuat satu putaran lengkap.`, 'Hitung sudut antara dua buah gondola yang bersebelahan pada pusat roda.', `Hitung sudut putaran roda itu dalam masa ${w} minit.`, `Dalam masa ${w} minit, sebuah gondola berpindah berapa tempat ke hadapan?`), ans: imA(`${360 / n}°`, `${g}°`, `${k} tempat`), work: [`(a) 360° ÷ ${n} = ${360 / n}°`, `(b) ${fr(w, t)} × 360° = ${g}°`, `(c) ${g}° ÷ ${360 / n}° = ${k}`] }; },
+  r => { const [A, u, v] = r.p([[0, 90, 135], [2, 180, 45], [5, 135, 90], [6, 270, 135]]), h = A + u / 45, e = (h - v / 45) % 8, z = u - v, s = z > 0 ? `${z}° ikut arah jam` : `${-z}° lawan arah jam`; return { q: imJ(`Sebuah kapal menghala ke arah ${IMARAH[A]}. Kapal itu berpusing ${u}° ikut arah jam, kemudian ${v}° lawan arah jam.`, 'Ke arah manakah kapal itu menghala sekarang?', 'Nyatakan sudut dan arah bagi satu putaran yang memberikan hasil yang sama.'), ans: imA(IMARAH[(e + 8) % 8], s), work: ['Sudut antara dua arah mata angin yang bersebelahan ialah 45°.', `${u}° ikut arah jam: ${IMARAH[A]} → ${IMARAH[h % 8]}`, `${v}° lawan arah jam: ${IMARAH[h % 8]} → ${IMARAH[(e + 8) % 8]}`, `Beza sudut = ${Math.abs(z)}°, iaitu ${s}`] }; },
+  r => { const A = r.p([[4, 1], [3, 2], [5, 2], [1, 3]]), q = [90, 180, 270].map(th => imT(imO(th), A)), g = 4 * (A[0] ** 2 + A[1] ** 2), l = Math.sqrt(g).toFixed(1); return { q: imJ(`${imPt('A', A)} ialah satu bucu bagi segi empat sama ${imI('ABCD')} yang berpusat di asalan. ${imI('B')}, ${imI('C')} dan ${imI('D')} masing-masing ialah imej bagi ${imI('A')} di bawah putaran 90°, 180° dan 270° lawan arah jam pada asalan.`, `Tentukan koordinat ${imI('B')}, ${imI('C')} dan ${imI('D')}.`, `Hitung panjang pepenjuru ${imI('AC')}. Berikan jawapan betul kepada satu tempat perpuluhan.`), ans: imA(`${imPt('B', q[0])}, ${imPt('C', q[1])}, ${imPt('D', q[2])}`, `${l} unit`), work: [`90° lawan arah jam: ${IMRM[90]}`, `180°: ${IMRM[180]}`, `270° lawan arah jam: ${IMRM[270]}`, `${imI('AC')} = ${rt(`${2 * A[0]}² + ${2 * A[1]}²`)} = ${rt(g)} = ${l} unit`], figAns: imGrid({ axes: 1, items: [imPoly([A, ...q], 'tr'), ...imBucu([A, ...q], ['A', 'B', 'C', 'D'])], u: 28 }) }; },
+  r => { const [A, B, K] = r.p([[[2, 1], [4, 5], [-1, 2]], [[-4, 2], [0, -6], [3, 1]], [[-3, -1], [5, 3], [2, 4]], [[1, 6], [-5, 0], [4, -2]]]), c = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], T = { k: 'r', c, th: 180 }, k = imT(T, K); return { q: imJ(`Titik ${imPt('A', A)} dipetakan kepada ${imPt('A′', B)} di bawah suatu putaran 180°.`, 'Tentukan koordinat pusat putaran itu.', `Seterusnya, tentukan koordinat imej bagi titik ${imPt('K', K)} di bawah putaran yang sama.`), ans: imA(P(...c), imPt('K′', k)), work: ['Bagi putaran 180°, pusat putaran ialah titik tengah antara objek dengan imej.', `Pusat = ((${fmt(A[0])} + ${par(B[0])}) ÷ 2, (${fmt(A[1])} + ${par(B[1])}) ÷ 2) = ${P(...c)}`, ...imWR(T, K, k, 'imej')] }; },
+  r => { const [p, a, b] = r.p([[[5, 2], 270, 180], [[-3, 4], 90, 180], [[2, -6], 270, 270], [[-4, -1], 90, 90]]), q = imT(imO(a), p), s = imT(imO(b), q), t = (a + b) % 360; return { q: imJ(`Titik ${imPt('P', p)} diputarkan ${IMSD[a]} pada asalan untuk mendapat ${imI('P′')}. Titik ${imI('P′')} pula diputarkan ${IMSD[b]} pada asalan untuk mendapat ${imI('P″')}.`, `Tentukan koordinat ${imI('P′')} dan ${imI('P″')}.`, `Huraikan satu putaran yang memetakan ${imI('P')} terus kepada ${imI('P″')}.`), ans: imA(`${imPt('P′', q)}, ${imPt('P″', s)}`, `Putaran ${IMSD[t]} pada asalan`), work: [`${IMSD[a]}: ${P(...p)} → ${P(...q)}`, `${IMSD[b]}: ${P(...q)} → ${P(...s)}`, `${P(...p)} → ${P(...s)} ialah putaran ${IMSD[t]} pada asalan.`] }; },
+  r => { const [n, m, s] = r.p([[3, 60, 5], [4, 90, 8], [5, 120, 3], [6, 180, 4]]); return { q: imJ(`Sebuah kipas siling mempunyai ${n} bilah yang sama jarak antara satu sama lain. Kipas itu membuat ${m} putaran lengkap dalam masa satu minit.`, 'Hitung sudut putaran terkecil supaya satu bilah berada di tempat bilah yang bersebelahan.', `Hitung bilangan putaran lengkap yang dibuat dalam masa ${s} saat.`), ans: imA(`${360 / n}°`, `${m / 60 * s} putaran`), work: [`(a) 360° ÷ ${n} = ${360 / n}°`, `(b) ${m} ÷ 60 = ${m / 60} putaran dalam satu saat`, `${m / 60} × ${s} = ${m / 60 * s} putaran`] }; }
+];
+IM.k14 = (r, i) => imCer(IMK14, r, i);
+
+/* =================== 11.5 TRANSLASI, PANTULAN DAN PUTARAN SEBAGAI ISOMETRI =================== */
+IM.isoFig = (r, i) => { const op = i == null ? r.p(['sama', 'pv', 'r90', 'r180', 'besar', 'besar', 'ricih', 'regang']) : ['pv', 'besar', 'r90', 'ricih', 'sama', 'regang'][i % 6], k = imKJ(op); return imQ('Tentukan sama ada transformasi yang memetakan objek kepada imej ini ialah isometri atau bukan. Berikan sebab untuk jawapan anda.', { Y: 'Isometri, kerana bentuk dan saiz imej sama dengan objek.', S: 'Bukan isometri, kerana saiz imej tidak sama dengan objek.', B: 'Bukan isometri, kerana bentuk imej tidak sama dengan objek.' }[k], ['Isometri mengekalkan jarak di antara sebarang dua titik pada objek.', k === 'Y' ? 'Panjang sisi dan sudut yang sepadan adalah sama.' : 'Panjang sisi yang sepadan tidak sama.'], imPasang(r.p(IMLIMA), op, 1)); };
+const IMISO = [['Suatu pantulan diikuti suatu translasi.', 1], ['Suatu putaran 60° ikut arah jam.', 1], ['Dua putaran berturut-turut pada pusat yang berlainan.', 1], ['Sekeping gambar dibesarkan dua kali ganda pada skrin komputer.', 0], ['Suatu translasi diikuti suatu putaran.', 1], ['Setiap sisi objek dipendekkan menjadi separuh, kemudian objek itu dipantulkan.', 0], ['Tiga pantulan berturut-turut.', 1], ['Seutas getah gelang diregangkan.', 0]];
+IM.isoAyat = (r, i) => { const [s, ok] = i == null ? r.p(IMISO) : IMISO[i % IMISO.length]; return imQ(`Tentukan sama ada transformasi berikut merupakan suatu isometri atau bukan.<br>${s}`, ok ? 'Isometri' : 'Bukan isometri', ok ? ['Translasi, pantulan dan putaran ialah isometri.', 'Bentuk dan saiz objek dikekalkan.'] : ['Panjang sisi atau saiz objek telah berubah.', 'Maka, jarak di antara dua titik pada objek tidak dikekalkan.']); };
+const IMJNS = { sama: 'Translasi', pv: 'Pantulan', r90: 'Putaran', r180: 'Putaran' };
+IM.jenisI = (r, i) => { const op = i == null ? r.p(Object.keys(IMJNS)) : ['r180', 'pv', 'sama', 'r90'][i % 4]; return imQ('Objek dan imej dalam gambar rajah ini adalah kongruen. Nyatakan isometri yang memetakan objek kepada imej.', IMJNS[op], [{ sama: 'Orientasi imej sama dengan objek.', pv: 'Imej ialah imej cermin bagi objek.' }[op] || 'Objek telah berpusing, tetapi tidak dibalikkan.', `Maka, isometri itu ialah ${IMJNS[op].toLowerCase()}.`], imPasang(r.p(IMKEYS), op, 1)); };
+IM.ukurI = (r, i) => { const t = r.p(['translasi', 'pantulan', 'putaran']), a = r.i(5, 14), b = r.i(35, 85), [q, v, w] = [[`${imI('AB')} = ${a} cm. Nyatakan panjang ${imI('A′B′')}.`, `${a} cm`, 'Panjang sisi'], [`∠${imI('ABC')} = ${b}°. Nyatakan saiz ∠${imI('A′B′C′')}.`, `${b}°`, 'Saiz sudut'], [`luas segi tiga ${imI('ABC')} ialah ${3 * a} cm². Nyatakan luas segi tiga ${imI('A′B′C′')}.`, `${3 * a} cm²`, 'Luas']][i == null ? r.i(0, 2) : i % 3]; return imQ(`Segi tiga ${imI('ABC')} dipetakan kepada segi tiga ${imI('A′B′C′')} di bawah suatu ${t}. Diberi ${q}`, v, [`${vcap(t)} ialah isometri, jadi objek dan imej adalah kongruen.`, `${w} tidak berubah.`]); };
+IM.sepadanI = r => { const n = r.p([3, 4, 4]), [a, b] = r.p(n === 3 ? [['ABC', 'RQP'], ['KLM', 'ZXY'], ['DEF', 'UTS'], ['PQR', 'LMK']] : [['ABCD', 'SRQP'], ['KLMN', 'WZYX'], ['EFGH', 'RSPQ'], ['PQRS', 'DCBA']]), i = r.i(0, n - 1), j = (i + 1) % n, h = (i + n - 1) % n, s = r.i(0, 1), nm = n === 3 ? 'Segi tiga' : 'Sisi empat'; return imQ(`${nm} ${imI(a)} dan ${nm.toLowerCase()} ${imI(b)} adalah kongruen.<br>Nyatakan ${s ? `sudut yang sepadan dengan ∠${imI(a[h] + a[i] + a[j])}` : `sisi yang sepadan dengan ${imI(a[i] + a[j])}`}.`, s ? `∠${imI(b[h] + b[i] + b[j])}` : imI(b[i] + b[j]), ['Nama poligon yang kongruen ditulis mengikut tertib bucu yang sepadan.', [...a].map((c, k) => `${imI(c)} → ${imI(b[k])}`).join(', ')]); };
+// satu objek dengan beberapa bentuk lain: t translasi, p pantulan, r putaran, g bukan kongruen
+function imRamai(r, jenis, had = 6) {
+  for (let n = 0; n < 9000; n++) {
+    const S = imRupa(r, ['tiga', 'trap', 'L', 'bendera']), o = [r.i(-had, had - 2), r.i(-had, had - 2)], A = [S.map(p => [p[0] + o[0], p[1] + o[1]])];
+    for (const j of jenis) {
+      if (j === 'p') { A.push(imTs({ k: 'p', ax: r.p(['v', 'h']), c: r.i(-2 * had, 2 * had) / 2 }, A[0])); continue; }
+      const B = imNrm(IMOP[{ t: 'sama', r: r.p(['r90', 'r180', 'r270']), g: r.p(['regang', 'ricih']) }[j]](S)), q = [r.i(-had, had - 2), r.i(-had, had - 2)]; A.push(B.map(p => [p[0] + q[0], p[1] + q[1]]));
+    }
+    if (A.flat().some(p => Math.abs(p[0]) > had || Math.abs(p[1]) > had) || A.some((a, i) => A.some((b, k) => k < i && !imPisah(a, b, 1)))) continue;
+    return A;
+  }
+  throw new Error('imRamai');
+}
+const IMJN = { t: ['Translasi', 'Orientasi imej sama dengan objek.'], p: ['Pantulan', 'Imej ialah imej cermin bagi objek.'], r: ['Putaran', 'Objek telah berpusing, tetapi tidak dibalikkan.'] };
+IM.objekABC = (r, i) => { const j = imSh(r, ['t', 'p', 'r']), A = imRamai(r, j), k = i == null ? r.i(0, 1) : i % 2; return imQ(k ? imJ(`Objek ${imI('A')}, ${imI('B')}, ${imI('C')} dan ${imI('D')} adalah kongruen. Nyatakan isometri yang memetakan`, ...'BCD'.split('').map(c => `objek ${imI('A')} kepada objek ${imI(c)}.`)) : `Dalam gambar rajah, ${imI('A')}, ${imI('B')} dan ${imI('C')} ialah imej bagi objek ${imI('P')}. Nyatakan jenis transformasi bagi setiap imej itu.`, k ? imA(...j.map(x => IMJN[x][0])) : j.map((x, m) => `${imI('ABC'[m])}: ${IMJN[x][0].toLowerCase()}`).join('<br>'), j.map((x, m) => `${imI((k ? 'BCD' : 'ABC')[m])}: ${IMJN[x][1]}`), imGrid({ items: A.map((p, m) => imPoly(p, m ? 'pa' : 'tr', (k ? 'ABCD' : 'PABC')[m])), u: 28 })); };
+IM.bentukKong = r => { const j = imSh(r, ['r', 'p', 'g']), A = imRamai(r, j), o = imSh(r, [0, 1, 2, 3]), nm = o.map((k, i) => ['KLMN'[i], k]), z = nm.find(([, k]) => k && j[k - 1] === 'g')[0], sm = nm.filter(x => x[0] !== z).map(x => imI(x[0])); return imQ('Gambar rajah menunjukkan beberapa bentuk. Nyatakan bentuk yang kongruen.', imList(sm), ['Bandingkan panjang sisi setiap bentuk dengan mengira petak. Orientasi tidak diambil kira.', `${imList(sm)} mempunyai bentuk dan saiz yang sama.`, `Bentuk ${imI(z)} tidak kongruen kerana ada sisinya yang tidak sama panjang.`], imGrid({ items: nm.map(([h, k]) => imPoly(A[k], 'tr', h)), u: 28 })); };
+IM.jarakI = r => { const [dx, dy, d] = r.p([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13]]), a = [r.i(-6, 2), r.i(-6, 1)], b = [a[0] + dx, a[1] + dy], T = r.p([{ k: 't', a: imNz(r, -5, 5), b: imNz(r, -5, 5) }, { k: 'p', ax: r.p(['x', 'y']) }, imO(r.p([90, 180, 270]))]), A = imT(T, a), B = imT(T, b); return imQ(imJ(`Titik ${imPt('A', a)} dan ${imPt('B', b)} dipetakan kepada ${imI('A′')} dan ${imI('B′')} di bawah ${imTx(T)}.`, `Tentukan koordinat ${imI('A′')} dan ${imI('B′')}.`, `Hitung jarak ${imI('AB')} dan jarak ${imI('A′B′')}. Apakah kesimpulan anda?`), imA(`${imPt('A′', A)}, ${imPt('B′', B)}`, `${imI('AB')} = ${imI('A′B′')} = ${d} unit. Jarak antara dua titik itu dikekalkan, maka transformasi ini ialah isometri.`), [`${imI('AB')} = ${rt(`${dx}² + ${dy}²`)} = ${rt(d * d)} = ${d} unit`, `${imI('A′B′')} = ${rt(`${Math.abs(B[0] - A[0])}² + ${Math.abs(B[1] - A[1])}²`)} = ${rt(d * d)} = ${d} unit`]); };
+IM.semakI = (r, i) => { const [a, b, c] = r.p([[5, 7, 9], [6, 8, 11], [4, 9, 10], [7, 10, 12], [8, 11, 13]]), ok = i == null ? r.i(0, 1) : i % 2, v = ok ? [a, b, c] : r.p([[2 * a, 2 * b, 2 * c], [a, b + 1, c]]), k = ['AB', 'BC', 'AC'], n = k.map(s => s[0] + '′' + s[1] + '′'), z = k.map((s, j) => j).filter(j => v[j] !== [a, b, c][j]); return imQ(`Jadual menunjukkan panjang sisi segi tiga ${imI('ABC')} dan imejnya di bawah suatu transformasi.<br>Tentukan sama ada transformasi itu ialah isometri atau bukan. Berikan sebab untuk jawapan anda.`, ok ? 'Isometri, kerana semua sisi yang sepadan adalah sama panjang.' : `Bukan isometri, kerana ${imList(z.map(j => `${imI(k[j])} tidak sama panjang dengan ${imI(n[j])}`))}.`, ['Isometri mengekalkan jarak di antara sebarang dua titik.', ...k.map((s, j) => `${imI(s)} = ${[a, b, c][j]} cm, ${imI(n[j])} = ${v[j]} cm`)], imTbl(['Objek', 'Panjang (cm)', 'Imej', 'Panjang (cm)'], k.map((s, j) => [imI(s), [a, b, c][j], imI(n[j]), v[j]]))); };
+IM.sudutI = r => { const [a, b] = r.p([[40, 65], [52, 78], [36, 90], [58, 47], [75, 60], [43, 82], [110, 28], [66, 71]]), t = r.p(['translasi', 'pantulan', 'putaran']); return imQ(`Segi tiga ${imI('KLM')} ialah imej bagi segi tiga ${imI('RST')} di bawah suatu ${t}. ${imI('K')}, ${imI('L')} dan ${imI('M')} masing-masing ialah imej bagi ${imI('R')}, ${imI('S')} dan ${imI('T')}.<br>Diberi ∠${imI('SRT')} = ${a}° dan ∠${imI('RST')} = ${b}°. Hitung ∠${imI('KML')}.`, `${180 - a - b}°`, [`${vcap(t)} ialah isometri, jadi kedua-dua segi tiga adalah kongruen.`, `∠${imI('KML')} = ∠${imI('RTS')}`, `= 180° − ${a}° − ${b}° = ${180 - a - b}°`]); };
+IM.gabung = r => {
+  for (let n = 0; n < 4000; n++) {
+    const T = imSh(r, ['t', 'p', 'r']).slice(0, 2).map(j => j === 't' ? imTran(r) : j === 'p' ? { k: 'p', ax: r.p(['x', 'y']) } : imO(r.p([90, 180, 270]))), o = [r.i(-6, 4), r.i(-6, 4)], A = imRupa(r, ['tiga', 'trap', 'L']).map(p => [p[0] + o[0], p[1] + o[1]]), B = imTs(T[0], A), C = imTs(T[1], B);
+    if (A.concat(B, C).some(p => p.some(v => Math.abs(v) > 6)) || !imPisah(A, B) || !imPisah(B, C) || !imPisah(A, C)) continue;
+    const g = x => imGrid({ axes: 1, items: x, extra: A.concat(B, C), u: 28 }), m = (a, b) => a.map((p, i) => `${P(...p)} → ${P(...b[i])}`).slice(0, 3).join(', ');
+    return imQ(`Lukis imej bagi objek ${imI('R')} di bawah ${imTx(T[0])} diikuti ${imTx(T[1])}.`, `Rujuk rajah jawapan. Imej akhir ialah ${imI('R″')}.`, [`${vcap(imTx(T[0]))}: ${m(A, B)}`, `${vcap(imTx(T[1]))}: ${m(B, C)}`], g([imPoly(A, 'tr', 'R')]), g([imPoly(A, 'tr', 'R'), imPoly(B, 'pa', 'R′', 1), imPoly(C, 'gr', 'R″')]), 1);
+  }
+  throw new Error('gabung');
+};
+const imSq = p => [p, [p[0] + 1, p[1]], [p[0] + 1, p[1] + 1], [p[0], p[1] + 1]];
+const IMK15 = [
+  r => { const t = r.p([40, 48, 56, 60, 64]), q = (180 - t) / 2, w = 130 * Math.tan(t / 2 * Math.PI / 180), D = [40, 40], C = [200, 40], S = [360, 40], A = [40, 170], B = [200 - w, 170], Q = [200 + w, 170], R = [360, 170]; return { q: imJ(`Dalam gambar rajah, ${imI('ABCD')} ialah imej bagi ${imI('PQCS')} di bawah suatu isometri. Diberi ${imI('DCS')} ialah garis lurus.<br>Hitung ∠${imI('PQC')}.`), ans: `${180 - q}°`, work: [`${imI('ABCD')} dan ${imI('PQCS')} adalah kongruen, maka ∠${imI('BCD')} = ∠${imI('QCS')}.`, `∠${imI('QCS')} = (180° − ${t}°) ÷ 2 = ${q}°`, `∠${imI('PQC')} = 360° − 90° − 90° − ${q}° = ${180 - q}°`], fig: imSvg(400, 210, imPg([D, C, B, A]) + imPg([C, S, R, Q], 'pa') + imSiku(D, C, A) + imSiku(A, D, B) + imSiku(S, C, R) + imSiku(R, S, Q) + imLengkok(C, B, Q, 30) + imS(200, 88, `${t}°`, 'tx', 15, 'middle', 0) + imS(28, 26, 'D') + imS(200, 22, 'C') + imS(372, 26, 'S') + imS(28, 186, 'A') + imS(B[0], 190, 'B') + imS(Q[0], 190, 'Q') + imS(372, 186, 'P'), 'Dua trapezium yang kongruen bertemu di C') }; },
+  r => { const [b, d] = r.p([[15, 35], [20, 40], [18, 32], [25, 30]]), k = Math.PI / 180, m = 180 - b - d, L = 150 * Math.sin(b * k) / Math.sin(d * k), dx = L * Math.sin(m * k), dy = -L * Math.cos(m * k), B = [170, 34], C = [170, 184], A = [170 - dx, 184 + dy], D = [170 + dx, 184 + dy], H = Math.round(A[1] + 34); return { q: imJ(`Dalam gambar rajah, segi tiga ${imI('ABC')} ialah imej bagi segi tiga ${imI('DBC')} di bawah pantulan pada garis ${imI('BC')}.<br>Hitung nilai ${imI('x')}.`), ans: `${imI('x')} = ${2 * (b + d)}°`, work: ['Pantulan ialah isometri, jadi kedua-dua segi tiga adalah kongruen.', `∠${imI('CBD')} = ∠${imI('CBA')} = ${b}°`, `∠${imI('ACB')} = ∠${imI('DCB')} = 180° − ${b}° − ${d}° = ${m}°`, `${imI('x')} = 360° − ${m}° − ${m}° = ${2 * (b + d)}°`], fig: imSvg(340, H, imPg([A, B, C]) + imPg([D, B, C], 'pa') + imLengkok(B, A, C, 58) + imLengkok(D, B, C, 36) + imLengkok(C, A, D, 20) + imS(170 - 58 * Math.tan(b * k) - 16, 74, `${b}°`, 'tx', 14, 'middle', 0) + imS(D[0] + 14, D[1] - 34, `${d}°`, 'tx', 14, 'middle', 0) + imS(170, 218, 'x') + imS(170, 16, 'B') + imS(188, 172, 'C') + imS(A[0] - 13, A[1] + 10, 'A') + imS(D[0] + 13, D[1] + 10, 'D'), 'Dua segi tiga kongruen yang berkongsi sisi BC') }; },
+  r => { const [s, o, T1, T2] = r.p([['tiga', [-5, 1], { k: 'p', ax: 'y' }, { k: 't', a: 0, b: -6 }], ['L', [1, 1], { k: 't', a: -6, b: 1 }, { k: 'p', ax: 'x' }], ['trap', [1, 2], { k: 'p', ax: 'x' }, imO(270)], ['bendera', [-5, -5], { k: 't', a: 6, b: 0 }, imO(90)]]), A = IMSHP[s].map(p => [p[0] + o[0], p[1] + o[1]]), B = imTs(T1, A), C = imTs(T2, B), K = r.p([[2, 5], [-1, -4], [4, -2], [-3, 3]]), k1 = imT(T1, K), k2 = imT(T2, k1); return { q: imJ(`Gambar rajah menunjukkan bentuk ${imI('P')} yang mengalami dua transformasi, iaitu ${imI('P')} → ${imI('Q')} → ${imI('R')}.`, 'Huraikan kedua-dua transformasi tersebut.', `${imPt('K″', k2)} ialah imej bagi titik ${imI('K')} di bawah dua transformasi yang sama. Tentukan koordinat titik ${imI('K')}.`), ans: imA(`${imI('P')} → ${imI('Q')}: ${imTx(T1)}<br>${imI('Q')} → ${imI('R')}: ${imTx(T2)}`, imPt('K', K)), work: ['Bandingkan bucu yang sepadan bagi setiap pasangan bentuk.', `Untuk mencari titik ${imI('K')}, songsangkan transformasi kedua dahulu, kemudian transformasi pertama.`, `${P(...k2)} → ${P(...k1)} → ${P(...K)}`], fig: imGrid({ axes: 1, items: [imPoly(A, 'tr', 'P'), imPoly(B, 'pa', 'Q'), imPoly(C, 'gr', 'R')], u: 28 }) }; },
+  r => { const [A, Ts] = r.p([[[1, -2], [imO(90), { k: 't', a: -3, b: 2 }, { k: 'p', ax: 'y' }, { k: 'p', ax: 'h', c: 1 }]], [[-3, 1], [{ k: 'p', ax: 'x' }, imO(270), { k: 't', a: 4, b: -1 }, { k: 'p', ax: 'v', c: 2 }]], [[4, 3], [{ k: 't', a: -6, b: -1 }, imO(180), { k: 'p', ax: 'v', c: 3 }, { k: 'r', c: [1, 1], th: 90 }]], [[-2, -4], [imO(270), { k: 'p', ax: 'x' }, { k: 't', a: 5, b: 3 }, { k: 'r', c: [1, 2], th: 180 }]]]), L = [A]; Ts.forEach(T => L.push(imT(T, L[L.length - 1]))); return { q: imJ(`Pasukan Pengakap mencari sebuah kotak yang disembunyikan di tapak perkhemahan. Mereka bermula di titik ${imPt('A', A)} pada peta, kemudian mengikut transformasi dalam jadual satu demi satu.<br>Tentukan koordinat tempat kotak itu disembunyikan.`), ans: P(...L[4]), work: Ts.map((T, i) => `${vcap(imTx(T))}: ${P(...L[i])} → ${P(...L[i + 1])}`), fig: imTbl(['Langkah', 'Transformasi'], Ts.map((T, i) => [i + 1, vcap(imTx(T))])) }; },
+  r => { const [s, o, c, v] = r.p([['tiga', [-5, 1], [0, 1], [-2, -2]], ['trap', [-4, 2], [1, 1], [-4, 0]], ['L', [-5, 1], [0, 0], [2, -2]], ['tiga', [2, 1], [0, 0], [2, -2]]]), A = IMSHP[s].map(p => [p[0] + o[0], p[1] + o[1]]), B = imTs({ k: 'r', c, th: 180 }, A), C = B.map(p => [p[0] + v[0], p[1] + v[1]]), c2 = [c[0] + v[0] / 2, c[1] + v[1] / 2], g = x => imGrid({ axes: 1, items: x, extra: A.concat(B, C, [c2]), u: 28 }); return { q: imJ('Berdasarkan gambar rajah,', `lukis imej bagi objek ${imI('P')} di bawah putaran 180° pada ${imPus(c)}. Labelkan imej itu sebagai ${imI('Q')}.`, `lukis imej bagi ${imI('Q')} di bawah translasi ${vec(...v)}. Labelkan imej itu sebagai ${imI('R')}.`, `huraikan satu transformasi yang memetakan ${imI('P')} terus kepada ${imI('R')}.`), ans: imA('Rujuk rajah jawapan.', 'Rujuk rajah jawapan.', `Putaran 180° pada ${imPus(c2)}`), work: [`Bucu ${P(...A[0])} → ${P(...B[0])} → ${P(...C[0])}`, `${imI('R')} ialah ${imI('P')} yang telah berpusing 180°.`, `Pusat putaran ialah titik tengah antara ${P(...A[0])} dengan ${P(...C[0])}, iaitu ${P(...c2)}.`], fig: g([imPoly(A, 'tr', 'P')]), figAns: g([imPoly(A, 'tr', 'P'), imPoly(B, 'pa', 'Q', 1), imPoly(C, 'gr', 'R'), imTk(c2, '')]) }; },
+  // dua segi empat sama dengan beza kedudukan (k, ±k): pantulan pada pepenjuru petak benar-benar memetakan B kepada A
+  r => { const [A, B] = r.p([[[1, 4], [4, 1]], [[2, 1], [6, 5]], [[0, 5], [2, 3]], [[5, 2], [2, 5]]]), v = [A[0] - B[0], A[1] - B[1]], c = [(A[0] + B[0] + 1) / 2, (A[1] + B[1] + 1) / 2], k = Math.abs(v[0]) / 2 + .5, s = v[0] * v[1] > 0 ? -1 : 1, it = [imPoly(imSq(A), 'pa', 'A'), imPoly(imSq(B), 'tr', 'B')], ex = [[c[0] - k - 1, c[1] - k - 1], [c[0] + k + 1, c[1] + k + 1]]; return { q: imJ(`Gambar rajah menunjukkan segi empat sama ${imI('A')} dan segi empat sama ${imI('B')} pada grid segi empat sama. ${imI('A')} ialah imej bagi ${imI('B')} di bawah suatu transformasi. Huraikan`, 'satu translasi yang mungkin.', 'satu putaran yang mungkin.', 'satu pantulan yang mungkin dan lukis paksi pantulannya.'), ans: imA(`Translasi ${vec(...v)}`, `Putaran 180° pada titik tengah antara pusat ${imI('A')} dengan pusat ${imI('B')}`, 'Pantulan pada garis putus-putus dalam gambar rajah jawapan'), work: [`(a) Dari ${imI('B')} ke ${imI('A')}: ${imGerak(...v)}`, '(b) Segi empat sama kelihatan sama selepas berpusing 180°. Pusat putaran ditandakan dalam gambar rajah jawapan.', `(c) Paksi pantulan ialah pembahagi dua sama serenjang bagi garis yang menyambungkan pusat ${imI('A')} dengan pusat ${imI('B')}.`, 'Jawapan lain juga diterima jika betul.'], fig: imGrid({ items: it, extra: ex, tepi: 0 }), figAns: imGrid({ items: [...it, imLn([c[0] - k, c[1] - s * k], [c[0] + k, c[1] + s * k], 'pk', 1), imTk(c, '')], extra: ex, tepi: 0 }) }; }
+];
+IM.k15 = (r, i) => imCer(IMK15, r, i);
+
+/* =================== 11.6 SIMETRI PUTARAN =================== */
+const imRb = s => `<svg viewBox="0 0 300 300" role="img" aria-label="Bentuk" font-family="Inter, sans-serif">${s}</svg>`;
+const imPx = pts => imPg(pts, 'pk', .22);
+const imBtg = (n, r2) => { const a = imSek(n, 120), b = imSek(n, r2, -Math.PI / 2 + Math.PI / n); return a.flatMap((p, i) => [p, b[i]]); };
+const imKcr = (P, n) => imRb(Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return imPx(P.map(([x, y]) => [150 + x * Math.cos(a) - y * Math.sin(a), 150 + x * Math.sin(a) + y * Math.cos(a)])); }).join(''));
+// [nama, peringkat, bilangan paksi simetri, rajah]
+const IMSV = [
+  ['segi tiga sama sisi', 3, 3, imRb(imPx(imSek(3)))], ['segi empat sama', 4, 4, imRb(imPx([[50, 50], [250, 50], [250, 250], [50, 250]]))], ['pentagon sekata', 5, 5, imRb(imPx(imSek(5)))], ['heksagon sekata', 6, 6, imRb(imPx(imSek(6)))], ['oktagon sekata', 8, 8, imRb(imPx(imSek(8, 115, Math.PI / 8)))],
+  ['segi empat tepat', 2, 2, imRb(imPx([[40, 95], [260, 95], [260, 205], [40, 205]]))], ['segi empat selari', 2, 0, imRb(imPx([[90, 90], [275, 90], [210, 210], [25, 210]]))], ['rombus', 2, 2, imRb(imPx([[150, 40], [225, 150], [150, 260], [75, 150]]))],
+  ['bintang lima bucu', 5, 5, imRb(imPx(imBtg(5, 48)))], ['bintang enam bucu', 6, 6, imRb(imPx(imBtg(6, 69)))], ['bintang empat bucu', 4, 4, imRb(imPx(imBtg(4, 40)))],
+  ['tanda palang', 4, 4, imRb(imPx([[110, 40], [190, 40], [190, 110], [260, 110], [260, 190], [190, 190], [190, 260], [110, 260], [110, 190], [40, 190], [40, 110], [110, 110]]))], ['anak panah dua hala', 2, 2, imRb(imPx([[150, 25], [215, 95], [180, 95], [180, 205], [215, 205], [150, 275], [85, 205], [120, 205], [120, 95], [85, 95]]))],
+  ['kincir tiga bilah', 3, 0, imKcr([[0, 0], [118, 0], [80, 48]], 3)], ['kincir empat bilah', 4, 0, imKcr([[0, 0], [118, 0], [118, 60]], 4)], ['kincir enam bilah', 6, 0, imKcr([[0, 0], [122, 0], [92, 40]], 6)],
+  ['huruf Z', 2, 0, imRb(imPx([[60, 50], [240, 50], [240, 95], [130, 205], [240, 205], [240, 250], [60, 250], [60, 205], [170, 95], [60, 95]]))], ['huruf N', 2, 0, imRb(imPx([[60, 250], [60, 50], [110, 50], [190, 175], [190, 50], [240, 50], [240, 250], [190, 250], [110, 125], [110, 250]]))], ['huruf H', 2, 2, imRb(imPx([[60, 50], [110, 50], [110, 125], [190, 125], [190, 50], [240, 50], [240, 250], [190, 250], [190, 175], [110, 175], [110, 250], [60, 250]]))]
+];
+const imPt2 = d => imRb(`<path d="${d}" style="fill:var(--pk);fill-opacity:.22;stroke:var(--pk)" stroke-width="3" stroke-linejoin="round"/>`);
+const IMTS = [imRb(imPx([[40, 115], [165, 115], [165, 60], [265, 150], [165, 240], [165, 185], [40, 185]])), imRb(imPx([[70, 45], [130, 45], [130, 195], [235, 195], [235, 255], [70, 255]])), imRb(imPx([[150, 40], [215, 260], [85, 260]])), imRb(imPx([[105, 80], [195, 80], [265, 220], [35, 220]])), imPt2('M150 255C60 190 35 145 35 105C35 65 65 45 92 45C120 45 140 62 150 85C160 62 180 45 208 45C235 45 265 65 265 105C265 145 240 190 150 255Z'), imRb(imPx([[75, 45], [235, 45], [235, 95], [130, 95], [130, 130], [205, 130], [205, 178], [130, 178], [130, 255], [75, 255]])), imPt2('M190 45A110 110 0 1 0 190 255A135 135 0 0 1 190 45Z'), imRb(imPx([[75, 40], [95, 40], [95, 58], [240, 100], [95, 145], [95, 262], [75, 262]]))];
+const IMTK = 'Suatu bentuk mempunyai simetri putaran jika bentuk itu kelihatan sama selepas diputarkan kurang daripada 360°.';
+IM.adaS = (r, i) => { if (i == null ? r.i(0, 1) : i % 2 === 0) { const [, n, , f] = r.p(IMSV); return imQ('Adakah objek ini mempunyai simetri putaran? Berikan sebab untuk jawapan anda.', `Ya, kerana objek itu kelihatan sama selepas diputarkan ${360 / n}° pada pusatnya.`, [IMTK, `Objek ini menepati dirinya buat kali pertama selepas ${360 / n}°.`], f); } return imQ('Adakah objek ini mempunyai simetri putaran? Berikan sebab untuk jawapan anda.', 'Tidak, kerana objek itu hanya kelihatan sama selepas satu putaran lengkap.', [IMTK, 'Objek ini hanya menepati dirinya selepas 360°.'], r.p(IMTS)); };
+IM.tingkatS = r => { const [nm, n, , f] = r.p(IMSV); return imQ(`Tentukan peringkat simetri putaran bagi ${nm} ini.`, `Peringkat ${n}`, ['Putarkan bentuk itu satu putaran lengkap pada pusatnya.', `Bentuk itu menepati dirinya ${n} kali.`, `Maka, peringkat simetri putarannya ialah ${n}.`], f); };
+const IMHS = ['H', 'I', 'N', 'O', 'S', 'X', 'Z'], IMHT = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'J', 'K', 'L', 'M', 'P', 'R', 'T', 'U', 'V', 'W', 'Y'];
+IM.hurufS = r => { const n = r.i(1, 2), y = imSh(r, IMHS).slice(0, n), a = imSh(r, y.concat(imSh(r, IMHT).slice(0, 5 - n))), j = a.filter(c => y.includes(c)); return imQ(`Antara huruf besar berikut, yang manakah mempunyai simetri putaran?<br>${a.join('&emsp;')}`, j.join(' dan '), ['Bayangkan setiap huruf diputarkan 180° pada pusatnya.', `Hanya ${j.join(' dan ')} yang kelihatan sama selepas putaran itu.`]); };
+IM.sudutS = (r, i) => { const n = r.p([2, 3, 4, 5, 6, 8, 9, 10, 12]); return (i == null ? r.i(0, 1) : i % 2 === 0) ? imQ(`Suatu bentuk mempunyai simetri putaran peringkat ${n}. Hitung sudut putaran terkecil supaya bentuk itu menepati dirinya.`, `${360 / n}°`, [`Dalam satu putaran lengkap, bentuk itu menepati dirinya ${n} kali.`, `360° ÷ ${n} = ${360 / n}°`]) : imQ(`Suatu bentuk menepati dirinya buat kali pertama selepas diputarkan ${360 / n}° pada pusatnya. Tentukan peringkat simetri putaran bentuk itu.`, `Peringkat ${n}`, [`360° ÷ ${360 / n}° = ${n}`]); };
+const IMAYS = [['Suatu bentuk mempunyai simetri putaran jika bentuk itu kelihatan sama selepas diputarkan ____ daripada 360° pada satu titik tetap.', 'Kurang', 'Selepas 360°, semua bentuk kembali kepada kedudukan asal.'], ['Peringkat simetri putaran ialah bilangan kali suatu bentuk ____ dirinya sendiri dalam satu putaran lengkap.', 'Menepati', 'Kira berapa kali bentuk itu kelihatan sama dalam satu putaran 360°.'], ['Dalam satu putaran lengkap, sebuah segi empat sama menepati dirinya sebanyak ____ kali.', '4', 'Segi empat sama menepati dirinya setiap 90°.'], ['Sebuah segi tiga sama sisi menepati dirinya buat kali pertama selepas diputarkan ____°.', '120', '360° ÷ 3 = 120°'], ['Sebuah bentuk yang hanya menepati dirinya selepas 360° ____ simetri putaran.', 'Tidak mempunyai', 'Semua bentuk menepati dirinya selepas satu putaran lengkap.']];
+IM.ayatS = (r, i) => { const [q, a, w] = i == null ? r.p(IMAYS) : IMAYS[i % IMAYS.length]; return imQ(`Lengkapkan ayat yang berikut.<br>${q}`, a, [w]); };
+const IMKE = ['', 'pertama', 'kedua', 'ketiga', 'keempat', 'kelima', 'keenam', 'ketujuh'];
+function imHuruf(n, btg) { const H = 'ABCDEFGH'.slice(0, n).split(''), L = imSek(n, btg ? 82 : 131); return { H, f: imRb(imPg(btg ? imBtg(n, n === 5 ? 58 : 69) : imSek(n, 108), 'pk', .2) + '<circle cx="150" cy="150" r="5" style="fill:var(--tx)"/>' + H.map((h, i) => imS(...L[i], h, 'tx', 21)).join('')) }; }
+IM.kedudukanS = r => { const n = r.p([5, 6, 6, 8]), b = n !== 8 && r.i(0, 1), { H, f } = imHuruf(n, b), D = imSh(r, Array.from({ length: n }, (_, i) => i)).slice(0, 3).map(s => { const k = r.i(1, n - 1); return [s, (s + k) % n, k]; }); return imQ(imJ(`${b ? 'Bintang' : { 5: 'Pentagon sekata', 6: 'Heksagon sekata', 8: 'Oktagon sekata' }[n]} ini diputarkan ikut arah jam pada pusatnya. Nyatakan peringkat simetri putaran apabila`, ...D.map(([s, t]) => `kedudukan ${imI(H[s])} berada di kedudukan ${imI(H[t])}.`)), imA(...D.map(d => `Peringkat ${IMKE[d[2]]}`)), D.map(([s, , k], i) => `${IMABC(i)} ${Array.from({ length: k + 1 }, (_, m) => imI(H[(s + m) % n])).join(' → ')}`), f); };
+IM.tinggiS = r => { let L, v, m; const hi = r.i(0, 1); do { L = imSh(r, IMSV).slice(0, 4); v = L.map(x => x[1]); m = hi ? Math.max(...v) : Math.min(...v); } while (new Set(v).size < 3 || v.filter(x => x === m).length > 1); return imQ(`Antara bentuk berikut, yang manakah mempunyai peringkat simetri putaran yang paling ${hi ? 'tinggi' : 'rendah'}?`, `(${'abcd'[v.indexOf(m)]})`, L.map((x, i) => `(${'abcd'[i]}) ${vcap(x[0])}: peringkat ${x[1]}`), imPanel(L.map(x => x[3]))); };
+IM.bandingS = r => { const [nm, n, s, f] = r.p(IMSV.filter(x => x[2] === 0 || r.i(0, 2) === 0)), N = r.p(IMNAMA); return imQ(imJ(`Gambar rajah menunjukkan ${nm}.`, 'Nyatakan peringkat simetri putaran dan bilangan paksi simetrinya.', `${N} berkata, “Bilangan paksi simetri suatu bentuk sentiasa sama dengan peringkat simetri putarannya.” Adakah ${N} betul? Berikan sebab untuk jawapan anda.`), imA(`Peringkat ${n}, ${s ? `${s} paksi simetri` : 'tiada paksi simetri'}`, s ? 'Tidak betul. Contohnya, segi empat selari mempunyai simetri putaran peringkat 2 tetapi tiada paksi simetri.' : `Tidak betul. Bentuk ini mempunyai simetri putaran peringkat ${n} tetapi tiada paksi simetri.`), [`Bentuk itu menepati dirinya setiap ${360 / n}°. 360° ÷ ${360 / n}° = ${n}`, s ? `Bentuk itu boleh dilipat tepat pada ${s} garis.` : 'Bentuk itu tidak boleh dilipat supaya kedua-dua bahagiannya bertindih tepat.', ...(s ? ['Kata-kata itu benar bagi bentuk ini, tetapi tidak benar bagi semua bentuk.'] : [])], f); };
+const IMPOL = { 3: 'segi tiga sama sisi', 4: 'segi empat sama', 5: 'pentagon sekata', 6: 'heksagon sekata', 8: 'oktagon sekata', 9: 'nonagon sekata', 10: 'dekagon sekata' };
+IM.kaliS = r => { const n = +r.p(Object.keys(IMPOL)), L = 360 / n, k = r.i(2, n + 3); return imQ(`Sebuah ${IMPOL[n]} diputarkan ${k * L}° ikut arah jam pada pusatnya.<br>Berapa kalikah bentuk itu menepati dirinya sepanjang putaran tersebut?`, `${k} kali`, [`Sudut putaran terkecil = 360° ÷ ${n} = ${L}°`, `${k * L}° ÷ ${L}° = ${k} kali`]); };
+IM.jadualS = r => { const B = imSh(r, Object.keys(IMPOL)).slice(0, 4).map(Number), s = imSh(r, [0, 1, 0, 1]); return imQ('Lengkapkan jadual yang berikut.', imA(...B.map((n, i) => s[i] ? `${360 / n}°` : `${n}`)), B.map((n, i) => `(${'abcd'[i]}) 360° ÷ ${s[i] ? n : `${360 / n}°`} = ${s[i] ? `${360 / n}°` : n}`), imTbl(['Bentuk', 'Peringkat simetri putaran', 'Sudut putaran terkecil'], B.map((n, i) => [s[i] ? vcap(IMPOL[n]) : `Bentuk ${imI('PQRS'[i])}`, s[i] ? n : `(${'abcd'[i]})`, s[i] ? `(${'abcd'[i]})` : `${360 / n}°`]))); };
+// lorekkan petak supaya corak mempunyai simetri putaran
+IM.lorekS = (r, i) => {
+  const n = i == null ? r.p([2, 4]) : [2, 4][i % 2], pus = ([x, y]) => n === 4 ? [[x, y], [3 - y, x], [3 - x, 3 - y], [y, 3 - x]] : [[x, y], [3 - x, 3 - y]], K = p => p.join(',');
+  let B, tb; do { B = imSh(r, Array.from({ length: 16 }, (_, k) => [k % 4, Math.floor(k / 4)])).slice(0, r.i(3, 5)); const s = new Set(B.flatMap(pus).map(K)); tb = [...s].filter(k => !B.some(q => K(q) === k)); } while (tb.length < 2 || tb.length > 8);
+  const g = a => { let s = ''; for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) { const b = B.some(q => K(q) === K([x, y])), t = a && tb.includes(K([x, y])); s += `<rect x="${30 + x * 60}" y="${30 + y * 60}" width="60" height="60"${b ? ' data-b="1"' : ''} style="fill:var(--${b ? 'tr' : t ? 'pk' : 'diag'});fill-opacity:${b || t ? .5 : 1};stroke:var(--mu)" stroke-width="2"/>`; } return imRb(s); };
+  return imQ(`Gambar rajah menunjukkan sebuah grid dengan ${B.length} petak berlorek.<br>Berapakah bilangan petak paling sedikit yang perlu dilorekkan lagi supaya corak itu mempunyai simetri putaran peringkat ${n} pada pusat grid? Lorekkan petak itu.`, `${tb.length} petak lagi (rujuk rajah jawapan)`, [`Corak mesti kelihatan sama setiap kali grid diputarkan ${360 / n}°.`, `Putarkan setiap petak berlorek ${n === 4 ? '90°, 180° dan 270°' : '180°'} pada pusat grid.`, 'Lorekkan petak imej yang belum berlorek.'], g(0), g(1), 1);
+};
+IM.koordS = r => { let c, A; do { c = [r.i(3, 5), r.i(3, 5)]; A = [r.i(0, 9), r.i(0, 9)]; } while (Math.abs(A[0] - c[0]) < 1 || Math.abs(A[1] - c[1]) < 1 || Math.hypot(A[0] - c[0], A[1] - c[1]) < 2.5 || [90, 180, 270].some(th => imT({ k: 'r', c, th }, A).some(v => v < 1 || v > 9))); const k = r.i(1, 3), R = th => p => th ? imT({ k: 'r', c, th }, p) : p, q = R(360 - 90 * k)(A), pt = [0, 90, 180, 270].map(th => imPoly([c, R(th)([A[0], c[1]]), R(th)(A)], 'tr')), it = [...pt, imTk(c, 'C', 'pk', 0, 19), imTk(A, 'P', 'pa')], g = x => imGrid({ axes: 1, items: x, u: 34 }); return imQ(`Gambar rajah menunjukkan sebuah objek yang mempunyai simetri putaran peringkat 4 pada titik ${imI('C')}. Objek itu diputarkan ikut arah jam pada titik ${imI('C')}.<br>Nyatakan koordinat bagi ${imI('P')} pada simetri putaran peringkat ${IMKE[k]}.`, P(...q), [`Peringkat ${IMKE[k]} bermaksud putaran ${k} × 90° = ${90 * k}° ikut arah jam.`, `Pusat putaran ialah ${P(...c)}.`, `${P(...A)} → ${P(...q)}`], g(it), g([...it, imTk(q, 'P′', 'gr')])); };
+function imMata() { let s = '<circle cx="220" cy="150" r="96" fill="none" style="stroke:var(--mu)" stroke-width="2"/>' + imPg(imSek(8, 88).flatMap((p, i) => [p, imSek(8, 34, -Math.PI / 2 + Math.PI / 8)[i]]).map(p => [p[0] + 70, p[1]]), 'tr', .22); imSek(8, 116).forEach((p, i) => { const t = i % 4 === 0; s += imS(t ? 220 : p[0] + 70 + (i < 4 ? -6 : 6), p[1], IMARAH[i], 'tx', 15, t ? 'middle' : i < 4 ? 'start' : 'end', 0); }); return imSvg(440, 300, s, 'Lapan arah mata angin'); }
+function imRoda(n, w) { const q = t => `${(150 + 120 * Math.cos(t)).toFixed(1)} ${(150 + 120 * Math.sin(t)).toFixed(1)}`; return imRb(Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n, m = i % w === 0; return `<path d="M150 150L${q(a)}A120 120 0 0 1 ${q(a + 2 * Math.PI / n)}Z" style="fill:var(--${m ? 'rd' : 'diag'});fill-opacity:${m ? .6 : 1};stroke:var(--tx)" stroke-width="2"/>`; }).join('')); }
+const IMK16 = [
+  r => { const [a, b, x] = r.p([[3, 5, 1], [4, 6, 1], [5, 7, 3], [2, 4, 0]]), N = r.p([['Fauzah', 'Zainun'], ['Hafiz', 'Ravi'], ['Mei Ling', 'Siti']]), j = s => Array.from({ length: s - x + 1 }, (_, i) => IMARAH[s - i]).join(' → '); return { q: imJ(`Gambar rajah menunjukkan lapan arah mata angin. ${N[0]} berada di arah ${IMARAH[a]} dan ${N[1]} berada di arah ${IMARAH[b]}. Mereka bergerak <b>lawan arah jam</b> untuk berjumpa di arah ${IMARAH[x]}.<br>Nyatakan peringkat simetri putaran yang perlu dilalui oleh`, `${N[0]}.`, `${N[1]}.`), ans: imA(`Peringkat ${IMKE[a - x]}`, `Peringkat ${IMKE[b - x]}`), work: ['Setiap peringkat ialah putaran 360° ÷ 8 = 45°.', `(a) ${j(a)}`, `(b) ${j(b)}`], fig: imMata() }; },
+  r => { const [n, k] = r.p([[3, 7], [5, 8], [6, 10], [4, 9]]), L = 360 / n, b = (k * L) % 360; return { q: imJ(`Logo ${r.p(['Kelab Seni Visual', 'Kelab Robotik', 'Pasukan Pengakap'])} mempunyai simetri putaran peringkat ${n}. Dalam sebuah video, logo itu diputarkan ${k * L}° pada pusatnya.`, 'Berapa kalikah logo itu menepati dirinya sepanjang putaran tersebut?', 'Berapakah sudut putaran lagi yang diperlukan supaya logo itu kembali kepada kedudukan asal?'), ans: imA(`${k} kali`, `${360 - b}°`), work: [`Sudut putaran terkecil = 360° ÷ ${n} = ${L}°`, `(a) ${k * L}° ÷ ${L}° = ${k}`, `(b) ${k * L}° − ${(k * L - b) / 360} × 360° = ${b}°`, `360° − ${b}° = ${360 - b}°`] }; },
+  r => { const [n, t] = r.p([[8, 4], [12, 3], [10, 5], [12, 4]]); return { q: imJ(`Gambar rajah menunjukkan sebuah roda permainan yang dibahagikan kepada ${n} sektor yang sama besar.`, 'Tentukan peringkat simetri putaran corak pada roda itu.', 'Hitung sudut putaran terkecil supaya corak itu menepati dirinya.', 'Jika satu lagi sektor diwarnakan merah, adakah corak itu masih mempunyai peringkat simetri putaran yang sama?'), ans: imA(`Peringkat ${t}`, `${360 / t}°`, 'Tidak, kerana corak itu tidak lagi berulang dengan sekata.'), work: [`(a) Sektor merah berulang ${t} kali dengan jarak yang sama dalam satu putaran lengkap.`, `(b) 360° ÷ ${t} = ${360 / t}°`, `(c) Bilangan sektor merah menjadi ${t + 1}. Selepas putaran ${360 / t}°, sektor merah yang baharu tidak bertindih dengan sektor merah yang lain.`], fig: imRoda(n, n / t) }; },
+  r => { const [n, a, b] = r.p([[5, 72, 144], [6, 60, 180], [8, 45, 135], [9, 80, 100]]), J = a + b, L = 360 / n, ok = J % L === 0; return { q: imJ(`Sebuah kincir mempunyai simetri putaran peringkat ${n}. ${r.p(['Nurin', 'Kavitha', 'Jeffrey'])} memutarkan kincir itu ${a}° ikut arah jam, kemudian ${b}° lagi ikut arah jam.<br>Adakah kincir itu kelihatan sama seperti pada mulanya? Tunjukkan pengiraan anda.`), ans: ok ? `Ya, kerana ${J}° ialah gandaan ${L}°.` : `Tidak, kerana ${J}° bukan gandaan ${L}°.`, work: [`Sudut putaran terkecil = 360° ÷ ${n} = ${L}°`, `Jumlah sudut putaran = ${a}° + ${b}° = ${J}°`, ok ? `${J}° ÷ ${L}° = ${J / L}, iaitu nombor bulat.` : `${J}° ÷ ${L}° = ${+(J / L).toFixed(2)}, iaitu bukan nombor bulat.`] }; },
+  r => { const [n, m, k] = r.p([[6, 9, 3], [8, 12, 4], [4, 6, 2], [6, 4, 2]]); return { q: imJ(`Hiasan pada sebuah jubin terdiri daripada bentuk ${imI('P')} dan bentuk ${imI('Q')} yang sama pusat. Bentuk ${imI('P')} mempunyai simetri putaran peringkat ${n}, manakala bentuk ${imI('Q')} mempunyai simetri putaran peringkat ${m}.<br>Hitung sudut putaran terkecil supaya kedua-dua bentuk itu menepati dirinya serentak.`), ans: `${360 / k}°`, work: [`Bentuk ${imI('P')} menepati dirinya setiap 360° ÷ ${n} = ${360 / n}°.`, `Bentuk ${imI('Q')} menepati dirinya setiap 360° ÷ ${m} = ${360 / m}°.`, `GSTK bagi ${360 / n} dan ${360 / m} ialah ${360 / k}.`, `Maka, sudut putaran terkecil ialah ${360 / k}°.`] }; }
+];
+IM.k16 = (r, i) => imCer(IMK16, r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const imGen = (...k) => k.map(n => () => IM[n](imRG));
+const GEN = {
+  '11.1': { m: imGen('istilah', 'harian', 'transf', 'kong', 'imejTitik'), s: imGen('imejABC', 'pilihBukan', 'kong4', 'jadualSeg', 'bs1'), k: imGen('k11', 'k11', 'k11', 'bahagi') },
+  '11.2': { m: imGen('kenalT', 'kataV', 'vKata', 'vTitik', 'imejT'), s: imGen('objekT', 'vekKoord', 'vekBentuk', 'lukisT', 'jadualT', 'silapT'), k: imGen('samaT', 'k12', 'k12', 'k12') },
+  '11.3': { m: imGen('kenalP', 'pantulXY', 'huraiP', 'jarakP', 'lukisP'), s: imGen('simetri', 'garisP', 'paksiTitik', 'jadualP', 'lukisPaksi', 'lukisD', 'silapP'), k: imGen('banyakP', 'rajahP', 'samaP', 'k13', 'k13') },
+  '11.4': { m: imGen('kenalR', 'jam', 'asalan', 'huraiR', 'setara', 'sifatR'), s: imGen('pusatR', 'objekR', 'lukisR', 'jadualR', 'silapR', 'bulatan'), k: imGen('cariPusat', 'k14', 'k14') },
+  '11.5': { m: imGen('isoFig', 'isoAyat', 'jenisI', 'ukurI', 'sepadanI'), s: imGen('objekABC', 'bentukKong', 'jarakI', 'semakI', 'sudutI'), k: imGen('gabung', 'k15', 'k15', 'k15') },
+  '11.6': { m: imGen('adaS', 'tingkatS', 'hurufS', 'sudutS', 'ayatS'), s: imGen('kedudukanS', 'tinggiS', 'bandingS', 'kaliS', 'jadualS'), k: imGen('lorekS', 'koordS', 'k16') }
+};
+const WG = {};
+Object.keys(IM).forEach(n => { WG[n] = i => IM[n](imRW, i); });
+const WSPLAN = {
+  '11.1': [['m', 'istilah', 4], ['m', 'harian', 5], ['m', 'transf', 4], ['m', 'kong', 4], ['m', 'imejTitik', 3], ['s', 'imejABC', 3], ['s', 'pilihBukan', 2], ['s', 'kong4', 2], ['s', 'jadualSeg', 2], ['s', 'bs1', 4], ['k', 'k11', 6], ['k', 'bahagi', 3]],
+  '11.2': [['m', 'kenalT', 4], ['m', 'kataV', 4], ['m', 'vKata', 3], ['m', 'vTitik', 5], ['m', 'imejT', 5], ['s', 'objekT', 3], ['s', 'vekKoord', 3], ['s', 'vekBentuk', 3], ['s', 'lukisT', 4], ['s', 'jadualT', 2], ['s', 'silapT', 3], ['k', 'samaT', 3], ['k', 'k12', 6]],
+  '11.3': [['m', 'kenalP', 4], ['m', 'pantulXY', 5], ['m', 'huraiP', 4], ['m', 'jarakP', 3], ['m', 'lukisP', 4], ['s', 'simetri', 3], ['s', 'garisP', 4], ['s', 'paksiTitik', 3], ['s', 'jadualP', 2], ['s', 'lukisPaksi', 3], ['s', 'lukisD', 2], ['s', 'silapP', 2], ['k', 'banyakP', 2], ['k', 'rajahP', 2], ['k', 'samaP', 2], ['k', 'k13', 6]],
+  '11.4': [['m', 'kenalR', 3], ['m', 'jam', 3], ['m', 'asalan', 5], ['m', 'huraiR', 4], ['m', 'setara', 2], ['m', 'sifatR', 3], ['s', 'pusatR', 3], ['s', 'objekR', 3], ['s', 'lukisR', 4], ['s', 'jadualR', 2], ['s', 'silapR', 2], ['s', 'bulatan', 2], ['k', 'cariPusat', 4], ['k', 'k14', 6]],
+  '11.5': [['m', 'isoFig', 5], ['m', 'isoAyat', 5], ['m', 'jenisI', 4], ['m', 'ukurI', 3], ['m', 'sepadanI', 3], ['s', 'objekABC', 3], ['s', 'bentukKong', 3], ['s', 'jarakI', 3], ['s', 'semakI', 2], ['s', 'sudutI', 2], ['k', 'gabung', 3], ['k', 'k15', 6]],
+  '11.6': [['m', 'adaS', 5], ['m', 'tingkatS', 5], ['m', 'hurufS', 3], ['m', 'sudutS', 3], ['m', 'ayatS', 4], ['s', 'kedudukanS', 3], ['s', 'tinggiS', 2], ['s', 'bandingS', 3], ['s', 'kaliS', 3], ['s', 'jadualS', 2], ['k', 'lorekS', 2], ['k', 'koordS', 2], ['k', 'k16', 5]]
+};
+
+/* =================== GAMES =================== */
+// pilihan salah = kesilapan lazim murid; tambahan dijana hanya jika kurang daripada tiga
+function imMcq(q, ans, salahL, fig, lebih) {
+  const A = String(ans), seen = new Set([A]), w = [];
+  for (const c of salahL.map(String)) { if (!seen.has(c)) { seen.add(c); w.push(c); } if (w.length === 3) break; }
+  for (let k = 1; w.length < 3 && k < 60; k++) { const c = String(lebih ? lebih(k) : +ans + k); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const opts = shuffle([A, ...w]); return { type: 'mcq', q, fig: fig || '', opts, c: opts.indexOf(A) };
+}
+const imPm = (q, a, sl, fig) => imMcq(q, P(...a), sl.map(p => P(...p)), fig, k => P(a[0] + k, a[1] - k));
+const imVm = (q, a, b, fig) => imMcq(q, vec(a, b), [[-a, -b], [b, a], [a, -b], [-a, b]].map(v => vec(...v)), fig, k => vec(a + k, b));
+const imAda = p => p[0] && p[1] && Math.abs(p[0]) !== Math.abs(p[1]);
+const imAcak = n => { let p; do p = [ri(-n, n), ri(-n, n)]; while (!imAda(p)); return p; };
+const CQGEN = {
+  '11.1': L => {
+    if (L === 2) { const [a, b] = pick([[48, 67], [35, 80], [62, 54], [71, 46], [39, 58]]), c = 180 - a - b; return imMcq(`Segi tiga ${imI('ABC')} dan segi tiga ${imI('PQR')} adalah kongruen. ∠${imI('A')} = ${a}° dan ∠${imI('Q')} = ${b}°. Berapakah saiz ∠${imI('R')}?`, `${c}°`, [`${a}°`, `${b}°`, `${180 - c}°`]); }
+    const d = imPadan(imRG), n = d.n, k = ri(0, n - 1), lain = shuffle(Array.from({ length: n }, (_, i) => i).filter(i => i !== k)), e = i => imI(d.b[i] + d.b[(i + 1) % n]);
+    return L === 0 ? imMcq(`Apakah imej bagi titik ${imI(d.a[k])}?`, d.b[k], lain.map(i => d.b[i]), d.fig) : imMcq(`Apakah imej bagi garisan ${imI(d.a[k] + d.a[(k + 1) % n])}?`, e(k), lain.map(e), d.fig);
+  },
+  '11.2': L => {
+    let d; do d = imKT(imRG); while (!imAda([d.a, d.b]) || !imAda(d.p)); const { p, a, b, q } = d;
+    if (L === 0) return Math.random() < .3 ? imVm(`Apakah vektor translasi bagi pergerakan ${imGerak(a, b)}?`, a, b) : imPm(`Titik ${P(...p)} bergerak ${imGerak(a, b)}. Apakah koordinat imejnya?`, q, [[p[0] - a, p[1] - b], [p[0] + b, p[1] + a], [p[0] + a, p[1] - b]]);
+    if (L === 1) return Math.random() < .5 ? imPm(`Apakah koordinat imej bagi ${P(...p)} di bawah translasi ${vec(a, b)}?`, q, [[p[0] - a, p[1] - b], [p[0] + b, p[1] + a], [p[0] + a, p[1] - b]]) : imVm(`${P(...p)} dipetakan kepada ${P(...q)}. Apakah vektor translasinya?`, a, b);
+    return imPm(`${P(...q)} ialah imej di bawah translasi ${vec(a, b)}. Apakah koordinat objeknya?`, p, [[q[0] + a, q[1] + b], [q[0] - b, q[1] - a], [q[0] - a, q[1] + b]]);
+  },
+  '11.3': L => {
+    if (L === 0) { const p = imAcak(8), x = pick([1, 0]); return imPm(`Titik ${P(...p)} dipantulkan pada ${x ? IMX : IMY}. Apakah koordinat imejnya?`, x ? [p[0], -p[1]] : [-p[0], p[1]], [x ? [-p[0], p[1]] : [p[0], -p[1]], [-p[0], -p[1]], [p[1], p[0]]]); }
+    let d; do d = imGp(imRG); while (!d.p[0] || !d.p[1]); const { T, p, q } = d, v = T.ax === 'v', c = T.c, G = (ax, k) => vcap(IMGL({ ax, c: k }));
+    if (L === 1) return imMcq(`${P(...p)} dipetakan kepada ${P(...q)} di bawah suatu pantulan. Apakah paksi pantulannya?`, G(T.ax, c), [G(v ? 'h' : 'v', c), G(T.ax, c + 1), G(T.ax, -c), G(T.ax, c - 1)]);
+    return imPm(`Apakah imej bagi ${P(...p)} di bawah pantulan pada ${IMGL(T)}?`, q, v ? [[-p[0], p[1]], [c - p[0], p[1]], [p[0], 2 * c - p[1]], [2 * c + p[0], p[1]]] : [[p[0], -p[1]], [p[0], c - p[1]], [2 * c - p[0], p[1]], [p[0], 2 * c + p[1]]]);
+  },
+  '11.4': L => {
+    if (L === 2) { const { T, p, q } = imKR(imRG); return imPm(`Titik ${P(...p)} diputarkan ${IMSD[T.th]} pada titik ${P(...T.c)}. Apakah koordinat imejnya?`, q, [...[90, 180, 270].filter(t => t !== T.th).map(t => imT({ k: 'r', c: T.c, th: t }, p)), imT(imO(T.th), p)]); }
+    const p = imAcak(7), th = L ? pick([90, 270]) : 180, f = t => imT(imO(t), p);
+    return imPm(`Titik ${P(...p)} diputarkan ${IMSD[th]} pada asalan. Apakah koordinat imejnya?`, f(th), L ? [f(360 - th), f(180), [p[1], p[0]]] : [[-p[0], p[1]], [p[0], -p[1]], [p[1], p[0]]]);
+  },
+  '11.5': L => {
+    const J = ['Translasi', 'Pantulan', 'Putaran', 'Bukan isometri'];
+    if (L === 0) { const op = pick(['sama', 'pv', 'r90', 'r180', 'besar']), a = IMJNS[op] || J[3]; return imMcq('Apakah transformasi yang memetakan objek kepada imej?', a, J.filter(x => x !== a), imPasang(pick(['L', 'trap', 'empat', 'bendera']), op, 1)); }
+    if (L === 1) { const [a, b] = pick([['ABCD', 'SRQP'], ['KLMN', 'WZYX'], ['EFGH', 'RSPQ'], ['PQRS', 'DCBA']]), i = ri(0, 3), e = k => imI(b[k % 4] + b[(k + 1) % 4]); return imMcq(`Sisi empat ${imI(a)} dan sisi empat ${imI(b)} adalah kongruen. Sisi yang manakah sepadan dengan ${imI(a[i] + a[(i + 1) % 4])}?`, e(i), [e(i + 1), e(i + 2), e(i + 3)]); }
+    const p = imAcak(6), T1 = { k: 'p', ax: pick(['x', 'y']) }, T2 = pick([{ k: 't', a: nz(-5, 5), b: nz(-5, 5) }, imO(pick([90, 270]))]);
+    return imPm(`Titik ${P(...p)} melalui ${imTx(T1)}, diikuti ${imTx(T2)}. Apakah koordinat imej akhirnya?`, imT(T2, imT(T1, p)), [imT(T1, p), imT(T2, p), imT(T2, imT({ k: 'p', ax: T1.ax === 'x' ? 'y' : 'x' }, p))]);
+  },
+  '11.6': L => {
+    if (L === 0) { const [nm, n, , f] = pick(IMSV); return imMcq(`Apakah peringkat simetri putaran bagi ${nm} ini?`, n, shuffle([n * 2, n - 1, n + 1, n + 2]), f); }
+    if (L === 1) { const n = pick([3, 4, 5, 6, 8, 9, 10, 12]); return imMcq(`Suatu bentuk mempunyai simetri putaran peringkat ${n}. Berapakah sudut putaran terkecil supaya bentuk itu menepati dirinya?`, `${360 / n}°`, [`${180 / n}°`, `${n * 10}°`, `${180 - 360 / n}°`, `${720 / n}°`], '', m => `${360 / n + 15 * m}°`); }
+    const n = pick([5, 6, 8]), { H, f } = imHuruf(n, 0), s = ri(0, n - 1), k = ri(2, n - 2), a = k * 360 / n; return imMcq(`Bentuk ini diputarkan ikut arah jam supaya kedudukan ${imI(H[s])} berada di kedudukan ${imI(H[(s + k) % n])}. Berapakah sudut putarannya?`, `${a}°`, [`${360 - a}°`, `${a + 360 / n}°`, `${a - 360 / n}°`, `${a + 720 / n}°`], f, m => `${a + 10 * m}°`);
+  }
+};
+const CQT = {}; Object.keys(CQGEN).forEach(k => { CQT[k] = SHORT[k] + ' (' + k + ')'; });
+const imLv = L => Math.max(0, Math.min(2, L | 0));
+function cq(level, types) { const p = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(p.length ? p : Object.keys(CQT))](imLv(level)); }
+function gq(level) { // Cabaran 60 Saat & game: tanpa vektor bertingkat dalam pilihan jawapan
+  for (let k = 0; k < 40; k++) { const q = cq(level); if (!q.opts.some(o => /class="vec"/.test(o))) return q; }
+  return CQGEN['11.4'](imLv(level));
 }
