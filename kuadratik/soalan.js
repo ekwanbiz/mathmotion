@@ -1,723 +1,363 @@
 'use strict';
 /* =================== KUADRATIK · SOALAN BAB 1 FUNGSI DAN PERSAMAAN KUADRATIK (Tingkatan 4) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "kq" / "KQ" supaya tidak bertembung dengan teras.
+// Semua nama global berawalan "kq" / "KQ". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah sukar ditulis penuh satu per satu dalam KQK1, KQK3, KQK4 dan KQK6 bersama set nombor yang disemak.
+// Teks ditulis biasa ("f(x) = x² − 3x"); kqIt() mencondongkan pemboleh ubah dan nama titik sebelum dipapar.
+// Kunci subtopik (1.1.1, 1.1.3, 1.1.4, 1.1.6) disatukan menjadi 1.1 oleh BAB.gabung.
 
-/* =================== pembantu nombor & ungkapan =================== */
+/* =================== nombor nisbah [pengangka, penyebut] =================== */
 const kqGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-// pecahan termudah dengan tanda tolak sebenar (−)
-const kqFr = (n, d = 1) => {
-  if (d < 0) { n = -n; d = -d; }
-  const g = kqGcd(n, d) || 1; n /= g; d /= g;
-  return (n < 0 ? '−' : '') + (d === 1 ? String(Math.abs(n)) : fr(Math.abs(n), d));
-};
-const kqPm = s => (s[0] === '−' ? `(${s})` : s);
-// sebutan [pekali, pemboleh ubah] → "2x² − 3x + 1" (ikut susunan yang diberi)
-function kqT(cs) {
-  let s = '';
-  cs.forEach(([k, v]) => {
-    if (!k) return;
-    const a = Math.abs(k), body = (a === 1 && v ? '' : a) + v;
-    s += s ? (k < 0 ? ' − ' : ' + ') + body : (k < 0 ? '−' : '') + body;
-  });
-  return s || '0';
-}
-const kqPoly = (a, b, c, v = 'x') => kqT([[a, v + '²'], [b, v], [c, '']]);
-const kqFac = r => (r === 0 ? 'x' : `(x ${r > 0 ? '−' : '+'} ${Math.abs(r)})`);          // faktor bagi punca r
-const kqFacA = (u, v) => `(${u === 1 ? '' : u}x ${v > 0 ? '−' : '+'} ${Math.abs(v)})`;     // faktor (ux − v), punca v/u
-const kqOr = (rs) => { const u = rs.slice().sort((p, q) => p[0] / p[1] - q[0] / q[1]); return u.map(([n, d]) => `x = ${kqFr(n, d)}`).join(' atau '); };
-const kqOrI = (...xs) => kqOr(xs.map(x => [x, 1]));
-// gantian: a(t)² + b(t) + c
-function kqSub(a, b, c, t) {
-  const T = `(${fmt(t)})`, out = [];
-  out.push((a === 1 ? '' : a === -1 ? '−' : fmt(a)) + T + '²');
-  if (b) out.push((b < 0 ? ' − ' : ' + ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + T);
-  if (c) out.push((c < 0 ? ' − ' : ' + ') + Math.abs(c));
-  return out.join('');
-}
-const kqSubV = (a, b, c, t) => kqT([[a * t * t, ''], [b * t, ''], [c, '']]);
-const kqAv = a => (a === .5 ? fr(1, 2) : a === -.5 ? '−' + fr(1, 2) : fmt(a));
-const kqVal = (a, b, c, t) => a * t * t + b * t + c;
-// rawak: kqRG untuk Latihan Kelas / games, kqRW (berbenih) untuk Lembaran Kerja
+const kqQ = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = kqGcd(n, d) || 1; n /= g; d /= g; return [n === 0 ? 0 : n, d]; };
+const kqR = x => (Array.isArray(x) ? kqQ(x[0], x[1]) : kqQ(x, 1));
+const kqAdd = (a, b) => { a = kqR(a); b = kqR(b); return kqQ(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); };
+const kqNeg = a => { a = kqR(a); return kqQ(-a[0], a[1]); };
+const kqSub = (a, b) => kqAdd(a, kqNeg(b));
+const kqMul = (a, b) => { a = kqR(a); b = kqR(b); return kqQ(a[0] * b[0], a[1] * b[1]); };
+const kqDiv = (a, b) => { a = kqR(a); b = kqR(b); return kqQ(a[0] * b[1], a[1] * b[0]); };
+const kqAbs = a => { a = kqR(a); return [Math.abs(a[0]), a[1]]; };
+const kqIsInt = a => kqR(a)[1] === 1;
+const kqSama = (a, b) => { a = kqR(a); b = kqR(b); return a[0] === b[0] && a[1] === b[1]; };
+const kqV = a => { a = kqR(a); return a[0] / a[1]; };
+const kqS = a => { a = kqR(a); if (a[1] === 1) return fmt(a[0]); return (a[0] < 0 ? '−' : '') + fr(Math.abs(a[0]), a[1]); };
+const kqPr = a => (kqV(a) < 0 ? `(${kqS(a)})` : kqS(a));
+const kqCo = (q, v = 'x') => { q = kqR(q); if (q[0] === 1 && q[1] === 1) return v; if (q[0] === -1 && q[1] === 1) return '−' + v; return kqS(q) + v; };
+const kqK = (q, lead) => { q = kqR(q); if (q[0] === 0) return lead ? '0' : ''; return lead ? kqS(q) : (q[0] < 0 ? ' − ' : ' + ') + kqS(kqAbs(q)); };
+const kqRhs = (m, c, v = 'x') => (kqV(m) === 0 ? kqK(c, true) : kqCo(m, v) + kqK(c));
+const kqNb = s => s.replace(/ ([=+−]) /g, '\u00a0$1\u00a0');      // persamaan pendek tidak dipecahkan ke baris baharu
+const kqEq = (m, c, y = 'y', x = 'x') => kqNb(`${y} = ${kqRhs(m, c, x)}`);
 const kqRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
 const kqRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
 const kqShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const kqTp = a => (a > 0 ? 'minimum' : 'maksimum');
-const kqShape = a => (a > 0 ? '∪' : '∩');
-const kqSide = h => (h < 0 ? 'di sebelah kiri paksi-y' : h > 0 ? 'di sebelah kanan paksi-y' : 'pada paksi-y');
-// pekali a sebagai teks (termasuk ½)
-const kqCa = a => (a === 1 ? '' : a === -1 ? '−' : a === .5 ? fr(1, 2) : a === -.5 ? '−' + fr(1, 2) : fmt(a));
-const kqPolyA = (a, b, c) => kqCa(a) + 'x²' + kqT([[1, 'X'], [b, 'x'], [c, '']]).replace(/^X/, '');
-const kqAbsA = a => (Math.abs(a) === .5 ? fr(1, 2) : String(Math.abs(a)));
+const kqIdx = (r, i, n) => (i == null ? r.i(0, n - 1) : i % n);
+const kqDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+/* =================== teks condong (m sentiasa bermaksud meter dalam bab ini) =================== */
+const KQSKIP = /(?<=^|[\s>])\([a-e]\)(?=\s|$)|(?<![A-Za-z&])m(?![A-Za-z;])|(?<=m\/)j|RM|(?<=baju-)T/;
+const KQVAR = /(?<![A-Za-z&])(?:ax|bx|kx|px|hx|rx|qx|[A-Z]{2,4}|[A-Za-z])(?![A-Za-z;])/;
+const KQTOK = new RegExp(`(${KQSKIP.source})|(${KQVAR.source})`, 'g');
+const kqItt = (s, a, b) => String(s).split(/(<\/?[a-z][^>]*>)/).map(t => (/^<\/?[a-z]/.test(t) ? t : t.replace(KQTOK, (m, sk, v) => (sk ? sk : a + v + b)))).join('');
+const kqIt = s => kqItt(s, '<i>', '</i>').replace(/ < /g, ' &lt; ');
+const kqSv = s => kqItt(s, '<tspan font-style="italic">', '</tspan>');
 
-/* =================== rajah =================== */
-const kqStep = span => [1, 2, 5, 10, 20, 50, 100].find(s => span / s <= 8) || 200;
-// o = { x0, x1, y0, y1, fns:[{f, c, w, dash}], pts:[{x, y, c, l, at}], vl:[{x, c, l}], nums, label, W, H }
-function kqPlot(o) {
-  const W = o.W || 340, H = o.H || 260, L = 34, R = W - 14, T = 14, B = H - 24;
-  const { x0, x1, y0, y1 } = o, sx = (R - L) / (x1 - x0), sy = (B - T) / (y1 - y0);
-  const X = x => +(L + (x - x0) * sx).toFixed(1), Y = y => +(B - (y - y0) * sy).toFixed(1);
-  const xs = (x1 - x0) > 12 ? 2 : 1, ys = o.ys || kqStep(y1 - y0), nums = o.nums !== false;
-  const tx = (x, y, t, c, sz, an) => `<text x="${x}" y="${y}" style="fill:var(--${c})" font-size="${sz}" font-weight="700" text-anchor="${an || 'middle'}" dominant-baseline="central">${t}</text>`;
+/* =================== QV & pembina soalan =================== */
+const QV = { kq: [d => ({ q: d.q })] };
+const kqJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcde'[i]})</b> ${b}</span>`).join('')}</span>`;
+const kqA = (...a) => a.map((x, i) => `(${'abcde'[i]}) ${x}`).join('<br>');
+const kqTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${kqIt(k)}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${kqIt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const kqO = (q, ans, work, fig, figAns, kind) => GEN_LQ('kq', { q: kqIt(q), ans: kqIt(ans), work: work.map(kqIt) }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, kind ? { kind } : {}));
+const kqOo = o => kqO(o.q, o.ans, o.work, o.fig, o.figAns, o.kind);
+
+const KQD = { n: [0, -16, 'middle'], s: [0, 19, 'middle'], e: [12, 0, 'start'], w: [-12, 0, 'end'], ne: [9, -13, 'start'], nw: [-9, -13, 'end'], se: [9, 16, 'start'], sw: [-9, 16, 'end'] };
+const kqTx = (x, y, s, c = 'tx', sz = 16, anc = 'middle') => ['fill:none;stroke:var(--diag);stroke-width:4px', `fill:var(--${c})`].map((g, i) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="${g}"${i ? '' : ' aria-hidden="true" stroke-linejoin="round"'} font-size="${sz}" font-weight="700" text-anchor="${anc}" dominant-baseline="central">${kqSv(s)}</text>`).join('');   // lapisan pertama: tepi supaya label tidak bertindih dengan garis
+const kqPanah = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L; return `<line x1="${x1}" y1="${y1}" x2="${x2 - 7 * ux}" y2="${y2 - 7 * uy}" style="stroke:var(--tx)" stroke-width="2.2"/><polygon points="${x2},${y2} ${x2 - 11 * ux - 5 * uy},${y2 - 11 * uy + 5 * ux} ${x2 - 11 * ux + 5 * uy},${y2 - 11 * uy - 5 * ux}" style="fill:var(--tx)"/>`; };
+const kqNum = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const kqKx = (b, v = 'x') => (b < 0 ? ' − ' : ' + ') + kqCo(Math.abs(b), v);
+const KQN = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const kqPt = (n, p) => `${n}(${p.map(kqS).join(', ')})`;
+
+/* =================== ungkapan kuadratik =================== */
+// susunan sebutan: [[pekali, 'x²'], …] → "2x² − 3x + 1"
+const kqT = cs => { let s = ''; cs.forEach(([k, v]) => { if (kqV(k) === 0) return; s += s ? (kqV(k) < 0 ? ' − ' : ' + ') + (v ? kqCo(kqAbs(k), v) : kqS(kqAbs(k))) : v ? kqCo(k, v) : kqS(k); }); return s || '0'; };
+const kqP = (a, b, c, v = 'x') => kqNb(kqT([[a, v + '²'], [b, v], [c, '']]));
+const kqF = (a, b, c, n = 'f') => kqNb(`${n}(x) = `) + kqP(a, b, c);
+const kqNil = (a, b, c, x) => kqAdd(kqAdd(kqMul(a, kqMul(x, x)), kqMul(b, x)), c);
+// gantian: 2(−3)² − 7(−3) + 3
+const kqGn = (a, b, c, x) => kqT([[a, `(${kqS(x)})²`], [b, `(${kqS(x)})`], [c, '']]);
+const kqGh = (a, b, c, x) => kqT([[kqMul(a, kqMul(x, x)), ''], [kqMul(b, x), ''], [c, '']]);
+const kqLs = (a, b, c, x) => { const u = kqGn(a, b, c, x), v = kqGh(a, b, c, x), w = kqS(kqNil(a, b, c, x)); return u + (v === w ? '' : ` = ${v}`) + ` = ${w}`; };
+const kqVt = (a, b, c) => { const h = kqDiv(kqNeg(b), kqMul(2, a)); return [h, kqNil(a, b, c, h)]; };
+const kqJ2 = a => (kqV(a) > 0 ? 'minimum' : 'maksimum');
+const kqBt = a => (kqV(a) > 0 ? '∪' : '∩');
+const kqLp = (a, b, h) => `x = −${fr('b', '2a')} = −${fr(b < 0 ? `(${kqS(b)})` : kqS(b), `2(${kqS(a)})`)} = ${kqS(h)}`.replace(/−(<span class="fr"><span>\(−)/, '−$1');
+// pemfaktoran ax² + bx + c = 0 (pekali integer, punca nisbah). R: punca menaik, w: langkah, j: jawapan
+function kqFk(a, b, c, v = 'x') {
+  let g = kqGcd(kqGcd(a, b), c) * (a < 0 ? -1 : 1); const w = [], A = a / g, B = b / g, C = c / g, D = Math.sqrt(B * B - 4 * A * C);
+  if (!Number.isInteger(D)) throw new Error(`tidak boleh difaktorkan: ${a}, ${b}, ${c}`);
+  if (g !== 1) w.push(`Bahagi setiap sebutan dengan ${g < 0 ? `(${fmt(g)})` : g}: ${kqP(A, B, C, v)} = 0`);
+  const R = [kqQ(-B - D, 2 * A), kqQ(-B + D, 2 * A)], f = r => (r[0] === 0 ? v : `(${kqCo(r[1], v)} ${r[0] > 0 ? '−' : '+'} ${Math.abs(r[0])})`), L = D === 0 ? [R[0]] : R, E = R[0][0] === 0 || R[1][0] !== 0 ? f(R[0]) + f(R[1]) : f(R[1]) + f(R[0]);
+  const j = L.map(r => `${v} = ${kqS(r)}`).join(' atau '); w.push(`${E} = 0`, j); return { R: L, w, j, E };
+}
+const kqBg = (n, d) => `${n} = ${d}`;
+
+/* =================== rajah: graf fungsi kuadratik ikut skala ===================
+   F: [{ a, b, c, w (warna), t (petunjuk), dash }] · pts: [{ x, y, l, d }] · G: garis putus-putus [[x,y],[x,y]] · T: teks { x, y, s, dx, dy, anc }
+   grid: petak dan nombor paksi (lx, ly: jarak nombor; gx, gy: jarak petak) · box: julat paksi */
+function kqG(o) {
+  const { x0, x1, y0, y1 } = o.box, lg = o.F.filter(f => f.t), L0 = 34, T0 = 34 + lg.length * 24, W = 320, H = o.H || 270, X = x => +(L0 + (x - x0) / (x1 - x0) * W).toFixed(1), Y = y => +(T0 + (y1 - y) / (y1 - y0) * H).toFixed(1);
+  const { lx = 1, ly = 1, gx = lx, gy = ly } = o, ke = (lo, hi, s) => { const v = []; for (let k = Math.ceil(lo / s - 1e-9); k * s <= hi + 1e-9; k++) v.push(+(k * s).toFixed(4)); return v; };
   let s = '';
-  if (o.grid !== false) {
-    for (let x = Math.ceil(x0); x <= x1; x++) s += `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${B}" style="stroke:var(--grid)" stroke-width="1.2"/>`;
-    for (let y = Math.ceil(y0 / ys) * ys; y <= y1; y += ys) s += `<line x1="${L}" y1="${Y(y)}" x2="${R}" y2="${Y(y)}" style="stroke:var(--grid)" stroke-width="1.2"/>`;
-  }
-  const ax = x0 <= 0 && 0 <= x1 ? X(0) : L, ay = y0 <= 0 && 0 <= y1 ? Y(0) : B;
-  s += `<line x1="${L}" y1="${ay}" x2="${R}" y2="${ay}" style="stroke:var(--mu)" stroke-width="2.2"/><line x1="${ax}" y1="${T}" x2="${ax}" y2="${B}" style="stroke:var(--mu)" stroke-width="2.2"/>`;
-  s += tx(R - 4, ay - 11, 'x', 'mu', 14, 'end') + tx(ax + 10, T + 4, 'y', 'mu', 14, 'start');
-  if (nums) {
-    for (let x = Math.ceil(x0); x <= x1; x++) if (x && x % xs === 0) s += tx(X(x), ay + 13, fmt(x), 'mu', 12);
-    for (let y = Math.ceil(y0 / ys) * ys; y <= y1; y += ys) if (y) s += tx(ax - 5, Y(y), fmt(y), 'mu', 12, 'end');
-    s += tx(ax - 5, ay + 12, '0', 'mu', 12, 'end');
-  }
-  (o.vl || []).forEach(v => { s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${B}" style="stroke:var(--${v.c || 'pu'})" stroke-width="2.2" stroke-dasharray="7 6"/>`; if (v.l) s += tx(X(v.x) + 6, T + 10, v.l, v.c || 'pu', 14, 'start'); });
-  (o.fns || []).forEach(fn => {
-    let d = '', pen = false;
-    for (let k = 0; k <= 200; k++) {
-      const x = x0 + (x1 - x0) * k / 200, y = fn.f(x);
-      if (y < y0 - .3 || y > y1 + .3) { pen = false; continue; }
-      d += (pen ? 'L' : 'M') + X(x) + ' ' + Y(y); pen = true;
-    }
-    s += `<path d="${d}" fill="none" style="stroke:var(--${fn.c || 'tr'})" stroke-width="${fn.w || 3.5}" stroke-linecap="round" stroke-linejoin="round"${fn.dash ? ' stroke-dasharray="8 6"' : ''}/>`;
-  });
-  (o.pts || []).forEach(p => {
-    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" style="fill:var(--${p.c || 'am'})"/>`;
-    if (p.l) { const at = p.at || 'n', dx = at.includes('e') ? 9 : at.includes('w') ? -9 : 0, dy = at.includes('n') ? -14 : at.includes('s') ? 15 : 0; s += `<text x="${X(p.x) + dx}" y="${Y(p.y) + dy}" style="fill:var(--${p.c || 'am'})" font-size="14" font-weight="700" text-anchor="${dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle'}" dominant-baseline="central" paint-order="stroke" stroke-width="4" stroke-linejoin="round" stroke="var(--surf)">${p.l}</text>`; }
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Graf fungsi kuadratik')}" font-family="Inter, sans-serif">${s}</svg>`;
+  if (o.grid) { ke(x0, x1, gx).forEach(x => { s += `<line x1="${X(x)}" y1="${T0}" x2="${X(x)}" y2="${T0 + H}" style="stroke:var(--mu)" stroke-opacity=".26"/>`; }); ke(y0, y1, gy).forEach(y => { s += `<line x1="${L0}" y1="${Y(y)}" x2="${L0 + W}" y2="${Y(y)}" style="stroke:var(--mu)" stroke-opacity=".26"/>`; }); }
+  s += kqPanah(L0, Y(0), L0 + W + 14, Y(0)) + kqPanah(X(0), T0 + H, X(0), T0 - 12);
+  (o.G || []).forEach(([p, q]) => { s += `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" style="stroke:var(--gr)" stroke-width="2.4" stroke-dasharray="7 6"/>`; });
+  o.F.forEach(f => { const a = kqV(f.a), b = kqV(f.b), c = kqV(f.c), N = 480; let d = '', pr = null; const sg = [];
+    for (let i = 0; i <= N; i++) { const x = x0 + (x1 - x0) * i / N, y = a * x * x + b * x + c, dl = y >= y0 - 1e-9 && y <= y1 + 1e-9; if (dl) { d += `${pr ? 'L' : 'M'}${X(x)} ${Y(y)}`; } pr = dl; }
+    s += `<path d="${d}" style="fill:none;stroke:var(--${f.w || 'pu'})" stroke-width="3" stroke-linejoin="round"${f.dash ? ' stroke-dasharray="9 6"' : ''}/>`; });
+  if (o.grid) { ke(x0, x1, lx).forEach(x => { if (x) s += kqTx(X(x), Y(0) + 14, fmt(x), 'tx', 13); }); ke(y0, y1, ly).forEach(y => { if (y) s += kqTx(X(0) - 7, Y(y), fmt(y), 'tx', 13, 'end'); }); }
+  s += kqTx(X(0) - (o.Oe ? -10 : 10), Y(0) + 13, 'O', 'tx', 15) + kqTx(L0 + W + 24, Y(0), o.xl || 'x', 'tx', 17) + kqTx(X(0) + 9, T0 - 14, o.yl || 'f(x)', 'tx', 16, 'start');
+  lg.forEach((f, i) => { const y = 14 + i * 24; s += `<line x1="8" y1="${y}" x2="34" y2="${y}" style="stroke:var(--${f.w || 'pu'})" stroke-width="3.5"/>` + kqTx(42, y, f.t, f.w || 'pu', 15, 'start'); });
+  (o.pts || []).forEach(p => { const d = KQD[p.d || 'ne']; s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.8" style="fill:var(--${p.c || 'pk'})"/>` + (p.l ? kqTx(X(p.x) + d[0], Y(p.y) + d[1], p.l, p.c || 'pk', 15, d[2]) : ''); });
+  (o.T || []).forEach(t => { s += kqTx(X(t.x) + (t.dx || 0), Y(t.y) + (t.dy || 0), t.s, t.c || 'tx', 15, t.anc || 'middle'); });
+  return `<svg viewBox="0 0 ${L0 + W + 36} ${T0 + H + 24}" role="img" aria-label="${esc(o.label || 'Graf fungsi kuadratik')}" font-family="Inter, sans-serif">${s}</svg>`;
 }
-// kotak paparan bagi f(x) = ax² + bx + c (merangkumi titik pusingan, pintasan dan punca)
-function kqBox(a, b, c, xs) {
-  const h = -b / (2 * a), k = kqVal(a, b, c, h), pts = [h, 0].concat(xs || []);
-  let x0 = Math.floor(Math.min(...pts)) - 2, x1 = Math.ceil(Math.max(...pts)) + 2;
-  while (x1 - x0 < 8) { x0--; if (x1 - x0 < 8) x1++; }
-  const fe = Math.max(kqVal(a, b, c, x0), kqVal(a, b, c, x1)) * Math.sign(a), ys = [k, 0, c];
-  let y0 = Math.min(...ys), y1 = Math.max(...ys);
-  if (a > 0) y1 = Math.max(y1, Math.min(fe, k + Math.max(6, y1 - k + 2))); else y0 = Math.min(y0, -Math.min(fe, -k + Math.max(6, k - y0 + 2)));
-  const pad = Math.max(1, Math.ceil((y1 - y0) * .1));
-  return { x0, x1, y0: Math.floor(y0 - pad), y1: Math.ceil(y1 + pad) };
+// lakaran automatik. l: { x1, x2, c, v } label bagi pintasan-x kiri, kanan, pintasan-y dan titik maksimum/minimum
+function kqSk(a, b, c, l = {}, o = {}) {
+  const [h, k] = kqVt(a, b, c).map(kqV), A = kqV(a), B = kqV(b), C = kqV(c), D = B * B - 4 * A * C, xs = [0, h, ...(o.P || []).map(p => p[0])], ys = [0, k, C, ...(o.P || []).map(p => p[1])], pts = []; let R = [];
+  if (D >= 0) { const q = Math.sqrt(D) / 2 / Math.abs(A); R = D ? [h - q, h + q] : [h]; xs.push(...R); }
+  if (R.length < 2 && !o.P) xs.push(h - 2, h + 2), ys.push(kqV(kqNil(a, b, c, Math.round(h + 2))));
+  const mx = (Math.max(...xs) - Math.min(...xs)) * (o.mx || .2), my = (Math.max(...ys) - Math.min(...ys)) * .2, up = A > 0;
+  if (l.x1 != null) pts.push({ x: R[0], y: 0, l: l.x1, d: up ? 'sw' : 'se' });
+  if (l.x2 != null) pts.push({ x: R[1], y: 0, l: l.x2, d: up ? 'se' : 'sw' });
+  if (l.x != null) pts.push({ x: h, y: 0, l: l.x, d: up ? 's' : 'n' });
+  if (l.c != null) pts.push({ x: 0, y: C, l: l.c, d: up ? (h >= 0 ? 'sw' : 'se') : h > 0 ? 'nw' : 'ne' });
+  if (l.v != null) pts.push({ x: h, y: k, l: l.v, d: up ? 's' : 'n' });
+  return kqG(Object.assign({ F: [{ a, b, c }], box: { x0: Math.min(...xs) - mx, x1: Math.max(...xs) + mx, y0: Math.min(...ys) - my, y1: Math.max(...ys) + my } }, o, { pts: pts.concat(o.pts || []) }));
 }
-function kqGraf(a, b, c, o = {}) {
-  const f = x => a * x * x + b * x + c, box = Object.assign(kqBox(a, b, c, o.xs), o.box || {});
-  return kqPlot(Object.assign({}, box, { fns: [{ f, c: 'tr', w: 4 }], pts: o.pts || [], vl: o.vl || [], label: o.label || 'Graf fungsi kuadratik', nums: o.nums }));
+// segi empat tepat sebelah-menyebelah: [{ p: panjang, l: lebar, a: label atas, k: label kanan, n: nama }]
+function kqRk(B, label) {
+  const sc = Math.min((330 - 86 * (B.length - 1)) / B.reduce((s, b) => s + b.p, 0), 170 / Math.max(...B.map(b => b.l))); let x = 14, s = '', H = 0;
+  B.forEach(b => { const w = Math.max(b.p * sc, 34), h = Math.max(b.l * sc, 34); s += `<rect x="${x}" y="34" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="fill:var(--tr);fill-opacity:.14;stroke:var(--tr)" stroke-width="2.6"/>` + kqTx(x + w / 2, 18, b.a, 'tx', 15) + kqTx(x + w + 8, 34 + h / 2, b.k, 'tx', 15, 'start') + (b.n ? kqTx(x + w / 2, 34 + h / 2, b.n, 'tr', 15) : ''); H = Math.max(H, h); x += w + 100; });
+  return `<svg viewBox="0 0 ${Math.max(x, 260).toFixed(1)} ${(H + 50).toFixed(1)}" role="img" aria-label="${esc(label || 'Segi empat tepat')}" font-family="Inter, sans-serif">${s}</svg>`;
 }
-// kad persamaan (games)
-const kqCard = (t, sub) => `<svg viewBox="0 0 340 150" role="img" aria-label="${esc(t)}" font-family="Inter, sans-serif"><rect x="6" y="6" width="328" height="138" rx="20" style="fill:var(--surf);stroke:var(--bd)" stroke-width="2"/><text x="170" y="${sub ? 64 : 76}" style="fill:var(--tx)" font-size="${t.length > 22 ? 22 : 27}" font-weight="800" text-anchor="middle" dominant-baseline="central">${t}</text>${sub ? `<text x="170" y="108" style="fill:var(--mu)" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">${sub}</text>` : ''}</svg>`;
-// paksi kosong untuk soalan melukis
-const kqBlank = () => kqPlot({ x0: -6, x1: 6, y0: -6, y1: 6, nums: false, grid: false, label: 'Paksi untuk melakar graf' });
 
-/* =================== data bersama =================== */
-const KQBS = [
-  ['Jika nilai c dalam f(x) = ax² + bx + c bertambah, graf bergerak ke atas.', true, 'Nilai c ialah pintasan-y; c bertambah, graf bergerak ke atas.'],
-  ['Perubahan nilai c mengubah kedudukan paksi simetri graf.', false, `Paksi simetri x = −${fr('b', '2a')} tidak bergantung pada c.`],
-  ['Graf y = 3x² lebih sempit daripada graf y = x².', true, '3 > 1, maka graf y = 3x² lebih sempit.'],
-  ['Graf y = −4x² lebih lebar daripada graf y = 2x².', false, 'Abaikan tanda: 4 > 2, maka graf y = −4x² lebih sempit.'],
-  ['Jika a dan b mempunyai tanda yang sama, paksi simetri berada di sebelah kiri paksi-y.', true, `x = −${fr('b', '2a')} bernilai negatif apabila a dan b sama tanda.`],
-  ['Jika b = 0, paksi simetri graf ialah paksi-y.', true, `x = −${fr(0, '2a')} = 0, iaitu paksi-y.`],
-  ['Nilai a yang negatif menghasilkan graf berbentuk ∪.', false, 'a < 0 menghasilkan graf berbentuk ∩.'],
-  ['Perubahan nilai b tidak mengubah pintasan-y graf.', true, 'Pintasan-y ialah c, jadi perubahan b tidak mengubahnya.'],
-  ['Graf y = x² + 5 ialah graf y = x² yang bergerak 5 unit ke kanan.', false, 'Graf itu bergerak 5 unit ke atas, bukan ke kanan.'],
-  ['Graf y = 2x² − 3 memotong paksi-y pada titik (0, −3).', true, 'Pintasan-y = c = −3.']
-];
-
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 1.1.1 Ungkapan & Fungsi Kuadratik ---------- */
-  kenal: [
-    ({ e }) => ({ q: `Tentukan sama ada ${e} ialah ungkapan kuadratik dalam satu pemboleh ubah. Beri sebab.` }),
-    ({ e }) => ({ q: `Adakah ${e} suatu ungkapan kuadratik dalam satu pemboleh ubah? Jelaskan.` }),
-    ({ e }) => ({ q: `Ungkapan ${e} diberi. Nyatakan sama ada ungkapan itu ialah ungkapan kuadratik dalam satu pemboleh ubah dan berikan alasan.` }),
-    ({ e, ok, ans, why }) => { const N = vnama(); return Object.assign({ q: `${N} berkata ${e} ${ok ? 'bukan' : 'ialah'} ungkapan kuadratik dalam satu pemboleh ubah. Adakah ${N} betul?` }, salah(N, ans, 'Semak bilangan pemboleh ubah dan kuasa tertinggi pemboleh ubah itu.')); }
-  ],
-  abc: [
-    ({ e }) => ({ q: `Nyatakan nilai a, b dan c bagi ungkapan kuadratik ${e} apabila ditulis dalam bentuk ax² + bx + c.` }),
-    ({ e }) => ({ q: `Bandingkan ${e} dengan ax² + bx + c. Kenal pasti nilai a, b dan c.` }),
-    ({ e }) => ({ q: `Fungsi kuadratik f(x) = ${e}. Nyatakan nilai a, b dan c.` }),
-    ({ e, b, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata bagi ungkapan ${e}, nilai b = ${fmt(-b)}. Adakah ${N} betul?` }, salah(N, ans, 'Tanda di hadapan sebutan x mesti diambil bersama sebagai sebahagian daripada nilai b.')); }
-  ],
-  nilaiF: [
-    ({ e, t }) => ({ q: `Diberi f(x) = ${e}. Cari nilai f(${fmt(t)}).` }),
-    ({ e, t }) => ({ q: `Hitung nilai fungsi kuadratik f(x) = ${e} apabila x = ${fmt(t)}.` }),
-    ({ e, t }) => ({ q: `Lengkapkan: Jika f(x) = ${e}, maka f(${fmt(t)}) = ___` }),
-    ({ e, t }) => ({ q: `Cari imej bagi ${fmt(t)} di bawah fungsi kuadratik f(x) = ${e}.` })
-  ],
-  bentuk: [
-    ({ e }) => ({ q: `Nyatakan bentuk graf f(x) = ${e} dan sama ada graf itu mempunyai titik maksimum atau titik minimum.` }),
-    ({ e }) => ({ q: `Tanpa melukis, tentukan sama ada graf y = ${e} berbentuk ∪ atau ∩. Seterusnya nyatakan sama ada graf itu mempunyai titik maksimum atau minimum.` }),
-    ({ e }) => ({ q: `Fungsi kuadratik f(x) = ${e} diberi. Adakah graf f mempunyai titik maksimum atau minimum? Beri sebab.` }),
-    ({ e, a, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata graf f(x) = ${e} mempunyai titik ${kqTp(-a)}. Adakah ${N} betul?` }, salah(N, ans, `Pekali x² ialah ${fmt(a)}, iaitu ${a > 0 ? 'positif' : 'negatif'}.`)); }
-  ],
-  paksi: [
-    ({ e, tp }) => ({ q: `Cari persamaan paksi simetri dan koordinat titik ${tp} bagi graf f(x) = ${e}.` }),
-    ({ e, tp }) => ({ q: `Bagi fungsi kuadratik f(x) = ${e}, tentukan paksi simetri graf dan titik ${tp}nya.` }),
-    ({ e, tp, h, k }) => ({ q: `Graf y = ${e} mempunyai satu titik ${tp}. Cari koordinat titik itu dan nyatakan nilai ${tp} y.`, ans: `Titik ${tp} (${fmt(h)}, ${fmt(k)}); nilai ${tp} ${fmt(k)}` }),
-    ({ e, h, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mendapati paksi simetri graf f(x) = ${e} ialah x = ${fmt(-h)}. Adakah ${N} betul? Seterusnya cari titik maksimum atau minimum graf itu.` }, salah(N, ans, `Rumus paksi simetri ialah x = −${fr('b', '2a')}; tanda negatif tidak boleh tertinggal.`)); }
-  ],
-  banyakSatu: [
-    ({ e, t }) => ({ q: `Diberi f(x) = ${e}. Cari satu lagi nilai x, selain ${fmt(t)}, supaya f(x) = f(${fmt(t)}).` }),
-    ({ e, t }) => ({ q: `Fungsi f(x) = ${e} ialah hubungan banyak kepada satu. Cari nilai x yang lain yang mempunyai imej yang sama dengan imej bagi x = ${fmt(t)}.` }),
-    ({ e, t, v, t2 }) => ({ q: `Titik (${fmt(t)}, ${fmt(v)}) terletak pada graf y = ${e}. Nyatakan koordinat satu lagi titik pada graf itu yang mempunyai nilai y yang sama.`, ans: `(${fmt(t2)}, ${fmt(v)})` })
-  ],
-  grafBaca: [
-    () => ({ q: 'Rajah di bawah menunjukkan graf suatu fungsi kuadratik. Nyatakan persamaan paksi simetri dan koordinat titik maksimum atau minimum graf itu.' }),
-    () => ({ q: 'Berdasarkan graf di bawah, nyatakan (a) persamaan paksi simetri, (b) koordinat titik maksimum atau minimum.' }),
-    ({ tp }) => ({ q: `Graf y = f(x) ditunjukkan di bawah. Adakah graf itu mempunyai titik maksimum atau minimum? Nyatakan koordinatnya dan persamaan paksi simetri.` })
-  ],
-  k111: [
-    ({ v1 }) => ({ q: `Diberi fungsi kuadratik f(x) = ${v1.e}. Nyatakan (a) bentuk graf, (b) pintasan-y, (c) persamaan paksi simetri, (d) koordinat titik ${kqTp(v1.a)}.`, ans: `(a) ${kqShape(v1.a)} (b) ${fmt(v1.c)} (c) x = ${fmt(v1.h)} (d) (${fmt(v1.h)}, ${fmt(v1.k)})`, work: [`(a) a = ${fmt(v1.a)} ${v1.a > 0 ? '> 0, bentuk ∪' : '< 0, bentuk ∩'}`, `(b) Pintasan-y = c = ${fmt(v1.c)}`, `(c) x = ${fr(`−(${fmt(v1.b)})`, `2 × ${par(v1.a)}`)} = ${fmt(v1.h)}`, `(d) f(${fmt(v1.h)}) = ${kqSub(v1.a, v1.b, v1.c, v1.h)} = ${fmt(v1.k)}`] }),
-    ({ v2 }) => ({ q: `Graf fungsi f(x) = x² + px + q mempunyai titik minimum (${fmt(v2.h)}, ${fmt(v2.k)}). Cari nilai p dan nilai q.`, ans: `p = ${fmt(v2.p)}, q = ${fmt(v2.q)}`, work: [`Paksi simetri: x = −${fr('p', '2 × 1')} = ${fmt(v2.h)}`, `p = ${fmt(v2.p)}`, `f(${fmt(v2.h)}) = ${fmt(v2.k)}: (${fmt(v2.h)})² ${v2.p < 0 ? '−' : '+'} ${Math.abs(v2.p)}(${fmt(v2.h)}) + q = ${fmt(v2.k)}`, `${fmt(v2.h * v2.h + v2.p * v2.h)} + q = ${fmt(v2.k)}, maka q = ${fmt(v2.q)}`] }),
-    ({ v3 }) => ({ q: `Titik (${fmt(v3.x1)}, m) dan (${fmt(v3.x2)}, m) terletak pada graf f(x) = x² + bx + c. Nilai minimum f ialah ${fmt(v3.k)}. Cari (a) persamaan paksi simetri, (b) nilai b dan c, (c) nilai m.`, ans: `(a) x = ${fmt(v3.h)} (b) b = ${fmt(v3.b)}, c = ${fmt(v3.c)} (c) m = ${fmt(v3.m)}`, work: [`(a) Paksi simetri di tengah-tengah: x = (${fmt(v3.x1)} + ${par(v3.x2)}) ÷ 2 = ${fmt(v3.h)}`, `(b) −${fr('b', 2)} = ${fmt(v3.h)} → b = ${fmt(v3.b)}`, `f(${fmt(v3.h)}) = ${fmt(v3.k)}: ${fmt(v3.h * v3.h + v3.b * v3.h)} + c = ${fmt(v3.k)} → c = ${fmt(v3.c)}`, `(c) m = f(${fmt(v3.x1)}) = ${kqSub(1, v3.b, v3.c, v3.x1)} = ${fmt(v3.m)}`] }),
-    ({ v4 }) => ({ q: `Diberi f(x) = ${kqT([[v4.a, 'x²'], [v4.b, 'x']])} + c. Nilai ${kqTp(v4.a)} f ialah ${fmt(v4.k)}. Cari nilai c dan koordinat titik ${kqTp(v4.a)}.`, ans: `c = ${fmt(v4.c)}; titik ${kqTp(v4.a)} (${fmt(v4.h)}, ${fmt(v4.k)})`, work: [`Paksi simetri: x = ${fr(`−(${fmt(v4.b)})`, `2 × ${par(v4.a)}`)} = ${fmt(v4.h)}`, `f(${fmt(v4.h)}) = ${kqSub(v4.a, v4.b, 0, v4.h)} + c = ${fmt(v4.k)}`, `${fmt(v4.a * v4.h * v4.h + v4.b * v4.h)} + c = ${fmt(v4.k)} → c = ${fmt(v4.c)}`] })
-  ],
-
-  /* ---------- 1.1.3 Kesan a, b, c ---------- */
-  kesanA: [
-    ({ e1, e2, w }) => ({ q: `Graf f(x) = ${e1} dan g(x) = ${e2} dilukis pada satah yang sama. Graf manakah lebih ${w}? Beri sebab.` }),
-    ({ e1, e2, w }) => ({ q: `Antara graf f(x) = ${e1} dan graf g(x) = ${e2}, yang manakah lebih ${w}?` }),
-    ({ e1, e2 }) => ({ q: `Bandingkan kelebaran graf f(x) = ${e1} dan graf g(x) = ${e2}. Nyatakan graf yang lebih sempit.` }),
-    ({ e1, e2, w, other, ans }) => { const N = vnama(); return Object.assign({ q: `Diberi f(x) = ${e1} dan g(x) = ${e2}. ${N} berkata graf ${other} lebih ${w}. Adakah ${N} betul?` }, salah(N, ans, 'Kelebaran graf bergantung pada nilai a (abaikan tanda).')); }
-  ],
-  kesanC: [
-    ({ e1, e2 }) => ({ q: `Graf f(x) = ${e1} berubah menjadi graf g(x) = ${e2}. Huraikan perubahan pada graf itu.` }),
-    ({ e1, c2 }) => ({ q: `Pemalar c dalam fungsi f(x) = ${e1} ditukar kepada ${fmt(c2)}. Nyatakan kesan perubahan ini terhadap graf f.` }),
-    ({ e1, e2, c1, c2, d }) => ({ q: `Bandingkan graf y = ${e1} dan graf y = ${e2}. Apakah yang sama dan apakah yang berbeza?`, ans: `Bentuk dan paksi simetri sama; pintasan-y berbeza (${fmt(c1)} dan ${fmt(c2)}): graf kedua ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'} daripada graf pertama` }),
-    ({ e1, c2 }) => ({ q: `Lengkapkan: Jika c dalam f(x) = ${e1} ditukar kepada ${fmt(c2)}, graf bergerak ___ unit ke ___ dan pintasan-y menjadi ___.` })
-  ],
-  tandaA: [
-    ({ e1, a2 }) => ({ q: `Nilai a dalam f(x) = ${e1} ditukar kepada ${a2}. Apakah kesan perubahan ini terhadap bentuk graf?` }),
-    ({ e1, e2, ans2 }) => ({ q: `Graf f(x) = ${e1} dan g(x) = ${e2} dibandingkan. Nyatakan dua perbezaan antara kedua-dua graf itu.`, ans: ans2 }),
-    ({ e1, a2 }) => ({ q: `Jika pekali x² dalam y = ${e1} diubah menjadi ${a2}, adakah graf baharu berbentuk ∪ atau ∩, dan adakah ia lebih lebar atau lebih sempit?` })
-  ],
-  bs: [
-    ({ s, ok }) => ({ q: `Nyatakan sama ada pernyataan berikut betul atau salah: "${s}"`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => ({ q: `Betul atau salah? ${s}`, ans: ok ? 'Betul' : 'Salah' }),
-    ({ s, ok }) => { const N = vnama(); return { q: `${N} berkata, "${s}" Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul` : `Tidak, ${N} tidak betul` }; }
-  ],
-  kesanB: [
-    ({ e1, b1, b2 }) => ({ q: `Nilai b dalam f(x) = ${e1} ditukar daripada ${fmt(b1)} kepada ${fmt(b2)}. Huraikan kesan perubahan ini terhadap paksi simetri graf.` }),
-    ({ e1, e2 }) => ({ q: `Graf f(x) = ${e1} dan g(x) = ${e2} dilukis pada satah yang sama. Bandingkan paksi simetri dan pintasan-y kedua-dua graf.` }),
-    ({ e1, b2, h2 }) => ({ q: `Diberi f(x) = ${e1}. Jika nilai b ditukar kepada ${fmt(b2)}, di manakah kedudukan paksi simetri graf baharu? Nyatakan persamaannya.`, ans: `x = ${kqFr(h2[0], h2[1])}, ${kqSide(h2[0])}` })
-  ],
-  tandaRajah: [
-    () => ({ q: 'Rajah di bawah menunjukkan graf f(x) = ax² + bx + c. Nyatakan (a) sama ada a positif atau negatif, (b) nilai c, (c) sama ada b positif atau negatif.' }),
-    () => ({ q: 'Berdasarkan graf y = ax² + bx + c di bawah, tentukan tanda a, nilai c dan tanda b. Beri sebab bagi setiap jawapan.' }),
-    () => ({ q: 'Graf fungsi kuadratik f(x) = ax² + bx + c ditunjukkan di bawah. Apakah yang boleh disimpulkan tentang a, b dan c?' })
-  ],
-  fungsiBaru: [
-    ({ e1, d }) => ({ q: `Graf f(x) = ${e1} digerakkan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}. Tulis fungsi kuadratik bagi graf baharu.` }),
-    ({ e1, c2 }) => ({ q: `Graf f(x) = ${e1} diubah supaya pintasan-y menjadi ${fmt(c2)}, tanpa mengubah bentuk dan paksi simetrinya. Tulis fungsi bagi graf baharu.` }),
-    ({ e1, d, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `Graf f(x) = ${e1} digerakkan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}. ${N} berkata fungsi baharu ialah g(x) = ${wrong}. Adakah ${N} betul?` }, salah(N, ans, 'Gerakan ke atas atau ke bawah hanya mengubah pemalar c.')); }
-  ],
-  k113: [
-    ({ v1 }) => ({ q: `Graf f(x) = x² ${v1.b < 0 ? '−' : '+'} ${Math.abs(v1.b)}x + c mempunyai titik minimum (${fmt(v1.h)}, ${fmt(v1.k)}). (a) Cari nilai c. (b) Nilai c diubah supaya graf hanya menyentuh paksi-x. Cari nilai c yang baharu. (c) Huraikan perubahan pada graf.`, ans: `(a) c = ${fmt(v1.c)} (b) c = ${fmt(v1.c2)} (c) graf bergerak ${Math.abs(v1.k)} unit ke atas`, work: [`(a) f(${fmt(v1.h)}) = ${fmt(v1.h * v1.h + v1.b * v1.h)} + c = ${fmt(v1.k)} → c = ${fmt(v1.c)}`, `(b) Graf menyentuh paksi-x apabila nilai minimum = 0: ${fmt(v1.h * v1.h + v1.b * v1.h)} + c = 0 → c = ${fmt(v1.c2)}`, `(c) c bertambah ${fmt(v1.c2 - v1.c)}, graf bergerak ${Math.abs(v1.k)} unit ke atas; bentuk dan paksi simetri x = ${fmt(v1.h)} tidak berubah.`] }),
-    ({ v2 }) => ({ q: `Diberi f(x) = ${v2.e1} dan g(x) = ${v2.e2}. Bandingkan (a) bentuk graf, (b) paksi simetri, (c) pintasan-y kedua-dua graf.`, ans: `(a) f: ∪, g: ∩ (b) f: x = ${fmt(v2.h1)}, g: x = ${fmt(v2.h2)} (c) sama, iaitu ${fmt(v2.c)}`, work: [`(a) Pekali x²: f ialah 1 > 0 (∪); g ialah −1 < 0 (∩).`, `(b) f: x = ${fr(`−(${fmt(v2.b)})`, `2 × 1`)} = ${fmt(v2.h1)}; g: x = ${fr(`−(${fmt(v2.b)})`, `2 × (−1)`)} = ${fmt(v2.h2)}`, `(c) Kedua-dua graf mempunyai c = ${fmt(v2.c)}.`] }),
-    ({ v3 }) => ({ q: `Graf y = ${v3.e1} berubah menjadi graf y = ${v3.e2}. (a) Pekali manakah yang berubah? (b) Cari paksi simetri setiap graf. (c) Nyatakan hubungan antara kedua-dua graf.`, ans: `(a) b (b) x = ${fmt(v3.h)} dan x = ${fmt(-v3.h)} (c) graf kedua ialah pantulan graf pertama pada paksi-y`, work: [`(a) Hanya b berubah: ${fmt(v3.b)} → ${fmt(-v3.b)}`, `(b) x = ${fr(`−(${fmt(v3.b)})`, `2 × ${v3.a}`)} = ${fmt(v3.h)}; x = ${fr(`−(${fmt(-v3.b)})`, `2 × ${v3.a}`)} = ${fmt(-v3.h)}`, `(c) Bentuk dan pintasan-y (${fmt(v3.c)}) sama, paksi simetri bertentangan: graf kedua ialah pantulan graf pertama pada paksi-y.`] }),
-    ({ v4 }) => ({ q: `Graf f(x) = −x² + ${2 * v4.h}x + c melalui titik (${fmt(v4.x1)}, ${fmt(v4.y1)}). (a) Cari nilai c. (b) Cari titik maksimum graf. (c) Jika c bertambah ${v4.d}, nyatakan titik maksimum yang baharu.`, ans: `(a) c = ${fmt(v4.c)} (b) (${fmt(v4.h)}, ${fmt(v4.k)}) (c) (${fmt(v4.h)}, ${fmt(v4.k + v4.d)})`, work: [`(a) ${fmt(v4.y1)} = −(${fmt(v4.x1)})² + ${2 * v4.h}(${fmt(v4.x1)}) + c → c = ${fmt(v4.c)}`, `(b) x = ${fr(`−${2 * v4.h}`, '2 × (−1)')} = ${fmt(v4.h)}; f(${fmt(v4.h)}) = ${fmt(v4.k)}`, `(c) Graf bergerak ${v4.d} unit ke atas: (${fmt(v4.h)}, ${fmt(v4.k + v4.d)})`] })
-  ],
-
-  /* ---------- 1.1.4 Persamaan & Punca ---------- */
-  bentukAm: [
-    ({ eq }) => ({ q: `Ungkapkan persamaan ${eq} dalam bentuk am ax² + bx + c = 0.` }),
-    ({ eq, A, B, C, ans }) => ({ q: `Tulis persamaan ${eq} dalam bentuk am, kemudian nyatakan nilai a, b dan c.`, ans: `${ans}; a = ${fmt(A)}, b = ${fmt(B)}, c = ${fmt(C)}` }),
-    ({ eq }) => ({ q: `Susun semula persamaan kuadratik ${eq} supaya sebelah kanan ialah sifar dan a positif.` }),
-    ({ eq, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menulis ${eq} dalam bentuk am sebagai ${wrong}. Adakah ${N} betul?` }, salah(N, ans, 'Apabila sesuatu sebutan dipindahkan ke sebelah lain, tandanya bertukar.')); }
-  ],
-  semakPunca: [
-    ({ e, t }) => ({ q: `Tentukan sama ada x = ${fmt(t)} ialah punca bagi persamaan ${e} = 0.` }),
-    ({ e, t }) => ({ q: `Adakah ${fmt(t)} merupakan punca persamaan kuadratik ${e} = 0? Tunjukkan pengiraan anda.` }),
-    ({ e, t }) => ({ q: `Dengan kaedah penggantian, tentusahkan sama ada ${fmt(t)} ialah punca bagi ${e} = 0.` }),
-    ({ e, t, ok, v }) => { const N = vnama(); return { q: `${N} berkata ${fmt(t)} ialah punca bagi ${e} = 0. Adakah ${N} betul?`, ans: ok ? `Ya, ${N} betul kerana hasil gantian ialah 0` : `Tidak betul kerana hasil gantian ialah ${fmt(v)} ≠ 0` }; }
-  ],
-  fungsiSituasi: [
-    ({ sit, what, fn }) => ({ q: `${sit} Bentukkan fungsi kuadratik bagi ${what}, ${fn}.` }),
-    ({ sit, what }) => ({ q: `${sit} Ungkapkan ${what} dalam sebutan x sebagai suatu fungsi kuadratik.` }),
-    ({ sit, what, fn, poly }) => ({ q: `${sit} Tunjukkan bahawa ${what}, ${fn} = ${poly}.` })
-  ],
-  puncaGraf: [
-    () => ({ q: 'Rajah di bawah menunjukkan graf y = f(x). Nyatakan punca-punca bagi persamaan f(x) = 0.' }),
-    () => ({ q: 'Berdasarkan graf fungsi kuadratik di bawah, apakah punca persamaan f(x) = 0? Jelaskan.' }),
-    ({ ans }) => ({ q: 'Graf di bawah memotong paksi-x pada dua titik. Apakah kaitan titik-titik itu dengan punca persamaan f(x) = 0? Nyatakan punca itu.', ans: `Pintasan-x ialah punca: ${ans}` })
-  ],
-  cariK: [
-    ({ e, r }) => ({ q: `Diberi x = ${fmt(r)} ialah punca bagi persamaan ${e} = 0, dengan k ialah pemalar. Cari nilai k.` }),
-    ({ e, r }) => ({ q: `Persamaan kuadratik ${e} = 0 mempunyai punca ${fmt(r)}. Hitung nilai k.` }),
-    ({ e, r, k, s }) => ({ q: `Jika ${fmt(r)} ialah salah satu punca bagi ${e} = 0, cari nilai k dan seterusnya punca yang satu lagi.`, ans: `k = ${fmt(k)}; punca yang satu lagi ialah ${fmt(s)}` })
-  ],
-  bentukPers: [
-    ({ sit }) => ({ q: `${sit} Bentukkan persamaan kuadratik dan ungkapkan dalam bentuk am.` }),
-    ({ sit }) => ({ q: `${sit} Tulis satu persamaan kuadratik bagi situasi ini dalam bentuk ax² + bx + c = 0.` }),
-    ({ sit, ans }) => ({ q: `${sit} Tunjukkan bahawa ${ans}.` })
-  ],
-  k114: [
-    ({ v1 }) => ({ q: `Panjang sebuah taman berbentuk segi empat tepat ialah ${v1.p} m lebih daripada lebarnya, x m. Luas taman itu ialah ${v1.q} m². (a) Bentukkan fungsi luas, L(x). (b) Bentukkan persamaan kuadratik dalam bentuk am. (c) Tentusahkan bahawa x = ${v1.r} ialah punca dan jelaskan mengapa punca ${fmt(v1.s)} ditolak.`, ans: `(a) L(x) = x² + ${v1.p}x (b) x² + ${v1.p}x − ${v1.q} = 0 (c) ${v1.r}² + ${v1.p}(${v1.r}) − ${v1.q} = 0; ${fmt(v1.s)} ditolak kerana lebar tidak boleh negatif`, work: [`(a) L(x) = x(x + ${v1.p}) = x² + ${v1.p}x`, `(b) x² + ${v1.p}x = ${v1.q} → x² + ${v1.p}x − ${v1.q} = 0`, `(c) ${v1.r * v1.r} + ${v1.p * v1.r} − ${v1.q} = 0 ✓`, `x = ${fmt(v1.s)} juga memuaskan persamaan tetapi lebar mesti positif.`] }),
-    ({ v2 }) => ({ q: `Diberi ${fmt(v2.r)} ialah punca bagi persamaan 2x² + px ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = 0. (a) Cari nilai p. (b) Tentusahkan bahawa x = ${fr(1, 2)} juga ialah punca persamaan itu.`, ans: `(a) p = ${fmt(v2.p)} (b) 2(${fr(1, 2)})² ${v2.p < 0 ? '−' : '+'} ${Math.abs(v2.p)}(${fr(1, 2)}) ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = 0`, work: [`(a) 2(${fmt(v2.r)})² + p(${fmt(v2.r)}) ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = 0`, `${2 * v2.r * v2.r + v2.r} ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)}p = 0 → p = ${fmt(v2.p)}`, `(b) 2(${fr(1, 4)}) ${v2.p < 0 ? '−' : '+'} ${kqFr(Math.abs(v2.p), 2)} ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = ${fr(1, 2)} ${v2.p < 0 ? '−' : '+'} ${kqFr(Math.abs(v2.p), 2)} ${v2.r < 0 ? '−' : '+'} ${Math.abs(v2.r)} = 0 ✓`] }),
-    ({ v3 }) => ({ q: `Persamaan kuadratik x² + bx + c = 0 mempunyai punca ${fmt(v3.r)} dan ${fmt(v3.s)}. (a) Cari nilai b dan c. (b) Nyatakan pintasan-y dan pintasan-x graf y = x² + bx + c. (c) Cari persamaan paksi simetri graf itu.`, ans: `(a) b = ${fmt(v3.b)}, c = ${fmt(v3.c)} (b) pintasan-y ${fmt(v3.c)}; pintasan-x ${fmt(v3.r)} dan ${fmt(v3.s)} (c) x = ${v3.hs}`, work: [`(a) ${kqFac(v3.r)}${kqFac(v3.s)} = 0 → ${kqPoly(1, v3.b, v3.c)} = 0`, `(b) Pintasan-y = c = ${fmt(v3.c)}; punca ialah pintasan-x.`, `(c) x = (${fmt(v3.r)} + ${par(v3.s)}) ÷ 2 = ${v3.hs}`] }),
-    ({ v4 }) => ({ q: `Hasil tambah kuasa dua bagi dua nombor bulat positif berturutan ialah ${v4.q}. Katakan nombor yang lebih kecil ialah x. (a) Tunjukkan bahawa x² + x − ${(v4.q - 1) / 2} = 0. (b) Tentusahkan bahawa x = ${v4.r} ialah punca. (c) Nyatakan kedua-dua nombor itu.`, ans: `(a) x² + (x + 1)² = ${v4.q} (b) ${v4.r}² + ${v4.r} − ${(v4.q - 1) / 2} = 0 (c) ${v4.r} dan ${v4.r + 1}`, work: [`(a) x² + (x + 1)² = ${v4.q} → 2x² + 2x + 1 − ${v4.q} = 0 → 2x² + 2x − ${v4.q - 1} = 0`, `Bahagi dengan 2: x² + x − ${(v4.q - 1) / 2} = 0`, `(b) ${v4.r * v4.r} + ${v4.r} − ${(v4.q - 1) / 2} = 0 ✓`, `(c) ${v4.r} dan ${v4.r + 1}; semak: ${v4.r * v4.r} + ${(v4.r + 1) ** 2} = ${v4.q}`] })
-  ],
-
-  /* ---------- 1.1.6 Pemfaktoran & Masalah ---------- */
-  faktorA1: [
-    ({ e }) => ({ q: `Selesaikan persamaan kuadratik ${e} = 0.` }),
-    ({ e }) => ({ q: `Cari punca-punca bagi ${e} = 0 dengan kaedah pemfaktoran.` }),
-    ({ e }) => ({ q: `Dengan memfaktorkan, selesaikan ${e} = 0.` }),
-    ({ e }) => ({ q: `Lengkapkan: ${e} = 0 → (x ___)(x ___) = 0, maka x = ___ atau x = ___` }),
-    ({ e, p, q, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menyelesaikan ${e} = 0 dan mendapat x = ${fmt(-p)} atau x = ${fmt(-q)}. Adakah ${N} betul?` }, salah(N, ans, 'Jika (x − p)(x − q) = 0, maka x = p atau x = q. Tanda punca berlawanan dengan tanda nombor dalam faktor.')); }
-  ],
-  faktorSepunya: [
-    ({ eq }) => ({ q: `Selesaikan ${eq}.` }),
-    ({ eq }) => ({ q: `Cari punca-punca bagi persamaan ${eq} dengan memfaktorkan faktor sepunya.` }),
-    ({ eq }) => ({ q: `Selesaikan persamaan kuadratik ${eq}.` }),
-    ({ eq, r, ans }) => { const N = vnama(); return { q: `${N} membahagikan kedua-dua belah ${eq} dengan x dan mendapat x = ${r} sahaja. Adakah jawapan ${N} lengkap?`, ans: `Tidak lengkap. Jawapan penuh: ${ans}`, pre: ['Membahagi dengan x menghilangkan punca x = 0. Faktorkan x sebagai faktor sepunya.'] }; }
-  ],
-  bezaKD: [
-    ({ eq }) => ({ q: `Selesaikan ${eq}.` }),
-    ({ eq }) => ({ q: `Cari punca-punca bagi ${eq} menggunakan beza dua kuasa dua.` }),
-    ({ eq }) => ({ q: `Dengan pemfaktoran, selesaikan persamaan ${eq}.` }),
-    ({ eq, pos, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata punca bagi ${eq} ialah x = ${pos} sahaja. Adakah ${N} betul?` }, salah(N, ans, 'Persamaan ini mempunyai dua punca, satu positif dan satu negatif.')); }
-  ],
-  faktorA: [
-    ({ e }) => ({ q: `Selesaikan persamaan kuadratik ${e} = 0.` }),
-    ({ e }) => ({ q: `Dengan menggunakan kaedah pemfaktoran, cari punca-punca bagi ${e} = 0.` }),
-    ({ e }) => ({ q: `Faktorkan ${e}, seterusnya selesaikan ${e} = 0.` })
-  ],
-  susun: [
-    ({ eq }) => ({ q: `Selesaikan persamaan ${eq}.` }),
-    ({ eq }) => ({ q: `Tulis ${eq} dalam bentuk am, kemudian selesaikan dengan pemfaktoran.` }),
-    ({ eq }) => ({ q: `Cari nilai-nilai x yang memuaskan ${eq}.` })
-  ],
-  lakar: [
-    ({ e, tp }) => ({ q: `Lakar graf f(x) = ${e}. Tandakan pintasan-x, pintasan-y, paksi simetri dan titik ${tp}.` }),
-    ({ e }) => ({ q: `Bagi fungsi f(x) = ${e}, (a) selesaikan f(x) = 0, (b) seterusnya lakar graf y = f(x).` }),
-    ({ e }) => ({ q: `Lakarkan graf y = ${e} dengan menunjukkan semua titik penting.` })
-  ],
-  k116: [
-    ({ v1 }) => ({ q: `Panjang sekeping papan kenyataan berbentuk segi empat tepat ialah ${v1.p} cm lebih daripada lebarnya. Luasnya ialah ${v1.q} cm². Cari panjang dan lebar papan kenyataan itu.`, ans: `Lebar = ${v1.r} cm, panjang = ${v1.r + v1.p} cm`, work: [`Katakan lebar = x cm: x(x + ${v1.p}) = ${v1.q}`, `x² + ${v1.p}x − ${v1.q} = 0`, `(x − ${v1.r})(x + ${v1.r + v1.p}) = 0`, `x = ${v1.r} atau x = −${v1.r + v1.p} (ditolak kerana lebar mesti positif)`, `Semak: ${v1.r} × ${v1.r + v1.p} = ${v1.q} ✓`] }),
-    ({ v2 }) => ({ q: `Tinggi sebiji bola, h m, t saat selepas dilontar ke atas ialah h(t) = −5t² + ${v2.u}t. (a) Bilakah bola berada pada ketinggian ${v2.H} m? (b) Cari tinggi maksimum bola. (c) Bilakah bola jatuh semula ke tanah?`, ans: `(a) t = ${v2.t1} s dan t = ${v2.t2} s (b) ${v2.hm} m (c) t = ${v2.tl} s`, work: [`(a) −5t² + ${v2.u}t = ${v2.H} → −5t² + ${v2.u}t − ${v2.H} = 0`, `Bahagi dengan −5: t² − ${v2.u / 5}t + ${v2.H / 5} = 0 → (t − ${v2.t1})(t − ${v2.t2}) = 0`, `t = ${v2.t1} (naik) atau t = ${v2.t2} (turun)`, `(b) Paksi simetri t = ${fr(`−${v2.u}`, '2 × (−5)')} = ${v2.tm}; h(${v2.tm}) = ${v2.hm} m`, `(c) −5t² + ${v2.u}t = 0 → −5t(t − ${v2.tl}) = 0 → t = ${v2.tl} s (t = 0 ialah masa dilontar)`] }),
-    ({ v3 }) => ({ q: `Sisi sebuah segi tiga bersudut tegak ialah x cm, (x + ${v3.k}) cm dan hipotenusnya (x + ${2 * v3.k}) cm. (a) Tunjukkan bahawa x² − ${2 * v3.k}x − ${3 * v3.k * v3.k} = 0. (b) Cari nilai x. (c) Hitung perimeter segi tiga itu.`, ans: `(b) x = ${3 * v3.k} (c) ${12 * v3.k} cm`, work: [`(a) x² + (x + ${v3.k})² = (x + ${2 * v3.k})²`, `x² + x² + ${2 * v3.k}x + ${v3.k * v3.k} = x² + ${4 * v3.k}x + ${4 * v3.k * v3.k}`, `x² − ${2 * v3.k}x − ${3 * v3.k * v3.k} = 0`, `(b) (x − ${3 * v3.k})(x + ${v3.k}) = 0 → x = ${3 * v3.k} (x = −${v3.k} ditolak)`, `(c) Sisi: ${3 * v3.k}, ${4 * v3.k}, ${5 * v3.k}; perimeter = ${12 * v3.k} cm`] }),
-    ({ v4 }) => ({ q: `Sebuah kolam ${v4.m} m × ${v4.n} m dikelilingi oleh laluan yang sama lebar, x m. Jumlah luas kolam dan laluan ialah ${v4.A} m². (a) Tunjukkan bahawa 2x² + ${v4.m + v4.n}x − ${v4.C} = 0. (b) Cari lebar laluan itu.`, ans: `(b) ${v4.r} m`, work: [`(a) (${v4.m} + 2x)(${v4.n} + 2x) = ${v4.A}`, `4x² + ${2 * (v4.m + v4.n)}x + ${v4.m * v4.n} − ${v4.A} = 0 → 4x² + ${2 * (v4.m + v4.n)}x − ${2 * v4.C} = 0`, `Bahagi dengan 2: 2x² + ${v4.m + v4.n}x − ${v4.C} = 0`, `(b) (x − ${v4.r})(2x + ${2 * v4.r + v4.m + v4.n}) = 0`, `x = ${v4.r} atau x = ${kqFr(-(2 * v4.r + v4.m + v4.n), 2)} (ditolak)`] })
-  ]
-};
-
-/* =================== pembina soalan (r = kqRG atau kqRW) =================== */
 const KQ = {};
-/* ---------- 1.1.1 ---------- */
-KQ.kenal = (r, k) => {
-  const ok = k == null ? r.f() < .5 : k % 2 === 0;
-  const a = r.n(-6, 6), b = r.n(-9, 9), c = r.n(-9, 9);
-  let e, why;
-  if (ok) {
-    const t = r.i(0, 3);
-    if (t === 0) { e = kqPoly(a, b, c); why = 'Ada satu pemboleh ubah, x, dan kuasa tertingginya ialah 2.'; }
-    else if (t === 1) { e = kqT([[c, ''], [a, 'x²']]); why = `Ada satu pemboleh ubah, x, dan kuasa tertingginya ialah 2 (a = ${fmt(a)}, b = 0).`; }
-    else if (t === 2) { e = kqPoly(a, b, 0, 'y'); why = 'Ada satu pemboleh ubah, y, dan kuasa tertingginya ialah 2.'; }
-    else { e = `x(${kqT([[1, 'x'], [b, '']])})`; why = `x(${kqT([[1, 'x'], [b, '']])}) = ${kqPoly(1, b, 0)}; kuasa tertinggi x ialah 2.`; }
-  } else {
-    const t = r.i(0, 4);
-    if (t === 0) { e = kqT([[a, 'x³'], [b, 'x²'], [c, '']]); why = 'Kuasa tertinggi x ialah 3, bukan 2.'; }
-    else if (t === 1) { e = kqT([[a, 'x'], [c, '']]); why = 'Tiada sebutan x²; kuasa tertinggi x ialah 1.'; }
-    else if (t === 2) { e = `${kqT([[a, 'x²']])} ${b < 0 ? '−' : '+'} ${fr(Math.abs(b), 'x')}`; why = 'Ada pemboleh ubah x pada penyebut (kuasa −1).'; }
-    else if (t === 3) { e = kqT([[a, 'x²'], [b, 'y'], [c, '']]); why = 'Ada dua pemboleh ubah, x dan y.'; }
-    else { e = `${kqT([[a, 'x²']])} ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}${rt('x')}`; why = `Kuasa bagi x dalam ${rt('x')} ialah ${fr(1, 2)}, bukan nombor bulat.`; }
-  }
-  const ans = ok ? `Ya. ${why}` : `Bukan. ${why}`;
-  return GEN_LQ('kenal', { e, ok, why, ans, work: [why] });
+const kqKe = (K, r, i) => { const o = K[kqIdx(r, i, K.length)](r); return kqO(o.q, o.ans, o.work, o.fig, o.figAns, o.kind); };
+const KQFR = [[2, 5], [3, 5], [-1, 3], [-2, 4], [1, 6], [-3, 2], [-4, 1], [2, 7], [-5, 2], [-2, 6], [-6, -1], [3, 8], [-7, -3], [4, 6], [-1, 8], [-4, 5]];   // pasangan punca integer
+const kqDr = ([p, q]) => [-(p + q), p * q];
+
+/* =================== 1.1.1 · ungkapan dan fungsi kuadratik =================== */
+const KQYA = [
+  (r, v) => kqP(r.n(-5, 5), r.n(-9, 9), r.n(-9, 9), v), (r, v) => kqP(r.p([2, 3, 4, -1, -5]), 0, r.n(-9, 9), v), (r, v) => kqP(r.p([[1, 2], [-1, 3], [3, 4], [-1, 2]]), r.p([0, 4, -6]), 0, v),
+  (r, v) => `${r.p(['', '2', '3'])}${v}(${v} ${r.p(['+', '−'])} ${r.i(2, 9)})`, (r, v) => kqNb(kqT([[r.i(1, 9), ''], [r.n(-9, 9), v], [r.n(-4, 4), v + '²']])), (r, v) => fr(kqP(1, r.n(-6, 6), r.i(1, 9), v), r.i(2, 5))
+];
+const KQTD = [
+  (r, v) => [kqNb(`${kqCo(r.p([1, 2, -1]), v + '³')} ${r.p(['+', '−'])} ${kqCo(r.i(2, 5), v)}`), `kuasa tertinggi bagi ${v} ialah tiga`],
+  (r, v) => { const u = r.p(['p', 'q', 'y', 'n'].filter(t => t !== v)); return [kqNb(`${kqCo(r.i(2, 5), v + '²')} ${r.p(['+', '−'])} ${kqCo(r.i(2, 7), u)} + ${r.i(1, 9)}`), `terdapat dua pemboleh ubah, iaitu ${v} dan ${u}`]; },
+  (r, v) => [kqNb(`${kqCo(r.i(2, 5), v + '²')} − ${fr(r.i(2, 7), v + '²')}`), `terdapat kuasa yang bukan nombor bulat, iaitu ${fr(1, v + '²')} = ${v}⁻²`],
+  (r, v) => [kqNb(`${v}² + ${kqCo(r.i(2, 6), `√${v}`)} − ${r.i(1, 9)}`), `terdapat kuasa yang bukan nombor bulat, iaitu √${v} = ${v}<sup>½</sup>`],
+  (r, v) => [kqNb(`${kqCo(r.n(-6, 6), v)} + ${r.i(1, 9)}`), `kuasa tertinggi bagi ${v} ialah satu`]
+];
+KQ.kenal = r => {
+  const v = r.p(['x', 'y', 'p', 'n', 'k']), n = r.i(1, 2), Y = kqShuf(r, KQYA).slice(0, n).map(f => [f(r, v), '']), D = kqShuf(r, KQTD).slice(0, 3 - n).map(f => f(r, v)), S = kqShuf(r, Y.concat(D));
+  return kqO(kqJ('Tentukan sama ada setiap ungkapan berikut ialah ungkapan kuadratik dalam satu pemboleh ubah atau bukan. Jika bukan, berikan justifikasi anda.', ...S.map(s => s[0])), kqA(...S.map(s => (s[1] ? `Bukan, kerana ${s[1]}.` : 'Ya'))), ['Ungkapan kuadratik dalam satu pemboleh ubah hanya mempunyai satu pemboleh ubah.', 'Kuasa tertinggi pemboleh ubahnya ialah dua dan setiap kuasa ialah nombor bulat.', ...S.map((s, i) => `(${'abc'[i]}) ${s[1] ? `${s[1][0].toUpperCase()}${s[1].slice(1)}.` : 'Kuasa tertinggi ialah dua.'}`)]);
 };
 KQ.abc = r => {
-  const a = r.n(-6, 6), b = r.n(-9, 9), c = r.i(-9, 9);
-  const order = r.p([[0, 1, 2], [2, 1, 0], [1, 0, 2], [2, 0, 1], [1, 2, 0], [0, 1, 2]]), terms = [[a, 'x²'], [b, 'x'], [c, '']];
-  const e = kqT(order.map(i => terms[i])), std = kqPoly(a, b, c);
-  const ans = `a = ${fmt(a)}, b = ${fmt(b)}, c = ${fmt(c)}`;
-  const work = (e === std ? [] : [`Susun mengikut kuasa menurun: ${std}`]).concat(['Bandingkan dengan ax² + bx + c; tanda di hadapan setiap sebutan diambil bersama.', ans]);
-  return GEN_LQ('abc', { e, b, ans, work });
+  const v = r.p(['x', 'y', 'p', 'h']), t = kqShuf(r, [0, 1, 2, 3, 4]).slice(0, 2), S = t.map(k => {
+    const a = r.n(-5, 5), b = r.n(-9, 9), c = r.n(-9, 9);
+    if (k === 0) return [kqP(a, b, c, v), a, b, c]; if (k === 1) return [kqNb(kqT([[c, ''], [b, v], [a, v + '²']])), a, b, c]; if (k === 2) return r.i(0, 1) ? [kqP(a, 0, c, v), a, 0, c] : [kqP(a, b, 0, v), a, b, 0];
+    if (k === 3) { const A = r.p([[1, 2], [-1, 2], [2, 3], [3, 4]]), C = r.p([0, c, [-3, 2], [-1, 4]]); return [kqP(A, b, C, v), A, b, C]; }
+    const m = r.i(2, 4), n = r.n(-6, 6); return [`${m}${v}(${v} ${n < 0 ? '−' : '+'} ${Math.abs(n)})`, m, m * n, 0];
+  });
+  return kqO(kqJ(`Tentukan nilai a, b dan c bagi setiap ungkapan kuadratik yang berikut.`, ...S.map(s => s[0])), kqA(...S.map(s => `a = ${kqS(s[1])}, b = ${kqS(s[2])}, c = ${kqS(s[3])}`)), [`Bandingkan setiap ungkapan dengan a${v}² + b${v} + c.`.replace(/([ab])([a-z])(²?)/g, (m, p, q, z) => (q === v ? p + '\u200b' + q + z : m)), ...S.map((s, i) => `(${'ab'[i]}) ${s[0].includes('(') && !s[0].includes('<') ? `Kembangkan: ${s[0]} = ${kqP(s[1], s[2], s[3], v)}` : `Pekali ${v}² = ${kqS(s[1])}, pekali ${v} = ${kqS(s[2])}, pemalar = ${kqS(s[3])}`}`)]);
 };
-KQ.nilaiF = r => {
-  const a = r.n(-4, 4), b = r.i(-8, 8), c = r.i(-9, 9), t = r.n(-4, 4), v = kqVal(a, b, c, t);
-  const e = kqPoly(a, b, c);
-  return GEN_LQ('nilaiF', { e, t, ans: fmt(v), work: [`f(${fmt(t)}) = ${kqSub(a, b, c, t)}`, `= ${kqSubV(a, b, c, t)}`, `= ${fmt(v)}`] });
+KQ.bentuk = r => { const a = r.p([1, 2, 3, 5]), S = kqShuf(r, [a, -r.p([1, 2, 4])]).map(k => [k, r.n(-8, 8), r.n(-9, 9)]); return kqO(kqJ('Nyatakan bentuk graf bagi setiap fungsi kuadratik yang berikut, sama ada ∪ atau ∩. Seterusnya, nyatakan sama ada graf itu mempunyai titik maksimum atau titik minimum.', kqF(...S[0]), kqF(...S[1], 'g')), kqA(...S.map(s => `${kqBt(s[0])}, titik ${kqJ2(s[0])}`)), S.map((s, i) => `(${'ab'[i]}) a = ${fmt(s[0])}, iaitu a ${s[0] > 0 ? '>' : '<'} 0. Graf berbentuk ${kqBt(s[0])} dan mempunyai titik ${kqJ2(s[0])}.`)); };
+KQ.julatA = r => { const [p, q] = r.p(KQFR), a = r.p([1, -1]), [b, c] = kqDr([p, q]); return kqO('Gambar rajah menunjukkan graf fungsi kuadratik f(x) = ax² + bx + c. Nyatakan julat nilai a. Seterusnya, nyatakan sama ada graf itu mempunyai titik maksimum atau titik minimum.', a > 0 ? 'a > 0<br>Titik minimum' : 'a < 0<br>Titik maksimum', [`Graf berbentuk ${kqBt(a)}, maka a ${a > 0 ? '>' : '<'} 0.`, `Graf berbentuk ${kqBt(a)} mempunyai titik ${kqJ2(a)}.`], kqSk(a, a * b, a * c)); };
+const kqJl = (a, b, c, lo, hi) => { const [h, k] = kqVt(a, b, c).map(kqV), ys = [0, k, kqV(kqNil(a, b, c, lo)), kqV(kqNil(a, b, c, hi))], a0 = Math.min(...ys), a1 = Math.max(...ys), ly = a1 - a0 > 45 ? 10 : a1 - a0 > 22 ? 5 : a1 - a0 > 11 ? 2 : 1; return { box: { x0: lo, x1: hi, y0: Math.floor((a0 - .01) / ly) * ly, y1: Math.ceil((a1 + .01) / ly) * ly }, grid: true, lx: hi - lo > 11 ? 2 : 1, gx: hi - lo > 11 ? 1 : .5, ly, gy: ly === 1 ? .5 : ly === 2 ? 1 : ly / 5 }; };
+const KQGR = [[1, -4, 1, -1, 5], [1, 2, -4, -4, 2], [-1, 4, 2, -1, 5], [-1, -2, 5, -4, 2], [1, -6, 4, -1, 7], [-1, 6, -3, 0, 6], [2, -4, -3, -1, 3], [-2, -8, -3, -4, 0], [1, 4, -2, -5, 1], [-1, 2, 7, -2, 4], [2, 4, -5, -3, 1], [1, -8, 10, 1, 7]];
+KQ.titikGraf = r => { const [a, b, c, lo, hi] = r.p(KQGR), [h, k] = kqVt(a, b, c), l0 = Math.min(lo, 0), h0 = Math.max(hi, 0); return kqO(kqJ('Gambar rajah menunjukkan graf bagi satu fungsi kuadratik. Berdasarkan graf,', 'tentukan titik maksimum atau titik minimum,', 'nyatakan persamaan paksi simetri.'), kqA(`Titik ${kqJ2(a)} (${kqS(h)}, ${kqS(k)})`, `x = ${kqS(h)}`), [`Graf berbentuk ${kqBt(a)}, maka graf itu mempunyai titik ${kqJ2(a)}.`, `Titik ${a > 0 ? 'terendah' : 'tertinggi'} pada graf ialah (${kqS(h)}, ${kqS(k)}).`, `Paksi simetri melalui titik ${kqJ2(a)} dan selari dengan paksi-y.`], kqG(Object.assign({ F: [{ a, b, c }] }, kqJl(a, b, c, lo, hi), { box: Object.assign(kqJl(a, b, c, lo, hi).box, { x0: l0 - (l0 === 0 ? 1 : 0), x1: h0 + (h0 === 0 ? 1 : 0) }) }))); };
+KQ.paksiDua = (r, i) => {
+  const t = kqIdx(r, i, 2), [p, q] = r.p([[-2, 6], [-1, 5], [1, 7], [-6, 2], [-5, -1], [-3, 7], [2, 8], [-7, 1]]), a = r.p([1, -1]), [b, c] = kqDr([p, q]), h = (p + q) / 2;
+  if (!t) return kqO('Gambar rajah menunjukkan graf bagi satu fungsi kuadratik. Nyatakan persamaan paksi simetri bagi graf itu.', `x = ${fmt(h)}`, [`Graf memotong paksi-x pada x = ${fmt(p)} dan x = ${fmt(q)}.`, 'Paksi simetri melalui titik tengah bagi kedua-dua titik itu.', `x = ${fr(`${fmt(p)} + ${par(q)}`, 2)} = ${fmt(h)}`], kqSk(a, a * b, a * c, { x1: fmt(p), x2: fmt(q) }));
+  const k = r.p([3, 4, 5]), s = r.p([1, -1]), c2 = a * c + s * k; const y = s * k;
+  return kqO(`Titik ${kqPt('A', [p, y])} dan titik ${kqPt('B', [q, y])} terletak pada graf bagi satu fungsi kuadratik. Tentukan persamaan paksi simetri bagi graf itu.`, `x = ${fmt(h)}`, ['Kedua-dua titik mempunyai koordinat-y yang sama, maka jaraknya dari paksi simetri adalah sama.', `x = ${fr(`${fmt(p)} + ${par(q)}`, 2)} = ${fmt(h)}`]);
 };
-KQ.bentuk = r => {
-  const a = r.n(-5, 5), b = r.i(-9, 9), c = r.n(-9, 9), order = r.p([[0, 1, 2], [2, 1, 0], [1, 0, 2], [2, 0, 1]]), terms = [[a, 'x²'], [b, 'x'], [c, '']];
-  const e = kqT(order.map(i => terms[i])), ans = `Bentuk ${kqShape(a)}; mempunyai titik ${kqTp(a)}`;
-  const fig = kqGraf(a, b, c, { label: 'Lakaran bentuk graf' });
-  return GEN_LQ('bentuk', { e, a, ans, work: [`Pekali x², a = ${fmt(a)} ${a > 0 ? '> 0' : '< 0'}.`, a > 0 ? 'a > 0: graf berbentuk ∪ dan mempunyai titik minimum.' : 'a < 0: graf berbentuk ∩ dan mempunyai titik maksimum.'] }, { figAns: fig });
+KQ.titikF = r => { const a = r.p([1, 1, 1, -1, 2, -2]), h = r.n(-5, 5), k = r.n(-9, 9), b = -2 * a * h, c = k + a * h * h; return kqO(`Tentukan koordinat titik ${kqJ2(a)} bagi fungsi kuadratik ${kqF(a, b, c)}.`, `(${fmt(h)}, ${fmt(k)})`, [`Paksi simetri: ${kqLp(a, b, h)}`, `f(${fmt(h)}) = ${kqLs(a, b, c, h)}`, `Maka, titik ${kqJ2(a)} ialah (${fmt(h)}, ${fmt(k)}).`]); };
+KQ.diberiPaksi = r => { const a = r.p([1, -1, -1, 2, -2]), h = r.n(-5, 5), k = r.n(-9, 9), b = -2 * a * h, c = k + a * h * h; return kqO(`Diberi x = ${fmt(h)} ialah paksi simetri bagi fungsi kuadratik ${kqNb(`f(x) = ${kqT([[c, ''], [b, 'x'], [a, 'x²']])}`)}. Tentukan koordinat titik ${kqJ2(a)} bagi graf fungsi itu.`, `(${fmt(h)}, ${fmt(k)})`, [`Paksi simetri melalui titik ${kqJ2(a)}, maka koordinat-x ialah ${fmt(h)}.`, `f(${fmt(h)}) = ${kqLs(a, b, c, h)}`, `Titik ${kqJ2(a)} ialah (${fmt(h)}, ${fmt(k)}).`]); };
+KQ.banyakSatu = r => { const a = r.p([1, -1]), h = r.p([-2, -1, 1, 2, 3]), d = r.i(1, 3), b = -2 * a * h, c = r.n(-6, 6), p = h - d, q = h + d, y = kqV(kqNil(a, b, c, p)); return kqO(kqJ(`Diberi fungsi kuadratik ${kqF(a, b, c)}.`, `Hitung f(${fmt(p)}) dan f(${fmt(q)}).`, 'Berdasarkan jawapan di (a), nyatakan jenis hubungan bagi fungsi itu. Berikan sebab untuk jawapan anda.'), kqA(`f(${fmt(p)}) = ${fmt(y)} dan f(${fmt(q)}) = ${fmt(y)}`, `Hubungan banyak kepada satu, kerana dua objek yang berbeza, ${fmt(p)} dan ${fmt(q)}, mempunyai imej yang sama, iaitu ${fmt(y)}.`), [`f(${fmt(p)}) = ${kqLs(a, b, c, p)}`, `f(${fmt(q)}) = ${kqLs(a, b, c, q)}`, 'Dua objek yang berbeza mempunyai imej yang sama.']); };
+KQ.garisY = r => { const [a, b, c, lo, hi, p, q] = r.p([[1, -2, -1, -2, 4, -1, 3], [1, -4, 1, -1, 5, 0, 4], [-1, 2, 5, -2, 4, -1, 3], [-1, -2, 3, -4, 2, -2, 0], [1, 2, -2, -4, 2, -3, 1], [-1, 4, 1, -1, 5, 1, 3], [1, 4, 2, -5, 1, -4, 0]]), y = kqV(kqNil(a, b, c, p)), J = kqJl(a, b, c, lo, hi); return kqO(kqJ(`Gambar rajah menunjukkan graf fungsi ${kqF(a, b, c)} dan garis lurus y = ${fmt(y)}.`, 'Nyatakan koordinat bagi titik persilangan graf itu dengan garis lurus tersebut.', 'Apakah jenis hubungan bagi fungsi kuadratik itu?'), kqA(`(${fmt(p)}, ${fmt(y)}) dan (${fmt(q)}, ${fmt(y)})`, 'Hubungan banyak kepada satu'), [`Garis lurus y = ${fmt(y)} memotong graf pada dua titik.`, `Objek ${fmt(p)} dan objek ${fmt(q)} mempunyai imej yang sama, iaitu ${fmt(y)}.`], kqG(Object.assign({ F: [{ a, b, c }], G: [[[lo, y], [hi, y]]] }, J))); };
+KQ.silap1 = (r, i) => {
+  const N = r.p(KQN), t = kqIdx(r, i, 3), a = r.i(2, 5), b = r.i(2, 9), c = r.i(2, 9), h = r.i(2, 5);
+  if (t === 0) return kqO(`${N} menyatakan bahawa nilai a, b dan c bagi ungkapan ${kqNb(`${b}x − ${a}x² + ${c}`)} ialah a = ${b}, b = −${a} dan c = ${c}.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. a ialah pekali x², iaitu −${a}, dan b ialah pekali x, iaitu ${b}. Nilai c = ${c} adalah betul.`, [`Susun semula: ${kqP(-a, b, c)}`, `a = −${a}, b = ${b}, c = ${c}`]);
+  if (t === 1) return kqO(`${N} menyatakan bahawa ungkapan ${kqP(a, 0, -c)} bukan ungkapan kuadratik kerana tiada sebutan x.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, 'Tidak betul. Kuasa tertinggi bagi x ialah dua. Nilai b boleh sifar, asalkan a ≠ 0.', [`a = ${a}, b = 0, c = −${c}`, 'Bagi ungkapan kuadratik, hanya nilai a tidak boleh sifar.']);
+  return kqO(`${N} menyatakan bahawa titik minimum bagi ${kqF(1, -2 * h, h * h + c)} ialah (−${h}, ${c}).<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Paksi simetri ialah x = ${h}, maka titik minimum ialah (${h}, ${c}).`, [`Paksi simetri: ${kqLp(1, -2 * h, h)}`, `f(${h}) = ${kqLs(1, -2 * h, h * h + c, h)}`]);
 };
-function kqVtx(r, as, hr) {
-  let a, h, k, b, c; do { a = r.p(as); h = r.i(-hr, hr); k = r.i(-8, 8); b = -2 * a * h; c = k + a * h * h; } while (!h || Math.abs(c) > 20 || Math.abs(b) > 16);
-  return { a, h, k, b, c };
-}
-KQ.paksi = r => {
-  const { a, h, k, b, c } = kqVtx(r, [1, 1, 2, -1, -2, 3, -3], 4), tp = kqTp(a), e = kqPoly(a, b, c);
-  const ans = `Paksi simetri x = ${fmt(h)}; titik ${tp} (${fmt(h)}, ${fmt(k)})`;
-  const work = [`a = ${fmt(a)}, b = ${fmt(b)}`, `x = −${fr('b', '2a')} = ${fr(`−(${fmt(b)})`, `2 × ${par(a)}`)} = ${fmt(h)}`, `f(${fmt(h)}) = ${kqSub(a, b, c, h)} = ${fmt(k)}`, `a ${a > 0 ? '> 0' : '< 0'}, maka (${fmt(h)}, ${fmt(k)}) ialah titik ${tp}.`];
-  const figAns = kqGraf(a, b, c, { vl: [{ x: h, l: `x = ${fmt(h)}` }], pts: [{ x: h, y: k, l: `(${fmt(h)}, ${fmt(k)})`, at: a > 0 ? 's' : 'n' }] });
-  return GEN_LQ('paksi', { e, tp, h, k, ans, work }, { figAns });
-};
-KQ.banyakSatu = r => {
-  const { a, h, b, c } = kqVtx(r, [1, 1, -1, 2], 3);
-  let t; do { t = r.i(h - 4, h + 4); } while (t === h);
-  const t2 = 2 * h - t, v = kqVal(a, b, c, t), e = kqPoly(a, b, c);
-  const work = [`f(${fmt(t)}) = ${kqSub(a, b, c, t)} = ${fmt(v)}`, `Paksi simetri: x = ${fr(`−(${fmt(b)})`, `2 × ${par(a)}`)} = ${fmt(h)}`, `${fmt(t)} berada ${Math.abs(t - h)} unit dari paksi simetri, maka nilai x yang lagi satu = ${fmt(h)} ${t2 > h ? '+' : '−'} ${Math.abs(t - h)} = ${fmt(t2)}`, `Semak: f(${fmt(t2)}) = ${kqSub(a, b, c, t2)} = ${fmt(kqVal(a, b, c, t2))}`, 'Dua nilai x mempunyai imej yang sama: hubungan banyak kepada satu.'];
-  return GEN_LQ('banyakSatu', { e, t, t2, v, ans: `x = ${fmt(t2)}`, work });
-};
-KQ.grafBaca = r => {
-  let a, h, k; do { a = r.p([1, -1, 1, -1, 2, -2]); h = r.i(-3, 3); k = r.i(-5, 5); } while (Math.abs(k) < 1 || (a > 0 && k > 3) || (a < 0 && k < -3));
-  const b = -2 * a * h, c = k + a * h * h, tp = kqTp(a);
-  const fig = kqGraf(a, b, c, { label: 'Graf fungsi kuadratik' });
-  const figAns = kqGraf(a, b, c, { vl: [{ x: h, l: `x = ${fmt(h)}` }], pts: [{ x: h, y: k, l: `(${fmt(h)}, ${fmt(k)})`, at: a > 0 ? 's' : 'n' }] });
-  return GEN_LQ('grafBaca', { tp, ans: `Paksi simetri x = ${fmt(h)}; titik ${tp} (${fmt(h)}, ${fmt(k)})`, work: [`Graf berbentuk ${kqShape(a)}, maka graf mempunyai titik ${tp}.`, `Titik ${tp} ialah (${fmt(h)}, ${fmt(k)}).`, `Paksi simetri ialah garis mencancang yang melalui titik itu: x = ${fmt(h)}.`] }, { fig, figAns });
-};
-KQ.k111 = r => {
-  const p1 = kqVtx(r, [1, 2, -1, -2, 3], 3), v1 = Object.assign(p1, { e: kqPoly(p1.a, p1.b, p1.c) });
-  let h, k; do { h = r.n(-4, 4); k = r.i(-9, 6); } while (h * h + k === 0);
-  const v2 = { h, k, p: -2 * h, q: k + h * h };
-  let v3; do { const hh = r.i(-3, 3), d = r.i(1, 4), kk = r.i(-8, 2); v3 = { h: hh, x1: hh - d, x2: hh + d, k: kk, b: -2 * hh, c: kk + hh * hh, m: kk + d * d }; } while (!v3.b || !v3.c);
-  let v4; do { const a = r.p([1, 2, 3, -1, -2]), hh = r.n(-3, 3), kk = r.i(-9, 9); v4 = { a, h: hh, k: kk, b: -2 * a * hh, c: kk + a * hh * hh }; } while (!v4.c);
-  return GEN_LQ('k111', { v1, v2, v3, v4 });
-};
+const KQK1 = [
+  r => { const [b, c] = r.p([[4, -3], [6, -8], [8, -7], [2, -3], [10, -9]].filter(v => v[0] !== 2)), h = b / 2, k = h * h + c; return { q: kqJ(`Gambar rajah menunjukkan sebahagian daripada graf fungsi kuadratik ${kqF(-1, b, c)}. Titik A terletak pada paksi-y dan garis lurus AB adalah selari dengan paksi-x. Tentukan`, 'koordinat titik A,', 'persamaan paksi simetri,', 'koordinat titik B,', 'koordinat titik maksimum P.'), ans: kqA(`A(0, ${fmt(c)})`, `x = ${h}`, `B(${b}, ${fmt(c)})`, `P(${h}, ${k})`), work: [`Titik A ialah pintasan-y, maka A(0, ${fmt(c)}).`, `Paksi simetri: ${kqLp(-1, b, h)}`, `B dan A berjarak sama dari paksi simetri, maka koordinat-x bagi B = 2 × ${h} = ${b}.`, `f(${h}) = ${kqLs(-1, b, c, h)}`], fig: kqSk(-1, b, c, { v: 'P' }, { P: [[b, c]], G: [[[0, c], [b, c]]], pts: [{ x: 0, y: c, l: 'A', d: 'nw' }, { x: b, y: c, l: 'B', d: 'ne' }] }) }; },
+  r => { const [p, y, h, k] = r.p([[-2, 5, 3, -4], [1, 6, 4, -3], [-5, 2, -1, -6], [-1, 7, 2, 1]]); return { q: kqJ(`Titik ${kqPt('A', [p, y])} dan titik B(k, ${y}) terletak pada graf bagi fungsi kuadratik f(x) = ax² + bx + c. Paksi simetri graf itu ialah x = ${fmt(h)} dan nilai f(x) yang paling kecil ialah ${fmt(k)}.`, 'Cari nilai k.', 'Nyatakan koordinat titik pusingan graf itu.', 'Adakah nilai a positif atau negatif? Berikan sebab untuk jawapan anda.'), ans: kqA(`k = ${2 * h - p}`.replace('-', '−'), `(${fmt(h)}, ${fmt(k)})`, 'Positif, kerana graf mempunyai titik minimum.'), work: [`Jarak A dari paksi simetri = ${fmt(h)} − ${par(p)} = ${h - p} unit`, `k = ${fmt(h)} + ${h - p} = ${fmt(2 * h - p)}`, 'Titik minimum terletak pada paksi simetri.', 'Graf dengan titik minimum berbentuk ∪, maka a > 0.'] }; },
+  r => { const [a, b, c, x] = r.p([[1, -4, 1, 5], [1, 6, -2, 1], [-1, 8, 3, 7], [2, -4, 5, 3]]), h = -b / 2 / a, y = kqV(kqNil(a, b, c, x)), z = 2 * h - x; return { q: kqJ(`Diberi fungsi kuadratik ${kqF(a, b, c)}.`, `Cari f(${x}).`, 'Tentukan persamaan paksi simetri bagi graf fungsi itu.', `Seterusnya, cari satu lagi nilai x yang mempunyai imej yang sama dengan imej bagi x = ${x}.`), ans: kqA(`f(${x}) = ${fmt(y)}`, `x = ${fmt(h)}`, `x = ${fmt(z)}`), work: [`f(${x}) = ${kqLs(a, b, c, x)}`, `Paksi simetri: ${kqLp(a, b, h)}`, `x = ${x} berjarak ${x - h} unit dari paksi simetri.`, `Nilai x yang satu lagi = ${fmt(h)} − ${x - h} = ${fmt(z)}`, `Semak: f(${fmt(z)}) = ${kqLs(a, b, c, z)}`] }; },
+  r => { const [k, b, c] = r.p([[3, 4, -1], [5, -2, 7], [2, 6, 1], [4, -3, 8]]); return { q: kqJ(`Diberi ungkapan ${kqNb(`(k − ${k})x²${kqKx(b)}${kqK(c)}`)}, dengan keadaan k ialah pemalar.`, 'Nyatakan nilai k yang menyebabkan ungkapan itu bukan ungkapan kuadratik. Berikan sebab untuk jawapan anda.', `Jika graf bagi fungsi ${kqNb(`f(x) = (k − ${k})x²${kqKx(b)}${kqK(c)}`)} mempunyai titik maksimum, nyatakan julat nilai k.`), ans: kqA(`k = ${k}, kerana pekali x² menjadi sifar.`, `k < ${k}`), work: [`Pekali x² ialah k − ${k}. Bagi ungkapan kuadratik, pekali x² ≠ 0.`, `k − ${k} = 0 apabila k = ${k}.`, `Graf mempunyai titik maksimum apabila k − ${k} < 0, iaitu k < ${k}.`] }; },
+  r => { const [b, c] = r.p([[20, 0], [30, 0], [20, 1], [10, 2], [40, 5]]), h = b / 10, k = 5 * h * h + c; return { q: kqJ(`Sebiji bola dilambung ke atas. Tinggi bola itu dari tanah selepas t saat ialah h m, dengan ${kqNb(`h = −5t² + ${b}t${kqK(c)}`)}.`, 'Nyatakan bentuk graf h melawan t. Berikan sebab untuk jawapan anda.', 'Selepas berapa saatkah bola itu mencapai tinggi maksimum?', 'Hitung tinggi maksimum bola itu, dalam m.'), ans: kqA('∩, kerana pekali t² adalah negatif.', `${h} saat`, `${k} m`), work: ['a = −5, iaitu a < 0. Graf berbentuk ∩ dan mempunyai titik maksimum.', `Paksi simetri: t = −${fr('b', '2a')} = −${fr(b, '2(−5)')} = ${h}`, `Apabila t = ${h}, h = ${kqNb(`−5(${h})² + ${b}(${h})${kqK(c)}`)} = ${k}`] }; },
+  r => { const [t, a, c] = r.p([['maksimum', -2, 5], ['minimum', 3, -4], ['maksimum', -1, 8], ['minimum', 2, 1]]); return { q: kqJ(`Graf bagi satu fungsi kuadratik mempunyai titik ${t} (0, ${fmt(c)}).`, 'Nyatakan persamaan paksi simetri bagi graf itu.', 'Tulis satu fungsi kuadratik yang mungkin bagi graf itu. Terangkan jawapan anda.'), ans: kqA('x = 0 (paksi-y)', `Contoh: ${kqF(a, 0, c)}. Nilai a ${a < 0 ? 'negatif' : 'positif'}, b = 0 dan c = ${fmt(c)}. (Terima nilai a lain yang ${a < 0 ? 'negatif' : 'positif'}.)`), work: [`Paksi simetri melalui titik ${t}, maka x = 0.`, `Graf mempunyai titik ${t}, maka a ${a < 0 ? '<' : '>'} 0.`, `Paksi simetri ialah paksi-y, maka b = 0. Pintasan-y ialah ${fmt(c)}, maka c = ${fmt(c)}.`] }; }
+];
+KQ.k1 = (r, i) => kqKe(KQK1, r, i);
 
-/* ---------- 1.1.3 ---------- */
-const KQAV = [.5, 1, 2, 3, 4, 5];
-KQ.kesanA = (r, k) => {
-  let a1, a2; do { a1 = r.p(KQAV) * (r.f() < .7 ? 1 : -1); a2 = r.p(KQAV) * (r.f() < .7 ? 1 : -1); } while (Math.abs(a1) === Math.abs(a2));
-  const b = r.p([0, 0, r.n(-6, 6)]), c = r.i(-6, 6), wide = k == null ? r.f() < .5 : k % 2 === 1, w = wide ? 'lebar' : 'sempit';
-  const e1 = kqPolyA(a1, b, c), e2 = kqPolyA(a2, b, c), fNarrow = Math.abs(a1) > Math.abs(a2), pickF = wide ? !fNarrow : fNarrow;
-  const nm = pickF ? 'f' : 'g', other = pickF ? 'g' : 'f', aa = pickF ? a1 : a2, ab = pickF ? a2 : a1;
-  const ans = `Graf ${nm}, kerana nilai a (abaikan tanda) ${kqAbsA(aa)} ${wide ? '<' : '>'} ${kqAbsA(ab)}`;
-  const narrowName = fNarrow ? 'f' : 'g';
-  return GEN_LQ('kesanA', { e1, e2, w, other, ans, work: [`Pekali x²: f → ${kqAv(a1)}, g → ${kqAv(a2)}`, `Abaikan tanda: ${kqAbsA(a1)} dan ${kqAbsA(a2)}.`, `Semakin besar nilai a (abaikan tanda), semakin sempit graf. Maka graf ${narrowName} lebih sempit dan graf ${narrowName === 'f' ? 'g' : 'f'} lebih lebar.`] }, {});
+/* =================== 1.1.3 · kesan perubahan nilai a, b dan c =================== */
+const KQAA = [[1, 4], [1, 2], 1, 2, 3, 4, 5];
+KQ.lebar = r => { const s = r.p([1, -1]), [u, v] = kqShuf(r, KQAA).slice(0, 2), c = r.p([0, 0, r.n(-6, 6)]), U = kqMul(u, s), V = kqMul(v, s), w = kqV(u) < kqV(v), ta = s < 0 ? ' tanpa mengira tanda' : ''; return kqO(`Graf yang manakah lebih lebar, ${kqF(U, 0, c)} atau ${kqF(V, 0, c, 'g')}? Berikan sebab untuk jawapan anda.`, `Graf ${w ? 'f(x)' : 'g(x)'}, kerana nilai a lebih kecil${ta} (${kqS(w ? u : v)} < ${kqS(w ? v : u)}).`, [`Bandingkan nilai a${ta}: ${kqS(w ? u : v)} < ${kqS(w ? v : u)}`, 'Semakin kecil nilai a, semakin lebar lengkok graf.']); };
+KQ.nilaiC = (r, i) => { const a = r.n(-4, 4), b = r.n(-8, 8), c = r.n(-9, 9), t = kqIdx(r, i, 2), F = kqNb(`f(x) = ${kqT([[a, 'x²'], [b, 'x']])} + c`); return t ? kqO(`Graf fungsi kuadratik ${F} mempunyai pintasan-y ${fmt(c)}. Nyatakan nilai c.`, `c = ${fmt(c)}`, ['Nilai c menentukan kedudukan pintasan-y.', `c = ${fmt(c)}`]) : kqO(`Graf fungsi kuadratik ${F} melalui titik (0, ${fmt(c)}). Nyatakan nilai c.`, `c = ${fmt(c)}`, [`Titik (0, ${fmt(c)}) terletak pada paksi-y, maka pintasan-y ialah ${fmt(c)}.`, `c = ${fmt(c)}`]); };
+KQ.hitungC = r => { const a = r.p([1, 1, 2, 3, -1, -2]), b = r.n(-7, 7), c = r.n(-9, 9), x = r.p([-3, -2, -1, 1, 2, 3]), y = kqV(kqNil(a, b, c, x)); return kqO(`Graf fungsi kuadratik ${kqNb(`f(x) = ${kqT([[a, 'x²'], [b, 'x']])} + c`)} melalui titik ${kqPt('A', [x, y])}. Hitung nilai c.`, `c = ${fmt(c)}`, [`Gantikan x = ${fmt(x)} dan f(x) = ${fmt(y)} ke dalam fungsi kuadratik.`, `${fmt(y)} = ${kqGn(a, b, 0, x)} + c`, `${fmt(y)} = ${fmt(y - c)} + c`, `c = ${fmt(c)}`]); };
+const kqSb = (a, b) => (b === 0 ? 'ialah paksi-y' : `berada di sebelah ${a * b > 0 ? 'kiri' : 'kanan'} paksi-y`);
+KQ.sisiB = (r, i) => { const a = r.p([1, 2, 3, -1, -2, -3]), b = kqIdx(r, i, 3) === 2 ? 0 : r.n(-8, 8), c = r.n(-9, 9); return kqO(`Tanpa melukis graf, nyatakan kedudukan paksi simetri bagi graf ${kqF(a, b, c)}, sama ada di sebelah kiri paksi-y, di sebelah kanan paksi-y atau pada paksi-y.`, b === 0 ? 'Pada paksi-y' : `Di sebelah ${a * b > 0 ? 'kiri' : 'kanan'} paksi-y`, [`a = ${fmt(a)} dan b = ${fmt(b)}`, `a ${a > 0 ? '>' : '<'} 0 dan b ${b > 0 ? '> 0' : b < 0 ? '< 0' : '= 0'}, maka paksi simetri ${kqSb(a, b)}.`, `Semak: x = −${fr('b', '2a')} = ${kqS(kqQ(-b, 2 * a))}`]); };
+KQ.gerakC = r => { const a = r.p([1, 2, -1, -2]), b = r.n(-6, 6), c = r.n(-6, 6), d = r.p([-7, -5, -4, 3, 4, 7]), e = c + d; return kqO(kqJ(`Nilai c bagi fungsi kuadratik ${kqF(a, b, c)} ditukar kepada ${fmt(e)}. Nilai a dan nilai b tidak berubah.`, 'Nyatakan pintasan-y yang baharu.', 'Huraikan pergerakan graf itu.'), kqA(fmt(e), `Graf itu bergerak ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}.`), [`Nilai c ialah pintasan-y, maka pintasan-y yang baharu ialah ${fmt(e)}.`, `Pintasan-y berubah daripada ${fmt(c)} kepada ${fmt(e)}, iaitu ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}.`, 'Bentuk graf dan paksi simetri tidak berubah.']); };
+KQ.julatP = (r, i) => {
+  const s = kqIdx(r, i, 2) ? -1 : 1, q = r.p([2, 3, 4, 5]), c = -s * r.p([2, 3, 4, 5]), leb = r.i(0, 2) > 0, p = leb ? kqQ(q, 4) : q * 2.5, xm = 3 * Math.sqrt(Math.abs(c) / q), G = kqNb(`g(x) = ${s < 0 ? '−' : ''}px²${kqK(c)}`), F = kqF(s * q, 0, c);
+  return kqO(`Gambar rajah menunjukkan graf ${F} dan graf ${G} yang dilukis pada paksi yang sama. Nyatakan julat nilai p. Berikan justifikasi anda.`, leb ? `0 < p < ${q}. Graf g(x) lebih lebar daripada graf f(x) dan kedua-dua graf berbentuk ${kqBt(s)}.` : `p > ${q}. Graf g(x) lebih sempit daripada graf f(x) dan kedua-dua graf berbentuk ${kqBt(s)}.`, [`Bukaan bagi graf g(x) lebih ${leb ? 'lebar' : 'sempit'}, maka p ${leb ? '<' : '>'} ${q}.`, ...(leb ? [`Graf g(x) berbentuk ${kqBt(s)}, maka ${s > 0 ? 'p > 0' : '−p < 0, iaitu p > 0'}.`, `Oleh itu, 0 < p < ${q}.`] : [])], kqG({ F: [{ a: s * q, b: 0, c, w: 'pu', t: 'f(x)' }, { a: kqMul(p, s), b: 0, c, w: 'gr', t: 'g(x)' }], box: s > 0 ? { x0: -xm, x1: xm, y0: c * 1.5, y1: -c * 2.2 } : { x0: -xm, x1: xm, y0: -c * 2.2, y1: c * 1.5 }, yl: 'y', H: 230 }));
 };
-KQ.kesanC = r => {
-  const a = r.n(-3, 3), b = r.i(-6, 6), c1 = r.i(-8, 8); let c2; do { c2 = r.i(-8, 8); } while (c2 === c1);
-  const d = c2 - c1, e1 = kqPoly(a, b, c1), e2 = kqPoly(a, b, c2);
-  const ans = `Graf bergerak ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}; pintasan-y berubah daripada ${fmt(c1)} kepada ${fmt(c2)}`;
-  const box = kqBox(a, b, Math.min(c1, c2)), box2 = kqBox(a, b, Math.max(c1, c2));
-  const figAns = kqPlot({ x0: box.x0, x1: box.x1, y0: Math.min(box.y0, box2.y0), y1: Math.max(box.y1, box2.y1), fns: [{ f: x => a * x * x + b * x + c1, c: 'mu', dash: true }, { f: x => a * x * x + b * x + c2, c: 'tr', w: 4 }], pts: [{ x: 0, y: c1, c: 'mu' }, { x: 0, y: c2, c: 'pu' }], label: 'Graf asal (putus-putus) dan graf baharu' });
-  return GEN_LQ('kesanC', { e1, e2, c1, c2, d, ans, work: [`Hanya c berubah: ${fmt(c1)} → ${fmt(c2)} (${d > 0 ? 'bertambah' : 'berkurang'} ${Math.abs(d)}).`, `Pintasan-y = c, jadi graf bergerak ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}.`, 'a dan b tidak berubah, maka bentuk dan paksi simetri kekal.'] }, { figAns });
-};
-KQ.tandaA = r => {
-  const a1 = r.p(KQAV) * (r.f() < .5 ? 1 : -1), a2 = -Math.sign(a1) * r.p(KQAV);
-  const b = r.p([0, r.n(-5, 5)]), c = r.i(-6, 6), e1 = kqPolyA(a1, b, c), e2 = kqPolyA(a2, b, c);
-  const wd = Math.abs(a2) > Math.abs(a1) ? 'lebih sempit' : Math.abs(a2) < Math.abs(a1) ? 'lebih lebar' : 'sama lebar';
-  const ans = `Bentuk graf bertukar daripada ${kqShape(a1)} kepada ${kqShape(a2)} (titik ${kqTp(a1)} menjadi titik ${kqTp(a2)}); graf baharu ${wd}`;
-  const wg = wd === 'lebih sempit' ? 'g lebih sempit' : wd === 'lebih lebar' ? 'g lebih lebar' : 'kedua-dua graf sama lebar';
-  const ans2 = `f berbentuk ${kqShape(a1)} (titik ${kqTp(a1)}), g berbentuk ${kqShape(a2)} (titik ${kqTp(a2)}); graf ${wg}`;
-  return GEN_LQ('tandaA', { e1, e2, a2: kqAv(a2), ans, ans2, work: [`a: ${kqAv(a1)} → ${kqAv(a2)}; tanda a bertukar.`, `${a2 > 0 ? 'a > 0: bentuk ∪, titik minimum' : 'a < 0: bentuk ∩, titik maksimum'}.`, `Abaikan tanda: ${kqAbsA(a1)} → ${kqAbsA(a2)}, maka graf ${wd}.`] });
-};
-KQ.bs = (r, k) => { const [s, ok, why] = k == null ? r.p(KQBS) : KQBS[k % KQBS.length]; return GEN_LQ('bs', { s, ok, work: [why] }); };
-KQ.kesanB = r => {
-  let a, h1, h2; do { a = r.p([1, 1, -1, 2]); h1 = r.i(-3, 3); h2 = r.i(-3, 3); } while (h1 === h2);
-  const b1 = -2 * a * h1, b2 = -2 * a * h2, c = r.i(-6, 6), e1 = kqPoly(a, b1, c), e2 = kqPoly(a, b2, c), d = h2 - h1;
-  const ans = `Paksi simetri beralih daripada x = ${fmt(h1)} kepada x = ${fmt(h2)} (${Math.abs(d)} unit ke ${d > 0 ? 'kanan' : 'kiri'}); bentuk dan pintasan-y (${fmt(c)}) tidak berubah`;
-  const figAns = kqPlot(Object.assign(kqBox(a, Math.abs(b1) > Math.abs(b2) ? b1 : b2, c, [h1, h2]), { fns: [{ f: x => a * x * x + b1 * x + c, c: 'mu', dash: true }, { f: x => a * x * x + b2 * x + c, c: 'tr', w: 4 }], vl: [{ x: h1, c: 'mu' }, { x: h2, c: 'pu', l: `x = ${fmt(h2)}` }], label: 'Graf asal dan graf baharu dengan paksi simetri masing-masing' }));
-  return GEN_LQ('kesanB', { e1, e2, b1, b2, h2: [h2, 1], ans, work: [`f: x = ${fr(`−(${fmt(b1)})`, `2 × ${par(a)}`)} = ${fmt(h1)}`, `Baharu: x = ${fr(`−(${fmt(b2)})`, `2 × ${par(a)}`)} = ${fmt(h2)}`, `Perubahan b hanya mengalihkan paksi simetri; a dan c tidak berubah.`] }, { figAns });
-};
-KQ.tandaRajah = r => {
-  let a, h, k, c; do { a = r.p([1, -1, .5, -.5]); h = r.n(-3, 3); k = r.i(-5, 5); c = k + a * h * h; } while (!Number.isInteger(c) || !c || Math.abs(c) > 8 || (a > 0 && k >= c) || (a < 0 && k <= c) || !k);
-  const b = -2 * a * h, sb = b > 0 ? 'positif' : 'negatif';
-  const fig = kqGraf(a, b, c, { xs: [h], pts: [{ x: 0, y: c, c: 'pu' }] });
-  const ans = `a ${a > 0 ? 'positif' : 'negatif'}; c = ${fmt(c)}; b ${sb}`;
-  return GEN_LQ('tandaRajah', { ans, work: [`Graf berbentuk ${kqShape(a)}, maka a ${a > 0 ? 'positif' : 'negatif'}.`, `Graf memotong paksi-y pada ${fmt(c)}, maka c = ${fmt(c)}.`, `Paksi simetri x = ${fmt(h)} ${kqSide(h)}, maka a dan b ${h < 0 ? 'sama tanda' : 'berlainan tanda'}: b ${sb}.`] }, { fig });
-};
-KQ.fungsiBaru = r => {
-  const a = r.n(-4, 4), b = r.i(-7, 7), c = r.i(-8, 8); let d; do { d = r.n(-6, 6); } while (Math.abs(c + d) > 12);
-  const e1 = kqPoly(a, b, c), ans = `g(x) = ${kqPoly(a, b, c + d)}`, wrong = b + d === 0 ? kqPoly(a + d, b, c) : kqPoly(a, b + d, c);
-  return GEN_LQ('fungsiBaru', { e1, d, c2: c + d, wrong, ans, work: [`Gerakan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'} menukar pintasan-y: c = ${fmt(c)} ${d > 0 ? '+' : '−'} ${Math.abs(d)} = ${fmt(c + d)}.`, 'a dan b tidak berubah.', ans] });
-};
-KQ.k113 = r => {
-  let v1; do { const h = r.n(-4, 4), k = r.i(-9, -1); v1 = { h, k, b: -2 * h, c: k + h * h, c2: h * h }; } while (!v1.c);
-  const bb = 2 * r.n(-4, 4), c = r.n(-8, 8);
-  const v2 = { b: bb, c, e1: kqPoly(1, bb, c), e2: kqPoly(-1, bb, c), h1: -bb / 2, h2: bb / 2 };
-  const a3 = r.p([1, 2, 3]), h3 = r.n(-3, 3), b3 = -2 * a3 * h3, c3 = r.n(-9, 9);
-  const v3 = { a: a3, b: b3, c: c3, h: h3, e1: kqPoly(a3, b3, c3), e2: kqPoly(a3, -b3, c3) };
-  const h4 = r.i(1, 4); let x1; do { x1 = r.i(-2, 5); } while (x1 === h4);
-  const y1 = r.i(-6, 8), c4 = y1 + x1 * x1 - 2 * h4 * x1;
-  const v4 = { h: h4, x1, y1, c: c4, k: h4 * h4 + c4, d: r.i(2, 6) };
-  return GEN_LQ('k113', { v1, v2, v3, v4 });
-};
+KQ.tandaABC = r => { const a = r.p([1, -1]), h = r.p([-2, -1, 1, 2]), c = r.p([-3, 3, 2, -2]), b = -2 * a * h; return kqO('Gambar rajah menunjukkan graf fungsi kuadratik f(x) = ax² + bx + c. Nyatakan sama ada nilai a, b dan c positif atau negatif.', `a ${a > 0 ? 'positif' : 'negatif'}, b ${b > 0 ? 'positif' : 'negatif'}, c ${c > 0 ? 'positif' : 'negatif'}`, [`Graf berbentuk ${kqBt(a)}, maka a ${a > 0 ? '>' : '<'} 0.`, `Paksi simetri berada di sebelah ${h < 0 ? 'kiri' : 'kanan'} paksi-y dan a ${a > 0 ? '>' : '<'} 0, maka b ${b > 0 ? '>' : '<'} 0.`, `Pintasan-y berada di ${c > 0 ? 'atas' : 'bawah'} asalan, maka c ${c > 0 ? '>' : '<'} 0.`], kqSk(a, b, c)); };
+KQ.padan3 = r => { const s = r.p([1, -1]), A = r.p([[[1, 4], 1, 4], [[1, 2], 2, 5], [[1, 3], 1, 3]]), W = ['pu', 'gr', 'pa'], S = kqShuf(r, A), T = kqShuf(r, A), N = 'PQR'; return kqO(`Gambar rajah menunjukkan tiga graf fungsi kuadratik. Padankan graf P, Q dan R dengan fungsi yang berikut.<br>${T.map(a => kqF(kqMul(a, s), 0, 0)).join('<br>')}`, S.map((a, i) => `${N[i]}: ${kqF(kqMul(a, s), 0, 0)}`).join('<br>'), [`Semakin kecil nilai a${s < 0 ? ' tanpa mengira tanda' : ''}, semakin lebar lengkok graf.`, `Dari yang paling lebar kepada yang paling sempit: ${A.map(a => N[S.indexOf(a)]).join(', ')}`], kqG({ F: S.map((a, i) => ({ a: kqMul(a, s), b: 0, c: 0, w: W[i], t: `Graf ${N[i]}` })), box: s > 0 ? { x0: -4, x1: 4, y0: -1, y1: 5 } : { x0: -4, x1: 4, y0: -5, y1: 1 }, H: 230 })); };
+KQ.pantul = r => { const a = r.p([1, 2, -1, -3]), b = r.n(-7, 7), c = r.n(-9, 9); return kqO(kqJ(`Graf fungsi kuadratik ${kqF(a, b, c)} dipantulkan pada paksi-x.`, 'Tulis fungsi kuadratik bagi graf yang terbentuk. Berikan jawapan anda dalam bentuk f(x) = ax² + bx + c.', 'Nyatakan bentuk graf yang baharu.'), kqA(kqF(-a, -b, -c), kqBt(-a)), ['Apabila graf dipantulkan pada paksi-x, tanda bagi setiap nilai f(x) bertukar.', `f(x) = −(${kqP(a, b, c)}) = ${kqP(-a, -b, -c)}`, `a = ${fmt(-a)}, maka graf berbentuk ${kqBt(-a)}.`]); };
+KQ.cariB = r => { const a = r.p([1, 1, -1, 2, -2]), h = r.n(-5, 5), c = r.n(-9, 9), b = -2 * a * h; return kqO(`Paksi simetri bagi graf fungsi kuadratik ${kqNb(`f(x) = ${kqCo(a, 'x²')} + bx${kqK(c)}`)} ialah x = ${fmt(h)}. Hitung nilai b.`, `b = ${fmt(b)}`, [`x = −${fr('b', '2a')}`, `${fmt(h)} = −${fr('b', a < 0 ? `2(${fmt(a)})` : `2(${a})`)}`, `b = ${fmt(b)}`]); };
+KQ.silap3 = (r, i) => { const N = r.p(KQN), t = kqIdx(r, i, 3), a = r.i(2, 5), c = r.n(-7, 7), b = r.i(2, 8); return [
+  () => kqO(`${N} menyatakan bahawa graf ${kqF(-a, 0, 0)} lebih lebar daripada graf ${kqF(-1, 0, 0, 'g')} kerana −${a} lebih kecil daripada −1.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Bagi a < 0, bandingkan nilai a tanpa mengira tanda. ${a} > 1, maka graf f(x) lebih sempit.`, [`Tanpa mengira tanda, nilai a ialah ${a} dan 1.`, 'Semakin besar nilai itu, semakin sempit lengkok graf.']),
+  () => kqO(`${N} menyatakan bahawa paksi simetri bagi graf ${kqF(-1, b, c)} berada di sebelah kiri paksi-y kerana b positif.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, 'Tidak betul. a < 0 dan b > 0, maka paksi simetri berada di sebelah kanan paksi-y.', [`x = −${fr('b', '2a')} = ${kqS(kqQ(b, 2))}`, 'Nilai x adalah positif, maka paksi simetri berada di sebelah kanan paksi-y.']),
+  () => kqO(`${N} menyatakan bahawa graf ${kqF(1, b, c)} menjadi lebih lebar apabila nilai c ditukar kepada ${fmt(c + 5)}.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, 'Tidak betul. Nilai c hanya menentukan kedudukan pintasan-y. Kelebaran graf bergantung pada nilai a.', [`Pintasan-y berubah daripada ${fmt(c)} kepada ${fmt(c + 5)}.`, 'Nilai a tidak berubah, maka bentuk dan kelebaran graf tidak berubah.'])][t](); };
+const KQK3 = [
+  r => { const [a, h, k] = r.p([[-1, 3, 11], [-1, 4, 10], [1, -3, -7], [-1, -2, 9], [1, 5, -11]]), b = -2 * a * h, c = k + a * h * h; return { q: kqJ(`Gambar rajah menunjukkan graf fungsi kuadratik ${kqNb(`f(x) = kx²${kqKx(b)} + h`)}. Titik ${kqPt('A', [h, k])} ialah titik ${kqJ2(a)} bagi graf itu.`, 'Diberi k ialah integer dengan keadaan −2 < k < 2. Nyatakan nilai k.', 'Hitung nilai h.', 'Tulis fungsi kuadratik yang terbentuk apabila graf itu dipantulkan pada paksi-x.'), ans: kqA(`k = ${fmt(a)}`, `h = ${fmt(c)}`, kqF(-a, -b, -c)), work: [`Graf berbentuk ${kqBt(a)}, maka k ${a > 0 ? '>' : '<'} 0. Nilai integer yang mungkin ialah k = ${fmt(a)}.`, `Gantikan ${kqPt('A', [h, k])}: ${fmt(k)} = ${kqGn(a, b, 0, h)} + h`, `h = ${fmt(c)}`, 'Tanda bagi setiap sebutan bertukar apabila graf dipantulkan pada paksi-x.'], fig: kqSk(a, b, c, { v: kqPt('A', [h, k]), c: 'h' }) }; },
+  r => { const [a, h, c] = r.p([[1, 2, 5], [-1, 3, -4], [2, -1, 3], [-2, 1, 6]]), b = -2 * a * h, x = h === 2 ? 3 : h + 2, y = kqV(kqNil(a, b, c, x)); return { q: kqJ(`Graf fungsi kuadratik f(x) = ax² + bx + c memotong paksi-y pada titik (0, ${fmt(c)}). Persamaan paksi simetrinya ialah x = ${fmt(h)} dan graf itu melalui titik (${fmt(x)}, ${fmt(y)}).`, 'Nyatakan nilai c.', 'Ungkapkan b dalam sebutan a.', 'Cari nilai a dan nilai b.'), ans: kqA(`c = ${fmt(c)}`, `b = ${fmt(-2 * h)}a`, `a = ${fmt(a)}, b = ${fmt(b)}`), work: [`Pintasan-y ialah ${fmt(c)}, maka c = ${fmt(c)}.`, `−${fr('b', '2a')} = ${fmt(h)}, maka b = ${fmt(-2 * h)}a`, `Gantikan (${fmt(x)}, ${fmt(y)}): ${fmt(y)} = ${kqCo(x * x, 'a')} + ${x === 1 ? 'b' : `${x < 0 ? `(${fmt(x)})` : x}b`}${kqK(c)}`, `Gantikan b = ${fmt(-2 * h)}a: ${fmt(y - c)} = ${kqCo(x * x - 2 * h * x, 'a')}, maka a = ${fmt(a)}`, `b = ${fmt(-2 * h)}(${fmt(a)}) = ${fmt(b)}`] }; },
+  r => { const [a, m, c] = r.p([[-1, 4, 5], [1, 6, 2], [-1, -8, 3], [1, -4, -1]]), h = m / 2, b = -2 * a * h, k = kqV(kqNil(a, b, c, h)); return { q: kqJ(`Graf fungsi kuadratik ${kqNb(`f(x) = ${kqCo(a, 'x²')} + bx + c`)} melalui titik A(0, ${fmt(c)}) dan titik B(${fmt(m)}, ${fmt(c)}).`, 'Nyatakan nilai c.', 'Tentukan persamaan paksi simetri dan nilai b.', `Tentukan koordinat titik ${kqJ2(a)} bagi graf itu.`), ans: kqA(`c = ${fmt(c)}`, `x = ${fmt(h)}, b = ${fmt(b)}`, `(${fmt(h)}, ${fmt(k)})`), work: ['Titik A terletak pada paksi-y.', `A dan B mempunyai koordinat-y yang sama: x = ${fr(`0 + ${par(m)}`, 2)} = ${fmt(h)}`, `−${fr('b', `2(${fmt(a)})`)} = ${fmt(h)}, maka b = ${fmt(b)}`, `f(${fmt(h)}) = ${kqLs(a, b, c, h)}`] }; },
+  r => { const [k, u, v] = r.p([[9, 1, [1, 4]], [16, 1, [1, 4]], [4, 1, [1, 9]], [16, 4, 1]]), w = t => 2 * Math.sqrt(k / kqV(t)); return { q: kqJ(`Dua buah gerbang dibina untuk Karnival Sukan. Bentuk gerbang P diwakili oleh ${kqNb(`y = −${kqCo(u, 'x²')} + ${k}`)} dan bentuk gerbang Q diwakili oleh ${kqNb(`y = −${kqCo(v, 'x²')} + ${k}`)}. Paksi-x mewakili tanah dan setiap unit pada paksi mewakili 1 m.`, 'Nyatakan tinggi maksimum, dalam m, bagi kedua-dua gerbang itu.', 'Gerbang yang manakah lebih lebar? Berikan sebab untuk jawapan anda.', 'Hitung lebar, dalam m, gerbang yang lebih lebar itu di permukaan tanah.'), ans: kqA(`${k} m`, `Gerbang Q, kerana nilai a lebih kecil tanpa mengira tanda (${kqS(v)} < ${kqS(u)}).`, `${w(v)} m`), work: [`b = 0, maka titik maksimum ialah (0, ${k}).`, `Bandingkan nilai a tanpa mengira tanda: ${kqS(v)} < ${kqS(u)}`, `Di permukaan tanah, y = 0: ${kqCo(v, 'x²')} = ${k}, maka x² = ${k / kqV(v)}`, `x = −${w(v) / 2} atau x = ${w(v) / 2}. Lebar = ${w(v) / 2} − (−${w(v) / 2}) = ${w(v)} m`] }; },
+  r => { const [b, d] = r.p([[4, 2], [6, 1], [2, 3], [8, 2]]), h = b / 2; return { q: kqJ(`Laluan air dari sebuah pancutan diwakili oleh fungsi ${kqF(-1, b, 0)}, dengan keadaan f(x) ialah tinggi air dan x ialah jarak mengufuk dari muncung pancutan. Kedua-dua ukuran adalah dalam m. Muncung pancutan itu dinaikkan ${d} m tanpa mengubah bentuk laluan air.`, 'Tulis fungsi kuadratik yang mewakili laluan air yang baharu.', 'Adakah persamaan paksi simetri berubah? Berikan sebab untuk jawapan anda.', 'Hitung tinggi maksimum air itu yang baharu.'), ans: kqA(kqF(-1, b, d), 'Tidak, kerana nilai a dan nilai b tidak berubah.', `${h * h + d} m`), work: [`Nilai c bertambah daripada 0 kepada ${d}. Nilai a dan nilai b tidak berubah.`, `Paksi simetri: ${kqLp(-1, b, h)}`, `f(${h}) = ${kqLs(-1, b, d, h)}`] }; },
+  r => { const [a, b, c] = r.p([[2, 8, 3], [1, 6, -5], [-1, 4, 7], [-2, 12, -1]]), h = b / 2 / a; return { q: kqJ(`Diberi dua fungsi kuadratik ${kqF(a, -b, c)} dan ${kqF(a, b, c, 'g')}.`, 'Nyatakan dua persamaan antara graf f(x) dengan graf g(x).', 'Nyatakan persamaan paksi simetri bagi setiap graf.', 'Apakah hubungan antara kedudukan graf f(x) dengan graf g(x)?'), ans: kqA(`Kedua-dua graf berbentuk ${kqBt(a)} dengan kelebaran yang sama dan mempunyai pintasan-y yang sama, iaitu ${fmt(c)}.`, `f(x): x = ${fmt(h)}<br>g(x): x = ${fmt(-h)}`, 'Graf g(x) ialah pantulan graf f(x) pada paksi-y.'), work: [`Nilai a dan nilai c bagi kedua-dua fungsi adalah sama. Hanya nilai b berbeza.`, `f(x): ${kqLp(a, -b, h)}`, `g(x): ${kqLp(a, b, -h)}`, 'Kedua-dua paksi simetri berjarak sama dari paksi-y.'] }; }
+];
+KQ.k3 = (r, i) => kqKe(KQK3, r, i);
 
-/* ---------- 1.1.4 ---------- */
-KQ.bentukAm = r => {
-  const t = r.i(0, 4); let eq, A, B, C, ex;
-  if (t === 0) { const p = r.n(-7, 7), q = r.n(2, 30); eq = `x(${kqT([[1, 'x'], [p, '']])}) = ${q}`; A = 1; B = p; C = -q; ex = `Kembangkan: ${kqPoly(1, p, 0)} = ${q}`; }
-  else if (t === 1) { const p = r.n(-5, 5); let q; do { q = r.i(1, 20); } while (q === p * p); eq = `(${kqT([[1, 'x'], [p, '']])})² = ${q}`; A = 1; B = 2 * p; C = p * p - q; ex = `Kembangkan: ${kqPoly(1, 2 * p, p * p)} = ${q}`; }
-  else if (t === 2) { const a = r.i(2, 5), b = r.n(-9, 9), c = r.n(-9, 9); eq = `${a}x² = ${kqT([[b, 'x'], [c, '']])}`; A = a; B = -b; C = -c; ex = 'Pindahkan semua sebutan ke sebelah kiri dan tukar tandanya.'; }
-  else if (t === 3) { const p = r.n(-6, 6), q = r.n(-6, 6); let v; do { v = r.n(-12, 12); } while (v === p * q); eq = `(${kqT([[1, 'x'], [p, '']])})(${kqT([[1, 'x'], [q, '']])}) = ${fmt(v)}`; A = 1; B = p + q; C = p * q - v; ex = `Kembangkan: ${kqPoly(1, p + q, p * q)} = ${fmt(v)}`; }
-  else { const p = r.i(2, 9), q = r.n(-9, 9); eq = `x(${p} − x) = ${fmt(q)}`; A = 1; B = -p; C = q; ex = `Kembangkan: ${kqT([[p, 'x'], [-1, 'x²']])} = ${fmt(q)}; pindahkan semua sebutan ke sebelah kanan supaya a positif.`; }
-  const ans = `${kqPoly(A, B, C)} = 0`, wrong = C ? `${kqPoly(A, B, -C)} = 0` : `${kqPoly(A, -B, C)} = 0`;
-  return GEN_LQ('bentukAm', { eq, A, B, C, ans, wrong, work: [ex, ans] });
+/* =================== 1.1.4 · persamaan kuadratik dan punca =================== */
+KQ.luasL = (r, i) => {
+  const [n, s] = [['Sebidang tanah', 'tanah itu'], ['Sebuah gelanggang', 'gelanggang itu'], ['Sebuah kebun', 'kebun itu']][kqIdx(r, i, 3)], [p, q, x] = r.p([[[12, 4, 6], [15, 5, 5]], [[10, 3, 7], [20, 8, 12]], [[9, 2, 8], [14, 6, 10]]][kqIdx(r, i, 3)]), L = (x + p) * (x + q);
+  return kqO(kqJ(`${n} berbentuk segi empat tepat mempunyai panjang (x + ${p}) m dan lebar (x + ${q}) m.`, `Bentuk satu fungsi kuadratik bagi luas, L m², ${s}.`, `Jika luas ${s} ialah ${kqNum(L)} m², tulis satu persamaan kuadratik dalam sebutan x. Berikan jawapan anda dalam bentuk ax² + bx + c = 0.`), kqA(`L = ${kqP(1, p + q, p * q)}`, `${kqP(1, p + q, p * q - L)} = 0`), [`L = (x + ${p})(x + ${q}) = ${kqP(1, p + q, p * q)}`, `${kqP(1, p + q, p * q)} = ${kqNum(L)}`, `${kqP(1, p + q, p * q - L)} = 0`], kqRk([{ p: x + p, l: x + q, a: `(x + ${p}) m`, k: `(x + ${q}) m` }]));
 };
-KQ.semakPunca = (r, k) => {
-  let p, q; do { p = r.i(-7, 7); q = r.i(-7, 7); } while (p === q || (!p && !q));
-  const a = r.p([1, 1, 1, 2, -1]), A = a, B = -a * (p + q), C = a * p * q, e = kqPoly(A, B, C);
-  const ok = k == null ? r.f() < .5 : k % 2 === 0;
-  let t; if (ok) t = r.p([p, q]); else { do { t = r.i(-6, 6); } while (t === p || t === q); }
-  const v = kqVal(A, B, C, t);
-  const ans = ok ? `Ya, x = ${fmt(t)} ialah punca kerana hasil gantian ialah 0` : `Bukan, kerana hasil gantian ialah ${fmt(v)} ≠ 0`;
-  return GEN_LQ('semakPunca', { e, t, ok, v, ans, work: [`Gantikan x = ${fmt(t)}: ${kqSub(A, B, C, t)}`, `= ${kqSubV(A, B, C, t)}`, `= ${fmt(v)}${ok ? '' : ' ≠ 0'}`, ok ? `Maka ${fmt(t)} ialah punca.` : `Maka ${fmt(t)} bukan punca.`] });
+KQ.bentukAm = (r, i) => {
+  const t = kqIdx(r, i, 4), v = r.p(['x', 'k', 'y', 'n']), a = r.i(1, 4), b = r.n(-8, 8), c = r.i(2, 15);
+  const D = [[`${a === 1 ? '' : a}${v}(${v} ${b < 0 ? '−' : '+'} ${Math.abs(b)}) = ${c}`, a, a * b, -c, `${kqT([[a, v + '²'], [a * b, v]])} = ${c}`], [`${kqCo(a, v + '²')} = ${kqT([[c, ''], [b, v]])}`, a, -b, -c], [`(${v} − ${a})(${v} + ${c}) = ${Math.abs(b)}`, 1, c - a, -a * c - Math.abs(b), `${kqP(1, c - a, -a * c, v)} = ${Math.abs(b)}`], [`(${v} ${b < 0 ? '−' : '+'} ${Math.abs(b)})² = ${c}`, 1, 2 * b, b * b - c, `${kqP(1, 2 * b, b * b, v)} = ${c}`]][t];
+  return kqO(`Tulis persamaan kuadratik ${kqNb(D[0])} dalam bentuk am.`, `${kqP(D[1], D[2], D[3], v)} = 0`, [`Bentuk am suatu persamaan kuadratik ialah ax² + bx + c = 0.`, ...(D[4] ? [`Kembangkan: ${D[4]}`] : []), `${kqP(D[1], D[2], D[3], v)} = 0`]);
 };
-KQ.fungsiSituasi = r => {
-  const t = r.i(0, 4); let sit, what, fn, poly, work;
-  if (t === 0) { const p = r.i(2, 9); sit = `Panjang sebuah segi empat tepat ialah ${p} cm lebih daripada lebarnya, x cm.`; what = 'luas segi empat tepat itu'; fn = 'L(x)'; poly = kqPoly(1, p, 0); work = [`Panjang = (x + ${p}) cm`, `L(x) = x(x + ${p})`, `= ${poly}`]; }
-  else if (t === 1) { const p = r.i(1, 7); sit = `Panjang sebuah bilik ialah ${p} m kurang daripada dua kali lebarnya, x m.`; what = 'luas lantai bilik itu'; fn = 'L(x)'; poly = kqPoly(2, -p, 0); work = [`Panjang = (2x − ${p}) m`, `L(x) = x(2x − ${p})`, `= ${poly}`]; }
-  else if (t === 2) { const p = r.i(1, 6); sit = `Sisi sebuah petak segi empat sama ialah (x + ${p}) m.`; what = 'luas petak itu'; fn = 'L(x)'; poly = kqPoly(1, 2 * p, p * p); work = [`L(x) = (x + ${p})²`, `= (x + ${p})(x + ${p})`, `= ${poly}`]; }
-  else if (t === 3) { const p = r.i(1, 8); sit = `Tapak sebuah segi tiga ialah 2x cm dan tingginya (x + ${p}) cm.`; what = 'luas segi tiga itu'; fn = 'L(x)'; poly = kqPoly(1, p, 0); work = [`L(x) = ${fr(1, 2)} × 2x × (x + ${p})`, `= x(x + ${p})`, `= ${poly}`]; }
-  else { const m = r.p([10, 12, 15, 20]), n = r.p([6, 8, 9, 10]); sit = `Sekeping gambar berukuran ${m} cm × ${n} cm diletakkan dalam bingkai yang lebarnya x cm di setiap sisi.`; what = 'jumlah luas gambar dan bingkai'; fn = 'J(x)'; poly = kqPoly(4, 2 * (m + n), m * n); work = [`Ukuran keseluruhan: (${m} + 2x) cm × (${n} + 2x) cm`, `J(x) = (${m} + 2x)(${n} + 2x)`, `= ${m * n} + ${2 * m}x + ${2 * n}x + 4x²`, `= ${poly}`]; }
-  return GEN_LQ('fungsiSituasi', { sit, what, fn, poly, ans: `${fn} = ${poly}`, work });
+const kqSm = (a, b, c, x, k = 0) => { const v = kqNil(a, b, c, x); return `Apabila x = ${kqS(x)}: kiri = ${kqLs(a, b, c, x)}, kanan = ${fmt(k)}. ${kqSama(v, k) ? 'Sama.' : 'Tidak sama.'}`; };
+const kqYb = (x, ya) => `x = ${kqS(x)} ${ya ? 'ialah punca.' : 'bukan punca.'}`;
+KQ.semak = r => { const [p, q] = r.p(KQFR), [b, c] = kqDr([p, q]), s = -p === q || kqV(kqNil(1, b, c, -p)) === 0 ? p + 1 : -p, S = kqShuf(r, [r.p([p, q]), s === q || s === p ? q + 3 : s]); return kqO(kqJ(`Tentukan sama ada setiap nilai berikut ialah punca bagi persamaan kuadratik ${kqP(1, b, c)} = 0 atau bukan.`, ...S.map(x => `x = ${fmt(x)}`)), kqA(...S.map(x => kqYb(x, x === p || x === q))), S.map(x => kqSm(1, b, c, x))); };
+KQ.semakFak = r => { const [p, q] = r.p(KQFR), k = r.p(['', '', '2', '3']), f = x => (x === 0 ? 'x' : `(x ${x > 0 ? '−' : '+'} ${Math.abs(x)})`), S = kqShuf(r, [p, q, r.p([-p, -q].filter(v => v !== p && v !== q).concat([p + q === p || p + q === q ? 9 : p + q]))]); const E = `${k}${f(p)}${f(q)}`; return kqO(kqJ(`Tentukan sama ada setiap nilai berikut ialah punca bagi persamaan kuadratik ${E} = 0 atau bukan.`, ...S.map(x => `x = ${fmt(x)}`)), kqA(...S.map(x => kqYb(x, x === p || x === q))), [`${E} = 0 apabila ${f(p).replace(/[()]/g, '')} = 0 atau ${f(q).replace(/[()]/g, '')} = 0.`, `Maka, punca bagi persamaan itu ialah ${fmt(Math.min(p, q))} dan ${fmt(Math.max(p, q))}.`]); };
+const KQPG = [[1, -2, -3], [-1, 1, 6], [1, -5, 4], [-1, -3, 4], [2, -5, -3], [1, 1, -6], [-1, 2, 8], [2, 3, -5], [-2, 7, 4], [1, 6, 5], [2, 1, -6], [-2, -1, 10]];
+KQ.puncaGraf = r => { const [a, b, c] = r.p(KQPG), K = kqFk(a, b, c), [u, v] = K.R.map(kqV), lo = Math.min(-1, Math.floor(u) - 1), hi = Math.max(1, Math.ceil(v) + 1), J = kqJl(a, b, c, lo, hi), pe = K.R.some(q => q[1] > 1); return kqO(`Gambar rajah menunjukkan graf fungsi kuadratik ${kqF(a, b, c)}. Nyatakan punca bagi persamaan kuadratik ${kqP(a, b, c)} = 0.`, `x = ${fmt(u)} dan x = ${fmt(v)}`, ['Punca ialah nilai x pada titik persilangan antara graf dengan paksi-x.', `Graf memotong paksi-x pada x = ${fmt(u)} dan x = ${fmt(v)}.`, `Semak: ${K.w[K.w.length - 2]}`], kqG(Object.assign({ F: [{ a, b, c }] }, J))); };
+KQ.semakGraf = r => { const [p, q] = r.p([[-3, 5], [-2, 4], [-2, 6], [-6, 2], [-4, 2]]), a = r.p([-1, 1]), [b0, c0] = kqDr([p, q]), b = a * b0, c = a * c0, [h, k] = kqVt(a, b, c).map(kqV), S = kqShuf(r, [p, q, h, c]); return kqO(kqJ('Gambar rajah menunjukkan graf bagi satu fungsi kuadratik. Tentukan sama ada setiap nilai x yang berikut ialah punca bagi persamaan f(x) = 0 atau bukan.', ...S.map(x => `x = ${fmt(x)}`)), kqA(...S.map(x => kqYb(x, x === p || x === q))), ['Punca bagi f(x) = 0 ialah nilai x pada titik persilangan antara graf dengan paksi-x.', `Graf memotong paksi-x pada x = ${fmt(p)} dan x = ${fmt(q)}.`, `${fmt(c)} ialah pintasan-y dan ${fmt(h)} ialah koordinat-x bagi titik ${kqJ2(a)}.`], kqSk(a, b, c, { x1: fmt(p), x2: fmt(q), c: fmt(c), v: `(${fmt(h)}, ${fmt(k)})` })); };
+const KQSI = [
+  r => { const [d, p] = r.p([[4, 8], [3, 6], [5, 9], [2, 12]]), U = p * (p + d); return [`${r.p(['Aiman', 'Kumar', 'Jia Hao'])} berumur ${d} tahun lebih tua daripada adiknya. Hasil darab umur mereka ialah ${U}. Diberi umur adiknya ialah p tahun. Tulis satu persamaan kuadratik dalam sebutan p.`, `${kqP(1, d, -U, 'p')} = 0`, [`Umur abang = (p + ${d}) tahun`, `p(p + ${d}) = ${U}`]]; },
+  r => { const n = r.p([7, 9, 11, 13]), H = n * (n + 2); return [`Hasil darab dua nombor ganjil positif yang berturutan ialah ${H}. Diberi nombor yang lebih kecil ialah n. Tulis satu persamaan kuadratik dalam sebutan n.`, `${kqP(1, 2, -H, 'n')} = 0`, ['Nombor ganjil yang seterusnya ialah n + 2.', `n(n + 2) = ${H}`]]; },
+  r => { const [k, h] = r.p([[15, 24], [10, 15], [6, 12], [8, 14]]), H = h * h - k * h; return [`${r.p(['Encik Lim', 'Puan Salmah', 'Encik Ravi'])} memberikan satu teka-teki tentang umurnya. “Darabkan umur saya dengan umur saya sendiri, kemudian tolak ${k} kali umur saya. Hasilnya ialah ${H}.” Jika umurnya ialah x tahun, tulis satu persamaan kuadratik dalam sebutan x.`, `${kqP(1, -k, -H)} = 0`, [`x × x − ${k} × x = ${H}`, `x² − ${k}x = ${H}`]]; },
+  r => { const [d, x] = r.p([[3, 9], [5, 7], [4, 10], [2, 12]]), L = x * (x + d) / 2; return [`Tinggi sebuah segi tiga ialah ${d} cm lebih daripada panjang tapaknya. Luas segi tiga itu ialah ${L} cm². Jika panjang tapaknya ialah x cm, tulis satu persamaan kuadratik dalam sebutan x. Berikan jawapan anda dalam bentuk ax² + bx + c = 0.`, `${kqP(1, d, -2 * L)} = 0`, [`${fr(1, 2)} × x × (x + ${d}) = ${L}`, `x(x + ${d}) = ${2 * L}`]]; },
+  r => { const [n, x] = r.p([[4, 12], [6, 15], [5, 10], [8, 20]]), J = x * (x + n); return [`Sebuah dewan mempunyai x baris kerusi. Bilangan kerusi dalam setiap baris ialah ${n} buah lebih daripada bilangan baris. Jumlah kerusi di dalam dewan itu ialah ${J} buah. Tulis satu persamaan kuadratik dalam sebutan x.`, `${kqP(1, n, -J)} = 0`, [`Bilangan kerusi dalam setiap baris = x + ${n}`, `x(x + ${n}) = ${J}`]]; }
+];
+KQ.situasi = (r, i) => { const [q, a, w] = KQSI[kqIdx(r, i, KQSI.length)](r); return kqO(q, a, w.concat([a])); };
+KQ.semakK = r => { const [a, u, v] = r.p([[3, [1, 3], 2], [2, [3, 2], -1], [2, [-1, 2], 3], [3, [2, 3], -2], [4, [1, 4], 1], [2, [5, 2], 1]]), k = r.p([2, 3, 5, 6]), b = kqV(kqMul(-a, kqAdd(u, v))), c = kqV(kqMul(a, kqMul(u, v))) + k, x2 = r.p([1, 2, -1, -2].filter(x => x !== v)), S = kqShuf(r, [u, x2]); return kqO(kqJ(`Tentukan sama ada setiap nilai berikut ialah punca bagi persamaan kuadratik ${kqP(a, b, c)} = ${k} atau bukan.`, ...S.map(x => `x = ${kqS(x)}`)), kqA(...S.map(x => kqYb(x, kqSama(kqNil(a, b, c, x), k)))), S.map(x => kqSm(a, b, c, x, k))); };
+KQ.cariP = (r, i) => {
+  const t = kqIdx(r, i, 3); let [p, q] = r.p(KQFR); const [b, c] = kqDr([p, q]);
+  if (t === 1) return kqO(`Diberi salah satu punca bagi persamaan kuadratik ${kqNb(`x²${kqKx(b)}`)} + k = 0 ialah ${fmt(p)}. Hitung nilai k.`, `k = ${fmt(c)}`, [`Punca memuaskan persamaan. Gantikan x = ${fmt(p)}: ${kqGn(1, b, 0, p)} + k = 0`, `${fmt(p * p + b * p)} + k = 0`, `k = ${fmt(c)}`]);
+  if (t === 2) { const a = r.p([2, 3]), x = r.p([-3, -2, 2, 3]), B = r.p([-7, -5, 4, 5].filter(z => (a * x * x + z * x) !== 0)), C = -(a * x * x + B * x); return kqO(`Diberi x = ${fmt(x)} ialah punca bagi persamaan kuadratik ${kqNb(`px²${kqKx(B)}`)}${kqK(C)} = 0. Hitung nilai p.`, `p = ${a}`, [`Gantikan x = ${fmt(x)}: p(${fmt(x)})² ${B < 0 ? '−' : '+'} ${Math.abs(B)}(${fmt(x)})${kqK(C)} = 0`, `${x * x}p${kqK(B * x + C)} = 0`, `p = ${a}`]); }
+  return kqO(`Diberi salah satu punca bagi persamaan kuadratik ${kqNb(`x² + px${kqK(c)}`)} = 0 ialah ${fmt(q)}. Hitung nilai p.`, `p = ${fmt(b)}`, [`Punca memuaskan persamaan. Gantikan x = ${fmt(q)}: (${fmt(q)})² + p(${fmt(q)})${kqK(c)} = 0`, `${kqCo(q, 'p')} = ${fmt(-c - q * q)}`, ...(q === 1 ? [] : [`p = ${fmt(b)}`])]);
 };
-KQ.puncaGraf = r => {
-  let p, q; do { p = r.i(-5, 4); q = r.i(-4, 5); } while (q - p < 2 || q - p > 7 || !p || !q);
-  const a = r.p([1, -1, 1]), B = -a * (p + q), C = a * p * q, ans = `x = ${fmt(p)} dan x = ${fmt(q)}`;
-  const fig = kqGraf(a, B, C, { xs: [p, q] });
-  const figAns = kqGraf(a, B, C, { xs: [p, q], pts: [{ x: p, y: 0, c: 'pk', l: fmt(p), at: a > 0 ? 'nw' : 'sw' }, { x: q, y: 0, c: 'pk', l: fmt(q), at: a > 0 ? 'ne' : 'se' }] });
-  return GEN_LQ('puncaGraf', { ans, work: [`Graf memotong paksi-x pada x = ${fmt(p)} dan x = ${fmt(q)}.`, 'Pada titik itu, y = f(x) = 0, maka nilai-nilai x itu ialah punca bagi f(x) = 0.'] }, { fig, figAns });
-};
-KQ.cariK = (r, k) => {
-  let rr, s; do { rr = r.n(-6, 6); s = r.n(-6, 6); } while (rr === s || rr + s === 0);
-  const t = k == null ? r.i(0, 1) : k % 2;
-  if (t === 0) {   // x² + kx + c = 0, c diketahui
-    const c = rr * s, kk = -(rr + s), e = `x² + kx ${c < 0 ? '−' : '+'} ${Math.abs(c)}`;
-    return GEN_LQ('cariK', { e, r: rr, k: kk, s, ans: `k = ${fmt(kk)}`, work: [`Gantikan x = ${fmt(rr)}: (${fmt(rr)})² + k(${fmt(rr)}) ${c < 0 ? '−' : '+'} ${Math.abs(c)} = 0`, `${fmt(rr * rr + c)} ${rr < 0 ? '−' : '+'} ${Math.abs(rr) === 1 ? '' : Math.abs(rr)}k = 0`, `k = ${fmt(kk)}`, `Semak: ${kqPoly(1, kk, c)} = ${kqFac(rr)}${kqFac(s)}; punca yang satu lagi ialah ${fmt(s)}.`] });
-  }
-  const b = -(rr + s), kk = rr * s, e = `${kqPoly(1, b, 0)} + k`;
-  return GEN_LQ('cariK', { e, r: rr, k: kk, s, ans: `k = ${fmt(kk)}`, work: [`Gantikan x = ${fmt(rr)}: ${kqSub(1, b, 0, rr)} + k = 0`, `${fmt(rr * rr + b * rr)} + k = 0`, `k = ${fmt(kk)}`, `Semak: ${kqPoly(1, b, kk)} = ${kqFac(rr)}${kqFac(s)}; punca yang satu lagi ialah ${fmt(s)}.`] });
-};
-KQ.bentukPers = r => {
-  const t = r.i(0, 4); let sit, A, B, C, work;
-  if (t === 0) { const p = r.i(2, 8), x = r.i(3, 12), q = x * (x + p); sit = `Panjang sebuah segi empat tepat ialah (x + ${p}) cm dan lebarnya x cm. Luasnya ialah ${q} cm².`; A = 1; B = p; C = -q; work = [`x(x + ${p}) = ${q}`, `x² + ${p}x = ${q}`]; }
-  else if (t === 1) { const x = r.i(4, 20), q = x * (x + 1); sit = `Hasil darab dua nombor bulat positif berturutan ialah ${q}. Katakan nombor yang lebih kecil ialah x.`; A = 1; B = 1; C = -q; work = [`x(x + 1) = ${q}`, `x² + x = ${q}`]; }
-  else if (t === 2) { const p = r.i(3, 6), s = r.i(1, 2), x = r.i(5, 10), q = (x + p) * (x - s); sit = `Sisi sebuah segi empat sama ialah x cm. Panjangnya ditambah ${p} cm dan lebarnya dikurangkan ${s} cm untuk membentuk segi empat tepat seluas ${q} cm².`; A = 1; B = p - s; C = -p * s - q; work = [`(x + ${p})(x − ${s}) = ${q}`, `${kqPoly(1, p - s, -p * s)} = ${q}`]; }
-  else if (t === 3) { const t1 = r.i(1, 2), t2 = r.i(3, 4), u = 5 * (t1 + t2), H = 5 * t1 * t2; sit = `Tinggi sebiji bola, h m, selepas t saat ialah h = −5t² + ${u}t. Bola itu berada pada ketinggian ${H} m. (Gunakan pemboleh ubah t.)`; A = 5; B = -u; C = H; work = [`−5t² + ${u}t = ${H}`, `Pindahkan semua sebutan ke sebelah kanan supaya a positif.`]; }
-  else { const k = r.i(1, 4); sit = `Sisi-sisi sebuah segi tiga bersudut tegak ialah x cm dan (x + ${k}) cm, manakala hipotenusnya (x + ${2 * k}) cm.`; A = 1; B = -2 * k; C = -3 * k * k; work = [`x² + (x + ${k})² = (x + ${2 * k})²`, `2x² + ${2 * k}x + ${k * k} = x² + ${4 * k}x + ${4 * k * k}`]; }
-  const v = t === 3 ? 't' : 'x', ans = `${kqPoly(A, B, C, v)} = 0`;
-  return GEN_LQ('bentukPers', { sit, ans, work: work.concat([ans]) });
-};
-KQ.k114 = r => {
-  const p = r.i(2, 6), rr = r.i(3, 9), v1 = { p, r: rr, q: rr * (rr + p), s: -(rr + p) };
-  const r2 = r.n(-5, 5), v2 = { r: r2, p: -(2 * r2 + 1) };
-  let a3, b3; do { a3 = r.n(-6, 6); b3 = r.n(-6, 6); } while (a3 === b3);
-  const v3 = { r: Math.min(a3, b3), s: Math.max(a3, b3), b: -(a3 + b3), c: a3 * b3, hs: kqFr(a3 + b3, 2) };
-  const r4 = r.i(3, 12), v4 = { r: r4, q: r4 * r4 + (r4 + 1) ** 2 };
-  return GEN_LQ('k114', { v1, v2, v3, v4 });
-};
+KQ.jadualP = r => { const [p, q] = r.p([[1, 4], [-2, 1], [-1, 2], [2, 3], [-3, 0], [0, 3], [-2, 2], [1, 3]]), [b, c] = kqDr([p, q]), lo = q - p < 4 ? p - r.i(0, 1) : p, X = [0, 1, 2, 3, 4].map(k => lo + k), Yv = X.map(x => x * x + b * x + c); return kqO(kqJ(`Jadual menunjukkan nilai ${kqP(1, b, c)} bagi beberapa nilai x.`, 'Cari nilai s dan nilai t.', `Berdasarkan jadual, nyatakan punca bagi persamaan kuadratik ${kqP(1, b, c)} = 0.`), kqA(`s = ${fmt(Yv[X.indexOf(p)])}, t = ${fmt(Yv[X.indexOf(q)])}`, `x = ${fmt(p)} dan x = ${fmt(q)}`), [`Apabila x = ${fmt(p)}: ${kqLs(1, b, c, p)}`, `Apabila x = ${fmt(q)}: ${kqLs(1, b, c, q)}`, 'Punca ialah nilai x yang menjadikan nilai ungkapan itu 0.'], kqTbl(['x', ...X.map(fmt)], [[kqP(1, b, c), ...X.map((x, j) => (x === p ? 's' : x === q ? 't' : fmt(Yv[j])))]])); };
+KQ.duaKad = r => { const [m, n, x] = r.p([[2, 5, 5], [3, -2, 4], [2, 3, 6], [3, 1, 5], [2, -3, 7]]), J = x * x + x * (m * x + n), g = kqGcd(kqGcd(1 + m, n), J); return kqO(kqJ('Puan Suriani membuat dua jenis kad untuk permainan bahasa. Gambar rajah menunjukkan ukuran kedua-dua kad itu.', 'Bentuk satu ungkapan kuadratik bagi jumlah luas kedua-dua kad itu, L cm², dalam sebutan x.', `Diberi jumlah luas kedua-dua kad itu ialah ${J} cm². Bentuk satu persamaan kuadratik dalam sebutan x.`), kqA(`L = ${kqP(1 + m, n, 0)}`, `${kqP(1 + m, n, -J)} = 0`), [`L = x² + x(${m}x ${n < 0 ? '−' : '+'} ${Math.abs(n)})`, `L = x² + ${kqP(m, n, 0)} = ${kqP(1 + m, n, 0)}`, `${kqP(1 + m, n, 0)} = ${J}`, `${kqP(1 + m, n, -J)} = 0`], kqRk([{ p: x, l: x, a: 'x cm', k: 'x cm' }, { p: m * x + n, l: x, a: `(${m}x ${n < 0 ? '−' : '+'} ${Math.abs(n)}) cm`, k: 'x cm' }])); };
+KQ.silap4 = (r, i) => { const N = r.p(KQN), [p, q] = r.p([[2, 5], [3, 4], [1, 6], [2, 7]]), t = kqIdx(r, i, 2); return t ? kqO(`Diberi (x + ${p})(x − ${q}) = 0. ${N} menyatakan bahawa punca bagi persamaan itu ialah ${p} dan −${q}.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Nilai ${p} dan −${q} tidak memuaskan persamaan itu. Punca yang betul ialah −${p} dan ${q}.`, [`x + ${p} = 0 memberikan x = −${p}.`, `x − ${q} = 0 memberikan x = ${q}.`]) : kqO(`Graf ${kqF(1, -(p + q), p * q)} memotong paksi-y pada ${p * q}. ${N} menyatakan bahawa ${p * q} ialah punca bagi persamaan ${kqP(1, -(p + q), p * q)} = 0.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. ${p * q} ialah pintasan-y. Punca ialah nilai x pada titik persilangan graf dengan paksi-x.`, [`Gantikan x = ${p * q}: ${kqLs(1, -(p + q), p * q, p * q)}`, 'Nilai itu bukan 0, maka persamaan tidak dipuaskan.']); };
+const KQK4 = [
+  r => { const [p, q] = r.p([[3, -5], [-2, 6], [4, 7], [-1, -8]]), c = p * q, b = -(p + q); return { q: kqJ(`Diberi x = ${fmt(p)} ialah salah satu punca bagi persamaan kuadratik ${kqNb(`x² + kx${kqK(c)}`)} = 0.`, 'Hitung nilai k.', 'Seterusnya, cari punca yang satu lagi.'), ans: kqA(`k = ${fmt(b)}`, `x = ${fmt(q)}`), work: [`Gantikan x = ${fmt(p)}: (${fmt(p)})² + k(${fmt(p)})${kqK(c)} = 0`, `${kqCo(p, 'k')} = ${fmt(-c - p * p)}, maka k = ${fmt(b)}`, `${kqP(1, b, c)} = 0`, ...kqFk(1, b, c).w] }; },
+  r => { const [p, q] = r.p([[-2, 5], [3, 4], [-6, 1], [-3, -4]]), [b, c] = kqDr([p, q]); return { q: kqJ(`Punca bagi persamaan kuadratik x² + px + q = 0 ialah ${fmt(p)} dan ${fmt(q)}.`, 'Cari nilai p dan nilai q.', 'Nyatakan persamaan paksi simetri bagi graf f(x) = x² + px + q.'), ans: kqA(`p = ${fmt(b)}, q = ${fmt(c)}`, `x = ${kqS(kqQ(p + q, 2))}`), work: [`Persamaan itu ialah ${kqFk(1, b, c).E} = 0.`, `Kembangkan: ${kqP(1, b, c)} = 0`, `Bandingkan dengan x² + px + q = 0: p = ${fmt(b)} dan q = ${fmt(c)}`, `Paksi simetri: x = ${fr(`${fmt(p)} + ${par(q)}`, 2)} = ${kqS(kqQ(p + q, 2))}`] }; },
+  r => { const [a, p, q] = r.p([[2, -5, -1], [2, 1, 5], [3, -4, -2], [1, 2, 6]]), b = -a * (p + q), c = a * p * q, m = (p + q) / 2, n = kqV(kqNil(a, b, c, m)); return { q: kqJ(`Gambar rajah menunjukkan graf fungsi kuadratik ${kqNb(`f(x) = ax²${kqKx(b)}`)} + c. Titik (p, q) ialah titik minimum. Hitung nilai`, 'c,', 'p,', 'a,', 'q.'), ans: kqA(`c = ${c}`, `p = ${fmt(m)}`, `a = ${a}`, `q = ${fmt(n)}`), work: [`c ialah pintasan-y, maka c = ${c}.`, `p = ${fr(`${fmt(p)} + ${par(q)}`, 2)} = ${fmt(m)}`, `−${fr('b', '2a')} = ${fmt(m)}: −${fr(b < 0 ? `(${fmt(b)})` : b, '2a')} = ${fmt(m)}, maka a = ${a}`, `q = f(${fmt(m)}) = ${kqLs(a, b, c, m)}`], fig: kqSk(a, b, c, { x1: fmt(p), x2: fmt(q), c: String(c), v: '(p, q)' }) }; },
+  r => { const [a, h, k] = r.p([[3, 2, 6], [2, 2, 4], [1, 1, 7], [4, 1, 3]]), c = a * h * k, m = (h + k) / 2, n = a * (m - h) * (m - k); return { q: kqJ('Gambar rajah menunjukkan graf fungsi kuadratik f(x) = a(x − h)(x − k), dengan keadaan h < k. Titik P ialah titik minimum bagi graf itu.', 'Nyatakan nilai h dan nilai k.', 'Hitung nilai a.', 'Tentukan persamaan paksi simetri.', 'Tentukan koordinat titik P.'), ans: kqA(`h = ${h}, k = ${k}`, `a = ${a}`, `x = ${m}`, `P(${m}, ${fmt(n)})`), work: ['h dan k ialah punca bagi f(x) = 0.', `Apabila x = 0, f(0) = ${c}: a(0 − ${h})(0 − ${k}) = ${c}`, `${h * k}a = ${c}, maka a = ${a}`, `x = ${fr(`${h} + ${k}`, 2)} = ${m}`, `f(${m}) = ${a === 1 ? '' : a}(${m} − ${h})(${m} − ${k}) = ${fmt(n)}`], fig: kqSk(a, -a * (h + k), c, { x1: String(h), x2: String(k), c: String(c), v: 'P' }) }; },
+  r => { const [p, l, x, u] = r.p([[3, 2, 9, 8], [5, 1, 10, 12], [4, 3, 8, 7], [6, 2, 12, 10]]), L = (x + p) * (x + l); return { q: kqJ(`Sebidang kebun berbentuk segi empat tepat mempunyai panjang (x + ${p}) m dan lebar (x + ${l}) m. Luas kebun itu ialah ${L} m².`, 'Bentuk satu persamaan kuadratik dalam sebutan x.', `Tentukan sama ada x = ${u} atau x = ${x} memuaskan persamaan itu.`, 'Seterusnya, nyatakan panjang dan lebar kebun itu.'), ans: kqA(`${kqP(1, p + l, p * l - L)} = 0`, `x = ${x}`, `Panjang = ${x + p} m, lebar = ${x + l} m`), work: [`(x + ${p})(x + ${l}) = ${L}`, `${kqP(1, p + l, p * l - L)} = 0`, kqSm(1, p + l, p * l - L, u), kqSm(1, p + l, p * l - L, x), `Panjang = ${x} + ${p} = ${x + p} m dan lebar = ${x} + ${l} = ${x + l} m`] }; },
+  r => { const [h, b] = r.p([[3, -6], [-2, 4], [5, -10], [-4, 8]]); return { q: kqJ(`Graf fungsi kuadratik ${kqNb(`f(x) = x²${kqKx(b)} + c`)} menyentuh paksi-x pada satu titik sahaja.`, 'Tentukan persamaan paksi simetri bagi graf itu.', 'Hitung nilai c.', `Nyatakan punca bagi persamaan ${kqNb(`x²${kqKx(b)} + c`)} = 0.`), ans: kqA(`x = ${fmt(h)}`, `c = ${h * h}`, `x = ${fmt(h)}`), work: [`Paksi simetri: ${kqLp(1, b, h)}`, `Titik minimum terletak pada paksi-x, iaitu (${fmt(h)}, 0).`, `0 = ${kqGn(1, b, 0, h)} + c, maka c = ${h * h}`, `${kqFk(1, b, h * h).E} = 0, maka x = ${fmt(h)}`] }; }
+];
+KQ.k4 = (r, i) => kqKe(KQK4, r, i);
 
-/* ---------- 1.1.6 ---------- */
-KQ.faktorA1 = r => {
-  let p, q; do { p = r.n(-9, 9); q = r.n(-9, 9); } while (p === q || p + q === 0 || Math.abs(p * q) > 60);
-  const B = -(p + q), C = p * q, e = kqPoly(1, B, C), ans = kqOrI(p, q);
-  return GEN_LQ('faktorA1', { e, p, q, ans, work: [`Cari dua nombor dengan hasil darab ${fmt(C)} dan hasil tambah ${fmt(B)}: ${fmt(-p)} dan ${fmt(-q)}.`, `${kqFac(p)}${kqFac(q)} = 0`, `${kqFac(p).replace(/[()]/g, '')} = 0 atau ${kqFac(q).replace(/[()]/g, '')} = 0`, ans] });
+/* =================== 1.1.6 · pemfaktoran, lakaran graf dan penyelesaian masalah =================== */
+KQ.fak1 = r => { const [b, c] = kqDr(r.p(KQFR.concat([[-9, 2], [3, 6], [-8, -2], [5, 6], [-10, 1], [-3, 9]]))), K = kqFk(1, b, c); return kqO(`Tentukan punca bagi persamaan kuadratik ${kqP(1, b, c)} = 0 dengan kaedah pemfaktoran.`, K.j, K.w); };
+KQ.fakKh = (r, i) => { const t = kqIdx(r, i, 3), v = r.p(['x', 'y', 'k']), n = r.i(2, 10), a = t === 2 ? r.p([4, 9, 25]) : 1, d = Math.sqrt(a), D = t === 0 ? [1, r.p([-1, 1]) * n, 0] : t === 1 ? [1, 0, -n * n] : [a, 0, -r.p([1, 4, 49].filter(z => kqGcd(z, a) === 1))], K = kqFk(...D, v); return kqO(`Selesaikan persamaan kuadratik ${kqP(...D, v)} = 0.`, K.j, K.w); };
+KQ.fakSep = r => { const g = r.p([2, 3, 4, 5, -1, -2]), [b, c] = kqDr(r.p(KQFR)), K = kqFk(g, g * b, g * c); return kqO(`Tentukan punca bagi persamaan kuadratik ${kqP(g, g * b, g * c)} = 0 dengan kaedah pemfaktoran.`, K.j, K.w); };
+KQ.kuasaDua = r => { const h = r.n(-6, 6), k = r.i(2, 7), v = r.p(['x', 'y', 'p']), b = -2 * h, c = h * h - k * k, K = kqFk(1, b, c, v); return kqO(`Selesaikan persamaan kuadratik ${kqNb(`(${v} ${h > 0 ? '−' : '+'} ${Math.abs(h)})² = ${k * k}`)}.`, K.j, [`Kembangkan: ${kqP(1, b, h * h, v)} = ${k * k}`, `${kqP(1, b, c, v)} = 0`, ...K.w]); };
+KQ.ciri = r => { const a = r.p([1, 1, -1, 2]), [b, c] = kqDr(r.p(KQFR)), K = kqFk(a, a * b, a * c); return kqO(kqJ(`Diberi fungsi kuadratik ${kqF(a, a * b, a * c)}. Nyatakan`, 'bentuk graf,', 'pintasan-y,', 'pintasan-x.'), kqA(kqBt(a), fmt(a * c), K.R.map(kqS).join(' dan ')), [`a = ${fmt(a)}, iaitu a ${a > 0 ? '>' : '<'} 0. Graf berbentuk ${kqBt(a)}.`, `c = ${fmt(a * c)} ialah pintasan-y.`, `Apabila f(x) = 0, ${kqP(a, a * b, a * c)} = 0`, ...K.w]); };
+const KQFA = [[2, -7, 3], [3, 7, -6], [2, 5, -12], [5, -8, 3], [-2, 5, 3], [4, 8, 3], [6, -7, 2], [3, -10, 8], [-2, -3, 5], [2, -11, 15], [4, -4, -3], [5, 13, -6]];
+KQ.fakA = r => { const D = r.p(KQFA), v = r.p(['x', 'x', 'p', 'y']), K = kqFk(...D, v); return kqO(`Tentukan punca bagi persamaan kuadratik ${kqP(...D, v)} = 0 dengan kaedah pemfaktoran.`, K.j, K.w); };
+const kqAmS = (E, v, D, w) => { const K = kqFk(...D, v); return kqO(`Tulis persamaan kuadratik ${E} dalam bentuk am. Seterusnya, selesaikan persamaan itu.`, `${kqP(...D, v)} = 0<br>${K.j}`, [...w, `${kqP(...D, v)} = 0`, ...K.w]); };
+KQ.am1 = (r, i) => {
+  const t = kqIdx(r, i, 4);
+  if (t === 0) { const [p, q] = r.p([[-7, 1], [-5, 2], [-4, 6], [-2, 7], [-6, 3]]), s = -(p + q), k = -p * q; return kqAmS(kqNb(`n(n ${s < 0 ? '−' : '+'} ${Math.abs(s)}) = ${k}`), 'n', [1, s, -k], [`Kembangkan: ${kqP(1, s, 0, 'n')} = ${k}`]); }
+  if (t === 1) { const [a, b, k, p, q] = r.p([[4, 1, 18, 7, -2], [3, 2, 20, 7, -2], [5, 3, 24, 9, -1], [6, 1, 14, 8, -1]]); return kqAmS(kqNb(`(h − ${a})(h − ${b}) = ${k}`), 'h', [1, -(a + b), a * b - k], [`Kembangkan: ${kqP(1, -(a + b), a * b, 'h')} = ${k}`]); }
+  if (t === 2) { const [a, b, m, n] = r.p([[2, 4, 3, 6], [1, 5, 2, 13], [3, 2, 3, 7], [4, 3, 2, 18]]), C = a * b - m * n; return kqAmS(kqNb(`(y + ${a})(y + ${b}) = ${m}(y + ${n})`), 'y', [1, a + b - m, C], [`Kembangkan: ${kqP(1, a + b, a * b, 'y')} = ${m}y + ${m * n}`]); }
+  const [a, b, c, d] = r.p([[2, 3, 1, 3], [2, 1, 7, 6], [2, 5, 4, 7], [1, 4, 1, 4]].filter(([a, b, c, d]) => { const D = (2 * a * b + c) ** 2 - 4 * a * a * (b * b + d); return D >= 0 && Number.isInteger(Math.sqrt(D)); })); const A = a * a, B = -2 * a * b - c, C = b * b + d; const D2 = B * B - 4 * A * C; if (D2 < 0 || !Number.isInteger(Math.sqrt(D2))) return KQ.am1(r, 0); return kqAmS(kqNb(`(${kqCo(a)} − ${b})² = ${kqCo(c)} − ${d}`), 'x', [A, B, C], [`Kembangkan: ${kqP(A, -2 * a * b, b * b)} = ${kqCo(c)} − ${d}`]);
 };
-KQ.faktorSepunya = r => {
-  const a = r.p([1, 2, 3, 4, 5, -1, -2]); let b; do { b = r.n(-12, 12); } while (Math.abs(b) === Math.abs(a));
-  const form = r.f() < .6, eq = form ? `${kqPoly(a, b, 0)} = 0` : `${kqT([[a, 'x²']])} = ${kqT([[-b, 'x']])}`;
-  const rtv = kqFr(-b, a), g = kqGcd(a, b) * Math.sign(a), ans = `x = 0 atau x = ${rtv}`;
-  const inner = kqT([[a / g, 'x'], [b / g, '']]);
-  const sorted = kqOr([[0, 1], [-b, a]]);
-  return GEN_LQ('faktorSepunya', { eq, r: rtv, ans: sorted, work: (form ? [] : [`Bentuk am: ${kqPoly(a, b, 0)} = 0`]).concat([`Faktor sepunya ${g === 1 ? '' : g === -1 ? '−' : fmt(g)}x: ${g === 1 ? '' : g === -1 ? '−' : fmt(g)}x(${inner}) = 0`, `x = 0 atau ${inner} = 0`, sorted]) });
+KQ.am2 = (r, i) => {
+  const t = kqIdx(r, i, 4), v = r.p(['x', 'k', 'p']);
+  if (t === 0) { const [p, q] = r.p([[1, 7], [2, 6], [3, 4], [2, 9], [3, 8]]); return kqAmS(kqNb(`${v} + ${fr(p * q, v)} = ${p + q}`), v, [1, -(p + q), p * q], [`Darab setiap sebutan dengan ${v}: ${v}² + ${p * q} = ${p + q}${v}`]); }
+  if (t === 1) { const [d, p, q] = r.p([[2, -10, 6], [3, -9, 6], [2, -8, 6], [4, -12, 8]]), s = -(p + q) / d, k = -p * q / d; return kqAmS(kqNb(`${fr(v + '²', d)} = ${k} − ${kqCo(s, v)}`), v, [1, d * s, -d * k], [`Darab setiap sebutan dengan ${d}: ${v}² = ${d * k} − ${kqCo(d * s, v)}`]); }
+  if (t === 2) { const [p, q] = r.p([[-9, 2], [-5, 3], [-6, 4], [-8, 3]]), k = -(p + q); return kqAmS(kqNb(`${fr(-p * q, v)} = ${k} + ${v}`), v, [1, k, p * q], [`Darab setiap sebutan dengan ${v}: ${-p * q} = ${k}${v} + ${v}²`]); }
+  const [m, a, b, c] = r.p([[2, 5, 5, 27], [2, 3, 5, 20], [3, 1, 3, 8], [2, 7, 3, 18]]); return kqAmS(kqNb(`${fr('x', m)} = ${fr(`${b}x − ${c}`, `x − ${a}`)}`), 'x', [1, -(a + m * b), m * c], [`Darab silang: x(x − ${a}) = ${m}(${b}x − ${c})`, `${kqP(1, -a, 0)} = ${m * b}x − ${m * c}`]);
 };
-KQ.bezaKD = r => {
-  const t = r.i(0, 2); let eq, n, m, work;
-  if (t === 0) { m = r.i(2, 12); n = 1; eq = `x² − ${m * m} = 0`; work = [`x² − ${m}² = 0`, `(x − ${m})(x + ${m}) = 0`]; }
-  else if (t === 1) { do { n = r.i(2, 5); m = r.i(1, 9); } while (kqGcd(n, m) !== 1); eq = `${n * n}x² − ${m * m} = 0`; work = [`(${n}x)² − ${m}² = 0`, `(${n}x − ${m})(${n}x + ${m}) = 0`]; }
-  else { const k = r.i(2, 5); m = r.i(2, 6); n = 1; eq = `${k}x² − ${k * m * m} = 0`; work = [`Faktor sepunya ${k}: ${k}(x² − ${m * m}) = 0`, `${k}(x − ${m})(x + ${m}) = 0`]; }
-  const pos = kqFr(m, n), ans = `x = ${kqFr(-m, n)} atau x = ${pos}`;
-  return GEN_LQ('bezaKD', { eq, pos, ans, work: work.concat([ans]) });
+KQ.lakar = (r, i) => {
+  const t = kqIdx(r, i, 4), [a, p, q] = t === 0 ? r.p([[1, 1, 5], [1, -4, 2], [2, -3, 2], [1, 2, 6], [1, -5, -1]]) : t === 1 ? r.p([[1, 6, 6], [1, 5, 5], [1, -2, -2], [1, 1, 1], [2, 3, 3]]) : t === 2 ? r.p([[-1, -2, 6], [-1, -5, 3], [-2, -1, 3], [-1, 1, 7], [-2, -2, 4]]) : r.p([[-2, -4, 4], [-1, -4, 4], [-3, -1, 1], [2, -3, 3], [-1, -3, 3]]), b = -a * (p + q), c = a * p * q, K = kqFk(a, b, c);
+  return kqO(`Lakar graf fungsi kuadratik ${kqF(a, b, c)}.`, `Rujuk graf.<br>Bentuk ${kqBt(a)}, pintasan-y = ${fmt(c)}, pintasan-x = ${K.R.map(kqS).join(' dan ')}`, [`a = ${fmt(a)}, bentuk ${kqBt(a)}`, ...(b === 0 ? ['b = 0, paksi simetri ialah paksi-y'] : []), `c = ${fmt(c)}, pintasan-y = ${fmt(c)}`, `Apabila f(x) = 0, ${kqP(a, b, c)} = 0`, ...K.w], '', kqSk(a, b, c, Object.assign({ c: fmt(c) }, p === q ? { x: fmt(p) } : { x1: fmt(p), x2: fmt(q) })), 'lukis');
 };
-KQ.faktorA = r => {
-  let u, v, s; do { u = r.p([2, 3, 2, 5]); v = r.n(-7, 7); s = r.n(-5, 5); } while (kqGcd(u, v) !== 1 || v === u * s);
-  const A = u, B = -(u * s + v), C = v * s, e = kqPoly(A, B, C), ans = kqOr([[v, u], [s, 1]]);
-  return GEN_LQ('faktorA', { e, ans, work: [`a = ${A}, c = ${fmt(C)}: guna kaedah silang (${u}x dan x; ${fmt(-v)} dan ${fmt(-s)}).`, `Semak sebutan tengah: ${u}x × ${par(-s)} + x × ${par(-v)} = ${fmt(B)}x ✓`, `${kqFacA(u, v)}${kqFac(s)} = 0`, ans] });
-};
-KQ.susun = r => {
-  let p, q; do { p = r.n(-7, 7); q = r.n(-7, 7); } while (p === q || p + q === 0);
-  const S = p + q, Pr = p * q, t = r.i(0, 3); let eq, work = [];
-  if (t === 0) { eq = `x(${kqT([[1, 'x'], [-S, '']])}) = ${fmt(-Pr)}`; work.push(`Kembangkan: ${kqPoly(1, -S, 0)} = ${fmt(-Pr)}`); }
-  else if (t === 1) { eq = `x² = ${kqT([[S, 'x'], [-Pr, '']])}`; work.push('Pindahkan semua sebutan ke sebelah kiri.'); }
-  else if (t === 2) { let m, n, R; do { m = r.n(-4, 4); n = -S - m; R = m * n - Pr; } while (!R || !n); eq = `(${kqT([[1, 'x'], [m, '']])})(${kqT([[1, 'x'], [n, '']])}) = ${fmt(R)}`; work.push(`Kembangkan: ${kqPoly(1, m + n, m * n)} = ${fmt(R)}`); }
-  else { eq = `${kqT([[1, 'x²'], [Pr, '']])} = ${kqT([[S, 'x']])}`; work.push(`Pindahkan ${kqT([[S, 'x']])} ke sebelah kiri.`); }
-  const ans = kqOrI(p, q);
-  return GEN_LQ('susun', { eq, ans, work: work.concat([`Bentuk am: ${kqPoly(1, -S, Pr)} = 0`, `${kqFac(p)}${kqFac(q)} = 0`, ans]) });
-};
-KQ.lakar = r => {
-  let p, q; do { p = r.i(-6, 3); q = r.i(-2, 6); } while (q - p < 2 || (p + q) % 2 || q - p > 8 || !p || !q);
-  const a = r.p([1, 1, -1]), B = -a * (p + q), C = a * p * q, h = (p + q) / 2, k = kqVal(a, B, C, h), tp = kqTp(a), e = kqPoly(a, B, C);
-  const figAns = kqGraf(a, B, C, { xs: [p, q], nums: false, vl: [{ x: h, l: `x = ${fmt(h)}` }], pts: [{ x: p, y: 0, c: 'pk', l: fmt(p), at: a > 0 ? 'nw' : 'sw' }, { x: q, y: 0, c: 'pk', l: fmt(q), at: a > 0 ? 'ne' : 'se' }, { x: 0, y: C, c: 'pu', l: fmt(C), at: h > 0 ? 'w' : 'e' }, { x: h, y: k, l: `(${fmt(h)}, ${fmt(k)})`, at: a > 0 ? 's' : 'n' }], label: `Lakaran graf y = ${e}` });
-  const ans = `Bentuk ${kqShape(a)}; pintasan-x ${fmt(p)} dan ${fmt(q)}; pintasan-y ${fmt(C)}; paksi simetri x = ${fmt(h)}; titik ${tp} (${fmt(h)}, ${fmt(k)})`;
-  const v = GEN_LQ('lakar', { e, tp, ans, work: [`a = ${fmt(a)} ${a > 0 ? '> 0: bentuk ∪' : '< 0: bentuk ∩'}; pintasan-y = ${fmt(C)}`, `${e} = 0 → ${a < 0 ? '−' : ''}${kqFac(p)}${kqFac(q)} = 0 → x = ${fmt(p)} atau x = ${fmt(q)}`, `Paksi simetri: x = (${fmt(p)} + ${par(q)}) ÷ 2 = ${fmt(h)}`, `f(${fmt(h)}) = ${fmt(k)} → titik ${tp} (${fmt(h)}, ${fmt(k)})`] }, { fig: kqBlank(), figAns });
-  return Object.assign(v, { kind: 'lukis' });
-};
-KQ.k116 = r => {
-  const p = r.i(2, 9), rr = r.i(4, 15), v1 = { p, r: rr, q: rr * (rr + p) };
-  const t1 = r.i(1, 2), t2 = r.i(3, 5), u = 5 * (t1 + t2), tm = (t1 + t2) / 2;
-  const v2 = { t1, t2, u, H: 5 * t1 * t2, tm: String(tm).replace('-', '−'), hm: String(-5 * tm * tm + u * tm), tl: u / 5 };
-  const v3 = { k: r.i(1, 5) };
-  const m = r.p([6, 8, 10, 12]), n = r.p([4, 6, 8]), x = r.i(1, 3), A = (m + 2 * x) * (n + 2 * x);
-  const v4 = { m, n, r: x, A, C: (A - m * n) / 2 };
-  return GEN_LQ('k116', { v1, v2, v3, v4 });
-};
+KQ.lakar2 = r => { const [a, c, x] = r.p([[1, 6, 2], [2, 3, 2], [1, 3, 3], [-1, -2, 2], [-1, -4, 1], [-2, -3, 1], [3, 2, 1], [2, 4, 1]]), y = a * x * x + c; return kqO(`Lakar graf fungsi kuadratik ${kqF(a, 0, c)}. Tandakan pintasan-y dan satu titik lain pada graf itu.`, `Rujuk graf.<br>Bentuk ${kqBt(a)}, titik ${kqJ2(a)} (0, ${fmt(c)}). Contoh titik lain: (${x}, ${fmt(y)})`, [`a = ${fmt(a)}, bentuk ${kqBt(a)}`, 'b = 0, paksi simetri ialah paksi-y', `c = ${fmt(c)}, maka titik ${kqJ2(a)} ialah (0, ${fmt(c)}).`, `Apabila x = ${x}, f(${x}) = ${kqLs(a, 0, c, x)}`], '', kqG({ F: [{ a, b: 0, c }], box: a > 0 ? { x0: -x * 1.5, x1: x * 1.8, y0: -y * .15, y1: y * 1.4 } : { x0: -x * 1.5, x1: x * 1.8, y0: y * 1.4, y1: -y * .15 }, pts: [{ x: 0, y: c, l: fmt(c), d: a > 0 ? 'sw' : 'nw' }, { x, y, l: `(${x}, ${fmt(y)})`, d: a > 0 ? 'se' : 'ne' }], H: 230 }), 'lukis'); };
+KQ.kenalGraf = r => { const [p, q] = r.p([[-1, 4], [-5, 2], [1, 6], [-3, 5], [-6, -2]]), a = r.p([1, -1]), [b, c] = kqDr([p, q]), T = kqShuf(r, [[a, a * b, a * c, 1], [-a, -a * b, -a * c, 0], [a, -a * b, a * c, 0]]), k = T.findIndex(v => v[3]), N = 'PQR'; return kqO(`Gambar rajah menunjukkan graf bagi satu fungsi kuadratik. Antara fungsi berikut, yang manakah mewakili graf itu?<br>${T.map((v, i) => `${N[i]}: ${kqF(v[0], v[1], v[2])}`).join('<br>')}`, N[k], [`Graf berbentuk ${kqBt(a)}, maka a ${a > 0 ? '>' : '<'} 0.`, `Pintasan-x ialah ${fmt(p)} dan ${fmt(q)}: ${kqFk(1, b, c).E} = 0`, `Maka, fungsi ${N[k]}, ${kqF(a, a * b, a * c)}, mewakili graf itu.`], kqSk(a, a * b, a * c, { x1: fmt(p), x2: fmt(q) })); };
+KQ.silap6 = (r, i) => { const N = r.p(KQN), t = kqIdx(r, i, 2), n = r.i(3, 9), [p, q] = r.p([[-2, 5], [-3, 7], [-4, 6], [-2, 8]]), s = p + q, k = -p * q; return t ? kqO(`${N} menyelesaikan persamaan x(x − ${s}) = ${k} seperti berikut.<br>x = ${k} atau x − ${s} = ${k}<br>x = ${k} atau x = ${k + s}<br>Kenal pasti kesilapan ${N}. Seterusnya, selesaikan persamaan itu dengan betul.`, `Persamaan itu mesti ditulis dalam bentuk ax² + bx + c = 0 sebelum difaktorkan.<br>${kqFk(1, -s, -k).j}`, [`${kqP(1, -s, 0)} = ${k}`, `${kqP(1, -s, -k)} = 0`, ...kqFk(1, -s, -k).w]) : kqO(`${N} menyelesaikan persamaan x² = ${n}x dengan membahagi kedua-dua belah dengan x. ${N} mendapat x = ${n} sahaja.<br>Kenal pasti kesilapan ${N}. Seterusnya, selesaikan persamaan itu dengan betul.`, `${N} tidak boleh membahagi dengan x kerana x mungkin 0. Punca x = 0 telah tertinggal.<br>x = 0 atau x = ${n}`, [`${kqP(1, -n, 0)} = 0`, ...kqFk(1, -n, 0).w]); };
+KQ.tunjuk = r => { const [h, a, c] = r.p([[5, 7, 1], [4, 6, 1], [3, 5, 1], [7, 19, 3], [4, 8, 2], [6, 21, 4]].filter(([h, a, c]) => { const B = c - 2 * h, C = h * h - a, D = B * B - 4 * C; return D >= 0 && Number.isInteger(Math.sqrt(D)); })), B = c - 2 * h, C = h * h - a; const E = kqNb(`(x − ${h})² = ${a} − ${kqCo(c)}`); return kqO(kqJ(`Diberi persamaan kuadratik ${E}.`, `Tunjukkan bahawa persamaan itu boleh ditulis sebagai ${kqP(1, B, C)} = 0.`, 'Seterusnya, selesaikan persamaan itu.'), kqA(`${kqP(1, -2 * h, h * h)} = ${a} − ${kqCo(c)}<br>${kqP(1, B, C)} = 0`, kqFk(1, B, C).j), [`(x − ${h})² = ${kqP(1, -2 * h, h * h)}`, `Pindahkan semua sebutan ke sebelah kiri: ${kqP(1, B, C)} = 0`, ...kqFk(1, B, C).w]); };
+KQ.segi = r => { const [a, d, x] = r.p([[2, 5, 9], [2, 3, 6], [3, 4, 5], [4, 7, 6], [1, 2, 8]]), p = x + a, l = p - d, L = p * l, b = 2 * a - d, c = a * (a - d); return kqO(kqJ(`Panjang sebuah segi empat tepat ialah (x + ${a}) cm. Lebarnya ialah ${d} cm kurang daripada panjangnya.`, 'Ungkapkan luas segi empat tepat itu, L cm², dalam sebutan x.', `Diberi luas segi empat tepat itu ialah ${L} cm². Hitung panjang dan lebar, dalam cm, segi empat tepat itu.`), kqA(`L = ${kqP(1, b, c)}`, `Panjang = ${p} cm, lebar = ${l} cm`), [`Lebar = (x + ${a} − ${d}) cm = ${a - d === 0 ? 'x' : `(x ${a - d < 0 ? '−' : '+'} ${Math.abs(a - d)})`} cm`, `L = (x + ${a})${a - d === 0 ? '(x)' : `(x ${a - d < 0 ? '−' : '+'} ${Math.abs(a - d)})`} = ${kqP(1, b, c)}`, `${kqP(1, b, c - L)} = 0`, ...kqFk(1, b, c - L).w, `Panjang mesti positif, maka x = ${x}.`, `Panjang = ${p} cm dan lebar = ${l} cm`]); };
+const kqTol = (x, v = 'x') => `${v} = ${kqS(x)} tidak diterima kerana ukuran tidak boleh negatif.`;
+const KQK6 = [
+  r => { const [x, t, h, B, N] = r.p([[20, 10, 5, 12, 'Joseph'], [10, 15, 6, 12, 'Hafiz'], [15, 10, 4, 10, 'Wei Jie'], [25, 15, 5, 20, 'Darshan']]), J = 6 * x * x + 4 * t * x, p = 12 * x + 4 * t, kos = p / 100 * h; return { q: `${N} ingin membuat rangka sebuah kotak berbentuk kuboid dengan menggunakan rod kayu. Tapak kuboid itu berbentuk segi empat sama. Tinggi kuboid itu ialah ${t} cm lebih daripada panjang tapaknya. Jumlah luas permukaan kotak itu ialah ${kqNum(J)} cm². Harga rod kayu ialah RM${h} semeter dan ${N} mempunyai bajet sebanyak RM${B}.<br>Tentukan sama ada bajet ${N} mencukupi atau tidak. Tunjukkan pengiraan anda.`, ans: `${kos <= B ? 'Mencukupi' : 'Tidak mencukupi'}. Kos rod kayu ialah RM${kos.toFixed(2).replace('.00', '')}.`, work: [`Panjang tapak = x cm, tinggi = (x + ${t}) cm`, `2x² + 4x(x + ${t}) = ${kqNum(J)}`, `${kqP(6, 4 * t, 0)} − ${kqNum(J)} = 0`, ...kqFk(6, 4 * t, -J).w.map(w => w.replace(/\d{4,}/g, kqNum)), kqTol(kqFk(6, 4 * t, -J).R[0]), `Jumlah panjang rod = 8 × ${x} + 4 × ${x + t} = ${p} cm = ${p / 100} m`, `Kos = ${p / 100} × RM${h} = RM${kos.toFixed(2)}`] }; },
+  r => { const [m, n, x, h] = r.p([[5, 20, 20, 15], [2, 10, 30, 20], [3, 5, 25, 18], [2, 15, 20, 25]]), p = m * x + n, L = p * x, P = 2 * (p + x); return { q: kqJ(`Sebuah padang berbentuk segi empat tepat perlu dipagar dengan dawai pagar. Panjang padang itu ialah (${m}x + ${n}) m dan lebarnya ialah x m.`, 'Ungkapkan luas padang itu, L m², dalam sebutan x.', `Diberi luas padang itu ialah ${kqNum(L)} m² dan harga dawai pagar ialah RM${h} semeter. Hitung kos memagar padang itu.`), ans: kqA(`L = ${kqP(m, n, 0)}`, `RM${kqNum(P * h)}`), work: [`L = x(${m}x + ${n}) = ${kqP(m, n, 0)}`, `${kqP(m, n, 0)} − ${kqNum(L)} = 0`, ...kqFk(m, n, -L).w, kqTol(kqFk(m, n, -L).R[0]), `Panjang = ${p} m, lebar = ${x} m`, `Perimeter = 2(${p} + ${x}) = ${P} m`, `Kos = ${P} × RM${h} = RM${kqNum(P * h)}`], fig: kqRk([{ p, l: x, a: `(${m}x + ${n}) m`, k: 'x m' }]) }; },
+  r => { const [a, b, d, t, N] = r.p([[30, 30, 2, 5, 'Encik Kamarul'], [20, 10, 2, 5, 'Puan Lee'], [15, 15, 3, 7, 'Encik Suresh'], [25, 25, 2, 5, 'Puan Hasnah']]), v = a * t - b, m = t - d, J = v * m, B = -(a * d + b), C = b * d - J, k = [a, B, C].every(Number.isInteger) ? 1 : 2, K = kqFk(a * k, B * k, C * k); return { q: kqJ(`${N} memandu kereta di lebuh raya dengan laju purata (${a}t − ${b}) km/j selama (t − ${d}) jam. Jarak yang dilaluinya ialah ${J} km. Had laju bagi lebuh raya itu ialah 110 km/j.`, 'Bentuk satu persamaan kuadratik dalam sebutan t.', `Adakah laju purata ${N} melebihi had laju? Tunjukkan pengiraan anda.`), ans: kqA(`${kqP(a, B, C, 't')} = 0`, `Tidak. Laju puratanya ialah ${v} km/j.`.replace(/^Tidak/, v > 110 ? 'Ya' : 'Tidak')), work: ['Jarak = laju × masa', `(${a}t − ${b})(t − ${d}) = ${J}`, `${kqP(a, B, C, 't')} = 0`, ...kqFk(a * k, B * k, C * k, 't').w, `t − ${d} mesti positif, maka t = ${kqS(K.R[K.R.length - 1])}.`, `Laju = ${a}(${t}) − ${b} = ${v} km/j ${v > 110 ? '>' : '<'} 110 km/j`] }; },
+  r => { const [y, k] = r.p([[4, 11], [4, 2], [6, 3], [6, 10]]), b = 4 * y, t = y + k, s = Math.hypot(2 * y, t), d = 2 * y * t - y * y; return { q: kqJ(`Tapak sebuah segi tiga sama kaki ialah 4y cm dan tingginya ialah (y + ${k}) cm. Panjang sisi sebuah segi empat sama ialah y cm. Luas segi tiga itu melebihi luas segi empat sama itu sebanyak ${d} cm².`, 'Hitung nilai y.', 'Hitung beza perimeter, dalam cm, bagi kedua-dua bentuk itu.'), ans: kqA(`y = ${y}`, `${b + 2 * s - 4 * y} cm`), work: [`${fr(1, 2)}(4y)(y + ${k}) − y² = ${d}`, `${kqP(1, 2 * k, -d, 'y')} = 0`, ...kqFk(1, 2 * k, -d, 'y').w, kqTol(kqFk(1, 2 * k, -d).R[0], 'y'), `Tapak segi tiga = ${b} cm, tinggi = ${t} cm`, `Sisi sama panjang = √(${b / 2}² + ${t}²) = ${s} cm`, `Perimeter segi tiga = ${b} + 2(${s}) = ${b + 2 * s} cm, perimeter segi empat sama = 4(${y}) = ${4 * y} cm`, `Beza = ${b + 2 * s} − ${4 * y} = ${b + 2 * s - 4 * y} cm`] }; },
+  r => { const [p, q, x, h, B] = r.p([[7, 12, 9, 50, 800], [10, 12, 5, 60, 750], [9, 8, 6, 45, 500], [14, 24, 7, 40, 900]]), L = (p + x) * (q + x), e = Math.hypot(x, q), W = 300, sc = 210 / (q + x), w = (p + x) * sc, H = 210, X = u => +(34 + u * sc).toFixed(1), Y = u => +(40 + u * sc).toFixed(1); const T = (a, b, s, anc) => kqTx(a, b, s, 'tx', 15, anc); return { q: kqJ(`Gambar rajah menunjukkan sebuah taman bunga berbentuk segi empat tepat ABCD. Titik E terletak pada CD dan titik F terletak pada AD, dengan keadaan CE = DF = x m. Diberi AF = ${p} m dan DE = ${q} m.`, 'Ungkapkan luas taman bunga itu, L m², dalam sebutan x.', `Diberi luas taman bunga itu ialah ${L} m². Hitung nilai x.`, `Satu laluan lurus dari E ke F akan dibina dengan jubin yang berharga RM${h} semeter. Adakah bajet sebanyak RM${kqNum(B)} mencukupi untuk membina laluan itu? Tunjukkan pengiraan anda.`), ans: kqA(`L = ${kqP(1, p + q, p * q)}`, `x = ${x}`, `${e * h <= B ? 'Ya, mencukupi' : 'Tidak mencukupi'}. Kosnya ialah RM${kqNum(e * h)}.`), work: [`L = (x + ${p})(x + ${q}) = ${kqP(1, p + q, p * q)}`, `${kqP(1, p + q, p * q - L)} = 0`, ...kqFk(1, p + q, p * q - L).w, kqTol(kqFk(1, p + q, p * q - L).R[0]), `EF = √(${x}² + ${q}²) = ${e} m`, `Kos = ${e} × RM${h} = RM${kqNum(e * h)}`], fig: `<svg viewBox="0 0 ${(w + 110).toFixed(1)} ${H + 74}" role="img" aria-label="Taman bunga ABCD" font-family="Inter, sans-serif"><rect x="34" y="40" width="${w.toFixed(1)}" height="${H}" style="fill:var(--gr);fill-opacity:.12;stroke:var(--gr)" stroke-width="2.6"/><line x1="${X(p)}" y1="40" x2="${X(p + x)}" y2="${Y(q)}" style="stroke:var(--pk)" stroke-width="3"/>${T(22, 32, 'A', 'middle')}${T(22, H + 52, 'B', 'middle')}${T(X(p + x) + 12, H + 52, 'C', 'middle')}${T(X(p + x) + 12, 32, 'D', 'middle')}${T(X(p + x) + 14, Y(q), 'E', 'middle')}${T(X(p), 26, 'F', 'middle')}${T(X(p / 2), 24, `${p} m`, 'middle')}${T(X(p + x / 2), 24, 'x m', 'middle')}${T(X(p + x) + 10, Y(q / 2), `${q} m`, 'start')}${T(X(p + x) + 10, Y(q + x / 2), 'x m', 'start')}</svg>` }; },
+  r => { const [a, b, c, d, x] = r.p([[4, 3, 2, 1, 6], [4, 2, 2, 1, 5], [3, 2, 2, 3, 6], [5, 1, 3, 2, 4]]), e = x < 5 ? 2 : 3, L1 = (a * x + b) * (x - e), L2 = (c * x - d) * (x - 1), P = a - c, Q = b - a * e + c + d, R = -b * e - d, J = L1 - L2, kc = L1 < L2 ? [a * x + b, x - e] : [c * x - d, x - 1]; return { q: kqJ('Kelab Seni melukis dua buah mural berbentuk segi empat tepat sempena sambutan Hari Kebangsaan. Gambar rajah menunjukkan ukuran kedua-dua mural itu. Luas mural P lebih besar daripada luas mural Q.', 'Ungkapkan beza luas antara kedua-dua mural itu, L m², dalam sebutan x.', `Diberi beza luas antara kedua-dua mural itu ialah ${J} m². Hitung nilai x.`, 'Hitung perimeter, dalam m, bagi mural Q.'), ans: kqA(`L = ${kqP(P, Q, R)}`, `x = ${x}`, `${2 * (kc[0] + kc[1])} m`), work: [`L = (${a}x + ${b})(x − ${e}) − (${c}x − ${d})(x − 1)`, `L = ${kqP(a, b - a * e, -b * e)} − (${kqP(c, -c - d, d)}) = ${kqP(P, Q, R)}`, `${kqP(P, Q, R - J)} = 0`, ...kqFk(P, Q, R - J).w, kqTol(kqFk(P, Q, R - J).R[0]), `Mural Q: panjang = ${c * x - d} m, lebar = ${x - 1} m`, `Perimeter = 2(${c * x - d} + ${x - 1}) = ${2 * (c * x - d + x - 1)} m`], fig: kqRk([{ p: a * x + b, l: x - e, a: `(${a}x + ${b}) m`, k: `(x − ${e}) m`, n: 'P' }, { p: c * x - d, l: x - 1, a: `(${c}x − ${d}) m`, k: '(x − 1) m', n: 'Q' }]) }; },
+  r => { const [b, c, y] = r.p([[30, 0, 25], [20, 10, 25], [25, 0, 30], [40, 5, 80]]), K = kqFk(5, -b, y - c); return { q: kqJ(`Sebiji roket mainan dilancarkan ke atas. Tinggi roket itu dari tanah selepas t saat ialah h m, dengan ${kqNb(`h = −5t² + ${b}t${kqK(c)}`)}.`, c ? 'Dari ketinggian berapakah roket itu dilancarkan?' : 'Selepas berapa saatkah roket itu jatuh semula ke tanah?', `Selepas berapa saatkah roket itu berada ${y} m dari tanah? Terangkan mengapa terdapat dua jawapan.`), ans: kqA(c ? `${c} m` : `${b / 5} saat`, `${K.R.map(kqS).join(' saat dan ')} saat. Roket itu melalui ketinggian yang sama semasa naik dan semasa turun.`), work: [c ? `Apabila t = 0, h = ${c}.` : `Apabila h = 0: ${kqP(-5, b, 0, 't')} = 0. Maka, t = 0 atau t = ${b / 5}.`, `Apabila h = ${y}: ${kqP(-5, b, c - y, 't')} = 0`, ...kqFk(-5, b, c - y, 't').w] }; },
+  r => { const [p, l, x] = r.p([[10, 6, 2], [12, 8, 3], [16, 10, 2], [20, 12, 4]]), A = (p + 2 * x) * (l + 2 * x), D = A - p * l; return { q: kqJ(`Sebuah kolam renang berbentuk segi empat tepat mempunyai panjang ${p} m dan lebar ${l} m. Satu laluan pejalan kaki selebar x m dibina di sekeliling kolam itu. Jumlah luas kolam dan laluan itu ialah ${A} m².`, 'Tunjukkan bahawa '.concat(`${kqP(1, (p + l) / 2, -D / 4)} = 0.`), 'Hitung lebar laluan itu, dalam m.'), ans: kqA(`(${p} + 2x)(${l} + 2x) = ${A}<br>${kqP(4, 2 * (p + l), -D)} = 0<br>${kqP(1, (p + l) / 2, -D / 4)} = 0`, `${x} m`), work: [`Panjang keseluruhan = (${p} + 2x) m dan lebar keseluruhan = (${l} + 2x) m`, `${kqP(4, 2 * (p + l), p * l)} = ${A}`, `Bahagi setiap sebutan dengan 4: ${kqP(1, (p + l) / 2, -D / 4)} = 0`, ...kqFk(1, (p + l) / 2, -D / 4).w, kqTol(kqFk(1, (p + l) / 2, -D / 4).R[0])] }; },
+  r => { const [a, d, x] = r.p([[1, 2, 3], [7, 8, 5], [2, 4, 6], [3, 6, 9]]), S = [x, x + a, x + d]; const ok = x * x + (x + a) ** 2 === (x + d) ** 2, B = 2 * a - 2 * d, C = a * a - d * d; return { q: kqJ(`Panjang sisi sebuah segi tiga bersudut tegak ialah x cm, (x + ${a}) cm dan (x + ${d}) cm. Sisi yang paling panjang ialah (x + ${d}) cm.`, 'Bentuk satu persamaan kuadratik dalam sebutan x. Berikan jawapan anda dalam bentuk ax² + bx + c = 0.', 'Hitung luas segi tiga itu, dalam cm².'), ans: kqA(`${kqP(1, B, C)} = 0`, `${kqFk(1, B, C).R[1][0] * (kqFk(1, B, C).R[1][0] + a) / 2} cm²`), work: (() => { const K = kqFk(1, B, C), X = K.R[1][0]; return [`Teorem Pythagoras: x² + (x + ${a})² = (x + ${d})²`, `${kqP(2, 2 * a, a * a)} = ${kqP(1, 2 * d, d * d)}`, `${kqP(1, B, C)} = 0`, ...K.w, kqTol(K.R[0]), `Luas = ${fr(1, 2)} × ${X} × ${X + a} = ${X * (X + a) / 2} cm²`]; })() }; },
+  r => { const [d, x] = r.p([[3, 5], [4, 6], [2, 8], [5, 4]]), L = x * (x + d); return { q: kqJ(`Diberi persamaan kuadratik x(x + ${d}) = ${L}.`, 'Tulis satu situasi harian yang boleh diwakili oleh persamaan itu. Nyatakan maksud x dalam situasi anda.', 'Selesaikan persamaan itu. Seterusnya, nyatakan jawapan bagi situasi anda.'), ans: kqA(`Contoh: Panjang sebidang batas sayur ialah ${d} m lebih daripada lebarnya dan luasnya ialah ${L} m². Lebar batas sayur itu ialah x m. (Terima situasi lain yang sesuai.)`, `${kqFk(1, d, -L).j}. Lebar batas sayur itu ialah ${x} m.`), work: [`${kqP(1, d, -L)} = 0`, ...kqFk(1, d, -L).w, kqTol(-x - d)] }; },
+  r => { const [H, n, x, k] = r.p([[12, 40, 3, 2], [6, 80, 4, 5], [5, 60, 3, 4], [8, 48, 2, 3]]), J = (H + x) * (n - k * x), B = n - k * H, C = H * n - J, K = kqFk(-k, B, C); return { q: kqJ(`Harga sekotak nasi goreng di sebuah gerai ialah RM${H} dan gerai itu menjual ${n} kotak sehari. Bagi setiap kenaikan harga sebanyak RM1, bilangan kotak yang dijual berkurang sebanyak ${k} kotak. Harga itu dinaikkan sebanyak RMx sekotak.`.replace('RMx', 'x ringgit'), 'Ungkapkan jumlah jualan sehari, J ringgit, dalam sebutan x.', `Hitung nilai-nilai x supaya jumlah jualan sehari ialah RM${J}.`), ans: kqA(`J = ${kqP(-k, B, H * n)}`, kqFk(-k, B, C).j), work: [`Harga sekotak = (${H} + x) ringgit, bilangan kotak = ${n} − ${kqCo(k)}`, `J = (${H} + x)(${n} − ${kqCo(k)}) = ${kqP(-k, B, H * n)}`, `${kqP(-k, B, C)} = 0`, ...K.w] }; }
+];
+KQ.k6 = (r, i) => kqKe(KQK6, r, i);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== GEN / WG / WSPLAN =================== */
+const kqGen = (...k) => k.map(n => () => KQ[n](kqRG)), kqGk = (n, K) => K.map((_, i) => () => KQ[n](kqRG, i));
 const GEN = {
-  '1.1.1': {
-    m: [() => KQ.kenal(kqRG), () => KQ.abc(kqRG), () => KQ.nilaiF(kqRG), () => KQ.bentuk(kqRG)],
-    s: [() => KQ.paksi(kqRG), () => KQ.paksi(kqRG), () => KQ.banyakSatu(kqRG), () => KQ.grafBaca(kqRG)],
-    k: [() => KQ.k111(kqRG)]
-  },
-  '1.1.3': {
-    m: [() => KQ.kesanA(kqRG), () => KQ.kesanC(kqRG), () => KQ.tandaA(kqRG), () => KQ.bs(kqRG)],
-    s: [() => KQ.kesanB(kqRG), () => KQ.tandaRajah(kqRG), () => KQ.fungsiBaru(kqRG)],
-    k: [() => KQ.k113(kqRG)]
-  },
-  '1.1.4': {
-    m: [() => KQ.bentukAm(kqRG), () => KQ.semakPunca(kqRG), () => KQ.fungsiSituasi(kqRG), () => KQ.puncaGraf(kqRG)],
-    s: [() => KQ.cariK(kqRG), () => KQ.bentukPers(kqRG)],
-    k: [() => KQ.k114(kqRG)]
-  },
-  '1.1.6': {
-    m: [() => KQ.faktorA1(kqRG), () => KQ.faktorA1(kqRG), () => KQ.faktorSepunya(kqRG), () => KQ.bezaKD(kqRG)],
-    s: [() => KQ.faktorA(kqRG), () => KQ.susun(kqRG), () => KQ.lakar(kqRG)],
-    k: [() => KQ.k116(kqRG)]
-  }
+  '1.1.1': { m: kqGen('kenal', 'abc', 'bentuk', 'julatA', 'titikGraf'), s: kqGen('paksiDua', 'titikF', 'diberiPaksi', 'banyakSatu', 'garisY', 'silap1'), k: kqGk('k1', KQK1) },
+  '1.1.3': { m: kqGen('lebar', 'nilaiC', 'hitungC', 'sisiB', 'gerakC'), s: kqGen('julatP', 'tandaABC', 'padan3', 'pantul', 'cariB', 'silap3'), k: kqGk('k3', KQK3) },
+  '1.1.4': { m: kqGen('luasL', 'bentukAm', 'semak', 'semakFak', 'puncaGraf', 'semakGraf'), s: kqGen('situasi', 'semakK', 'cariP', 'jadualP', 'duaKad', 'silap4'), k: kqGk('k4', KQK4) },
+  '1.1.6': { m: kqGen('fak1', 'fakKh', 'fakSep', 'kuasaDua', 'ciri'), s: kqGen('fakA', 'am1', 'am2', 'lakar', 'lakar2', 'kenalGraf', 'silap6', 'tunjuk', 'segi'), k: kqGk('k6', KQK6) }
 };
-
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-// 1.1.1
-WG.kenal = i => KQ.kenal(kqRW, i);
-WG.abc = () => KQ.abc(kqRW);
-WG.nilaiF = () => KQ.nilaiF(kqRW);
-WG.bentuk = () => KQ.bentuk(kqRW);
-WG.paksi = () => KQ.paksi(kqRW);
-WG.banyakSatu = () => KQ.banyakSatu(kqRW);
-WG.grafBaca = () => KQ.grafBaca(kqRW);
-WG.k111 = () => KQ.k111(kqRW);
-// 1.1.3
-WG.kesanA = i => KQ.kesanA(kqRW, i);
-WG.kesanC = () => KQ.kesanC(kqRW);
-WG.tandaA = () => KQ.tandaA(kqRW);
-WG.bs = i => KQ.bs(kqRW, [0, 3, 6, 9][i % 4] + wri(0, 1) * [1, 1, 1, -1][i % 4]);
-WG.kesanB = () => KQ.kesanB(kqRW);
-WG.tandaRajah = () => KQ.tandaRajah(kqRW);
-WG.fungsiBaru = () => KQ.fungsiBaru(kqRW);
-WG.k113 = () => KQ.k113(kqRW);
-// 1.1.4
-WG.bentukAm = () => KQ.bentukAm(kqRW);
-WG.semakPunca = i => KQ.semakPunca(kqRW, i);
-WG.fungsiSituasi = () => KQ.fungsiSituasi(kqRW);
-WG.puncaGraf = () => KQ.puncaGraf(kqRW);
-WG.cariK = i => KQ.cariK(kqRW, i);
-WG.bentukPers = () => KQ.bentukPers(kqRW);
-WG.k114 = () => KQ.k114(kqRW);
-// 1.1.6
-WG.faktorA1 = () => KQ.faktorA1(kqRW);
-WG.faktorSepunya = () => KQ.faktorSepunya(kqRW);
-WG.bezaKD = () => KQ.bezaKD(kqRW);
-WG.faktorA = () => KQ.faktorA(kqRW);
-WG.susun = () => KQ.susun(kqRW);
-WG.lakar = () => KQ.lakar(kqRW);
-WG.k116 = () => KQ.k116(kqRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
+Object.keys(KQ).forEach(n => { WG[n] = i => KQ[n](kqRW, i); });
 const WSPLAN = {
-  '1.1.1': [['m', 'kenal', 5], ['m', 'abc', 5], ['m', 'nilaiF', 4], ['m', 'bentuk', 4], ['s', 'paksi', 4], ['s', 'banyakSatu', 2], ['s', 'grafBaca', 3], ['k', 'k111', 3]],
-  '1.1.3': [['m', 'kesanA', 5], ['m', 'kesanC', 5], ['m', 'tandaA', 4], ['m', 'bs', 4], ['s', 'kesanB', 3], ['s', 'tandaRajah', 3], ['s', 'fungsiBaru', 3], ['k', 'k113', 3]],
-  '1.1.4': [['m', 'bentukAm', 5], ['m', 'semakPunca', 5], ['m', 'fungsiSituasi', 4], ['m', 'puncaGraf', 4], ['s', 'cariK', 4], ['s', 'bentukPers', 5], ['k', 'k114', 3]],
-  '1.1.6': [['m', 'faktorA1', 8], ['m', 'faktorSepunya', 5], ['m', 'bezaKD', 5], ['s', 'faktorA', 3], ['s', 'susun', 3], ['s', 'lakar', 3], ['k', 'k116', 3]]
+  '1.1.1': [['m', 'kenal', 5], ['m', 'abc', 4], ['m', 'bentuk', 3], ['m', 'julatA', 2], ['m', 'titikGraf', 4], ['s', 'paksiDua', 4], ['s', 'titikF', 3], ['s', 'diberiPaksi', 2], ['s', 'banyakSatu', 2], ['s', 'garisY', 2], ['s', 'silap1', 3], ['k', 'k1', 6]],
+  '1.1.3': [['m', 'lebar', 4], ['m', 'nilaiC', 4], ['m', 'hitungC', 4], ['m', 'sisiB', 3], ['m', 'gerakC', 2], ['s', 'julatP', 4], ['s', 'tandaABC', 3], ['s', 'padan3', 2], ['s', 'pantul', 2], ['s', 'cariB', 2], ['s', 'silap3', 3], ['k', 'k3', 6]],
+  '1.1.4': [['m', 'luasL', 3], ['m', 'bentukAm', 4], ['m', 'semak', 4], ['m', 'semakFak', 3], ['m', 'puncaGraf', 4], ['m', 'semakGraf', 2], ['s', 'situasi', 5], ['s', 'semakK', 3], ['s', 'cariP', 3], ['s', 'jadualP', 2], ['s', 'duaKad', 2], ['s', 'silap4', 2], ['k', 'k4', 6]],
+  '1.1.6': [['m', 'fak1', 5], ['m', 'fakKh', 5], ['m', 'fakSep', 4], ['m', 'kuasaDua', 2], ['m', 'ciri', 3], ['s', 'fakA', 5], ['s', 'am1', 4], ['s', 'am2', 4], ['s', 'lakar', 5], ['s', 'lakar2', 3], ['s', 'kenalGraf', 2], ['s', 'silap6', 2], ['s', 'tunjuk', 2], ['s', 'segi', 2], ['k', 'k6', 11]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan unik: jawapan + calon salah (teks), ditambah pengisi jika kurang
-function kqOpts(ans, cands, fill) {
+/* =================== GAMES: L = 0 mudah, 1 sederhana, 2 sukar =================== */
+function kqMcq(q, fig, ans, cands, more) {
   const seen = new Set([ans]), w = [];
   for (const c of shuffle(cands)) { if (c == null || seen.has(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const c = fill(k); if (!seen.has(c)) { seen.add(c); w.push(c); } }
-  const opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
+  for (let k = 1; w.length < 3 && k < 80; k++) { const c = more(k); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const o = shuffle([ans, ...w]); return { type: 'mcq', q: kqIt(q), fig, opts: o.map(kqIt), c: o.indexOf(ans) };
 }
-const kqMcq = (q, fig, o) => ({ type: 'mcq', q, fig, opts: o.opts, c: o.c });
-const kqNumFill = v => k => `x = ${fmt(v + (k % 2 ? 1 : -1) * Math.ceil(k / 2))}`;
-const kqPairs = (p, q) => `x = ${fmt(Math.min(p, q))}, ${fmt(Math.max(p, q))}`;
+const kqDel = k => (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+const kqX = v => `x = ${kqS(v)}`;
+const kqDp = (p, q) => { const [u, v] = kqV(p) < kqV(q) ? [p, q] : [q, p]; return kqSama(p, q) ? kqX(p) : `${kqX(u)}, ${kqX(v)}`; };
+const kqB = s => `<b>${s}</b>`;
 const CQGEN = {
-  bentuk: [
-    () => {
-      const a = nz(-5, 5), b = ri(-8, 8), c = nz(-9, 9), e = kqPoly(a, b, c), A = a > 0 ? '∪, titik minimum' : '∩, titik maksimum';
-      return kqMcq(`Apakah bentuk graf f(x) = ${e}?`, kqCard(`f(x) = ${e}`), kqOpts(A, ['∪, titik minimum', '∩, titik maksimum', '∪, titik maksimum', '∩, titik minimum'], k => `${k}`));
-    },
-    () => {
-      const a = nz(-6, 6), b = nz(-9, 9), c = nz(-9, 9), ord = pick([[2, 1, 0], [1, 0, 2], [2, 0, 1]]), terms = [[a, 'x²'], [b, 'x'], [c, '']];
-      const e = kqT(ord.map(i => terms[i])), which = pick(['a', 'b', 'c']), val = { a, b, c }[which];
-      return kqMcq(`Bagi ${e}, apakah nilai <b>${which}</b> dalam bentuk ax² + bx + c?`, kqCard(e), kqOpts(fmt(val), [fmt(-val), fmt(a), fmt(b), fmt(c), fmt(-a), fmt(-c)], k => fmt(val + k + 1)));
-    },
-    () => {
-      const a = pick([1, -1]), h = nz(-3, 3), k = a > 0 ? ri(-4, -1) : ri(1, 4), b = -2 * a * h, c = k + a * h * h, ok = `${a > 0 ? 'a > 0' : 'a < 0'}, c ${c > 0 ? '> 0' : c < 0 ? '< 0' : '= 0'}`;
-      const fig = kqGraf(a, b, c, { xs: [h] });
-      const all = ['a > 0, c > 0', 'a > 0, c < 0', 'a < 0, c > 0', 'a < 0, c < 0', 'a > 0, c = 0', 'a < 0, c = 0'];
-      return kqMcq('Graf y = ax² + bx + c ditunjukkan. Yang manakah <b>benar</b>?', fig, kqOpts(ok, all, k => all[k % 6]));
-    }
-  ],
-  paksi: [
-    () => {
-      const h = nz(-5, 5), b = -2 * h, c = ri(-9, 9), e = kqPoly(1, b, c);
-      return kqMcq(`Apakah paksi simetri graf y = ${e}?`, kqCard(`y = ${e}`), kqOpts(`x = ${fmt(h)}`, [`x = ${fmt(-h)}`, `x = ${fmt(b)}`, `x = ${fmt(-b)}`, `x = ${fmt(c)}`], kqNumFill(h)));
-    },
-    () => {
-      const { a, h, k, b, c } = kqVtx(kqRG, [1, -1, 2, -2], 4), e = kqPoly(a, b, c), tp = kqTp(a);
-      return kqMcq(`Titik ${tp} graf f(x) = ${e} ialah`, kqCard(`f(x) = ${e}`), kqOpts(`(${fmt(h)}, ${fmt(k)})`, [`(${fmt(-h)}, ${fmt(k)})`, `(${fmt(h)}, ${fmt(c)})`, `(${fmt(-h)}, ${fmt(kqVal(a, b, c, -h))})`, `(${fmt(k)}, ${fmt(h)})`], kk => `(${fmt(h)}, ${fmt(k + kk)})`));
-    },
-    () => {
-      const h = ri(-4, 4), d = ri(1, 4), y = ri(-6, 6), x1 = h - d, x2 = h + d;
-      const fig = kqPlot({ x0: Math.min(x1, 0) - 1, x1: Math.max(x2, 0) + 1, y0: Math.min(y, 0) - 2, y1: Math.max(y, 0) + 2, pts: [{ x: x1, y, c: 'pk', l: `(${fmt(x1)}, ${fmt(y)})`, at: 'n' }, { x: x2, y, c: 'pk', l: `(${fmt(x2)}, ${fmt(y)})`, at: 'n' }], label: 'Dua titik pada graf dengan nilai y sama' });
-      return kqMcq(`Titik (${fmt(x1)}, ${fmt(y)}) dan (${fmt(x2)}, ${fmt(y)}) terletak pada graf suatu fungsi kuadratik. Paksi simetrinya ialah`, fig, kqOpts(`x = ${fmt(h)}`, [`x = ${fmt(y)}`, `x = ${fmt(d)}`, `x = ${fmt(x2 - x1)}`, `x = ${fmt(-h)}`], kqNumFill(h)));
-    }
-  ],
-  kesan: [
-    () => {
-      const vals = shuffle(KQAV).slice(0, 4).map(v => v * (Math.random() < .3 ? -1 : 1)), big = vals.reduce((b, v, i) => (Math.abs(v) > Math.abs(vals[b]) ? i : b), 0);
-      const fs = vals.map(v => `y = ${kqCa(v) === '' ? '' : kqCa(v)}x²`);
-      const o = shuffle(fs);
-      return { type: 'mcq', q: 'Graf manakah yang <b>paling sempit</b>?', fig: kqPlot({ x0: -4, x1: 4, y0: -6, y1: 6, fns: vals.map((v, i) => ({ f: x => v * x * x, c: ['tr', 'pk', 'am', 'gr'][i], w: 3 })), label: 'Empat graf y = ax²' }), opts: o, c: o.indexOf(fs[big]) };
-    },
-    () => {
-      const a = pick([1, -1, 2]), b = ri(-5, 5), c1 = ri(-6, 6); let c2; do { c2 = ri(-6, 6); } while (c2 === c1);
-      const d = c2 - c1, A = `${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'}`;
-      return kqMcq(`Graf y = ${kqPoly(a, b, c1)} berubah menjadi y = ${kqPoly(a, b, c2)}. Graf itu bergerak`, kqCard(`c: ${fmt(c1)} → ${fmt(c2)}`, 'a dan b tidak berubah'), kqOpts(A, [`${Math.abs(d)} unit ke ${d > 0 ? 'bawah' : 'atas'}`, `${Math.abs(d)} unit ke kanan`, `${Math.abs(d)} unit ke kiri`, `${Math.abs(c2)} unit ke atas`], k => `${Math.abs(d) + k} unit ke ${d > 0 ? 'atas' : 'bawah'}`));
-    },
-    () => {
-      let h1, h2; do { h1 = ri(-3, 3); h2 = ri(-3, 3); } while (h1 === h2);
-      const c = ri(-5, 5), b2 = -2 * h2;
-      return kqMcq(`Nilai b dalam y = ${kqPoly(1, -2 * h1, c)} ditukar kepada ${fmt(b2)}. Paksi simetri baharu ialah`, kqCard(`b: ${fmt(-2 * h1)} → ${fmt(b2)}`, 'a dan c tidak berubah'), kqOpts(`x = ${fmt(h2)}`, [`x = ${fmt(-h2)}`, `x = ${fmt(b2)}`, `x = ${fmt(h1)}`, `x = ${fmt(c)}`], kqNumFill(h2)));
-    }
-  ],
-  punca: [
-    () => {
-      let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q);
-      return kqMcq(`Punca bagi ${kqFac(p)}${kqFac(q)} = 0 ialah`, kqCard(`${kqFac(p)}${kqFac(q)} = 0`), kqOpts(kqPairs(p, q), [kqPairs(-p, -q), kqPairs(p, -q), kqPairs(-p, q), `x = ${fmt(p * q)}`], k => kqPairs(p + k, q)));
-    },
-    () => {
-      let p, q; do { p = nz(-8, 8); q = nz(-8, 8); } while (p === q || p + q === 0);
-      const e = kqPoly(1, -(p + q), p * q);
-      return kqMcq(`Selesaikan ${e} = 0.`, kqCard(`${e} = 0`), kqOpts(kqPairs(p, q), [kqPairs(-p, -q), kqPairs(p, -q), kqPairs(-p, q), kqPairs(p + q, p * q)], k => kqPairs(p + k, q - k)));
-    },
-    () => {
-      let rr, s; do { rr = nz(-6, 6); s = nz(-6, 6); } while (rr === s || rr + s === 0);
-      const c = rr * s, kk = -(rr + s), e = `x² + kx ${c < 0 ? '−' : '+'} ${Math.abs(c)} = 0`;
-      return kqMcq(`Diberi ${fmt(rr)} ialah punca bagi ${e}. Nilai k ialah`, kqCard(e, `punca x = ${fmt(rr)}`), kqOpts(`k = ${fmt(kk)}`, [`k = ${fmt(-kk)}`, `k = ${fmt(s)}`, `k = ${fmt(rr)}`, `k = ${fmt(c)}`], k => `k = ${fmt(kk + (k % 2 ? 1 : -1) * Math.ceil(k / 2))}`));
-    }
-  ]
+  bentuk: L => {
+    const v = pick(['x', 'y', 'p']);
+    if (L === 0) { if (ri(0, 1)) { const a = nz(-5, 5), U = ['∪, titik minimum', '∩, titik maksimum', '∪, titik maksimum', '∩, titik minimum']; return kqMcq(`Apakah bentuk graf ${kqB(kqF(a, ri(-8, 8), nz(-9, 9)))}?`, '', U[a > 0 ? 0 : 1], U, () => ''); } const b = nz(-7, 7), c = nz(-9, 9); return kqMcq('Yang manakah ungkapan kuadratik dalam satu pemboleh ubah?', '', kqP(ri(2, 5), b, c, v), [kqNb(kqT([[1, v + '³'], [b, v]])), kqNb(kqT([[b, v], [c, '']])), kqNb(`${v}² + ${fr(ri(2, 7), v)}`), kqNb(`${v}² + ${ri(2, 6)}n`)], () => ''); }
+    if (L === 1) { const D = { a: nz(-6, 6), b: nz(-9, 9), c: nz(-9, 9) }, w = pick(['a', 'b', 'c']), T = shuffle([[D.a, v + '²'], [D.b, v], [D.c, '']]), z = D[w]; return kqMcq(`Bagi ungkapan ${kqB(kqNb(kqT(T)))}, apakah nilai ${w}?`, '', fmt(z), [D.a, D.b, D.c, -z].map(fmt), k => fmt(z + kqDel(k))); }
+    const a = pick([1, -1]), h = pick([-2, -1, 1, 2]), c = pick([-3, -2, 2, 3]), t = (x, y, z) => `a ${x > 0 ? '>' : '<'} 0, b ${y > 0 ? '>' : '<'} 0, c ${z > 0 ? '>' : '<'} 0`, b = -a * h; return kqMcq('Graf ini ialah graf bagi f(x) = ax² + bx + c. Yang manakah betul?', kqSk(a, 2 * b, c), t(a, b, c), [t(-a, b, c), t(a, -b, c), t(a, b, -c), t(-a, -b, c)], () => '');
+  },
+  paksi: L => {
+    if (L === 0) { const [p, q] = pick([[-2, 6], [-1, 5], [1, 7], [-6, 2], [-5, -1], [2, 8], [-7, 1]]), a = pick([1, -1]), [b, c] = kqDr([p, q]), h = (p + q) / 2; return kqMcq('Apakah persamaan paksi simetri bagi graf ini?', kqSk(a, a * b, a * c, { x1: fmt(p), x2: fmt(q) }), kqX(h), [`y = ${fmt(h)}`, kqX(q - p), kqX(p + q), kqX(-h)], k => kqX(h + kqDel(k))); }
+    const a = pick([1, -1, 2, -2]), h = nz(-4, 4), k = nz(-8, 8), b = -2 * a * h, c = k + a * h * h;
+    if (L === 1) return kqMcq(`Apakah persamaan paksi simetri bagi graf ${kqB(kqF(a, b, c))}?`, '', kqX(h), [kqX(-h), kqX(b), kqX(c), kqX(2 * h)], z => kqX(h + kqDel(z)));
+    return kqMcq(`Apakah titik ${kqJ2(a)} bagi graf ${kqB(kqF(a, b, c))}?`, '', P(h, k), [P(-h, k), P(h, c), P(k, h), P(-h, kqV(kqNil(a, b, c, -h)))], z => P(h, k + kqDel(z)));
+  },
+  kesan: L => {
+    if (L === 0) { if (ri(0, 1)) { const a = nz(-4, 4), b = nz(-8, 8), c = nz(-9, 9); return kqMcq(`Apakah pintasan-y bagi graf ${kqB(kqF(a, b, c))}?`, '', fmt(c), [a, b, -c].map(fmt), k => fmt(c + kqDel(k))); } const s = pick([1, -1]), A = shuffle(KQAA).slice(0, 4), m = A.reduce((u, v) => (kqV(v) < kqV(u) ? v : u)), F = a => kqF(kqMul(a, s), 0, 0); return kqMcq('Graf yang manakah paling lebar?', '', F(m), A.map(F), () => ''); }
+    if (L === 1) { const a = pick([1, 2, 3, -1, -2]), b = pick([0, nz(-8, 8), nz(-8, 8)]), O = ['Di sebelah kiri paksi-y', 'Di sebelah kanan paksi-y', 'Pada paksi-y', 'Pada paksi-x']; return kqMcq(`Di manakah paksi simetri bagi graf ${kqB(kqF(a, b, nz(-9, 9)))}?`, '', O[b === 0 ? 2 : a * b > 0 ? 0 : 1], O, () => ''); }
+    if (ri(0, 1)) { const a = pick([1, 2, -1]), b = nz(-6, 6), c = nz(-9, 9), x = pick([-2, -1, 2, 3]), y = kqV(kqNil(a, b, c, x)); return kqMcq(`Graf ${kqB(kqNb(`f(x) = ${kqT([[a, 'x²'], [b, 'x']])} + c`))} melalui titik ${P(x, y)}. Apakah nilai c?`, '', fmt(c), [y, y - a * x * x + b * x, y + a * x * x + b * x, y + a * x * x - b * x].map(fmt), k => fmt(c + kqDel(k))); }
+    const a = pick([1, -1]), b = nz(-7, 7), c = nz(-9, 9); return kqMcq(`Graf ${kqB(kqF(a, b, c))} dipantulkan pada paksi-x. Apakah fungsi yang baharu?`, '', kqF(-a, -b, -c), [kqF(-a, b, c), kqF(a, -b, c), kqF(-a, -b, c), kqF(a, b, -c)], () => '');
+  },
+  punca: L => {
+    let p, q; do { p = nz(-8, 8); q = nz(-8, 8); } while (p === q || p + q === 0); const [b, c] = kqDr([p, q]), W = [kqDp(-p, -q), kqDp(p, -q), kqDp(-p, q)], mo = k => kqDp(p + k, q);
+    if (L === 0) { if (ri(0, 1)) return kqMcq(`Apakah punca bagi persamaan ${kqB(`${kqFk(1, b, c).E} = 0`)}?`, '', kqDp(p, q), W, mo); const [u, v] = pick(KQFR.slice(0, 9)), a = pick([1, -1]), [B, C] = kqDr([u, v]); return kqMcq('Apakah punca bagi persamaan f(x) = 0?', kqSk(a, a * B, a * C, { x1: fmt(u), x2: fmt(v), c: fmt(a * C) }), kqDp(u, v), [kqDp(-u, -v), kqX(a * C), kqDp(u, a * C), kqDp(-u, v)], k => kqDp(u - k, v)); }
+    if (L === 1) return kqMcq(`Apakah punca bagi persamaan ${kqB(`${kqP(1, b, c)} = 0`)}?`, '', kqDp(p, q), W, mo);
+    if (ri(0, 1)) { const D = pick(KQFA.filter(d => d[0] > 0)), [u, v] = kqFk(...D).R; return kqMcq(`Apakah punca bagi persamaan ${kqB(`${kqP(...D)} = 0`)}?`, '', kqDp(u, v), [kqDp(kqNeg(u), kqNeg(v)), kqDp(u, kqNeg(v)), kqDp(kqNeg(u), v), kqDp(kqMul(u, D[0]), v)], k => kqDp(u, kqAdd(v, k))); }
+    return kqMcq(`Diberi ${fmt(p)} ialah punca bagi persamaan ${kqB(`${kqNb(`x² + kx${kqK(c)}`)} = 0`)}. Apakah nilai k?`, '', fmt(b), [-b, q, p, c].map(fmt), k => fmt(b + kqDel(k)));
+  }
 };
 const CQT = { bentuk: 'Bentuk & pekali', paksi: 'Paksi simetri & titik', kesan: 'Kesan a, b, c', punca: 'Punca & pemfaktoran' };
-function kqCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.bentuk;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return fns[k]();
-}
-function gq(level) {
-  const pool = level === 0 ? ['bentuk', 'bentuk', 'paksi', 'kesan', 'punca'] : Object.keys(CQT);
-  return kqCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return kqCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const kqLv = v => Math.max(0, Math.min(2, v | 0));
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](kqLv(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](kqLv(level)); }

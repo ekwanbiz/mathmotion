@@ -1,837 +1,454 @@
 'use strict';
 /* =================== GARIS LURUS · SOALAN BAB 9 GARIS LURUS (Tingkatan 3) =================== */
-// QV: cara tanya · GEN: Latihan Kelas · WG/WSPLAN: bank Lembaran Kerja · gq: Cabaran 60 Saat · CQT/cq: game kelas
-// Dimuat selepas teras/asas.js. Semua nama global di sini berawalan "gl" / "GL" supaya tidak bertembung dengan teras.
+// Semua nama global berawalan "gl" / "GL". Gaya ayat: ikut cara buku teks bertanya (satu arahan, satu ayat).
+// Masalah sukar ditulis penuh satu per satu dalam GLK1 – GLK7 bersama set nombor yang disemak.
+// Teks ditulis biasa ("y = 2x + 3"); glIt() mencondongkan pemboleh ubah dan nama titik sebelum dipapar.
 
-/* =================== pembantu nombor nisbah [pengangka, penyebut] =================== */
+/* =================== nombor nisbah [pengangka, penyebut] =================== */
 const glGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 const glQ = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = glGcd(n, d) || 1; n /= g; d /= g; return [n === 0 ? 0 : n, d]; };
-const glR = x => (Array.isArray(x) ? glQ(x[0], x[1]) : glQ(x, 1));          // nombor atau [n,d] -> [n,d] termudah
+const glR = x => (Array.isArray(x) ? glQ(x[0], x[1]) : glQ(x, 1));
 const glAdd = (a, b) => { a = glR(a); b = glR(b); return glQ(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); };
-const glSub = (a, b) => { b = glR(b); return glAdd(a, [-b[0], b[1]]); };
+const glNeg = a => { a = glR(a); return glQ(-a[0], a[1]); };
+const glSub = (a, b) => glAdd(a, glNeg(b));
 const glMul = (a, b) => { a = glR(a); b = glR(b); return glQ(a[0] * b[0], a[1] * b[1]); };
 const glDiv = (a, b) => { a = glR(a); b = glR(b); return glQ(a[0] * b[1], a[1] * b[0]); };
-const glNeg = a => { a = glR(a); return glQ(-a[0], a[1]); };
 const glAbs = a => { a = glR(a); return [Math.abs(a[0]), a[1]]; };
 const glIsInt = a => glR(a)[1] === 1;
 const glSama = (a, b) => { a = glR(a); b = glR(b); return a[0] === b[0] && a[1] === b[1]; };
 const glV = a => { a = glR(a); return a[0] / a[1]; };
-// paparan: pecahan bertingkat kecil (sup/sub), tanda tolak sebenar (−)
 const glS = a => { a = glR(a); if (a[1] === 1) return fmt(a[0]); return (a[0] < 0 ? '−' : '') + fr(Math.abs(a[0]), a[1]); };
-const glT = a => { a = glR(a); return a[1] === 1 ? fmt(a[0]) : (a[0] < 0 ? '−' : '') + Math.abs(a[0]) + '/' + a[1]; };   // teks biasa (rajah SVG)
 const glPr = a => (glV(a) < 0 ? `(${glS(a)})` : glS(a));
-const glPt = (x, y) => `(${glS(x)}, ${glS(y)})`;
-const glNum = x => String(Math.round(x * 1000) / 1000).replace('-', '−');
-// sebutan pemboleh ubah: pekali 1 / −1 / integer / pecahan
 const glCo = (q, v = 'x') => { q = glR(q); if (q[0] === 1 && q[1] === 1) return v; if (q[0] === -1 && q[1] === 1) return '−' + v; return glS(q) + v; };
 const glK = (q, lead) => { q = glR(q); if (q[0] === 0) return lead ? '0' : ''; return lead ? glS(q) : (q[0] < 0 ? ' − ' : ' + ') + glS(glAbs(q)); };
 const glRhs = (m, c, v = 'x') => (glV(m) === 0 ? glK(c, true) : glCo(m, v) + glK(c));
-const glEq = (m, c, y = 'y', x = 'x') => `${y} = ${glRhs(m, c, x)}`;
-// ax + by = c (integer)
-function glAm(a, b, c, x = 'x', y = 'y') {
-  let s = a ? glCo(a, x) : '';
-  if (b) s = s ? s + (b < 0 ? ' − ' : ' + ') + glCo(Math.abs(b), y) : glCo(b, y);
-  return `${s} = ${fmt(c)}`;
-}
-// bentuk pintasan x/a + y/b = 1
-const glFv = (v, a) => fr(v, typeof a === 'number' ? fmt(a) : a);
-// teks langkah: (A) / (B), a/b → pecahan bertingkat (25 Nov). Bukan untuk rajah (fig).
-const GLFXOP = String.raw`\((?:[^()]|\([^()]*\))*\)|\d+(?:\.\d+)?|[A-Za-z]+`;
-const GLFXRE = new RegExp(String.raw`(?<![\w.>])(${GLFXOP})( ?)\/\2(${GLFXOP})(?!\w)`);
-const glUnP = x => (/^\((?:[^()]|\([^()]*\))*\)$/.test(x) ? x.slice(1, -1) : x);
-function glFx(s) {
-  if (typeof s !== 'string') return s;
-  s = s.replace(/[½⅓⅔¼¾]/g, c => ({ '½': fr(1, 2), '⅓': fr(1, 3), '⅔': fr(2, 3), '¼': fr(1, 4), '¾': fr(3, 4) }[c]));
-  if (!s.includes('/')) return s;
-  for (let k = 0; k < 20; k++) {
-    const m = s.match(GLFXRE); if (!m) break;
-    if (/^[A-Za-z]{3,}$/.test(m[1]) || /^[A-Za-z]{3,}$/.test(m[3])) break;
-    s = s.slice(0, m.index) + fr(glUnP(m[1]), glUnP(m[3])) + s.slice(m.index + m[0].length);
-  }
-  return s;
-}
-function glFxO(o) {
-  if (typeof o === 'string') return glFx(o);
-  if (Array.isArray(o)) return o.map(glFxO);
-  if (o && typeof o === 'object') for (const k in o) if (!/fig/i.test(k) && k !== 'type') o[k] = glFxO(o[k]);
-  return o;
-}
-const glPin = (a, b) => `${glFv('x', a)} ${b < 0 ? '−' : '+'} ${glFv('y', Math.abs(b))} = 1`;
-// bentuk am integer (a > 0, atau b > 0 jika a = 0) bagi y = mx + c
+const glNb = s => s.replace(/ ([=+−]) /g, '\u00a0$1\u00a0');      // persamaan pendek tidak dipecahkan ke baris baharu
+const glEq = (m, c, y = 'y', x = 'x') => glNb(`${y} = ${glRhs(m, c, x)}`);
+// a·x + b·y (tanpa "= c")
+const glKiri = (a, b, x = 'x', y = 'y') => (a ? glCo(a, x) + (b ? (glV(b) < 0 ? ' − ' : ' + ') + glCo(glAbs(b), y) : '') : glCo(b, y));
+const glAm = (a, b, c) => glNb(`${glKiri(a, b)} = ${glS(c)}`);
+// bentuk x/a + y/b = 1
+const glPin = (a, b) => glNb(`${a < 0 ? '−' : ''}${fr('x', a < 0 ? -a : a)} ${b < 0 ? '−' : '+'} ${fr('y', b < 0 ? -b : b)} = 1`);
+// bentuk am integer termudah bagi y = mx + c, pekali x positif
 function glAmOf(m, c) {
-  m = glR(m); c = glR(c);
-  const L = m[1] * c[1] / glGcd(m[1], c[1]);
-  let a = -m[0] * (L / m[1]), b = L, k = c[0] * (L / c[1]);
-  if (a < 0 || (a === 0 && b < 0)) { a = -a; b = -b; k = -k; }
-  const g = glGcd(glGcd(a, b), k) || 1;
-  return [a / g, b / g, k / g === 0 ? 0 : k / g];
+  m = glR(m); c = glR(c); const L = m[1] * c[1] / glGcd(m[1], c[1]);
+  let a = -m[0] * (L / m[1]), b = L, k = c[0] * (L / c[1]); if (a < 0 || (a === 0 && b < 0)) { a = -a; b = -b; k = -k; }
+  const g = glGcd(glGcd(a, b), k) || 1; return [a / g, b / g, k / g === 0 ? 0 : k / g];
 }
-// rawak: glRG untuk Latihan Kelas / games, glRW (berbenih) untuk Lembaran Kerja
+// m(x) + c dengan nilai x digantikan: 3(−2) + 1
+const glGn = (m, x, c = 0) => { const q = glR(m), s = q[0] === 1 && q[1] === 1 ? glS(x) : q[0] === -1 && q[1] === 1 ? `−(${glS(x)})` : `${glS(m)}(${glS(x)})`; return s + glK(c); };
+const glGnAm = (a, b, x, y) => `${glGn(a, x)} ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? (y < 0 ? `(${fmt(y)})` : fmt(y)) : `${Math.abs(b)}(${fmt(y)})`}`;
 const glRG = { i: (a, b) => ri(a, b), p: a => pick(a), f: () => Math.random(), n: (a, b) => nz(a, b) };
 const glRW = { i: (a, b) => wri(a, b), p: a => wpick(a), f: () => WR(), n: (a, b) => wnz(a, b) };
 const glShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const glIdx = (r, i, n) => (i == null ? r.i(0, n - 1) : i % n);
+const glDan = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+const GLMF = [[1, 2], [-1, 2], [2, 3], [-2, 3], [3, 2], [-3, 2], [1, 3], [-1, 3], [3, 4], [-3, 4], [1, 4], [-1, 4], [5, 2], [-5, 2]];
+const GLN = ['Aina', 'Hakim', 'Mei Xin', 'Wei Jie', 'Kavitha', 'Arvind', 'Nurin', 'Jeffrey'];
+const glPt = (n, p) => `${n}(${p.map(glS).join(', ')})`;
+const GLH2 = [['A', 'B'], ['P', 'Q'], ['M', 'N'], ['R', 'S'], ['E', 'F'], ['K', 'L'], ['G', 'H']];
 
-/* =================== data bersama =================== */
-const GLMF = [[1, 2], [-1, 2], [2, 3], [-2, 3], [3, 2], [-3, 2], [1, 3], [-1, 3], [3, 4], [-3, 4], [1, 4], [-1, 4], [5, 2], [-5, 2], [4, 3], [-4, 3]];
-const GLH2 = [['A', 'B'], ['P', 'Q'], ['M', 'N'], ['R', 'S'], ['C', 'D'], ['E', 'F'], ['K', 'L'], ['G', 'H']];
-const GLL1 = ['AB', 'PQ', 'MN', 'RS', 'CD', 'EF', 'KL', 'GH'];
-const GLT = ['T', 'P', 'K', 'R', 'M'];
-const glM = (r, pf = .3) => (r.f() < pf ? r.p(GLMF) : [r.n(-5, 5), 1]);      // kecerunan rawak
-const glMi = (r, a = 4) => [r.n(-a, a), 1];                                  // kecerunan integer
+const GLPAB = glPin('a', 'b');
 
-/* =================== rajah =================== */
-function glBox(xs, ys) {
-  let x0 = Math.min(0, ...xs) - 1, x1 = Math.max(0, ...xs) + 1, y0 = Math.min(0, ...ys) - 1, y1 = Math.max(0, ...ys) + 1;
-  while (x1 - x0 < 8) { x0--; if (x1 - x0 < 8) x1++; }
-  while (y1 - y0 < 6) { y0--; if (y1 - y0 < 6) y1++; }
-  return { x0, x1, y0, y1 };
-}
+/* =================== teks condong =================== */
+const GLSKIP = /(?<=^|[\s>])\([a-e]\)(?=\s|$)|(?<=\d |dalam |setiap )m(?=[²³\s,.;?)]|$)|(?<=m\/)j|RM|(?<=baju-)T/;
+const GLVAR = /(?<![A-Za-z&])(?:mx|hx|kx|px|ky|hy|qy|ax|by|[A-Z]{2,4}|[A-Za-z])(?![A-Za-z;])/;
+const GLTOK = new RegExp(`(${GLSKIP.source})|(${GLVAR.source})`, 'g');
+const glItt = (s, a, b) => String(s).split(/(<\/?[a-z][^>]*>)/).map(t => (/^<\/?[a-z]/.test(t) ? t : t.replace(GLTOK, (m, sk, v) => (sk ? sk : a + v + b)))).join('');
+const glIt = s => glItt(s, '<i>', '</i>').replace(/ < /g, ' &lt; ');
+const glSv = s => glItt(s, '<tspan font-style="italic">', '</tspan>');
+
+/* =================== QV & pembina soalan =================== */
+const QV = { gl: [d => ({ q: d.q })] };
+const glJ = (cerita, ...bhg) => `<span class="qj">${cerita}${bhg.map((b, i) => `<span class="bh"><b>(${'abcde'[i]})</b> ${b}</span>`).join('')}</span>`;
+const glA = (...a) => a.map((x, i) => `(${'abcde'[i]}) ${x}`).join('<br>');
+const glTbl = (kepala, baris) => `<table class="jd"><thead><tr>${kepala.map(k => `<th>${glIt(k)}</th>`).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(c => `<td>${glIt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const glO = (q, ans, work, fig, figAns, kind) => GEN_LQ('gl', { q: glIt(q), ans: glIt(ans), work: work.map(glIt) }, Object.assign({}, fig ? { fig } : {}, figAns ? { figAns } : {}, kind ? { kind } : {}));
+const glOo = o => glO(o.q, o.ans, o.work, o.fig, o.figAns, o.kind);
+
+/* =================== rajah: satah Cartes ikut skala ===================
+   P: titik rujukan untuk menentukan julat · L: [{ a, b, seg, c, t (petunjuk), e (nama di hujung) }] · pts: [{ x, y, l, d (arah label), c }]
+   grid: petak dan nombor paksi · bebas: skala x dan y berlainan · xl, yl: nama paksi · T: [{ x, y, s, anc }] teks · F: poligon berlorek */
+const GLD = { n: [0, -16, 'middle'], s: [0, 19, 'middle'], e: [12, 0, 'start'], w: [-12, 0, 'end'], ne: [9, -13, 'start'], nw: [-9, -13, 'end'], se: [9, 16, 'start'], sw: [-9, 16, 'end'] };
+const glTx = (x, y, s, c = 'tx', sz = 16, anc = 'middle') => ['fill:none;stroke:var(--diag);stroke-width:4px', `fill:var(--${c})`].map((g, i) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" style="${g}"${i ? '' : ' aria-hidden="true" stroke-linejoin="round"'} font-size="${sz}" font-weight="700" text-anchor="${anc}" dominant-baseline="central">${glSv(s)}</text>`).join('');   // lapisan pertama: tepi supaya label tidak bertindih dengan garis
+const glPanah = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L; return `<line x1="${x1}" y1="${y1}" x2="${x2 - 7 * ux}" y2="${y2 - 7 * uy}" style="stroke:var(--tx)" stroke-width="2.2"/><polygon points="${x2},${y2} ${x2 - 11 * ux - 5 * uy},${y2 - 11 * uy + 5 * ux} ${x2 - 11 * ux + 5 * uy},${y2 - 11 * uy - 5 * ux}" style="fill:var(--tx)"/>`; };
 function glClip(p, q, b) {
   const dx = q[0] - p[0], dy = q[1] - p[1]; let t0 = -Infinity, t1 = Infinity;
   const lim = (d, s, lo, hi) => { if (d === 0) return; let a = (lo - s) / d, c = (hi - s) / d; if (a > c) [a, c] = [c, a]; t0 = Math.max(t0, a); t1 = Math.min(t1, c); };
   lim(dx, p[0], b.x0, b.x1); lim(dy, p[1], b.y0, b.y1);
-  return [[+(p[0] + t0 * dx).toFixed(3), +(p[1] + t0 * dy).toFixed(3)], [+(p[0] + t1 * dx).toFixed(3), +(p[1] + t1 * dy).toFixed(3)]];
+  return [[p[0] + t0 * dx, p[1] + t0 * dy], [p[0] + t1 * dx, p[1] + t1 * dy]];
 }
-// dua titik pada garis y = mx + c (untuk dilukis)
 const glTwo = (m, c) => { m = glR(m); const c0 = glV(c); return [[0, c0], [m[1], c0 + m[0]]]; };
-function glPlane(o) {
-  const xs = [], ys = [];
-  (o.pts || []).forEach(p => { xs.push(p.x); ys.push(p.y); });
-  const b = o.box || glBox(xs.length ? xs : [0], ys.length ? ys : [0]), items = [];
-  (o.lines || []).forEach(l => { const [p, q] = l.seg ? [l.a, l.b] : glClip(l.a, l.b, b); items.push({ t: 'line', a: p, b: q, c: l.c || 'am', w: l.w || 4, dash: l.dash }); });
-  (o.texts || []).forEach(t => items.push(Object.assign({ t: 'text' }, t)));
-  (o.pts || []).forEach(p => {
-    const right = p.x > (b.x0 + b.x1) / 2, top = p.y >= b.y1 - .6;
-    items.push({ t: 'pt', x: p.x, y: p.y, c: p.c || 'tx', l: p.l, dx: right ? -12 : 12, dy: top ? 28 : -12, anchor: right ? 'end' : 'start' });
-  });
-  return plot(Object.assign({}, b, { items, label: o.label || 'Satah Cartes' }));
+const glGs = (m, c, o) => { const [a, b] = glTwo(m, c); return Object.assign({ a, b }, o); };
+function glG(o) {
+  const xs = [0, ...(o.P || []).map(p => p[0])], ys = [0, ...(o.P || []).map(p => p[1])], g = o.grid, mg = o.mg ?? (g ? 1 : Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * .13);
+  const b = o.box || { x0: Math.min(...xs) - mg, x1: Math.max(...xs) + mg, y0: Math.min(...ys) - mg, y1: Math.max(...ys) + mg }, { x0, x1, y0, y1 } = b;
+  const lg = (o.L || []).filter(l => l.t), padL = o.bebas ? 52 : o.padL || 30, padR = o.padR || 34, T = 34 + lg.length * 24, MW = 340, MH = o.MH || 320;
+  let ux = MW / (x1 - x0), uy = MH / (y1 - y0); if (!o.bebas) ux = uy = Math.min(ux, uy);
+  const W = (x1 - x0) * ux, H = (y1 - y0) * uy, gs = Math.max(0, (260 - W) / 2), L = padL + gs, X = x => +(L + (x - x0) * ux).toFixed(1), Y = y => +(T + (y1 - y) * uy).toFixed(1);
+  const lx = o.lx || (x1 - x0 > 13 ? 2 : 1), ly = o.ly || (y1 - y0 > 13 ? 2 : 1), gx = o.gx || (o.bebas ? lx : 1), gy = o.gy || (o.bebas ? ly : 1), ke = (lo, hi, s) => { const v = []; for (let k = Math.ceil(lo / s - 1e-9); k * s <= hi + 1e-9; k++) v.push(+(k * s).toFixed(4)); return v; };
+  let s = '';
+  (o.F || []).forEach(f => { s += `<polygon points="${f.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}" style="fill:var(--tr);fill-opacity:.22"/>`; });
+  if (g) { ke(x0, x1, gx).forEach(x => { s += `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${T + H}" style="stroke:var(--mu)" stroke-opacity=".28"/>`; }); ke(y0, y1, gy).forEach(y => { s += `<line x1="${L}" y1="${Y(y)}" x2="${L + W}" y2="${Y(y)}" style="stroke:var(--mu)" stroke-opacity=".28"/>`; }); }
+  s += glPanah(L, Y(0), L + W + 14, Y(0)) + glPanah(X(0), T + H, X(0), T - 12);
+  if (g) { ke(x0, x1, lx).forEach(x => { if (x) s += glTx(X(x), Y(0) + 14, fmt(x), 'tx', 13); }); ke(y0, y1, ly).forEach(y => { if (y) s += glTx(X(0) - 7, Y(y), fmt(y), 'tx', 13, 'end'); }); }
+  s += o.noO ? '' : glTx(X(0) - (o.Oe ? -10 : 10), Y(0) + 13, 'O', 'tx', 15);
+  s += o.yl ? glTx(6, 14, o.yl, 'tx', 14, 'start') + glTx(L + W + 14, T + H + 40, o.xl, 'tx', 14, 'end') : glTx(L + W + 24, Y(0), 'x', 'tx', 17) + glTx(X(0) + 15, T - 12, 'y', 'tx', 17);
+  lg.forEach((l, i) => { const y = 14 + i * 24; s += `<line x1="8" y1="${y}" x2="34" y2="${y}" style="stroke:var(--${l.c || 'pu'})" stroke-width="3.5"/>` + glTx(42, y, l.t, l.c || 'pu', 15, 'start'); });
+  (o.L || []).forEach(l => { const [p, q] = l.seg ? [l.a, l.b] : glClip(l.a, l.b, b), col = l.c || 'pu'; s += `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" style="stroke:var(--${col})" stroke-width="3" stroke-linecap="round"${l.dash ? ' stroke-dasharray="8 6"' : ''}/>`; if (l.e) { const [u, v] = l.ek ? [p, q] : [q, p], d = Math.hypot((u[0] - v[0]) * ux, (u[1] - v[1]) * uy); s += glTx(X(u[0]) + (u[0] - v[0]) * ux / d * 13, Y(u[1]) - (u[1] - v[1]) * uy / d * 13, l.e, col, 17); } });
+  (o.pts || []).forEach(p => { const d = GLD[p.d || 'ne'], c = p.c || 'pk'; s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.8" style="fill:var(--${c})"/>` + (p.l ? glTx(X(p.x) + d[0], Y(p.y) + d[1], p.l, c, 15, d[2]) : ''); });
+  (o.T || []).forEach(t => { s += glTx(X(t.x) + (t.dx || 0), Y(t.y) + (t.dy || 0), t.s, t.c || 'tx', t.sz || 15, t.anc || 'middle'); });
+  return `<svg viewBox="0 0 ${(L + W + padR + gs).toFixed(1)} ${(T + H + (o.yl ? 54 : 26)).toFixed(1)}" role="img" aria-label="${esc(o.label || 'Garis lurus pada satah Cartes')}" font-family="Inter, sans-serif">${s}</svg>`;
 }
-const glLegs = (x1, y1, x2, y2) => ({
-  lines: [{ a: [x1, y1], b: [x2, y1], c: 'pk', w: 3, dash: true, seg: true }, { a: [x2, y1], b: [x2, y2], c: 'tr', w: 3, dash: true, seg: true }],
-  texts: [{ x: (x1 + x2) / 2, y: y1 + (y2 > y1 ? -.45 : .3), s: fmt(x2 - x1), c: 'pk', size: 17 }, { x: x2 + (x2 > x1 ? .5 : -.5), y: (y1 + y2) / 2, s: fmt(y2 - y1), c: 'tr', size: 17 }]
-});
-// label garis di hujung yang dipotong (teks biasa)
-function glLineLab(m, c, s, col, b) {
-  const [p, q] = glTwo(m, c), [, e] = glClip(p, q, b), [s0] = glClip(p, q, b);
-  const end = e[1] > s0[1] ? e : s0, x = Math.max(b.x0 + 1.2, Math.min(b.x1 - 1.2, end[0])), y = Math.max(b.y0 + .6, Math.min(b.y1 - .4, end[1] - .45));
-  return { x, y, s, c: col, size: 17 };
-}
-// rajah games (gSvg teras, R = 6)
-const GLR = 6, GLGB = { x0: -GLR, x1: GLR, y0: -GLR, y1: GLR };
-const glGLine = (m, c, col, w = .13) => { const [p, q] = glClip(...glTwo(m, c), GLGB); return gLine(p, q, col, w); };
-const glGFig = (pts, lines, label) => gSvg(GLR, (lines || []).map(([m, c, col]) => glGLine(m, c, col || 'am')).join('') + (pts || []).map(([x, y, c, l]) => gPt(x, y, c, l)).join(''), label || 'Satah Cartes');
+const glPoli = (pts, c = 'pu') => pts.map((p, i) => ({ a: p, b: pts[(i + 1) % pts.length], seg: true, c }));
 
-/* =================== jalan kerja bersama =================== */
-// tukar ax + by = c kepada y = mx + c
-function glWAm(a, b, c) {
-  const m = glQ(-a, b), k = glQ(c, b), w = [];
-  w.push(`${glCo(b, 'y')} = ${glRhs(-a, c)}`);
-  if (b !== 1) w.push(`Bahagi setiap sebutan dengan ${glPr(b)}: ${glEq(m, k)}`);
-  return { m, c: k, w };
-}
-// cari c daripada m dan titik
-const glWc = (m, x, y) => { const c = glSub(y, glMul(m, x)); return { c, w: [`Gantikan ${glPt(x, y)} ke dalam y = ${glCo(m)} + c: ${glS(y)} = ${glS(m)}(${glS(x)}) + c`.replace(/= (−?)1\(/, '= $1('), `c = ${glS(y)} − ${glPr(glMul(m, x))} = ${glS(c)}`] }; };
-const glW2 = (x1, y1, x2, y2) => { const m = glQ(y2 - y1, x2 - x1); return { m, w: [`m = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${fmt(y2 - y1)}/${par(x2 - x1)} = ${glS(m)}`] }; };
+/* =================== langkah bersama =================== */
+const glLm = (A, B) => { const dy = B[1] - A[1], dx = B[0] - A[0], m = glQ(dy, dx); return `m = ${fr(`${fmt(B[1])} − ${par(A[1])}`, `${fmt(B[0])} − ${par(A[0])}`)}${dx === 1 ? '' : ` = ${fr(fmt(dy), fmt(dx))}`}${dx !== 1 && glS(m) === fr(dy, dx) ? '' : ` = ${glS(m)}`}`; };
+const glMc = (A, B) => { const m = glQ(B[1] - A[1], B[0] - A[0]); return { m, c: glSub(A[1], glMul(m, A[0])) }; };
+const glLc = (m, p) => { const t = glMul(m, p[0]), c = glSub(p[1], t); return [`Gantikan m = ${glS(m)}, x = ${glS(p[0])} dan y = ${glS(p[1])} ke dalam y = mx + c.`, `${glS(p[1])} = ${glGn(m, p[0])} + c`, `c = ${glS(p[1])} − ${glPr(t)} = ${glS(c)}`]; };
+const glLa = (a, b, c) => (b === 1 ? [`${glEq(-a, c)}`] : [`${glCo(b, 'y')} = ${glRhs(-a, c)}`, `Bahagi setiap sebutan dengan ${b < 0 ? `(${fmt(b)})` : b}: ${glEq(glQ(-a, b), glQ(c, b))}`]);
+const glLx = (m, c) => [`Pada pintasan-x, y = 0: 0 = ${glRhs(m, c)}`, `x = ${glS(glDiv(glNeg(c), m))}`];
+const glMaka = E => `Maka, persamaan garis lurus itu ialah ${E}.`;
+const GLPN = [[4, 3], [6, 2], [3, 6], [8, 4], [5, -2], [-4, 8], [-3, 6], [6, -4], [9, 3], [-6, 3], [3, -9], [10, 5], [-2, 6], [8, -6], [5, 10], [-5, -10], [-3, -2], [7, 14]];   // [pintasan-x, pintasan-y]
+const glAb = (a, b) => { const L = Math.abs(a * b) / glGcd(a, b); let p = L / a, q = L / b, c = L; if (p < 0) { p = -p; q = -q; c = -c; } return [p, q, c]; };   // pintasan -> ax + by = c
 
-/* =================== QV: bank cara tanya =================== */
-const QV = {
-  /* ---------- 9.1.1 Persamaan y = mx + c ---------- */
-  mcBaca: [
-    ({ E }) => ({ q: `Nyatakan kecerunan dan pintasan-y bagi garis lurus ${E}.` }),
-    ({ E, L }) => ({ q: `Garis lurus ${L} mempunyai persamaan ${E}. Apakah kecerunan dan pintasan-y garis lurus itu?` }),
-    ({ E }) => ({ q: `Bagi garis lurus ${E}, tulis nilai m dan nilai c.` }),
-    ({ E, ms, cs, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata garis lurus ${E} mempunyai kecerunan ${cs} dan pintasan-y ${ms}. Adakah ${N} betul?` }, salah(N, ans, `${N} tertukar m dengan c. Kecerunan ialah pekali x, manakala pintasan-y ialah pemalar.`)); },
-    ({ E }) => ({ q: `Lengkapkan: Bagi garis lurus ${E}, kecerunan = ___ dan pintasan-y = ___` })
-  ],
-  mcTulis: [
-    ({ ms, cs }) => ({ q: `Tulis persamaan garis lurus yang mempunyai kecerunan ${ms} dan pintasan-y ${cs}.` }),
-    ({ ms, cs }) => ({ q: `Sebuah garis lurus memotong paksi-y pada titik (0, ${cs}) dan kecerunannya ialah ${ms}. Tulis persamaan garis lurus itu.` }),
-    ({ ms, cs, L }) => ({ q: `Garis lurus ${L} mempunyai pintasan-y ${cs} dan kecerunan ${ms}. Nyatakan persamaan ${L} dalam bentuk y = mx + c.` }),
-    ({ ms, cs, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menulis persamaan garis lurus yang berkecerunan ${ms} dan mempunyai pintasan-y ${cs} sebagai ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `Dalam y = mx + c, kecerunan m ialah pekali x dan pintasan-y c ialah pemalar.`)); }
-  ],
-  mcMendatar: [
-    ({ pt, ax }) => ({ q: `Tulis persamaan garis lurus yang melalui titik ${pt} dan selari dengan paksi-${ax}.` }),
-    ({ pt, L, jenis }) => ({ q: `Garis lurus ${L} adalah ${jenis} dan melalui titik ${pt}. Nyatakan persamaan ${L}.` }),
-    ({ pt, pt2, L }) => ({ q: `Garis lurus ${L} melalui titik ${pt} dan ${pt2}. Tulis persamaan ${L}.` }),
-    ({ E2, ansM, wM }) => ({ q: `Nyatakan kecerunan garis lurus ${E2}.`, ans: ansM, work: wM })
-  ],
-  mcSusun: [
-    ({ G }) => ({ q: `Nyatakan kecerunan dan pintasan-y bagi garis lurus ${G}.` }),
-    ({ G, E, ans }) => ({ q: `Tulis ${G} dalam bentuk y = mx + c. Seterusnya, nyatakan nilai m dan nilai c.`, ans: `${E}; ${ans}` }),
-    ({ G, L }) => ({ q: `Garis lurus ${L} mempunyai persamaan ${G}. Cari kecerunan dan pintasan-y ${L}.` }),
-    ({ G, claim, why, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata ${claim} bagi garis lurus ${G}. Adakah ${N} betul?` }, salah(N, ans, why)); }
-  ],
-  mcRajah: [
-    ({ L }) => ({ q: `Rajah di bawah menunjukkan garis lurus ${L} pada satah Cartes. Tulis persamaan ${L} dalam bentuk y = mx + c.` }),
-    ({ cs, ms, E }) => ({ q: 'Berdasarkan rajah di bawah, nyatakan pintasan-y dan hitung kecerunan garis lurus itu. Seterusnya, tulis persamaannya.', ans: `c = ${cs}, m = ${ms}; ${E}` }),
-    () => ({ q: 'Garis lurus dalam rajah di bawah melalui dua titik yang ditandakan. Apakah persamaan garis lurus itu?' }),
-    () => ({ q: 'Sebatang laluan basikal yang lurus dilukis pada peta bergrid seperti dalam rajah di bawah. Tentukan persamaan laluan itu.' })
-  ],
-  k111: [
-    ({ a }) => ({ q: `Garis lurus y = (k + ${a.a})x + ${a.k2 ? '2k' : 'k'} mempunyai kecerunan ${fmt(a.m)}. (a) Cari nilai k. (b) Tulis persamaan garis lurus itu. (c) Cari pintasan-x garis lurus itu.`, ans: `(a) k = ${fmt(a.k)} (b) ${a.E} (c) ${glS(a.xi)}`, work: [`(a) Kecerunan ialah pekali x: k + ${a.a} = ${fmt(a.m)}, maka k = ${fmt(a.k)}`, `(b) Pintasan-y = ${a.k2 ? `2k = 2(${fmt(a.k)}) = ${fmt(a.c)}` : `k = ${fmt(a.c)}`}, maka ${a.E}`, `(c) Pintasan-x: gantikan y = 0 → 0 = ${glRhs(a.m, a.c)} → x = ${glS(a.xi)}`] }),
-    ({ b }) => ({ q: `Garis lurus PQ melalui P(0, ${fmt(b.c)}) dan Q${P(b.x2, b.y2)}. (a) Tulis persamaan PQ. (b) Cari pintasan-x PQ. (c) Tentukan sama ada titik R${P(b.rx, b.ry)} terletak pada PQ.`, ans: `(a) ${b.E} (b) ${glS(b.xi)} (c) ${b.on ? 'Ya' : 'Tidak'}`, work: [`(a) c = ${fmt(b.c)} (titik P pada paksi-y); m = (${fmt(b.y2)} − ${par(b.c)}) / ${par(b.x2)} = ${glS(b.m)}, maka ${b.E}`, `(b) 0 = ${glRhs(b.m, b.c)} → x = ${glS(b.xi)}`, `(c) Apabila x = ${fmt(b.rx)}, y = ${glS(b.yr)} ${b.on ? '=' : '≠'} ${fmt(b.ry)}, maka R ${b.on ? '' : 'tidak '}terletak pada PQ.`] }),
-    ({ c }) => ({ q: `Sebuah garis lurus mempunyai pintasan-x ${fmt(c.xi)} dan pintasan-y ${fmt(c.yi)}. (a) Cari kecerunan garis lurus itu. (b) Tulis persamaannya dalam bentuk y = mx + c. (c) Cari nilai y apabila x = ${fmt(c.x3)}.`, ans: `(a) ${glS(c.m)} (b) ${c.E} (c) ${glS(c.y3)}`, work: [`(a) m = −(pintasan-y) / (pintasan-x) = −(${fmt(c.yi)}) / ${par(c.xi)} = ${glS(c.m)}`, `(b) c = pintasan-y = ${fmt(c.yi)}, maka ${c.E}`, `(c) y = ${glS(c.m)}(${fmt(c.x3)})${glK(c.yi)} = ${glS(c.y3)}`] })
-  ],
-
-  /* ---------- 9.1.2 Bentuk lain persamaan ---------- */
-  amKeMxc: [
-    ({ G }) => ({ q: `Tukar persamaan garis lurus ${G} kepada bentuk y = mx + c. Seterusnya, nyatakan kecerunan dan pintasan-y.` }),
-    ({ G, mc }) => ({ q: `Cari kecerunan dan pintasan-y bagi garis lurus ${G}.`, ans: mc }),
-    ({ G, wm, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata kecerunan garis lurus ${G} ialah ${wm}. Adakah ${N} betul?` }, salah(N, ans, `${N} terlupa tanda negatif. Bagi ax + by = c, kecerunan m = −a/b.`)); },
-    ({ G, L, E }) => ({ q: `Garis lurus ${L} diwakili oleh persamaan ${G}. Tulis persamaan ${L} dalam bentuk kecerunan-pintasan, y = mx + c.`, ans: E })
-  ],
-  pinBentuk: [
-    ({ G, a, b }) => ({ q: `Nyatakan pintasan-x dan pintasan-y bagi garis lurus ${G}.`, ans: `Pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}` }),
-    ({ G, a, b }) => ({ q: `Garis lurus ${G} memotong paksi-x di titik A dan paksi-y di titik B. Nyatakan koordinat A dan B.`, ans: `A${P(a, 0)}, B${P(0, b)}` }),
-    ({ G, a, b, m }) => ({ q: `Cari kecerunan garis lurus ${G}.`, ans: `m = ${glS(m)}`, work: [`Pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}`, `m = −(pintasan-y) / (pintasan-x) = −(${fmt(b)}) / ${par(a)} = ${glS(m)}`] }),
-    ({ G, a, b, m, E }) => ({ q: `Tulis persamaan garis lurus ${G} dalam bentuk y = mx + c.`, ans: E, work: [`Pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}, maka c = ${fmt(b)}`, `m = −(${fmt(b)}) / ${par(a)} = ${glS(m)}`, E] })
-  ],
-  amPintasan: [
-    ({ G }) => ({ q: `Cari pintasan-x dan pintasan-y bagi garis lurus ${G}.` }),
-    ({ G, xi, yi }) => ({ q: `Garis lurus ${G} menyilang paksi-x dan paksi-y. Cari koordinat titik-titik persilangan itu.`, ans: `${P(xi, 0)} dan ${P(0, yi)}` }),
-    ({ G, xi, yi }) => ({ q: `Lengkapkan: Bagi garis lurus ${G}, apabila y = 0, x = ___; apabila x = 0, y = ___`, ans: `x = ${fmt(xi)}; y = ${fmt(yi)}` })
-  ],
-  keBentukAm: [
-    ({ E }) => ({ q: `Tulis persamaan ${E} dalam bentuk ax + by = c, dengan a, b dan c ialah integer dan a > 0.` }),
-    ({ E }) => ({ q: `Ungkapkan garis lurus ${E} dalam bentuk am, ax + by = c, dengan a > 0 dan a, b, c integer.` }),
-    ({ E }) => ({ q: `Lengkapkan dengan integer (pekali x positif): ${E} boleh ditulis sebagai ___x + ___y = ___` })
-  ],
-  keBentukPin: [
-    ({ G }) => ({ q: `Tulis persamaan garis lurus ${G} dalam bentuk ${glFv('x', 'a')} + ${glFv('y', 'b')} = 1.` }),
-    ({ G, ans, xi, yi }) => ({ q: `Ungkapkan garis lurus ${G} dalam bentuk pintasan. Seterusnya, nyatakan pintasan-x dan pintasan-y.`, ans: `${ans}; pintasan-x = ${fmt(xi)}, pintasan-y = ${fmt(yi)}` }),
-    ({ E }) => ({ q: `Tulis persamaan garis lurus ${E} dalam bentuk ${glFv('x', 'a')} + ${glFv('y', 'b')} = 1.` })
-  ],
-  k112: [
-    ({ a }) => ({ q: `Garis lurus hx + ${a.b === 1 ? '' : a.b}y = ${fmt(a.c)} mempunyai kecerunan ${fmt(a.m)}. Cari (a) nilai h, (b) pintasan-x garis lurus itu, (c) pintasan-y garis lurus itu.`, ans: `(a) h = ${fmt(a.h)} (b) ${glS(a.xi)} (c) ${glS(a.yi)}`, work: [`(a) Kecerunan = −h/${a.b} = ${fmt(a.m)}, maka h = ${fmt(a.h)}`, `(b) Gantikan y = 0: ${fmt(a.h)}x = ${fmt(a.c)} → x = ${glS(a.xi)}`, `(c) Gantikan x = 0: ${a.b}y = ${fmt(a.c)} → y = ${glS(a.yi)}`] }),
-    ({ b }) => ({ q: `Garis lurus ${glFv('x', 'a')} + ${glFv('y', b.b)} = 1 melalui titik ${P(b.x0, b.y0)}. Cari nilai a dan kecerunan garis lurus itu.`, ans: `a = ${fmt(b.a)}, m = ${glS(b.m)}`, work: [`Gantikan ${P(b.x0, b.y0)}: ${glFv(fmt(b.x0), 'a')} + ${glFv(fmt(b.y0), b.b)} = 1`, `${glFv(fmt(b.x0), 'a')} = 1 − ${glPr(glQ(b.y0, b.b))} = ${glS(b.t)}`, `a = ${fmt(b.a)}`, `m = −(${fmt(b.b)}) / ${par(b.a)} = ${glS(b.m)}`] }),
-    ({ c }) => ({ q: `Garis lurus ${c.a === 1 ? '' : c.a}x + ky = ${c.c} mempunyai pintasan-y ${fmt(c.yi)}. Cari (a) nilai k, (b) kecerunan garis lurus itu, (c) pintasan-x.`, ans: `(a) k = ${fmt(c.k)} (b) ${glS(c.m)} (c) ${glS(c.xi)}`, work: [`(a) Pintasan-y ${fmt(c.yi)}: gantikan (0, ${fmt(c.yi)}) → k(${fmt(c.yi)}) = ${c.c}, maka k = ${fmt(c.k)}`, `(b) m = −a/b = −${c.a}/${par(c.k)} = ${glS(c.m)}`, `(c) Gantikan y = 0: ${c.a === 1 ? '' : c.a}x = ${c.c} → x = ${glS(c.xi)}`] })
-  ],
-
-  /* ---------- 9.1.3 Titik pada garis lurus ---------- */
-  semakTitik: [
-    ({ pt, G }) => ({ q: `Tentukan sama ada titik ${pt} terletak pada garis lurus ${G}.` }),
-    ({ pt, G, L }) => ({ q: `Adakah titik ${L}${pt} terletak pada garis lurus ${G}? Tunjukkan pengiraan anda.` }),
-    ({ G, A, B, pA, pB, onN, w2 }) => ({ q: `Antara titik ${A}${pA} dan ${B}${pB}, titik manakah terletak pada garis lurus ${G}?`, ans: `Titik ${onN}`, work: w2 }),
-    ({ pt, G, on, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata titik ${pt} ${on ? 'tidak terletak' : 'terletak'} pada garis lurus ${G}. Adakah ${N} betul?` }, salah(N, ans, 'Gantikan kedua-dua koordinat ke dalam persamaan dan bandingkan kedua-dua belah.')); }
-  ],
-  cariKoord: [
-    ({ pt, G, v }) => ({ q: `Titik ${pt} terletak pada garis lurus ${G}. Cari nilai ${v}.` }),
-    ({ pt, G, v }) => ({ q: `Garis lurus ${G} melalui titik ${pt}. Cari nilai ${v}.` }),
-    ({ pt, G, v }) => ({ q: `Lengkapkan: Titik ${pt} terletak pada garis lurus ${G}, maka ${v} = ___` }),
-    ({ pt, G, v }) => ({ q: `Seekor semut merayap di sepanjang garis lurus ${G} pada satah Cartes. Semut itu sampai di titik ${pt}. Cari nilai ${v}.` })
-  ],
-  cariKoordAm: [
-    ({ pt, G, v }) => ({ q: `Titik ${pt} terletak pada garis lurus ${G}. Hitung nilai ${v}.` }),
-    ({ pt, G, v }) => ({ q: `Diberi garis lurus ${G} melalui titik ${pt}, cari nilai ${v}.` }),
-    ({ pt, G, v, L }) => ({ q: `Titik ${L}${pt} berada pada garis lurus ${G}. Apakah nilai ${v}?` })
-  ],
-  cariPemalar: [
-    ({ pt, G, v }) => ({ q: `Garis lurus ${G} melalui titik ${pt}. Cari nilai ${v}.` }),
-    ({ pt, G, v }) => ({ q: `Diberi titik ${pt} terletak pada garis lurus ${G}, hitung nilai ${v}.` }),
-    ({ pt, G, v, ans, E }) => ({ q: `Titik ${pt} terletak pada garis lurus ${G}. Cari nilai ${v}, seterusnya tulis persamaan garis lurus itu.`, ans: `${ans}; ${E}` }),
-    ({ pt, G, v, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mendapati ${v} = ${wrong} supaya garis lurus ${G} melalui titik ${pt}. Adakah ${N} betul?` }, salah(N, ans, 'Gantikan koordinat titik itu dengan teliti, termasuk tanda negatif.')); }
-  ],
-  k113: [
-    ({ a }) => ({ q: `Titik P(h, 2h) terletak pada garis lurus ${a.E}. Cari nilai h dan nyatakan koordinat P.`, ans: `h = ${fmt(a.h)}, P${P(a.h, 2 * a.h)}`, work: [`Gantikan x = h, y = 2h: 2h = ${glCo(a.m, 'h')}${glK(a.c)}`, `${glCo(2 - a.m, 'h')} = ${fmt(a.c)}`, `h = ${fmt(a.h)}, maka P${P(a.h, 2 * a.h)}`] }),
-    ({ b }) => ({ q: `Garis lurus y = px + q melalui titik ${P(b.x1, b.y1)} dan ${P(b.x2, b.y2)}. Cari nilai p dan nilai q.`, ans: `p = ${fmt(b.p)}, q = ${fmt(b.q)}`, work: [`${fmt(b.y1)} = ${glCo(b.x1, 'p')} + q … (1)`, `${fmt(b.y2)} = ${glCo(b.x2, 'p')} + q … (2)`, `(2) − (1): ${fmt(b.y2 - b.y1)} = ${glCo(b.x2 - b.x1, 'p')}, maka p = ${fmt(b.p)}`, `q = ${fmt(b.y1)} − ${par(b.p * b.x1)} = ${fmt(b.q)}`] }),
-    ({ c }) => ({ q: `Garis lurus y = ${glCo(c.m)} + c melalui titik A${P(c.x1, c.y1)}. (a) Cari nilai c. (b) Titik B(${fmt(c.x2)}, k) terletak pada garis lurus itu. Cari nilai k. (c) Tentukan sama ada titik C${P(c.x3, c.y3)} terletak pada garis lurus itu.`, ans: `(a) c = ${fmt(c.c)} (b) k = ${fmt(c.k)} (c) ${c.on ? 'Ya' : 'Tidak'}`, work: [`(a) ${fmt(c.y1)} = ${fmt(c.m)}(${fmt(c.x1)}) + c → c = ${fmt(c.c)}`, `(b) k = ${fmt(c.m)}(${fmt(c.x2)})${glK(c.c)} = ${fmt(c.k)}`, `(c) ${fmt(c.m)}(${fmt(c.x3)})${glK(c.c)} = ${fmt(c.m * c.x3 + c.c)} ${c.on ? '=' : '≠'} ${fmt(c.y3)}`] })
-  ],
-
-  /* ---------- 9.1.4 Garis selari ---------- */
-  selariYT: [
-    ({ G1, G2 }) => ({ q: `Tentukan sama ada garis lurus ${G1} dan garis lurus ${G2} adalah selari.` }),
-    ({ G1, G2, L1, L2 }) => ({ q: `Adakah garis lurus ${L1}: ${G1} selari dengan garis lurus ${L2}: ${G2}? Beri sebab.` }),
-    ({ G1, G2, par: pr, ms }) => ({ q: `Garis lurus ${G1} dan ${G2} dilukis pada satah Cartes yang sama. Adakah kedua-dua garis itu akan bersilang?`, ans: pr ? `Tidak, kerana kedua-dua garis selari (m = ${ms[0]})` : `Ya, kerana kecerunannya berbeza (${ms[0]} dan ${ms[1]})` }),
-    ({ G1, G2, par: pr, ans }) => { const N = vnama(); return Object.assign({ q: `${N} berkata garis lurus ${G1} dan ${G2} ${pr ? 'tidak selari' : 'selari'}. Adakah ${N} betul?` }, salah(N, ans, 'Bandingkan kecerunan kedua-dua garis selepas menukarnya kepada bentuk y = mx + c.')); }
-  ],
-  kecSelari: [
-    ({ G }) => ({ q: `Garis lurus PQ selari dengan garis lurus ${G}. Nyatakan kecerunan PQ.` }),
-    ({ G }) => ({ q: `Sebatang jalan lurus dilukis selari dengan garis ${G} pada satah Cartes. Apakah kecerunan jalan itu?` }),
-    ({ G, L, c2, E2 }) => ({ q: `Garis lurus ${L} selari dengan garis lurus ${G} dan mempunyai pintasan-y ${fmt(c2)}. Tulis persamaan ${L}.`, ans: E2 }),
-    ({ G }) => ({ q: `Lengkapkan: Garis lurus yang selari dengan ${G} mempunyai kecerunan ___` })
-  ],
-  cariKSelari: [
-    ({ G1, G2 }) => ({ q: `Garis lurus ${G1} selari dengan ${G2}. Cari nilai k.` }),
-    ({ G1, G2 }) => ({ q: `Diberi garis lurus ${G1} dan ${G2} adalah selari, hitung nilai k.` }),
-    ({ G1, G2 }) => ({ q: `Garis lurus ${G1} tidak bersilang dengan ${G2} walaupun dipanjangkan. Cari nilai k.` }),
-    ({ G1, G2, ans, yi }) => ({ q: `Garis lurus ${G1} selari dengan ${G2}. Cari nilai k, seterusnya nyatakan pintasan-y garis lurus ${G1}.`, ans: `${ans}; pintasan-y = ${yi}` })
-  ],
-  persSelari: [
-    ({ G, pt }) => ({ q: `Cari persamaan garis lurus yang selari dengan ${G} dan melalui titik ${pt}.` }),
-    ({ G, pt, L }) => ({ q: `Garis lurus ${L} melalui titik ${pt} dan selari dengan garis lurus ${G}. Tulis persamaan ${L}.` }),
-    ({ G, pt }) => ({ q: `Sebatang paip lurus dipasang selari dengan garis ${G} dan melalui titik ${pt} pada pelan bergrid. Tentukan persamaan paip itu.` }),
-    ({ G, pt, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} menulis persamaan garis lurus yang selari dengan ${G} dan melalui ${pt} sebagai ${wrong}. Adakah ${N} betul?` }, salah(N, ans, 'Semak tanda semasa memindahkan sebutan untuk mencari c.')); }
-  ],
-  k114: [
-    ({ a }) => ({ q: `PQRS ialah sebuah segi empat selari dengan P${P(...a.P)}, Q${P(...a.Q)} dan R${P(...a.R)}. (a) Cari kecerunan PQ. (b) Cari persamaan garis lurus SR. (c) Cari pintasan-y garis lurus SR.`, ans: `(a) ${glS(a.m)} (b) ${a.E} (c) ${glS(a.c)}`, work: [`(a) m<sub>PQ</sub> = (${fmt(a.Q[1])} − ${par(a.P[1])}) / (${fmt(a.Q[0])} − ${par(a.P[0])}) = ${glS(a.m)}`, `(b) SR selari dengan PQ, maka m = ${glS(a.m)}. Gantikan R${P(...a.R)}: ${fmt(a.R[1])} = ${glS(a.m)}(${fmt(a.R[0])}) + c → c = ${glS(a.c)}`, `${a.E}`, `(c) Pintasan-y = ${glS(a.c)}`] }),
-    ({ b }) => ({ q: `Garis lurus 2y = hx ${b.c < 0 ? '−' : '+'} ${Math.abs(b.c)} selari dengan garis lurus yang melalui A${P(b.x1, b.y1)} dan B${P(b.x2, b.y2)}. (a) Cari nilai h. (b) Cari pintasan-x garis lurus 2y = hx ${b.c < 0 ? '−' : '+'} ${Math.abs(b.c)}.`, ans: `(a) h = ${fmt(b.h)} (b) ${glS(b.xi)}`, work: [`m<sub>AB</sub> = (${fmt(b.y2)} − ${par(b.y1)}) / (${fmt(b.x2)} − ${par(b.x1)}) = ${fmt(b.m)}`, `2y = hx ${b.c < 0 ? '−' : '+'} ${Math.abs(b.c)} → y = ${glFv('h', 2)}x ${glK(glQ(b.c, 2)).trim()}, maka h/2 = ${fmt(b.m)} → h = ${fmt(b.h)}`, `(b) 0 = ${fmt(b.h)}x ${b.c < 0 ? '−' : '+'} ${Math.abs(b.c)} → x = ${glS(b.xi)}`] }),
-    ({ c }) => ({ q: `Garis lurus ${c.L} selari dengan garis lurus ${c.G} dan melalui titik ${P(c.x0, c.y0)}. (a) Tulis persamaan ${c.L}. (b) Cari pintasan-x ${c.L}.`, ans: `(a) ${c.E} (b) ${glS(c.xi)}`, work: [`Kecerunan ${c.G}: m = −(${fmt(c.b)}) / ${par(c.a)} = ${glS(c.m)}`].concat(glWc(c.m, c.x0, c.y0).w, [`(a) ${c.E}`, `(b) 0 = ${glRhs(c.m, c.c)} → x = ${glS(c.xi)}`]) })
-  ],
-
-  /* ---------- 9.1.5 Persamaan garis lurus ---------- */
-  persMTitik: [
-    ({ ms, pt }) => ({ q: `Cari persamaan garis lurus yang mempunyai kecerunan ${ms} dan melalui titik ${pt}.` }),
-    ({ ms, pt, L }) => ({ q: `Garis lurus ${L} melalui titik ${pt} dan kecerunannya ialah ${ms}. Tulis persamaan ${L}.` }),
-    ({ ms, pt }) => ({ q: `Laluan sebuah kapal terbang mainan ialah satu garis lurus berkecerunan ${ms} yang melalui titik ${pt} pada satah Cartes. Tentukan persamaan laluan itu.` }),
-    ({ ms, pt, wrong, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mendapati persamaan garis lurus yang berkecerunan ${ms} dan melalui ${pt} ialah ${wrong}. Adakah ${N} betul?` }, salah(N, ans, `${N} tersilap tanda semasa mencari c. Semak dengan menggantikan titik itu ke dalam jawapan.`)); }
-  ],
-  persDuaTitik: [
-    ({ A, B, p1, p2 }) => ({ q: `Cari persamaan garis lurus yang melalui titik ${A}${p1} dan ${B}${p2}.` }),
-    ({ A, B, p1, p2 }) => ({ q: `Garis lurus ${A}${B} melalui ${A}${p1} dan ${B}${p2}. Tulis persamaan ${A}${B} dalam bentuk y = mx + c.` }),
-    ({ p1, p2 }) => ({ q: `Titik ${p1} dan ${p2} terletak pada satu garis lurus. Tentukan persamaan garis lurus itu.` }),
-    ({ p1, p2 }) => ({ q: `Pada sebuah peta bergrid, sekolah terletak di ${p1} dan perpustakaan di ${p2}. Sebatang jalan lurus menghubungkan kedua-dua tempat itu. Cari persamaan jalan itu.` })
-  ],
-  persPintasan: [
-    ({ xi, yi }) => ({ q: `Cari persamaan garis lurus yang mempunyai pintasan-x ${fmt(xi)} dan pintasan-y ${fmt(yi)}.` }),
-    ({ xi, yi, L }) => ({ q: `Garis lurus ${L} memotong paksi-x pada ${P(xi, 0)} dan paksi-y pada ${P(0, yi)}. Tulis persamaan ${L} dalam bentuk y = mx + c.` }),
-    () => ({ q: 'Rajah di bawah menunjukkan sebuah garis lurus yang memotong kedua-dua paksi. Tentukan persamaan garis lurus itu.' })
-  ],
-  persRajah: [
-    ({ L }) => ({ q: `Rajah di bawah menunjukkan garis lurus ${L}. Cari persamaan ${L}.` }),
-    () => ({ q: 'Berdasarkan rajah di bawah, tentukan persamaan garis lurus yang melalui kedua-dua titik itu.' }),
-    ({ L }) => ({ q: `Sebuah dron terbang di sepanjang garis lurus ${L} seperti dalam rajah di bawah. Tulis persamaan laluan dron itu.` })
-  ],
-  k115: [
-    ({ a }) => ({ q: `Bucu-bucu sebuah segi tiga ialah A${P(...a.A)}, B${P(...a.B)} dan C${P(...a.C)}. (a) Cari kecerunan BC. (b) Cari persamaan garis lurus yang melalui A dan selari dengan BC. (c) Cari pintasan-x garis lurus itu.`, ans: `(a) ${glS(a.m)} (b) ${a.E} (c) ${glS(a.xi)}`, work: [`(a) m<sub>BC</sub> = (${fmt(a.C[1])} − ${par(a.B[1])}) / (${fmt(a.C[0])} − ${par(a.B[0])}) = ${glS(a.m)}`].concat(glWc(a.m, a.A[0], a.A[1]).w, [`(b) ${a.E}`, `(c) 0 = ${glRhs(a.m, a.c)} → x = ${glS(a.xi)}`]) }),
-    ({ b }) => ({ q: `Garis lurus yang melalui P${P(b.x1, b.y1)} dan Q(${fmt(b.x2)}, k) mempunyai pintasan-y ${fmt(b.c)}. (a) Cari persamaan garis lurus itu. (b) Cari nilai k.`, ans: `(a) ${b.E} (b) k = ${fmt(b.k)}`, work: [`Garis melalui (0, ${fmt(b.c)}) dan P${P(b.x1, b.y1)}: m = (${fmt(b.y1)} − ${par(b.c)}) / ${par(b.x1)} = ${fmt(b.m)}`, `(a) ${b.E}`, `(b) k = ${fmt(b.m)}(${fmt(b.x2)})${glK(b.c)} = ${fmt(b.k)}`] }),
-    ({ c }) => ({ q: `Sebuah garis lurus melalui titik ${P(c.x1, c.y1)} dan mempunyai pintasan-x ${fmt(c.a)}. (a) Cari kecerunan garis lurus itu. (b) Tulis persamaannya. (c) Nyatakan pintasan-y.`, ans: `(a) ${glS(c.m)} (b) ${c.E} (c) ${glS(c.c)}`, work: [`Pintasan-x ${fmt(c.a)}: garis melalui ${P(c.a, 0)}.`, `(a) m = (${fmt(c.y1)} − 0) / (${fmt(c.x1)} − ${par(c.a)}) = ${glS(c.m)}`].concat(glWc(c.m, c.a, 0).w, [`(b) ${c.E}`, `(c) Pintasan-y = ${glS(c.c)}`]) })
-  ],
-
-  /* ---------- 9.1.6 Titik persilangan ---------- */
-  silangMudah: [
-    ({ G1, G2 }) => ({ q: `Cari titik persilangan garis lurus ${G1} dan garis lurus ${G2}.` }),
-    ({ G1, G2, T }) => ({ q: `Garis lurus ${G1} bersilang dengan garis lurus ${G2} di titik ${T}. Cari koordinat ${T}.` }),
-    ({ G1, G2 }) => ({ q: `Tentukan koordinat titik di mana garis lurus ${G1} menyilang garis lurus ${G2}.` })
-  ],
-  silangGanti: [
-    ({ G1, G2 }) => ({ q: `Cari titik persilangan bagi garis lurus ${G1} dan ${G2}.` }),
-    ({ G1, G2, x0, y0 }) => ({ q: `Selesaikan persamaan serentak ${G1} dan ${G2}.`, ans: `x = ${fmt(x0)}, y = ${fmt(y0)}` }),
-    ({ G1, G2, T, L1, L2 }) => ({ q: `Garis lurus ${L1}: ${G1} dan garis lurus ${L2}: ${G2} bersilang di titik ${T}. Cari koordinat ${T}.` }),
-    ({ G1, G2, wp, ans }) => { const N = vnama(); return Object.assign({ q: `${N} mendapati garis lurus ${G1} dan ${G2} bersilang di ${wp}. Adakah ${N} betul?` }, salah(N, ans, `Titik ${wp} tidak memuaskan kedua-dua persamaan.`)); }
-  ],
-  silangRajah: [
-    ({ G1, G2 }) => ({ q: `Rajah di bawah menunjukkan graf garis lurus ${G1} dan ${G2}. Nyatakan koordinat titik persilangan kedua-dua garis itu.` }),
-    ({ G1, G2, x0, y0 }) => ({ q: `Berdasarkan graf di bawah, selesaikan persamaan serentak ${G1} dan ${G2}.`, ans: `x = ${fmt(x0)}, y = ${fmt(y0)}` }),
-    ({ G1, G2 }) => ({ q: `Dua batang jalan lurus diwakili oleh garis lurus ${G1} dan ${G2} seperti dalam rajah di bawah. Pada titik manakah kedua-dua jalan itu bersilang? Semak jawapan anda secara algebra.` })
-  ],
-  silangHapus: [
-    ({ G1, G2 }) => ({ q: `Cari titik persilangan garis lurus ${G1} dan ${G2}.` }),
-    ({ G1, G2 }) => ({ q: `Dengan menggunakan kaedah penghapusan, cari titik persilangan garis lurus ${G1} dan ${G2}.` }),
-    ({ G1, G2, x0, y0 }) => ({ q: `Selesaikan persamaan serentak berikut: ${G1} dan ${G2}.`, ans: `x = ${fmt(x0)}, y = ${fmt(y0)}` }),
-    ({ G1, G2, T }) => ({ q: `Garis lurus ${G1} dan ${G2} bersilang di titik ${T}. Cari koordinat ${T}.` })
-  ],
-  silangPaksi: [
-    ({ G, ax, ptA }) => ({ q: `Cari koordinat titik persilangan garis lurus ${G} dengan paksi-${ax}.`, ans: ptA }),
-    ({ G, ax, ptA, T }) => ({ q: `Garis lurus ${G} menyilang paksi-${ax} di titik ${T}. Nyatakan koordinat ${T}.`, ans: `${T}${ptA}` }),
-    ({ S1, S2, sAns, sW }) => ({ q: `Tunjukkan bahawa garis lurus ${S1} dan ${S2} tidak bersilang.`, ans: sAns, work: sW })
-  ],
-  k116: [
-    ({ a }) => ({ q: `Garis lurus ${a.G1} dan ${a.G2} bersilang di titik T. Kedua-dua garis itu memotong paksi-x di titik A dan B. (a) Cari koordinat T. (b) Cari koordinat A dan B. (c) Hitung luas segi tiga ATB.`, ans: `(a) T${P(a.x0, a.y0)} (b) A${P(a.a, 0)}, B${P(a.b, 0)} (c) ${glNum(a.luas)} unit²`, work: [`(a) ${glRhs(a.m1, a.c1)} = ${glRhs(a.m2, a.c2)} → x = ${fmt(a.x0)}, y = ${fmt(a.y0)}`, `(b) Gantikan y = 0 dalam setiap persamaan: x = ${fmt(a.a)} dan x = ${fmt(a.b)}`, `(c) Tapak AB = ${Math.abs(a.b - a.a)}, tinggi = ${Math.abs(a.y0)}`, `Luas = ½ × ${Math.abs(a.b - a.a)} × ${Math.abs(a.y0)} = ${glNum(a.luas)} unit²`] }),
-    ({ b }) => ({ q: `Garis lurus ${b.G1}, ${b.G2} dan y = kx ${b.c3 < 0 ? '−' : '+'} ${Math.abs(b.c3)} bersilang pada satu titik yang sama. Cari nilai k.`, ans: `k = ${fmt(b.k)}`, work: [`Titik persilangan ${b.G1} dan ${b.G2}: ${glRhs(b.m1, b.c1)} = ${glRhs(b.m2, b.c2)} → x = ${fmt(b.x0)}, y = ${fmt(b.y0)}`, `Garis ketiga melalui ${P(b.x0, b.y0)}: ${fmt(b.y0)} = k(${fmt(b.x0)})${glK(b.c3)}`, `k = ${fmt(b.k)}`] }),
-    ({ c }) => ({ q: `Cari persamaan garis lurus yang melalui titik persilangan garis ${c.G1} dan ${c.G2}, dan selari dengan garis lurus ${c.G3}.`, ans: c.E, work: [`Titik persilangan: ${glRhs(c.m1, c.c1)} = ${glRhs(c.m2, c.c2)} → ${P(c.x0, c.y0)}`, `Kecerunan ${c.G3} ialah ${glS(c.m3)}`].concat(glWc(c.m3, c.x0, c.y0).w, [c.E]) })
-  ],
-
-  /* ---------- 9.1.7 Penyelesaian masalah ---------- */
-  tafsir: [
-    ({ desc, X, Y }) => ({ q: `${desc} Nyatakan maksud kecerunan dan maksud pintasan-${Y} bagi graf ${Y} melawan ${X} dalam situasi ini.` }),
-    ({ desc, ms, mm }) => ({ q: `${desc} Apakah yang diwakili oleh nilai ${ms} dalam persamaan itu?`, ans: `Kadar perubahan: ${mm}` }),
-    ({ desc, cs, cm }) => ({ q: `${desc} Apakah yang diwakili oleh nilai ${cs} dalam persamaan itu?`, ans: `Nilai awal: ${cm}` }),
-    ({ desc, cs, ms, cm, xu }) => { const N = vnama(); return Object.assign({ q: `${desc} ${N} berkata nilai ${cs} dalam persamaan itu ialah kadar perubahan bagi setiap ${xu}. Adakah ${N} betul?` }, salah(N, `${cs} ialah nilai awal, iaitu ${cm}`, `Kadar perubahan ialah kecerunan, iaitu ${ms}.`)); }
-  ],
-  kiraNilai: [
-    ({ desc, ask }) => ({ q: `${desc} ${ask}` }),
-    ({ eqT, defs, ask }) => ({ q: `Diberi ${eqT}, dengan ${defs}. ${ask}` }),
-    ({ desc, ask }) => ({ q: `${desc} Berdasarkan persamaan ini, ${ask[0].toLowerCase() + ask.slice(1)}` }),
-    ({ desc, fill }) => ({ q: `${desc} Lengkapkan: ${fill}` })
-  ],
-  bentukPers: [
-    ({ data, Y, X, ask3, w3 }) => ({ q: `${data} Hubungan antara ${Y} dan ${X} ialah linear. (a) Tulis persamaan ${Y} dalam sebutan ${X}. (b) ${ask3}`, work: w3 }),
-    ({ data, Y, X, E }) => ({ q: `${data} Diberi hubungan antara ${Y} dan ${X} ialah linear, bentukkan persamaan yang menghubungkan ${Y} dan ${X}.`, ans: E }),
-    ({ data, Y, X, askC, cAns }) => ({ q: `${data} Hubungan antara ${Y} dan ${X} ialah linear. ${askC}`, ans: cAns })
-  ],
-  bandingPelan: [
-    ({ desc, xu }) => ({ q: `${desc} Selepas berapa ${xu} jumlah bayaran kedua-dua pilihan adalah sama?` }),
-    ({ desc, xu, xq, ansQ, wQ }) => ({ q: `${desc} Pilihan manakah lebih murah bagi ${xq} ${xu}? Tunjukkan pengiraan anda.`, ans: ansQ, work: wQ }),
-    ({ desc, ansT }) => ({ q: `${desc} Cari titik persilangan graf kedua-dua pilihan dan nyatakan maksudnya.`, ans: ansT })
-  ],
-  k117: [
-    ({ a }) => ({ q: a.q, ans: a.ans, work: a.work }),
-    ({ b }) => ({ q: b.q, ans: b.ans, work: b.work }),
-    ({ c }) => ({ q: c.q, ans: c.ans, work: c.work })
-  ]
-};
-
-/* =================== pembina soalan (r = glRG atau glRW) =================== */
 const GL = {};
-/* ---------- 9.1.1 ---------- */
-GL.mcBaca = r => {
-  let m, c; do { m = glM(r); c = r.n(-9, 9); } while (glSama(m, c));
-  const E = glEq(m, c), ms = glS(m), cs = fmt(c), ans = `m = ${ms}, c = ${cs}`;
-  return GEN_LQ('mcBaca', { E, L: r.p(GLL1), ms, cs, ans, work: [`Bandingkan dengan y = mx + c.`, `Kecerunan = pekali x = ${ms}`, `Pintasan-y = pemalar = ${cs}`] });
-};
-GL.mcTulis = r => {
-  let m, c; do { m = glM(r, .25); c = r.n(-9, 9); } while (glSama(m, c) || glV(m) === 1);
-  const E = glEq(m, c), ms = glS(m), cs = fmt(c);
-  return GEN_LQ('mcTulis', { E, L: r.p(GLL1), ms, cs, wrong: glEq(c, m), ans: E, work: [`m = ${ms}, c = ${cs}`, `Gantikan ke dalam y = mx + c: ${E}`] });
-};
-GL.mcMendatar = (r, k) => {
-  const hor = k == null ? r.f() < .5 : k % 2 === 0, h = r.n(-8, 8), kk = r.n(-8, 8);
-  let o; do { o = r.n(-8, 8); } while (o === (hor ? h : kk));
-  const pt = P(h, kk), pt2 = hor ? P(o, kk) : P(h, o), E = hor ? `y = ${fmt(kk)}` : `x = ${fmt(h)}`;
-  const E2 = hor ? `y = ${fmt(o)}` : `x = ${fmt(o)}`;
-  return GEN_LQ('mcMendatar', {
-    pt, pt2, E2, L: r.p(GLL1), ax: hor ? 'x' : 'y', jenis: hor ? 'mengufuk' : 'mencancang', ans: E,
-    work: [hor ? `Garis selari dengan paksi-x ialah garis mengufuk: semua titik mempunyai y = ${fmt(kk)}.` : `Garis selari dengan paksi-y ialah garis mencancang: semua titik mempunyai x = ${fmt(h)}.`, `Persamaan: ${E}`],
-    ansM: hor ? '0' : 'Tidak tertakrif', wM: [hor ? `${E2} ialah garis mengufuk (selari dengan paksi-x), maka kecerunannya 0.` : `${E2} ialah garis mencancang (selari dengan paksi-y), maka kecerunannya tidak tertakrif.`]
-  });
-};
-GL.mcSusun = (r, k) => {
-  const f = k == null ? r.i(0, 3) : k % 4;
-  let m, c, G, w, claim, why;
-  do { m = f === 1 ? glM(r, .5) : glMi(r, 5); c = r.n(-9, 9); } while (glSama(m, c) || (f === 0 && glV(m) === 1));
-  const E = glEq(m, c), ms = glS(m), cs = fmt(c), am = glAbs(m);
-  if (f === 0) { G = `y = ${fmt(c)} ${glV(m) < 0 ? '−' : '+'} ${glCo(am)}`; w = [`Susun semula: ${E}`]; claim = `kecerunan ialah ${cs}`; why = 'Kecerunan ialah pekali x, bukan nombor pertama dalam persamaan.'; }
-  if (f === 1) { const K = glR(m)[1] === 1 ? r.p([2, 3, 4]) : glR(m)[1] * r.p([1, 2]); G = `${K}y = ${glRhs(glMul(m, K), K * c)}`; w = [`Bahagi setiap sebutan dengan ${K}: ${E}`]; claim = `kecerunan ialah ${glS(glMul(m, K))} dan pintasan-y ialah ${fmt(K * c)}`; why = `Bahagi setiap sebutan dengan ${K} dahulu supaya pekali y ialah 1.`; }
-  if (f === 2) { G = `y ${glV(m) > 0 ? '−' : '+'} ${glCo(am)} = ${fmt(c)}`; w = [`Pindahkan sebutan x ke sebelah kanan: ${E}`]; claim = `kecerunan ialah ${glS(glNeg(m))}`; why = 'Apabila sebutan x dipindahkan ke sebelah kanan, tandanya berubah.'; }
-  if (f === 3) { G = `y ${c > 0 ? '−' : '+'} ${Math.abs(c)} = ${glCo(m)}`; w = [`Pindahkan pemalar ke sebelah kanan: ${E}`]; claim = `pintasan-y ialah ${fmt(-c)}`; why = 'Apabila pemalar dipindahkan ke sebelah kanan, tandanya berubah.'; }
-  const ans = `m = ${ms}, c = ${cs}`;
-  return GEN_LQ('mcSusun', { G, E, L: r.p(GLL1), claim, why, ans, work: w.concat([ans]) });
-};
-GL.mcRajah = r => {
-  let c, p, q, sg, t, x2, y2;
-  do { [p, q] = r.p([[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [2, 3], [3, 2]]); sg = r.f() < .5 ? 1 : -1; t = r.p([1, 2, -1]); c = r.i(-4, 4); x2 = q * t; y2 = c + sg * p * t; }
-  while (Math.abs(x2) > 6 || Math.abs(y2) > 6 || !c || Math.abs(x2) < 2);
-  const m = glQ(sg * p, q), E = glEq(m, c), ms = glS(m), cs = fmt(c), L = r.p(GLL1);
-  const base = { pts: [{ x: 0, y: c, l: P(0, c), c: 'pu' }, { x: x2, y: y2, l: P(x2, y2), c: 'am' }], lines: [{ a: [0, c], b: [x2, y2], c: 'am', w: 4 }], label: `Garis lurus ${L}` };
-  const lg = glLegs(0, c, x2, y2), ans = Object.assign({}, base, { lines: base.lines.concat(lg.lines), texts: lg.texts });
-  return GEN_LQ('mcRajah', { L, E, ms, cs, ans: E, work: [`Garis menyilang paksi-y di ${P(0, c)}, maka c = ${cs}.`, `m = (${fmt(y2)} − ${par(c)}) / (${fmt(x2)} − 0) = ${ms}`, E] }, { fig: glPlane(base), figAns: glPlane(ans) });
-};
-GL.k111 = r => {
-  // (a) y = (k + a)x + 2k
-  let a; do { const aa = r.i(1, 4), mm = r.n(-5, 5), k2 = r.f() < .5; const kk = mm - aa, cc = k2 ? 2 * kk : kk; a = { a: aa, m: mm, k: kk, k2, c: cc }; } while (!a.k || a.k === a.m);
-  a.E = glEq(a.m, a.c); a.xi = glQ(-a.c, a.m);
-  // (b) P(0, c), Q(x2, y2)
-  let b; do { const mm = glM(r, .4), cc = r.n(-6, 6), mq = glR(mm)[1], x2 = mq * r.n(-3, 3); b = { m: mm, c: cc, x2, y2: glV(glAdd(glMul(mm, x2), cc)) }; } while (Math.abs(b.x2) > 9 || Math.abs(b.y2) > 12 || b.x2 === 0);
-  b.E = glEq(b.m, b.c); b.xi = glDiv(-b.c, b.m); b.on = r.f() < .5; b.rx = r.n(-5, 5); b.yr = glAdd(glMul(b.m, b.rx), b.c);
-  b.ry = glIsInt(b.yr) ? glV(b.yr) + (b.on ? 0 : r.p([-1, 1])) : Math.round(glV(b.yr)); if (!glIsInt(b.yr)) b.on = false;
-  // (c) pintasan
-  let c; do { const xi = r.n(-6, 6), yi = r.n(-8, 8); c = { xi, yi, m: glQ(-yi, xi), x3: r.n(-4, 4) }; } while (glR(c.m)[1] > 4);
-  c.E = glEq(c.m, c.yi); c.y3 = glAdd(glMul(c.m, c.x3), c.yi);
-  return GEN_LQ('k111', { a, b, c });
-};
+const glM = (r, pf = .3) => (r.f() < pf ? r.p(GLMF) : [r.n(-6, 6), 1]);
+const glKe = (K, r, i) => glOo(K[glIdx(r, i, K.length)](r));
 
-/* ---------- 9.1.2 ---------- */
-GL.amKeMxc = r => {
-  let a, b, c; do { a = r.n(-6, 6); b = r.p([1, 2, 3, 4, 5, -1, -2, -3]); c = r.f() < .7 ? b * r.n(-5, 5) : r.n(-12, 12); } while (a === b || glGcd(glGcd(a, b), c) !== 1);
-  const G = glAm(a, b, c), W = glWAm(a, b, c), E = glEq(W.m, W.c), mc = `m = ${glS(W.m)}, c = ${glS(W.c)}`;
-  return GEN_LQ('amKeMxc', { G, E, mc, L: r.p(GLL1), wm: glS(glQ(a, b)), ans: `${E}; ${mc}`, work: W.w.concat([mc]) });
+/* =================== 9.1.1 · y = mx + c =================== */
+GL.baca = r => {
+  const m1 = r.i(2, 7), c1 = r.n(-9, 9), m2 = r.p([-1, ...GLMF, ...GLMF.slice(0, 6)]), c2 = r.n(-9, 9);
+  return glO(glJ('Tentukan kecerunan dan pintasan-y bagi garis lurus yang berikut.', glEq(m1, c1), glEq(m2, c2)), glA(`Kecerunan = ${glS(m1)}, pintasan-y = ${fmt(c1)}`, `Kecerunan = ${glS(m2)}, pintasan-y = ${fmt(c2)}`), ['Bandingkan setiap persamaan dengan y = mx + c.', `(a) m = ${glS(m1)} dan c = ${fmt(c1)}`, `(b) m = ${glS(m2)} dan c = ${fmt(c2)}`]);
 };
-GL.pinBentuk = r => {
-  let a, b; do { a = r.n(-9, 9); b = r.n(-9, 9); } while (Math.abs(a) < 2 || Math.abs(b) < 2 || a === b);
-  const m = glQ(-b, a), E = glEq(m, b);
-  return GEN_LQ('pinBentuk', { G: glPin(a, b), a, b, m, E, work: [`Bentuk x/a + y/b = 1: a ialah pintasan-x dan b ialah pintasan-y.`, `Pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}`] });
+GL.tulis = (r, i) => {
+  const t = glIdx(r, i, 3), m = glM(r, .35), c = r.n(-9, 9);
+  if (t === 2) return glO(glJ(`Satu garis lurus melalui asalan dan mempunyai kecerunan ${glS(m)}.`, 'Nyatakan pintasan-y bagi garis lurus itu.', 'Tulis persamaan garis lurus itu.'), glA('0', glEq(m, 0)), ['Garis lurus itu melalui (0, 0), maka c = 0.', glEq(m, 0)]);
+  return glO(t ? `Satu garis lurus memotong paksi-y pada titik (0, ${fmt(c)}). Kecerunannya ialah ${glS(m)}. Tulis persamaan garis lurus itu.` : `Tulis persamaan garis lurus yang mempunyai kecerunan ${glS(m)} dan pintasan-y ${fmt(c)}.`, glEq(m, c), [`m = ${glS(m)} dan c = ${fmt(c)}`, 'Gantikan nilai m dan nilai c ke dalam y = mx + c.', glEq(m, c)]);
 };
-function glPinData(r) {
-  let xi, yi; do { xi = r.n(-6, 6); yi = r.n(-6, 6); } while (Math.abs(xi) < 2 || Math.abs(yi) < 2 || (Math.abs(xi) === Math.abs(yi) && r.f() < .7));
-  const Lc = Math.abs(xi * yi) / glGcd(xi, yi);
-  let a = Lc / xi, b = Lc / yi, c = Lc; if (a < 0) { a = -a; b = -b; c = -c; }
-  return { xi, yi, a, b, c, G: glAm(a, b, c) };
-}
-GL.amPintasan = r => {
-  const d = glPinData(r);
-  const fl = { lines: [{ a: [d.xi, 0], b: [0, d.yi], c: 'am', w: 4 }], pts: [{ x: d.xi, y: 0, l: P(d.xi, 0), c: 'pk' }, { x: 0, y: d.yi, l: P(0, d.yi), c: 'tr' }], label: 'Garis lurus dengan pintasan-x dan pintasan-y' };
-  return GEN_LQ('amPintasan', Object.assign({ ans: `Pintasan-x = ${fmt(d.xi)}, pintasan-y = ${fmt(d.yi)}`, work: [`Pintasan-x: gantikan y = 0 → ${glCo(d.a)} = ${fmt(d.c)} → x = ${fmt(d.xi)}`, `Pintasan-y: gantikan x = 0 → ${glCo(d.b, 'y')} = ${fmt(d.c)} → y = ${fmt(d.yi)}`] }, d), { figAns: glPlane(fl) });
+GL.paksi = r => { const h = r.n(-9, 9), k = r.n(-9, 9), n = r.p(['P', 'Q', 'R', 'T']); return glO(glJ(`Tulis persamaan garis lurus yang melalui titik ${glPt(n, [h, k])} dan selari dengan`, 'paksi-x,', 'paksi-y.'), glA(`y = ${fmt(k)}`, `x = ${fmt(h)}`), [`Setiap titik pada garis lurus yang selari dengan paksi-x mempunyai koordinat-y yang sama, iaitu ${fmt(k)}.`, `Setiap titik pada garis lurus yang selari dengan paksi-y mempunyai koordinat-x yang sama, iaitu ${fmt(h)}.`]); };
+GL.hk = (r, i) => {
+  const h = r.p([-7, -6, -5, -4, 4, 5, 6, 7]), k = r.p([-6, -5, -4, 4, 5, 6]), t = glIdx(r, i, 2), B = { x0: -9, x1: 9, y0: -8, y1: 8 }, o = { box: B, L: [{ a: [0, k], b: [1, k], c: 'pu', t: t ? 'Garis lurus P' : 'y = k' }, { a: [h, 0], b: [h, 1], c: 'gr', t: t ? 'Garis lurus Q' : 'x = h' }], T: [{ x: 0, y: k, s: fmt(k), dx: h > 0 ? -8 : 8, dy: -12, anc: h > 0 ? 'end' : 'start', c: 'pu' }, { x: h, y: 0, s: fmt(h), dx: 8, dy: k > 0 ? 14 : -13, anc: 'start', c: 'gr' }], Oe: h < 0 };
+  return glO(t ? 'Gambar rajah menunjukkan garis lurus P dan garis lurus Q. Nyatakan persamaan setiap garis lurus itu.' : 'Gambar rajah menunjukkan garis lurus y = k dan garis lurus x = h. Nyatakan nilai h dan nilai k.', t ? `Garis lurus P: y = ${fmt(k)}<br>Garis lurus Q: x = ${fmt(h)}` : `h = ${fmt(h)}, k = ${fmt(k)}`, [`Garis lurus yang mengufuk memotong paksi-y pada ${fmt(k)}, maka persamaannya ialah y = ${fmt(k)}.`, `Garis lurus yang mencancang memotong paksi-x pada ${fmt(h)}, maka persamaannya ialah x = ${fmt(h)}.`], glG(o));
 };
-GL.keBentukAm = r => {
-  let m, c; do { m = glM(r, .6); c = r.n(-8, 8); } while (glV(m) === 1);
-  const [a, b, k] = glAmOf(m, c), E = glEq(m, c), q = glR(m)[1], ans = glAm(a, b, k);
-  const w = q === 1 ? [`Pindahkan sebutan x ke kiri: ${glAm(-glR(m)[0], 1, c)}`] : [`Darab setiap sebutan dengan ${q}: ${q}y = ${glRhs(glMul(m, q), q * c)}`, `Pindahkan sebutan x ke kiri: ${glAm(-glR(m)[0], q, q * c)}`];
-  if (glR(m)[0] > 0) w.push(`Darab dengan −1 supaya a > 0: ${ans}`);
-  return GEN_LQ('keBentukAm', { E, ans, work: w });
+GL.tanda = r => {
+  const g = glShuf(r, [[1, r.p([2, 3]), 'positif', 'positif'], [r.p([-1, -2]), r.p([3, 2]), 'negatif', 'positif'], [r.p([1, 2]), r.p([-3, -2]), 'positif', 'negatif'], [-1, r.p([-2, -3]), 'negatif', 'negatif']]).slice(0, 3), W = ['pu', 'gr', 'pa'], N = ['P', 'Q', 'R'];
+  return glO('Gambar rajah menunjukkan garis lurus P, Q dan R. Nyatakan sama ada kecerunan dan pintasan-y bagi setiap garis lurus itu positif atau negatif.', g.map((v, i) => `${N[i]}: kecerunan ${v[2]}, pintasan-y ${v[3]}`).join('<br>'), ['Jika m > 0, garis lurus menaik dari kiri ke kanan. Jika m < 0, garis lurus menurun dari kiri ke kanan.', 'Pintasan-y positif jika garis lurus memotong paksi-y di atas asalan, dan negatif jika di bawah asalan.'], glG({ box: { x0: -5, x1: 5, y0: -5, y1: 5 }, L: g.map((v, i) => glGs(v[0], v[1], { c: W[i], t: `Garis lurus ${N[i]}` })) }));
 };
-GL.keBentukPin = r => {
-  const d = glPinData(r), ans = glPin(d.xi, d.yi), E = glEq(glQ(-d.yi, d.xi), d.yi);
-  return GEN_LQ('keBentukPin', Object.assign({ E, ans, work: [`Bahagi setiap sebutan dengan ${fmt(d.c)}: ${glFv(glCo(d.a), d.c)} + ${glFv(glCo(d.b, 'y'), d.c)} = 1`, `Permudahkan: ${ans}`, `Pintasan-x = ${fmt(d.xi)}, pintasan-y = ${fmt(d.yi)}`] }, d));
+GL.susun = r => {
+  const k1 = r.i(2, 5), m1 = r.n(-5, 5), c1 = r.n(-6, 6), k2 = r.p([2, 3, 4, 5]), n2 = r.p([1, -1, 2, -2, 3, -3].filter(v => v % k2)), c2 = r.n(-6, 6), s2 = r.p([1, 1, -1]);
+  const A = `${k1}y = ${glRhs(k1 * m1, k1 * c1)}`, B = `${glCo(s2 * k2, 'y')} = ${glRhs(n2, s2 * k2 * c2)}`, mB = glQ(n2, s2 * k2);
+  return glO(glJ('Tentukan kecerunan dan pintasan-y bagi garis lurus yang berikut.', A, B), glA(`Kecerunan = ${fmt(m1)}, pintasan-y = ${fmt(c1)}`, `Kecerunan = ${glS(mB)}, pintasan-y = ${fmt(c2)}`), ['Bahagi setiap sebutan supaya pekali y bernilai +1.', `(a) Bahagi dengan ${k1}: ${glEq(m1, c1)}`, `(b) Bahagi dengan ${s2 < 0 ? `(−${k2})` : k2}: ${glEq(mB, c2)}`]);
 };
-GL.k112 = r => {
-  let a; do { const b = r.p([1, 2, 3, 4, 6]), m = r.n(-4, 4), h = -m * b, xi = r.n(-4, 4); a = { b, m, h, c: h * xi, xi: glQ(xi), yi: glQ(h * xi, b) }; } while (!a.c);
-  let b; do { const A = r.n(-8, 8), B = r.n(-8, 8), t = r.p([-1, 2, 3, -2]); b = { a: A, b: B, x0: A * t, y0: B * (1 - t), t: glQ(t), m: glQ(-B, A) }; } while (Math.abs(b.a) < 2 || Math.abs(b.b) < 2 || Math.abs(b.x0) > 15 || Math.abs(b.y0) > 15);
-  let c; do { const A = r.i(1, 5), xi = r.n(-6, 6), C = A * xi, yi = r.p([1, 2, 3, 4, 6, -1, -2, -3, -4, -6]); c = { a: A, c: C, yi, k: C / yi, xi: glQ(xi) }; } while (!Number.isInteger(c.k) || c.c <= 0 || Math.abs(c.k) > 12 || Math.abs(c.k) < 2);
-  c.m = glQ(-c.a, c.k);
-  return GEN_LQ('k112', { a, b, c });
+GL.grafMc = r => {
+  let m, c, B; do { m = r.p([1, 2, 3, -1, -2, -3, [1, 2], [-1, 2], [3, 2], [-3, 2], [2, 3], [-2, 3], [1, 3]]); c = r.n(-5, 5); const d = glR(m)[1] * r.p([1, 2, 3, -1, -2]); B = [d, glV(glAdd(glMul(m, d), c))]; } while (Math.abs(B[0]) > 6 || Math.abs(B[1]) > 6 || Math.abs(B[0]) < 2);
+  const A = [0, c], o = { grid: true, box: { x0: -7, x1: 7, y0: -7, y1: 7 }, L: [glGs(m, c, {})], pts: [{ x: 0, y: c }, { x: B[0], y: B[1] }] };
+  return glO(glJ('Gambar rajah menunjukkan satu garis lurus pada satah Cartes. Berdasarkan gambar rajah,', 'nyatakan pintasan-y,', 'hitung kecerunan garis lurus itu,', 'tulis persamaan garis lurus itu.'), glA(fmt(c), glS(m), glEq(m, c)), [`Garis lurus itu memotong paksi-y pada (0, ${fmt(c)}), maka c = ${fmt(c)}.`, `Garis lurus itu juga melalui titik ${glPt('', B)}.`, glLm(A, B), glMaka(glEq(m, c))], glG(o));
 };
-
-/* ---------- 9.1.3 ---------- */
-function glLineData(r, amP) {
-  // garis dalam bentuk y = mx + c (integer) atau ax + by = c; f(x, y) = nilai kiri, cek(x, y) = benar jika pada garis
-  if (r.f() < (amP == null ? .35 : amP)) {
-    let a, b; do { a = r.n(-5, 5); b = r.n(-4, 4); } while (glGcd(a, b) !== 1 || a < 0);
-    const x1 = r.i(-3, 3), y1 = r.i(-3, 3), c = a * x1 + b * y1;
-    return { am: true, a, b, c, G: glAm(a, b, c), on: t => [x1 + b * t, y1 - a * t], val: (x, y) => a * x + b * y, chk: (x, y) => `${a === 1 ? '' : a === -1 ? '−' : fmt(a)}(${fmt(x)}) ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}(${fmt(y)}) = ${fmt(a * x + b * y)}` };
-  }
-  const m = r.n(-4, 4), c = r.i(-6, 6);
-  return { am: false, m, c, G: glEq(m, c), on: t => [t, m * t + c], val: x => m * x + c, chk: x => `${glS(m) === '1' ? '' : glS(m) === '−1' ? '−' : glS(m)}(${fmt(x)})${glK(c)} = ${fmt(m * x + c)}` };
-}
-function glSemak(Ln, x, y) {
-  if (Ln.am) { const v = Ln.val(x, y), ok = v === Ln.c; return { ok, w: [`Gantikan x = ${fmt(x)}, y = ${fmt(y)} ke dalam sebelah kiri: ${Ln.chk(x, y)}`, `${fmt(v)} ${ok ? '=' : '≠'} ${fmt(Ln.c)}`] }; }
-  const v = Ln.val(x), ok = v === y; return { ok, w: [`Gantikan x = ${fmt(x)} ke dalam sebelah kanan: y = ${Ln.chk(x)}`, `${fmt(v)} ${ok ? '=' : '≠'} ${fmt(y)}`] };
-}
-GL.semakTitik = (r, k) => {
-  const Ln = glLineData(r), on = k == null ? r.f() < .5 : k % 2 === 0;
-  const near = () => { let p; do { p = Ln.on(r.i(-3, 3)); } while (Math.abs(p[0]) > 9 || Math.abs(p[1]) > 12); return p; };
-  let [x, y] = near(); if (!on) y += r.n(-2, 2);
-  let ox, oy, fx, fy; do { [ox, oy] = near(); [fx, fy] = near(); fy += r.n(-2, 2); } while (ox === fx);
-  const sw = r.f() < .5, [A, B] = r.p(GLH2), pOn = P(ox, oy), pOff = P(fx, fy);
-  const nOn = sw ? A : B, nOff = sw ? B : A;
-  const w2 = glSemak(Ln, ox, oy).w.concat([`Titik ${nOn} terletak pada garis.`], glSemak(Ln, fx, fy).w, [`Titik ${nOff} tidak terletak pada garis.`]);
-  const sv = glSemak(Ln, x, y), verdict = sv.ok ? 'Ya, titik itu terletak pada garis lurus itu' : 'Tidak, titik itu tidak terletak pada garis lurus itu';
-  return GEN_LQ('semakTitik', { pt: P(x, y), G: Ln.G, L: r.p(GLT), A, B, pA: sw ? pOn : pOff, pB: sw ? pOff : pOn, onN: nOn, w2, on: sv.ok, ans: verdict, work: sv.w.concat([sv.ok ? 'Kedua-dua belah sama, maka titik itu terletak pada garis.' : 'Kedua-dua belah tidak sama, maka titik itu tidak terletak pada garis.']) });
+GL.jadualMc = r => {
+  const m = r.n(-4, 4), c = r.n(-7, 7), xs = [-2, -1, 0, 1, 2], ys = xs.map(x => m * x + c), z = r.i(0, 1), X = z ? [1, 2, 3, 4, 5] : xs, Yv = X.map(x => m * x + c);
+  return glO(glJ('Jadual menunjukkan koordinat bagi beberapa titik pada satu garis lurus.', 'Hitung kecerunan garis lurus itu.', 'Tentukan pintasan-y.', 'Tulis persamaan garis lurus itu.'), glA(fmt(m), fmt(c), glEq(m, c)), [glLm([X[0], Yv[0]], [X[1], Yv[1]]), z ? `Apabila x = 1, y = ${fmt(Yv[0])}: c = ${fmt(Yv[0])} − ${par(m)} = ${fmt(c)}` : `Apabila x = 0, y = ${fmt(ys[2])}, maka c = ${fmt(c)}.`, glEq(m, c)], glTbl(['x', ...X.map(fmt)], [['y', ...Yv.map(fmt)]]));
 };
-GL.cariKoord = (r, k) => {
-  const yUnk = k == null ? r.f() < .5 : k % 2 === 0;
-  let m, c, x, y; do { m = r.n(-5, 5); c = r.i(-8, 8); x = r.n(-5, 5); y = m * x + c; } while (Math.abs(y) > 15);
-  const v = yUnk ? 'k' : 'h', G = glEq(m, c), pt = yUnk ? `(${fmt(x)}, k)` : `(h, ${fmt(y)})`, ans = `${v} = ${fmt(yUnk ? y : x)}`;
-  const work = yUnk ? [`Gantikan x = ${fmt(x)}: k = ${glS(m)}(${fmt(x)})${glK(c)}`.replace(/= (−?)1\(/, '= $1('), `k = ${fmt(y)}`]
-    : [`Gantikan y = ${fmt(y)}, x = h: ${fmt(y)} = ${glCo(m, 'h')}${glK(c)}`, `${glCo(m, 'h')} = ${fmt(y)} − ${par(c)} = ${fmt(y - c)}`, `h = ${fmt(x)}`];
-  return GEN_LQ('cariKoord', { pt: `${r.p(GLT)}${pt}`, G, v, ans, work });
+GL.silap1 = (r, i) => {
+  const N = r.p(GLN), t = glIdx(r, i, 3), k = r.i(2, 5), m = r.p([2, 3, 4, -2, -3]), c = r.p([1, 3, 5, -2, -4]);
+  if (t === 0) return glO(`${N} menyatakan bahawa kecerunan garis lurus ${k}y = ${glRhs(k * m, k * c)} ialah ${fmt(k * m)}.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Pekali y mesti dijadikan 1 dahulu. Kecerunannya ialah ${fmt(m)}.`, [`Bahagi setiap sebutan dengan ${k}: ${glEq(m, c)}`, `Maka, kecerunan = ${fmt(m)}.`]);
+  if (t === 1) return glO(`${N} menyatakan bahawa garis lurus y = ${fmt(c)} ${m < 0 ? '−' : '+'} ${Math.abs(m)}x mempunyai kecerunan ${fmt(c)} dan pintasan-y ${fmt(m)}.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Kecerunan ialah pekali x, iaitu ${fmt(m)}, dan pintasan-y ialah ${fmt(c)}.`, [`Susun semula: ${glEq(m, c)}`, `Bandingkan dengan y = mx + c: m = ${fmt(m)} dan c = ${fmt(c)}`]);
+  const h = r.i(3, 8); return glO(`${N} menyatakan bahawa garis lurus x = ${h} selari dengan paksi-x.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Setiap titik pada garis lurus x = ${h} berjarak ${h} unit dari paksi-y. Maka, garis lurus itu selari dengan paksi-y.`, [`Garis lurus x = ${h} melalui titik seperti (${h}, 0), (${h}, 1) dan (${h}, 2).`, 'Koordinat-x sentiasa sama, maka garis lurus itu mencancang.']);
 };
-GL.cariKoordAm = (r, k) => {
-  const xUnk = k == null ? r.f() < .5 : k % 2 === 0;
-  let a, b, x, y; do { a = r.n(-5, 6); b = r.n(-5, 5); x = r.n(-5, 5); y = r.n(-6, 6); } while (glGcd(a, b) !== 1 || a < 0 || Math.abs(a * x + b * y) > 30);
-  const c = a * x + b * y, G = glAm(a, b, c), v = xUnk ? 'h' : 'k', pt = xUnk ? `(h, ${fmt(y)})` : `(${fmt(x)}, k)`;
-  const t1 = xUnk ? `${glCo(a, 'h')} ${b * y < 0 ? '−' : '+'} ${Math.abs(b * y)} = ${fmt(c)}` : `${fmt(a * x)} ${b < 0 ? '−' : '+'} ${glCo(Math.abs(b), 'k')} = ${fmt(c)}`;
-  const t2 = xUnk ? `${glCo(a, 'h')} = ${fmt(c - b * y)}` : `${glCo(b, 'k')} = ${fmt(c - a * x)}`;
-  return GEN_LQ('cariKoordAm', { pt, G, v, L: r.p(GLT), ans: `${v} = ${fmt(xUnk ? x : y)}`, work: [`Gantikan ${xUnk ? `x = h, y = ${fmt(y)}` : `x = ${fmt(x)}, y = k`}: ${t1}`, t2, `${v} = ${fmt(xUnk ? x : y)}`] });
+GL.lukis1 = r => {
+  const m = r.p([1, 2, 3, -1, -2, -3]), c = r.p([-4, -3, -2, 1, 2, 3, 4]), [lo, hi] = r.p([[-2, 2], [-1, 3], [-2, 3]]), X = []; for (let x = lo; x <= hi; x++) X.push(x); const Yv = X.map(x => m * x + c), y0 = Math.min(-1, ...Yv) - 1, y1 = Math.max(1, ...Yv) + 1;
+  return glO(glJ(`Diberi persamaan garis lurus ${glEq(m, c)}.`, `Bina satu jadual nilai bagi ${fmt(lo)} ≤ x ≤ ${hi}.`, 'Lukis graf garis lurus itu pada kertas graf.', 'Tanda titik persilangan garis lurus itu dengan paksi-y dan nyatakan koordinatnya.'), glA(X.map((x, k) => `x = ${fmt(x)}, y = ${fmt(Yv[k])}`).join('; '), 'Rujuk graf.', `(0, ${fmt(c)})`), [`Gantikan setiap nilai x ke dalam ${glEq(m, c)}.`, 'Plot semua titik dan sambungkannya dengan garis lurus.', `Apabila x = 0, y = ${fmt(c)}.`], '', glG({ grid: true, box: { x0: lo - 1, x1: hi + 1, y0, y1 }, bebas: true, lx: 1, ly: y1 - y0 > 12 ? 2 : 1, gy: 1, L: [{ a: [lo, Yv[0]], b: [hi, Yv[Yv.length - 1]], seg: true }], pts: [{ x: 0, y: c, l: `(0, ${fmt(c)})`, d: m > 0 ? 'se' : 'ne' }] }), 'lukis');
 };
-GL.cariPemalar = (r, k) => {
-  const f = k == null ? r.i(0, 2) : k % 3;
-  let m, c, x, y; do { m = r.n(-5, 5); c = r.i(-8, 8); x = r.n(-4, 4); y = m * x + c; } while (Math.abs(y) > 15 || m === c);
-  const pt = P(x, y);
-  if (f === 0) return GEN_LQ('cariPemalar', { pt, G: `y = px${glK(c)}`, v: 'p', ans: `p = ${fmt(m)}`, wrong: fmt(-m), E: glEq(m, c), work: [`Gantikan ${pt}: ${fmt(y)} = p(${fmt(x)})${glK(c)}`, `${glCo(x, 'p')} = ${fmt(y)} − ${par(c)} = ${fmt(y - c)}`, `p = ${fmt(m)}`] });
-  if (f === 1) return GEN_LQ('cariPemalar', { pt, G: `y = ${glCo(m)} + k`, v: 'k', ans: `k = ${fmt(c)}`, wrong: fmt(y + m * x), E: glEq(m, c), work: [`Gantikan ${pt}: ${fmt(y)} = ${fmt(m)}(${fmt(x)}) + k`, `k = ${fmt(y)} − ${par(m * x)} = ${fmt(c)}`] });
-  const b = r.p([2, 3, -2, 5]), p = r.n(-5, 5), cc = p * x + b * y;
-  return GEN_LQ('cariPemalar', { pt, G: `px ${b < 0 ? '−' : '+'} ${Math.abs(b)}y = ${fmt(cc)}`, v: 'p', ans: `p = ${fmt(p)}`, wrong: fmt(-p), E: glAm(p, b, cc), work: [`Gantikan ${pt}: p(${fmt(x)}) ${b < 0 ? '−' : '+'} ${Math.abs(b)}(${fmt(y)}) = ${fmt(cc)}`, `${glCo(x, 'p')} = ${fmt(cc)} − ${par(b * y)} = ${fmt(cc - b * y)}`, `p = ${fmt(p)}`] });
-};
-GL.k113 = r => {
-  let a; do { const m = r.p([-3, -2, -1, 1, 3, 4]), h = r.n(-4, 4); a = { m, h, c: (2 - m) * h }; } while (Math.abs(a.c) > 15);
-  a.E = glEq(a.m, a.c);
-  let b; do { const p = r.n(-4, 4), q = r.i(-6, 6), x1 = r.i(-3, 3), x2 = r.i(-3, 4); b = { p, q, x1, x2, y1: p * x1 + q, y2: p * x2 + q }; } while (b.x1 === b.x2 || Math.abs(b.y1) > 15 || Math.abs(b.y2) > 15);
-  let c; do { const m = r.n(-4, 4), x1 = r.n(-3, 3), cc = r.i(-6, 6), x2 = r.n(-4, 4), x3 = r.n(-4, 4), on = r.f() < .5; c = { m, x1, y1: m * x1 + cc, c: cc, x2, k: m * x2 + cc, x3, y3: m * x3 + cc + (on ? 0 : r.p([-1, 1, 2])), on }; } while (c.x2 === c.x1 || c.x3 === c.x1 || c.x3 === c.x2 || Math.abs(c.k) > 15 || Math.abs(c.y1) > 15 || Math.abs(c.y3) > 16);
-  return GEN_LQ('k113', { a, b, c });
-};
-
-/* ---------- 9.1.4 ---------- */
-// tulis garis (m, c) dalam pelbagai bentuk; pulangkan { G, w } dengan w = langkah menukar ke y = mx + c
-function glForm(r, m, c, kind) {
-  kind = kind == null ? r.p(['mxc', 'am', 'am', 'kali']) : kind;
-  const E = glEq(m, c);
-  if (kind === 'am') { const [a, b, k] = glAmOf(m, c); if (b !== 0) { const W = glWAm(a, b, k); return { G: glAm(a, b, k), w: W.w, kind }; } }
-  if (kind === 'kali') { const K = glR(m)[1] * glR(c)[1] > 1 ? glR(m)[1] * glR(c)[1] / glGcd(glR(m)[1], glR(c)[1]) : r.p([2, 3]); return { G: `${K}y = ${glRhs(glMul(m, K), glMul(c, K))}`, w: [`Bahagi dengan ${K}: ${E}`], kind }; }
-  return { G: E, w: [], kind: 'mxc' };
-}
-GL.selariYT = (r, k) => {
-  const pr = k == null ? r.f() < .5 : k % 2 === 0;
-  let m1, c1, m2, c2; do { m1 = glM(r, .4); c1 = r.i(-8, 8); c2 = r.i(-8, 8); m2 = pr ? m1 : r.p([glNeg(m1), glDiv(1, m1), glAdd(m1, 1), glMul(m1, 2)]); } while (c1 === c2 || (!pr && glSama(m1, m2)));
-  const F1 = glForm(r, m1, c1), F2 = glForm(r, m2, c2, F1.kind === 'mxc' ? r.p(['am', 'kali']) : null);
-  const ms = [glS(m1), glS(m2)], L = r.p(GLH2);
-  const ans = pr ? `Selari, kerana m₁ = m₂ = ${ms[0]}` : `Tidak selari, kerana m₁ = ${ms[0]} dan m₂ = ${ms[1]}`;
-  const work = [].concat(F1.w.length ? [`${F1.G}: ${F1.w[F1.w.length - 1].replace(/^.*: /, '')}`] : [], F2.w.length ? [`${F2.G}: ${F2.w[F2.w.length - 1].replace(/^.*: /, '')}`] : [], [`m₁ = ${ms[0]}, m₂ = ${ms[1]}`, pr ? 'Kecerunan sama, maka kedua-dua garis selari.' : 'Kecerunan berbeza, maka garis-garis itu tidak selari.']);
-  return GEN_LQ('selariYT', { G1: F1.G, G2: F2.G, L1: L[0] + L[1], L2: r.p(['MN', 'RS', 'UV']), par: pr, ms, ans, work });
-};
-GL.kecSelari = r => {
-  let m, c, c2; do { m = glM(r, .45); c = r.i(-8, 8); c2 = r.n(-8, 8); } while (c === c2);
-  const F = glForm(r, m, c), ms = glS(m);
-  return GEN_LQ('kecSelari', { G: F.G, L: r.p(GLL1), c2, E2: glEq(m, c2), ans: `m = ${ms}`, work: F.w.concat([`Kecerunan garis itu ialah ${ms}.`, `Garis selari mempunyai kecerunan yang sama, iaitu ${ms}.`]) });
-};
-GL.cariKSelari = (r, k) => {
-  const f = k == null ? r.i(0, 3) : k % 4, m = r.n(-5, 5), c1 = r.n(-9, 9);
-  let c2; do { c2 = r.i(-8, 8); } while (c2 === c1);
-  let G1, G2 = glEq(m, c2), ans, w;
-  if (f === 0) { const a = r.n(-4, 4), kk = m - a; G1 = `y = (k ${a < 0 ? '−' : '+'} ${Math.abs(a)})x${glK(c1)}`; ans = `k = ${fmt(kk)}`; w = [`Kecerunan ${G1} ialah k ${a < 0 ? '−' : '+'} ${Math.abs(a)}.`, `Garis selari: k ${a < 0 ? '−' : '+'} ${Math.abs(a)} = ${fmt(m)}`, ans]; }
-  if (f === 1) { const b = r.p([2, 3, 4, -2]), cc = b * c1; G1 = `kx ${b < 0 ? '−' : '+'} ${Math.abs(b)}y = ${fmt(cc)}`; ans = `k = ${fmt(-m * b)}`; w = [`Bagi ax + by = c, m = −a/b. Kecerunan ${G1} = −k / ${par(b)}`, `Garis selari: −k / ${par(b)} = ${fmt(m)}`, ans]; }
-  if (f === 2) { const K = r.p([2, 3]); G1 = `${K}y = kx${glK(K * c1)}`; ans = `k = ${fmt(K * m)}`; w = [`Bahagi dengan ${K}: y = ${glFv('k', K)}x${glK(c1)}`, `Garis selari: k/${K} = ${fmt(m)}`, ans]; }
-  if (f === 3) { const x1 = r.i(-4, 2), dx = r.p([1, 2]); let y1; do { y1 = r.i(-5, 5); } while (y1 - m * x1 === c1); G2 = `garis lurus yang melalui ${P(x1, y1)} dan ${P(x1 + dx, y1 + m * dx)}`; G1 = `y = kx${glK(c1)}`; ans = `k = ${fmt(m)}`; w = [`Kecerunan garis kedua = (${fmt(y1 + m * dx)} − ${par(y1)}) / (${fmt(x1 + dx)} − ${par(x1)}) = ${fmt(m)}`, `Garis selari: k = ${fmt(m)}`]; }
-  return GEN_LQ('cariKSelari', { G1, G2, ans, yi: fmt(c1), work: w });
-};
-GL.persSelari = r => {
-  let m, c0, x, y, c; do { m = glM(r, .3); c0 = r.i(-8, 8); x = glR(m)[1] * r.n(-3, 3); y = r.i(-7, 7); c = glSub(y, glMul(m, x)); } while (!glIsInt(c) || glSama(c, c0) || Math.abs(glV(c)) > 15 || Math.abs(x) > 8);
-  const F = glForm(r, m, c0), E = glEq(m, c), W = glWc(m, x, y), cw = glAdd(y, glMul(m, x));
-  return GEN_LQ('persSelari', { G: F.G, pt: P(x, y), L: r.p(GLL1), wrong: glEq(m, glSama(cw, c) ? glNeg(c) : cw), ans: E, work: F.w.concat([`Garis selari: m = ${glS(m)}`], W.w, [E]) });
-};
-GL.k114 = r => {
-  let a; do { const P0 = [r.i(-4, 2), r.i(-4, 3)], m = glMi(r, 3), dx = r.p([2, 3, 4]), Q0 = [P0[0] + dx, P0[1] + glV(m) * dx], R0 = [Q0[0] + r.i(-3, 1), Q0[1] + r.i(2, 5)]; a = { P: P0, Q: Q0, R: R0, m: glQ(glV(m)) }; } while (Math.abs(a.Q[1]) > 10 || Math.abs(a.R[1]) > 12 || a.R[0] === a.Q[0] || (a.R[1] - a.Q[1]) === glV(a.m) * (a.R[0] - a.Q[0]));
-  a.c = glSub(a.R[1], glMul(a.m, a.R[0])); a.E = glEq(a.m, a.c);
-  let b; do { const m = r.n(-4, 4), x1 = r.i(-3, 2), dx = r.p([1, 2, 3]), y1 = r.i(-4, 4), cc = r.n(-8, 8); b = { m, x1, y1, x2: x1 + dx, y2: y1 + m * dx, h: 2 * m, c: cc, xi: glQ(-cc, 2 * m) }; } while (Math.abs(b.y2) > 12);
-  let c; do { const d = glPinData(r); const m = glQ(-d.yi, d.xi), x0 = glR(m)[1] * r.n(-2, 2), y0 = r.i(-6, 6), cc = glSub(y0, glMul(m, x0)); c = { a: d.xi, b: d.yi, G: glPin(d.xi, d.yi), m, x0, y0, c: cc, L: r.p(GLL1) }; } while (!glIsInt(c.c) || glV(c.c) === c.b || Math.abs(c.x0) > 8 || glV(c.c) === 0);
-  c.E = glEq(c.m, c.c); c.xi = glDiv(glNeg(c.c), c.m);
-  return GEN_LQ('k114', { a, b, c });
-};
-
-/* ---------- 9.1.5 ---------- */
-GL.persMTitik = r => {
-  let m, x, y, c; do { m = glM(r, .3); x = glR(m)[1] * r.n(-3, 3); y = r.i(-8, 8); c = glSub(y, glMul(m, x)); } while (!glIsInt(c) || Math.abs(glV(c)) > 12 || Math.abs(x) > 8);
-  const E = glEq(m, c), W = glWc(m, x, y), cw = glAdd(y, glMul(m, x));
-  return GEN_LQ('persMTitik', { ms: glS(m), pt: P(x, y), L: r.p(GLL1), wrong: glEq(m, glSama(cw, c) ? glNeg(c) : cw), ans: E, work: W.w.concat([E]) });
-};
-GL.persDuaTitik = (r, fr) => {
-  let x1, y1, x2, y2, m, c;
-  do { x1 = r.i(-5, 5); y1 = r.i(-6, 6); x2 = r.i(-5, 6); y2 = r.i(-6, 6); m = glQ(y2 - y1, x2 - x1); c = x1 === x2 ? null : glSub(y1, glMul(m, x1)); }
-  while (x1 === x2 || y1 === y2 || (fr ? glIsInt(m) || glR(m)[1] > 4 : !glIsInt(m)) || !glIsInt(c) || Math.abs(glV(c)) > 15);
-  const [A, B] = r.p(GLH2), E = glEq(m, c), W2 = glW2(x1, y1, x2, y2), W = glWc(m, x1, y1);
-  return GEN_LQ('persDuaTitik', { A, B, p1: P(x1, y1), p2: P(x2, y2), ans: E, work: W2.w.concat(W.w, [E]) });
-};
-GL.persPintasan = r => {
-  let xi, yi; do { xi = r.n(-6, 6); yi = r.n(-8, 8); } while (glR(glQ(-yi, xi))[1] > 4 || Math.abs(xi) < 2);
-  const m = glQ(-yi, xi), E = glEq(m, yi);
-  const fig = glPlane({ lines: [{ a: [xi, 0], b: [0, yi], c: 'am', w: 4 }], pts: [{ x: xi, y: 0, l: P(xi, 0), c: 'pk' }, { x: 0, y: yi, l: P(0, yi), c: 'tr' }], label: 'Garis lurus memotong paksi-x dan paksi-y' });
-  return GEN_LQ('persPintasan', { xi, yi, L: r.p(GLL1), ans: E, work: [`m = −(pintasan-y) / (pintasan-x) = −(${fmt(yi)}) / ${par(xi)} = ${glS(m)}`, `c = pintasan-y = ${fmt(yi)}`, E] }, { fig });
-};
-GL.persRajah = r => {
-  let x1, y1, x2, y2, m, c;
-  do { x1 = r.n(-5, 5); y1 = r.i(-5, 5); x2 = r.n(-5, 5); y2 = r.i(-5, 5); m = glQ(y2 - y1, x2 - x1); c = x1 === x2 ? null : glSub(y1, glMul(m, x1)); }
-  while (x1 === x2 || y1 === y2 || !glIsInt(c) || glR(m)[1] > 3 || Math.abs(x2 - x1) < 2 || Math.abs(glV(c)) > 8);
-  const L = r.p(GLL1), E = glEq(m, c), base = { pts: [{ x: x1, y: y1, l: P(x1, y1), c: 'am' }, { x: x2, y: y2, l: P(x2, y2), c: 'pk' }], lines: [{ a: [x1, y1], b: [x2, y2], c: 'am', w: 4 }], label: `Garis lurus ${L}` };
-  const lg = glLegs(x1, y1, x2, y2);
-  return GEN_LQ('persRajah', { L, ans: E, work: [`Dari rajah: ${P(x1, y1)} dan ${P(x2, y2)}.`].concat(glW2(x1, y1, x2, y2).w, glWc(m, x1, y1).w, [E]) }, { fig: glPlane(base), figAns: glPlane(Object.assign({}, base, { lines: base.lines.concat(lg.lines), texts: lg.texts })) });
-};
-GL.k115 = r => {
-  let a; do { const m = glMi(r, 3), B = [r.i(-4, 2), r.i(-4, 4)], dx = r.p([1, 2, 3]), C = [B[0] + dx, B[1] + glV(m) * dx], A = [r.i(-5, 5), r.i(-5, 6)]; a = { A, B, C, m: glQ(glV(m)) }; a.c = glSub(A[1], glMul(a.m, A[0])); } while (Math.abs(a.C[1]) > 10 || glV(a.c) === glV(glSub(a.B[1], glMul(a.m, a.B[0]))) || glV(a.c) === 0 || (a.A[0] === a.B[0] && a.A[1] === a.B[1]));
-  a.E = glEq(a.m, a.c); a.xi = glDiv(glNeg(a.c), a.m);
-  let b; do { const m = r.n(-4, 4), c = r.n(-6, 6), x1 = r.n(-3, 3), x2 = r.n(-4, 5); b = { m, c, x1, y1: m * x1 + c, x2, k: m * x2 + c }; } while (b.x1 === b.x2 || Math.abs(b.y1) > 12 || Math.abs(b.k) > 15);
-  b.E = glEq(b.m, b.c);
-  let c; do { const aa = r.n(-5, 5), x1 = r.n(-5, 5), y1 = r.n(-6, 6), m = glQ(y1, x1 - aa); c = { a: aa, x1, y1, m }; c.c = glMul(glNeg(m), aa); } while (c.x1 === c.a || glR(c.m)[1] > 3 || !glIsInt(c.c));
-  c.E = glEq(c.m, c.c);
-  return GEN_LQ('k115', { a, b, c });
-};
-
-/* ---------- 9.1.6 ---------- */
-// x = (c2 − c1)/(m1 − m2) dengan langkah
-const glWSil = (m1, c1, m2, c2, x0, y0) => [`${glRhs(m1, c1)} = ${glRhs(m2, c2)}`, `${glCo(glSub(m1, m2))} = ${glS(glSub(c2, c1))}`, `x = ${fmt(x0)}`, `y = ${glS(m1)}(${fmt(x0)})${glK(c1)} = ${fmt(y0)}`.replace(/= (−?)1\(/, '= $1('), `Titik persilangan ialah ${P(x0, y0)}`];
-GL.silangMudah = (r, k) => {
-  const ver = k == null ? r.f() < .5 : k % 2 === 0;
-  let m, c, x0, y0; do { m = r.n(-4, 4); c = r.i(-6, 6); x0 = r.n(-5, 5); y0 = m * x0 + c; } while (Math.abs(y0) > 12);
-  const G1 = glEq(m, c), G2 = ver ? `x = ${fmt(x0)}` : `y = ${fmt(y0)}`, ans = P(x0, y0);
-  const work = ver ? [`Gantikan x = ${fmt(x0)} ke dalam ${G1}: y = ${glS(m)}(${fmt(x0)})${glK(c)} = ${fmt(y0)}`.replace(/y = (−?)1\(/, 'y = $1('), `Titik persilangan ialah ${ans}`]
-    : [`Gantikan y = ${fmt(y0)} ke dalam ${G1}: ${fmt(y0)} = ${glRhs(m, c)}`, `${glCo(m)} = ${fmt(y0 - c)} → x = ${fmt(x0)}`, `Titik persilangan ialah ${ans}`];
-  return GEN_LQ('silangMudah', { G1: r.f() < .5 ? G1 : G1, G2, T: r.p(GLT), ans, work });
-};
-function glDuaGaris(r, fr) {
-  let m1, m2, x0, y0, c1, c2;
-  do { m1 = fr && r.f() < .5 ? r.p(GLMF.slice(0, 8)) : glMi(r, 4); m2 = glMi(r, 4); x0 = r.i(-5, 5); y0 = r.i(-5, 5); c1 = glSub(y0, glMul(m1, x0)); c2 = glSub(y0, glMul(m2, x0)); }
-  while (glSama(m1, m2) || !glIsInt(c1) || Math.abs(glV(c1)) > 12 || Math.abs(glV(c2)) > 12);
-  return { m1, m2, x0, y0, c1, c2 };
-}
-GL.silangGanti = r => {
-  const d = glDuaGaris(r, true), G1 = glEq(d.m1, d.c1), F2 = glForm(r, d.m2, d.c2, r.p(['mxc', 'mxc', 'am'])), G2 = F2.G;
-  const wp = d.y0 !== d.x0 ? P(d.y0, d.x0) : P(d.x0, d.y0 + 1), ans = P(d.x0, d.y0);
-  return GEN_LQ('silangGanti', { G1, G2, x0: d.x0, y0: d.y0, T: r.p(GLT), L1: 'PQ', L2: 'RS', wp, ans, work: F2.w.concat(glWSil(d.m1, d.c1, d.m2, d.c2, d.x0, d.y0)) });
-};
-GL.silangRajah = r => {
-  let d; do { d = glDuaGaris(r, false); } while (Math.abs(d.x0) > 4 || Math.abs(d.y0) > 4 || Math.abs(glV(d.c1)) > 6 || Math.abs(glV(d.c2)) > 6 || Math.abs(glV(d.m1)) > 3 || Math.abs(glV(d.m2)) > 3);
-  const G1 = glEq(d.m1, d.c1), G2 = glEq(d.m2, d.c2), box = { x0: -6, x1: 6, y0: -6, y1: 6 };
-  const t1 = (m, c) => { const [p, q] = glTwo(m, c); return glClip(p, q, box); };
-  const lines = [{ a: t1(d.m1, d.c1)[0], b: t1(d.m1, d.c1)[1], c: 'tr', w: 4, seg: true }, { a: t1(d.m2, d.c2)[0], b: t1(d.m2, d.c2)[1], c: 'pk', w: 4, seg: true }];
-  const lab = (m, c, col, s) => { const [a, b] = t1(m, c), e = a[1] > b[1] ? a : b; return { x: Math.max(-4.6, Math.min(4.6, e[0] + (e[0] > 0 ? -.9 : .9))), y: Math.min(5.3, e[1] - .2), s, c: col, size: 16 }; };
-  const texts = [lab(d.m1, d.c1, 'tr', G1), lab(d.m2, d.c2, 'pk', G2)];
-  if (Math.abs(texts[0].y - texts[1].y) < .8 && Math.abs(texts[0].x - texts[1].x) < 4) texts[1].y -= 1;
-  const fig = glPlane({ box, lines, texts, label: `Graf ${G1} dan ${G2}` });
-  const figAns = glPlane({ box, lines, texts, pts: [{ x: d.x0, y: d.y0, l: P(d.x0, d.y0), c: 'am' }], label: 'Titik persilangan' });
-  return GEN_LQ('silangRajah', { G1, G2, x0: d.x0, y0: d.y0, ans: P(d.x0, d.y0), work: [`Baca koordinat titik persilangan daripada graf: ${P(d.x0, d.y0)}.`, `Semak: ${fmt(d.y0)} = ${glS(d.m1)}(${fmt(d.x0)})${glK(d.c1)} ✓ dan ${fmt(d.y0)} = ${glS(d.m2)}(${fmt(d.x0)})${glK(d.c2)} ✓`.replace(/= (−?)1\(/g, '= $1(')] }, { fig, figAns });
-};
-GL.silangHapus = r => {
-  let a1, b1, a2, b2, x0, y0; do { a1 = r.n(-4, 5); b1 = r.n(-4, 4); x0 = r.i(-5, 5); y0 = r.i(-5, 5); if (r.f() < .5) { b2 = r.p([b1, -b1]); a2 = r.n(-4, 5); } else { a2 = r.p([a1, -a1]); b2 = r.n(-4, 4); } }
-  while (a1 * b2 === a2 * b1 || a1 < 0 || a2 < 0 || glGcd(a1, b1) !== 1 || glGcd(a2, b2) !== 1 || (a1 === a2 && b1 === b2));
-  const c1 = a1 * x0 + b1 * y0, c2 = a2 * x0 + b2 * y0, G1 = glAm(a1, b1, c1), G2 = glAm(a2, b2, c2), w = [];
-  if (b1 === b2 || b1 === -b2) { const add = b1 === -b2, A = add ? a1 + a2 : a1 - a2, C = add ? c1 + c2 : c1 - c2; w.push(`${add ? 'Tambah' : 'Tolak'} kedua-dua persamaan untuk menghapuskan y: ${glCo(A)} = ${fmt(C)}`, `x = ${fmt(x0)}`, `Gantikan x = ${fmt(x0)} ke dalam ${G1}: ${glCo(b1, 'y')} = ${fmt(c1)} − ${par(a1 * x0)} = ${fmt(c1 - a1 * x0)}`, `y = ${fmt(y0)}`); }
-  else { const add = a1 === -a2, B = add ? b1 + b2 : b1 - b2, C = add ? c1 + c2 : c1 - c2; w.push(`${add ? 'Tambah' : 'Tolak'} kedua-dua persamaan untuk menghapuskan x: ${glCo(B, 'y')} = ${fmt(C)}`, `y = ${fmt(y0)}`, `Gantikan y = ${fmt(y0)} ke dalam ${G1}: ${glCo(a1)} = ${fmt(c1)} − ${par(b1 * y0)} = ${fmt(c1 - b1 * y0)}`, `x = ${fmt(x0)}`); }
-  w.push(`Titik persilangan ialah ${P(x0, y0)}`);
-  return GEN_LQ('silangHapus', { G1, G2, x0, y0, T: r.p(GLT), ans: P(x0, y0), work: w });
-};
-GL.silangPaksi = (r, k) => {
-  const d = glPinData(r), onX = k == null ? r.f() < .5 : k % 2 === 0, ax = onX ? 'x' : 'y', ptA = onX ? P(d.xi, 0) : P(0, d.yi);
-  const am = r.f() < .6, G = am ? d.G : glEq(glQ(-d.yi, d.xi), d.yi);
-  const work = [onX ? `Pada paksi-x, y = 0.` : `Pada paksi-y, x = 0.`, onX ? `Gantikan y = 0 ke dalam ${G}: x = ${fmt(d.xi)}` : `Gantikan x = 0 ke dalam ${G}: y = ${fmt(d.yi)}`, `Koordinat: ${ptA}`];
-  let m, c1, c2; do { m = glM(r, .4); c1 = r.i(-8, 8); c2 = r.i(-8, 8); } while (c1 === c2);
-  const F = glForm(r, m, c2, 'am'), S1 = glEq(m, c1), S2 = F.G;
-  const sW = F.w.concat([`Kecerunan kedua-dua garis ialah ${glS(m)}, tetapi pintasan-y berbeza (${fmt(c1)} dan ${fmt(c2)}).`, 'Maka kedua-dua garis selari dan tidak bersilang.']);
-  return GEN_LQ('silangPaksi', { G, ax, ptA, T: r.p(GLT), S1, S2, sAns: `Kedua-dua garis selari (m = ${glS(m)}) dengan pintasan-y berbeza, maka tiada titik persilangan`, sW, ans: ptA, work });
-};
-GL.k116 = r => {
-  let a; do { const y0 = r.p([2, 3, 4, 6, -2, -3, -4, -6]), x0 = r.i(-3, 3), m1 = r.p([1, 2, 3].filter(v => y0 % v === 0)), m2 = -r.p([1, 2, 3, 6].filter(v => y0 % v === 0)); a = { x0, y0, m1, m2, c1: y0 - m1 * x0, c2: y0 - m2 * x0, a: x0 - y0 / m1, b: x0 - y0 / m2 }; } while (Math.abs(a.c1) > 15 || Math.abs(a.c2) > 15 || a.a === a.b);
-  a.G1 = glEq(a.m1, a.c1); a.G2 = glEq(a.m2, a.c2); a.luas = Math.abs(a.b - a.a) * Math.abs(a.y0) / 2;
-  let b; do { const d = glDuaGaris(r, false), k = r.n(-4, 4); b = Object.assign(d, { m1: glV(d.m1), m2: glV(d.m2), c1: glV(d.c1), c2: glV(d.c2), k, c3: d.y0 - k * d.x0 }); } while (!b.x0 || !b.c3 || Math.abs(b.c3) > 15 || b.k === b.m1 || b.k === b.m2);
-  b.G1 = glEq(b.m1, b.c1); b.G2 = glEq(b.m2, b.c2);
-  let c; do { const d = glDuaGaris(r, false), m3 = glM(r, .4), cc = glSub(d.y0, glMul(m3, d.x0)); c = Object.assign(d, { m3, c: cc }); } while (!glIsInt(c.c) || glSama(c.m3, c.m1) || glSama(c.m3, c.m2) || Math.abs(glV(c.c)) > 15);
-  c.G1 = glEq(c.m1, c.c1); c.G2 = glEq(c.m2, c.c2); let c3; do { c3 = r.i(-6, 6); } while (c3 === glV(c.c)); c.G3 = glForm(r, c.m3, c3, 'am').G; c.E = glEq(c.m3, c.c);
-  return GEN_LQ('k116', { a, b, c });
-};
-
-/* ---------- 9.1.7 ---------- */
-// konteks: Y, X, unit, ayat, maksud m & c, julat
-const GLCTX = [
-  { nm: 'sewa basikal', Y: 'C', X: 't', yv: v => `RM${v}`, xu: 'jam', sg: 1, mR: [2, 6], cR: [3, 10], d: (m, c) => `Kos menyewa sebuah basikal, RM${'C'}, bagi t jam diberi oleh C = ${m}t + ${c}.`, mm: m => `kos sewa bertambah RM${m} bagi setiap jam`, cm: c => `caj asas sebanyak RM${c}`, defs: 'C ialah kos sewa basikal (RM) dan t ialah masa (jam)', ay: x => `Hitung kos menyewa basikal itu selama ${x} jam.`, ax: y => `Berapa jamkah basikal itu disewa jika kosnya RM${y}?`, dat: (x1, y1, x2, y2) => `Kos menyewa sebuah basikal selama ${x1} jam ialah RM${y1} dan selama ${x2} jam ialah RM${y2}.`, askC: 'Berapakah caj asas sewaan basikal itu?' },
-  { nm: 'tambang teksi', Y: 'T', X: 'd', yv: v => `RM${v}`, xu: 'kilometer', sg: 1, mR: [2, 3], cR: [3, 6], d: (m, c) => `Tambang sebuah teksi, RMT, bagi perjalanan sejauh d km diberi oleh T = ${m}d + ${c}.`, mm: m => `tambang bertambah RM${m} bagi setiap kilometer`, cm: c => `caj permulaan sebanyak RM${c}`, defs: 'T ialah tambang (RM) dan d ialah jarak (km)', ay: x => `Hitung tambang bagi perjalanan sejauh ${x} km.`, ax: y => `Berapa jauhkah perjalanan jika tambangnya RM${y}?`, dat: (x1, y1, x2, y2) => `Tambang teksi bagi perjalanan ${x1} km ialah RM${y1} dan bagi perjalanan ${x2} km ialah RM${y2}.`, askC: 'Berapakah caj permulaan tambang teksi itu?' },
-  { nm: 'simpanan', Y: 'S', X: 'n', yv: v => `RM${v}`, xu: 'minggu', sg: 1, mR: [5, 20], cR: [20, 80], d: (m, c) => `Simpanan Aina, RMS, selepas n minggu diberi oleh S = ${m}n + ${c}.`, mm: m => `simpanan bertambah RM${m} setiap minggu`, cm: c => `simpanan awal sebanyak RM${c}`, defs: 'S ialah simpanan (RM) dan n ialah bilangan minggu', ay: x => `Berapakah simpanan Aina selepas ${x} minggu?`, ax: y => `Selepas berapa minggukah simpanan Aina menjadi RM${y}?`, dat: (x1, y1, x2, y2) => `Simpanan Aina selepas ${x1} minggu ialah RM${y1} dan selepas ${x2} minggu ialah RM${y2}.`, askC: 'Berapakah simpanan awal Aina?' },
-  { nm: 'tinggi pokok', Y: 'h', X: 'w', yv: v => `${v} cm`, xu: 'minggu', sg: 1, mR: [2, 5], cR: [5, 20], d: (m, c) => `Tinggi sepohon anak pokok, h cm, selepas w minggu diberi oleh h = ${m}w + ${c}.`, mm: m => `pokok itu bertambah tinggi ${m} cm setiap minggu`, cm: c => `tinggi asal pokok itu ${c} cm`, defs: 'h ialah tinggi pokok (cm) dan w ialah bilangan minggu', ay: x => `Berapakah tinggi pokok itu selepas ${x} minggu?`, ax: y => `Selepas berapa minggukah tinggi pokok itu ${y} cm?`, dat: (x1, y1, x2, y2) => `Tinggi sepohon anak pokok selepas ${x1} minggu ialah ${y1} cm dan selepas ${x2} minggu ialah ${y2} cm.`, askC: 'Berapakah tinggi asal anak pokok itu?' },
-  { nm: 'lilin', Y: 'H', X: 't', yv: v => `${v} cm`, xu: 'jam', sg: -1, mR: [2, 4], cR: [20, 30], d: (m, c) => `Panjang sebatang lilin yang menyala, H cm, selepas t jam diberi oleh H = ${c} − ${m}t.`, mm: m => `panjang lilin berkurang ${m} cm setiap jam`, cm: c => `panjang asal lilin itu ${c} cm`, defs: 'H ialah panjang lilin (cm) dan t ialah masa (jam)', ay: x => `Berapakah panjang lilin itu selepas ${x} jam?`, ax: y => `Selepas berapa jamkah panjang lilin itu tinggal ${y} cm?`, dat: (x1, y1, x2, y2) => `Sebatang lilin dinyalakan. Panjangnya selepas ${x1} jam ialah ${y1} cm dan selepas ${x2} jam ialah ${y2} cm.`, askC: 'Berapakah panjang asal lilin itu?' },
-  { nm: 'tangki air', Y: 'V', X: 't', yv: v => `${v} liter`, xu: 'minit', sg: -1, mR: [3, 10], cR: [60, 150], d: (m, c) => `Isi padu air dalam sebuah tangki, V liter, selepas t minit air dialirkan keluar diberi oleh V = ${c} − ${m}t.`, mm: m => `isi padu air berkurang ${m} liter setiap minit`, cm: c => `isi padu awal air ialah ${c} liter`, defs: 'V ialah isi padu air (liter) dan t ialah masa (minit)', ay: x => `Berapakah isi padu air selepas ${x} minit?`, ax: y => `Selepas berapa minitkah isi padu air tinggal ${y} liter?`, dat: (x1, y1, x2, y2) => `Air dialirkan keluar daripada sebuah tangki pada kadar tetap. Isi padu air selepas ${x1} minit ialah ${y1} liter dan selepas ${x2} minit ialah ${y2} liter.`, askC: 'Berapakah isi padu awal air dalam tangki itu?' }
+const GLK1 = [
+  r => { const [a, b, m] = r.p([[2, 2, 5], [1, 3, -2], [4, 2, 1], [-3, 1, 2], [-1, 2, 3]]), k = m - a, c = b * k, K = `${b === 1 ? '' : b}k`; return { q: glJ(`Garis lurus y = (k ${a < 0 ? '−' : '+'} ${Math.abs(a)})x + ${K} mempunyai kecerunan ${fmt(m)}. Cari`, 'nilai k,', 'pintasan-y,', 'pintasan-x.'), ans: glA(`k = ${fmt(k)}`, fmt(c), glS(glQ(-c, m))), work: [`Kecerunan ialah pekali x: k ${a < 0 ? '−' : '+'} ${Math.abs(a)} = ${fmt(m)}, maka k = ${fmt(k)}`, `Pintasan-y = ${b === 1 ? 'k' : `${b}(${fmt(k)})`} = ${fmt(c)}`, `Persamaan garis lurus: ${glEq(m, c)}`, ...glLx(m, c)] }; },
+  r => { const [h, k] = r.p([[6, 4], [-5, 3], [7, -4], [-6, -5]]), o = { P: [[h, k]], mg: 3, L: [{ a: [0, k], b: [1, k], c: 'pu', t: 'Garis lurus PQ' }, { a: [h, 0], b: [h, 1], c: 'gr', t: 'Garis lurus RS' }], pts: [{ x: h, y: k, l: glPt('T', [h, k]), d: (k > 0 ? 'n' : 's') + (h > 0 ? 'e' : 'w'), c: 'pk' }], padR: 60, padL: 60, Oe: h < 0 }; return { q: glJ('Gambar rajah menunjukkan garis lurus PQ dan garis lurus RS yang bersilang pada titik T. Garis lurus PQ selari dengan paksi-x dan garis lurus RS selari dengan paksi-y.', 'Nyatakan persamaan garis lurus PQ dan persamaan garis lurus RS.', 'Hitung luas, dalam unit², segi empat tepat yang dibatasi oleh kedua-dua garis lurus itu dengan paksi-x dan paksi-y.'), ans: glA(`PQ: y = ${fmt(k)}<br>RS: x = ${fmt(h)}`, `${Math.abs(h * k)} unit²`), work: [`Garis lurus PQ sentiasa berjarak ${Math.abs(k)} unit dari paksi-x.`, `Garis lurus RS sentiasa berjarak ${Math.abs(h)} unit dari paksi-y.`, `Luas = ${Math.abs(h)} × ${Math.abs(k)} = ${Math.abs(h * k)} unit²`], fig: glG(o) }; },
+  r => { const [dx, dy, c, x] = r.p([[2, 6, -4, 10], [3, 6, 5, 12], [2, -8, 7, 5], [4, -2, 9, 12]]), m = glQ(dy, dx); return { q: glJ(`Pada satu garis lurus, nilai y ${dy > 0 ? 'bertambah' : 'berkurang'} sebanyak ${Math.abs(dy)} apabila nilai x bertambah sebanyak ${dx}. Pintasan-y garis lurus itu ialah ${fmt(c)}.`, 'Tentukan kecerunan garis lurus itu.', 'Tulis persamaan garis lurus itu.', `Cari nilai y apabila x = ${x}.`), ans: glA(glS(m), glEq(m, c), `y = ${glS(glAdd(glMul(m, x), c))}`), work: [`Kecerunan = ${fr('jarak mencancang', 'jarak mengufuk')} = ${glS(m) === fr(dy, dx) ? glS(m) : `${fr(fmt(dy), dx)} = ${glS(m)}`}`, glEq(m, c), `y = ${glGn(m, x, c)} = ${glS(glAdd(glMul(m, x), c))}`] }; },
+  r => { const [L, t, x] = r.p([[12, 1, 6], [18, 1.5, 6], [24, 2, 18], [15, 1.25, 12]]), m = glQ(1, 12); return { q: glJ(`Sebuah tanjakan kerusi roda di hadapan klinik desa dilukis pada satah Cartes. Skala yang digunakan ialah 1 unit mewakili 1 m. Tanjakan itu bermula pada asalan O dan berakhir pada titik B(${L}, ${t}).`, 'Hitung kecerunan tanjakan itu.', 'Tulis persamaan garis lurus OB.', `Hitung tinggi tanjakan itu, dalam cm, pada jarak mengufuk ${x} m dari O.`), ans: glA(glS(m), glEq(m, 0), `${x / 12 * 100} cm`), work: [`Kecerunan = ${fr(t, L)} = ${glS(m)}`, 'Garis lurus OB melalui asalan, maka c = 0.', glEq(m, 0), `Apabila x = ${x}, y = ${fr(1, 12)} × ${x} = ${x / 12} m = ${x / 12 * 100} cm`] }; },
+  r => { const [m, c, d, m2] = r.p([[3, -4, 5, 2], [-2, 1, 6, 1], [4, -7, 3, 5], [2, 5, -8, 3]]), n = c + d, cu = Math.abs(m) > Math.abs(m2); return { q: glJ(`Garis lurus ${glEq(m, c)} digerakkan ${Math.abs(d)} unit ke ${d > 0 ? 'atas' : 'bawah'} tanpa mengubah kecerunannya.`, 'Nyatakan pintasan-y yang baharu.', 'Tulis persamaan garis lurus yang baharu.', `Antara garis lurus yang baharu itu dengan garis lurus ${glEq(m2, n)}, yang manakah lebih curam? Berikan sebab untuk jawapan anda.`), ans: glA(fmt(n), glEq(m, n), cu ? `Garis lurus yang baharu, kerana tanpa mengira tanda, nilai kecerunannya lebih besar (${Math.abs(m)} > ${Math.abs(m2)}).` : `Garis lurus ${glEq(m2, n)}, kerana nilai kecerunannya lebih besar (${Math.abs(m2)} > ${Math.abs(m)}).`), work: [`Pintasan-y yang baharu = ${fmt(c)} ${d < 0 ? '−' : '+'} ${Math.abs(d)} = ${fmt(n)}`, `Kecerunan tidak berubah, maka ${glEq(m, n)}.`, 'Semakin besar nilai kecerunan (tanpa mengira tanda), semakin curam garis lurus itu.'] }; },
+  r => { const [n, m, c] = r.p([[3, -2, 5], [4, -1, 6], [2, -3, 9], [5, -4, 8]]); return { q: glJ(`Satu garis lurus mempunyai kecerunan negatif. Pintasan-y garis lurus itu lebih besar daripada ${n}.`, 'Tulis satu persamaan yang mungkin bagi garis lurus itu.', 'Adakah pintasan-x garis lurus itu positif atau negatif? Berikan sebab untuk jawapan anda.'), ans: glA(`Contoh: ${glEq(m, c)}. (Terima mana-mana persamaan dengan m < 0 dan c > ${n}.)`, 'Positif. Garis lurus itu bermula di atas asalan pada paksi-y dan menurun ke kanan, maka garis lurus itu memotong paksi-x di sebelah kanan asalan.'), work: [`Pilih m negatif dan c lebih besar daripada ${n}, contohnya m = ${fmt(m)} dan c = ${c}.`, `Semak: apabila y = 0, x = ${glS(glQ(-c, m))}, iaitu positif.`] }; }
 ];
-function glCtx(r) {
-  const C = r.p(GLCTX); let m, c; do { m = r.i(C.mR[0], C.mR[1]); c = r.i(C.cR[0], C.cR[1]); if (C.cR[1] >= 20) c = Math.round(c / 5) * 5; } while (C.sg < 0 && c % m !== 0 && r.f() < .7);
-  const M = C.sg * m, E = `${C.Y} = ${M < 0 ? `${c} − ${m}${C.X}` : `${m}${C.X} + ${c}`}`;
-  return { C, m, c, M, E, f: x => M * x + c };
-}
-GL.tafsir = r => {
-  const { C, m, c, M, E } = glCtx(r);
-  return GEN_LQ('tafsir', { desc: C.d(m, c), X: C.X, Y: C.Y, ms: fmt(M), cs: String(c), mm: C.mm(m), cm: C.cm(c), xu: C.xu, ans: `Kecerunan ${fmt(M)}: ${C.mm(m)}; pintasan-${C.Y} ${c}: ${C.cm(c)}`, work: [`Bandingkan ${E} dengan y = mx + c.`, `m = ${fmt(M)} ialah kadar perubahan ${C.Y} bagi setiap ${C.xu}.`, `c = ${c} ialah nilai ${C.Y} apabila ${C.X} = 0 (nilai awal).`] });
-};
-GL.kiraNilai = (r, k) => {
-  const askY = k == null ? r.f() < .5 : k % 2 === 0;
-  let g, x, y; do { g = glCtx(r); x = r.i(2, 12); y = g.f(x); } while (y <= 0);
-  const { C, m, c, M, E } = g, rhs = M < 0 ? `${c} − ${m}(${x})` : `${m}(${x}) + ${c}`;
-  const ask = askY ? C.ay(x) : C.ax(y);
-  const ans = askY ? C.yv(y) : `${x} ${C.xu}`;
-  const work = askY ? [`Gantikan ${C.X} = ${x}: ${C.Y} = ${rhs}`, `${C.Y} = ${y}`, ans] : [`Gantikan ${C.Y} = ${y}: ${y} = ${M < 0 ? `${c} − ${m}${C.X}` : `${m}${C.X} + ${c}`}`, `${m}${C.X} = ${Math.abs(y - c)}`, `${C.X} = ${x}`];
-  const fill = askY ? `Apabila ${C.X} = ${x}, ${C.Y} = ${rhs} = ___` : `Apabila ${C.Y} = ${y}, ${y} = ${M < 0 ? `${c} − ${m}${C.X}` : `${m}${C.X} + ${c}`}, maka ${C.X} = ___`;
-  return GEN_LQ('kiraNilai', { desc: C.d(m, c), eqT: E, defs: C.defs, ask, fill, ans, work });
-};
-GL.bentukPers = r => {
-  let g, x1, x2, x3; do { g = glCtx(r); x1 = r.i(1, 4); x2 = x1 + r.i(2, 5); x3 = x2 + r.i(1, 4); } while (g.f(x3) <= 0);
-  const { C, m, c, M, E } = g, y1 = g.f(x1), y2 = g.f(x2), y3 = g.f(x3);
-  const ask3 = `Cari nilai ${C.Y} apabila ${C.X} = ${x3}.`;
-  const w = [`m = (${y2} − ${y1}) / (${x2} − ${x1}) = ${fmt(y2 - y1)}/${x2 - x1} = ${fmt(M)}`, `${y1} = ${fmt(M)}(${x1}) + c → c = ${c}`, E];
-  return GEN_LQ('bentukPers', { data: C.dat(x1, y1, x2, y2), X: C.X, Y: C.Y, x3, ask3, E, askC: C.askC, cAns: C.yv(c), ans: `(a) ${E} (b) ${C.Y} = ${y3}`, work: w, w3: w.concat([`${C.Y} = ${fmt(M)}(${x3}) + ${c} = ${y3}`]) });
-};
-const GLPLAN = [
-  { nm: 'gim', xu: 'kunjungan', X: 'n', a: (f, p) => `Gim A mengenakan yuran keahlian RM${f} dan RM${p} bagi setiap kunjungan.`, b: q => `Gim B mengenakan RM${q} bagi setiap kunjungan tanpa yuran keahlian.` },
-  { nm: 'kedai cetak', xu: 'keping', X: 'n', a: (f, p) => `Kedai A mengenakan caj reka bentuk RM${f} dan RM${p} bagi setiap keping baju yang dicetak.`, b: q => `Kedai B mengenakan RM${q} bagi setiap keping baju tanpa caj reka bentuk.` },
-  { nm: 'sewa kereta', xu: 'hari', X: 'h', a: (f, p) => `Syarikat A mengenakan deposit tidak dipulangkan RM${f} dan RM${p} sehari untuk sewa kereta.`, b: q => `Syarikat B mengenakan RM${q} sehari tanpa deposit.` }
-];
-function glPlanData(r) {
-  const Pn = r.p(GLPLAN); let p, q, n0; do { p = r.i(3, 12) * (Pn.nm === 'sewa kereta' ? 10 : 1); q = p + r.i(2, 6) * (Pn.nm === 'sewa kereta' ? 10 : 1); n0 = r.i(4, 12); } while (false);
-  const f = (q - p) * n0, K0 = q * n0;
-  return { Pn, p, q, f, n0, K0, desc: `${Pn.a(f, p)} ${Pn.b(q)}` };
-}
-GL.bandingPelan = r => {
-  const d = glPlanData(r), { Pn, p, q, f, n0, K0 } = d, xq = n0 + r.p([-3, -2, 2, 3, 4]);
-  const A = p * xq + f, B = q * xq, murah = A < B ? 'A' : 'B';
-  const w = [`A: K = ${p}${Pn.X} + ${f}`, `B: K = ${q}${Pn.X}`, `Sama kos: ${q}${Pn.X} = ${p}${Pn.X} + ${f} → ${q - p}${Pn.X} = ${f} → ${Pn.X} = ${n0}`, `K = ${q} × ${n0} = RM${K0}`];
-  return GEN_LQ('bandingPelan', { desc: d.desc, xu: Pn.xu, xq, ansQ: `Pilihan ${murah} (A: RM${A}, B: RM${B})`, wQ: [`A: K = ${p}(${xq}) + ${f} = RM${A}`, `B: K = ${q}(${xq}) = RM${B}`, `Pilihan ${murah} lebih murah.`], ansT: `(${n0}, ${K0}): kos kedua-dua pilihan sama, iaitu RM${K0} bagi ${n0} ${Pn.xu}`, ans: `${n0} ${Pn.xu} (kos RM${K0})`, work: w });
-};
-GL.k117 = r => {
-  // (a) lilin / tangki: dua data -> persamaan, bila habis
-  const Cs = GLCTX.filter(c => c.sg < 0), C = r.p(Cs); let m, c, x1, x2; do { m = r.i(C.mR[0], C.mR[1]); c = m * r.i(6, 15); x1 = r.i(1, 3); x2 = x1 + r.i(2, 4); } while (c < C.cR[0] - 10 || c > C.cR[1] + 30);
-  const y1 = c - m * x1, y2 = c - m * x2, T0 = c / m, E = `${C.Y} = ${c} − ${m}${C.X}`;
-  const a = { q: `${C.dat(x1, y1, x2, y2)} Hubungan antara ${C.Y} dan ${C.X} ialah linear. (a) Tulis persamaan ${C.Y} dalam sebutan ${C.X}. (b) Nyatakan maksud kecerunan. (c) Selepas berapa ${C.xu}kah ${C.nm === 'lilin' ? 'lilin itu habis terbakar' : 'tangki itu kosong'}?`, ans: `(a) ${E} (b) ${C.mm(m)} (c) ${T0} ${C.xu}`, work: [`m = (${y2} − ${y1}) / (${x2} − ${x1}) = −${m}`, `${y1} = −${m}(${x1}) + c → c = ${c}`, `(a) ${E}`, `(b) Kecerunan −${m}: ${C.mm(m)}`, `(c) ${C.Y} = 0: ${m}${C.X} = ${c} → ${C.X} = ${T0}`] };
-  // (b) banding pelan + keputusan
-  const d = glPlanData(r), lo = Math.max(1, d.n0 - r.i(2, 3)), hi = d.n0 + r.i(2, 4);
-  const b = { q: `${d.desc} (a) Tulis persamaan jumlah bayaran, RMK, bagi setiap pilihan dalam sebutan ${d.Pn.X}, bilangan ${d.Pn.xu}. (b) Cari nilai ${d.Pn.X} apabila jumlah bayaran kedua-dua pilihan adalah sama. (c) Pilihan manakah lebih murah bagi ${lo} ${d.Pn.xu} dan bagi ${hi} ${d.Pn.xu}?`, ans: `(a) A: K = ${d.p}${d.Pn.X} + ${d.f}, B: K = ${d.q}${d.Pn.X} (b) ${d.n0} (c) ${lo} ${d.Pn.xu}: B; ${hi} ${d.Pn.xu}: A`, work: [`(a) A: K = ${d.p}${d.Pn.X} + ${d.f}; B: K = ${d.q}${d.Pn.X}`, `(b) ${d.q}${d.Pn.X} = ${d.p}${d.Pn.X} + ${d.f} → ${d.Pn.X} = ${d.n0}`, `(c) ${lo}: A = RM${d.p * lo + d.f}, B = RM${d.q * lo} → B lebih murah`, `${hi}: A = RM${d.p * hi + d.f}, B = RM${d.q * hi} → A lebih murah`] };
-  // (c) dua lilin: sama panjang
-  let L1, r1, L2, r2, t0; do { L1 = r.i(20, 30); r1 = r.i(2, 4); r2 = r1 + r.i(1, 3); t0 = r.i(2, 5); L2 = L1 + (r2 - r1) * t0; } while (L2 - r2 * t0 <= 0 || L1 === L2);
-  const H0 = L1 - r1 * t0;
-  const c3 = { q: `Lilin P sepanjang ${L1} cm terbakar ${r1} cm setiap jam. Lilin Q sepanjang ${L2} cm terbakar ${r2} cm setiap jam. Kedua-dua lilin dinyalakan serentak. (a) Tulis persamaan panjang, H cm, bagi setiap lilin selepas t jam. (b) Selepas berapa jamkah kedua-dua lilin sama panjang? (c) Berapakah panjang itu?`, ans: `(a) P: H = ${L1} − ${r1}t, Q: H = ${L2} − ${r2}t (b) ${t0} jam (c) ${H0} cm`, work: [`(a) P: H = ${L1} − ${r1}t; Q: H = ${L2} − ${r2}t`, `(b) ${L1} − ${r1}t = ${L2} − ${r2}t → ${r2 - r1}t = ${L2 - L1} → t = ${t0}`, `(c) H = ${L1} − ${r1}(${t0}) = ${H0} cm`] };
-  return GEN_LQ('k117', { a, b, c: c3 });
-};
+GL.k1 = (r, i) => glKe(GLK1, r, i);
 
-/* =================== GEN: Latihan Kelas =================== */
+/* =================== 9.1.2 · bentuk lain persamaan =================== */
+GL.pinBaca = r => { const [a, b] = r.p(GLPN); return glO(`Nyatakan pintasan-x dan pintasan-y bagi garis lurus ${glPin(a, b)}.`, `Pintasan-x = ${fmt(a)}<br>Pintasan-y = ${fmt(b)}`, [`Bandingkan dengan ${GLPAB}.`, `a = ${fmt(a)} ialah pintasan-x dan b = ${fmt(b)} ialah pintasan-y.`]); };
+GL.pintasan = r => { const [a, b] = r.p(GLPN), [p, q, c] = glAb(a, b); return glO(`Tentukan pintasan-x dan pintasan-y bagi garis lurus ${glAm(p, q, c)}.`, `Pintasan-x = ${fmt(a)}<br>Pintasan-y = ${fmt(b)}`, [`Apabila y = 0: ${glCo(p)} = ${fmt(c)}${p === 1 ? '' : `, maka x = ${fmt(a)}`}`, `Apabila x = 0: ${glCo(q, 'y')} = ${fmt(c)}${q === 1 ? '' : `, maka y = ${fmt(b)}`}`]); };
+GL.amMxc = r => { let a, b, c; do { a = r.n(-6, 6); b = r.p([1, 2, 3, 4, 5, -1, -2, -3]); c = b * r.n(-6, 6); } while (glGcd(glGcd(a, b), c) !== 1); return glO(`Tuliskan persamaan garis lurus ${glAm(a, b, c)} dalam bentuk y = mx + c. Seterusnya, nyatakan kecerunan garis lurus itu.`, `${glEq(glQ(-a, b), glQ(c, b))}<br>Kecerunan = ${glS(glQ(-a, b))}`, glLa(a, b, c).concat([`Maka, kecerunan = ${glS(glQ(-a, b))}.`])); };
+GL.kecPin = r => { const [a, b] = r.p(GLPN), m = glQ(-b, a); return glO(`Hitung kecerunan garis lurus yang mempunyai pintasan-x ${fmt(a)} dan pintasan-y ${fmt(b)}.`, glS(m), [`Kecerunan = −${fr('pintasan-y', 'pintasan-x')}`, `Kecerunan = −${b < 0 || a < 0 ? `(${fr(fmt(b), fmt(a))})` : fr(b, a)}${glS(m) === `−${fr(b, a)}` ? '' : ` = ${glS(m)}`}`]); };
+GL.binaPin = (r, i) => {
+  const [a, b] = r.p(GLPN), t = glIdx(r, i, 2);
+  return glO(`${t ? `Satu garis lurus memotong paksi-x pada titik (${fmt(a)}, 0) dan memotong paksi-y pada titik (0, ${fmt(b)}).` : 'Gambar rajah menunjukkan satu garis lurus pada satah Cartes.'} Tuliskan persamaan garis lurus itu dalam bentuk ${GLPAB}.`, glPin(a, b), [`Pintasan-x = ${fmt(a)} dan pintasan-y = ${fmt(b)}`, `Gantikan a = ${fmt(a)} dan b = ${fmt(b)}: ${glPin(a, b)}`], t ? '' : glG({ P: [[a, 0], [0, b]], mg: 2, L: [{ a: [a, 0], b: [0, b] }], pts: [{ x: a, y: 0, l: fmt(a), d: (b > 0 ? 's' : 'n') + (a > 0 ? 'w' : 'e') }, { x: 0, y: b, l: fmt(b), d: (b > 0 ? 's' : 'n') + (a > 0 ? 'w' : 'e') }], Oe: a < 0 }));
+};
+const glLp = (a, b, p, q, c) => [`Bahagi setiap sebutan dengan ${c < 0 ? `(${fmt(c)})` : c}.`, `${p < 0 !== c < 0 ? '−' : ''}${fr(glCo(Math.abs(p)), Math.abs(c))} ${q < 0 !== c < 0 ? '−' : '+'} ${fr(glCo(Math.abs(q), 'y'), Math.abs(c))} = 1`, glPin(a, b)];
+GL.amDua = r => { const [a, b] = r.p(GLPN), [p, q, c] = glAb(a, b); return glO(glJ(`Tuliskan persamaan garis lurus ${glAm(p, q, c)} dalam bentuk`, `${GLPAB},`, 'y = mx + c.'), glA(glPin(a, b), glEq(glQ(-b, a), b)), glLp(a, b, p, q, c).concat(glLa(p, q, c))); };
+GL.pinDua = (r, i) => {
+  if (glIdx(r, i, 3) === 2) { const [k, d, b] = r.p([[3, 2, 6], [2, 3, 4], [3, 4, 9], [2, 5, 8], [5, 2, 5], [3, 2, -4]]), g = glGcd(k * Math.abs(b), glGcd(d, d * Math.abs(b))), s = b < 0 ? -1 : 1, B = Math.abs(b), p = k * B / g, q = s * d / g, c = d * B / g; return glO(glJ(`Tuliskan persamaan garis lurus ${fr(`${k}x`, d)} ${b < 0 ? '−' : '+'} ${fr('y', B)} = 1 dalam bentuk`, 'ax + by = c,', 'y = mx + c.'), glA(glAm(p, q, c), glEq(glQ(-p, q), glQ(c, q))), [`Samakan penyebut: ${fr(`${k * B}x ${b < 0 ? '−' : '+'} ${d}y`, `${d * B}`)} = 1`, `${k * B}x ${b < 0 ? '−' : '+'} ${d}y = ${d * B}`, ...(g > 1 ? [`Permudahkan: ${glAm(p, q, c)}`] : []), ...glLa(p, q, c)]); }
+  const [a, b] = r.p(GLPN), A = Math.abs(a), B = Math.abs(b), sa = a < 0 ? -1 : 1, sb = b < 0 ? -1 : 1, g = glGcd(A, B), p = sa * B / g, q = sb * A / g, c = A * B / g;
+  return glO(glJ(`Tuliskan persamaan garis lurus ${glPin(a, b)} dalam bentuk`, 'ax + by = c,', 'y = mx + c.'), glA(glAm(p, q, c), glEq(glQ(-p, q), glQ(c, q))), [`Samakan penyebut: ${fr(`${sa < 0 ? '−' : ''}${B}x ${sb < 0 ? '−' : '+'} ${A}y`, A * B)} = 1`, `${sa < 0 ? '−' : ''}${B}x ${sb < 0 ? '−' : '+'} ${A}y = ${A * B}`, ...(g > 1 ? [`Permudahkan: ${glAm(p, q, c)}`] : []), ...glLa(p, q, c)]);
+};
+GL.mxcDua = r => { const m = r.p([2, 3, 4, -2, -3, -4]), a = r.p([-5, -4, -3, -2, 2, 3, 4, 5]), c = -m * a; return glO(glJ(`Tuliskan persamaan garis lurus ${glEq(m, c)} dalam bentuk`, 'ax + by = c,', `${GLPAB}.`), glA(glAm(-m, 1, c), glPin(a, c)), [`Pindahkan sebutan x ke sebelah kiri: ${glAm(-m, 1, c)}`, ...glLp(a, c, -m, 1, c)]); };
+GL.sama = (r, i) => {
+  const ya = glIdx(r, i, 2) === 0, [a, b] = r.p(GLPN), [p, q, c] = glAb(a, b), [a2, b2] = ya ? [a, b] : r.p([[b, a], [-a, b], [a, -b]].filter(v => v[0] !== a || v[1] !== b)), N = r.p(GLN);
+  return glO(`${N} menyatakan bahawa persamaan ${glAm(p, q, c)} dan persamaan ${glPin(a2, b2)} mewakili garis lurus yang sama.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, ya ? `Betul. Kedua-dua garis lurus mempunyai pintasan-x ${fmt(a)} dan pintasan-y ${fmt(b)}.` : `Tidak betul. Pintasan bagi kedua-dua garis lurus itu tidak sama.`, [`${glAm(p, q, c)}: pintasan-x = ${fmt(a)}, pintasan-y = ${fmt(b)}`, `${glPin(a2, b2)}: pintasan-x = ${fmt(a2)}, pintasan-y = ${fmt(b2)}`]);
+};
+GL.silap2 = r => { let a, b, c; do { a = r.p([2, 3, 4, 5]); b = r.p([2, 3, 4, 5]); c = b * r.i(2, 6); } while (a === b || glGcd(a, b) !== 1); const N = r.p(GLN); return glO(`${N} menukarkan persamaan ${glAm(a, b, c)} kepada bentuk y = mx + c seperti berikut.<br>Langkah 1: ${b}y = ${a}x + ${c}<br>Langkah 2: ${glEq(glQ(a, b), c / b)}<br>Kenal pasti kesilapan ${N}. Seterusnya, tulis jawapan yang betul.`, `Kesilapan pada Langkah 1. Tanda bagi ${a}x mesti bertukar apabila dipindahkan ke sebelah kanan.<br>${glEq(glQ(-a, b), c / b)}`, glLa(a, b, c)); };
+const GLK2 = [
+  r => { const [b, m, c] = r.p([[2, -3, 12], [3, 2, -18], [4, -1, 8], [2, 5, 20], [3, -2, 12]]), h = -m * b, xi = glQ(c, h); return { q: glJ(`Garis lurus hx + ${b}y = ${fmt(c)} mempunyai kecerunan ${fmt(m)}. Cari`, 'nilai h,', 'pintasan-x,', 'pintasan-y.'), ans: glA(`h = ${fmt(h)}`, glS(xi), glS(glQ(c, b))), work: [`${b}y = −hx ${c < 0 ? '−' : '+'} ${Math.abs(c)}, maka kecerunan = −${fr('h', b)}`, `−${fr('h', b)} = ${fmt(m)}, maka h = ${fmt(h)}`, `Apabila y = 0: ${glCo(h)} = ${fmt(c)}, maka x = ${glS(xi)}`, `Apabila x = 0: ${b}y = ${fmt(c)}, maka y = ${glS(glQ(c, b))}`] }; },
+  r => { const [a, b, x, y] = r.p([[4, 6, 2, 3], [3, -6, 5, 4], [6, 4, -3, 6], [8, 4, 4, 2], [5, 10, 3, 4]]), t = glQ(y, b), s = glSub(1, t); return { q: glJ(`Garis lurus ${fr('x', 'a')} ${b < 0 ? '−' : '+'} ${fr('y', Math.abs(b))} = 1 melalui titik ${glPt('P', [x, y])}.`, 'Cari nilai a.', 'Hitung kecerunan garis lurus itu.'), ans: glA(`a = ${fmt(a)}`, glS(glQ(-b, a))), work: [`Gantikan x = ${fmt(x)} dan y = ${y}: ${fr(fmt(x), 'a')} ${b < 0 ? '−' : '+'} ${fr(y, Math.abs(b))} = 1`, `${fr(fmt(x), 'a')} = ${glS(s)}`, `a = ${fmt(a)}`, `Kecerunan = −${fr('pintasan-y', 'pintasan-x')} = ${glS(glQ(-b, a))}`] }; },
+  r => { const [a, b] = r.p([[6, 4], [8, 6], [5, 8], [10, 4]]), [p, q, c] = glAb(a, b); return { q: glJ(`Gambar rajah menunjukkan garis lurus ${glAm(p, q, c)} yang memotong paksi-x pada titik A dan paksi-y pada titik B. Diberi O ialah asalan.`, 'Tentukan koordinat A dan koordinat B.', `Tuliskan persamaan garis lurus AB dalam bentuk ${GLPAB}.`, 'Hitung luas, dalam unit², segi tiga OAB.'), ans: glA(`A(${a}, 0) dan B(0, ${b})`, glPin(a, b), `${a * b / 2} unit²`), work: [`Apabila y = 0: ${glCo(p)} = ${c}, maka x = ${a}`, `Apabila x = 0: ${glCo(q, 'y')} = ${c}, maka y = ${b}`, glPin(a, b), `Luas = ${fr(1, 2)} × ${a} × ${b} = ${a * b / 2} unit²`], fig: glG({ P: [[a, 0], [0, b]], mg: 1.6, F: [[[0, 0], [a, 0], [0, b]]], L: [{ a: [a, 0], b: [0, b] }], pts: [{ x: a, y: 0, l: 'A', d: 'ne' }, { x: 0, y: b, l: 'B', d: 'ne' }] }) }; },
+  r => { const [a, b, x] = r.p([[2, 6, 1], [3, 6, 2], [2, 5, 1], [3, 9, 1]]), m = glQ(-b, a), y = glAdd(glMul(m, x), b); return { q: glJ(`Sebuah tangga bersandar pada dinding tegak. Kaki tangga itu berada ${a} m dari dinding dan hujung atasnya berada ${b} m dari lantai. Lantai diwakili oleh paksi-x dan dinding diwakili oleh paksi-y.`, `Tuliskan persamaan yang mewakili tangga itu dalam bentuk ${GLPAB}.`, 'Tukarkan persamaan itu kepada bentuk y = mx + c.', `Hitung tinggi tangga itu dari lantai, dalam m, pada kedudukan ${x} m dari dinding.`), ans: glA(glPin(a, b), glEq(m, b), `${glV(y)} m`), work: [`Pintasan-x = ${a} dan pintasan-y = ${b}`, `Kecerunan = −${fr(b, a)}${glS(m) === `−${fr(b, a)}` ? '' : ` = ${glS(m)}`}`, glEq(m, b), `Apabila x = ${x}, y = ${glGn(m, x, b)} = ${glV(y)} m`] }; },
+  r => { const [p, q, a, b] = r.p([[3, 2, 8, 12], [4, 2, 6, 12], [5, 3, 6, 10], [6, 4, 8, 12]]), c = p * a, g = glGcd(glGcd(p, q), c); return { q: glJ(`Puan Zaiton membelanjakan RM${c} untuk membeli x bungkus nasi lemak dan y keping roti canai. Harga sebungkus nasi lemak ialah RM${p} dan harga sekeping roti canai ialah RM${q}.`, 'Tuliskan satu persamaan dalam bentuk ax + by = c bagi situasi itu.', 'Tentukan pintasan-x dan pintasan-y bagi garis lurus itu.', 'Terangkan maksud pintasan-x dan pintasan-y dalam situasi itu.'), ans: glA(`${p}x + ${q}y = ${c}`, `Pintasan-x = ${a}, pintasan-y = ${b}`, `Dengan RM${c}, Puan Zaiton boleh membeli ${a} bungkus nasi lemak sahaja atau ${b} keping roti canai sahaja.`), work: [`Jumlah harga nasi lemak ialah ${p}x ringgit dan jumlah harga roti canai ialah ${q}y ringgit.`, `Apabila y = 0: ${p}x = ${c}, maka x = ${a}`, `Apabila x = 0: ${q}y = ${c}, maka y = ${b}`] }; },
+  r => { const [P, Q, R] = r.p([[[3, 4, 12], [2, 6], [2, 5]], [[5, 2, 10], [4, 6], [3, -4]], [[2, 3, 6], [6, 3], [-4, 7]], [[7, 2, 14], [3, 12], [3, 1]]]), mP = glQ(-P[0], P[1]), mQ = glQ(-Q[1], Q[0]), mR = glR(R[0]), S = [['P', mP], ['Q', mQ], ['R', mR]].sort((u, v) => Math.abs(glV(u[1])) - Math.abs(glV(v[1]))); return { q: glJ(`Diberi tiga garis lurus yang berikut.<br>P: ${glAm(...P)}<br>Q: ${glPin(...Q)}<br>R: ${glEq(R[0], R[1])}`, 'Hitung kecerunan setiap garis lurus itu.', 'Garis lurus yang manakah paling curam? Berikan sebab untuk jawapan anda.'), ans: glA(`P: ${glS(mP)}, Q: ${glS(mQ)}, R: ${glS(mR)}`, `Garis lurus ${S[2][0]}, kerana nilai kecerunannya paling besar tanpa mengira tanda.`), work: [`P: ${glEq(mP, glQ(P[2], P[1]))}`, `Q: kecerunan = −${fr('pintasan-y', 'pintasan-x')} = ${glS(mQ)}`, `R: kecerunan = ${glS(mR)}`, `Bandingkan nilai kecerunan tanpa mengira tanda: ${S.map(v => glS(glAbs(v[1]))).join(' < ')}`] }; }
+];
+GL.k2 = (r, i) => glKe(GLK2, r, i);
+
+/* =================== 9.1.3 · titik pada garis lurus =================== */
+const GLSM = ok => (ok ? 'terletak' : 'tidak terletak');
+GL.semak = (r, i) => {
+  let m, c, a, b, d; do { m = r.n(-5, 5); c = r.n(-9, 9); a = r.i(-5, 5); b = r.i(-5, 5); d = r.p([-3, -2, -1, 1, 2, 3]); } while (a === b); const s = glIdx(r, i, 2), p = [a, m * a + c + (s ? d : 0)], q = [b, m * b + c + (s ? 0 : d)];
+  return glO(glJ(`Tentukan sama ada titik berikut terletak pada garis lurus ${glEq(m, c)} atau tidak.`, glPt('M', p), glPt('N', q)), glA(`Titik M ${GLSM(!s)} pada garis lurus itu.`, `Titik N ${GLSM(s)} pada garis lurus itu.`), [p, q].map((t, k) => `(${'ab'[k]}) Kiri: y = ${fmt(t[1])}. Kanan: ${glGn(m, t[0], c)} = ${fmt(m * t[0] + c)}. ${m * t[0] + c === t[1] ? 'Sama.' : 'Tidak sama.'}`));
+};
+GL.semakAm = (r, i) => {
+  let a, b, x, y; do { a = r.i(1, 5); b = r.p([-4, -3, -2, 1, 2, 3, 4, 5]); x = r.n(-5, 5); y = r.n(-5, 5); } while (glGcd(a, b) !== 1); const c = a * x + b * y, s = glIdx(r, i, 2), k = r.p([1, -1]), p = s ? [x + b * k, y - a * k] : [x + b * k + 1, y - a * k], v = a * p[0] + b * p[1];
+  return glO(`Tentukan sama ada titik ${glPt('P', p)} terletak pada garis lurus ${glAm(a, b, c)} atau tidak.`, `Titik P ${GLSM(v === c)} pada garis lurus itu.`, [`Kiri: ${glGnAm(a, b, p[0], p[1])} = ${fmt(v)}`, `Kanan: ${fmt(c)}`, v === c ? 'Nilai di sebelah kiri dan kanan adalah sama.' : 'Nilai di sebelah kiri dan kanan tidak sama.']);
+};
+GL.semakPin = (r, i) => {
+  const [a, b] = r.p(GLPN), k = r.p([-1, 2, 3]), s = glIdx(r, i, 2), p = [a * k, b * (1 - k) + (s ? 0 : b)], u = k, v = p[1] / b;
+  return glO(`Adakah titik ${glPt('Q', p)} terletak pada garis lurus ${glPin(a, b)}? Tunjukkan pengiraan anda.`, s ? 'Ya, titik Q terletak pada garis lurus itu.' : 'Tidak, titik Q tidak terletak pada garis lurus itu.', [`Kiri: ${a < 0 ? '−' : ''}${a < 0 ? `(${fr(fmt(p[0]), -a)})` : fr(fmt(p[0]), a)} ${b < 0 ? '−' : '+'} ${p[1] < 0 ? `(${fr(fmt(p[1]), Math.abs(b))})` : fr(fmt(p[1]), Math.abs(b))} = ${fmt(u + v)}`, 'Kanan: 1', s ? 'Sama. Titik itu memenuhi persamaan garis lurus.' : 'Tidak sama. Titik itu tidak memenuhi persamaan garis lurus.']);
+};
+GL.cariY = r => { const m = glM(r, .25), c = r.n(-9, 9), x = glR(m)[1] * r.n(-4, 4), y = glV(glAdd(glMul(m, x), c)); return glO(`Titik ${r.p(['P', 'Q', 'R'])}(${fmt(x)}, k) terletak pada garis lurus ${glEq(m, c)}. Cari nilai k.`, `k = ${fmt(y)}`, [`Gantikan x = ${fmt(x)} dan y = k ke dalam persamaan.`, `k = ${glGn(m, x, c)} = ${fmt(y)}`]); };
+GL.jadT = r => { let a, b, c; [a, b, c] = r.p([[2, 1, 8], [1, 2, 6], [3, 1, 9], [1, 1, 7], [2, -1, 4], [1, 3, 12], [3, -1, 6], [1, -2, 8], [4, 1, 12]]); const X = b === 1 || b === -1 ? [0, 2, 5] : [c, c - 2 * Math.abs(b), 0].map(v => v), Yv = X.map(x => (c - a * x) / b); return glO(`Titik A, B dan C terletak pada garis lurus ${glAm(a, b, c)}. Cari nilai p, q dan r dalam jadual.`, `p = ${fmt(Yv[0])}, q = ${fmt(Yv[1])}, r = ${fmt(Yv[2])}`, X.map((x, k) => `${'ABC'[k]}: ${glKiri(a, b).replace(glCo(a), glGn(a, x))} = ${c}, maka y = ${fmt(Yv[k])}`), glTbl(['Titik', 'A', 'B', 'C'], [['Koordinat-x', ...X.map(fmt)], ['Koordinat-y', 'p', 'q', 'r']])); };
+GL.cariX = r => { let a, b, x, y; do { a = r.p([2, 3, 4, 5]); b = r.p([-3, -2, -1, 1, 2, 3]); x = r.n(-6, 6); y = r.n(-6, 6); } while (glGcd(a, b) !== 1); const c = a * x + b * y; return glO(`Garis lurus ${glAm(a, b, c)} melalui titik T(h, ${fmt(y)}). Cari nilai h.`, `h = ${fmt(x)}`, [`Gantikan x = h dan y = ${fmt(y)} ke dalam persamaan.`, `${glCo(a, 'h')} ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? par(y) : `${Math.abs(b)}(${fmt(y)})`} = ${fmt(c)}`, `${glCo(a, 'h')} = ${fmt(a * x)}`, `h = ${fmt(x)}`]); };
+GL.pemalar = (r, i) => {
+  const t = glIdx(r, i, 2), m = r.n(-5, 5), c = r.n(-8, 8), x = r.p([-4, -3, -2, 2, 3, 4]), y = m * x + c;
+  if (t) return glO(`Garis lurus y = px ${c < 0 ? '−' : '+'} ${Math.abs(c)} melalui titik ${glPt('', [x, y])}. Cari nilai p.`, `p = ${fmt(m)}`, [`Gantikan x = ${fmt(x)} dan y = ${fmt(y)}: ${fmt(y)} = ${glCo(x, 'p')}${glK(c)}`, `${glCo(x, 'p')} = ${fmt(y - c)}`, `p = ${fmt(m)}`]);
+  return glO(`Garis lurus ${glCo(m)} + y = k melalui titik ${glPt('', [x, y])}. Cari nilai k.`, `k = ${fmt(m * x + y)}`, [`Gantikan x = ${fmt(x)} dan y = ${fmt(y)}: k = ${glGn(m, x)} + ${par(y)}`, `k = ${fmt(m * x + y)}`]);
+};
+GL.rajahHkn = r => {
+  const [m, a, b] = r.p([[1, 4, 3], [2, 5, 4], [1, 6, 2], [2, 4, 6], [1, 5, 5], [3, 4, 6]]), k = -b / m, [p, q, c] = glAb(a, b);
+  return glO(glJ(`Gambar rajah menunjukkan garis lurus ${glEq(m, b)} dan garis lurus ${glAm(p, q, c)}. Diberi O ialah asalan. Tentukan nilai`, 'h,', 'k,', 'n.'), glA(`h = ${b}`, `k = ${glS(glQ(-b, m))}`, `n = ${a}`), [`(0, h) ialah titik pada paksi-y, maka h ialah pintasan-y, iaitu ${b}.`, `k ialah pintasan-x bagi ${glEq(m, b)}: 0 = ${glCo(m, 'k')} + ${b}, maka k = ${glS(glQ(-b, m))}`, `n ialah pintasan-x bagi ${glAm(p, q, c)}: ${glCo(p, 'n')} = ${c}${p === 1 ? '' : `, maka n = ${a}`}`], glG({ P: [[k, 0], [a, 0], [0, b]], mg: 1.6, L: [glGs(m, b, { t: glEq(m, b), c: 'pu' }), { a: [a, 0], b: [0, b], t: glAm(p, q, c), c: 'gr' }], pts: [{ x: 0, y: b, l: '(0, h)', d: 'e' }, { x: k, y: 0, l: 'k', d: 'se' }, { x: a, y: 0, l: 'n', d: 'sw' }] }));
+};
+GL.rajahHkq = r => {
+  const [a, b, x] = r.p([[6, 4, 3], [8, 4, 2], [5, 10, 3], [4, 8, 1], [6, 9, 2], [10, 5, 6]]), [p, q, c] = glAb(a, b), y = (c - p * x) / q;
+  return glO(glJ(`Gambar rajah menunjukkan garis lurus ${glAm(p, q, c)}. Diberi O ialah asalan. Tentukan`, 'nilai h,', 'nilai k,', 'nilai q,', 'kecerunan garis lurus itu.'), glA(`h = ${a}`, `k = ${b}`, `q = ${fmt(y)}`, glS(glQ(-b, a))), [`h ialah pintasan-x: ${glCo(p, 'h')} = ${c}${p === 1 ? '' : `, maka h = ${a}`}`, `k ialah pintasan-y: ${glCo(q, 'k')} = ${c}${q === 1 ? '' : `, maka k = ${b}`}`, `P(${x}, q) terletak pada garis lurus itu: ${glGn(p, x)} + ${glCo(q, 'q')} = ${c}, maka q = ${y}`, `Kecerunan = −${fr('pintasan-y', 'pintasan-x')} = ${glS(glQ(-b, a))}`], glG({ P: [[a, 0], [0, b]], mg: 1.6, L: [{ a: [a, 0], b: [0, b] }], pts: [{ x: a, y: 0, l: 'h', d: 'sw' }, { x: 0, y: b, l: 'k', d: 'sw' }, { x, y, l: `P(${x}, q)`, d: 'ne' }] }));
+};
+GL.tiadaPada = r => { const m = r.p([1, 2, -1, -2, 3]), c = r.p([-3, -2, 1, 2, 4]), X = glShuf(r, [-3, -2, -1, 1, 2, 3, 4]).slice(0, 3), k = r.i(0, 2), P = X.map((x, j) => [x, m * x + c + (j === k ? r.p([1, -1, 2]) : 0)]); return glO(`Antara titik ${P.map((p, j) => glPt('PQR'[j], p)).join(', ').replace(/, (?=R)/, ' dan ')}, titik yang manakah <b>tidak</b> terletak pada garis lurus ${glEq(m, c)}?`, `Titik ${'PQR'[k]}`, P.map((p, j) => `${'PQR'[j]}: Kiri = ${fmt(p[1])}, kanan = ${glGn(m, p[0], c)} = ${fmt(m * p[0] + c)}. ${j === k ? 'Tidak sama.' : 'Sama.'}`)); };
+GL.silap3 = r => { const a = r.p([2, 3, 4]), b = r.p([2, 3, 5]), x = r.p([4, 5, 6]), y = -r.p([1, 2, 3]), c = a * x - b * y * -1, salahC = a * x + b * -y, N = r.p(GLN); return glO(`${N} ingin menyemak sama ada titik ${glPt('P', [x, y])} terletak pada garis lurus ${glAm(a, b, salahC)}. Pengiraannya adalah seperti berikut.<br>${a}(${x}) + ${b}(${-y}) = ${salahC}<br>${N} membuat kesimpulan bahawa titik P terletak pada garis lurus itu. Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Koordinat-y bagi P ialah ${fmt(y)}, bukan ${-y}. Titik P tidak terletak pada garis lurus itu.`, [`Kiri: ${glGnAm(a, b, x, y)} = ${fmt(c)}`, `Kanan: ${salahC}`, 'Nilai di sebelah kiri dan kanan tidak sama.']); };
+const GLK3 = [
+  r => { const [m, k, h] = r.p([[1, 2, 5], [5, 3, -2], [-1, 3, 2], [4, 2, -3], [1, 3, 4]]), c = (k - m) * h; return { q: glJ(`Titik P(h, ${k}h) terletak pada garis lurus ${glEq(m, c)}.`, 'Cari nilai h.', 'Nyatakan koordinat titik P.'), ans: glA(`h = ${fmt(h)}`, glPt('P', [h, k * h])), work: [`Gantikan x = h dan y = ${k}h: ${k}h = ${glRhs(m, c, 'h')}`, `${glCo(k - m, 'h')} = ${fmt(c)}`, ...(k - m === 1 ? [] : [`h = ${fmt(h)}`]), `Koordinat-y = ${k}(${fmt(h)}) = ${fmt(k * h)}`] }; },
+  r => { const [p, q, a, b] = r.p([[3, -4, 2, 5], [-2, 7, 1, 4], [4, 1, -1, 2], [-3, -5, -2, 1]]), A = [a, p * a + q], B = [b, p * b + q]; return { q: glJ(`Garis lurus y = px + q melalui titik ${glPt('A', A)} dan titik ${glPt('B', B)}.`, 'Bentukkan dua persamaan linear dalam p dan q.', 'Cari nilai p dan nilai q.'), ans: glA(`${glCo(a, 'p')} + q = ${fmt(A[1])}<br>${glCo(b, 'p')} + q = ${fmt(B[1])}`, `p = ${fmt(p)}, q = ${fmt(q)}`), work: ['Gantikan koordinat A dan koordinat B ke dalam y = px + q.', `Tolak persamaan pertama daripada persamaan kedua: ${glCo(b - a, 'p')} = ${fmt(B[1] - A[1])}`, `p = ${fmt(p)}`, `q = ${fmt(A[1])} − ${par(p * a)} = ${fmt(q)}`] }; },
+  r => { const [m, c, a, b, d, e] = r.p([[-3, 8, 2, 4, -1, 0], [2, -5, 4, -2, 6, 1], [5, -6, 1, 3, -2, 0], [-2, 9, 3, 6, -2, -1]]), v = m * d + c; return { q: glJ(`Garis lurus ${glCo(-m)} + y = k melalui titik ${glPt('A', [a, m * a + c])}.`, 'Cari nilai k.', `Titik B(${fmt(b)}, n) juga terletak pada garis lurus itu. Cari nilai n.`, `Tentukan sama ada titik ${glPt('C', [d, v + e])} terletak pada garis lurus itu atau tidak.`), ans: glA(`k = ${fmt(c)}`, `n = ${fmt(m * b + c)}`, `Titik C ${GLSM(!e)} pada garis lurus itu.`), work: [`Gantikan koordinat A: k = ${glGn(-m, a)} + ${par(m * a + c)} = ${fmt(c)}`, `Gantikan x = ${fmt(b)}: ${glGn(-m, b)} + n = ${fmt(c)}, maka n = ${fmt(m * b + c)}`, `Kiri: ${glGn(-m, d)} + ${par(v + e)} = ${fmt(c + e)}. Kanan: ${fmt(c)}. ${e ? 'Tidak sama.' : 'Sama.'}`] }; },
+  r => { const [A, B, C] = r.p([[[1, 3], [4, 9], [7, 15]], [[-2, 5], [1, 2], [6, -2]], [[-3, -4], [1, 4], [5, 12]], [[0, 7], [3, 1], [5, -2]]]), { m, c } = glMc(A, B), v = glV(m) * C[0] + glV(c), ok = v === C[1]; return { q: glJ(`Cikgu Devi menanda kedudukan tiga batang pokok pada satah Cartes, iaitu ${glPt('A', A)}, ${glPt('B', B)} dan ${glPt('C', C)}.`, 'Tentukan persamaan garis lurus yang melalui A dan B.', 'Adakah ketiga-tiga batang pokok itu terletak pada satu garis lurus yang sama? Tunjukkan pengiraan anda.'), ans: glA(glEq(m, c), ok ? 'Ya. Koordinat C memenuhi persamaan garis lurus itu.' : 'Tidak. Koordinat C tidak memenuhi persamaan garis lurus itu.'), work: [glLm(A, B), ...glLc(m, A), glEq(m, c), `Gantikan x = ${C[0]}: y = ${glGn(m, C[0], c)} = ${fmt(v)}. Koordinat-y bagi C ialah ${fmt(C[1])}. ${ok ? 'Sama.' : 'Tidak sama.'}`] }; },
+  r => { const [a, b, c, H, k, y] = r.p([[2, 3, 24, [[3, 6], [5, 5], [6, 3]], 0, 2], [1, 2, 14, [[4, 4], [6, 4], [9, 2]], 1, 5], [3, 2, 30, [[4, 8], [5, 7], [8, 3]], 2, 6], [4, 3, 36, [[3, 8], [6, 3], [2, 9]], 0, 4]]), x = (c - b * y) / a; return { q: glJ(`Pada pelan sebuah taman perumahan, sebatang paip air mengikut garis lurus ${glAm(a, b, c)}. Jadual menunjukkan koordinat tiga buah rumah pada pelan itu.`, 'Rumah yang manakah terletak di atas laluan paip air itu? Tunjukkan pengiraan anda.', `Sebatang jalan mengikut garis lurus y = ${y}. Cari koordinat titik paip air itu melintasi jalan tersebut.`), ans: glA(`Rumah ${'PQR'[k]}`, `(${x}, ${y})`), work: [...H.map((h, j) => `Rumah ${'PQR'[j]}: ${glGnAm(a, b, ...h)} = ${a * h[0] + b * h[1]}. ${j === k ? 'Sama dengan' : 'Tidak sama dengan'} ${c}.`), `Gantikan y = ${y}: ${glCo(a)} + ${b * y} = ${c}, maka x = ${x}`], fig: glTbl(['Rumah', 'Koordinat'], H.map((h, j) => ['PQR'[j], glPt('', h)])) }; },
+  r => { const [m, c] = r.p([[2, -3], [-3, 5], [4, 1], [-2, -1]]); return { q: glJ(`Diberi garis lurus ${glEq(m, c)}.`, 'Tulis koordinat dua titik yang terletak pada garis lurus itu.', 'Tulis koordinat satu titik yang mempunyai koordinat-x 2 tetapi tidak terletak pada garis lurus itu. Tunjukkan semakan anda.'), ans: glA(`Contoh: (0, ${fmt(c)}) dan (1, ${fmt(m + c)})`, `Contoh: (2, ${fmt(2 * m + c + 1)}). (Terima mana-mana titik (2, y) dengan y ≠ ${fmt(2 * m + c)}.)`), work: [`Pilih sebarang nilai x. Apabila x = 0, y = ${fmt(c)}. Apabila x = 1, y = ${fmt(m + c)}.`, `Apabila x = 2, y = ${glGn(m, 2, c)} = ${fmt(2 * m + c)}. Maka, titik (2, ${fmt(2 * m + c + 1)}) tidak memenuhi persamaan itu.`] }; }
+];
+GL.k3 = (r, i) => glKe(GLK3, r, i);
+
+/* =================== 9.1.4 · garis selari =================== */
+// tulis y = mx + c dalam bentuk lain; w = langkah menukar semula
+function glBen(r, m, c, t) {
+  t = t || r.p(['am', 'kali']); const E = glEq(m, c);
+  if (t === 'kali') { const k = glR(m)[1] > 1 ? glR(m)[1] : r.p([2, 3, 4]); return { G: `${k}y = ${glRhs(glMul(m, k), glMul(c, k))}`, w: `${k}y = ${glRhs(glMul(m, k), glMul(c, k))} ⟶ ${E}` }; }
+  const a = glAmOf(m, c); return { G: glAm(...a), w: `${glAm(...a)} ⟶ ${E}` };
+}
+const glSlJ = (ya, m1, m2) => (ya ? `Selari, kerana kecerunan kedua-dua garis lurus adalah sama, iaitu ${glS(m1)}.` : `Tidak selari, kerana kecerunannya tidak sama, iaitu ${glS(m1)} dan ${glS(m2)}.`);
+GL.selari = (r, i) => { const ya = glIdx(r, i, 2) === 0; let m, m2, c, d; do { m = glM(r, .3); m2 = ya ? m : r.p([glNeg(m), glAdd(m, 1), glDiv(1, m)]); c = r.n(-9, 9); d = r.n(-9, 9); } while (c === d || (!ya && glSama(m, m2)) || glV(m2) === 0); const B = glBen(r, m2, d); return glO(`Tentukan sama ada garis lurus ${glEq(m, c)} dan garis lurus ${B.G} adalah selari atau tidak.`, glSlJ(ya, m, m2), [`Kecerunan bagi ${glEq(m, c)} ialah ${glS(m)}.`, B.w, `Kecerunan garis lurus kedua ialah ${glS(m2)}.`]); };
+GL.kecSel = r => { const m = glM(r, .4), c = r.n(-9, 9), L = r.p(['PQ', 'AB', 'KL', 'MN', 'RS']), B = r.f() < .4 ? { G: glEq(m, c), w: '' } : glBen(r, m, c); return glO(`Garis lurus ${L} adalah selari dengan garis lurus ${B.G}. Nyatakan kecerunan garis lurus ${L}.`, glS(m), [...(B.w ? [B.w] : []), 'Garis lurus yang selari mempunyai kecerunan yang sama.', `Maka, kecerunan ${L} = ${glS(m)}.`]); };
+GL.pilihSel = r => { const m = r.p([2, 3, 4, -2, -3]), c = r.n(-6, 6), S = glShuf(r, [[m, c + r.p([2, 3, -4]), 1], [-m, c + 1, 0], [glQ(1, m), c + 2, 0]]), N = 'PQR', k = S.findIndex(v => v[2]), B = S.map((v, j) => (j === k ? glBen(r, v[0], v[1]) : { G: glEq(v[0], v[1]), w: '' })); return glO(`Garis lurus yang manakah selari dengan garis lurus ${glEq(m, c)}?<br>${B.map((b, j) => `${N[j]}: ${b.G}`).join('<br>')}`, `Garis lurus ${N[k]}`, [`Kecerunan bagi ${glEq(m, c)} ialah ${fmt(m)}.`, B[k].w, `Kecerunan garis lurus ${N[k]} juga ialah ${fmt(m)}.`]); };
+GL.tulisSel = r => { const m = glM(r, .3), c = r.n(-9, 9), d = r.p([-7, -5, -3, 2, 4, 6, 8].filter(v => v !== c)); return glO(`Tulis persamaan garis lurus yang selari dengan garis lurus ${glEq(m, c)} dan mempunyai pintasan-y ${fmt(d)}.`, glEq(m, d), [`Garis lurus itu selari dengan ${glEq(m, c)}, maka m = ${glS(m)}.`, `c = ${fmt(d)}`, glEq(m, d)]); };
+GL.temu = (r, i) => { const ya = glIdx(r, i, 2) === 1, m = r.n(-5, 5), c = r.n(-8, 8), d = r.p([-6, -2, 1, 5, 9].filter(v => v !== c)), m2 = ya ? r.p([-m, m + (m === -1 ? 3 : 1)]) : m; return glO(`Garis lurus ${glEq(m, c)} dan garis lurus ${glEq(m2, d)} dilukis pada satah Cartes yang sama. Adakah kedua-dua garis lurus itu akan bersilang? Berikan sebab untuk jawapan anda.`, ya ? `Ya. Kecerunannya tidak sama, iaitu ${fmt(m)} dan ${fmt(m2)}. Maka, kedua-dua garis lurus itu tidak selari.` : `Tidak. Kedua-dua garis lurus itu mempunyai kecerunan yang sama, iaitu ${fmt(m)}. Maka, kedua-dua garis lurus itu selari.`, [`Kecerunan garis lurus pertama = ${fmt(m)}`, `Kecerunan garis lurus kedua = ${fmt(m2)}`, 'Garis lurus yang selari tidak akan bersilang.']); };
+GL.selariAm = (r, i) => { const ya = glIdx(r, i, 2) === 0, [a, b] = r.p([[2, 3], [3, 2], [1, 2], [4, 3], [5, 2], [3, -2], [2, -5], [1, -3]]), k = r.p([2, 3]), c = r.n(-9, 9), d = r.p([5, 7, 11, -5, -7]), [a2, b2] = ya ? [a * k, b * k] : [a * k, b], m = glQ(-a, b), m2 = glQ(-a2, b2); return glO(`Tentukan sama ada garis lurus ${glAm(a, b, c)} dan garis lurus ${glAm(a2, b2, d)} adalah selari atau tidak.`, glSlJ(ya, m, m2), [`${glAm(a, b, c)} ⟶ ${glEq(m, glQ(c, b))}`, `${glAm(a2, b2, d)} ⟶ ${glEq(m2, glQ(d, b2))}`, `Kecerunan = ${glS(m)} dan ${glS(m2)}`]); };
+GL.nilaiK = (r, i) => {
+  const t = glIdx(r, i, 4), m = r.p([2, 3, 4, -2, -3, -4]), c = r.p([3, 5, 7, -2, -5]), d = r.p([1, 8, 11, -7, 13]), kj = (x, y, k, w) => glO(`Garis lurus ${x} adalah selari dengan garis lurus ${y}. Hitung nilai k.`, `k = ${glS(k)}`, ['Garis lurus yang selari mempunyai kecerunan yang sama.', ...w, `k = ${glS(k)}`]);
+  if (t === 0) return kj(glEq(m, c), `y + kx = ${fmt(d)}`, -m, [`y + kx = ${fmt(d)} ⟶ y = −kx${glK(d)}`, `−k = ${fmt(m)}`]);
+  if (t === 1) { const b = r.p([2, 3, 5]), a = r.p([4, 6, 9, 10, 15].filter(v => v % b === 0)); return kj(`kx + ${b}y = ${fmt(d)}`, `${a}x + ${b}y = ${fmt(c)}`, a, [`Kecerunan bagi kx + ${b}y = ${fmt(d)} ialah −${fr('k', b)}.`, `Kecerunan bagi ${a}x + ${b}y = ${fmt(c)} ialah −${fr(a, b)}${a % b ? '' : ` = −${a / b}`}.`, `−${fr('k', b)} = −${fr(a, b)}`]); }
+  if (t === 2) { const [p, q, b] = r.p([[5, 8, 3], [3, 4, 2], [2, 3, 5], [7, 2, 3], [4, 5, 2]]); return kj(`${q}y = ${p}x${glK(c)}`, `kx − ${b}y = ${Math.abs(d)}`, glQ(p * b, q), [`Kecerunan bagi ${q}y = ${p}x${glK(c)} ialah ${fr(p, q)}.`, `Kecerunan bagi kx − ${b}y = ${Math.abs(d)} ialah ${fr('k', b)}.`, `${fr('k', b)} = ${fr(p, q)}`]); }
+  const [a, p, q] = r.p([[3, 2, 1], [6, 4, 3], [5, 2, 3], [4, 3, 2], [9, 3, 2], [8, 2, 5]]); return kj(`${a}x + ky = ${Math.abs(c)}`, glAm(p, q, d), glQ(a * q, p), [`Kecerunan bagi ${a}x + ky = ${Math.abs(c)} ialah −${fr(a, 'k')}.`, `Kecerunan bagi ${glAm(p, q, d)} ialah ${glS(glQ(-p, q))}.`, `${fr(a, 'k')} = ${glS(glQ(p, q))}`]);
+};
+GL.duaSeg = (r, i) => { const ya = glIdx(r, i, 2) === 0; let A, B, C, D, m, n; do { m = r.p([1, 2, -1, -2, [1, 2], [-3, 2], [2, 3]]); const u = glR(m), s = r.p([1, 2]), t = r.p([1, 2, 3].filter(v => v !== s)); A = [r.i(-4, 1), r.i(-3, 3)]; B = [A[0] + u[1] * s, A[1] + u[0] * s]; C = [r.i(-3, 4), r.i(-4, 4)]; D = [C[0] + u[1] * t, C[1] + u[0] * t + (ya ? 0 : r.p([1, -1]))]; n = glQ(D[1] - C[1], D[0] - C[0]); } while (glSama(glMc(A, B).c, glSub(C[1], glMul(m, C[0]))) || glV(n) === 0); return glO(`Diberi titik ${glPt('A', A)}, ${glPt('B', B)}, ${glPt('C', C)} dan ${glPt('D', D)}. Tentukan sama ada garis lurus AB dan garis lurus CD adalah selari atau tidak.`, glSlJ(ya, m, n), [glLm(A, B).replace('m =', 'Kecerunan AB ='), glLm(C, D).replace('m =', 'Kecerunan CD =')]); };
+GL.silap4 = r => { const m = r.p([2, 3, 4]), k = r.p([2, 3]), c = r.p([1, 5, 7]), d = k * r.p([2, 4, 3]), N = r.p(GLN); return glO(`${N} menyatakan bahawa garis lurus y = ${m}x + ${c} dan garis lurus ${k}y = ${m}x + ${d} adalah selari kerana pekali x adalah sama.<br>Adakah ${N} betul? Berikan sebab untuk jawapan anda.`, `Tidak betul. Kecerunan garis lurus kedua ialah ${glS(glQ(m, k))}, bukan ${m}.`, [`${k}y = ${m}x + ${d} ⟶ ${glEq(glQ(m, k), d / k)}`, `Kecerunannya tidak sama, iaitu ${m} dan ${glS(glQ(m, k))}.`]); };
+const GLK4 = [
+  r => { // segi empat selari: SR: y = m1x + c1, PQ: ay = kx + a·c2, PS: hx + y = c3, QR: y = m2x + c4
+    const [m1, c1, a, c2, m2, c3, c4] = r.p([[[1, 2], 7, 4, 2, 2, 8, -6], [[1, 3], 8, 6, 2, 3, 10, -12], [[1, 2], 9, 6, 2, 3, 12, -10], [[1, 4], 8, 8, 2, 2, 9, -7]]), s = (m, c, n, d) => { const x = (d - c) / (glV(m) - glV(n)); return [x, glV(m) * x + c]; }, Pp = s(m1, c2, m2, c3), Q = s(m1, c2, m2, c4), R = s(m1, c1, m2, c4), S = s(m1, c1, m2, c3), q1 = glR(m1)[1], k = a * glV(m1), md = (u, v) => ({ x: (u[0] + v[0]) / 2, y: (u[1] + v[1]) / 2 });
+    return { q: glJ('Gambar rajah menunjukkan segi empat selari PQRS. Garis lurus PQ selari dengan garis lurus SR dan garis lurus PS selari dengan garis lurus QR. Diberi O ialah asalan. Hitung', 'nilai h,', 'nilai k.'), ans: glA(`h = ${fmt(-m2)}`, `k = ${fmt(k)}`), work: [`Kecerunan QR = ${m2}`, `hx + y = ${c3} ⟶ y = −hx + ${c3}. Maka, −h = ${m2} dan h = ${fmt(-m2)}.`, `${q1}y = x + ${q1 * c1} ⟶ ${glEq(m1, c1)}. Kecerunan SR = ${glS(m1)}`, `${a}y = kx + ${a * c2} ⟶ y = ${fr('k', a)}x + ${c2}. Maka, ${fr('k', a)} = ${glS(m1)} dan k = ${fmt(k)}.`], fig: glG({ P: [Pp, Q, R, S], mg: 1.6, L: glPoli([Pp, Q, R, S]), pts: [{ x: Pp[0], y: Pp[1], l: 'P', d: 'sw' }, { x: Q[0], y: Q[1], l: 'Q', d: 'se' }, { x: R[0], y: R[1], l: 'R', d: 'ne' }, { x: S[0], y: S[1], l: 'S', d: 'nw' }], T: [Object.assign(md(S, R), { s: `${q1}y = x + ${q1 * c1}`, dx: -8, dy: -17, anc: 'end' }), Object.assign(md(Pp, Q), { s: `${a}y = kx + ${a * c2}`, dy: 24, dx: 20, anc: 'start' }), Object.assign(md(Pp, S), { s: `hx + y = ${c3}`, dx: -12, anc: 'end' }), Object.assign(md(Q, R), { s: glEq(m2, c4), dx: 12, anc: 'start' })], padL: 78, padR: 92 }) }; },
+  r => { const [A, B, c, k] = r.p([[[-1, 2], [3, 10], 6, 2], [[2, 7], [4, 1], -12, 2], [[-3, -4], [3, 8], 9, 3], [[1, 5], [5, -3], 10, 5]]), { m } = glMc(A, B), h = k * glV(m); return { q: glJ(`Garis lurus ${k}y = hx ${c < 0 ? '−' : '+'} ${Math.abs(c)} adalah selari dengan garis lurus yang melalui titik ${glPt('A', A)} dan titik ${glPt('B', B)}. Cari`, 'nilai h,', `pintasan-x bagi garis lurus ${k}y = hx ${c < 0 ? '−' : '+'} ${Math.abs(c)}.`), ans: glA(`h = ${fmt(h)}`, glS(glQ(-c, h))), work: [glLm(A, B).replace('m =', 'Kecerunan AB ='), `${fr('h', k)} = ${glS(m)}, maka h = ${fmt(h)}`, `Apabila y = 0: 0 = ${glRhs(h, c)}, maka x = ${glS(glQ(-c, h))}`] }; },
+  r => { const V = r.p([[[1, 1], [7, 3], [5, 6], [2, 5]], [[-4, 1], [4, -3], [6, 2], [2, 4]], [[-2, -1], [6, 3], [4, 7], [0, 5]], [[0, 0], [6, 2], [5, 6], [2, 5]]]), [A, B, C, D] = V, g = (u, v) => glQ(v[1] - u[1], v[0] - u[0]), M = [g(A, B), g(B, C), g(D, C), g(A, D)]; return { q: glJ(`Bucu bagi sebuah sisi empat ialah ${glPt('A', A)}, ${glPt('B', B)}, ${glPt('C', C)} dan ${glPt('D', D)}.`, 'Hitung kecerunan setiap sisi bagi sisi empat itu.', 'Tentukan jenis sisi empat itu. Berikan sebab untuk jawapan anda.'), ans: glA(`AB: ${glS(M[0])}, BC: ${glS(M[1])}, CD: ${glS(M[2])}, AD: ${glS(M[3])}`, 'Trapezium, kerana hanya sepasang sisinya selari, iaitu AB dan CD.'), work: [glLm(A, B).replace('m =', 'Kecerunan AB ='), glLm(B, C).replace('m =', 'Kecerunan BC ='), glLm(D, C).replace('m =', 'Kecerunan CD ='), glLm(A, D).replace('m =', 'Kecerunan AD ='), 'Kecerunan AB = kecerunan CD, tetapi kecerunan BC ≠ kecerunan AD.'] }; },
+  r => { const [a, b, S] = r.p([[3, 2, [[3, -2, 6], [6, -4, 5], [2, -3, 9], [9, -6, 12]]], [4, 1, [[4, -1, 3], [8, -2, 7], [12, -3, 6], [4, 1, 9]]], [1, 2, [[1, -2, 4], [2, -1, 6], [3, -6, 8], [4, -8, 11]]], [1, 3, [[1, -3, 5], [3, -9, 8], [3, -1, 7], [2, -6, 9]]]]), M = S.map(v => glQ(-v[0], v[1])), m0 = glQ(a, b), k = M.findIndex(m => !glSama(m, m0)), t = S[k], q2 = glMul(m0, -t[1]); return { q: glJ(`Garisan petak letak kereta di hadapan sebuah dewan dilukis pada satah Cartes. Garisan P, Q, R dan S sepatutnya selari antara satu sama lain.<br>${S.map((v, j) => `${'PQRS'[j]}: ${glAm(...v)}`).join('<br>')}`, 'Garisan yang manakah tidak selari dengan garisan yang lain? Tunjukkan pengiraan anda.', `Pekali y dan pemalar bagi persamaan garisan itu adalah betul. Cari pekali x yang betul.`), ans: glA(`Garisan ${'PQRS'[k]}`, glS(q2)), work: [...S.map((v, j) => `Kecerunan ${'PQRS'[j]} = ${glS(M[j])}`), `Kecerunan yang betul ialah ${glS(m0)}. Jika pekali x ialah k, kecerunannya ialah ${t[1] === -1 ? 'k' : t[1] < 0 ? fr('k', -t[1]) : `−${t[1] === 1 ? 'k' : fr('k', t[1])}`}.`, `${t[1] === -1 ? 'k' : t[1] < 0 ? fr('k', -t[1]) : `−${t[1] === 1 ? 'k' : fr('k', t[1])}`} = ${glS(m0)}, maka k = ${glS(q2)}`] }; },
+  r => { const [A, B, C, x, y] = r.p([[[1, 2], [4, 8], [-2, 3], 3, 13], [[-3, 5], [1, -3], [2, 9], 6, 1], [[2, 1], [8, 4], [-4, -3], 2, 0], [[0, 6], [4, 0], [-2, 7], 6, -5]]), { m } = glMc(A, B); return { q: glJ(`Garis lurus PQ melalui titik ${glPt('P', A)} dan titik ${glPt('Q', B)}. Garis lurus RS melalui titik ${glPt('R', C)} dan titik S(${x}, k). Diberi PQ adalah selari dengan RS.`, 'Hitung kecerunan garis lurus PQ.', 'Cari nilai k.'), ans: glA(glS(m), `k = ${fmt(y)}`), work: [glLm(A, B), `Kecerunan RS = ${fr(`k − ${par(C[1])}`, `${x} − ${par(C[0])}`)} = ${glS(m)}`, `k ${C[1] < 0 ? '+' : '−'} ${Math.abs(C[1])} = ${glS(m)} × ${x - C[0]} = ${fmt(y - C[1])}`, `k = ${fmt(y)}`] }; },
+  r => { const [a, b, c] = r.p([[2, 1, 8], [3, 1, 6], [4, 2, 12], [6, 3, 9]]), m = -a / b, c0 = c / b, e = c0 - 1; return { q: glJ(`Aiman ingin melukis satu garis lurus yang selari dengan garis lurus ${glAm(a, b, c)} dan memotong paksi-y di antara asalan dengan pintasan-y garis lurus itu.`, `Nyatakan kecerunan dan pintasan-y bagi garis lurus ${glAm(a, b, c)}.`, 'Tulis satu persamaan yang mungkin bagi garis lurus yang dilukis oleh Aiman.'), ans: glA(`Kecerunan = ${fmt(m)}, pintasan-y = ${c0}`, `Contoh: ${glEq(m, e)}. (Terima ${glCo(m, 'x').replace(/^/, 'y = ')} + c dengan 0 < c < ${c0}.)`), work: [...glLa(a, b, c), `Garis lurus yang selari juga mempunyai kecerunan ${fmt(m)}.`, `Pintasan-y mesti lebih besar daripada 0 dan lebih kecil daripada ${c0}, contohnya ${e}.`] }; }
+];
+GL.k4 = (r, i) => glKe(GLK4, r, i);
+
+/* =================== 9.1.5 · persamaan garis lurus =================== */
+GL.mTitik = r => { const m = r.n(-5, 5), p = [r.n(-6, 6), r.n(-8, 8)], c = p[1] - m * p[0]; return glO(`Tentukan persamaan garis lurus yang mempunyai kecerunan ${fmt(m)} dan melalui titik ${glPt('P', p)}.`, glEq(m, c), glLc(m, p).concat([glMaka(glEq(m, c))])); };
+GL.mTitikF = r => { const m = r.p(GLMF), p = [glR(m)[1] * r.n(-4, 4), r.n(-8, 8)], c = glSub(p[1], glMul(m, p[0])); return glO(`Tentukan persamaan garis lurus yang mempunyai kecerunan ${glS(m)} dan melalui titik ${glPt('P', p)}.`, glEq(m, c), glLc(m, p).concat([glMaka(glEq(m, c))])); };
+GL.duaT0 = (r, i) => { const [a, b] = r.p(GLPN), m = glQ(-b, a), [A, B] = r.p(GLH2); if (glIdx(r, i, 2)) { const n = r.n(-4, 4), c = r.n(-8, 8), x = r.p([-3, -2, 2, 3, 4]), Q = [x, n * x + c]; return glO(`Tentukan persamaan garis lurus yang melalui titik ${glPt(A, [0, c])} dan titik ${glPt(B, Q)}.`, glEq(n, c), [glLm([0, c], Q), `Garis lurus itu melalui (0, ${fmt(c)}), maka c = ${fmt(c)}.`, glMaka(glEq(n, c))]); } return glO(`Tentukan persamaan garis lurus yang melalui titik ${glPt(A, [a, 0])} dan titik ${glPt(B, [0, b])}.`, glEq(m, b), [glLm([a, 0], [0, b]), `Garis lurus itu melalui (0, ${fmt(b)}), maka c = ${fmt(b)}.`, glMaka(glEq(m, b))]); };
+GL.duaTp = (r, i) => { const t = glIdx(r, i, 2), k = r.n(-9, 9), a = r.i(-6, 0), b = r.i(1, 7), [A, B] = r.p(GLH2), p = t ? [k, a] : [a, k], q = t ? [k, b] : [b, k]; return glO(`Tentukan persamaan garis lurus yang melalui titik ${glPt(A, p)} dan titik ${glPt(B, q)}.`, t ? `x = ${fmt(k)}` : `y = ${fmt(k)}`, [t ? `Koordinat-x bagi kedua-dua titik adalah sama, iaitu ${fmt(k)}. Garis lurus itu selari dengan paksi-y dan kecerunannya tidak tertakrif.` : `Koordinat-y bagi kedua-dua titik adalah sama, iaitu ${fmt(k)}. Garis lurus itu selari dengan paksi-x dan kecerunannya ialah 0.`, glMaka(t ? `x = ${fmt(k)}` : `y = ${fmt(k)}`)]); };
+GL.selT = r => { const m = r.p([2, 3, 4, -1, -2, -3]), d = r.n(-9, 9), p = [r.n(-5, 5), r.n(-7, 7)], c = p[1] - m * p[0]; if (c === d) return GL.selT(r); return glO(`Tentukan persamaan garis lurus yang selari dengan garis lurus ${glEq(m, d)} dan melalui titik ${glPt('P', p)}.`, glEq(m, c), [`Garis lurus itu selari dengan ${glEq(m, d)}, maka m = ${fmt(m)}.`, ...glLc(m, p), glMaka(glEq(m, c))]); };
+GL.duaT = (r, i) => { let A, B, L; const f = glIdx(r, i, 3) === 2; do { A = [r.n(-6, 6), r.n(-7, 7)]; B = [r.n(-6, 8), r.n(-7, 9)]; L = A[0] === B[0] ? null : glMc(A, B); } while (!L || A[1] === B[1] || (f ? L.m[1] === 1 || L.m[1] > 4 : L.m[1] !== 1) || L.c[1] > 1 || Math.abs(L.c[0]) > 20); const [a, b] = r.p(GLH2), E = glEq(L.m, L.c); return glO(`Tentukan persamaan garis lurus yang melalui titik ${glPt(a, A)} dan titik ${glPt(b, B)}.`, E, [glLm(A, B), ...glLc(L.m, A), glMaka(E)]); };
+GL.selAm = (r, i) => { const pin = glIdx(r, i, 2), [a, b] = r.p(GLPN.filter(v => Math.abs(v[1] / v[0]) !== 1)), m = glQ(-b, a), p = [m[1] * r.p([-3, -2, 1, 2]), r.n(-7, 9)], c = glSub(p[1], glMul(m, p[0])), [u, v, w] = glAb(a, b); if (glSama(c, b)) return GL.selAm(r, i); const G = pin ? glPin(a, b) : glAm(u, v, w); return glO(`Tentukan persamaan garis lurus yang selari dengan garis lurus ${G} dan melalui titik ${glPt('P', p)}.`, glEq(m, c), [`${G} ⟶ ${glEq(m, b)}`, `Maka, m = ${glS(m)}.`, ...glLc(m, p), glMaka(glEq(m, c))]); };
+GL.grafDua = r => {
+  let A, B, L; do { A = [r.i(-6, -1), r.i(-6, 6)]; B = [r.i(1, 6), r.i(-6, 6)]; L = glMc(A, B); } while (L.m[0] === 0 || L.m[1] > 3 || L.c[1] > 1 || L.c[0] === 0);
+  const E = glEq(L.m, L.c), g = q => glG({ grid: true, box: { x0: -7, x1: 7, y0: -7, y1: 7 }, L: [{ a: A, b: B }], pts: [{ x: A[0], y: A[1], l: q ? glPt('A', A) : 'A', d: L.m[0] > 0 ? 'nw' : 'ne' }, { x: B[0], y: B[1], l: q ? glPt('B', B) : 'B', d: L.m[0] > 0 ? 'nw' : 'ne' }] });
+  return glO('Gambar rajah menunjukkan garis lurus AB. Tentukan persamaan garis lurus AB.', E, [`Koordinat A ialah ${glPt('', A)} dan koordinat B ialah ${glPt('', B)}.`, glLm(A, B), ...glLc(L.m, B), glMaka(E)], g());
+};
+GL.selRajah = r => {
+  const [m, c, A, B] = r.p([[[1, 2], 2, [2, 5], [4, -1]], [2, 3, [-3, 2], [3, -1]], [[-1, 2], 3, [2, 5], [-2, -3]], [-2, 4, [3, 3], [-2, 1]], [[1, 3], 1, [3, 5], [6, -2]]]), k = q => glSub(q[1], glMul(m, q[0]));
+  return glO(glJ(`Gambar rajah menunjukkan garis lurus ${glEq(m, c)}. Tentukan persamaan garis lurus yang selari dengan garis lurus itu dan melalui`, 'titik A,', 'titik B,', 'asalan.'), glA(glEq(m, k(A)), glEq(m, k(B)), glEq(m, 0)), [`Garis lurus yang selari mempunyai kecerunan yang sama, iaitu ${glS(m)}.`, `(a) c = ${fmt(A[1])} − ${glPr(glMul(m, A[0]))} = ${glS(k(A))}`, `(b) c = ${fmt(B[1])} − ${glPr(glMul(m, B[0]))} = ${glS(k(B))}`, '(c) Garis lurus itu melalui (0, 0), maka c = 0.'], glG({ box: { x0: -6, x1: 8, y0: -5, y1: 7 }, L: [glGs(m, c, {})], pts: [{ x: A[0], y: A[1], l: glPt('A', A), d: A[0] < 0 ? 'nw' : 'ne' }, { x: B[0], y: B[1], l: glPt('B', B), d: B[0] < 0 ? 'sw' : 'se', c: 'gr' }] }));
+};
+GL.silap5 = r => { const m = r.p([2, 3, 4, 5]), x = -r.p([1, 2, 3]), y = r.p([1, 4, 5, 7]), N = r.p(GLN), c = y - m * x; return glO(`${N} menentukan persamaan garis lurus yang mempunyai kecerunan ${m} dan melalui titik (${fmt(x)}, ${y}) seperti berikut.<br>${y} = ${m}(${fmt(x)}) + c<br>c = ${y} − ${-m * x} = ${fmt(y + m * x)}<br>${glEq(m, y + m * x)}<br>Kenal pasti kesilapan ${N}. Seterusnya, tulis persamaan yang betul.`, `${N} tersilap semasa mencari nilai c. ${m}(${fmt(x)}) = ${fmt(m * x)}, maka c = ${y} − (${fmt(m * x)}) = ${c}.<br>${glEq(m, c)}`, glLc(m, [x, y]).concat([`Semak: ${glGn(m, x, c)} = ${y}`])); };
+const GLK5 = [
+  r => { const [E, G] = r.p([[[3, 9], [4, -8]], [[3, 11], [5, -5]], [[4, 12], [6, -9]], [[5, 9], [2, -6]]]), m = glQ(G[1], G[0]), c = glSub(E[1], glMul(m, E[0])), F = [E[0] + G[0], E[1] + G[1]], O = [0, 0]; return { q: glJ('Gambar rajah menunjukkan segi empat selari OEFG. Diberi O ialah asalan. Tentukan', 'persamaan garis lurus OG,', 'persamaan garis lurus EF,', 'pintasan-x bagi garis lurus EF.'), ans: glA(glEq(m, 0), glEq(m, c), glS(glDiv(glNeg(c), m))), work: [`Kecerunan OG = ${fr(fmt(G[1]), G[0])}${glS(m) === `−${fr(-G[1], G[0])}` ? '' : ` = ${glS(m)}`}. Garis lurus OG melalui asalan.`, `EF selari dengan OG, maka kecerunan EF = ${glS(m)}.`, ...glLc(m, E), glEq(m, c), ...glLx(m, c)], fig: glG({ P: [E, F, G], L: glPoli([O, E, F, G]), pts: [{ x: E[0], y: E[1], l: glPt('E', E), d: 'n' }, { x: F[0], y: F[1], l: 'F', d: 'ne' }, { x: G[0], y: G[1], l: glPt('G', G), d: 's' }] }) }; },
+  r => { const [A, B, C, D] = r.p([[[2, 7], [10, 3], [12, 9], [8, 11]], [[2, 8], [8, 2], [11, 6], [7, 10]], [[3, 9], [9, 5], [12, 11], [9, 13]], [[1, 10], [5, 2], [9, 8], [6, 14]]]), { m, c } = glMc(A, B), d = glSub(D[1], glMul(m, D[0])); return { q: glJ('Gambar rajah menunjukkan trapezium ABCD. Diberi AB selari dengan DC. Tentukan', 'persamaan garis lurus AB,', 'persamaan garis lurus CD.', 'Adakah garis lurus AB dan garis lurus CD akan bersilang? Berikan sebab untuk jawapan anda.'), ans: glA(glEq(m, c), glEq(m, d), 'Tidak, kerana kedua-dua garis lurus itu selari.'), work: [glLm(A, B), ...glLc(m, A), `CD selari dengan AB, maka kecerunan CD = ${glS(m)}.`, ...glLc(m, D)], fig: glG({ P: [A, B, C, D], L: glPoli([A, B, C, D]), pts: [{ x: A[0], y: A[1], l: glPt('A', A), d: 'nw' }, { x: B[0], y: B[1], l: glPt('B', B), d: 'se' }, { x: C[0], y: C[1], l: 'C', d: 'e' }, { x: D[0], y: D[1], l: glPt('D', D), d: 'n' }], padL: 60, padR: 62 }) }; },
+  r => { const [a, c, L] = r.p([[3, 12, [8, -3]], [1, 5, [11, -3]], [2, 8, [9, -4]], [2, 10, [10, -4]]]), h = c / a, k = L[1] + a * L[0], K = [h, k - a * h]; return { q: glJ(`Dalam gambar rajah, GH, HK dan KL ialah garis lurus. Titik H terletak pada paksi-x. GH selari dengan KL dan HK selari dengan paksi-y. Persamaan garis lurus GH ialah ${glAm(a, 1, c)}.`, 'Nyatakan persamaan garis lurus HK.', 'Tentukan persamaan garis lurus KL.', 'Seterusnya, nyatakan pintasan-x bagi garis lurus KL.'), ans: glA(`x = ${h}`, glEq(-a, k), glS(glQ(k, a))), work: [`Pada titik H, y = 0: ${glCo(a)} = ${c}, maka x = ${h}. HK selari dengan paksi-y, maka persamaannya ialah x = ${h}.`, `Kecerunan KL = kecerunan GH = ${fmt(-a)}`, ...glLc(-a, L), glEq(-a, k), ...glLx(-a, k)], fig: glG({ P: [[0, c], K, L], L: [{ a: [0, c], b: [h, 0], seg: true }, { a: [h, 0], b: K, seg: true }, { a: K, b: L, seg: true }], pts: [{ x: 0, y: c, l: 'G', d: 'nw' }, { x: h, y: 0, l: 'H', d: 'sw' }, { x: K[0], y: K[1], l: 'K', d: 'ne' }, { x: L[0], y: L[1], l: glPt('L', L), d: 's' }], padR: 50 }) }; },
+  r => { const [A, B, C] = r.p([[[1, 8], [-3, -1], [5, 3]], [[-2, 7], [1, -2], [4, 4]], [[6, 5], [-4, 6], [2, -3]], [[3, 9], [-2, 3], [4, -1]]]), { m } = glMc(B, C), c = glSub(A[1], glMul(m, A[0])); return { q: glJ(`Bucu bagi sebuah segi tiga ialah ${glPt('A', A)}, ${glPt('B', B)} dan ${glPt('C', C)}.`, 'Hitung kecerunan sisi BC.', 'Tentukan persamaan garis lurus yang melalui A dan selari dengan BC.'), ans: glA(glS(m), glEq(m, c)), work: [glLm(B, C), ...glLc(m, A), glMaka(glEq(m, c))] }; },
+  r => { const [J, B, K, ok] = r.p([[[-4, -2], [2, 1], [8, 4], 1], [[-3, 6], [1, 4], [7, 2], 0], [[-2, -5], [1, 4], [2, 7], 1], [[-6, 1], [3, 7], [6, 8], 0]]), { m, c } = glMc(J, B), v = glAdd(glMul(m, K[0]), c); return { q: glJ(`Sebuah bot bertolak dari jeti di titik ${glPt('J', J)} dan bergerak dalam satu garis lurus melalui pelampung di titik ${glPt('B', B)}. Terdapat batu karang di titik ${glPt('K', K)}.`, 'Tentukan persamaan garis lurus yang mewakili laluan bot itu.', 'Jika bot itu terus bergerak pada arah yang sama, adakah bot itu akan melanggar batu karang tersebut? Tunjukkan pengiraan anda.'), ans: glA(glEq(m, c), ok ? 'Ya. Titik K terletak pada laluan bot itu.' : 'Tidak. Titik K tidak terletak pada laluan bot itu.'), work: [glLm(J, B), ...glLc(m, J), glEq(m, c), `Apabila x = ${K[0]}, y = ${glGn(m, K[0], c)} = ${glS(v)}. ${ok ? 'Nilai ini sama dengan' : 'Nilai ini tidak sama dengan'} koordinat-y bagi K, iaitu ${K[1]}.`] }; },
+  r => { const [P1, Q, R] = r.p([[[2, 1], [6, 9], [7, 3]], [[-2, 8], [4, 2], [6, 6]], [[-3, 2], [3, 4], [2, 7]], [[1, 7], [5, -1], [6, 4]]]), M = [(P1[0] + Q[0]) / 2, (P1[1] + Q[1]) / 2], L = glMc(M, R), n = glMc(P1, Q); return { q: glJ(`Titik M ialah titik tengah bagi garis lurus PQ. Diberi ${glPt('P', P1)}, ${glPt('Q', Q)} dan ${glPt('R', R)}.`, 'Tentukan koordinat M.', 'Tentukan persamaan garis lurus MR.', 'Adakah garis lurus MR selari dengan garis lurus PQ? Berikan sebab untuk jawapan anda.'), ans: glA(glPt('M', M), glEq(L.m, L.c), `Tidak, kerana kecerunan MR ialah ${glS(L.m)} manakala kecerunan PQ ialah ${glS(n.m)}.`), work: [`M = (${fr(`${fmt(P1[0])} + ${par(Q[0])}`, 2)}, ${fr(`${fmt(P1[1])} + ${par(Q[1])}`, 2)}) = ${glPt('', M)}`, glLm(M, R), ...glLc(L.m, M), glLm(P1, Q).replace('m =', 'Kecerunan PQ =')] }; }
+];
+GL.k5 = (r, i) => glKe(GLK5, r, i);
+
+/* =================== 9.1.6 · titik persilangan =================== */
+GL.silX = (r, i) => { const v = glIdx(r, i, 2), a = r.p([1, 2, 3, 4]), b = r.p([1, 2, -1, -2, 3, -3]), x = r.n(-5, 5), y = r.n(-5, 5), c = a * x + b * y, W = ['Gantikan']; return v ? glO(`Tentukan titik persilangan bagi garis lurus y = ${fmt(y)} dan garis lurus ${glAm(a, b, c)}.`, `(${fmt(x)}, ${fmt(y)})`, [`${W} y = ${fmt(y)}: ${glCo(a)} ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? par(y) : `${Math.abs(b)}(${fmt(y)})`} = ${fmt(c)}`, ...(a === 1 ? [] : [`${glCo(a)} = ${fmt(a * x)}`]), `x = ${fmt(x)}`, `Maka, titik persilangan ialah (${fmt(x)}, ${fmt(y)}).`]) : glO(`Tentukan titik persilangan bagi garis lurus x = ${fmt(x)} dan garis lurus ${glAm(a, b, c)}.`, `(${fmt(x)}, ${fmt(y)})`, [`${W} x = ${fmt(x)}: ${glGn(a, x)} ${b < 0 ? '−' : '+'} ${glCo(Math.abs(b), 'y')} = ${fmt(c)}`, ...(b === 1 ? [] : [`${glCo(b, 'y')} = ${fmt(b * y)}`]), `y = ${fmt(y)}`, `Maka, titik persilangan ialah (${fmt(x)}, ${fmt(y)}).`]); };
+const glPas = r => { let m, n, x, y, c, d; do { m = r.n(-4, 4); n = r.n(-4, 4); x = r.n(-4, 5); y = r.i(-6, 6); c = y - m * x; d = y - n * x; } while (m === n || Math.abs(c) > 12 || Math.abs(d) > 12 || c === 0 || d === 0); return { m, n, x, y, c, d }; };
+GL.silMx = r => { const { m, n, x, y, c, d } = glPas(r); return glO(`Tentukan titik persilangan bagi garis lurus ${glEq(m, c)} dan garis lurus ${glEq(n, d)}.`, `(${fmt(x)}, ${fmt(y)})`, [`Pada titik persilangan, ${glRhs(m, c)} = ${glRhs(n, d)}.`, `${glCo(m - n)} = ${fmt(d - c)}`, ...(m - n === 1 ? [] : [`x = ${fmt(x)}`]), `y = ${glGn(m, x, c)} = ${fmt(y)}`, `Maka, titik persilangan ialah (${fmt(x)}, ${fmt(y)}).`]); };
+GL.bacaSil = r => { let q; do q = glPas(r); while (Math.abs(q.x) > 5 || Math.abs(q.y) > 5 || Math.abs(q.c) > 8 || Math.abs(q.d) > 8 || Math.abs(q.m) > 3 || Math.abs(q.n) > 3); const { m, n, x, y, c, d } = q, o = { grid: true, box: { x0: -7, x1: 7, y0: -7, y1: 7 }, L: [glGs(m, c, { t: glEq(m, c), c: 'pu' }), glGs(n, d, { t: glEq(n, d), c: 'gr' })] }; return glO(`Gambar rajah menunjukkan garis lurus ${glEq(m, c)} dan garis lurus ${glEq(n, d)}. Nyatakan titik persilangan kedua-dua garis lurus itu.`, `(${fmt(x)}, ${fmt(y)})`, ['Baca koordinat titik persilangan pada graf.', `Semak: ${glGn(m, x, c)} = ${fmt(y)} dan ${glGn(n, x, d)} = ${fmt(y)}`], glG(o), glG(Object.assign({ pts: [{ x, y, l: glPt('', [x, y]), d: x > 0 ? 'e' : 'w' }] }, o))); };
+GL.adaSil = (r, i) => { const { m, n, x, y, c, d } = glPas(r), ya = glIdx(r, i, 2) === 0, e = ya ? 0 : r.p([1, 2, -1]), am = glAmOf(n, d + e); return glO(`Adakah titik (${fmt(x)}, ${fmt(y)}) ialah titik persilangan bagi garis lurus ${glEq(m, c)} dan garis lurus ${glAm(...am)}? Berikan sebab untuk jawapan anda.`, ya ? 'Ya. Titik itu terletak pada kedua-dua garis lurus.' : `Bukan. Titik itu terletak pada garis lurus ${glEq(m, c)} tetapi tidak pada garis lurus ${glAm(...am)}.`, [`${glEq(m, c)}: kanan = ${glGn(m, x, c)} = ${fmt(y)}. Sama.`, `${glAm(...am)}: kiri = ${glGnAm(am[0], am[1], x, y)} = ${fmt(am[0] * x + am[1] * y)}. ${ya ? 'Sama.' : 'Tidak sama.'}`]); };
+GL.tiadaSil = (r, i) => { const u = glIdx(r, i, 2), [m, n, c, d, ya] = r.p([[2, 2, 5, -3, 0], [-3, -3, 1, 7, 0], [4, 4, -6, 2, 0], [[1, 2], [1, 2], 4, -1, 0], [3, 1, 5, 5, 1], [-2, 2, 6, 6, 1], [5, -1, -4, -4, 1]].filter(v => v[4] === u)), B = glBen(r, n, d); return glO(`Adakah garis lurus ${glEq(m, c)} dan garis lurus ${B.G} mempunyai titik persilangan? Berikan sebab untuk jawapan anda.`, ya ? `Ya. Kecerunannya tidak sama, iaitu ${glS(m)} dan ${glS(n)}, maka kedua-dua garis lurus itu bersilang pada satu titik.` : `Tidak. Kedua-dua garis lurus itu selari kerana mempunyai kecerunan yang sama, iaitu ${glS(m)}, tetapi pintasan-y yang berlainan.`, [B.w, `Kecerunan = ${glS(m)} dan ${glS(n)}`, 'Dua garis lurus yang tidak selari hanya bersilang pada satu titik.']); };
+const glSs = r => { let a, b, p, q, x, y; do { a = r.i(1, 4); b = r.p([-3, -2, -1, 1, 2, 3]); p = r.i(1, 4); q = r.p([-3, -2, -1, 1, 2, 3]); x = r.n(-5, 6); y = r.n(-5, 5); } while (a * q === b * p || glGcd(a, b) > 1 || glGcd(p, q) > 1); return { a, b, p, q, x, y, c: a * x + b * y, d: p * x + q * y }; };
+const glTs = (x, y) => `Maka, titik persilangan ialah (${fmt(x)}, ${fmt(y)}).`;
+GL.ganti = r => { let s; do s = glSs(r); while (s.b !== 1 || Math.abs(s.q) > 3 || s.q === 1); const { a, p, q, x, y, c, d } = s, k = p - q * a; return glO(`Tentukan titik persilangan bagi garis lurus ${glAm(a, 1, c)} dan garis lurus ${glAm(p, q, d)} dengan menggunakan kaedah penggantian.`, `(${fmt(x)}, ${fmt(y)})`, [`Daripada ${glAm(a, 1, c)}, y = ${glRhs(-a, c)}`, `Gantikan ke dalam ${glAm(p, q, d)}: ${glCo(p)} ${q < 0 ? '−' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q)}(${glRhs(-a, c)}) = ${fmt(d)}`, `${glRhs(k, q * c)} = ${fmt(d)}`, `x = ${fmt(x)}`, `y = ${glGn(-a, x, c)} = ${fmt(y)}`, glTs(x, y)]); };
+GL.hapus = r => { let s; do s = glSs(r); while (Math.abs(s.b) !== Math.abs(s.q)); const { a, b, p, q, x, y, c, d } = s, t = b === q ? -1 : 1, A = a + t * p, C = c + t * d; return glO(`Tentukan titik persilangan bagi garis lurus ${glAm(a, b, c)} dan garis lurus ${glAm(p, q, d)} dengan menggunakan kaedah penghapusan.`, `(${fmt(x)}, ${fmt(y)})`, [`${glAm(a, b, c)} … (1)`, `${glAm(p, q, d)} … (2)`, `(1) ${t < 0 ? '−' : '+'} (2): ${glCo(A)} = ${fmt(C)}${A === 1 ? '' : `, maka x = ${fmt(x)}`}`, `Gantikan x = ${fmt(x)} ke dalam (1): ${glGn(a, x)} ${b < 0 ? '−' : '+'} ${glCo(Math.abs(b), 'y')} = ${fmt(c)}`, `y = ${fmt(y)}`, glTs(x, y)]); };
+GL.hapus2 = r => { let s; do s = glSs(r); while (Math.abs(s.b) === Math.abs(s.q) || s.a === 1 || Math.abs(s.b) === 1 && Math.abs(s.q) === 1); const { a, b, p, q, x, y, c, d } = s, B = Math.abs(b), Q = Math.abs(q), L = B * Q / glGcd(B, Q), u = L / B, v = L / Q, t = b * q > 0 ? -1 : 1, A = a * u + t * p * v, C = c * u + t * d * v; return glO(`Tentukan titik persilangan bagi garis lurus ${glAm(a, b, c)} dan garis lurus ${glAm(p, q, d)}.`, `(${fmt(x)}, ${fmt(y)})`, [`${glAm(a, b, c)} … (1)`, `${glAm(p, q, d)} … (2)`, ...(u > 1 ? [`(1) × ${u}: ${glAm(a * u, b * u, c * u)} … (3)`] : []), ...(v > 1 ? [`(2) × ${v}: ${glAm(p * v, q * v, d * v)} … (${u > 1 ? 4 : 3})`] : []), `(${u > 1 ? 3 : 1}) ${t < 0 ? '−' : '+'} (${v > 1 ? (u > 1 ? 4 : 3) : 2}): ${glCo(A)} = ${fmt(C)}${A === 1 ? '' : `, maka x = ${fmt(x)}`}`, `Gantikan x = ${fmt(x)} ke dalam (1): y = ${fmt(y)}`, glTs(x, y)]); };
+GL.lukisSil = r => { const [a, b, c, p, q, d, x, y] = r.p([[1, 1, 6, 2, -1, 3, 3, 3], [1, 1, 5, 1, -2, -4, 2, 3], [1, 2, 8, 1, -1, 2, 4, 2], [2, 1, 8, 1, -1, 1, 3, 2], [1, 1, 7, 3, -1, 1, 2, 5], [1, 2, 6, 2, -1, 2, 2, 2]]), P1 = [[c / a, 0], [0, c / b]], P2 = [[d / p, 0], [0, d / q]]; return glO(`Tentukan titik persilangan bagi garis lurus ${glAm(a, b, c)} dan garis lurus ${glAm(p, q, d)} dengan menggunakan kaedah graf.`, `(${x}, ${y})`, [`${glAm(a, b, c)}: pintasan-x = ${glS(glQ(c, a))}, pintasan-y = ${glS(glQ(c, b))}`, `${glAm(p, q, d)}: pintasan-x = ${glS(glQ(d, p))}, pintasan-y = ${glS(glQ(d, q))}`, 'Lukis kedua-dua garis lurus pada satah Cartes yang sama.', `Daripada graf, titik persilangan ialah (${x}, ${y}).`], '', glG({ grid: true, box: { x0: Math.min(-1, Math.floor(P2[0][0]) - 1), x1: Math.max(P1[0][0], x) + 1, y0: Math.min(-1, P2[1][1] - 1), y1: Math.max(P1[1][1], y) + 1 }, L: [{ a: P1[0], b: P1[1], t: glAm(a, b, c), c: 'pu' }, { a: P2[0], b: [x, y], t: glAm(p, q, d), c: 'gr' }], pts: [{ x, y, l: glPt('', [x, y]), d: 'e' }] }), 'lukis'); };
+GL.silap6 = r => { let s; do s = glPas(r); while (s.m < 0 || s.n > 0 || s.y === s.x); const { m, n, x, y, c, d } = s, N = r.p(GLN); return glO(`${N} mendapati bahawa titik persilangan bagi garis lurus ${glEq(m, c)} dan garis lurus ${glEq(n, d)} ialah (${fmt(y)}, ${fmt(x)}).<br>Semak jawapan ${N}. Jika salah, tentukan titik persilangan yang betul.`, `Jawapan ${N} salah kerana kedudukan koordinat-x dan koordinat-y tertukar. Titik persilangan yang betul ialah (${fmt(x)}, ${fmt(y)}).`, [`Gantikan x = ${fmt(y)} ke dalam ${glEq(m, c)}: y = ${glGn(m, y, c)} = ${fmt(m * y + c)}, bukan ${fmt(x)}.`, `Pada titik persilangan, ${glRhs(m, c)} = ${glRhs(n, d)}`, `x = ${fmt(x)} dan y = ${fmt(y)}`]); };
+const GLK6 = [
+  r => { const [a, b, c, p, q, d, x, y] = r.p([[2, -1, 4, 1, -3, -8, 4, 4], [3, -1, 10, 1, -2, -5, 5, 5], [2, -1, 7, 1, -4, -7, 5, 3], [3, -2, 8, 1, -2, -4, 6, 5]]); return { q: `Gambar rajah menunjukkan garis lurus ${glAm(a, b, c)} dan garis lurus ${glAm(p, q, d)} yang bersilang pada titik P. Diberi O ialah asalan. Tentukan koordinat P.`, ans: glPt('P', [x, y]), work: [`${glAm(a, b, c)} … (1)`, `${glAm(p, q, d)} … (2)`, `Daripada (2), x = ${glRhs(-q, d, 'y')}`, `Gantikan ke dalam (1): ${a}(${glRhs(-q, d, 'y')}) ${b < 0 ? '−' : '+'} ${glCo(Math.abs(b), 'y')} = ${c}`, `${glCo(-a * q + b, 'y')} = ${c - a * d}, maka y = ${y}`, `x = ${glGn(-q, y, d)} = ${x}`], fig: glG({ box: { x0: -5, x1: 9, y0: -4, y1: 8 }, L: [{ a: [x, y], b: [c / a, 0], t: glAm(a, b, c), c: 'pu' }, { a: [x, y], b: [0, d / q], t: glAm(p, q, d), c: 'gr' }], pts: [{ x, y, l: 'P', d: 'se' }] }) }; },
+  r => { const [m, c, n, d] = r.p([[1, 4, -2, 10], [2, 4, -1, 7], [1, 2, -1, 8], [3, 6, -1, 10]]), x = (d - c) / (m - n), y = m * x + c, A = -c / m, B = -d / n; return { q: glJ(`Gambar rajah menunjukkan garis lurus AC dengan persamaan ${glEq(m, c)} dan garis lurus BC dengan persamaan ${glEq(n, d)}. Titik A dan titik B terletak pada paksi-x.`, 'Tentukan koordinat A dan koordinat B.', 'Tentukan koordinat C.', 'Hitung luas, dalam unit², segi tiga ABC.'), ans: glA(`A(${fmt(A)}, 0) dan B(${fmt(B)}, 0)`, glPt('C', [x, y]), `${(B - A) * y / 2} unit²`), work: [`A: 0 = ${glRhs(m, c)}, maka x = ${fmt(A)}`, `B: 0 = ${glRhs(n, d)}, maka x = ${fmt(B)}`, `C: ${glRhs(m, c)} = ${glRhs(n, d)}, maka x = ${x} dan y = ${y}`, `Luas = ${fr(1, 2)} × ${B - A} × ${y} = ${(B - A) * y / 2} unit²`], fig: glG({ P: [[A, 0], [B, 0], [x, y]], mg: 1.4, F: [[[A, 0], [B, 0], [x, y]]], L: [glGs(m, c, {}), glGs(n, d, { c: 'gr' })], pts: [{ x: A, y: 0, l: 'A', d: 'se' }, { x: B, y: 0, l: 'B', d: 'sw' }, { x, y, l: 'C', d: 'e' }] }) }; },
+  r => { const [m, c, n, d, e] = r.p([[2, -1, -1, 8, 11], [3, -4, 1, 2, -7], [-2, 9, 1, -3, 5], [1, 5, -3, 1, 7]]), x = (d - c) / (m - n), y = m * x + c, k = glQ(y - e, x); return { q: glJ(`Garis lurus ${glEq(m, c)}, ${glEq(n, d)} dan y = kx ${e < 0 ? '−' : '+'} ${Math.abs(e)} bersilang pada satu titik yang sama.`, 'Tentukan koordinat titik persilangan itu.', 'Cari nilai k.'), ans: glA(glPt('', [x, y]), `k = ${glS(k)}`), work: [`${glRhs(m, c)} = ${glRhs(n, d)}`, `x = ${fmt(x)} dan y = ${fmt(y)}`, `Gantikan ${glPt('', [x, y])} ke dalam persamaan ketiga: ${fmt(y)} = ${glCo(x, 'k')} ${e < 0 ? '−' : '+'} ${Math.abs(e)}`, `k = ${glS(k)}`] }; },
+  r => { const [m, c, n, d, a, b, e] = r.p([[1, 3, -2, 9, 3, 1, 4], [2, -5, -1, 4, 1, -2, 8], [3, 1, 1, 5, 4, 2, 7], [-1, 6, 2, -6, 3, -2, 10]]), x = (d - c) / (m - n), y = m * x + c, g = glQ(-a, b), k = glSub(y, glMul(g, x)); return { q: glJ(`Garis lurus ${glEq(m, c)} dan garis lurus ${glEq(n, d)} bersilang pada titik P.`, 'Tentukan koordinat P.', `Tentukan persamaan garis lurus yang melalui P dan selari dengan garis lurus ${glAm(a, b, e)}.`), ans: glA(glPt('P', [x, y]), glEq(g, k)), work: [`${glRhs(m, c)} = ${glRhs(n, d)}, maka x = ${x} dan y = ${y}`, `${glAm(a, b, e)} ⟶ ${glEq(g, glQ(e, b))}. Kecerunan = ${glS(g)}`, ...glLc(g, [x, y])] }; },
+  r => { const [p, q, a, b, c, d, N] = r.p([[5, 3, 2, 3, 3, 1, 'Encik Lim'], [6, 4, 3, 2, 1, 4, 'Puan Aishah'], [8, 5, 2, 1, 1, 3, 'Encik Ravi'], [7, 4, 1, 2, 3, 2, 'Puan Suriani']]), s = a * p + b * q, t = c * p + d * q; return { q: glJ(`Harga sebiji nanas ialah x ringgit dan harga sebiji tembikai susu ialah y ringgit. ${N} membayar RM${s} untuk ${a} biji nanas dan ${b} biji tembikai susu. Pelanggan yang lain membayar RM${t} untuk ${c} biji nanas dan ${d} biji tembikai susu.`, 'Tulis dua persamaan linear bagi situasi itu.', 'Tentukan titik persilangan bagi kedua-dua garis lurus itu.', 'Terangkan maksud titik persilangan itu.'), ans: glA(`${glAm(a, b, s)}<br>${glAm(c, d, t)}`, `(${p}, ${q})`, `Harga sebiji nanas ialah RM${p} dan harga sebiji tembikai susu ialah RM${q}.`), work: [`${glAm(a, b, s)} … (1)`, `${glAm(c, d, t)} … (2)`, `(1) × ${d}: ${glAm(a * d, b * d, s * d)}`, `(2) × ${b}: ${glAm(c * b, d * b, t * b)}`, `Tolak kedua-dua persamaan: ${glCo(Math.abs(a * d - c * b))} = ${Math.abs(s * d - t * b)}, maka x = ${p}`, `y = ${q}`] }; },
+  r => { const [m, c, n, d, x, y, R] = r.p([[2, 1, -1, 10, 3, 7, [6, 4]], [-1, 9, 1, -1, 5, 4, [2, 7]], [3, -5, -2, 10, 3, 4, [1, 8]], [1, 2, -3, 14, 3, 5, [6, 8]]]), d2 = (R[0] - x) ** 2 + (R[1] - y) ** 2, on = R[1] === m * R[0] + c ? glEq(m, c) : R[1] === n * R[0] + d ? glEq(n, d) : ''; return { q: glJ(`Dua batang jalan lurus di sebuah kampung diwakili oleh persamaan ${glEq(m, c)} dan ${glEq(n, d)}. Sebuah papan tanda dipasang di persimpangan kedua-dua jalan itu.`, 'Tentukan koordinat papan tanda itu.', `Sebuah surau terletak di titik ${glPt('', R)}. Jalan yang manakah melalui surau itu? Tunjukkan pengiraan anda.`), ans: glA(glPt('', [x, y]), on ? `Jalan ${on}` : 'Kedua-dua jalan tidak melalui surau itu.'), work: [`${glRhs(m, c)} = ${glRhs(n, d)}`, `x = ${x} dan y = ${y}`, `Apabila x = ${R[0]}: ${glGn(m, R[0], c)} = ${fmt(m * R[0] + c)} dan ${glGn(n, R[0], d)} = ${fmt(n * R[0] + d)}`, `Koordinat-y bagi surau ialah ${R[1]}.`] }; }
+];
+GL.k6 = (r, i) => glKe(GLK6, r, i);
+
+/* =================== 9.1.7 · penyelesaian masalah =================== */
+// d: situasi dengan persamaan · b: situasi tanpa persamaan · mm, cm: maksud kecerunan dan pintasan · ty, tx: soalan · v: nilai Y dengan unit
+const GLC = [
+  { Y: 'C', X: 't', s: 1, S: [[4, 6], [3, 5], [5, 10], [6, 4]], d: E => `Bayaran untuk menyewa sebuah basikal selama t jam ialah C ringgit, dengan ${E}.`, b: (m, c) => `Sebuah kedai mengenakan bayaran tetap RM${c} dan bayaran tambahan RM${m} bagi setiap jam untuk menyewa sebuah basikal. Jumlah bayaran bagi t jam ialah C ringgit.`, mm: m => `Bayaran bertambah sebanyak RM${m} bagi setiap jam.`, cm: c => `Bayaran tetap ialah RM${c}.`, ty: x => `Berapakah bayaran untuk menyewa basikal itu selama ${x} jam?`, tx: y => `Berapa jamkah basikal itu disewa jika bayarannya ialah RM${y}?`, v: y => `RM${y}`, u: 'jam', j: 'Jadual menunjukkan bayaran, C ringgit, untuk menyewa sebuah basikal selama t jam.', tc: 'Berapakah bayaran tetap yang dikenakan?', gx: 'Masa, t (jam)', gy: 'Bayaran, C (RM)', X0: [2, 5] },
+  { Y: 'S', X: 'n', s: 1, S: [[10, 50], [15, 30], [20, 80], [12, 40]], d: E => `Simpanan Aina selepas n minggu ialah S ringgit, dengan ${E}.`, b: (m, c) => `Aina mempunyai simpanan sebanyak RM${c}. Dia menambah RM${m} ke dalam simpanannya setiap minggu. Selepas n minggu, simpanannya ialah S ringgit.`, mm: m => `Simpanan Aina bertambah sebanyak RM${m} setiap minggu.`, cm: c => `Simpanan asal Aina ialah RM${c}.`, ty: x => `Berapakah simpanan Aina selepas ${x} minggu?`, tx: y => `Selepas berapa minggukah simpanan Aina menjadi RM${y}?`, v: y => `RM${y}`, u: 'minggu', j: 'Jadual menunjukkan simpanan Aina, S ringgit, selepas n minggu.', tc: 'Berapakah simpanan asal Aina?', gx: 'Masa, n (minggu)', gy: 'Simpanan, S (RM)', X0: [3, 8] },
+  { Y: 'h', X: 'w', s: 1, S: [[3, 12], [2, 15], [4, 10], [5, 20]], d: E => `Tinggi sebatang anak pokok selepas w minggu ialah h cm, dengan ${E}.`, b: (m, c) => `Tinggi sebatang anak pokok ialah ${c} cm semasa ditanam. Tingginya bertambah sebanyak ${m} cm setiap minggu. Selepas w minggu, tingginya ialah h cm.`, mm: m => `Tinggi anak pokok itu bertambah sebanyak ${m} cm setiap minggu.`, cm: c => `Tinggi asal anak pokok itu ialah ${c} cm.`, ty: x => `Berapakah tinggi anak pokok itu selepas ${x} minggu?`, tx: y => `Selepas berapa minggukah tinggi anak pokok itu menjadi ${y} cm?`, v: y => `${y} cm`, u: 'minggu', j: 'Jadual menunjukkan tinggi sebatang anak pokok, h cm, selepas w minggu.', tc: 'Berapakah tinggi asal anak pokok itu?', gx: 'Masa, w (minggu)', gy: 'Tinggi, h (cm)', X0: [4, 7] },
+  { Y: 'p', X: 't', s: -1, S: [[3, 24], [2, 20], [4, 36], [3, 30]], d: E => `Sebatang lilin dinyalakan. Panjang lilin itu selepas t jam ialah p cm, dengan ${E}.`, b: (m, c) => `Panjang sebatang lilin ialah ${c} cm. Apabila dinyalakan, panjangnya berkurang sebanyak ${m} cm setiap jam. Selepas t jam, panjangnya ialah p cm.`, mm: m => `Panjang lilin itu berkurang sebanyak ${m} cm setiap jam.`, cm: c => `Panjang asal lilin itu ialah ${c} cm.`, ty: x => `Berapakah panjang lilin itu selepas ${x} jam?`, tx: y => `Selepas berapa jamkah panjang lilin itu menjadi ${y} cm?`, v: y => `${y} cm`, u: 'jam', j: 'Jadual menunjukkan panjang sebatang lilin, p cm, selepas dinyalakan selama t jam.', tc: 'Berapakah panjang asal lilin itu?', gx: 'Masa, t (jam)', gy: 'Panjang, p (cm)', X0: [2, 6] },
+  { Y: 'V', X: 't', s: -1, S: [[8, 120], [5, 100], [10, 150], [6, 90]], d: E => `Air mengalir keluar dari sebuah tangki. Isi padu air di dalam tangki itu selepas t minit ialah V liter, dengan ${E}.`, b: (m, c) => `Sebuah tangki mengandungi ${c} liter air. Air mengalir keluar pada kadar ${m} liter seminit. Selepas t minit, isi padu air di dalam tangki itu ialah V liter.`, mm: m => `Isi padu air berkurang sebanyak ${m} liter setiap minit.`, cm: c => `Isi padu asal air di dalam tangki itu ialah ${c} liter.`, ty: x => `Berapakah isi padu air di dalam tangki itu selepas ${x} minit?`, tx: y => `Selepas berapa minitkah isi padu air di dalam tangki itu menjadi ${y} liter?`, v: y => `${y} liter`, u: 'minit', j: 'Jadual menunjukkan isi padu air di dalam sebuah tangki, V liter, selepas air mengalir keluar selama t minit.', tc: 'Berapakah isi padu asal air di dalam tangki itu?', gx: 'Masa, t (minit)', gy: 'Isi padu air, V (liter)', X0: [5, 10] }
+];
+const glC = (r, i) => { const C = GLC[glIdx(r, i, GLC.length)], [m, c] = r.p(C.S), M = C.s * m; return { C, m, c, M, E: glEq(M, c, C.Y, C.X), f: x => M * x + c }; };
+GL.tafsir = (r, i) => { const { C, m, c, M, E } = glC(r, i); return glO(glJ(`${C.d(E)} Terangkan maksud`, `kecerunan ${fmt(M)},`, `pintasan-${C.Y} ${c}.`), glA(C.mm(m), C.cm(c)), [`Bandingkan ${E} dengan y = mx + c.`, `Kecerunan ialah perubahan nilai ${C.Y} apabila ${C.X} bertambah sebanyak 1.`, `Pintasan-${C.Y} ialah nilai ${C.Y} apabila ${C.X} = 0.`]); };
+GL.binaCerita = (r, i) => { const { C, m, c, M, E } = glC(r, i == null ? i : i + 2); return glO(`${C.b(m, c)} Tulis satu persamaan yang menghubungkan ${C.Y} dengan ${C.X}.`, E, [`Kecerunan = ${fmt(M)} kerana ${C.mm(m)[0].toLowerCase()}${C.mm(m).slice(1, -1)}.`.replace('kerana aina', 'kerana Aina'), `Pintasan-${C.Y} = ${c} kerana nilai ${C.Y} ialah ${c} apabila ${C.X} = 0.`, E]); };
+GL.kiraY = (r, i) => { const { C, M, c, E, f } = glC(r, i == null ? i : i + 1), x = r.i(3, 5); return glO(`${C.d(E)} ${C.ty(x)}`, C.v(f(x)), [`Gantikan ${C.X} = ${x}: ${C.Y} = ${glGn(M, x, c)}`, `${C.Y} = ${f(x)}`]); };
+GL.kiraX = (r, i) => { const { C, M, c, E, f } = glC(r, i == null ? i : i + 3), x = r.i(3, 7); return glO(`${C.d(E)} ${C.tx(f(x))}`, `${x} ${C.u}`, [`Gantikan ${C.Y} = ${f(x)}: ${f(x)} = ${glRhs(M, c, C.X)}`, `${glCo(M, C.X)} = ${fmt(f(x) - c)}`, `${C.X} = ${x}`]); };
+GL.bacaGraf = (r, i) => {
+  const [k, M, c, hi, ly, x] = r.p([[0, 5, 10, 8, 10, 4], [1, 10, 50, 10, 20, 7], [2, 2, 10, 10, 5, 5], [3, -2, 20, 10, 5, 5], [4, -10, 100, 10, 20, 6], [4, -5, 100, 20, 20, 12], [0, 4, 8, 8, 8, 6]]), C = GLC[k], f = v => M * v + c, y1 = Math.ceil(Math.max(c, f(hi)) / ly) * ly, o = { bebas: true, grid: true, box: { x0: 0, x1: hi, y0: 0, y1 }, lx: hi > 10 ? 4 : 2, gx: hi > 10 ? 2 : 1, ly, gy: ly === 5 ? 1 : ly / 2, xl: C.gx, yl: C.gy, L: [{ a: [0, c], b: [hi, f(hi)], seg: true }], MH: 250 };
+  const J = { 0: 'bayaran untuk menyewa sebuah basikal', 1: 'simpanan Aina', 2: 'tinggi sebatang anak pokok', 3: 'panjang sebatang lilin yang dinyalakan', 4: 'isi padu air di dalam sebuah tangki' }[k];
+  return glO(glJ(`Graf menunjukkan ${J}. Berdasarkan graf,`, `nyatakan pintasan-${C.Y},`, 'hitung kecerunan garis lurus itu,', `tulis persamaan yang menghubungkan ${C.Y} dengan ${C.X}.`), glA(String(c), fmt(M), glEq(M, c, C.Y, C.X)), [`Garis lurus itu bermula pada (0, ${c}).`, `Garis lurus itu melalui (${hi}, ${f(hi)}).`, glLm([0, c], [hi, f(hi)]), glEq(M, c, C.Y, C.X)], glG(o));
+};
+GL.duaData = (r, i) => { const { C, m, c, M, E, f } = glC(r, i), [a, b] = C.X0, x = b + r.i(1, C.s < 0 ? 1 : 4); return glO(glJ(`${C.j} Graf ${C.Y} melawan ${C.X} ialah satu garis lurus.`, `Tentukan persamaan yang menghubungkan ${C.Y} dengan ${C.X}.`, C.tc, C.ty(x)), glA(E, C.v(c), C.v(f(x))), [glLm([a, f(a)], [b, f(b)]), `${f(a)} = ${glGn(M, a)} + c, maka c = ${c}`, E, `Apabila ${C.X} = ${x}, ${C.Y} = ${glGn(M, x, c)} = ${f(x)}`], glTbl([C.X, String(a), String(b)], [[C.Y, String(f(a)), String(f(b))]])); };
+const GLS7 = [
+  r => { const [f, p, q] = r.p([[60, 5, 15], [80, 8, 18], [100, 10, 30], [48, 6, 12]]), n = f / (q - p); return { q: glJ(`Gimnasium P mengenakan yuran keahlian RM${f} dan bayaran RM${p} bagi setiap kunjungan. Gimnasium Q tidak mengenakan yuran keahlian tetapi bayarannya ialah RM${q} bagi setiap kunjungan. Jumlah bayaran bagi x kunjungan ialah y ringgit.`, 'Tulis persamaan jumlah bayaran bagi setiap gimnasium.', 'Berapakah bilangan kunjungan supaya jumlah bayaran di kedua-dua gimnasium adalah sama?'), ans: glA(`P: ${glEq(p, f)}<br>Q: ${glEq(q, 0)}`, `${n} kunjungan`), work: [`P: ${glEq(p, f)}`, `Q: ${glEq(q, 0)}`, `${q}x = ${p}x + ${f}`, `${q - p}x = ${f}, maka x = ${n}`] }; },
+  r => { const [a, b, c, x, y] = r.p([[1, 4, 6, 12, 14], [3, 8, 5, 16, 15], [1, 5, 8, 20, 10], [3, 10, 4, 20, 9]]), m = glQ(a, b), k = glSub(y, glMul(m, x)); return { q: glJ(`Tinggi pokok cili F selepas x hari ialah y cm, dengan ${glEq(m, c)}. Pokok cili G tumbuh pada kadar yang sama dengan pokok F. Selepas ${x} hari, tinggi pokok G ialah ${y} cm.`, 'Tentukan persamaan yang mewakili tinggi pokok G.', 'Nyatakan tinggi asal, dalam cm, pokok G.'), ans: glA(glEq(m, k), `${glV(k)} cm`), work: [`Kadar pertumbuhan yang sama bermaksud kecerunan yang sama, iaitu ${glS(m)}.`, `${y} = ${glGn(m, x)} + c`, `c = ${y} − ${glS(glMul(m, x))} = ${glS(k)}`, `Tinggi asal ialah nilai y apabila x = 0, iaitu ${glV(k)} cm.`] }; },
+  r => { const [f, k, v] = r.p([[8, 3, [6, 2]], [9, 2, [6, 3]], [7, 3, [6, 4]], [10, 6, [4, 2]]]), m = glQ(v[1], v[0]), q = glR(m), H = [k + v[0], v[1]], c = glMul(glNeg(m), k), G = [v[0], f + v[1]], E = `${q[1]}y = ${glRhs(q[0], f * q[1])}`; return { q: glJ(`Gambar rajah menunjukkan segi empat selari FGHK. Titik F terletak pada paksi-y dan titik K terletak pada paksi-x. Persamaan garis lurus FG ialah ${E}. Diberi O ialah asalan. Tentukan`, 'kecerunan garis lurus FG,', 'persamaan garis lurus HK,', 'koordinat K.'), ans: glA(glS(m), glEq(m, c), `K(${k}, 0)`), work: [`${E} ⟶ ${glEq(m, f)}. Kecerunan FG = ${glS(m)}`, `HK selari dengan FG, maka kecerunan HK = ${glS(m)}.`, ...glLc(m, H), `Pada titik K, y = 0: 0 = ${glRhs(m, c)}, maka x = ${k}`], fig: glG({ P: [[0, f], G, H, [k, 0]], L: glPoli([[0, f], G, H, [k, 0]]), pts: [{ x: 0, y: f, l: 'F', d: 'nw' }, { x: G[0], y: G[1], l: 'G', d: 'ne' }, { x: H[0], y: H[1], l: glPt('H', H), d: 'e' }, { x: k, y: 0, l: 'K', d: 's' }], padR: 66 }) }; },
+  r => { const [A, R] = r.p([[[-4, 6], [2, -8]], [[-2, 8], [2, -12]], [[-3, 4], [5, -6]], [[-1, 6], [5, -8]]]), m = glQ(-A[1], R[0] - A[0]), c = glSub(R[1], glMul(m, R[0])), q = glV(glDiv(glNeg(c), m)); return { q: glJ('Gambar rajah menunjukkan trapezium PQRS dengan PS selari dengan QR. Garis lurus RS selari dengan paksi-y. Titik Q dan titik S terletak pada paksi-x. Diberi O ialah asalan. Tentukan', 'koordinat S,', 'persamaan garis lurus QR,', 'pintasan-x bagi garis lurus QR.'), ans: glA(`S(${R[0]}, 0)`, glEq(m, c), fmt(q)), work: [`RS selari dengan paksi-y, maka koordinat-x bagi S sama dengan koordinat-x bagi R, iaitu ${R[0]}.`, glLm(A, [R[0], 0]).replace('m =', 'Kecerunan PS ='), ...glLc(m, R), ...glLx(m, c)], fig: glG({ P: [A, [q, 0], R], L: glPoli([A, [q, 0], R, [R[0], 0]]), pts: [{ x: A[0], y: A[1], l: glPt('P', A), d: 'nw' }, { x: q, y: 0, l: 'Q', d: 'sw' }, { x: R[0], y: R[1], l: glPt('R', R), d: 's' }, { x: R[0], y: 0, l: 'S', d: 'ne' }], padR: 50 }) }; }
+];
+GL.s7 = (r, i) => glKe(GLS7, r, i);
+const glJr = (a, b) => Math.round(Math.hypot(a[0] - b[0], a[1] - b[1]) * 1e6) / 1e6;
+const GLK7 = [
+  r => { const [A, B, C, u, U] = r.p([[[-2, 0], [4, 0], [10, 8], 1, 'km'], [[1, 0], [9, 0], [6, 4], 2, 'km'], [[-3, 0], [2, 0], [7, 12], 100, 'm'], [[2, 0], [9, 0], [3, 8], 1, 'km']]), D = [C[0] - (B[0] - A[0]), C[1]], L = glMc(B, C), j = v => `${fmt(v * u)}`.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ' ' + U; return { q: glJ(`Gambar rajah menunjukkan sebuah segi empat selari pada satah Cartes. Bucu segi empat selari itu mewakili kedudukan rumah Farid, sekolah, klinik dan perpustakaan. Diberi skala ialah 1 unit = ${u} ${U}.`, `Hitung jarak, dalam ${U}, di antara rumah Farid dengan sekolah.`, 'Tentukan koordinat bagi perpustakaan.', `Hitung jarak, dalam ${U}, di antara rumah Farid dengan perpustakaan.`, 'Tentukan persamaan garis lurus yang menghubungkan sekolah dengan klinik.'), ans: glA(j(B[0] - A[0]), glPt('', D), j(glJr(A, D)), glEq(L.m, L.c)), work: [`${B[0]} − ${par(A[0])} = ${B[0] - A[0]} unit = ${j(B[0] - A[0])}`, `Perpustakaan berada ${B[0] - A[0]} unit di sebelah kiri klinik, iaitu di ${glPt('', D)}.`, `Jarak = √[(${fmt(D[0])} − ${par(A[0])})² + ${D[1]}²] = ${glJr(A, D)} unit = ${j(glJr(A, D))}`, glLm(B, C), ...glLc(L.m, B)], fig: glG({ P: [A, B, C, D], L: glPoli([A, B, C, D]), pts: [{ x: A[0], y: 0, l: `Rumah ${glPt('', A)}`, d: A[0] < 0 ? 'sw' : 'se' }, { x: B[0], y: 0, l: `Sekolah ${glPt('', B)}`, d: 'se' }, { x: C[0], y: C[1], l: `Klinik ${glPt('', C)}`, d: 'ne' }, { x: D[0], y: D[1], l: 'Perpustakaan', d: 'nw' }], padL: 96, padR: 104 }) }; },
+  r => { const [A, B, C, u, v, ar] = r.p([[[-9, -4], [6, 1], [-6, -8], 2, 60, 'wns'], [[9, -4], [-6, 1], [6, -8], 2, 45, 'ens'], [[-5, 8], [10, 3], [-2, 4], 3, 50, 'nss'], [[9, 4], [-6, -1], [6, 8], 2, 40, 'esn']]), L = glMc(A, B), s = glJr(C, B) * u, t = s / v * 60; return { q: glJ(`Gambar rajah menunjukkan kedudukan pekan P, pekan Q dan pekan R pada satah Cartes. Diberi skala ialah 1 unit = ${u} km.`, 'Tentukan persamaan garis lurus yang menghubungkan pekan P dengan pekan Q.', 'Hitung jarak terdekat, dalam km, di antara pekan P dengan pekan R.', `Encik Mazlan memandu dari pekan R ke pekan Q melalui jarak terdekat dengan purata laju ${v} km/j. Hitung masa yang diambil, dalam minit.${Number.isInteger(t) ? '' : ' Berikan jawapan betul kepada satu tempat perpuluhan.'}`), ans: glA(glEq(L.m, L.c), `${glJr(A, C) * u} km`, `${Number.isInteger(t) ? t : t.toFixed(1)} minit`), work: [glLm(A, B), ...glLc(L.m, A), `PR = √(${Math.abs(A[0] - C[0])}² + ${Math.abs(A[1] - C[1])}²) = ${glJr(A, C)} unit = ${glJr(A, C) * u} km`, `RQ = √(${Math.abs(B[0] - C[0])}² + ${Math.abs(B[1] - C[1])}²) = ${Number.isInteger(glJr(B, C)) ? glJr(B, C) : glJr(B, C).toFixed(3)} unit = ${Number.isInteger(s) ? s : s.toFixed(2)} km`, `Masa = ${fr(Number.isInteger(s) ? s : s.toFixed(2), v)} × 60 = ${Number.isInteger(t) ? t : t.toFixed(1)} minit`], fig: glG({ P: [A, B, C], L: [{ a: A, b: B, seg: true }, { a: C, b: B, seg: true, c: 'gr' }], pts: [{ x: A[0], y: A[1], l: glPt('P', A), d: ar[0] }, { x: B[0], y: B[1], l: glPt('Q', B), d: ar[1] }, { x: C[0], y: C[1], l: glPt('R', C), d: ar[2] }], padL: 74, padR: 74 }) }; },
+  r => { const [E, F, m, n, d] = r.p([[[-5, -1], [1, 7], -1, 1, 9], [[-2, 6], [6, 2], 3, -1, 10], [[-4, -3], [8, 1], -2, 1, 9], [[-3, 5], [5, -1], 2, -1, 9]]), M = [(E[0] + F[0]) / 2, (E[1] + F[1]) / 2], k = M[1] - m * M[0], x = (d - k) / (m - n), y = m * x + k; return { q: glJ(`JK ialah sebatang jalan lurus yang melalui titik tengah di antara bandar ${glPt('E', E)} dengan bandar ${glPt('F', F)}. Persamaan jalan JK ialah ${glCo(m).replace(/^/, 'y = ')} + k, dengan keadaan k ialah pemalar.`, 'Tentukan nilai k.', `Sebatang lagi jalan lurus, GH, dengan persamaan ${glEq(n, d)} akan dibina. Lampu isyarat akan dipasang di persimpangan jalan JK dengan jalan GH. Tentukan koordinat lampu isyarat itu.`), ans: glA(`k = ${fmt(k)}`, glPt('', [x, y])), work: [`Titik tengah EF = (${fr(`${fmt(E[0])} + ${par(F[0])}`, 2)}, ${fr(`${fmt(E[1])} + ${par(F[1])}`, 2)}) = ${glPt('', M)}`, `${fmt(M[1])} = ${glGn(m, M[0])} + k, maka k = ${fmt(k)}`, `Di persimpangan, ${glRhs(m, k)} = ${glRhs(n, d)}`, `x = ${fmt(x)} dan y = ${fmt(y)}`] }; },
+  r => { const [a, m, b, n] = r.p([[24, 2, 30, 4], [20, 2, 29, 5], [28, 3, 36, 5], [18, 1, 26, 3]]), t = (b - a) / (n - m), g = a - m * t; return { q: glJ(`Panjang lilin P ialah ${a} cm dan berkurang sebanyak ${m} cm setiap jam apabila dinyalakan. Panjang lilin Q ialah ${b} cm dan berkurang sebanyak ${n} cm setiap jam apabila dinyalakan. Kedua-dua lilin itu dinyalakan serentak. Selepas x jam, panjang setiap lilin ialah y cm.`, 'Tulis persamaan yang mewakili panjang setiap lilin.', 'Selepas berapa jamkah kedua-dua lilin itu sama panjang?', 'Lilin yang manakah akan habis terbakar dahulu? Tunjukkan pengiraan anda.'), ans: glA(`P: ${glEq(-m, a)}<br>Q: ${glEq(-n, b)}`, `${t} jam`, `Lilin ${a / m < b / n ? 'P' : 'Q'}`), work: [`${glRhs(-m, a)} = ${glRhs(-n, b)}`, `${glCo(n - m)} = ${b - a}, maka x = ${t}`, `Lilin P habis apabila y = 0: x = ${glS(glQ(a, m))}`, `Lilin Q habis apabila y = 0: x = ${glS(glQ(b, n))}`] }; },
+  r => { const [a, m, b, n] = r.p([[120, 10, 0, 5], [150, 12, 30, 8], [90, 6, 10, 4], [200, 15, 50, 10]]), t = (a - b) / (m + n); return { q: glJ(`Tangki P mengandungi ${a} liter air. Air mengalir keluar dari tangki P pada kadar ${m} liter seminit. Pada masa yang sama, tangki Q yang ${b ? `mengandungi ${b} liter air` : 'kosong'} diisi dengan air pada kadar ${n} liter seminit. Selepas x minit, isi padu air di dalam setiap tangki ialah y liter.`, 'Tulis persamaan yang mewakili isi padu air di dalam setiap tangki.', 'Tentukan titik persilangan bagi kedua-dua garis lurus itu.', 'Terangkan maksud titik persilangan itu.'), ans: glA(`P: ${glEq(-m, a)}<br>Q: ${glEq(n, b)}`, `(${t}, ${n * t + b})`, `Selepas ${t} minit, isi padu air di dalam kedua-dua tangki adalah sama, iaitu ${n * t + b} liter.`), work: [`Isi padu air di dalam tangki P berkurang, maka kecerunannya ialah −${m}.`, `Isi padu air di dalam tangki Q bertambah, maka kecerunannya ialah ${n}.`, `${glRhs(-m, a)} = ${glRhs(n, b)}`, `${m + n}x = ${a - b}, maka x = ${t}`, `y = ${glGn(n, t, b)} = ${n * t + b}`] }; },
+  r => { const [f, p, h, q, a, b] = r.p([[30, 2, 10, 4, 6, 15], [50, 3, 20, 5, 10, 20], [40, 3, 15, 4, 20, 30], [60, 4, 12, 8, 10, 15]]), n = (f - h) / (q - p); return { q: glJ(`Kelab Seni ingin mencetak baju-T. Kedai P mengenakan bayaran reka bentuk RM${f * 5} dan RM${p * 5} bagi setiap helai baju. Kedai Q mengenakan bayaran reka bentuk RM${h * 5} dan RM${q * 5} bagi setiap helai baju. Jumlah bayaran bagi x helai baju ialah y ringgit.`, 'Tulis persamaan jumlah bayaran bagi setiap kedai.', 'Cari bilangan baju supaya jumlah bayaran di kedua-dua kedai adalah sama.', `Kelab Seni ingin mencetak ${b} helai baju. Kedai yang manakah lebih murah? Tunjukkan pengiraan anda.`), ans: glA(`P: ${glEq(p * 5, f * 5)}<br>Q: ${glEq(q * 5, h * 5)}`, `${n} helai`, `Kedai ${p * b + f < q * b + h ? 'P' : 'Q'}`), work: [`${p * 5}x + ${f * 5} = ${q * 5}x + ${h * 5}`, `${(q - p) * 5}x = ${(f - h) * 5}, maka x = ${n}`, `Kedai P: ${p * 5}(${b}) + ${f * 5} = RM${(p * b + f) * 5}`, `Kedai Q: ${q * 5}(${b}) + ${h * 5} = RM${(q * b + h) * 5}`] }; },
+  r => { const [m, c, n] = r.p([[1, 4, 6], [2, 3, 4], [[1, 2], 5, 8], [1, 2, 10]]), h = glV(m) * n + c, L = (c + h) * n / 2; return { q: glJ(`Gambar rajah menunjukkan garis lurus ${glEq(m, c)} dan garis lurus x = ${n}. Kawasan berlorek mewakili sebidang kebun sayur, dengan keadaan 1 unit pada setiap paksi mewakili 10 m.`, 'Tentukan koordinat titik persilangan kedua-dua garis lurus itu.', 'Hitung luas, dalam m², kebun sayur itu.'), ans: glA(`(${n}, ${h})`, `${String(L * 100).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} m²`), work: [`Gantikan x = ${n}: y = ${glGn(m, n, c)} = ${h}`, `Kawasan berlorek ialah trapezium dengan sisi selari ${c} unit dan ${h} unit serta jarak ${n} unit.`, `Luas = ${fr(1, 2)} × (${c} + ${h}) × ${n} = ${L} unit²`, `1 unit² = 10 m × 10 m = 100 m², maka luas = ${String(L * 100).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} m²`], fig: glG({ P: [[n, h]], mg: 1.8, F: [[[0, 0], [n, 0], [n, h], [0, c]]], L: [glGs(m, c, {}), { a: [n, 0], b: [n, 1], c: 'gr' }], T: [{ x: n, y: 0, s: String(n), dx: 7, dy: 13, anc: 'start', c: 'gr' }, { x: 0, y: c, s: String(c), dx: -9, dy: -8, anc: 'end' }] }) }; }
+];
+GL.k7 = (r, i) => glKe(GLK7, r, i);
+
+/* =================== GEN / WG / WSPLAN =================== */
+const glGen = (...k) => k.map(n => () => GL[n](glRG)), glGk = (n, K) => K.map((_, i) => () => GL[n](glRG, i));
 const GEN = {
-  '9.1.1': { m: [() => GL.mcBaca(glRG), () => GL.mcTulis(glRG), () => GL.mcMendatar(glRG)], s: [() => GL.mcSusun(glRG), () => GL.mcRajah(glRG)], k: [() => GL.k111(glRG)] },
-  '9.1.2': { m: [() => GL.amKeMxc(glRG), () => GL.pinBentuk(glRG), () => GL.amPintasan(glRG)], s: [() => GL.keBentukAm(glRG), () => GL.keBentukPin(glRG)], k: [() => GL.k112(glRG)] },
-  '9.1.3': { m: [() => GL.semakTitik(glRG), () => GL.cariKoord(glRG)], s: [() => GL.cariKoordAm(glRG), () => GL.cariPemalar(glRG)], k: [() => GL.k113(glRG)] },
-  '9.1.4': { m: [() => GL.selariYT(glRG), () => GL.kecSelari(glRG)], s: [() => GL.cariKSelari(glRG), () => GL.persSelari(glRG)], k: [() => GL.k114(glRG)] },
-  '9.1.5': { m: [() => GL.persMTitik(glRG), () => GL.persDuaTitik(glRG, false), () => GL.persPintasan(glRG)], s: [() => GL.persDuaTitik(glRG, true), () => GL.persRajah(glRG)], k: [() => GL.k115(glRG)] },
-  '9.1.6': { m: [() => GL.silangMudah(glRG), () => GL.silangGanti(glRG), () => GL.silangRajah(glRG)], s: [() => GL.silangHapus(glRG), () => GL.silangPaksi(glRG)], k: [() => GL.k116(glRG)] },
-  '9.1.7': { m: [() => GL.tafsir(glRG), () => GL.kiraNilai(glRG)], s: [() => GL.bentukPers(glRG), () => GL.bandingPelan(glRG)], k: [() => GL.k117(glRG)] }
+  '9.1.1': { m: glGen('baca', 'tulis', 'paksi', 'hk', 'tanda'), s: glGen('susun', 'grafMc', 'jadualMc', 'silap1', 'lukis1'), k: glGk('k1', GLK1) },
+  '9.1.2': { m: glGen('pinBaca', 'pintasan', 'amMxc', 'kecPin', 'binaPin'), s: glGen('amDua', 'pinDua', 'mxcDua', 'sama', 'silap2'), k: glGk('k2', GLK2) },
+  '9.1.3': { m: glGen('semak', 'semakAm', 'semakPin', 'cariY', 'jadT'), s: glGen('cariX', 'pemalar', 'rajahHkn', 'rajahHkq', 'tiadaPada', 'silap3'), k: glGk('k3', GLK3) },
+  '9.1.4': { m: glGen('selari', 'kecSel', 'pilihSel', 'tulisSel', 'temu'), s: glGen('selariAm', 'nilaiK', 'duaSeg', 'silap4'), k: glGk('k4', GLK4) },
+  '9.1.5': { m: glGen('mTitik', 'mTitikF', 'duaT0', 'duaTp', 'selT'), s: glGen('duaT', 'selAm', 'grafDua', 'selRajah', 'silap5'), k: glGk('k5', GLK5) },
+  '9.1.6': { m: glGen('silX', 'silMx', 'bacaSil', 'adaSil', 'tiadaSil'), s: glGen('ganti', 'hapus', 'hapus2', 'lukisSil', 'silap6'), k: glGk('k6', GLK6) },
+  '9.1.7': { m: glGen('tafsir', 'binaCerita', 'kiraY', 'kiraX', 'bacaGraf'), s: glGen('duaData').concat(glGk('s7', GLS7)), k: glGk('k7', GLK7) }
 };
-
-for (const sub in GEN) for (const lv in GEN[sub]) GEN[sub][lv] = GEN[sub][lv].map(f => (...a) => glFxO(f(...a)));   // pecahan bertingkat (25 Nov)
-/* =================== WG + WSPLAN: bank Lembaran Kerja (rawak berbenih) =================== */
 const WG = {};
-WG.mcBaca = () => GL.mcBaca(glRW); WG.mcTulis = () => GL.mcTulis(glRW); WG.mcMendatar = i => GL.mcMendatar(glRW, i);
-WG.mcSusun = i => GL.mcSusun(glRW, i); WG.mcRajah = () => GL.mcRajah(glRW); WG.k111 = () => GL.k111(glRW);
-WG.amKeMxc = () => GL.amKeMxc(glRW); WG.pinBentuk = () => GL.pinBentuk(glRW); WG.amPintasan = () => GL.amPintasan(glRW);
-WG.keBentukAm = () => GL.keBentukAm(glRW); WG.keBentukPin = () => GL.keBentukPin(glRW); WG.k112 = () => GL.k112(glRW);
-WG.semakTitik = i => GL.semakTitik(glRW, i); WG.cariKoord = i => GL.cariKoord(glRW, i); WG.cariKoordAm = i => GL.cariKoordAm(glRW, i); WG.cariPemalar = i => GL.cariPemalar(glRW, i); WG.k113 = () => GL.k113(glRW);
-WG.selariYT = i => GL.selariYT(glRW, i); WG.kecSelari = () => GL.kecSelari(glRW); WG.cariKSelari = i => GL.cariKSelari(glRW, i); WG.persSelari = () => GL.persSelari(glRW); WG.k114 = () => GL.k114(glRW);
-WG.persMTitik = () => GL.persMTitik(glRW); WG.persDuaTitik = () => GL.persDuaTitik(glRW, false); WG.persDuaTitikF = () => GL.persDuaTitik(glRW, true); WG.persPintasan = () => GL.persPintasan(glRW); WG.persRajah = () => GL.persRajah(glRW); WG.k115 = () => GL.k115(glRW);
-WG.silangMudah = i => GL.silangMudah(glRW, i); WG.silangGanti = () => GL.silangGanti(glRW); WG.silangRajah = () => GL.silangRajah(glRW); WG.silangHapus = () => GL.silangHapus(glRW); WG.silangPaksi = i => GL.silangPaksi(glRW, i); WG.k116 = () => GL.k116(glRW);
-WG.tafsir = () => GL.tafsir(glRW); WG.kiraNilai = i => GL.kiraNilai(glRW, i); WG.bentukPers = () => GL.bentukPers(glRW); WG.bandingPelan = () => GL.bandingPelan(glRW); WG.k117 = () => GL.k117(glRW);
-
-// [aras, penjana, bilangan] — 30 soalan setiap subtopik (18 mudah, 9 sederhana, 3 sukar)
-for (const k in WG) { const f = WG[k]; WG[k] = (...a) => glFxO(f(...a)); }   // pecahan bertingkat (25 Nov)
+Object.keys(GL).forEach(n => { WG[n] = i => GL[n](glRW, i); });
 const WSPLAN = {
-  '9.1.1': [['m', 'mcBaca', 7], ['m', 'mcTulis', 6], ['m', 'mcMendatar', 5], ['s', 'mcSusun', 5], ['s', 'mcRajah', 4], ['k', 'k111', 3]],
-  '9.1.2': [['m', 'amKeMxc', 7], ['m', 'pinBentuk', 6], ['m', 'amPintasan', 5], ['s', 'keBentukAm', 5], ['s', 'keBentukPin', 4], ['k', 'k112', 3]],
-  '9.1.3': [['m', 'semakTitik', 9], ['m', 'cariKoord', 9], ['s', 'cariKoordAm', 4], ['s', 'cariPemalar', 5], ['k', 'k113', 3]],
-  '9.1.4': [['m', 'selariYT', 9], ['m', 'kecSelari', 9], ['s', 'cariKSelari', 4], ['s', 'persSelari', 5], ['k', 'k114', 3]],
-  '9.1.5': [['m', 'persMTitik', 6], ['m', 'persDuaTitik', 7], ['m', 'persPintasan', 5], ['s', 'persDuaTitikF', 5], ['s', 'persRajah', 4], ['k', 'k115', 3]],
-  '9.1.6': [['m', 'silangMudah', 5], ['m', 'silangGanti', 8], ['m', 'silangRajah', 5], ['s', 'silangHapus', 5], ['s', 'silangPaksi', 4], ['k', 'k116', 3]],
-  '9.1.7': [['m', 'tafsir', 9], ['m', 'kiraNilai', 9], ['s', 'bentukPers', 5], ['s', 'bandingPelan', 4], ['k', 'k117', 3]]
+  '9.1.1': [['m', 'baca', 4], ['m', 'tulis', 4], ['m', 'paksi', 3], ['m', 'hk', 4], ['m', 'tanda', 2], ['s', 'susun', 4], ['s', 'grafMc', 4], ['s', 'jadualMc', 2], ['s', 'silap1', 3], ['s', 'lukis1', 2], ['k', 'k1', 6]],
+  '9.1.2': [['m', 'pinBaca', 3], ['m', 'pintasan', 4], ['m', 'amMxc', 4], ['m', 'kecPin', 3], ['m', 'binaPin', 4], ['s', 'amDua', 4], ['s', 'pinDua', 5], ['s', 'mxcDua', 3], ['s', 'sama', 2], ['s', 'silap2', 2], ['k', 'k2', 6]],
+  '9.1.3': [['m', 'semak', 4], ['m', 'semakAm', 4], ['m', 'semakPin', 4], ['m', 'cariY', 4], ['m', 'jadT', 2], ['s', 'cariX', 2], ['s', 'pemalar', 4], ['s', 'rajahHkn', 3], ['s', 'rajahHkq', 3], ['s', 'tiadaPada', 2], ['s', 'silap3', 1], ['k', 'k3', 6]],
+  '9.1.4': [['m', 'selari', 5], ['m', 'kecSel', 4], ['m', 'pilihSel', 3], ['m', 'tulisSel', 3], ['m', 'temu', 2], ['s', 'selariAm', 4], ['s', 'nilaiK', 5], ['s', 'duaSeg', 3], ['s', 'silap4', 2], ['k', 'k4', 6]],
+  '9.1.5': [['m', 'mTitik', 4], ['m', 'mTitikF', 4], ['m', 'duaT0', 4], ['m', 'duaTp', 2], ['m', 'selT', 4], ['s', 'duaT', 5], ['s', 'selAm', 4], ['s', 'grafDua', 3], ['s', 'selRajah', 2], ['s', 'silap5', 1], ['k', 'k5', 6]],
+  '9.1.6': [['m', 'silX', 4], ['m', 'silMx', 4], ['m', 'bacaSil', 4], ['m', 'adaSil', 2], ['m', 'tiadaSil', 2], ['s', 'ganti', 4], ['s', 'hapus', 4], ['s', 'hapus2', 3], ['s', 'lukisSil', 2], ['s', 'silap6', 1], ['k', 'k6', 6]],
+  '9.1.7': [['m', 'tafsir', 4], ['m', 'binaCerita', 4], ['m', 'kiraY', 3], ['m', 'kiraX', 3], ['m', 'bacaGraf', 3], ['s', 'duaData', 5], ['s', 's7', 8], ['k', 'k7', 10]]
 };
 
-/* =================== GAMES: soalan pilih jawapan =================== */
-// pilihan unik: jawapan + calon (rentetan), tambah calon ganti jika kurang
-function glOpts(ans, cands, more) {
+/* =================== GAMES: L = 0 mudah, 1 sederhana, 2 sukar =================== */
+const GLR = 6, GLGB = { x0: -GLR, x1: GLR, y0: -GLR, y1: GLR };
+const glGl = (m, c, col, w = .13) => { const [p, q] = glClip(...glTwo(m, c), GLGB); return gLine(p.map(v => +v.toFixed(3)), q.map(v => +v.toFixed(3)), col, w); };
+const glGf = (pts, lines) => gSvg(GLR, (lines || []).map(([m, c, col]) => glGl(m, c, col || 'am')).join('') + (pts || []).map(([x, y, c]) => gPt(x, y, c)).join(''), 'Satah Cartes');
+function glMcq(q, fig, ans, cands, more, reveal) {
   const seen = new Set([ans]), w = [];
   for (const c of shuffle(cands)) { if (c == null || seen.has(c) || /NaN|undefined|Infinity/.test(c)) continue; seen.add(c); w.push(c); if (w.length === 3) break; }
-  for (let k = 1; w.length < 3 && k < 80; k++) { const c = more(k); if (c != null && !seen.has(c)) { seen.add(c); w.push(c); } }
-  const opts = shuffle([ans, ...w]);
-  return { opts, c: opts.indexOf(ans) };
+  for (let k = 1; w.length < 3 && k < 80; k++) { const c = more(k); if (!seen.has(c)) { seen.add(c); w.push(c); } }
+  const o = shuffle([ans, ...w]); return Object.assign({ type: 'mcq', q: glIt(q), fig, opts: o.map(glIt), c: o.indexOf(ans) }, reveal ? { reveal } : {});
 }
-const glMcq = (q, fig, o, reveal) => Object.assign({ type: 'mcq', q, fig, opts: o.opts, c: o.c }, reveal ? { reveal } : {});
 const glDel = k => (k % 2 ? 1 : -1) * Math.ceil(k / 2);
-// pilihan persamaan y = mx + c dengan kesilapan biasa
-const glEqOpts = (m, c) => glOpts(glEq(m, c), [glEq(m, glNeg(c)), glEq(glNeg(m), c), glEq(c, m), glEq(glNeg(m), glNeg(c)), glEq(m, glAdd(c, 1))], k => glEq(m, glAdd(c, glDel(k) + (glDel(k) >= 0 ? 1 : -1))));
+const glEqW = (m, c) => [glEq(m, glNeg(c)), glEq(glNeg(m), c), glEq(c, m), glEq(glNeg(m), glNeg(c))];
+const glB = s => `<b>${s}</b>`;
 const CQGEN = {
-  mxc: [
-    () => { const m = glM(glRG, .3), c = nz(-6, 6), asc = Math.random() < .5; const E = glEq(m, c); return asc ? glMcq(`Apakah kecerunan garis lurus <b>${E}</b>?`, glGFig([[0, c, 'pu']], [[m, c, 'am']]), glOpts(glS(m), [fmt(c), glS(glNeg(m)), fmt(-c), glS(glAdd(m, 1))], k => glS(glAdd(m, glDel(k) + 1)))) : glMcq(`Apakah pintasan-y garis lurus <b>${E}</b>?`, glGFig([], [[m, c, 'am']]), glOpts(fmt(c), [glS(m), fmt(-c), glS(glNeg(m)), fmt(c + 1)], k => fmt(c + glDel(k) + 1)), gPt(0, c, 'pu')); },
-    () => { if (Math.random() < .35) { const hor = Math.random() < .5, h = nz(-5, 5), k = nz(-5, 5); return glMcq(`Persamaan garis lurus yang melalui ${P(h, k)} dan selari dengan paksi-${hor ? 'x' : 'y'} ialah`, glGFig([[h, k, 'am']], []), glOpts(hor ? `y = ${fmt(k)}` : `x = ${fmt(h)}`, [hor ? `x = ${fmt(h)}` : `y = ${fmt(k)}`, hor ? `y = ${fmt(h)}` : `x = ${fmt(k)}`, `y = ${fmt(k)}x`, `y = ${fmt(h)}x`], kk => `y = ${fmt(k + kk)}`)); }
-      const m = glMi(glRG, 4), c = nz(-6, 6); return glMcq(`Garis lurus dengan kecerunan ${glS(m)} dan pintasan-y ${fmt(c)} ialah`, glGFig([[0, c, 'pu']], []), glEqOpts(m, c), glGLine(m, c, 'am')); },
-    () => { const m = glMi(glRG, 4), c = nz(-6, 6), K = pick([2, 3]); return glMcq(`Apakah kecerunan garis lurus <b>${K}y = ${glRhs(glMul(m, K), K * c)}</b>?`, glGFig([], [[m, c, 'am']]), glOpts(glS(m), [glS(glMul(m, K)), fmt(c), fmt(K * c), glS(glNeg(m))], k => glS(glAdd(m, glDel(k))))); }
-  ],
-  bentuk: [
-    () => { let a, b, c; do { a = nz(-5, 5); b = pick([1, 2, 3, 4, -2, -3]); c = nz(-12, 12); } while (a === b || glGcd(glGcd(a, b), c) !== 1); const m = glQ(-a, b); return glMcq(`Apakah kecerunan garis lurus <b>${glAm(a, b, c)}</b>?`, glGFig([], [[m, glQ(c, b), 'am']]), glOpts(glS(m), [glS(glQ(a, b)), glS(glQ(b, a)), glS(glQ(-b, a)), glS(glQ(c, b))], k => glS(glAdd(m, glDel(k))))); },
-    () => { let a, b; do { a = nz(-6, 6); b = nz(-6, 6); } while (Math.abs(a) < 2 || Math.abs(b) < 2 || a === b); const asx = Math.random() < .5; return glMcq(`Apakah pintasan-${asx ? 'x' : 'y'} bagi garis lurus <b>${glPin(a, b)}</b>?`, glGFig([], [[glQ(-b, a), b, 'am']]), glOpts(fmt(asx ? a : b), [fmt(asx ? b : a), fmt(asx ? -a : -b), '1', glS(glQ(1, asx ? a : b))], k => fmt((asx ? a : b) + glDel(k)))); },
-    () => { const d = glPinData(glRG), asx = Math.random() < .5; return glMcq(`Apakah pintasan-${asx ? 'x' : 'y'} bagi garis lurus <b>${d.G}</b>?`, glGFig([], [[glQ(-d.yi, d.xi), d.yi, 'am']]), glOpts(fmt(asx ? d.xi : d.yi), [fmt(asx ? d.yi : d.xi), fmt(asx ? -d.xi : -d.yi), fmt(d.c), fmt(asx ? d.a : d.b)], k => fmt((asx ? d.xi : d.yi) + glDel(k))), gPt(asx ? d.xi : 0, asx ? 0 : d.yi, 'gr')); }
-  ],
-  titik: [
-    () => { const m = nz(-3, 3), c = ri(-3, 3), xs = shuffle([-3, -2, -1, 1, 2, 3]).slice(0, 4), on = xs[0]; const pts = xs.map((x, i) => [x, m * x + c + (i ? pick([-1, 1]) : 0)]); const ok = P(...pts[0]); const o = glOpts(ok, pts.slice(1).map(p => P(...p)), k => P(on, m * on + c + glDel(k) * 2)); return glMcq(`Titik manakah terletak pada garis lurus <b>${glEq(m, c)}</b>?`, glGFig([], [[m, c, 'am']]), o, gPt(pts[0][0], pts[0][1], 'gr')); },
-    () => { let m, c, x, y; do { m = nz(-4, 4); c = ri(-5, 5); x = nz(-4, 4); y = m * x + c; } while (Math.abs(y) > 12); return glMcq(`Titik (${fmt(x)}, k) terletak pada garis lurus <b>${glEq(m, c)}</b>. Cari nilai k.`, glGFig([], [[m, c, 'am']]), glOpts(`k = ${fmt(y)}`, [`k = ${fmt(m * x - c)}`, `k = ${fmt(-y)}`, `k = ${fmt(m + x + c)}`, `k = ${fmt(y + m)}`], k => `k = ${fmt(y + glDel(k))}`), Math.abs(y) <= 6 ? gPt(x, y, 'gr') : ''); },
-    () => { let m, c, x, y; do { m = nz(-4, 4); c = ri(-6, 6); x = nz(-3, 3); y = m * x + c; } while (Math.abs(y) > 12 || m === c); return glMcq(`Garis lurus <b>y = px${glK(c)}</b> melalui titik ${P(x, y)}. Cari nilai p.`, glGFig(Math.abs(y) <= 6 ? [[x, y, 'gr']] : [], []), glOpts(`p = ${fmt(m)}`, [`p = ${fmt(-m)}`, `p = ${glS(glQ(y + c, x))}`, `p = ${glS(glQ(y, x))}`, `p = ${fmt(m + 1)}`], k => `p = ${fmt(m + glDel(k))}`)); }
-  ],
-  selari: [
-    () => { const m = glM(glRG, .4), c = ri(-6, 6), F = glForm(glRG, m, c, pick(['mxc', 'am'])); return glMcq(`Garis lurus PQ selari dengan <b>${F.G}</b>. Apakah kecerunan PQ?`, glGFig([], [[m, c, 'am']]), glOpts(glS(m), [glS(glNeg(m)), glS(glDiv(1, m)), glS(glNeg(glDiv(1, m))), fmt(c)], k => glS(glAdd(m, glDel(k))))); },
-    () => { const m = glMi(glRG, 3), c = nz(-5, 5); let c2; do { c2 = ri(-6, 6); } while (c2 === c); const ok = glForm(glRG, m, c2, 'am').G; const w = [glForm(glRG, glNeg(m), c2, 'am').G, glEq(glDiv(1, m), c), glEq(glAdd(m, 1), c2), glForm(glRG, glDiv(-1, m), c2, 'am').G]; return glMcq(`Persamaan manakah mewakili garis lurus yang <b>selari</b> dengan <b>${glEq(m, c)}</b>?`, glGFig([], [[m, c, 'am']]), glOpts(ok, w, k => glEq(glAdd(m, glDel(k) + 1), c2)), glGLine(m, c2, 'gr')); },
-    () => { const m = nz(-4, 4), b = pick([2, 3, -2]), c = nz(-6, 6); return glMcq(`Garis lurus <b>kx ${b < 0 ? '−' : '+'} ${Math.abs(b)}y = ${fmt(b * c)}</b> selari dengan <b>${glEq(m, c + 1)}</b>. Cari nilai k.`, glGFig([], [[m, c + 1, 'am']]), glOpts(`k = ${fmt(-m * b)}`, [`k = ${fmt(m * b)}`, `k = ${fmt(m)}`, `k = ${fmt(-m)}`, `k = ${glS(glQ(m, b))}`], k => `k = ${fmt(-m * b + glDel(k))}`)); }
-  ],
-  persamaan: [
-    () => { let m, x, y, c; do { m = glMi(glRG, 4); x = nz(-3, 3); y = ri(-5, 5); c = glSub(y, glMul(m, x)); } while (Math.abs(glV(c)) > 8); return glMcq(`Persamaan garis lurus dengan kecerunan ${glS(m)} yang melalui ${P(x, y)} ialah`, glGFig([[x, y, 'gr']], []), glOpts(glEq(m, c), [glEq(m, glAdd(y, glMul(m, x))), glEq(m, y), glEq(glNeg(m), c), glEq(m, glNeg(c))], k => glEq(m, glAdd(c, glDel(k))))); },
-    () => { let x1, y1, x2, y2, m, c; do { x1 = ri(-4, 4); y1 = ri(-5, 5); x2 = ri(-4, 4); y2 = ri(-5, 5); m = x1 === x2 ? [0, 1] : glQ(y2 - y1, x2 - x1); c = glSub(y1, glMul(m, x1)); } while (x1 === x2 || y1 === y2 || !glIsInt(m) || Math.abs(glV(c)) > 8); return glMcq(`Persamaan garis lurus yang melalui ${P(x1, y1)} dan ${P(x2, y2)} ialah`, glGFig([[x1, y1, 'am'], [x2, y2, 'pk']], []), glEqOpts(m, c), glGLine(m, c, 'am')); },
-    () => { let x1, y1, x2, y2, m, c; do { x1 = ri(-5, 5); y1 = ri(-5, 5); x2 = ri(-5, 5); y2 = ri(-5, 5); m = x1 === x2 ? [0, 1] : glQ(y2 - y1, x2 - x1); c = glSub(y1, glMul(m, x1)); } while (x1 === x2 || y1 === y2 || glR(m)[1] > 2 || !glIsInt(c) || Math.abs(glV(c)) > 6); return glMcq('Berdasarkan rajah, apakah persamaan garis lurus ini?', glGFig([[x1, y1, 'am'], [x2, y2, 'am']], [[m, c, 'am']]), glEqOpts(m, c)); }
-  ],
-  silang: [
-    () => { let m, c, x0, y0; do { m = nz(-3, 3); c = ri(-4, 4); x0 = nz(-4, 4); y0 = m * x0 + c; } while (Math.abs(y0) > 6); return glMcq(`Titik persilangan garis lurus <b>${glEq(m, c)}</b> dan <b>x = ${fmt(x0)}</b> ialah`, gSvg(GLR, glGLine(m, c, 'am') + gLine([x0, -GLR], [x0, GLR], 'pk', .13), 'Dua garis lurus'), glOpts(P(x0, y0), [P(y0, x0), P(x0, -y0), P(x0, c), P(0, y0)], k => P(x0, y0 + glDel(k))), gPt(x0, y0, 'gr')); },
-    () => { let d; do { d = glDuaGaris(glRG, false); } while (Math.abs(d.x0) > 5 || Math.abs(d.y0) > 5); return glMcq(`Titik persilangan garis lurus <b>${glEq(d.m1, d.c1)}</b> dan <b>${glEq(d.m2, d.c2)}</b> ialah`, glGFig([], [[d.m1, d.c1, 'tr'], [d.m2, d.c2, 'pk']]), glOpts(P(d.x0, d.y0), [P(d.y0, d.x0), P(-d.x0, d.y0), P(d.x0, -d.y0), P(0, glV(d.c1))], k => P(d.x0 + glDel(k), d.y0)), gPt(d.x0, d.y0, 'gr')); },
-    () => { let d; do { d = glDuaGaris(glRG, false); } while (Math.abs(d.x0) > 4 || Math.abs(d.y0) > 4 || Math.abs(glV(d.m1)) > 3 || Math.abs(glV(d.m2)) > 3); return glMcq('Berdasarkan rajah, apakah koordinat titik persilangan dua garis lurus ini?', glGFig([], [[d.m1, d.c1, 'tr'], [d.m2, d.c2, 'pk']]), glOpts(P(d.x0, d.y0), [P(d.y0, d.x0), P(d.x0 + 1, d.y0), P(d.x0, d.y0 - 1), P(-d.x0, -d.y0)], k => P(d.x0 - glDel(k), d.y0 + 1)), gPt(d.x0, d.y0, 'gr')); }
-  ],
-  masalah: [
-    () => { const g = glCtx(glRG), x = ri(2, 8), y = g.f(x); return glMcq(`${g.C.d(g.m, g.c)} ${g.C.ay(x)}`, '', glOpts(g.C.yv(y), [g.C.yv(g.m * x), g.C.yv(g.c + g.m), g.C.yv(g.M * x - g.c), g.C.yv(y + g.m)].map(s => (/−/.test(s) ? null : s)), k => g.C.yv(y + glDel(k) * 2))); },
-    () => { const g = glCtx(glRG); return glMcq(`${g.C.d(g.m, g.c)} Apakah maksud nilai <b>${g.c}</b>?`, '', glOpts(g.C.cm(g.c), [g.C.mm(g.m), `jumlah selepas ${g.c} ${g.C.xu}`, `kadar perubahan ${g.c} bagi setiap ${g.C.xu}`], k => `nilai selepas ${k} ${g.C.xu}`)); },
-    () => { const d = glPlanData(glRG); return glMcq(`${d.desc} Selepas berapa ${d.Pn.xu} jumlah bayaran kedua-dua pilihan sama?`, '', glOpts(String(d.n0), [String(d.n0 + 1), String(d.n0 - 1), String(Math.round(d.f / d.p)), String(Math.round(d.f / d.q))].filter(s => +s > 0), k => String(d.n0 + glDel(k) * 2))); }
-  ]
+  mxc: L => {
+    const c = nz(-6, 6);
+    if (L === 0) { let m; do m = nz(-5, 5); while (m === c); return ri(0, 1) ? glMcq(`Apakah kecerunan garis lurus ${glB(glEq(m, c))}?`, '', fmt(m), [fmt(c), fmt(-m), fmt(-c)], k => fmt(m + glDel(k))) : glMcq(`Apakah pintasan-y bagi garis lurus ${glB(glEq(m, c))}?`, '', fmt(c), [fmt(m), fmt(-c), fmt(-m)], k => fmt(c + glDel(k))); }
+    if (L === 1) { if (ri(0, 2) === 0) { const x = ri(0, 1), h = nz(-5, 5); let k; do k = nz(-5, 5); while (k === h); return glMcq(`Apakah persamaan garis lurus yang melalui ${P(h, k)} dan selari dengan paksi-${x ? 'x' : 'y'}?`, glGf([[h, k, 'am']]), x ? `y = ${fmt(k)}` : `x = ${fmt(h)}`, [`x = ${fmt(h)}`, `y = ${fmt(k)}`, `y = ${fmt(h)}`, `x = ${fmt(k)}`], () => '', gLine(x ? [-GLR, k] : [h, -GLR], x ? [GLR, k] : [h, GLR], 'gr', .13)); } let m; do m = nz(-3, 3); while (m === c); const cc = Math.max(-4, Math.min(4, c)); return glMcq('Apakah persamaan garis lurus ini?', glGf([], [[m, cc]]), glEq(m, cc), glEqW(m, cc), k => glEq(m, cc + glDel(k) * 2)); }
+    const K = pick([2, 3, 4]), m = pick([[1, K], [-1, K], [K + 1, K], 2, -2, 3, -3]); return glMcq(`Apakah kecerunan garis lurus ${glB(`${K}y = ${glRhs(glMul(m, K), K * c)}`)}?`, '', glS(m), [glS(glMul(m, K)), glS(glNeg(m)), fmt(c), fmt(K * c)], k => glS(glAdd(m, glDel(k))));
+  },
+  bentuk: L => {
+    let [a, b] = pick(GLPN); const x = ri(0, 1), v = x ? a : b, w = x ? b : a, n = x ? 'x' : 'y';
+    if (L === 0) return glMcq(`Apakah pintasan-${n} bagi garis lurus ${glB(glPin(a, b))}?`, '', fmt(v), [fmt(w), fmt(-v), '1'], k => fmt(v + glDel(k)));
+    if (L === 1) { const [p, q, c] = glAb(a, b); return glMcq(`Apakah pintasan-${n} bagi garis lurus ${glB(glAm(p, q, c))}?`, '', fmt(v), [fmt(w), fmt(-v), fmt(c), fmt(x ? p : q)], k => fmt(v + glDel(k))); }
+    const [p, q, c] = glAb(a, b), m = glQ(-p, q); return ri(0, 1) ? glMcq(`Apakah kecerunan garis lurus ${glB(glAm(p, q, c))}?`, '', glS(m), [glS(glNeg(m)), glS(glDiv(1, m)), glS(glDiv(-1, m)), fmt(-p)], k => glS(glAdd(m, glDel(k)))) : glMcq(`Persamaan yang manakah sama dengan ${glB(glAm(p, q, c))}?`, '', glPin(a, b), [glPin(b, a), glPin(-a, b), glPin(a, -b), glPin(-b, a)], k => glPin(a + k, b));
+  },
+  titik: L => {
+    if (L === 0) { const m = pick([1, 2, 3, -1, -2]), c = ri(-3, 4), X = shuffle([-2, -1, 0, 1, 2, 3]).slice(0, 4), p = X.map((x, i) => P(x, m * x + c + (i ? pick([-1, 1]) : 0))); return glMcq(`Titik yang manakah terletak pada garis lurus ${glB(glEq(m, c))}?`, '', p[0], p.slice(1), k => P(X[0], m * X[0] + c + k)); }
+    const m = pick([2, 3, -2, -3, 4]), c = nz(-6, 6), x = pick([-3, -2, 2, 3, 4]), y = m * x + c;
+    if (L === 1) return glMcq(`Titik (${fmt(x)}, k) terletak pada garis lurus ${glB(glEq(m, c))}. Apakah nilai k?`, '', fmt(y), [fmt(m * x - c), fmt(-m * x + c), fmt(m + x + c), fmt(m * x)], k => fmt(y + glDel(k)));
+    return ri(0, 1) ? glMcq(`Garis lurus ${glB(`y = px${glK(c)}`)} melalui titik ${P(x, y)}. Apakah nilai p?`, '', fmt(m), [fmt(-m), glS(glQ(y + c, x)), fmt(y - c), glS(glQ(y, x))], k => fmt(m + glDel(k))) : glMcq(`Titik (h, ${fmt(y)}) terletak pada garis lurus ${glB(glEq(m, c))}. Apakah nilai h?`, '', fmt(x), [fmt(-x), glS(glQ(y + c, m)), fmt(y - c), fmt(m * y + c)], k => fmt(x + glDel(k)));
+  },
+  selari: L => {
+    const m = L ? pick([2, 3, 4, -2, -3]) : glM(glRG, .3), c = nz(-6, 6);
+    if (L === 0) return glMcq(`Garis lurus PQ selari dengan garis lurus ${glB(glEq(m, c))}. Apakah kecerunan PQ?`, '', glS(m), [glS(glNeg(m)), glS(glDiv(1, m)), fmt(c), glS(glNeg(glDiv(1, m)))], k => glS(glAdd(m, glDel(k))));
+    if (L === 1) { const e = pick([1, 4, -5, 7].filter(v => v !== c)); return glMcq(`Garis lurus yang manakah selari dengan ${glB(glEq(m, c))}?`, '', glAm(...glAmOf(m, e)), [glAm(...glAmOf(-m, e)), glAm(...glAmOf(glQ(1, m), e)), glAm(...glAmOf(glQ(-1, m), e)), glEq(m + 1, c)], k => glEq(m + 1 + k, c)); }
+    const b = pick([2, 3, 5]); return glMcq(`Garis lurus ${glB(`kx + ${b}y = ${Math.abs(c) + 1}`)} selari dengan garis lurus ${glB(glEq(m, c))}. Apakah nilai k?`, '', fmt(-m * b), [fmt(m * b), fmt(m), fmt(-m), glS(glQ(-m, b))], k => fmt(-m * b + glDel(k)));
+  },
+  persamaan: L => {
+    if (L === 0) { let m, c; do { m = glM(glRG, .25); c = nz(-6, 6); } while (glSama(m, c)); return glMcq(`Apakah persamaan garis lurus dengan kecerunan ${glS(m)} dan pintasan-y ${fmt(c)}?`, '', glEq(m, c), glEqW(m, c), k => glEq(m, c + glDel(k) * 2)); }
+    let m, x, y, c; do { m = pick([1, 2, 3, -1, -2, -3]); x = pick([-3, -2, -1, 1, 2, 3]); y = ri(-5, 5); c = y - m * x; } while (Math.abs(c) > 5 || !c || c === m || (y - c) === 0); const W = [glEq(m, y + m * x), glEq(m, y), glEq(-m, y + m * x), glEq(m, -c), glEq(-m, c)], r = glGl(m, c, 'gr');
+    return L === 1 ? glMcq(`Apakah persamaan garis lurus dengan kecerunan ${fmt(m)} yang melalui titik ${P(x, y)}?`, glGf([[x, y, 'am']]), glEq(m, c), W, k => glEq(m, c + glDel(k)), r) : (() => { let x2; do x2 = ri(-4, 4); while (x2 === x || !x2 || Math.abs(m * x2 + c) > 6); return glMcq(`Apakah persamaan garis lurus yang melalui ${P(x, y)} dan ${P(x2, m * x2 + c)}?`, glGf([[x, y, 'am'], [x2, m * x2 + c, 'pk']]), glEq(m, c), W, k => glEq(m, c + glDel(k)), r); })();
+  },
+  silang: L => {
+    let q; do q = glPas(glRG); while (Math.abs(q.x) > 5 || Math.abs(q.y) > 5 || q.x === q.y || !q.y || Math.abs(q.m) > 3 || Math.abs(q.n) > 3); const { m, n, x, y, c, d } = q, W = [P(y, x), P(-x, y), P(x, -y), P(-x, -y)], mo = k => P(x + k, y), tk = gPt(x, y, 'gr');
+    if (L === 0) return glMcq('Apakah titik persilangan dua garis lurus ini?', glGf([], [[m, c, 'tr'], [n, d, 'pk']]), P(x, y), W, mo, tk);
+    if (L === 1) { const v = ri(0, 1); return glMcq(`Apakah titik persilangan garis lurus ${glB(v ? `x = ${fmt(x)}` : `y = ${fmt(y)}`)} dan ${glB(glEq(m, c))}?`, '', P(x, y), [P(y, x), v ? P(x, m * x - c) : P(-x, y), v ? P(x, -y) : P(m * y + c, y), v ? P(x, c) : P(c, y)], mo); }
+    return glMcq(`Apakah titik persilangan garis lurus ${glB(glEq(m, c))} dan ${glB(glEq(n, d))}?`, '', P(x, y), W.concat([P(0, c)]), mo);
+  },
+  masalah: L => {
+    const g = glC(glRG), C = g.C, S = { C: ['Bayaran sewa basikal bagi', 'jam ialah C ringgit'], S: ['Simpanan Aina selepas', 'minggu ialah S ringgit'], h: ['Tinggi pokok selepas', 'minggu ialah h cm'], p: ['Panjang lilin selepas', 'jam ialah p cm'], V: ['Isi padu air selepas', 'minit ialah V liter'] }[C.Y], d = `${S[0]} ${C.X} ${S[1]}, dengan ${glB(g.E)}.`;
+    if (L === 0) { const x = ri(2, 5), y = g.f(x); return glMcq(`${d} Cari nilai ${C.Y} apabila ${C.X} = ${x}.`, '', C.v(y), [g.m * x, g.c + g.m, g.c - g.M * x, g.c].filter(v => v > 0).map(C.v), k => C.v(y + k * g.m)); }
+    if (L === 1) return glMcq(`${d} Apakah maksud nilai ${ri(0, 1) ? `${glB(g.m)}` : `${glB(g.m)}`}?`, '', C.mm(g.m), [C.cm(g.c), C.mm(g.c), C.cm(g.m), C.mm(g.m).replace(/bertambah|berkurang/, t => (t === 'bertambah' ? 'berkurang' : 'bertambah'))], k => C.mm(g.m + k));
+    const [f, p, q] = pick([[20, 3, 5], [30, 4, 7], [40, 5, 9], [60, 4, 10], [24, 2, 6], [45, 6, 11]]), n = f / (q - p); return glMcq(`Bayaran di Kedai P ialah ${glB(`y = ${p}x + ${f}`)} dan bayaran di Kedai Q ialah ${glB(`y = ${q}x`)}. Berapakah nilai x supaya kedua-dua bayaran adalah sama?`, '', String(n), [String(f), String(q * n), String(n + p), glS(glQ(f, q + p))], k => String(n + k));
+  }
 };
 const CQT = { mxc: 'y = mx + c', bentuk: 'Bentuk persamaan', titik: 'Titik pada garis', selari: 'Garis selari', persamaan: 'Cari persamaan', silang: 'Titik persilangan', masalah: 'Penyelesaian masalah' };
-function glCqMake(ty, level) {
-  const L = Math.max(0, Math.min(2, level | 0)), fns = CQGEN[ty] || CQGEN.mxc;
-  // aras lebih tinggi kadang-kadang mengulang soalan aras lebih rendah supaya pelbagai
-  const k = L === 0 ? 0 : Math.random() < .7 ? L : L - 1;
-  return glFxO(fns[k]());
-}
-function gq(level) {
-  const pool = level === 0 ? ['mxc', 'mxc', 'bentuk', 'titik', 'selari', 'persamaan', 'silang'] : Object.keys(CQT);
-  return glCqMake(pick(pool), level);
-}
-function cq(level, types) {
-  const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]);
-  return glCqMake(pick(pool.length ? pool : Object.keys(CQT)), level);
-}
+const glLv = v => Math.max(0, Math.min(2, v | 0));
+function gq(level) { return CQGEN[pick(Object.keys(CQT))](glLv(level)); }
+function cq(level, types) { const pool = (types && types.length ? types : Object.keys(CQT)).filter(t => CQGEN[t]); return CQGEN[pick(pool.length ? pool : Object.keys(CQT))](glLv(level)); }
