@@ -105,8 +105,28 @@ html.light{--bg:#FFFFFF;--card:#FFFFFF;--line:#E5E5E5;--h:#3C3C3C;--p:#6B6B6B;--
 .note{color:var(--mu);font-size:14px;line-height:1.5;margin:0}
 .milik{margin:36px 16px 0;padding:22px 0 26px;border-top:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--mu);font-size:13px;line-height:1.45}.milik .mk{display:flex;align-items:center;gap:12px}.milik img{width:52px;height:52px;object-fit:contain;flex:none}.milik .mk div{display:flex;flex-direction:column}.milik .mn{font-size:16px;font-weight:800;color:var(--tx)}.milik .mn span{color:var(--brandM)}.milik .mp{color:var(--tx);font-weight:600}.milik .ml{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.milik .ml a{color:var(--link);text-decoration:none;font-weight:600}.milik .ml a:hover{text-decoration:underline}.milik .tgk{display:block;width:48px;height:48px;flex:none;border-radius:50%;transition:transform .15s}.milik .tgk:hover{transform:scale(1.06)}.milik .tgk svg{width:100%;height:100%;display:block}.milik .tgt{color:#2AABEE;font-weight:700;font-size:13px;text-decoration:none}.milik .tgt:hover{text-decoration:underline}.milik .mc{margin:0;font-size:12px;color:var(--ghost)}.milik .mj{margin-top:-8px;font-weight:700;color:var(--mu)}@media(min-width:900px){.milik{margin:44px 40px 0}}
 /* ---------- Peranan Guru | Murid ---------- */
-html.murid .ck.bk{display:none}
-.rolesw{display:inline-flex;height:46px;padding:4px;gap:2px;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card)}.rolesw button{border:0;border-radius:10px;padding:0 12px;background:none;color:var(--mu);font:inherit;font-weight:900;font-size:13px;letter-spacing:.04em;cursor:pointer}.rolesw button[aria-pressed=true]{background:var(--p);color:var(--card)}@media(max-width:480px){.rolesw{height:40px;padding:3px;border-radius:12px;border-bottom-width:4px}.rolesw button{padding:0 8px;font-size:12px}}@media(max-width:360px){.rolesw button{padding:0 6px;font-size:11px}}@media(max-width:480px){.top .brand b{display:none}.top .brand svg{display:block!important;width:34px;height:34px}.top{justify-content:space-between}}
+.mod{padding:0 14px;letter-spacing:0}.mod svg{width:20px;height:20px}
+@media(max-width:480px){.mod .tx{display:none}.mod{padding:0}}
+/* ---------- Halaman murid: dua pintu besar ---------- */
+.mu{height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column}.mu .top{width:100%;max-width:1240px;margin:0 auto}
+.pt2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;max-width:1240px;margin:0 auto;padding:24px 40px calc(32px + env(safe-area-inset-bottom))}
+.pt2 a{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,3vw,40px) clamp(18px,3.4vh,34px);border-radius:32px;border:2px solid;border-bottom-width:9px;text-decoration:none}
+.pt2 a:active{transform:translateY(5px);border-bottom-width:4px}.pt2 a:focus-visible{outline:4px solid var(--h);outline-offset:3px}
+.pt2 b{font-size:clamp(46px,8.4vw,112px);font-weight:900;line-height:.95;letter-spacing:-.035em}
+.pt2 small{font-size:clamp(15px,1.5vw,20px);font-weight:800;margin-top:8px}
+.pt2 .gs{background:#FFC800;border-color:#D9A600;color:#4A2F00}
+.pt2 .nt{color:#fff;border-color:#0F5F93;background:#1580C2 linear-gradient(#ffffff26 2px,#0000 2px) 0 0/34px 34px;background-image:linear-gradient(#ffffff1f 2px,#0000 2px),linear-gradient(90deg,#ffffff1f 2px,#0000 2px)}
+.sn{flex:1;min-height:0;position:relative}
+.sn img{position:absolute;display:block}
+.gs .sn img{border-radius:18px;border:5px solid #fff;object-fit:cover;box-shadow:0 6px 0 #D9A600;aspect-ratio:16/10;transition:transform .25s}
+.gs .sn img:nth-child(1){width:52%;left:0;top:13%;transform:rotate(-7deg)}.gs .sn img:nth-child(2){width:52%;right:-3%;top:9%;transform:rotate(6deg)}.gs .sn img:nth-child(3){width:58%;left:21%;top:37%;transform:rotate(-1deg)}
+.nt .sn img{width:25%;border-radius:22%;box-shadow:0 6px 0 #0F5F93;transition:transform .25s}
+.nt .sn img:nth-child(1){left:3%;top:17%;transform:rotate(-8deg)}.nt .sn img:nth-child(2){left:36%;top:10%;transform:rotate(5deg)}.nt .sn img:nth-child(3){right:3%;top:20%;transform:rotate(-4deg)}.nt .sn img:nth-child(4){left:19%;top:51%;transform:rotate(6deg)}.nt .sn img:nth-child(5){right:20%;top:54%;transform:rotate(-6deg)}
+@media(hover:hover){.pt2 a:hover img{transform:none}}
+@media(max-width:760px) and (orientation:portrait){.mu{min-height:0}.pt2{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:14px;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}.pt2 a{border-radius:26px}.pt2 b{font-size:clamp(44px,15vw,68px)}
+ .gs .sn img:nth-child(1){width:50%;top:12%}.gs .sn img:nth-child(2){width:50%;top:9%}.gs .sn img:nth-child(3){width:54%;left:23%;top:34%}
+ .nt .sn img{width:23%}.nt .sn img:nth-child(1){top:14%}.nt .sn img:nth-child(2){top:10%}.nt .sn img:nth-child(3){top:15%}.nt .sn img:nth-child(4){top:54%}.nt .sn img:nth-child(5){top:56%}}
+@media(max-height:480px){.mu{min-height:300px}.pt2{padding-top:12px;padding-bottom:14px}.pt2 a{border-radius:22px}.pt2 b{font-size:44px}.pt2 small{font-size:14px;margin-top:2px}}
 .role{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 0;font-size:13px;font-weight:800;color:var(--p)}
 .role .rb{border:0;background:none;padding:4px 2px;font-weight:900;color:var(--bab);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pp{max-width:1240px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -244,25 +264,32 @@ function pilihPeranan(){const light=document.documentElement.classList.contains(
  return`<main class="pp"><header class="top"><span class="sp"></span>${typeof tmLangBtn==='function'?tmLangBtn('ck sq langbtn'):''}<button class="ck sq" id="mode" aria-label="${light?'Tukar ke mod gelap':'Tukar ke mod cerah'}">${light?I.moon:I.sun}</button></header>
  <div class="ppin"><span class="pplg">${LOGO(88)}</span><h1>Selamat datang ke <span class="tm">Teroka<span>Math</span></span></h1><p class="ppsl">Teroka. Faham. Kuasai.</p>
  <p class="ppq">SIAPAKAH ANDA?</p>
- <div class="ppc"><button type="button" class="ppb gr" data-role="guru"><span class="ic">${IG}</span><b>Saya Guru</b><small>Untuk mengajar di dalam kelas</small><span class="go">PILIH</span></button>
- <button type="button" class="ppb mr" data-role="murid"><span class="ic">${IM}</span><b>Saya Murid</b><small>Untuk belajar dan meneroka sendiri</small><span class="go">PILIH</span></button></div>
- <p class="ppn">Boleh ditukar bila-bila masa di halaman utama.</p></div></main>`}
+ <div class="ppc"><button type="button" class="ppb mr" data-role="murid"><span class="ic">${IM}</span><b>Saya Murid</b><small>Main games dan baca nota</small><span class="go">PILIH</span></button>
+ <button type="button" class="ppb gr" data-role="guru"><span class="ic">${IG}</span><b>Saya Guru</b><small>Untuk mengajar di dalam kelas</small><span class="go">PILIH</span></button></div>
+ <p class="ppn">Tekan logo TerokaMath bila-bila masa untuk tukar.</p></div></main>`}
 const isMurid=()=>document.documentElement.classList.contains('murid');
-function home(){const light=document.documentElement.classList.contains('light'),murid=isMurid();
+/* kepala: logo = kembali ke pilihan Murid | Guru. bl = pautan Kembali */
+function kepala(bl){const light=document.documentElement.classList.contains('light'),murid=isMurid();
+ return`<header class="top">${bl?`<a class="ck sq" href="${bl}" aria-label="Kembali">${I.left}</a>`:''}<a class="brand" href="#/" aria-label="TerokaMath: tukar Murid atau Guru">${LOGO(40)}<b>Teroka<span>Math</span></b></a>
+  ${murid?'':`<a class="ck gm" href="game/" aria-label="Games">${IP}<span class="tx">GAMES</span></a>`}
+  <a class="ck mod" href="#/" aria-label="${murid?'Murid':'Guru'}: tukar" title="Tukar Murid atau Guru">${murid?IM:IG}<span class="tx">${murid?'Murid':'Guru'}</span></a>
+  ${typeof tmLangBtn==='function'?tmLangBtn('ck sq langbtn'):''}<button class="ck sq" id="mode" aria-label="${light?'Tukar ke mod gelap':'Tukar ke mod cerah'}">${light?I.moon:I.sun}</button></header>`}
+const IP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg>';
+function murid(){const lg=['nombornyata','bentuk3d','circmotion','graphx','probalyt'].map(k=>`<img src="/${k}/logo.svg" alt="">`).join('');
+ return`<main class="mu">${kepala()}<h1 class="sr">TerokaMath untuk murid</h1><div class="pt2">
+ <a class="gs" href="game/"><span class="sn"><img src="game/lari.webp" alt=""><img src="game/bola.webp" alt=""><img src="dimensi/gambar.webp" alt=""></span><b>GAMES</b><small>Main sambil jawab soalan</small></a>
+ <a class="nt" href="#/murid/nota"><span class="sn">${lg}</span><b>NOTA</b><small>Nota, simulasi dan latihan ikut bab</small></a></div></main>`}
+function home(){
  return`<main class="home">
- <header class="top"><a class="brand" href="#/">${LOGO(40)}<b>Teroka<span>Math</span></b></a>
-  <a class="ck gm" href="game/" aria-label="Game Bebas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg><span class="tx">GAME BEBAS</span></a>
-  
-  <div class="rolesw" role="group" aria-label="Mod pengguna"><button type="button" data-r="guru" aria-pressed="${!murid}" aria-label="Guru" title="Guru"><span class="ri">${IG}</span><span class="tx">Guru</span></button><button type="button" data-r="murid" aria-pressed="${murid}" aria-label="Murid" title="Murid"><span class="ri">${IM}</span><span class="tx">Murid</span></button></div>
-  ${typeof tmLangBtn==='function'?tmLangBtn('ck sq langbtn'):''}<button class="ck sq" id="mode" aria-label="${light?'Tukar ke mod gelap':'Tukar ke mod cerah'}">${light?I.moon:I.sun}</button></header>
- <section class="hero"><h1>Teroka. Faham. Kuasai.</h1><p>${sk?'Pilih tahun, kemudian pilih bab.':'Pilih tingkatan, kemudian pilih bab.'}</p>
+ ${kepala(isMurid()?'#/murid':'')}
+ <section class="hero"><h1>${isMurid()?'Nota':'Teroka. Faham. Kuasai.'}</h1><p>${sk?'Pilih tahun, kemudian pilih bab.':'Pilih tingkatan, kemudian pilih bab.'}</p>
 </section>
  <div class="lvl" role="group" aria-label="Peringkat sekolah"><button type="button" data-l="sk" aria-pressed="${sk}">Sekolah Rendah</button><button type="button" data-l="smk" aria-pressed="${!sk}">Sekolah Menengah</button></div>
  <div class="tabs" role="tablist" aria-label="${sk?'Tahun':'Tingkatan'}">${(sk?[1,2,3,4,5,6]:[1,2,3,4,5]).map(t=>{const on=t===(sk?tahun:tab);return`<button role="tab" data-t="${t}" aria-selected="${on}" aria-label="${sk?'Tahun':'Tingkatan'} ${t}"${on?` style="background:${TCOL[t-1]}"`:''}><b>${t}</b><small>${sk?'TAHUN':'TINGKATAN'}</small></button>`}).join('')}</div>
  <div class="grid" id="grid">${sk?TAJUK[tahun].map(tajukHTML).join(''):chapters(tab).map(cardHTML).join('')}</div>
  
  <footer class="milik"><div class="mk"><a class="tgk" href="https://t.me/cgikhwann" target="_blank" rel="noopener" aria-label="Komuniti Telegram Cg. Ikhwan" title="Sertai Komuniti Cg. Ikhwan di Telegram"><svg class="tgl" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="tgg" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#tgg)"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3.2 1 .4 3.1.2 4.7-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.9 11.4-50.6 33.5-4.8 3.3-9.1 4.9-13 4.8-4.3-.1-12.5-2.4-18.7-4.4-7.5-2.4-13.5-3.7-13-7.9.3-2.2 3.3-4.4 8.9-6.7z"/></svg></a><div><b class="mn">Teroka<span>Math</span></b><span class="mp">Cikgu Ikhwan</span><a class="tgt" href="https://t.me/cgikhwann" target="_blank" rel="noopener">Sertai komuniti di Telegram →</a></div></div>
- <nav class="ml" aria-label="Pautan"><a href="game/">Game Bebas</a><span aria-hidden="true">·</span><a href="#/pasang">Cara Pasang</a><span aria-hidden="true">·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdgxNeB9wg-rd7DI483IefrdaoQHgAqb5-bFadoP-Ey0L5asQ/viewform" target="_blank" rel="noopener">Lapor Kesilapan</a></nav>
+ <nav class="ml" aria-label="Pautan"><a href="game/">Games</a><span aria-hidden="true">·</span><a href="#/pasang">Cara Pasang</a><span aria-hidden="true">·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdgxNeB9wg-rd7DI483IefrdaoQHgAqb5-bFadoP-Ey0L5asQ/viewform" target="_blank" rel="noopener">Lapor Kesilapan</a></nav>
  <p class="mc">© 2026 TerokaMath · <span>Hak cipta terpelihara</span></p><p class="mc mj">Percuma untuk guru dan murid · Dilarang dijual</p></footer></main>`}
 function pasang(){return`<main class="pg"><a class="back" href="#/">${I.left} Kembali</a><h1>Cara Pasang TerokaMath</h1>
  <p class="note">Pasang sekali sahaja. Semua bab boleh dibuka dari dalam TerokaMath, termasuk tanpa internet.</p>
@@ -275,14 +302,18 @@ function bindHome(){
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const n=+b.dataset.t;if(sk){tahun=n;LS.set('mathmotion-tahun',String(n))}else{tab=n;LS.set('mathmotion-tab',String(n))}render()});
  document.querySelectorAll('.lvl button').forEach(b=>b.onclick=()=>{sk=b.dataset.l==='sk';LS.set('mathmotion-peringkat',b.dataset.l);render()});
  document.querySelectorAll('[data-app]').forEach(a=>a.addEventListener('click',()=>LS.set('mathmotion-last',a.dataset.app)));
- document.querySelectorAll('[data-soon]').forEach(d=>d.onclick=()=>toast(d.dataset.soon+' akan datang. Nantikan!'));
- document.querySelectorAll('.rolesw button').forEach(b=>b.onclick=()=>{const r=b.dataset.r;if((r==='murid')===isMurid())return;tmSetRole(r);render();toast(r==='murid'?'Mod Murid':'Mod Guru')})}
+ document.querySelectorAll('[data-soon]').forEach(d=>d.onclick=()=>toast(d.dataset.soon+' akan datang. Nantikan!'));}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 function setTheme(){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.documentElement.classList.contains('light')?'#FFFFFF':'#0B0C18'}
-function render(){const h=location.hash.replace(/^#/,'')||'/';
- if(h.startsWith('/pasang')){app.innerHTML=pasang();document.title='Cara Pasang · TerokaMath'}
- else if(typeof tmRole==='function'&&!tmRole()){app.innerHTML=pilihPeranan();document.title='TerokaMath – Nota Matematik KSSM Tingkatan 1–5: Slaid, Simulasi, Latihan & Game';if(typeof tmBindLang==='function')tmBindLang();document.getElementById('mode').onclick=()=>{const h=document.documentElement,l=!h.classList.contains('light');h.classList.toggle('light',l);LS.set('mathmotion-mode',l?'cerah':'gelap');setTheme();render()};app.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{tmSetRole(b.dataset.role);render();scrollTo(0,0)})}
- else{app.innerHTML=home();bindHome();document.title='TerokaMath – Nota Matematik KSSM Tingkatan 1–5: Slaid, Simulasi, Latihan & Game'}}
+const TT=document.title;
+/* #/ pilih peranan · #/murid dua pintu · #/murid/nota · #/guru · #/utama (pautan dari dalam bab) */
+function render(){let h=location.hash.replace(/^#/,'')||'/';const pr=typeof tmRole==='function'?tmRole():'guru';
+ if(h.startsWith('/utama')){h=pr==='murid'?'/murid/nota':pr?'/guru':'/';history.replaceState(null,'','#'+h)}
+ document.title=h.startsWith('/pasang')?'Cara Pasang · TerokaMath':TT;
+ if(h.startsWith('/pasang')){app.innerHTML=pasang();return}
+ if(h.startsWith('/murid')||h.startsWith('/guru')){const k=h.startsWith('/murid')?'murid':'guru';if(pr!==k)tmSetRole(k);app.innerHTML=h==='/murid'?murid():home()}
+ else{app.innerHTML=pilihPeranan();app.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{tmSetRole(b.dataset.role);location.hash='#/'+b.dataset.role})}
+ bindHome()}
 window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 window.addEventListener('pageshow',()=>{if(!location.hash.startsWith('#/pasang'))render()});
 setTheme();render();
