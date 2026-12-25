@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf8><link rel=icon href='data:,'><style>body{margin:0;background:#888}canvas{display:block}#l span{position:absolute;color:#fff;font:12px sans-serif;text-shadow:0 1px 2px #000}</style><canvas id=c></canvas><div id=l></div>
+<script type=module>
+// ?set=a|b|c|live  helaian pos: baris atas belakang (kamera main), baris bawah depan
+import * as THREE from '../vendor/three.module.min.js'; import { Ninja } from '../js/ninja.js';
+const W = innerWidth, H = innerHeight, r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.shadowMap.enabled = true;
+const S = new THREE.Scene(); S.background = new THREE.Color(0x9fb8a8); const sun = new THREE.DirectionalLight(0xfff0d0, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); S.add(sun, sun.target, new THREE.HemisphereLight(0xcfe3f0, 0x5a6a48, 1.5));
+const gr = new THREE.Mesh(new THREE.CircleGeometry(60, 32).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x8c8a62 })); gr.receiveShadow = true; S.add(gr);
+const DT = 1 / 60, n = new Ninja(); S.add(n.group); window.n = n; window.THREE = THREE;
+const run = (t, o = {}) => { for (let i = 0; i < Math.round(t / DT); i++) { n.group.position.z += (o.speed || 0) * DT; if (o.vy) n.group.position.y = Math.max(0, n.group.position.y + o.vy * DT); n.update(DT, o); } };
+const at = (k, t, o = { battle: true }) => () => { run(.8, { battle: true }); n.play(k); run(t, o); };
+const mv = (s, t, o = {}) => () => run(t, { speed: s, ...o });
+const SETS = {
+  a: { melahu: mv(0, 2), jalan: mv(4, 1.5), 'jalan+': mv(4, 1.72), lari: mv(8, 1.5), 'lari+': mv(8, 1.59), 'lari++': mv(8, 1.67), tarung: () => run(1.5, { battle: true }) },
+  b: { a1ancang: at('attack1', .1), a1kena: at('attack1', .19), a1ikut: at('attack1', .28), a2kena: at('attack2', .18), a2ikut: at('attack2', .28), a3ancang: at('attack3', .15), a3kena: at('attack3', .27) },
+  c: { lompat: () => { mv(6, 1)(); run(.18, { speed: 6, grounded: false, vy: 6 }); }, jatuh: () => { run(.3, { speed: 3, grounded: false, vy: 5 }); run(.25, { speed: 3, grounded: false, vy: -4 }); }, dash: () => { mv(8, .6)(); run(.15, { speed: 19, dashing: true }); }, super: at('super', .4), superkena: at('super', .68), hit: at('hit', .08), mati: at('die', 1.3), menang: at('victory', 1) },
+};
+SETS.d = { melahu: mv(0, 2), lari: mv(8, 1.5), tarung: () => run(1.5, { battle: true }), tarunglari: mv(8, 1.6, { battle: true }) };
+const set = new URLSearchParams(location.search).get('set') || (window.SET || 'a'), cam = new THREE.PerspectiveCamera(30, 1, .1, 200);
+window.sheet = (name, close = 1) => { const L = Object.entries(SETS[name]), w = W / L.length, h = H / 2; r.setScissorTest(true); l.innerHTML = '';
+  L.forEach(([k, f], i) => { n.group.position.set(0, 0, 0); n.reset(); f(); const p = n.group.position; sun.position.set(p.x + 3, 7, p.z + -3); sun.target.position.copy(p);
+    for (const v of [0, 1]) { cam.aspect = w / h; cam.fov = Math.min(60, (w < h ? 32 * h / w * .62 : 32) * close); cam.updateProjectionMatrix(); const d = v ? 1 : -1; cam.position.set(p.x + d * (v ? 1.6 : .9), p.y + (v ? 1.5 : 2.3), p.z + d * 4.4); cam.lookAt(p.x, p.y + .9, p.z); const y = v ? 0 : h; r.setViewport(i * w, y, w, h); r.setScissor(i * w, y, w, h); r.render(S, cam); }
+    l.innerHTML += `<span style="left:${i * w + 6}px;top:4px">${k}</span>`; }); return r.info.render; };
+if (set === 'live') { let t0 = performance.now(); const ca = new THREE.PerspectiveCamera(62, W / H, .1, 200); const ks = {}; onkeydown = e => { ks[e.key] = 1; const m = { 1: 'attack1', 2: 'attack2', 3: 'attack3', 4: 'super', 5: 'hit', 6: 'die', 7: 'victory' }[e.key]; if (m) n.play(m); if (e.key === 'r') n.reset(); }; onkeyup = e => ks[e.key] = 0;
+  (function f(t) { requestAnimationFrame(f); const dt = Math.min(.05, (t - t0) / 1e3 || 0); t0 = t; const sp = ks.w ? ks.Shift || ks.W ? 8 : 4 : 0; n.group.position.z = (n.group.position.z + sp * dt); n.update(dt, { speed: sp, battle: !!ks.b, dashing: !!ks.q }); const p = n.group.position; sun.position.set(p.x + 3, 7, p.z - 3); sun.target.position.copy(p); ca.position.set(p.x, 2.6, p.z - 5.5); ca.lookAt(p.x, 1.2, p.z + 1); r.render(S, ca); })(); }
+else { sheet(set); }
+window.READY = true;
+</script>

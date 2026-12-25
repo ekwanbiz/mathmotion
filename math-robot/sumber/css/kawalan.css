@@ -1,0 +1,32 @@
+/* Kawalan sentuhan. Dipaparkan hanya bila permainan aktif dan peranti disentuh. */
+#kanvas, #lapis { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.kw {
+  --s: clamp(78px, 22vmin, 100px);
+  --kn: max(14px, env(safe-area-inset-right)); --kr: max(16px, env(safe-area-inset-left)); --bw: calc(16px + env(safe-area-inset-bottom));
+  display: none; position: fixed; inset: 0; pointer-events: none; touch-action: none; overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.kw.kw-aktif.kw-sentuh { display: block; }
+.kw-btn {
+  position: absolute; padding: 0; border: 0; background: none; pointer-events: auto; touch-action: none; opacity: .86;
+  width: calc(var(--s) * .76); height: calc(var(--s) * .76); -webkit-tap-highlight-color: transparent; transition: transform .07s;
+}
+.kw-btn svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.kw-btn.kw-tekan { transform: translateY(2px) scale(.93); opacity: 1; }
+.kw-serang { width: var(--s); height: var(--s); right: var(--kn); bottom: var(--bw); }
+.kw-dash { right: calc(var(--kn) + var(--s) + 10px); bottom: calc(var(--bw) - 2px); }
+.kw-lompat { right: calc(var(--kn) + var(--s) * .3); bottom: calc(var(--bw) + var(--s) + 10px); }
+.kw-sejuk .kw-ikon { opacity: .4; }
+.kw-joy {
+  position: absolute; left: calc(var(--kr) + 6px); bottom: calc(var(--bw) + 4px); width: 128px; height: 128px; box-sizing: border-box;
+  border-radius: 50%; border: 5px solid #fff; outline: 3px solid #0c1a3a; background: rgba(12, 26, 58, .42); opacity: .6;
+}
+.kw-joy i {
+  position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px; box-sizing: border-box; border-radius: 50%;
+  background: #1f6bff; border: 5px solid #fff; outline: 3px solid #0c1a3a;
+}
+.kw-joy.kw-pegang { opacity: .92; }
+.kw-joy.kw-lari { border-color: #ffc928; }
+@media (orientation: portrait) { .kw { --bw: calc(30px + env(safe-area-inset-bottom)); } }
+@media (max-width: 380px), (max-height: 380px) { .kw-joy { width: 116px; height: 116px; } .kw-joy i { width: 52px; height: 52px; margin: -26px; } }
+@media (prefers-reduced-motion: reduce) { .kw-btn { transition: none; } }

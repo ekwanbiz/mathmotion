@@ -1,0 +1,25 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><title>Uji UI</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../css/style.css"><style>body{background:linear-gradient(#7fb6e8 50%,#8f9db5 50%)}#kanvas{display:none}</style>
+<canvas id="kanvas"></canvas><div id="kawalan"></div><div id="ui"></div>
+<script type="module">
+import { UI } from '../js/ui.js'; import { NAIK_TARAF } from '../js/config.js';
+const p = new URLSearchParams(location.search), s = p.get('skrin') || 'menu', log = window.log = [];
+const d = { coins: +(p.get('coins') ?? 128), taraf: { laser: 2, armor: 1, tenaga: 5, laju: 3 }, buka: 3, bintang: [3, 2, 0, 0, 0], bunyi: true, kualiti: 'auto' };
+const h = new Proxy({ dataSimpan: () => d, bunyi: on => { d.bunyi = on; }, menu: () => ui.skrin('menu'), kualiti: q => { d.kualiti = q; },
+  beli(k) { const c = NAIK_TARAF[k].kos[d.taraf[k]]; if (!(d.coins >= c)) return false; d.coins -= c; d.taraf[k]++; return true; } },
+  { get: (o, k) => (...a) => { if (k !== 'dataSimpan') log.push([k, ...a]); return o[k]?.(...a); } });
+const ui = window.ui = new UI(h); ui.skrin('menu');
+const hasil = { arena: +(p.get('arena') ?? 1), score: 2450, coins: 86, betul: 14, salah: 2, comboMaks: 9, bintang: 2, terakhir: p.has('terakhir') };
+if (s !== 'menu') ui.skrin(s, hasil);
+if (s === 'main' || s === 'jeda') {
+  ui.hud({ hp: 74, hpMaks: 100, energy: 52, energyMaks: 100, score: 1250, coins: 128, combo: 5 });
+  ui.sasaran(p.has('bos') ? { id: 2, nama: 'MEGA TITAN', hp: 300, hpMaks: 420, bos: true } : { id: 1, nama: 'Warrior Bot', hp: 60, hpMaks: 95 });
+  if (!p.has('tiada')) ui.soalan({ teks: '12 + 8 = ?', pilihan: [18, 20, 22] });
+  if (p.has('jawab')) ui.keputusan(+p.get('jawab'), 1, +p.get('jawab') === 1);
+  if (p.has('petunjuk')) ui.petunjuk('Tekan jawapan betul untuk tembak laser');
+  if (p.has('pesan')) ui.pesan('Energy rendah. Kutip kristal!', 99);
+  if (p.has('gel')) { ui.soalan(null); ui.gelombang(2, 3); }
+  if (p.has('kena')) ui.kena();
+}
+await document.fonts.ready; await new Promise(r => setTimeout(r, p.has('gel') ? 500 : 1300)); window.sedia = true;
+</script></html>

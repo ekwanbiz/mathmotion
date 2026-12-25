@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Math Explorer: Lost World</title>
+<meta name="claude:search" content="Math Explorer: Lost World ialah permainan pengembaraan 3D untuk pelajar. Pemain meneroka hutan Mystery Jungle, membaiki jambatan dengan pola nombor, melompat batu di jurang, memanjat tebing, membuka pintu kuil dan mencari artifak. Boleh dimainkan di telefon dan komputer. A 3D third-person math adventure game.">
+<meta name="description" content="Permainan pengembaraan 3D untuk pelajar: teroka hutan, cari artifak dan selesaikan teka-teki matematik di dalam dunia permainan 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3b2d'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='16' fill='%23ffc83d'/%3E%3Cellipse cx='32' cy='32' rx='5' ry='14' fill='%2314231f'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bowlby One";src:url(vendor/fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(vendor/fonts/barlow-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(vendor/fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(vendor/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:800;src:url(vendor/fonts/barlow-latin-800-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--leaf:#1f6b45;--leaf-deep:#0f3b2d;--ink:#14231f;--paper:#fff1d0;--paper-2:#f3dcab;--gold:#ffc83d;--gold-deep:#c98412;--coral:#f0603f;--river:#2bb3c0;--muted:#6b6a50}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--leaf-deep);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+#load{position:fixed;inset:0;z-index:90;display:grid;place-content:center;gap:14px;justify-items:center;background:var(--leaf-deep);color:var(--paper);text-align:center;transition:opacity .6s}
+#load.off{opacity:0;pointer-events:none}
+#load b{font:400 clamp(30px,8vw,54px)/1 "Bowlby One",sans-serif;color:var(--gold)}
+#load p{margin:0;font-weight:600}
+#load i{display:block;width:min(280px,70vw);height:10px;border-radius:5px;background:#0a2a20;overflow:hidden}
+#load i span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.bagi{position:fixed;top:calc(16px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));z-index:21;--claude-background:#d39a55;--claude-color:#14231f;--claude-radius:10px;--claude-height:44px;--claude-font-family:Barlow,sans-serif}
+html:not(.ui-off) .bagi,body:has(.ui-has-panel) .bagi,body:has(#load) .bagi{display:none}
+.fail{position:fixed;inset:auto 16px 16px;z-index:99;padding:16px;border-radius:12px;background:var(--paper);font-weight:600;text-align:center}
+</style>
+<link rel="stylesheet" href="css/ui.css"><link rel="stylesheet" href="css/challenge.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Dunia permainan 3D"></canvas>
+<div id="touch"></div><div id="ui"></div><div id="puzzle"></div><claude-share class="bagi"></claude-share>
+<div id="load" role="status"><b>Math Explorer</b><p id="load-t">Membuka peta</p><i><span id="load-b"></span></i></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+import { mula } from './t1-lib.mjs';
+const { p, ctx, tutup } = await mula({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }); const ev = (f, a) => p.evaluate(f, a); const c = await ctx.newCDPSession(p);
+await ev(() => { kosong(0); letak(-12, 0); window.M = spawn('heavy', 0, 10); L(40); M.cd = 1e9; window.E = []; for (const n of ['pointerdown', 'pointerup', 'pointercancel']) addEventListener(n, e => E.push(n + e.pointerId + '@' + (e.target.className?.baseVal ?? e.target.className ?? e.target.id)), true); });
+const b = async s => { const r = await p.locator(s).boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }; const j = { ...await b('.kw-joy'), id: 1 }, s = { ...await b('.kw-serang'), id: 2 }; const k = (type, touchPoints) => c.send('Input.dispatchTouchEvent', { type, touchPoints });
+await k('touchStart', [j]); await k('touchStart', [j, s]); await k('touchMove', [{ ...j, x: j.x + 60 }, s]); await ev(() => L(5));
+await k('touchEnd', [s]); console.log(await ev(() => { const h = M.hp; L(20); return [E, h, M.hp, __game.G.badan.vel.x, __game.G.badan.vel.z, __game.G.energy]; })); await k('touchEnd', []); console.log(await ev(() => { L(30); return [E, __game.G.badan.vel.x, __game.G.badan.vel.z]; })); await tutup();

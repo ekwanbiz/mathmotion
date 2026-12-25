@@ -1,0 +1,17 @@
+{
+  "name": "math-robot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tests/e2e.mjs",
+    "bina": "node alat/bina-satu-fail.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@fontsource/russo-one": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three": "^0.187.0"
+  }
+}

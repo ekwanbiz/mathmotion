@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#445"><script type="module">
+// Helaian musuh: ?t=ronin,kappa&p=idle,battle,walk,attack:.42&yaw=.5&fit=1&cols=5  (pose: idle|walk|battle|<klip>:<masa>|phaseN atau gabung "attack:.42/3" = fasa 3)
+import * as THREE from '../vendor/three.module.min.js'; import { createEnemy, createBoss, ENEMY_TYPES, BOSS_TYPES } from '../js/enemies.js';
+const q = new URLSearchParams(location.search), types = (q.get('t') || ENEMY_TYPES.join()).split(','), poses = (q.get('p') || 'idle').split(','), yaw = +(q.get('yaw') ?? .5), cells = []; for (const t of types) for (const p of poses) cells.push([t, p]);
+const n = cells.length, cols = +(q.get('cols') || Math.ceil(Math.sqrt(n * innerWidth / innerHeight))), rows = Math.ceil(n / cols), W = innerWidth / cols, H = innerHeight / rows;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.shadowMap.enabled = true; r.autoClear = false; document.body.append(r.domElement); r.setScissorTest(true); window.INFO = {};
+cells.forEach(([type, pose], i) => {
+  const boss = BOSS_TYPES.includes(type), e = boss ? createBoss(type) : createEnemy(type), [pp, ph] = pose.split('/'), [name, at] = pp.split(':'); if (ph) e.setPhase(+ph); e.t = 1; e.ph = 1.2;
+  const o = { speed: name === 'walk' ? 2.5 : 0, battle: name === 'battle' }; for (let k = 0; k < 40; k++) e.update(.03, o); if (at) { e.play(name); let left = +at; while (left > 1e-6) { const d = Math.min(.02, left); e.update(d, { battle: true }); left -= d; } }
+  let tri = 0; e.group.traverse(m => { if (m.isMesh) tri += m.geometry.attributes.position.count / 3; }); INFO[type] = [e.meshes, tri, e.height];
+  const s = new THREE.Scene(); s.background = new THREE.Color(q.get('bg') || '#7d92a0'); s.add(new THREE.HemisphereLight(0xdfe8ff, 0x55503f, 1.7)); const L = new THREE.DirectionalLight(0xfff0d8, 2.6), h = boss ? 6.2 : 2.3; L.position.set(3, 7, 5).multiplyScalar(2); L.castShadow = true; const c = L.shadow.camera; c.left = c.bottom = -h; c.right = c.top = h; L.shadow.mapSize.set(1024, 1024); L.shadow.normalBias = .03; s.add(L);
+  const f = new THREE.Mesh(new THREE.CircleGeometry(h * .8, 32).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b7350 })); f.receiveShadow = true; s.add(f); e.group.rotation.y = yaw; s.add(e.group);
+  if (boss) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.3, 1.1), new THREE.MeshLambertMaterial({ color: 0x111111 })); m.position.set(2.4, .85, 2.4); s.add(m); }
+  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 100), D = +(+q.get('d') || (boss ? 15 : 5.4)); cam.position.set(0, h * +(q.get('cy') || .55), D); cam.lookAt(0, h * +(q.get('ly') || .47), 0);
+  const x = (i % cols) * W, y = innerHeight - (Math.floor(i / cols) + 1) * H; r.setViewport(x, y, W, H); r.setScissor(x, y, W, H); r.clear(); r.render(s, cam);
+  const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x + 6}px;top:${Math.floor(i / cols) * H + 4}px;font:12px sans-serif;color:#fff`; d.textContent = `${type} ${pose} m${e.meshes} t${tri}`; document.body.append(d);
+}); window.READY = true;
+</script>

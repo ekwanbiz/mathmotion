@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style><script type="module">
+import * as THREE from '../lib/three.js';
+import { ciptaRobotPemain } from '../js/robot.js';
+const K=new URLSearchParams(location.search), kualiti=K.get('k')||'tinggi';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;const s=new THREE.Scene();s.background=new THREE.Color(0x33415c);
+s.environment=new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(),.04).texture;s.environmentIntensity=.6;
+const L=new THREE.DirectionalLight(0xffffff,2.2);L.position.set(4,9,7);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-9,right:9,top:9,bottom:-9});L.shadow.normalBias=.03;s.add(L);
+const lantai=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x55617a,roughness:.6}));lantai.rotation.x=-Math.PI/2;lantai.receiveShadow=true;s.add(lantai);
+const jalan=(R,t,o={})=>{for(let i=0;i<Math.round(t*60);i++)R.update(1/60,{laju:0,maks:8.6,diTanah:true,vy:0,dash:false,...o});};
+const penuh={laser:5,armor:5,tenaga:5,laju:5};
+const P=[ // x, z, yaw, tindakan
+ [-6,0,.25,R=>jalan(R,1)],[-3.8,0,2.6,R=>jalan(R,1)],[-1.2,0,1.2,R=>jalan(R,1.02,{laju:8.6})],[1.5,0,1.1,R=>{jalan(R,1);R.main('serangKuat');jalan(R,.2)}],[4,0,.2,R=>{R.pose('menang');jalan(R,2.03)}],[6,0,-.5,R=>{R.pose('kalah');jalan(R,2)}],
+ [-6,3.6,3.14,R=>{R.setTaraf(penuh);jalan(R,1)}],[-3.8,3.6,2.9,R=>jalan(R,1.16,{laju:8.6})],[-1.2,3.6,1.2,R=>jalan(R,.5,{diTanah:false,vy:7})],[1.5,3.6,1.3,R=>{jalan(R,1);jalan(R,.2,{dash:true,laju:21})}],[4,3.6,.4,R=>{jalan(R,1);R.main('salah');jalan(R,.3)}],[6,3.6,.6,R=>{R.setTaraf(penuh);jalan(R,1);R.main('kena');jalan(R,.1)}]];
+const v=new THREE.Vector3(),q=new THREE.Vector3();
+P.forEach(([x,z,y,f],i)=>{const R=ciptaRobotPemain({kualiti});R.group.position.set(x,0,z);R.group.rotation.y=y;s.add(R.group);f(R);
+ if(i===3||i===0){if(i===0){R.main('serang');} R.group.updateMatrixWorld(true);R.muzzle.getWorldPosition(v);R.muzzle.getWorldDirection(q);const a=q.clone().applyAxisAngle(new THREE.Vector3(0,1,0),-y);console.warn('muncung',i,v.clone().sub(R.group.position).applyAxisAngle(new THREE.Vector3(0,1,0),-y).toArray().map(n=>n.toFixed(2)).join(),'arah',a.toArray().map(n=>n.toFixed(2)).join());
+  if(i===0)jalan(R,1.5);}});
+const dekat=K.get('d');
+s.updateMatrixWorld(true);s.children.filter(o=>o.name==='robotPemain').forEach((g,i)=>{let m=9;for(const n of ['jari','laras','kakiL','kakiR']){const o=g.getObjectByName(n);for(const e of n==='jari'?[[0,-.14,0]]:n==='laras'?[[.2,-.33,0],[-.2,-.33,0],[0,-.33,.2],[0,-.33,-.2]]:[[0,-.2,.34],[0,-.2,-.2]])m=Math.min(m,o.localToWorld(q.set(...e)).y);}if(m<-.02)console.warn('tembus lantai',i,m.toFixed(2));});
+const c=new THREE.PerspectiveCamera(dekat?24:26,innerWidth/innerHeight,.1,100);
+if(dekat!==null){const p=P[+dekat];c.position.set(p[0]+(K.get('dx')||0)*1,2.4,p[1]+7);c.lookAt(p[0],1.2,p[1]);s.children.filter(o=>o.name==='robotPemain').forEach((g,i)=>g.visible=i===+dekat);}
+else{c.position.set(0,7,17.5);c.lookAt(0,.9,1.9);}
+r.info.autoReset=true;r.render(s,c);console.warn('panggilan',r.info.render.calls,'segi tiga',r.info.render.triangles);window.sedia=true;
+</script>

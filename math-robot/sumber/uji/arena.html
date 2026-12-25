@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:"Russo One";src:url(../fonts/russo-one.woff2)}body{margin:0;background:#000}</style><script type="module">
+// ?id=latihan&q=tinggi|rendah&dari=mula|x,y,z,tx,ty,tz&t=2
+import * as THREE from '../lib/three.js';
+import { binaArena } from '../js/arena.js';
+const u=new URLSearchParams(location.search),id=u.get('id')||'latihan',kualiti=u.get('q')||'tinggi';
+await document.fonts.load('40px "Russo One"');
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(),.04).texture;s.environmentIntensity=.55;
+const A=binaArena(id,{scene:s,kualiti});
+const c=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,260);
+// Boneka: pemain (biru/putih), musuh (merah + hitam)
+const boneka=(x,y,z,a,b,h=2.3,j=.6)=>{const g=new THREE.Group(),M=k=>new THREE.MeshStandardMaterial({color:k,roughness:.4,metalness:.3});
+ const p=new THREE.Mesh(new THREE.CapsuleGeometry(j,h/2-j,6,16),M(a)),q=new THREE.Mesh(new THREE.CapsuleGeometry(j*.95,h/2-j,6,16),M(b));p.position.y=h*.7;q.position.y=h*.26;for(const m of[p,q]){m.castShadow=true;m.receiveShadow=true;g.add(m)}g.position.set(x,y,z);s.add(g)};
+const m=A.mula,dx=Math.sin(m.yaw),dz=Math.cos(m.yaw);
+boneka(m.x,0,m.z,0xf4f7fb,0x1f6bff);boneka(m.x+dx*9+dz*3,0,m.z+dz*9-dx*3,0xe3172a,0x17181d,2.4,.8);boneka(m.x+dx*14-dz*4,0,m.z+dz*14+dx*4,0xe3172a,0x17181d,1.5,.5);
+if(id==='titan'&&!u.has('kecil'))boneka(0,0,0,0xe3172a,0x17181d,6.5,2);
+const d=u.get('dari');if(d&&d!=='mula'){const v=d.split(',').map(Number);c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);}
+else{c.position.set(m.x-dx*7,3.5,m.z-dz*7);c.lookAt(m.x+dx*4,1.7,m.z+dz*4);}
+const P=new THREE.Vector3(m.x,0,m.z);if(d&&d!=='mula')P.set(c.position.x*.5,0,c.position.z*.5);
+const t=+u.get('t')||2;for(let i=0;i<20;i++)A.update(t/20,i*t/20,P);
+r.render(s,c);
+// Semak titik
+const ralat=[];
+const kena=(p,rr,y=0)=>A.colliders.filter(k=>k.y1>y+.02&&k.y0<y+2.3&&(k.jenis==='kotak'?Math.hypot(Math.max(0,Math.abs(p.x-k.x)-k.sx/2),Math.max(0,Math.abs(p.z-k.z)-k.sz/2))<rr:Math.hypot(p.x-k.x,p.z-k.z)<k.r+rr));
+const dalam=(p,rr)=>A.batas.jenis==='bulat'?Math.hypot(p.x,p.z)+rr<=A.batas.r:Math.abs(p.x)+rr<=A.batas.x&&Math.abs(p.z)+rr<=A.batas.z;
+const titik=[['mula',m],...A.titikMusuh.map((p,i)=>['musuh'+i,p]),...A.titikKristal.map((p,i)=>['kristal'+i,p])];
+for(const[n,p]of titik){if(!dalam(p,1.3))ralat.push(n+' luar batas');const k=kena(p,p.y?0.2:1.3,p.y||0);if(k.length)ralat.push(n+' kena '+JSON.stringify(k[0]));if(p.y&&!A.colliders.some(k=>Math.abs(k.y1-p.y)<.05&&k.jenis==='kotak'&&Math.abs(p.x-k.x)<k.sx/2&&Math.abs(p.z-k.z)<k.sz/2))ralat.push(n+' terapung');}
+if(kena({x:0,z:0},9.9).length)ralat.push('tengah tidak lapang');
+if(A.titikMusuh.length<6||A.titikKristal.length<8)ralat.push('titik kurang');
+if(!A.colliders.some(k=>k.y1<=1.6))ralat.push('tiada pelantar rendah');
+const info={id,kualiti,panggilan:r.info.render.calls,segitiga:r.info.render.triangles,ralat};
+let tiris='-';if(u.has('buang')){const g0=r.info.memory.geometries;A.dispose();r.render(s,c);tiris=`geo ${g0}->${r.info.memory.geometries} tex ${r.info.memory.textures} anak ${s.children.length}`;}
+console.warn('INFO',JSON.stringify(info),tiris);window.sedia=true;
+</script>

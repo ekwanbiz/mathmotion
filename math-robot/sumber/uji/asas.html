@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style><script type="module">
+import * as THREE from '../lib/three.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;const s=new THREE.Scene();s.background=new THREE.Color(0x8899aa);
+s.environment=new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(),.04).texture;
+const c=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);c.position.set(3,3,6);c.lookAt(0,1,0);
+s.add(new THREE.Mesh(new THREE.RoundedBoxGeometry(2,2,2,4,.3),new THREE.MeshStandardMaterial({color:0x1f6bff,metalness:.3,roughness:.4})));
+r.render(s,c);window.sedia=true;
+</script>

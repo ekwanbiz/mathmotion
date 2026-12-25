@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Ujian UI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../css/style.css"></head><body>
+<canvas id="game"></canvas><div id="ui"><p class="boot" id="boot">Memuatkan</p></div>
+<script type="module">
+// Buka ui.html?s=soalan|hud|boss|salah|tajuk|tajukbaru|jeda|kalah|tamat|cara|muat|sepanduk
+import { UI } from '../js/ui.js'; import { Input } from '../js/input.js';
+const c = document.getElementById('game'), root = document.getElementById('ui');
+const lukis = () => {   // latar palsu: langit, bukit, buluh, laluan dan ninja di tempat kamera sebenar
+  const w = c.width = innerWidth, h = c.height = innerHeight, g = c.getContext('2d'), H = h * .42;
+  let s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, '#7fa9b8'); s.addColorStop(1, '#e6d9b0'); g.fillStyle = s; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#86a39a'; g.beginPath(); g.moveTo(0, H); g.lineTo(w * .3, H * .5); g.lineTo(w * .6, H); g.lineTo(w * .85, H * .6); g.lineTo(w, H); g.fill();
+  g.fillStyle = '#5d7d45'; g.fillRect(0, H, w, h); g.fillStyle = '#b39468'; g.beginPath(); g.moveTo(w * .46, H); g.lineTo(w * .54, H); g.lineTo(w * .9, h); g.lineTo(w * .1, h); g.fill();
+  for (let i = 0; i < 40; i++) { const x = (i * 97) % w; if (Math.abs(x - w / 2) < w * .13) continue; g.fillStyle = i % 2 ? '#4d7a3c' : '#6b9a4c'; g.fillRect(x, 0, 5 + i % 5, H + 20 + i % 7 * 12); }
+  const y = h * .47, k = h * .0028; g.fillStyle = '#7c3a28'; g.fillRect(w / 2 - 11 * k, y - 24 * k, 22 * k, 42 * k);
+  g.fillStyle = '#16171c'; g.fillRect(w / 2 - 14 * k, y, 28 * k, 66 * k); g.beginPath(); g.arc(w / 2, y - 8 * k, 12 * k, 0, 7); g.fill(); g.fillStyle = '#c8371f'; g.fillRect(w / 2 - 14 * k, y + 28 * k, 28 * k, 5 * k);
+}; lukis(); addEventListener('resize', lukis);
+const ui = window.ui = new UI(root), input = window.input = new Input(c, root), log = window.log = [];
+for (const e of ['start', 'newgame', 'world', 'resume', 'pause', 'restart', 'menu', 'answer', 'buy', 'mute', 'quality', 'retry', 'next']) ui.on(e, v => log.push(v === undefined ? e : e + ':' + v));
+const st = window.st = { v: 1, level: 4, xp: 130, coins: 185, score: 4280, bestCombo: 9, world: 2, area: 1, unlocked: 2, cleared: [1], upgrades: { hp: 2, atk: 1, def: 5 }, stats: { right: 41, wrong: 7, byWorld: { 1: { right: 30, wrong: 3 }, 2: { right: 11, wrong: 4 } } }, muted: false, low: false };
+const baru = { ...st, level: 1, xp: 0, coins: 0, score: 0, world: 1, area: 0, unlocked: 1, cleared: [], upgrades: { hp: 0, atk: 0, def: 0 }, stats: { right: 0, wrong: 0, byWorld: {} } };
+const hud = () => { ui.hud(true); ui.hp(92, 170); ui.xp(130, 240, 4); ui.coins(185); ui.score(4280); ui.combo(5); ui.mission('Kalahkan musuh di Kampung Sungai', '1 daripada 2 tewas'); ui.objective(.6, 42); };
+const Q = { text: '125 − 48 = ?', choices: ['77', '83', '173'], correct: 0, label: 'Tambah dan tolak' }, L = { text: 'Jika x = 4, nilai 3x + 2x ialah?', choices: ['3x + 12', '20', '−14'], correct: 1, label: 'Serangan khas: Nafas Api' };
+const S = window.S = {
+  hud() { hud(); ui.toast('8 syiling', 'coin'); ui.toast('Tahap naik ke 4', 'good'); },
+  soalan() { hud(); ui.enemy({ nama: 'Kappa Sungai', hp: 32, max: 50 }); ui.question(Q); ui.timer(.62); input.setCooldown('dash', .6); },
+  boss() { hud(); ui.hp(30, 170); ui.enemy({ nama: 'Naga Ryujin', hp: 310, max: 500, boss: true, phase: 2 }); ui.question(L); ui.timer(.22); },
+  salah() { S.soalan(); ui.answerResult(1, 0, '125 − 48: tolak 50 jadi 75, kemudian tambah 2 jadi 77.'); },
+  sepanduk() { hud(); ui.banner('Raja Oni', 'Gelanggang Oni', 999); },
+  tajuk() { ui.title(st); }, tajukbaru() { ui.title(baru); }, cara() { ui.title(baru); ui._help(true); },
+  jeda() { hud(); ui.pause(st); }, kalah() { hud(); ui.gameover({ score: 4280, right: 6, wrong: 4 }); },
+  tamat() { hud(); ui.cleared({ world: 1, nama: 'Hutan Buluh', score: 4280, right: 30, wrong: 3, coins: 185, hasNext: true }); }, muat() { ui.loading(.6, 'Menanam buluh'); },
+};
+S.panjang = () => { hud(); ui.enemy({ nama: 'Golem Lava', hp: 90, max: 120 }); ui.question({ text: 'Permudahkan 6(x + 5) + 3x + 1', choices: ['9x + 31', '9x + 6', '15x + 40'], label: 'Algebra' }); ui.timer(.5); };
+S.kotak = () => { hud(); ui.enemy({ nama: 'Ronin Sesat', hp: 40, max: 60 }); ui.question({ text: '□ + (−15) = −32', choices: ['−17', '17', '−47'], label: 'Integer' }); ui.timer(.5); };
+S[new URLSearchParams(location.search).get('s') || 'soalan']();
+document.fonts.ready.then(() => setTimeout(() => window.READY = true, 600));
+</script></body></html>

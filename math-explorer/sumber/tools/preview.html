@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:"Bowlby One";src:url(/vendor/fonts/bowlby-one-latin-400-normal.woff2)}body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script><script type="module">
+import * as THREE from 'three'; import * as L from '/js/world/jungle/layout.js';
+await document.fonts.load('40px "Bowlby One"');
+const q = new URLSearchParams(location.search), v = (k, d) => (q.get(k) || d).split(',').map(Number);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.outputColorSpace = THREE.SRGBColorSpace; document.body.append(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 400);
+try {
+  const m = await import(q.get('m')), fn = q.get('fn'), wantsScene = fn !== 'createExplorer', api = wantsScene ? m[fn](scene, { quality: 'high' }) : m[fn]();
+  if (api.object) scene.add(api.object);
+  if (fn !== 'createEnvironment') { scene.background = new THREE.Color(0x9fdcd8); scene.add(new THREE.HemisphereLight(0xcdeeff, 0x58724a, 1.6)); const s = new THREE.DirectionalLight(0xffe2b0, 2.6); s.position.set(20, 40, 30); scene.add(s); }
+  if (q.has('ground')) { const g = new THREE.PlaneGeometry(L.SIZE, L.SIZE, L.SIZE, L.SIZE).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, L.GRID[i]); g.computeVertexNormals(); scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x79b553 }))); }
+  cam.position.set(...v('cam', '3,2.5,5')); cam.lookAt(...v('look', '0,1,0'));
+  if (q.get('eval')) await new Function('api', 'scene', 'THREE', 'L', 'cam', 'return (async()=>{' + q.get('eval') + '})()')(api, scene, THREE, L, cam);
+  const T = +(q.get('t') || 1); for (let t = 0; t < T; t += 1 / 30) api.update?.(1 / 30, wantsScene ? t : (window.anim || { state: 'idle', speed: 0, vy: 0, landed: 0, carrying: false }), cam.position);
+  r.render(scene, cam); window.info = r.info.render.calls + ' draw calls, ' + r.info.render.triangles + ' tris';
+} catch (e) { console.error(e.stack || e); }
+window.done = 1;
+</script>

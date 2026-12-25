@@ -1,0 +1,5 @@
+<!DOCTYPE html><body style="margin:0"><script type="module">
+import * as THREE from '../vendor/three.module.min.js'; import {WorldKit} from '../js/kit.js'; import {WORLDS} from '../js/config.js';
+const r=new THREE.WebGLRenderer(); r.setSize(innerWidth,innerHeight); document.body.append(r.domElement); const s=new THREE.Scene(), c=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600); c.position.set(0,90,60); c.lookAt(0,0,-80);
+s.add(new THREE.HemisphereLight(0xffffff,0x445544,2.5)); const k=new WorldKit(WORLDS[0]); k.terrain((x,z,h,sd,pd,o)=>o.set(pd<2.2?0x9a7a50:sd<0?0x5a8040:0x2c4a2a)); k.add(new THREE.BoxGeometry(2,2,2),0xff0000,{x:0,y:1,z:-20}); k.glow(0,4,-20); k.finish(); s.add(k.root); r.render(s,c); window.READY=true;
+</script>

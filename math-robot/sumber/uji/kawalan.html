@@ -1,0 +1,34 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uji kawalan</title><link rel="stylesheet" href="../css/kawalan.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0c1a3a}#kanvas{position:fixed;inset:0;width:100%;height:100%}
+#soal{position:fixed;top:44px;left:50%;transform:translateX(-50%);width:min(94vw,460px);height:min(150px,34vh);background:#fff;border:4px solid #0c1a3a;box-sizing:border-box;font:700 22px sans-serif;text-align:center;pointer-events:none}
+#log{position:fixed;left:6px;top:4px;color:#fff;font:12px monospace;pointer-events:none}</style></head>
+<body><canvas id="kanvas"></canvas><div id="kawalan"></div><div id="soal">Panel soalan (contoh)</div><div id="log"></div>
+<!-- ?main=1 : gelung sebenar. Lalai: satu bingkai statik dengan kawalan sentuh dipaparkan. -->
+<script type="module">
+import * as THREE from '../lib/three.js';
+import { Kawalan } from '../js/kawalan.js'; import { Kamera } from '../js/kamera.js'; import { gerakBadan } from '../js/fizik.js'; import { PEMAIN as P } from '../js/config.js';
+const main = new URLSearchParams(location.search).has('main'), kanvas = document.getElementById('kanvas'), log = document.getElementById('log');
+const r = new THREE.WebGLRenderer({ canvas: kanvas, preserveDrawingBuffer: true }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .1, 260);
+scene.background = new THREE.Color(0x8fb4dd); scene.add(new THREE.HemisphereLight(0xffffff, 0x556677, 3), new THREE.GridHelper(60, 30, 0x1f6bff, 0x7788aa));
+const A = { batas: { jenis: 'bulat', r: 30 }, colliders: [{ jenis: 'kotak', x: 6, z: 8, sx: 5, sz: 5, y0: 0, y1: 1.6 }, { jenis: 'silinder', x: -6, z: 6, r: 1.5, y0: 0, y1: 5 }, { jenis: 'kotak', x: 0, z: 18, sx: 12, sz: 1, y0: 0, y1: 5 }] };
+const lantai = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshStandardMaterial({ color: 0x9aa6b5 })); lantai.rotation.x = -Math.PI / 2; lantai.position.y = -.01; scene.add(lantai);
+for (const c of A.colliders) { const h = c.y1 - c.y0, m = new THREE.Mesh(c.r ? new THREE.CylinderGeometry(c.r, c.r, h) : new THREE.BoxGeometry(c.sx, h, c.sz), new THREE.MeshStandardMaterial({ color: 0x55657d })); m.position.set(c.x, c.y0 + h / 2, c.z); scene.add(m); }
+const g = new THREE.Group(), b1 = new THREE.Mesh(new THREE.CapsuleGeometry(.6, 1.1), new THREE.MeshStandardMaterial({ color: 0x1f6bff })); b1.position.y = 1.15; g.add(b1); scene.add(g);
+const b = { pos: g.position, vel: new THREE.Vector3(), jejari: P.jejari, tinggi: P.tinggi, diTanah: true }, peristiwa = [];
+const kw = new Kawalan(kanvas, document.getElementById('kawalan'), { jawab: i => peristiwa.push('jawab' + i), jeda: () => peristiwa.push('jeda') }), km = new Kamera(cam);
+kw.aktif(true); kw.setSoalan(true); if (!main) kw.setSentuh(true);
+const saiz = () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 72 : 58; cam.updateProjectionMatrix(); }; addEventListener('resize', saiz); saiz(); km.reset(b.pos, 0);
+let dash = 0, sejuk = 0, ax = 0, az = 1;
+function langkah(dt) {
+  const k = kw.baca(), s = Math.sin(km.yaw), c = Math.cos(km.yaw), dx = s * k.y - c * k.x, dz = c * k.y + s * k.x, l = k.lari ? P.lari : P.jalan;
+  dash -= dt; sejuk -= dt; if (dx || dz) { ax = dx; az = dz; } if (k.dash && sejuk <= 0) { dash = P.dashMasa; sejuk = 1; } if (k.lompat && b.diTanah) { b.vel.y = P.lompat; b.diTanah = false; }
+  const a = 1 - Math.exp(-14 * dt), n = Math.hypot(ax, az) || 1; if (dash > 0) { b.vel.x = ax / n * 21; b.vel.z = az / n * 21; } else { b.vel.x += (dx * l - b.vel.x) * a; b.vel.z += (dz * l - b.vel.z) * a; }
+  b.vel.y -= P.graviti * dt; gerakBadan(b, dt, A); km.update(dt, { pos: b.pos, yaw: 0, laju: Math.hypot(b.vel.x, b.vel.z), kamX: k.kamX, kamY: k.kamY, sasaran: null }, A.colliders);
+  kw.setSejuk(Math.max(0, sejuk)); log.textContent = `${k.serang ? 'SERANG ' : ''}${k.lari ? 'lari ' : ''}yaw ${km.yaw.toFixed(2)} ${peristiwa.slice(-3)}`;
+  return { ...k };
+}
+kw.setSejuk(.4); langkah(0); if (!main) kw.setSejuk(.4); r.render(scene, cam);
+window.uji = { kw, km, b, langkah, peristiwa }; window.sedia = true;
+if (main) { let t0 = performance.now(); (function f() { requestAnimationFrame(f); const t = performance.now(); langkah(Math.min(.05, (t - t0) / 1000)); t0 = t; r.render(scene, cam); })(); }
+</script></body></html>

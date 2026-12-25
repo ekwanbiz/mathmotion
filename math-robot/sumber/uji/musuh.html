@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style><script type="module">
+import * as THREE from '../lib/three.js'; import { ciptaModelMusuh } from '../js/musuh-model.js';
+const kualiti = new URLSearchParams(location.search).get('k') || 'tinggi';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.setScissorTest(true);
+const env=new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(),.04).texture;
+const W=innerWidth,H=innerHeight;
+function pentas(terang=0x1a2030){const s=new THREE.Scene();s.background=new THREE.Color(terang);s.environment=env;s.environmentIntensity=.55;
+ const d=new THREE.DirectionalLight(0xffffff,2.4);d.position.set(5,11,9);d.castShadow=true;d.shadow.mapSize.set(1024,1024);Object.assign(d.shadow.camera,{left:-9,right:9,top:9,bottom:-9});d.shadow.bias=-.0006;d.shadow.normalBias=.03;s.add(d);
+ const l=new THREE.Mesh(new THREE.CircleGeometry(20,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x3a4256,roughness:.6}));l.receiveShadow=true;s.add(l);return s}
+function lukis(s,x,y,w,h,pos,sasar,fov=35){const c=new THREE.PerspectiveCamera(fov,w/h,.1,100);c.position.set(...pos);c.lookAt(...sasar);r.setViewport(x,H-y-h,w,h);r.setScissor(x,H-y-h,w,h);r.render(s,c);}
+const langkah=(m,t,o={})=>{for(let i=0;i<Math.round(t*60);i++)m.update(1/60,o)};
+{const s=pentas();[['mini',-5.2],['warrior',-3],['heavy',.2],['titan',4.6]].forEach(([j,x])=>{const m=ciptaModelMusuh(j,{kualiti});m.group.position.x=x;m.group.rotation.y=.25;langkah(m,.5);s.add(m.group);
+  console.warn(j,'segi tiga',m.group.children[0].geometry.attributes.position.count/3);
+  const b=new THREE.Box3();m.group.updateMatrixWorld(true);m.group.children[0].computeBoundingBox();console.warn(j,'tinggi',m.group.children[0].boundingBox.max.y.toFixed(2),'bawah',m.group.children[0].boundingBox.min.y.toFixed(2));});
+ lukis(s,0,0,W,H*.46,[0,4,17],[0,3.05,0],25);console.warn('draw call 4 musuh + bayang + lantai',r.info.render.calls);}
+const P=[ // jenis, tindakan
+ ['mini',m=>{m.main('hentak');langkah(m,.3)}],['mini',m=>{m.amaran(1);langkah(m,.6)}],['mini',m=>{m.main('tembak');langkah(m,.12)}],
+ ['warrior',m=>langkah(m,1.05,{laju:3})],['warrior',m=>{m.main('serang');langkah(m,.17)}],['warrior',m=>{m.main('serang');langkah(m,.3)}],['warrior',m=>{m.main('menang');langkah(m,.9)}],
+ ['heavy',m=>langkah(m,1.2,{laju:1.8})],['heavy',m=>{m.main('hentak');langkah(m,.33)}],['heavy',m=>{m.main('hentak');langkah(m,.48)}],['heavy',m=>{m.main('mati');langkah(m,.8)}],
+ ['titan',m=>{m.marah(true);langkah(m,2,{laju:1.6})}],['titan',m=>{m.main('tembak');langkah(m,.12)}],['titan',m=>{m.main('hentak');langkah(m,.5)}]];
+const kol=7,tw=W/kol,th=H*.27;
+P.forEach(([j,f],i)=>{const s=pentas(0x232b40),m=ciptaModelMusuh(j,{kualiti});m.group.rotation.y=.55;s.add(m.group);f(m);const h=m.tinggi;
+ lukis(s,(i%kol)*tw,H*.46+Math.floor(i/kol)*th,tw-2,th-2,[0,h*.75,h*2.7],[0,h*.52,0],34);if(i%2)m.dispose();});
+window.sedia=true;
+</script>
