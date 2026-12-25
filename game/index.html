@@ -22,7 +22,6 @@
 @font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url('../teras/fonts/nunito-latin-700-normal.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url('../teras/fonts/nunito-latin-800-normal.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url('../teras/fonts/nunito-latin-900-normal.woff2') format('woff2')}
-@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url('../teras/fonts/space-grotesk-latin-700-normal.woff2') format('woff2')}
 :root{color-scheme:dark;--bg:#0B0C18;--card:#15162A;--line:#2B2C4A;--h:#F1F0FF;--p:#A9A8CF;--brandM:#8B8BFF;--pil:#4F46E5}
 html.light{color-scheme:light;--bg:#FFFFFF;--card:#FFFFFF;--line:#E5E5E5;--h:#3C3C3C;--p:#6B6B6B;--brandM:#4F46E5}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -36,15 +35,24 @@ header{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-are
 header h1{font-size:26px;font-weight:900;letter-spacing:-.02em}
 main{padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
 h2{font-size:22px;font-weight:900;margin:28px 0 12px}
-/* dunia 3D: satu kad = lebar penuh; dua atau lebih = dua lajur */
-.dunia{display:grid;gap:16px}.dunia:has(a+a){grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.d{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:300px;padding:22px;border-radius:26px;border:2px solid #0D0530;border-bottom-width:8px;text-decoration:none;color:#F1EEFF;background:#1B0C4D}
-.d:active{transform:translateY(4px);border-bottom-width:4px}
-.d img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:50% 40%}
-.d:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1B0C4D 43%,#1B0C4D00 78%)}
-.d>*:not(img){position:relative;z-index:1}
-.d b{font:700 clamp(27px,2.7vw,36px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;max-width:10em}.d p{margin:8px 0 16px;color:#CFC8F2;max-width:20ch}
-.go{display:inline-flex;height:48px;align-items:center;padding:0 26px;border-radius:14px;background:#27E6FF;border-bottom:4px solid #12A9BF;color:#070320;font-weight:900}
+/* ===== Dunia Math ===== */
+html,body{overflow-x:clip}
+.tb{display:flex;gap:6px;margin-left:auto;padding:4px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card)}.tb button{border:0;background:none;border-radius:11px;height:38px;padding:0 16px;font-weight:900;color:var(--p);cursor:pointer}.tb [aria-pressed=true]{background:var(--pil);color:#fff}
+@media(max-width:480px){.tb button{padding:0 11px;font-size:14px}header h1{display:none}}
+[hidden]{display:none!important}
+/* pulau terapung: satu pulau satu game */
+.s1{background:linear-gradient(#8FDBFF,#5FB4F5 34%,#5C74E8 68%,#3A2C93);min-height:calc(100vh - 80px);position:relative;overflow:hidden;padding:26px 0 90px}
+.s1 .aw{position:absolute;width:260px;height:70px;border-radius:60px;background:#fff;opacity:.55}.s1 .aw:before,.s1 .aw:after{content:'';position:absolute;border-radius:50%;background:inherit}.s1 .aw:before{width:110px;height:110px;left:44px;top:-54px}.s1 .aw:after{width:84px;height:84px;right:46px;top:-36px}
+.s1 .lt{position:relative;max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(8,1fr);gap:18px 6px}
+.s1 .lt a{text-decoration:none;grid-column:span 2;position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.s1 .lt a:nth-child(7n+5){grid-column:2/span 2}.s1 .lt a:nth-child(2n){margin-top:44px}
+.s1 img{width:100%;height:auto;aspect-ratio:1/.95;object-fit:contain;object-position:50% 100%;animation:ap 5s ease-in-out infinite alternate;filter:drop-shadow(0 26px 16px #1a1f6a40);transition:scale .25s}.s1 .lt a:nth-child(3n) img{animation-delay:-2.2s;animation-duration:6s}.s1 .lt a:nth-child(3n+1) img{animation-delay:-3.6s}
+@keyframes ap{to{translate:0 -12px}}
+.nm{display:block;text-align:center;padding:8px 18px 9px;border-radius:18px;background:#fff;color:#2A2550;border-bottom:5px solid #cfd3ee;margin-top:5px;position:relative;font-size:18px;font-weight:900;line-height:1.15}.nm small{display:block;font-size:14px;font-weight:800;color:#5B5785}
+.s1 .lt a:focus-visible{outline:none}.s1 .lt a:focus-visible .nm{outline:4px solid #FFC800}
+@media(hover:hover){.s1 .lt a:hover img{scale:1.07}}
+@media(max-width:820px){.s1 .lt{grid-template-columns:repeat(4,1fr);padding:0 10px;gap:6px 0}.s1 .lt a:nth-child(n){grid-column:span 2;margin-top:0}.s1 .lt a:nth-child(2n){margin-top:78px;margin-bottom:-78px}.nm{font-size:15.5px;padding:7px 12px 8px;border-radius:15px}.nm small{font-size:13px}.s1{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){.s1 img{animation:none}}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .g{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-radius:20px;background:var(--card);border:2px solid var(--line);border-bottom-width:6px;cursor:pointer}
 .g:active{transform:translateY(4px);border-bottom-width:2px}
@@ -52,9 +60,7 @@ h2{font-size:22px;font-weight:900;margin:28px 0 12px}
 .g span{padding:11px 14px 13px;font-size:17px;font-weight:900;line-height:1.2}
 @media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-left:24px;padding-right:24px}header{padding-left:24px;padding-right:24px}}
 @media(min-width:1000px){.games{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}main{padding:26px 40px 50px}header{padding:18px 40px}header h1{font-size:30px}.g span{font-size:18px;padding:13px 16px 15px}}
-@media(min-width:1100px){.dunia:has(a:nth-child(3n+1):last-child) a:first-child{grid-column:1/-1}}
-@media(max-width:560px){.d{min-height:225px;padding:18px}.d p{margin:6px 0 12px;max-width:22ch;font-size:15px}.go{height:44px}}
-@media(hover:hover){.g:hover,.d:hover{filter:brightness(1.05)}}
+@media(hover:hover){.g:hover{filter:brightness(1.05)}}
 /* pilih soalan untuk satu game */
 dialog{width:min(560px,calc(100% - 24px));max-height:min(760px,calc(100dvh - 24px));padding:0;border:2px solid var(--line);border-bottom-width:7px;border-radius:26px;background:var(--card);color:var(--h);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0B0C18B8}
@@ -68,10 +74,10 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0B0
 </style>
 </head>
 <body>
-<header><a class="ck" id="bl" href="../#/" aria-label="Kembali"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Games</h1></header>
-<main>
- <section class="dunia" id="dunia" aria-label="Dunia 3D"></section>
- <h2>Game bebas</h2>
+<header><a class="ck" id="bl" href="../#/" aria-label="Kembali"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Games</h1><div class="tb" role="group" aria-label="Jenis game"><button type="button" data-tb="dunia" aria-pressed="true">Dunia Math</button><button type="button" data-tb="bebas" aria-pressed="false">Game bebas</button></div></header>
+<section id="dunia" class="s1" aria-label="Dunia Math"></section>
+<main id="bebas" hidden>
+ <h2 style="margin-top:4px">Pilih game, kemudian pilih bab</h2>
  <section class="games" id="games"></section>
 </main>
 <dialog id="dg" aria-labelledby="dgn"></dialog>
@@ -79,14 +85,15 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0B0
 <script src="../teras/ga.js"></script>
 <script src="senarai.js"></script>
 <script>
-/* dunia 3D: tambah satu baris di sini untuk setiap game besar baharu */
-const DUNIA=[{url:'../dimensi/',nama:'Math Dimension:<br>3D World',d:'Putar, buka dan lipat bentuk tiga dimensi.',gambar:'../dimensi/gambar.webp'},
- {url:'../koordinat3d/',nama:'Coordinate<br>World',d:'Terokai pulau koordinat, graf, jarak dan portal.',gambar:'../koordinat3d/gambar.webp'},
- {url:'../transformation-realm/',nama:'Transformation<br>Realm',d:'Translasi, pantulan dan putaran.',gambar:'../transformation-realm/gambar.webp'},
- {url:'../pattern-universe/',nama:'Pattern<br>Universe',d:'Cari pola tersembunyi di hutan ajaib.',gambar:'../pattern-universe/gambar.webp'},
- {url:'../ratio-racing/',nama:'Ratio<br>Racing',d:'Lumba kereta dengan nisbah yang tepat.',gambar:'../ratio-racing/gambar.webp'},
- {url:'../algebra-hacker/',nama:'Algebra<br>Hacker',d:'Selesaikan algebra, pecahkan kod.',gambar:'../algebra-hacker/gambar.webp'},
- {url:'../fraction-factory/',nama:'Fraction<br>Factory',d:'Jalankan kilang dengan pecahan.',gambar:'../fraction-factory/gambar.webp'}];
+/* Dunia Math: tambah satu baris di sini untuk setiap game baharu; gambar pulau-<pulau>.webp dilukis oleh alat/pulau */
+const DUNIA=[
+ {url:'../dimensi/',nama:'Math Dimension',topik:'Bentuk 3D dan bentangan',pulau:'dimensi'},
+ {url:'../koordinat3d/',nama:'Coordinate World',topik:'Koordinat dan graf',pulau:'koordinat'},
+ {url:'../transformation-realm/',nama:'Transformation Realm',topik:'Translasi, pantulan, putaran',pulau:'cermin'},
+ {url:'../pattern-universe/',nama:'Pattern Universe',topik:'Pola dan jujukan',pulau:'pola'},
+ {url:'../ratio-racing/',nama:'Ratio Racing',topik:'Nisbah',pulau:'laju'},
+ {url:'../algebra-hacker/',nama:'Algebra Hacker',topik:'Algebra',pulau:'timbang'},
+ {url:'../fraction-factory/',nama:'Fraction Factory',topik:'Pecahan',pulau:'pecahan'}];
 const GAMES=[
  {id:'lari',name:'Lari Pecut',d:'Lari, kutip syiling dan elak halangan. Bila soalan muncul, masuk lorong jawapan betul.',col:'#FBBF24'},
  {id:'tembak',name:'Tembak Angkasa',d:'Tembak meteor untuk markah. Bila soalan muncul, tembak asteroid jawapan betul.',col:'#A78BFA'},
@@ -105,7 +112,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let ting=1;try{const t=localStorage.getItem('terokamath-game-t')||localStorage.getItem('mathmotion-tab');if(t!=null&&/^[0-5]$/.test(t))ting=+t}catch(e){}
 const awal=SENARAI.find(s=>s.id===P.get('b'));if(awal)ting=awal.t;else if(P.get('b')==='asas')ting=0;else if(/^[0-5]$/.test(P.get('t')||''))ting=+P.get('t');
 try{const r=tmRole();$('#bl').href='../#/'+(r||'')}catch(e){}
-$('#dunia').innerHTML=DUNIA.map(g=>`<a class="d" href="${g.url}"><img src="${g.gambar}" alt=""><b>${g.nama}</b><p>${g.d}</p><span class="go">Main</span></a>`).join('');
+$('#dunia').innerHTML=`<i class="aw" style="left:-4%;top:9%"></i><i class="aw" style="right:-3%;top:26%;scale:1.2"></i><i class="aw" style="left:6%;top:52%;opacity:.25"></i><i class="aw" style="right:8%;top:76%;opacity:.16;scale:1.3"></i><div class="lt">${DUNIA.map((k,i)=>`<a href="${k.url}"><img src="pulau-${k.pulau}.webp" alt=""${i>7?' loading="lazy"':''}><span class="nm">${k.nama}<small>${k.topik}</small></span></a>`).join('')}</div>`;
+/* tab: ingat pilihan terakhir semasa pelayar dibuka, supaya butang Back kembali ke tab yang sama */
+const tab=t=>{document.querySelectorAll('[data-tb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tb===t));$('#dunia').hidden=t!=='dunia';$('#bebas').hidden=t!=='bebas';try{sessionStorage.setItem('terokamath-game-tab',t)}catch(e){}};
+document.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{tab(b.dataset.tb);scrollTo(0,0)});
+{let t='';try{t=sessionStorage.getItem('terokamath-game-tab')}catch(e){}tab(P.get('b')||t==='bebas'?'bebas':'dunia')}
 $('#games').innerHTML=GAMES.map((g,i)=>`<button type="button" class="g" data-i="${i}"><img src="${g.id}.webp" alt="" width="560" height="315"${i>5?' loading="lazy"':''}><span>${g.name}</span></button>`).join('');
 const dg=$('#dg');let g=null;
 function lukis(){

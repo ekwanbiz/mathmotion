@@ -39,6 +39,7 @@ const TMX = {
   'daripada': 'of', 'Pilih simulasi': 'Choose a simulation', 'Simulasi': 'Simulation', 'SIMULASI': 'SIMULATION', 'Mudah': 'Easy', 'Sederhana': 'Medium', 'Sukar': 'Hard',
   // peranan guru | murid (halaman utama)
   'Main games dan baca nota': 'Play games and read notes', 'Tekan logo TerokaMath bila-bila masa untuk tukar': 'Tap the TerokaMath logo any time to switch', 'Main sambil jawab soalan': 'Play while answering questions', 'Nota, simulasi dan latihan ikut bab': 'Notes, simulations and practice by chapter', 'Game bebas': 'Free play games', 'Putar, buka dan lipat bentuk tiga dimensi': 'Rotate, unfold and fold 3D shapes', 'Soalan tambah, tolak, darab dan bahagi. Makin lama makin susah': 'Addition, subtraction, multiplication and division questions that get harder', 'Tukar Murid atau Guru': 'Switch between Student and Teacher',
+  'Dunia Math': 'Math World', 'Pilih game, kemudian pilih bab': 'Pick a game, then a chapter',
   'Selamat datang ke': 'Welcome to', 'Siapakah anda?': 'Who are you?', 'SIAPAKAH ANDA?': 'WHO ARE YOU?', 'PILIH': 'CHOOSE', 'Saya Guru': "I'm a Teacher", 'Saya Murid': "I'm a Student",
   'Untuk mengajar di dalam kelas': 'For teaching in class', 'Untuk belajar dan meneroka sendiri': 'For learning and exploring on your own', 'Boleh ditukar bila-bila masa di halaman utama': 'You can change this any time on the home page',
   'Mod Guru': 'Teacher mode', 'Mod Murid': 'Student mode', 'Tukar ke Murid': 'Switch to Student', 'Tukar ke Guru': 'Switch to Teacher',
