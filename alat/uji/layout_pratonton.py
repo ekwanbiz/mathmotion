@@ -16,7 +16,7 @@ for f in('index.html','main.html'):
 os.makedirs(O+'dimensi');shutil.copy(R+'dimensi/gambar.webp',O+'dimensi');x=open(R+'dimensi/index.html').read().replace('href="/game/"','href="../game/index.html"');open(O+'dimensi/index.html','w').write(x)
 for q in('koordinat3d','transformation-realm','pattern-universe','ratio-racing','algebra-hacker','fraction-factory','math-ninja','math-robot','math-explorer'):
     os.makedirs(O+q);open(O+q+'/index.html','w').write(open(R+q+'/index.html').read().replace("a.href='/game/'","a.href='../game/index.html'"))
-for f in('asas.js','bahasa.js'):shutil.copy(R+'teras/'+f,O+'teras')
+for f in('asas.js','bahasa.js','kunci-game.js'):shutil.copy(R+'teras/'+f,O+'teras')
 shutil.copytree(R+'teras/fonts',O+'teras/fonts');shutil.copytree(R+'sk/ikon',O+'sk/ikon');os.makedirs(O+'icons');shutil.copy(R+'icons/logo.svg',O+'icons')
 for b in re.findall(r'"id": "(\w+)"',open(R+'game/senarai.js').read()):
     os.makedirs(O+b)

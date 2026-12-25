@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms" data-senarai-game>
 <head>
 <meta charset="utf-8"><script src="/teras/kunci.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -40,7 +40,7 @@ html,body{overflow-x:clip}
 .tb{display:flex;gap:6px;margin-left:auto;padding:4px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card)}.tb button{border:0;background:none;border-radius:11px;height:38px;padding:0 16px;font-weight:900;color:var(--p);cursor:pointer}.tb [aria-pressed=true]{background:var(--pil);color:#fff}
 @media(max-width:600px){.tb button{padding:0 9px;font-size:14px}header h1{display:none}}@media(max-width:430px){.tb{gap:2px;padding:3px}.tb button{padding:0 6px;font-size:13px;white-space:nowrap}header{gap:8px;padding-left:10px;padding-right:10px}}
 [hidden]{display:none!important}
-html.malam{color-scheme:dark;--bg:#070A1F;--card:#15123A;--line:#322C66;--h:#F3F1FF;--p:#B9B5E6}
+html.malam{color-scheme:dark;--brandM:#A9A6FF;--bg:#070A1F;--card:#15123A;--line:#322C66;--h:#F3F1FF;--p:#B9B5E6}
 /* pulau terapung: satu pulau satu game */
 .s1{background:radial-gradient(circle at 80% 33%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 95% 46%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 89% 95%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 84% 68%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 4% 60%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 32% 84%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 7% 21%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 15% 48%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 61% 32%,#fff 1.6px,#fff0 2.3px),radial-gradient(circle at 49% 70%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 14% 74%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 32% 2%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 94% 28%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 53% 36%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 24% 99%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 50% 21%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 98% 10%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 18% 80%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 80% 57%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 17% 17%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 1% 1%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 27% 28%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 22% 22%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 38% 41%,#fffb 1px,#fff0 1.7px),radial-gradient(circle at 26% 70%,#fffb 1px,#fff0 1.7px),radial-gradient(60% 34% at 84% 12%,#5B2BD988,#0000),radial-gradient(56% 34% at 10% 46%,#0E6FB888,#0000),radial-gradient(70% 34% at 72% 88%,#A0268F77,#0000),linear-gradient(#070A1F,#140F3A 45%,#241058);background-size:620px 620px,620px 620px,620px 620px,620px 620px,620px 620px,620px 620px,620px 620px,620px 620px,620px 620px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,430px 430px,auto,auto,auto,auto;min-height:calc(100vh - 80px);position:relative;overflow:hidden;padding:26px 0 90px}
 .s1 .lt{position:relative;max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(8,1fr);gap:18px 6px}
@@ -67,18 +67,22 @@ html.malam{color-scheme:dark;--bg:#070A1F;--card:#15123A;--line:#322C66;--h:#F3F
 @media(hover:hover){.s2 .pt:hover .pn img{scale:1.08}}
 @media(max-width:700px){.s2{padding:22px 0 40px}.s2 .lt{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 14px;gap:26px 14px}.s2 .pt{grid-column:span 2}.s2 .pt:nth-child(3){grid-column:2/span 2}.s2 .nm{padding:7px 9px 8px}}
 @media(prefers-reduced-motion:reduce){.s2::before,.s2::after,.s2 .cy{animation:none}}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.g{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-radius:20px;background:var(--card);border:2px solid var(--line);border-bottom-width:6px;cursor:pointer}
-.g:active{transform:translateY(4px);border-bottom-width:2px}
-.g img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.g span{padding:11px 14px 13px;font-size:17px;font-weight:900;line-height:1.2}
-@media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-left:24px;padding-right:24px}header{padding-left:24px;padding-right:24px}}
-@media(min-width:1000px){.games{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}main{padding:26px 40px 50px}header{padding:18px 40px}header h1{font-size:30px}.g span{font-size:18px;padding:13px 16px 15px}}
-@media(hover:hover){.g:hover{filter:brightness(1.05)}}
+/* terkunci */
+.gk{position:absolute;z-index:2;left:50%;top:44%;width:64px;height:64px;translate:-50% -50%;filter:drop-shadow(0 4px 10px #000a)}.s2 .pt{position:relative}.s2 svg.gk{width:64px;height:64px;top:58%}.kunci .lt a{cursor:default!important}.kunci .s1 .lt a>img,.kunci .s2 .pn{filter:brightness(.5) saturate(.55)}.kunci .s1 .lt a>img,.kunci .s2 .cy{animation:none}.kunci .lt a:hover img{scale:1!important}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#bebas h2{font-size:24px;margin:2px 0 16px;letter-spacing:-.01em}
+html.bebas body{background:radial-gradient(90% 420px at 12% 60px,#C2387A66,#0000),radial-gradient(90% 460px at 92% 120px,#3B5BFF66,#0000),linear-gradient(#0B0A28,#1D1250)}html.bebas{background:#1D1250}
+.g{position:relative;display:block;padding:0;overflow:hidden;text-align:left;border-radius:20px;background:var(--w);border:0;box-shadow:0 6px 0 color-mix(in srgb,var(--w) 55%,#0A0826),0 14px 26px #0006;cursor:pointer;transition:transform .18s}
+.g:active{transform:translateY(4px)}
+.g img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:scale .35s}
+.g span{position:absolute;inset:auto 0 0;padding:46px 13px 12px;font-size:18px;font-weight:900;line-height:1.1;color:#fff;background:linear-gradient(#0000,color-mix(in srgb,var(--w) 26%,#0A0826) 58%)}
+@media(min-width:560px){.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}@media(min-width:760px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:700px){main{padding-left:24px;padding-right:24px}header{padding-left:24px;padding-right:24px}}
+@media(min-width:1000px){.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 16px}#bebas h2{font-size:28px}main{padding:26px 40px 50px}header{padding:18px 40px}header h1{font-size:30px}}
+@media(hover:hover){.g:hover{transform:translateY(-5px)}.g:hover img{scale:1.06}}@media(prefers-reduced-motion:reduce){.g,.g img{transition:none}}.g:focus-visible{outline:4px solid #FFC800}
 /* pilih soalan untuk satu game */
 dialog{width:min(560px,calc(100% - 24px));max-height:min(760px,calc(100dvh - 24px));padding:0;border:2px solid var(--line);border-bottom-width:7px;border-radius:26px;background:var(--card);color:var(--h);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0B0C18B8}
-.dk{display:flex;align-items:center;gap:14px;padding:14px 14px 12px}.dk img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none}.dk div{flex:1;min-width:0}.dk h2{margin:0;font-size:21px;line-height:1.15}.dk p{font-size:14px;line-height:1.35;color:var(--p)}.dk .ck{align-self:flex-start}
+.dk{display:flex;align-items:center;gap:14px;padding:14px 14px 12px}.dk img{width:84px;aspect-ratio:1;object-fit:cover;border-radius:16px;flex:none}.dk div{flex:1;min-width:0}.dk h2{margin:0;font-size:21px;line-height:1.15}.dk p{font-size:14px;line-height:1.35;color:var(--p)}.dk .ck{align-self:flex-start}
 .ting{display:flex;gap:6px;padding:0 14px 12px}.ting button{flex:1;min-width:0;height:50px;padding:0 4px;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card);font-weight:900;font-size:16px;cursor:pointer}.ting .as{flex:1.7}.ting [aria-pressed=true]{background:var(--pil);border-color:#3730A3;color:#fff}
 .bab{overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px;display:grid;gap:7px}
 .bab a{display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 14px;border-radius:14px;border:2px solid var(--line);text-decoration:none;font-weight:800;line-height:1.25}.bab a i{font-style:normal;font-weight:900;width:22px;flex:none;color:var(--brandM)}
@@ -98,6 +102,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0B0
 <dialog id="dg" aria-labelledby="dgn"></dialog>
 <script src="../teras/bahasa.js"></script>
 <script src="../teras/ga.js"></script>
+<script src="../teras/kunci-game.js"></script>
 <script src="senarai.js"></script>
 <script>
 /* Dunia Math: tambah satu baris di sini untuk setiap game baharu; gambar pulau-<pulau>.webp dilukis oleh alat/pulau */
@@ -132,7 +137,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let ting=1;try{const t=localStorage.getItem('terokamath-game-t')||localStorage.getItem('mathmotion-tab');if(t!=null&&/^[0-5]$/.test(t))ting=+t}catch(e){}
 const awal=SENARAI.find(s=>s.id===P.get('b'));if(awal)ting=awal.t;else if(P.get('b')==='asas')ting=0;else if(/^[0-5]$/.test(P.get('t')||''))ting=+P.get('t');
 try{const r=tmRole();$('#bl').href='../#/'+(r||'')}catch(e){}
-$('#dunia').innerHTML=`<div class="lt">${DUNIA.map((k,i)=>`<a href="${k.url}" style="--w:${k.warna}"><img src="pulau-${k.pulau}.webp" alt=""${i>7?' loading="lazy"':''}><span class="nm">${k.nama}<small>${k.topik}</small></span></a>`).join('')}</div>`;
+/* game belum dilancarkan: teras/kunci-game.js */
+const GEMBOK='<svg class="gk" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0D0A2B" stroke="#fff" stroke-width="3"/><path d="M23 29v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="17" y="28" width="30" height="21" rx="5" fill="#FFC800"/><path d="M32 35v7" stroke="#0D0A2B" stroke-width="4.5" stroke-linecap="round"/></svg>',pautan=k=>TM_KUNCI?'aria-disabled="true"':`href="${k.url}"`;
+document.documentElement.classList.toggle('kunci',TM_KUNCI);
+$('#dunia').innerHTML=`<div class="lt">${DUNIA.map((k,i)=>`<a ${pautan(k)} style="--w:${k.warna}">${TM_KUNCI?GEMBOK:''}<img src="pulau-${k.pulau}.webp" alt=""${i>7?' loading="lazy"':''}><span class="nm">${k.nama}<small>${TM_KUNCI?'Akan datang':k.topik}</small></span></a>`).join('')}</div>`;
 const pintu=(k,i)=>`<svg viewBox="0 0 300 320" aria-hidden="true"><defs><radialGradient id="pa${i}" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="${k.warna}"/><stop offset=".55" stop-color="${k.warna}" stop-opacity=".42"/><stop offset="1" stop-color="${k.warna}" stop-opacity=".1"/></radialGradient></defs>
 <ellipse cx="150" cy="292" rx="146" ry="24" fill="${k.warna}" opacity=".2"/>
 <path d="M22 278V140a128 128 0 0 1 256 0v138z" fill="#3A2C86"/><path d="M22 278V140a128 128 0 0 1 128-128v24A104 104 0 0 0 46 140v138z" fill="#5443B4"/>
@@ -140,15 +148,15 @@ const pintu=(k,i)=>`<svg viewBox="0 0 300 320" aria-hidden="true"><defs><radialG
 <path d="M54 278V140a96 96 0 0 1 192 0v138" fill="none" stroke="${k.warna}" stroke-width="6"/>
 <path d="M128 6h44l-7 40h-30z" fill="${k.warna}"/><path d="M22 140h32M246 140h32M22 206h32M246 206h32M56 58l22 22M244 58l-22 22" stroke="#241A5E" stroke-width="5"/>
 <path d="M34 274h232v14H34z" fill="#6B58D0"/><path d="M18 288h264v16H18z" fill="#4A39A2"/></svg>`;
-$('#arena').innerHTML=`<div class="lt">${ARENA.map((k,i)=>`<a class="pt" href="${k.url}" style="--w:${k.warna}"><span class="pn">${pintu(k,i)}<img src="${k.gambar}" alt="" style="height:${k.t}%"></span><span class="nm">${k.nama}<small>${k.topik}</small></span></a>`).join('')}</div>`;
+$('#arena').innerHTML=`<div class="lt">${ARENA.map((k,i)=>`<a class="pt" ${pautan(k)} style="--w:${k.warna}">${TM_KUNCI?GEMBOK:''}<span class="pn">${pintu(k,i)}<img src="${k.gambar}" alt="" style="height:${k.t}%"></span><span class="nm">${k.nama}<small>${TM_KUNCI?'Akan datang':k.topik}</small></span></a>`).join('')}</div>`;
 /* tab: ingat pilihan terakhir semasa pelayar dibuka, supaya butang Back kembali ke tab yang sama */
-const tab=t=>{document.querySelectorAll('[data-tb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tb===t));$('#dunia').hidden=t!=='dunia';$('#bebas').hidden=t!=='bebas';$('#arena').hidden=t!=='arena';document.documentElement.classList.toggle('malam',t!=='bebas');try{sessionStorage.setItem('terokamath-game-tab',t)}catch(e){}};
+const tab=t=>{document.querySelectorAll('[data-tb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tb===t));$('#dunia').hidden=t!=='dunia';$('#bebas').hidden=t!=='bebas';$('#arena').hidden=t!=='arena';document.documentElement.classList.add('malam');document.documentElement.classList.toggle('bebas',t==='bebas');try{sessionStorage.setItem('terokamath-game-tab',t)}catch(e){}};
 document.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{tab(b.dataset.tb);scrollTo(0,0)});
-{let t='';try{t=sessionStorage.getItem('terokamath-game-tab')}catch(e){}tab(P.get('b')?'bebas':t==='bebas'||t==='arena'?t:'dunia')}
-$('#games').innerHTML=GAMES.map((g,i)=>`<button type="button" class="g" data-i="${i}"><img src="${g.id}.webp" alt="" width="560" height="315"${i>5?' loading="lazy"':''}><span>${g.name}</span></button>`).join('');
+{let t='';try{t=sessionStorage.getItem('terokamath-game-tab')}catch(e){}tab(P.get('b')?'bebas':t==='bebas'||t==='arena'||t==='dunia'?t:TM_KUNCI?'bebas':'dunia')}
+$('#games').innerHTML=GAMES.map((g,i)=>`<button type="button" class="g" data-i="${i}" style="--w:${g.col}"><img src="kulit-${g.id}.webp" alt="" width="480" height="600"${i>5?' loading="lazy"':''}><span>${g.name}</span></button>`).join('');
 const dg=$('#dg');let g=null;
 function lukis(){
- dg.innerHTML=`<div class="dk"><img src="${g.id}.webp" alt=""><div><h2 id="dgn">${g.name}</h2><p>${g.d}</p></div><button type="button" class="ck" data-x aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ dg.innerHTML=`<div class="dk"><img src="kulit-${g.id}.webp" alt=""><div><h2 id="dgn">${g.name}</h2><p>${g.d}</p></div><button type="button" class="ck" data-x aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="ting" role="group" aria-label="Tingkatan">${[1,2,3,4,5].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===ting}" aria-label="Tingkatan ${t}">T${t}</button>`).join('')}<button type="button" class="as" data-t="0" aria-pressed="${ting===0}" aria-label="Kira Pantas: tambah, tolak, darab dan bahagi">+ − × ÷</button></div>
  <div class="bab">${ting===0?`<p>Soalan tambah, tolak, darab dan bahagi. Makin lama makin susah.</p><a class="mk" href="main.html?b=asas&g=${g.id}">Main</a>`:SENARAI.filter(s=>s.t===ting).map(s=>`<a href="main.html?b=${s.id}&g=${g.id}"><i>${s.n}</i>${esc(s.tajuk)}</a>`).join('')}</div>`;
  dg.querySelector('[data-x]').onclick=()=>dg.close();
