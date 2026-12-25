@@ -1,0 +1,27 @@
+.m-rotation .stage{overflow:hidden}
+.m-rotation .f0{fill:#15104a;fill-opacity:.75;stroke:#5a4bc4;stroke-width:3}.m-rotation .f1{fill:none;stroke:#7a5cff;stroke-width:9;opacity:.13}
+.m-rotation .f2{stroke:#8f7bff;stroke-width:3;opacity:.45}.m-rotation .f3{stroke:var(--cy);stroke-width:5;opacity:.5}.m-rotation .f4{fill:#1b1454;stroke:#4a3fb0;stroke-width:2}
+.m-rotation .gear{pointer-events:none}.m-rotation .w-a{fill:#0b0826;fill-opacity:.55;stroke:#cda4ff;stroke-width:3}.m-rotation .w-b{stroke:#cda4ff;stroke-width:5;stroke-linecap:round}
+.m-rotation .orbit{fill:none;stroke:#cfc6ff;stroke-width:1.5;opacity:.28;pointer-events:none}
+.m-rotation .p-target,.m-rotation .p-trail,.m-rotation .L-walls{pointer-events:none}
+.m-rotation .arc{stroke:#fff;stroke-width:4;opacity:.95}.m-rotation .arc.thin{stroke:#cda4ff;stroke-width:2;stroke-dasharray:3 7;opacity:.6}.m-rotation .arc.past{stroke:var(--obj);stroke-width:2.5;stroke-dasharray:3 7;opacity:.5}
+.m-rotation .rad{stroke:#fff;stroke-width:3;stroke-dasharray:none;opacity:.6}.m-rotation .bi{stroke:#fff;stroke-width:3;stroke-dasharray:none;opacity:.7}
+.m-rotation .stage .deg{font-size:29px;font-weight:800;fill:#fff}
+.m-rotation .pin .d0{fill:var(--vi);opacity:.5}.m-rotation .pin .d1{fill:#fff}.m-rotation .fix{pointer-events:none}.m-rotation .fix .d0{opacity:0}
+.m-rotation .grip .d0{fill:#fff;opacity:.3}.m-rotation .grip .d1{fill:#fff}
+.m-rotation .vert .d0{fill:var(--obj)}.m-rotation .vert .d1{fill:#fff}.m-rotation .vert.sel .d0{opacity:.6}
+.m-rotation .pil .d0{fill:#5a45c8;opacity:.9}.m-rotation .pil .d1{fill:#cda4ff}.m-rotation .pil .dl{fill:#e6d2ff}.m-rotation .pil.on .d0{fill:var(--vi)}.m-rotation .pil.on .d1{fill:#fff}.m-rotation .pil.on .dl{fill:#fff}.m-rotation .pil.spent{opacity:.35}
+.m-rotation .wall.lit .w1{fill:var(--bad)}.m-rotation .wall.lit .w0{opacity:.6;stroke-width:22}
+.m-rotation .busy .grip,.m-rotation .busy .rad,.m-rotation .busy .thin{opacity:0}
+.m-rotation .xy{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m-rotation .xy .stepper{grid-template-columns:1fr 42px 38px 42px}.m-rotation .xy .sl{padding-left:7px;font-size:13px;white-space:nowrap}
+.m-rotation .sg{padding:0 3px;white-space:nowrap;gap:6px}.m-rotation .sg b{color:#fff}.m-rotation .sg.spent{text-decoration:line-through;opacity:.45}.m-rotation .seg-c{flex-wrap:nowrap}
+.m-rotation .rd{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 10px;min-height:42px;font-size:14px;line-height:1.4;color:var(--mu);text-align:center}.m-rotation .rd span{flex-basis:100%}.m-rotation .rd b{color:var(--tx);font-weight:600}.m-rotation .rd .no{color:var(--bad)}
+.m-rotation .sld{display:grid;grid-template-columns:auto 1fr 52px;align-items:center;gap:12px;min-height:44px;background:var(--bg2);padding:0 10px;font-size:14px;color:var(--mu)}.m-rotation .sld output{font:700 19px var(--ds);color:var(--tx);text-align:right}.m-rotation .sld input{width:100%;height:44px;accent-color:var(--cy);background:none;touch-action:pan-y}
+.m-rotation .pa .sec{padding:0 14px}.m-rotation .pa [aria-pressed=true]{box-shadow:inset 0 -3px var(--cy)}
+.m-rotation .mv small{max-width:66px}.m-rotation .pt small,.m-rotation .pt h1{white-space:nowrap}
+@media(max-width:899px){.m-rotation.play{--bs:min(100vw,50dvh)}.m-rotation .panel{gap:6px;padding-top:4px}.m-rotation .pc{gap:6px}.m-rotation .pt h1{font-size:17px}.m-rotation .top{gap:2px}}
+@media(max-width:899px) and (max-height:700px){.m-rotation.play{--bs:min(100vw,40dvh)}.m-rotation .pa{background:#0b0826}.m-rotation .stepper,.m-rotation .sg{min-height:40px;height:40px}.m-rotation .brief{font-size:13.5px;padding-bottom:2px}.m-rotation .panel{gap:3px;padding-top:0}.m-rotation .pc{gap:4px}.m-rotation .rd{font-size:13px;min-height:20px}.m-rotation .rd span:first-child{display:none}}
+@media(max-width:899px){.m-rotation.lab{--bs:min(100vw,40.5dvh)}}
+@media(max-width:899px) and (max-height:700px){.m-rotation.lab{--bs:min(100vw,38dvh)}}
+@media(min-width:900px){.m-rotation .pt h1{font-size:20px;white-space:normal}}
+@media(max-width:380px){.m-rotation .xy .stepper{grid-template-columns:1fr 38px 32px 38px}.m-rotation .xy .sl{padding-left:4px;font-size:12.5px}.m-rotation .sg{font-size:13px;gap:3px}.m-rotation .pa .sec{padding:0 10px}}

@@ -1,0 +1,43 @@
+.m-translation .stage.clip{overflow:hidden}
+.m-translation .dk{fill:#15104a;fill-opacity:.72;stroke:#4a3fb0;stroke-width:2.5}
+.m-translation .lamp{stroke:var(--cy);stroke-width:3.5;stroke-linecap:round;opacity:.5;fill:none}
+.m-translation .pad{stroke:var(--gold);stroke-width:4;fill:none;opacity:.75}
+.m-translation .wall .w1{fill:url(#tr-hz)}
+.m-translation .wall.lit .w1{fill:var(--bad)}
+.m-translation .wall.lit .w0{opacity:.6;stroke-width:22}
+.m-translation .grab .d0,.m-translation .grab .d1{display:none}
+.m-translation .mv small{max-width:66px}
+.m-translation .tip .d0{fill:#fff;r:11px}
+.m-translation .tip .d1{fill:#fff}
+.m-translation .busy .tip,.m-translation .won .tip{opacity:0}
+.m-translation .vert .d0{fill:var(--obj)}
+.m-translation .vert .d1{fill:#fff}
+.m-translation .vert.sel .d0{opacity:.6}
+.m-translation .arrow.opt{opacity:.38}
+.m-translation .arrow.past{opacity:.3}
+.m-translation .vp{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:stretch}
+.m-translation .vb{display:grid;align-content:center;justify-items:center;gap:4px;font:700 25px var(--ds)}
+.m-translation .vb small{font:400 12px var(--bd);color:var(--mu)}
+.m-translation .vb .vec{min-width:52px}
+.m-translation .st{display:grid;gap:6px}
+.m-translation .stepper .sl b{color:var(--tx);font:700 18px var(--ds)}
+.m-translation .stepper .sl span{font-size:12.5px}
+.m-translation .gm .seg-c{flex-wrap:nowrap}
+.m-translation .gm .sg{min-width:0;min-height:62px;padding:0;font:700 17px var(--ds)}
+.m-translation .gm .sg:disabled{opacity:.25}
+@media(max-width:899px) and (max-height:760px){
+.m-translation.play{--bs:min(100vw,47dvh)}
+.m-translation .pa{background:var(--bg)}
+.m-translation .gm .sg{min-height:54px}
+.m-translation .panel{gap:6px;padding-top:4px}
+.m-translation .pc{gap:6px}
+.m-translation .vp{grid-template-columns:50px 1fr;gap:4px}
+.m-translation .vb{font-size:19px}
+.m-translation .vb small{display:none}
+.m-translation .vb .vec{min-width:42px}
+.m-translation .st:not(.gm){grid-template-columns:1fr 1fr}
+.m-translation .stepper{grid-template-columns:18px 40px 1fr 40px}
+.m-translation .stepper .sl{padding-left:5px}
+.m-translation .stepper .sl span{display:none}
+.m-translation .brief{font-size:13.5px;line-height:1.35}
+}

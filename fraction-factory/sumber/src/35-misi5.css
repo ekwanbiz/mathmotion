@@ -1,0 +1,125 @@
+/* ---------- MISI 5: --m5u ialah satu unit ruang reka modul (340x288), ditetapkan oleh JS ---------- */
+.m5{background:linear-gradient(var(--dinding) 78%,var(--lantai) 78%)}
+.m5 .m5-kilang{position:absolute;inset:0;display:grid;grid-template:48px minmax(0,1fr) 48px/minmax(0,1fr);gap:6px;padding:6px 8px 7px}
+.m5 .m5-formula{display:flex;align-items:center;gap:8px;padding:0 2px 0 12px;background:var(--dakwat);color:#fff;border-radius:10px;min-width:0}
+.m5 .m5-op{font:700 17px/1.05 var(--tajuk);color:var(--kuning);min-width:52px}
+.m5 .m5-op small{display:block;font:700 13px/1.1 var(--badan);color:#fff;white-space:nowrap}
+.m5 .m5-f{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:700 26px/1 var(--tajuk);white-space:nowrap}
+.m5 .m5-f .pc{font-size:1em}
+.m5 .m5-f .pc-t{font-size:.76em}
+.m5 .m5-f i,.m5 .m5-f em{font-style:normal}
+.m5 .m5-f em{display:flex;align-items:center;gap:7px;color:var(--kuning)}
+.m5 .m5-f .tanya{min-width:26px;padding:3px 7px;text-align:center;border:2px dashed #fff;border-radius:6px}
+.m5 .m5-asal{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:#fff;border-radius:8px}
+.m5 .m5-asal:active{background:#33485B}
+.m5 .m5-pentas{display:grid;place-items:center;container-type:size;min-height:0}
+.m5 .m5-modul{position:relative;width:min(100cqw,100cqh*340/288);aspect-ratio:340/288}
+.m5 .m5-badan,.m5 .m5-latar{position:absolute;inset:0;width:100%;height:100%}
+.m5 .m5-badan>*{position:absolute}
+.m5 .m5-badan .pc,.m5kart .pc{font-size:1em}
+.m5 .m5-kilang[data-fasa=modul] .m5-acuan,.m5 .m5-kilang[data-fasa=acuan] .m5-pentas,.m5 [data-fasa=modul] [data-ke=modul],.m5 [data-fasa=acuan] [data-ke=acuan]{display:none}
+.m5 .alih .m5-pentas,.m5 .alih .m5-acuan{animation:m5-masuk .3s cubic-bezier(.2,.9,.3,1)}
+.m5 .m5-pentas{--dari:-60px}.m5 .m5-acuan{--dari:60px}
+@keyframes m5-masuk{from{transform:translateX(var(--dari));opacity:.2}}
+.m5 .m5-tukar{display:grid}
+.m5 .m5-tukar .btn{min-height:44px;height:44px;padding:4px 16px}
+.m5 .m5-tukar [data-ke=acuan]{background:var(--oren)}
+/* cecair & bahagian bergerak */
+.m5-cecair{transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.4,0,.3,1)}
+.m5 .m5-x{transform-box:fill-box;transform-origin:0 50%;transition:transform .15s}
+.m5 .m5-y{transform-box:fill-box;transform-origin:50% 100%;transition:transform .15s}
+.m5 .gl{transition:transform .15s}
+.m5 .m5-jarum{transform-origin:31px 31px;transition:transform .18s}
+/* kartrij: juga diklon di luar #lantai */
+.m5-kartrij{padding:0;border:0;background:none}
+.m5-kartrij svg{position:absolute;inset:0;width:100%;height:100%}
+.m5-kartrij>span{position:absolute;left:0;right:0;bottom:0;height:18.6%;display:grid;place-items:center;font-size:calc(var(--m5u,1px)*17);line-height:1}
+.m5-kartrij .pc{font-size:1em}
+.m5-kartrij.kosong{cursor:default}
+.m5 .m5-corong{border-radius:8px}
+.m5 .m5-corong>span{position:absolute;left:0;right:0;bottom:0;height:calc(var(--m5u)*37);display:grid;place-items:center;font:700 calc(var(--m5u)*15)/1 var(--tajuk)}
+.m5 .m5-corong.boleh-letak{outline:3px dashed var(--biru);outline-offset:-1px;background:rgba(255,194,26,.25)}
+.m5 .m5-corong.atas-letak{outline-style:solid;background:rgba(255,194,26,.5)}
+/* konsol */
+.m5 .m5-kecil{display:grid;place-items:center;padding:0;border:3px solid var(--dakwat);border-radius:9px;background:#fff;box-shadow:0 3px 0 var(--dakwat);font:700 26px/1 var(--tajuk);touch-action:none;user-select:none;-webkit-user-select:none}
+.m5 .m5-kecil:active{transform:translateY(3px);box-shadow:none}
+.m5 .m5-kecil .ik{width:60%;height:60%}
+.m5 .m5-kecil.kanan .ik{transform:scaleX(-1)}
+.m5 .m5-dail,.m5 .m5-rel,.m5 .gelendong{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.m5 .m5-dail{border-radius:50%}
+.m5 .m5-dail svg{width:100%;height:100%}
+.m5 .m5-baca,.m5 .m5-saiz{display:flex;align-items:center;justify-content:center;gap:calc(var(--m5u)*8);padding:0 6px;background:#fff;border:3px solid var(--dakwat);border-radius:8px;font:700 calc(var(--m5u)*14)/1.1 var(--tajuk);text-align:center}
+.m5 .m5-baca .pc,.m5 .m5-saiz .pc{font-size:calc(var(--m5u)*23)}
+.m5 .m5-baca>span:first-child{max-width:calc(var(--m5u)*90)}
+.m5 .m5-tag{display:flex;align-items:center;justify-content:center;gap:6px;font:700 calc(var(--m5u)*15)/1 var(--tajuk)}
+.m5 .m5-tag .pc{font-size:calc(var(--m5u)*17)}
+.m5 .m5-label{display:grid;place-items:center;font:700 calc(var(--m5u)*14)/1 var(--tajuk);white-space:nowrap}
+.m5 .m5-pam{padding:0;border:0;background:none}
+.m5 .m5-pam svg{width:100%;height:100%}
+/* rel & pengapit */
+.m5 .m5-apit{position:absolute;top:1px;left:0;width:calc(var(--m5u)*44);height:calc(var(--m5u)*44);margin-left:calc(var(--m5u)*-22);transition:left .15s,top .15s}
+.m5 .tegak .m5-apit{left:0;margin:calc(var(--m5u)*-22) 0 0}
+.m5 .pegang .m5-apit{transition:none}
+.m5 .m5-apit svg{width:100%;height:100%}
+.m5 .m5-ukur{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:#A8D8F8;border:3px solid var(--dakwat);border-radius:8px;font:700 calc(var(--m5u)*16)/1 var(--tajuk)}
+.m5 .m5-ukur.kuning{background:#FFDF80}
+.m5 .m5-ukur .pc{font-size:calc(var(--m5u)*31)}
+.m5 .m5-kapsyen{display:flex;align-items:center;gap:6px;font:700 calc(var(--m5u)*15)/1 var(--tajuk)}
+.m5 .m5-kapsyen i{width:calc(var(--m5u)*16);height:calc(var(--m5u)*16);background:var(--hijau);border:2px solid var(--dakwat)}
+.m5 .m5-bhn{display:flex;align-items:center;gap:6px;font:700 calc(var(--m5u)*15)/1 var(--tajuk)}
+.m5 .m5-bhn .pc{font-size:calc(var(--m5u)*17)}
+.m5 .m5-bungkus{min-height:0;padding:0;background:var(--oren);font-size:calc(var(--m5u)*18)}
+/* plat acuan */
+.m5 .m5-acuan{display:flex;flex-direction:column;min-height:0;padding:0 10px 9px;background:#5FA8F0;border:3px solid var(--dakwat);border-radius:12px;overflow:hidden}
+.m5 .m5-tekan{flex:1;min-height:30px;max-height:240px;display:flex;flex-direction:column;align-items:center;margin:0 -10px;position:relative;z-index:1}
+.m5 .rasuk{width:100%;height:10px;flex:none;background:var(--besi2);border-bottom:3px solid var(--dakwat)}
+.m5 .m5-tekan .omboh{flex:1;width:70%;min-height:0;display:flex;justify-content:space-evenly}
+.m5 .m5-tekan .omboh i{width:22px;background:linear-gradient(90deg,#fff 30%,#C3CFD8 30%);border:3px solid var(--dakwat);border-width:0 3px}
+.m5 .kepala{flex:none;width:calc(100% - 20px);height:22px;display:grid;place-items:center;background:var(--kuning);border:3px solid var(--dakwat);border-radius:4px;font:700 14px/1 var(--tajuk);transition:transform .16s cubic-bezier(.6,0,1,.6)}
+.m5 .m5-plat{height:46px;flex:none;margin:12px 0 10px;padding:5px;display:flex;gap:5px;background:var(--besi2);border:3px solid var(--dakwat);border-radius:6px;font-size:14px;color:#fff;align-items:stretch}
+.m5 .m5-plat>span{margin:auto}
+.m5 .m5-plat .unit{flex:1;display:flex;background:#fff;border:2px solid var(--dakwat)}
+.m5 .m5-plat .unit i{flex:1;border-left:1.5px solid var(--dakwat)}
+.m5 .m5-plat .unit i:first-child{border:0}
+.m5 .bks{flex:0 1 32px;display:flex;align-items:flex-end;background:#fff;border:2.5px solid var(--dakwat);border-radius:5px 5px 2px 2px;overflow:hidden}
+.m5 .bks u{display:block;width:100%}
+.m5 .m5-kawal{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m5 .m5-roda{flex:1;display:flex;align-items:center;justify-content:center;gap:12px}
+.m5 .pec{padding:6px;background:#33485B;border:3px solid var(--dakwat);border-radius:10px}
+.m5 .pec hr{height:4px;border:0;margin:6px 48px;background:#fff}
+.m5 .baris{display:flex;align-items:center;gap:4px}
+.m5 .baris .m5-kecil{width:44px;height:44px;box-shadow:none}
+.m5 .gelendong{width:56px;height:44px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#C3CFD8 6px,#fff 6px calc(100% - 6px),#C3CFD8 calc(100% - 6px));border:3px solid var(--dakwat);border-radius:6px;font:700 30px/1 var(--tajuk);font-variant-numeric:tabular-nums}
+.m5 .penuh{display:grid;justify-items:center;gap:2px;font:700 14px/1 var(--tajuk)}
+.m5 .penuh .baris{flex-direction:column-reverse;gap:3px;padding:4px;background:#33485B;border:3px solid var(--dakwat);border-radius:10px}
+.m5 .penuh .baris .m5-kecil{height:44px;width:52px}.m5 .penuh .gelendong{height:36px;width:52px}
+.m5 .bhg{gap:6px}.m5 .bhg .pec{padding:4px}.m5 .bhg .pec .gelendong{width:44px}.m5 .bhg .pec .baris{gap:2px}
+.m5 .m5-tuil{flex:none;width:84px;padding:0;border:0;background:none;font:700 19px/1.1 var(--tajuk);touch-action:none;border-radius:8px}
+.m5 .m5-tuil svg{width:100%;overflow:visible}
+.m5 .lengan{transform-origin:42px 60px;transition:transform .2s cubic-bezier(.5,0,.8,.6)}
+.m5 .m5-tuil:active .lengan{transform:rotate(18deg)}
+.m5 .tarik .lengan{transform:rotate(62deg)}
+.m5 .tekan .kepala{transform:translateY(22px)}
+.m5 .sangkut .kepala{animation:m5-sangkut .3s}
+@keyframes m5-sangkut{0%,100%{transform:none}30%{transform:translate(4px,9px)}60%{transform:translate(-4px,6px)}}
+.m5 .tekan .m5-plat{animation:m5-hentak .2s .16s}
+@keyframes m5-hentak{40%{transform:translateY(4px)}}
+/* di luar lantai */
+.m5tiket svg{width:46px;height:50px;margin:auto}
+.m5panduan{padding-left:22px;display:grid;gap:12px}
+.m5panduan .v-bar{margin-top:6px}
+/* telefon tinggi: modul dan acuan serentak, tiada fasa */
+@container (min-height:570px) and (max-width:759px){
+ .m5 .m5-kilang{grid-template:52px minmax(0,1fr) minmax(218px,auto)/minmax(0,1fr);gap:8px}
+ .m5 .m5-kilang .m5-pentas{display:grid!important}.m5 .m5-kilang .m5-acuan{display:flex!important}.m5 .m5-tukar{display:none}
+}
+@container (min-width:760px){
+ .m5 .m5-kilang{grid-template:72px minmax(0,1fr)/minmax(0,1.62fr) minmax(350px,1fr);gap:16px 18px;padding:16px 20px 18px}
+ .m5 .m5-formula{grid-column:1/-1;padding:0 12px 0 20px}.m5 .m5-op{font-size:24px;min-width:90px}.m5 .m5-op small{font-size:15px}.m5 .m5-f{font-size:40px;gap:14px}.m5 .m5-f em{gap:14px}
+ .m5 .m5-kilang .m5-pentas{display:grid!important}.m5 .m5-kilang .m5-acuan{display:flex!important;align-self:center;height:min(100%,480px)}.m5 .m5-tukar{display:none}
+ .m5 .m5-tekan{max-height:none}.m5 .m5-tekan .omboh i{width:34px}.m5 .kepala{height:40px;font-size:20px}.m5 .m5-plat{height:84px;margin:20px 0 22px;padding:8px}
+ .m5 .bks{flex-basis:44px}.m5 .m5-tuil{width:104px;font-size:24px}.m5 .m5-kawal{padding-bottom:12px}
+ .m5 .m5-roda:not(.bhg) .gelendong{width:64px;height:56px;font-size:38px}.m5 .m5-roda:not(.bhg) .m5-kecil{height:56px}
+ .m5 .tekan .kepala{transform:translateY(36px)}
+}
+@media(min-width:900px){.m5tiket svg{width:110px;height:120px}}

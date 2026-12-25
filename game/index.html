@@ -37,13 +37,13 @@ header h1{font-size:26px;font-weight:900;letter-spacing:-.02em}
 main{padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
 h2{font-size:22px;font-weight:900;margin:28px 0 12px}
 /* dunia 3D: satu kad = lebar penuh; dua atau lebih = dua lajur */
-.dunia{display:grid;gap:16px}.dunia:has(a+a){grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.dunia{display:grid;gap:16px}.dunia:has(a+a){grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .d{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:300px;padding:22px;border-radius:26px;border:2px solid #0D0530;border-bottom-width:8px;text-decoration:none;color:#F1EEFF;background:#1B0C4D}
 .d:active{transform:translateY(4px);border-bottom-width:4px}
-.d img{position:absolute;right:0;top:0;height:100%;width:66%;object-fit:cover;object-position:50% 36%}
-.d:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1B0C4D 34%,#1B0C4D00 62%)}
+.d img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:50% 40%}
+.d:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1B0C4D 43%,#1B0C4D00 78%)}
 .d>*:not(img){position:relative;z-index:1}
-.d b{font:700 clamp(28px,4vw,46px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;max-width:10em}.d p{margin:8px 0 16px;color:#CFC8F2;max-width:28ch}
+.d b{font:700 clamp(27px,2.7vw,36px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;max-width:10em}.d p{margin:8px 0 16px;color:#CFC8F2;max-width:20ch}
 .go{display:inline-flex;height:48px;align-items:center;padding:0 26px;border-radius:14px;background:#27E6FF;border-bottom:4px solid #12A9BF;color:#070320;font-weight:900}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .g{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-radius:20px;background:var(--card);border:2px solid var(--line);border-bottom-width:6px;cursor:pointer}
@@ -52,7 +52,8 @@ h2{font-size:22px;font-weight:900;margin:28px 0 12px}
 .g span{padding:11px 14px 13px;font-size:17px;font-weight:900;line-height:1.2}
 @media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-left:24px;padding-right:24px}header{padding-left:24px;padding-right:24px}}
 @media(min-width:1000px){.games{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}main{padding:26px 40px 50px}header{padding:18px 40px}header h1{font-size:30px}.g span{font-size:18px;padding:13px 16px 15px}}
-@media(max-width:560px){.d{min-height:350px}.d img{width:100%;height:62%}.d:after{background:linear-gradient(0deg,#1B0C4D 42%,#1B0C4D00 66%)}}
+@media(min-width:1100px){.dunia:has(a:nth-child(3n+1):last-child) a:first-child{grid-column:1/-1}}
+@media(max-width:560px){.d{min-height:225px;padding:18px}.d p{margin:6px 0 12px;max-width:22ch;font-size:15px}.go{height:44px}}
 @media(hover:hover){.g:hover,.d:hover{filter:brightness(1.05)}}
 /* pilih soalan untuk satu game */
 dialog{width:min(560px,calc(100% - 24px));max-height:min(760px,calc(100dvh - 24px));padding:0;border:2px solid var(--line);border-bottom-width:7px;border-radius:26px;background:var(--card);color:var(--h);overflow:hidden}
@@ -79,7 +80,13 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0B0
 <script src="senarai.js"></script>
 <script>
 /* dunia 3D: tambah satu baris di sini untuk setiap game besar baharu */
-const DUNIA=[{url:'../dimensi/',nama:'Math Dimension:<br>3D World',d:'Putar, buka dan lipat bentuk tiga dimensi.',gambar:'../dimensi/gambar.webp'}];
+const DUNIA=[{url:'../dimensi/',nama:'Math Dimension:<br>3D World',d:'Putar, buka dan lipat bentuk tiga dimensi.',gambar:'../dimensi/gambar.webp'},
+ {url:'../koordinat3d/',nama:'Coordinate<br>World',d:'Terokai pulau koordinat, graf, jarak dan portal.',gambar:'../koordinat3d/gambar.webp'},
+ {url:'../transformation-realm/',nama:'Transformation<br>Realm',d:'Translasi, pantulan dan putaran.',gambar:'../transformation-realm/gambar.webp'},
+ {url:'../pattern-universe/',nama:'Pattern<br>Universe',d:'Cari pola tersembunyi di hutan ajaib.',gambar:'../pattern-universe/gambar.webp'},
+ {url:'../ratio-racing/',nama:'Ratio<br>Racing',d:'Lumba kereta dengan nisbah yang tepat.',gambar:'../ratio-racing/gambar.webp'},
+ {url:'../algebra-hacker/',nama:'Algebra<br>Hacker',d:'Selesaikan algebra, pecahkan kod.',gambar:'../algebra-hacker/gambar.webp'},
+ {url:'../fraction-factory/',nama:'Fraction<br>Factory',d:'Jalankan kilang dengan pecahan.',gambar:'../fraction-factory/gambar.webp'}];
 const GAMES=[
  {id:'lari',name:'Lari Pecut',d:'Lari, kutip syiling dan elak halangan. Bila soalan muncul, masuk gerbang jawapan betul.',col:'#FBBF24'},
  {id:'tembak',name:'Tembak Angkasa',d:'Tembak meteor untuk markah. Bila soalan muncul, tembak asteroid jawapan betul.',col:'#A78BFA'},

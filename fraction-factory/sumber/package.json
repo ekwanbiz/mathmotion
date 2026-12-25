@@ -1,0 +1,1 @@
+{ "private": true, "scripts": { "bina": "node tools/bina.mjs", "test": "node --test tests/pecahan.test.js", "test:e2e": "for f in peta misi1 misi2 misi3 misi4 misi5 kempen; do node tests/$f.e2e.mjs || exit 1; done" }, "devDependencies": { "playwright": "*" } }

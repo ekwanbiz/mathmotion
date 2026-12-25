@@ -1,0 +1,42 @@
+// Satu set ikon garisan: grid 24, tebal 1.9, hujung bulat, warna ikut teks.
+const LUKISAN = {
+  jeda: '<path d="M8.5 5v14M15.5 5v14"/>',
+  main: '<path d="M8 5.2v13.6L19 12z"/>',
+  ulang: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.2v4h4"/>',
+  senarai: '<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
+  bunyi: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.3a8 8 0 0 1 0 11.4"/>',
+  bisu: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
+  tutup: '<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>',
+  tambah: '<path d="M12 5.5v13M5.5 12h13"/>',
+  tolak: '<path d="M5.5 12h13"/>',
+  pusat: '<circle cx="12" cy="12" r="5.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>',
+  kunci: '<rect x="5.5" y="11" width="13" height="8.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+  semak: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  bintang: '<path fill="currentColor" d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+  imbas: '<path d="M12 19.5v-6"/><circle cx="12" cy="11.5" r="1.8"/><path d="M8 15.5a5.6 5.6 0 0 1 0-8M16 15.5a5.6 5.6 0 0 0 0-8M5.2 18.3a9.6 9.6 0 0 1 0-13.6M18.8 18.3a9.6 9.6 0 0 0 0-13.6"/>',
+  sasaran: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M12 9v6M9 12h6"/>',
+  suar: '<path d="M12 20.5v-8M8 20.5h8"/><path d="m12 3.5 4 4.5-4 4.5L8 8z"/>',
+  gerbang: '<path d="M6 20V11a6 6 0 0 1 12 0v9M3.5 20h17"/><path d="M12 11v9"/>',
+  gerbangBuka: '<path d="M6 20V11a6 6 0 0 1 12 0v9M3.5 20H6M18 20h2.5"/><path d="M12 20v-7m-2.6 2.6L12 13l2.6 2.6"/>',
+  hablur: '<path d="M8 4h8l4 5.5L12 20 4 9.5z"/><path d="M4 9.5h16M9.5 9.5 12 20l2.5-10.5L12 4z"/>',
+  pergi: '<path d="M4 12h14.5M13 6.5l5.5 5.5-5.5 5.5"/>',
+  arah: '<path d="m6.5 14.5 5.5-6 5.5 6"/>',
+  tetapan: '<path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15.2" cy="7" r="2.3"/><circle cx="8.8" cy="17" r="2.3"/>',
+  rawak: '<path d="M4 7h3.5c4.5 0 4.5 10 9 10H20M4 17h3.5c1.6 0 2.6-1.2 3.4-2.8M13.2 9.6C14 8.1 15 7 16.5 7H20"/><path d="m17.5 4.5 2.5 2.5-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/>',
+  padam: '<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7"/>',
+  bantuan: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2 1-1.2 1.9M12 16.6h.01"/>',
+  amaran: '<path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.5M12 17h.01"/>',
+  maklumat: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/>',
+  satah: '<path d="M12 21V3m-2.6 2.6L12 3l2.6 2.6M3 12h18m-2.6-2.6L21 12l-2.6 2.6"/><circle fill="currentColor" cx="17" cy="7" r="1.6"/>',
+  akar: '<path d="M3 13.5 5.5 12 10 20 14.5 4H21"/>',
+  undur: '<path d="M8.5 5.5H20v13H8.5L3 12z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/>',
+  graf: '<path d="M4 4v16h16"/><path d="m7.5 15.5 4-5 3.5 2.5L19.5 7"/>',
+  jarak: '<path d="M5 19 19 5"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path stroke-dasharray="2 2.6" d="M8.5 19H19V8.5"/>',
+  portal: '<ellipse cx="12" cy="12" rx="6" ry="8.5"/><ellipse cx="12" cy="12" rx="2.4" ry="4.4"/>',
+  jari: '<path d="M9.5 13V5.8a1.6 1.6 0 0 1 3.2 0V11l4.6 1a2.2 2.2 0 0 1 1.7 2.5l-.7 3.3a3.5 3.5 0 0 1-3.4 2.7h-2.6a4 4 0 0 1-3.2-1.6L5.6 14.6a1.5 1.5 0 0 1 2.2-2z"/>',
+  cubit: '<path d="M13.5 10.5 20 4M15.5 4H20v4.5M10.5 13.5 4 20M8.5 20H4v-4.5"/>',
+};
+
+export function ikon(nama) {
+  return `<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${LUKISAN[nama]}</svg>`;
+}

@@ -1,0 +1,19 @@
+{
+ "name": "pattern-universe",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node build.mjs",
+  "test": "node --test tests/*.test.js",
+  "test:e2e": "node tests/e2e.mjs",
+  "test:gerak": "node tests/gerak-kristal.mjs && node tests/gerak-bunga.mjs && node tests/gerak-arca.mjs",
+  "test:webkit": "node tests/webkit-main.mjs"
+ },
+ "dependencies": {
+  "@fontsource/figtree": "^5.3.1",
+  "@fontsource/philosopher": "^5.3.1",
+  "esbuild": "^0.28.2",
+  "playwright": "^1.66.1",
+  "three": "^0.188.0"
+ }
+}

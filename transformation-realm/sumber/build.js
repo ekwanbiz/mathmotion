@@ -1,0 +1,12 @@
+const fs = require('fs'), path = require('path'), r = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), out = process.argv[2] || path.join(__dirname, 'dist/transformation-realm.html');
+const ORDER = ['translation', 'mirror', 'rotation', 'puzzle', 'portal'], ex = f => fs.existsSync(path.join(__dirname, f));
+const only = process.argv[3] ? process.argv[3].split(',') : ORDER;
+const font = (n, f, w) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', f)).toString('base64')}) format('woff2')}`;
+const mods = only.filter(m => ex(`src/mod-${m}.js`));
+const css = [font('Oxanium', 'ox.woff2', '500 800'), font('Lexend', 'lx.woff2', '400 700'), r('src/style.css'), ...mods.filter(m => ex(`src/mod-${m}.css`)).map(m => r(`src/mod-${m}.css`))].join('\n');
+const js = ['src/geo.js', 'src/stage.js', 'src/core.js', ...mods.map(m => `src/mod-${m}.js`)].map(r).join('\n') + '\nTR.boot();';
+if (/<\/script/i.test(js)) throw Error('</script dalam JS');
+if (/\b(alert|confirm|prompt)\s*\(/.test(js)) throw Error('alert/confirm dilarang');
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, r('src/index.tpl.html').replace('/*CSS*/', () => css).replace('/*JS*/', () => js));
+console.log(out, mods.join(','), (fs.statSync(out).size / 1024 | 0) + ' KB');

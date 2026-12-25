@@ -1,10 +1,10 @@
 """Tambah tiga cadangan susunan halaman GAMES ke dalam pratonton (selepas bina.py)."""
 import shutil,re,json,os
 O='/home/claude/pratonton_layout/keluar/game/';P='/home/claude/pulau/'
-L=[('dimensi','Math Dimension','Bentuk 3D dan bentangan','#7C5CFF'),('pecahan','Kota Pecahan','Pecahan','#DB4079'),('koordinat','Lautan Koordinat','Koordinat','#0E8FD6'),('sudut','Menara Laser','Garis dan sudut','#12A277'),('dadu','Planet Dadu','Kebarangkalian','#B57300'),('timbang','Timbangan Ajaib','Persamaan linear','#1F9C95'),('isipadu','Kilang Isi Padu','Isi padu','#5C6FA8'),('integer','Menara Integer','Integer','#3F8A28'),('laju','Litar Laju','Laju dan pecutan','#E2542B'),('pola','Kuil Pola','Pola dan jujukan','#B9781B'),('cermin','Hutan Cermin','Pantulan','#6A54C9')]
+L=[('dimensi','Math Dimension','Bentuk 3D dan bentangan','#7C5CFF','dimensi'),('koordinat','Coordinate World','Koordinat dan graf','#0E8FD6','koordinat3d'),('cermin','Transformation Realm','Translasi, pantulan, putaran','#6A54C9','transformation-realm'),('pola','Pattern Universe','Pola dan jujukan','#B9781B','pattern-universe'),('laju','Ratio Racing','Nisbah','#E2542B','ratio-racing'),('timbang','Algebra Hacker','Algebra','#1F9C95','algebra-hacker'),('pecahan','Fraction Factory','Pecahan','#DB4079','fraction-factory')]
 for k,*_ in L:shutil.copy(P+k+'.webp',O+'pulau-'+k+'.webp')
 h=open(O+'index.html').read()
-D=[dict(id=k,nama=n,topik=t,w=w,url='../dimensi/index.html' if k=='dimensi' else '') for k,n,t,w in L]
+D=[dict(id=k,nama=n,topik=t,w=w,url='../'+q+'/index.html') for k,n,t,w,q in L]
 css='''
 /* ===== dunia 3D ===== */
 html,body{overflow-x:clip}
@@ -51,16 +51,16 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.s1 img{animation:none}}
 </style>'''
 h=h.replace('</style>',css,1)
-h=h.replace('<h1>Games</h1></header>','<h1>Games</h1><div class="tb" role="group" aria-label="Jenis game"><button type="button" data-tb="tiga" aria-pressed="true">Dunia 3D</button><button type="button" data-tb="bebas" aria-pressed="false">Game bebas</button></div></header>\n<section id="tiga" aria-label="Dunia 3D"></section>')
+h=h.replace('<h1>Games</h1></header>','<h1>Games</h1><div class="tb" role="group" aria-label="Jenis game"><button type="button" data-tb="tiga" aria-pressed="true">Dunia Math</button><button type="button" data-tb="bebas" aria-pressed="false">Game bebas</button></div></header>\n<section id="tiga" aria-label="Dunia 3D"></section>')
 h=h.replace('<main>\n <section class="dunia" id="dunia" aria-label="Dunia 3D"></section>\n <h2>Game bebas</h2>','<main id="bebas" hidden>\n <h2 style="margin-top:4px">Pilih game, kemudian pilih bab</h2>')
 h=h.replace('<dialog id="dg"','<div class="pb" id="pb" role="group" aria-label="Cadangan susunan"><b>Susunan</b><button type="button" data-s="1">1 Pulau</button><button type="button" data-s="2">2 Pentas</button><button type="button" data-s="3">3 Poster</button></div>\n<dialog id="dg"')
-h=re.sub(r"/\* dunia 3D: tambah.*?\n.*?\n",'const D3='+json.dumps(D,ensure_ascii=False)+';\n',h);h=re.sub(r"\$\('#dunia'\).innerHTML.*\n",'',h)
+h=re.sub(r"/\* dunia 3D: tambah.*?\];\n",lambda m:'const D3='+json.dumps(D,ensure_ascii=False)+';\n',h,flags=re.S);h=re.sub(r"\$\('#dunia'\).innerHTML.*\n",'',h)
 js='''/* tiga cadangan susunan */
 const im=(k,l)=>`<img src="pulau-${k.id}.webp" alt=""${l?' loading="lazy"':''}>`,T3=$('#tiga');let sus=1;try{sus=+localStorage.getItem('pratonton-susun')||1}catch(e){}
 function buka(i){const k=D3[i];if(k.url){location.href=k.url;return}dg.innerHTML=`<div class="cth">${im(k)}<h2 id="dgn">${k.nama}</h2><p>${k.topik}. Ini contoh sahaja. Game sebenar akan diletakkan di sini.</p><button type="button" class="bt">Tutup</button></div>`;dg.querySelector('.bt').onclick=()=>dg.close();dg.showModal()}
 function susun(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===sus));const nm=k=>`${k.nama}<small>${k.topik}</small>`;
  if(sus===1)T3.innerHTML=`<div class="s1"><i class="aw" style="left:-4%;top:9%"></i><i class="aw" style="right:-3%;top:26%;scale:1.2"></i><i class="aw" style="left:6%;top:52%;opacity:.25"></i><i class="aw" style="right:8%;top:76%;opacity:.16;scale:1.3"></i><div class="lt">${D3.map((k,i)=>`<button type="button" data-g="${i}">${im(k,i>7)}<span class="nm">${nm(k)}</span></button>`).join('')}</div></div>`;
- else if(sus===3)T3.innerHTML=`<div class="s3">${D3.map((k,i)=>`<button type="button" data-g="${i}" class="${i===0?'b':i===5||i===8?'l':''}" style="--w:${k.w}">${im(k,i>7)}<span>${nm(k)}</span></button>`).join('')}</div>`;
+ else if(sus===3)T3.innerHTML=`<div class="s3">${D3.map((k,i)=>`<button type="button" data-g="${i}" class="${i===0?'b':i===1||i===6?'l':''}" style="--w:${k.w}">${im(k,i>7)}<span>${nm(k)}</span></button>`).join('')}</div>`;
  else{T3.innerHTML=`<div class="s2"><div class="rl" tabindex="0" aria-label="Leret untuk tukar game">${D3.map((k,i)=>`<article><div><h2>${k.nama}</h2><p>${k.topik}</p><button type="button" class="bt" data-g="${i}">Main</button></div>${im(k)}</article>`).join('')}</div><div class="jl">${D3.map((k,i)=>`<button type="button" data-j="${i}" aria-label="${k.nama}">${im(k)}</button>`).join('')}</div></div>`;
   const rl=T3.querySelector('.rl'),s=T3.firstChild,J=[...T3.querySelectorAll('[data-j]')];let kini=-1;const tk=()=>{const i=Math.min(D3.length-1,Math.max(0,Math.round(rl.scrollLeft/rl.clientWidth)));if(i===kini)return;kini=i;s.style.setProperty('--w',D3[i].w);J.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const jl=J[i].parentElement;jl.scrollTo({left:J[i].offsetLeft-jl.clientWidth/2+46,behavior:'smooth'})};
   rl.onscroll=tk;tk();const pergi=i=>rl.scrollTo({left:i*rl.clientWidth,behavior:'smooth'});J.forEach((b,j)=>b.onclick=()=>pergi(j));rl.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pergi(kini+(e.key==='ArrowRight'?1:-1))}}}

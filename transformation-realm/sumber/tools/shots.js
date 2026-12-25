@@ -1,0 +1,2 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');const [,,m,list,vw,vh]=process.argv;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:+(vw||390),height:+(vh||844)},deviceScaleFactor:1.5});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://../dist/transformation-realm.html');await p.evaluate(()=>TR.save.set({all:true}));for(const i of list.split(',')){await p.evaluate(([m,i])=>TR.play(m,+i),[m,i]);await p.waitForTimeout(450);await p.screenshot({path:`/tmp/s_${m}_${i}.png`})}await b.close()})()
