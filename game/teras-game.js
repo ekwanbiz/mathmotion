@@ -140,7 +140,7 @@ TMG.betulkanSentuh = () => {
   try {
     if (TMG.bab.asas) await tgMuat('asas-soalan.js');
     else { await tgMuat('../' + TMG.bab.id + '/bab.js'); await tgMuat('../teras/asas.js'); await tgMuat('../' + TMG.bab.id + '/soalan.js'); }
-    await tgMuat('lib/phaser.min.js'); TMG.betulkanSentuh(); if (window.tmPatchPhaser) tmPatchPhaser(); if (TMG.gid === 'lari') await tgMuat('lari-seni.js'); await tgMuat(TMG.gid + '.js'); if (GAMEDEF.sedia) await GAMEDEF.sedia;
+    await tgMuat('lib/phaser.min.js'); TMG.betulkanSentuh(); if (window.tmPatchPhaser) tmPatchPhaser(); await tgMuat(TMG.gid + '.js'); if (GAMEDEF.sedia) await GAMEDEF.sedia;
     await Promise.all([document.fonts.load('700 30px "Space Grotesk"'), document.fonts.load('800 20px Inter')]).catch(() => {});
   } catch (e) { TMG.ralat('Gagal memuatkan game. Semak sambungan internet dan cuba lagi.'); return; }
   if (typeof gq !== 'function') { TMG.ralat('Bab ini belum ada soalan untuk game.'); return; }
